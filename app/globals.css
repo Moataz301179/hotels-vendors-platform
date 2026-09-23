@@ -61,13 +61,13 @@
   --role-shipping: var(--info);
   --role-admin: var(--accent-base);
 
-  /* ── Primary: Green #314B43 (HotelsVendors) ── */
-  --accent-base: #314B43;
-  --accent-base-rgb: 49, 75, 67;
-  --accent-light: #3a544a;
-  --accent-dark: #263c34;
-  --accent-muted: rgba(49, 75, 67, 0.14);
-  --accent-glow: rgba(49, 75, 67, 0.22);
+  /* ── Primary: Red #FF3D00 (HotelsVendors brand) ── */
+  --accent-base: #FF3D00;
+  --accent-base-rgb: 255, 61, 0;
+  --accent-light: #FF6E40;
+  --accent-dark: #CC3100;
+  --accent-muted: rgba(255, 61, 0, 0.14);
+  --accent-glow: rgba(255, 61, 0, 0.22);
 
   /* ── Gold #8a6d3b (title / gold accents) ── */
   --gold-base: #8a6d3b;
@@ -86,8 +86,8 @@
   --glass-grey: #646367;
   --glass-grey-rgb: 100, 99, 103;
 
-  /* Deprecated orange kept as an alias → maps to gold (no orange renders) */
-  --orange-base: #8a6d3b;
+  /* Deprecated orange → maps to red accent */
+  --orange-base: #FF3D00;
   --orange-base-rgb: 138, 109, 59;
   --orange-light: #a68b5a;
   --orange-dark: #6b522b;
