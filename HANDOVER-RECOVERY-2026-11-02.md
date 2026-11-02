@@ -269,3 +269,7 @@ current candidate. The isolated rerun confirms that the current runner still
 lacks the config/data prerequisites; it does not indicate that source or auth
 acceptance is fixed. Keep browser smoke, P0-CLERK, P0-ROLES, and the release gate
 blocked until the approved prerequisites are supplied and the full suites pass.
+
+## Applied migration source recovery — 2026-11-03
+
+Recovered six exact historical migration files from project-specific Mac checkouts; every source SHA-256 now matches all 51 successful migration ledger entries on the verified Neon rehearsal clone. The missing October 31 file and five altered May files are restored byte-for-byte. No SQL was synthesized, reapplied, or run against production. Added an immutable historical checksum regression baseline. Backup and rehearsal branches are ready and expire 2026-11-04 22:24 UTC; a fresh snapshot was refused by the project limit. P0-NEON remains pending full rehearsal/recovery acceptance. Clerk CLI transport is verified; real five-role development Clerk sessions/configuration remain unavailable. Production deployment remains blocked by web acceptance.
