@@ -279,6 +279,44 @@ const IMG_PLASTIC_CONTAINER =
 const IMG_TUNA_STEAK =
   "https://commons.wikimedia.org/wiki/Special:FilePath/Ahi%20tuna%20steak%2C%20corn%2C%20peas%20-%20Massachusetts.jpg?width=800";
 
+// ─── VERIFIED FORM/SUBJECT SPLITS (added 2026-11-08, qwen3.5:9b) ───────────
+// A generic keyword (tomato/tea/chicken/pillow/water/salmon/spice/shrimp)
+// resolved a product to a photo of a DIFFERENT form of the same food/item:
+// fresh tomatoes for CANNED tomatoes, an iced-tea drink for TEA BAGS, a
+// bouillon-free chicken STEW for BOUILLON CUBES, a decorative pillow for
+// PILLOW CASES, a drinking glass for BOTTLED mineral water, a raw fillet for
+// SMOKED salmon, loose spices for a PACKAGED spice mix, and cooked shrimp for
+// a RAW shrimp product. Each replacement below was downloaded and confirmed
+// with the local vision model to depict the exact form named by the keyword.
+const IMG_CANNED_TOMATOES =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Dei%20Fratelli%20Cans.jpg?width=800";
+const IMG_CANNED_TUNA =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/17-07-2017%20Can%20of%20Tuna%20in%20olive%20oil%2C%20Poveira%2C%20Portugal.JPG?width=800";
+const IMG_TEA_BAG =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Tea%20bag%20777.jpg?width=800";
+const IMG_TEA_CUP =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Porcelain%20tea%20set.jpg?width=800";
+const IMG_BOUILLON_CUBE =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Bouillon%20cube.jpg?width=800";
+const IMG_PILLOW_CASE =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Bed%20in%20Seattle%20hotel.jpg?width=800";
+const IMG_MINERAL_WATER =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Water%20Bottles%20Image.png?width=800";
+const IMG_SMOKED_SALMON =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Balik%20Lachsr%C3%A4ucherei%2C%20Lachsh%C3%A4lften%20in%20der%20R%C3%A4ucherkammer%2001.jpg?width=800";
+const IMG_RAW_SHRIMP =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Frozen%20raw%20shrimps.jpg?width=800";
+const IMG_SPICE_MIX =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Khmeli%20suneli%20(Georgian%20spice%20mix)%20of%20Leis%20brand.jpg?width=800";
+const IMG_LIQUID_DETERGENT =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Liquid%20detergent.JPG?width=800";
+const IMG_CLEANING_PRODUCTS =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Bottles%20glor.jpg?width=800";
+const IMG_RAW_CHICKEN =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/CHICKEN%20BREAST.jpg?width=800";
+const IMG_WOODEN_DINING_CHAIR =
+  "https://commons.wikimedia.org/wiki/Special:FilePath/Wooden%20Dining%20Chair.jpg?width=800";
+
 const KEYWORD_MAP: Record<string, string> = {
   // ═══════════════════════════════════════════════════════════════
   //  MEATS & POULTRY
@@ -286,19 +324,37 @@ const KEYWORD_MAP: Record<string, string> = {
   steak:      "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80",
   beef:      "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80",
   meat:      "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80",
+  // `bouillon_cube` added 2026-11-08: "Knorr Chicken Bouillon Cubes" matched
+  // the `chicken` keyword and showed a chicken STEW -- a prepared dish, not
+  // stock cubes. It now resolves to a verified bouillon-cube photo.
+  bouillon_cube: IMG_BOUILLON_CUBE,
+  // `chicken_breast` added 2026-11-08: "Halal Chicken Breast 1kg" matched the
+  // `chicken` keyword and showed a cooked chicken STEW -- a prepared dish, not
+  // a raw breast. It now resolves to a verified raw chicken-breast photo.
+  chicken_breast: IMG_RAW_CHICKEN,
   chicken:      "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80",
 
   // ═══════════════════════════════════════════════════════════════
   //  SEAFOOD
   // ═══════════════════════════════════════════════════════════════
+  // `smoked_salmon` added 2026-11-08: "Smoked Salmon Portion" matched the
+  // `salmon` keyword and showed a RAW salmon fillet -- a different cure.
+  smoked_salmon: IMG_SMOKED_SALMON,
   salmon:      "https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?w=600&q=80",
   // `tuna_steak` added 2026-11-08: "Tuna Steak Sashimi Grade" matched the
   // `steak` keyword (beef steak photo) -- a different species. It now resolves
   // to a verified tuna steak photo.
   tuna_steak:  IMG_TUNA_STEAK,
+  // `canned_tuna` added 2026-11-08: "Canned Tuna in Oil 1.88kg" matched the
+  // `tuna` keyword and showed a tuna SALAD bowl -- a prepared dish, not a
+  // can of tuna. It now resolves to a verified tin of tuna in olive oil.
+  canned_tuna: IMG_CANNED_TUNA,
   tuna:      "https://commons.wikimedia.org/wiki/Special:FilePath/Tuna%20Salad%20with%20sweet%20corn.jpg?width=800",
-  shrimp:      "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600&q=80",
-  prawn:      "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600&q=80",
+  // `shrimp`/`prawn` replaced 2026-11-08: the former photo was COOKED shrimp
+  // in a bowl; the only catalog product is a RAW shrimp ("Royal Red Shrimp"),
+  // so the mapping now shows raw frozen shrimp.
+  shrimp:      IMG_RAW_SHRIMP,
+  prawn:      IMG_RAW_SHRIMP,
   fish:      "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80",
   seafood:      "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80",
   sardine:      "https://commons.wikimedia.org/wiki/Special:FilePath/Pacific%20sardine002.jpg?width=800",
@@ -309,6 +365,10 @@ const KEYWORD_MAP: Record<string, string> = {
   //  PRODUCE & VEGETABLES
   // ═══════════════════════════════════════════════════════════════
   cucumber:      "https://commons.wikimedia.org/wiki/Special:FilePath/Sliced%20Cucumber.jpg?width=800",
+  // `canned_tomato` added 2026-11-08: "Canned Tomatoes" matched the `tomato`
+  // keyword and showed FRESH tomatoes on the vine -- a different form. It now
+  // resolves to a verified photo of canned tomato products.
+  canned_tomato: IMG_CANNED_TOMATOES,
   tomato:      "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=600&q=80",
   onion:      "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=600&q=80",
   potato:      "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600&q=80",
@@ -342,6 +402,10 @@ const KEYWORD_MAP: Record<string, string> = {
   corn:      IMG_SUNFLOWER_OIL,
   oil:      "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80",
   olive:      "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80",
+  // `spice_mix` added 2026-11-08: "Spice Mix Shawarma 5kg" matched the `spice`
+  // keyword and showed LOOSE spices, not a packaged mix. It now resolves to a
+  // verified photo of a packaged spice mix.
+  spice_mix:   IMG_SPICE_MIX,
   spice:      "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=600&q=80",
   salt:      "https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=600&q=80",
   almond:      "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=600&q=80",
@@ -353,6 +417,10 @@ const KEYWORD_MAP: Record<string, string> = {
   //  BEVERAGES
   // ═══════════════════════════════════════════════════════════════
   juice:      "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=80",
+  // `mineral_water` added 2026-11-08: "Mineral Water 1.5L (Case of 12)" matched
+  // the `water` keyword and showed a drinking GLASS being poured -- not a case
+  // of bottled water. It now resolves to a verified bottled-water photo.
+  mineral_water: IMG_MINERAL_WATER,
   water:      "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600&q=80",
   soda:      "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&q=80",
   soft:      "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&q=80",
@@ -367,6 +435,12 @@ const KEYWORD_MAP: Record<string, string> = {
   spirit:      "https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=600&q=80",
   whiskey:      "https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=600&q=80",
   vodka:      "https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=600&q=80",
+  // `tea_bag`/`tea_cup` added 2026-11-08: "Tea Bags (1000 pcs)" and
+  // "Porcelain tea cups" both matched the `tea` keyword, which showed an
+  // ICED-TEA DRINK -- neither tea bags nor cups. They now resolve to a verified
+  // tea-bag photo and a verified porcelain tea-cup photo respectively.
+  tea_bag:    IMG_TEA_BAG,
+  tea_cup:    IMG_TEA_CUP,
   tea:      "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",
   cocktail:      "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80",
   grapes:      "https://images.unsplash.com/photo-1596363505729-4190a9506133?w=600&q=80",
@@ -390,11 +464,17 @@ const KEYWORD_MAP: Record<string, string> = {
   // ═══════════════════════════════════════════════════════════════
   //  HOUSEKEEPING & CLEANING
   // ═══════════════════════════════════════════════════════════════
-  clean:        "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80",
-  cleaner:      "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80",
+  // `clean`/`cleaner` replaced 2026-11-08: the shared photo was bleach +
+  // disinfectant + hand-sanitizer bottles, which is the wrong product for
+  // "All-Purpose/Floor/Glass/Toilet Cleaner". They now resolve to a verified
+  // photo of general-purpose cleaning product bottles. `bleach`/
+  // `disinfectant`/`sanitizer` keep the bleach photo (correct for those).
+  clean:        IMG_CLEANING_PRODUCTS,
+  cleaner:      IMG_CLEANING_PRODUCTS,
   disinfectant: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80",
   sanitizer:    "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80",
-  detergent:    "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80",
+  // `detergent` replaced 2026-11-08: "Laundry Detergent" showed bleach bottles.
+  detergent:    IMG_LIQUID_DETERGENT,
   bleach:       "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80",
   glove:        IMG_CLEANING_GLOVE,
   // `mop` added 2026-11-07: "Commercial mop head and handle" fell through to the
@@ -408,6 +488,11 @@ const KEYWORD_MAP: Record<string, string> = {
   // ═══════════════════════════════════════════════════════════════
   //  LINENS & TEXTILES
   // ═══════════════════════════════════════════════════════════════
+  // `pillow_case` added 2026-11-08: "Pillow Case Pair 400TC" /
+  // "Pillow Case (50x70cm)" matched the `pillow` keyword and showed a
+  // decorative throw pillow -- not a pillow CASE. They now resolve to a
+  // verified photo of white pillowcases on a hotel bed.
+  pillow_case:  IMG_PILLOW_CASE,
   pillow:      "https://images.unsplash.com/photo-1629949009765-40fc74c9ec21?w=600&q=80",
   cushion:      "https://images.unsplash.com/photo-1629949009765-40fc74c9ec21?w=600&q=80",
   sheet:      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80",
@@ -559,6 +644,11 @@ const KEYWORD_MAP: Record<string, string> = {
   // matched the `roll` keyword and showed a photo of bread loaves. A kitchen
   // roll is a paper-towel roll, not bread.
   kitchen_roll: IMG_PAPER_TOWEL,
+  // `dining_chair` added 2026-11-08: "Dining Chair Wood" matched the generic
+  // `chair` keyword and showed a white plastic armchair -- the wrong material
+  // and type. It now resolves to a verified wooden dining-chair photo. It MUST
+  // stay above `chair` so the specific keyword wins.
+  dining_chair: IMG_WOODEN_DINING_CHAIR,
   chair:      "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=600&q=80",
   desk:       "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=600&q=80",
 
@@ -821,7 +911,7 @@ const KEYWORD_GUARDS: Record<string, RegExp> = {
   // battery: battery vs car/vehicle battery
   battery: stems("car", "vehicle", "auto", "truck", "boat", "motorcycle", "marine"),
   // towel: towel vs towel rail/warmer/paper towel
-  towel: stems("rail", "warmer", "holder", "rack", "hook", "paper", "dispenser", "toilet"),
+  towel: stems("rail", "warmer", "holder", "rack", "hook", "paper", "dispenser", "toilet", "clip", "peg"),
   // shower: shower gel/amenity vs a shower CAP, a shower TOWEL, or a shower
   // SCRUBBER/brush (cleaning tools, not toiletries). "shower towel 140x70"
   // must show towels; "Small Shower Scrubber" must fall through.
