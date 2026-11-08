@@ -118,7 +118,10 @@ describe("KPI sparklines and drill-down", () => {
   });
 
   it("renders a sparkline only when a trend exists for that metric", () => {
-    expect(dashboard).toContain("metric.trend&&trends&&<Sparkline");
+    // The dominant metric renders its trend line only when a real series with
+    // more than one period is available; otherwise an explicit empty note.
+    expect(dashboard).toContain("dominantTrend && dominantTrend.length > 1");
+    expect(dashboard).toContain("No trend recorded yet");
     expect(dashboard).toContain("/api/v2/dashboard/trends");
     expect(sparkline).toContain("<polyline");
   });

@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { auth } from "@clerk/nextjs/server";
 import { getOnboardingActor } from "@/lib/v2-auth";
 import { safeReturnPath } from "@/lib/auth/return-path";
 
@@ -19,7 +20,14 @@ type ContinuePageProps = {
  */
 export default async function AuthContinue({ searchParams }: ContinuePageProps) {
   const user = await getOnboardingActor();
-  if (!user) redirect("/login");
+  if (!user) {
+    // A Clerk session that resolves to no organization record must not be sent
+    // back to /login: the user already signed in, so that reads as a broken
+    // login and leaves them with no way forward. Distinguish "not signed in"
+    // from "signed in but not provisioned" and land on an explicit state page.
+    const { userId } = await auth();
+    redirect(userId ? "/auth/unlinked" : "/login");
+  }
 
   if (user.status === "PENDING_VERIFICATION") redirect("/onboarding");
 

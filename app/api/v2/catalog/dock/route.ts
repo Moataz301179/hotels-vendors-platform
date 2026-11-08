@@ -95,7 +95,7 @@ export async function GET() {
   }
 
   const items = await prisma.catalogStagingItem.findMany({
-    where: { status: { in: ["STAGED", "PENDING_REVIEW"] } },
+    where: { tenantId: actor.tenantId, status: { in: ["STAGED", "PENDING_REVIEW"] } },
     orderBy: { sourceObservedAt: "desc" },
     take: 200,
   });

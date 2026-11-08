@@ -21,7 +21,9 @@
 import { prisma } from "@/lib/prisma";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { normalizeItemKey } from "@/lib/catalog/raw-dock";
-import { getMaskedSupplier, buyerSafeFields } from "@/lib/catalog/buyer-safe-catalog";
+import { createHash } from "node:crypto";
+import type { Prisma } from "@prisma/client";
+import { directorySearchText, normalizeDirectoryText } from "@/lib/directory/catalog-normalization";
 
 export type StagingVerdict = "PROMOTED" | "NEEDS_REVIEW" | "REJECTED";
 
@@ -30,7 +32,7 @@ export interface StagingOutcome {
   itemName: string;
   verdict: StagingVerdict;
   reason: string;
-  productId?: string;
+  directoryCandidateId?: string;
 }
 
 export interface StagingRunResult {
@@ -58,9 +60,9 @@ export function similarity(a: string, b: string): number {
 }
 
 /** Find the closest existing catalog product for a staged item. */
-async function bestCatalogMatch(itemName: string): Promise<{ id: string; name: string; score: number } | null> {
+async function bestCatalogMatch(tenantId: string, itemName: string): Promise<{ id: string; name: string; score: number } | null> {
   const products = await prisma.product.findMany({
-    where: { deletedAt: null },
+    where: { tenantId, deletedAt: null },
     select: { id: true, name: true },
     take: 2000,
   });
@@ -87,7 +89,7 @@ export async function runStagingAgent(params: {
   const limit = Math.min(params.limit ?? 50, 200);
 
   const items = await prisma.catalogStagingItem.findMany({
-    where: { status: "STAGED" },
+    where: { tenantId, status: "STAGED" },
     orderBy: { sourceObservedAt: "desc" },
     take: limit,
   });
@@ -101,25 +103,29 @@ export async function runStagingAgent(params: {
   };
 
   for (const item of items) {
-    const match = await bestCatalogMatch(item.itemName);
-    const batch = await prisma.catalogImportBatch.findUnique({
-      where: { id: item.importBatchId },
+    const match = await bestCatalogMatch(tenantId, item.itemName);
+    const batch = await prisma.catalogImportBatch.findFirst({
+      where: { id: item.importBatchId, tenantId },
       select: { sourceName: true, attributionSource: true },
     });
     const observed = (item.technicalSpecs ?? {}) as Record<string, unknown>;
 
-    if (match) {
+    if (batch && match) {
+      const taxonomy = await prisma.catalogTaxonomy.findUnique({
+        where: { id: item.categoryId },
+        select: { code: true },
+      });
       // Confident identification: the record matches an existing catalog
       // product. Promote it as a source observation attached to that product.
-      const product = await promoteObservation({
+      const candidateId = await promoteObservation({
         tenantId,
         actorId,
         item,
         batchSourceName: batch?.sourceName ?? "unknown",
         batchAttribution: batch?.attributionSource ?? "unknown",
-        productId: match.id,
         matchName: match.name,
         matchScore: match.score,
+        category: taxonomy?.code ?? "UNCLASSIFIED",
         observed,
       });
       result.promoted++;
@@ -128,7 +134,7 @@ export async function runStagingAgent(params: {
         itemName: item.itemName,
         verdict: "PROMOTED",
         reason: `Matched catalog product "${match.name}" (similarity ${match.score.toFixed(2)}).`,
-        productId: product,
+        directoryCandidateId: candidateId,
       });
       continue;
     }
@@ -188,71 +194,51 @@ export async function runStagingAgent(params: {
 }
 
 /**
- * Attach a confidently identified raw record to an existing catalog product.
- *
- * This never creates a product and never overwrites a supplier-confirmed value.
- * It records the observation against the product so a human can reconcile it.
+ * Convert a confidently identified raw record into an unpublished neutral
+ * directory candidate. It never creates a Product or a fake Supplier. The
+ * existing directory review endpoint is the only path to a public profile.
  */
 async function promoteObservation(params: {
   tenantId: string;
   actorId: string;
-  item: { id: string; itemName: string; imageUrls: string[]; estimatedPriceEgp: unknown; sourceRecordKey: string | null };
+  item: { id: string; itemName: string; imageUrls: string[]; imageRightsStatus: string; estimatedPriceEgp: unknown; sourceRecordKey: string | null };
   batchSourceName: string;
   batchAttribution: string;
-  productId: string;
   matchName: string;
   matchScore: number;
+  category: string;
   observed: Record<string, unknown>;
 }): Promise<string> {
-  const { tenantId, actorId, item, batchSourceName, batchAttribution, productId, matchName, matchScore, observed } = params;
-
-  // Stage a neutral catalog record. The real supplier and price stay in the
-  // dock; the catalog receives an anonymous, price-free listing.
-  const masked = await getMaskedSupplier(tenantId);
-  const safe = buyerSafeFields({
-    itemName: item.itemName,
-    technicalSpecs: observed,
-    imageUrls: item.imageUrls,
+  const { tenantId, actorId, item, batchSourceName, batchAttribution, matchName, matchScore, category, observed } = params;
+  const sourceUrl = typeof observed.sourceUrl === "string" && observed.sourceUrl
+    ? observed.sourceUrl
+    : `urn:hotelsvendors:catalog-dock:${item.id}`;
+  const source = await prisma.directorySource.upsert({
+    where: { sourceUrl },
+    update: { observedAt: new Date(), lastAttemptAt: new Date(), lastSuccessAt: new Date(), refreshStatus: "INGESTED" },
+    create: { sourceUrl, sourceType: "CATALOG_DOCK_RESEARCH", permissionStatus: "PERMISSION_UNKNOWN", observedAt: new Date(), lastAttemptAt: new Date(), lastSuccessAt: new Date(), refreshStatus: "INGESTED" },
+    select: { id: true },
   });
-
-  const staged = await prisma.product.upsert({
-    where: { sku: `HV-CAT-${item.id}` },
-    create: {
-      sku: `HV-CAT-${item.id}`,
-      name: safe.name,
-      description: safe.specs,
-      category: "GUEST_SUPPLIES",
-      specs: safe.specs,
-      images: safe.images,
-      supplierId: masked.id,
-      tenantId,
-      source: "CATALOG_REFERENCE",
-      unitPrice: null,
-      sourceKey: null,
-      // A staged reference is not yet a confirmed offer. It stays inactive
-      // until a human accepts it, so it never reaches a buyer by accident.
-      status: "INACTIVE",
-    },
-    update: {
-      name: safe.name,
-      specs: safe.specs,
-      images: safe.images,
-      supplierId: masked.id,
-      unitPrice: null,
-      sourceKey: null,
-      status: "INACTIVE",
-    },
+  const publicAttributes = Object.fromEntries(Object.entries(observed).filter(([key]) => !["sourceUrl", "sourceHash", "priceOnPage", "currency", "unverified"].includes(key)));
+  const normalizedName = normalizeDirectoryText(item.itemName);
+  const sourceFingerprint = createHash("sha256").update(`${tenantId}|${item.id}|${sourceUrl}`).digest("hex");
+  const publishableImages = item.imageRightsStatus === "PERMITTED" ? item.imageUrls : [];
+  const json = (value: unknown) => JSON.parse(JSON.stringify(value)) as Prisma.InputJsonValue;
+  const candidate = await prisma.directoryCandidate.upsert({
+    where: { sourceFingerprint },
+    update: { name: item.itemName, normalizedName, searchText: directorySearchText({ name: item.itemName, category, searchTerms: [] }), category, attributes: json(publicAttributes), images: json(publishableImages), sourceSnapshot: json({ dockItemId: item.id, batchSourceName, batchAttribution }), reviewStatus: "PENDING_REVIEW", reviewNote: null },
+    create: { sourceId: source.id, sourceRecordKey: item.sourceRecordKey, sourceFingerprint, normalizedName, searchText: directorySearchText({ name: item.itemName, category, searchTerms: [] }), itemType: "PRODUCT", name: item.itemName, category, attributes: json(publicAttributes), images: json(publishableImages), searchTerms: json([]), sourceSnapshot: json({ dockItemId: item.id, batchSourceName, batchAttribution }), reviewStatus: "PENDING_REVIEW" },
     select: { id: true },
   });
 
   await prisma.catalogStagingItem.update({
     where: { id: item.id },
     data: {
-      status: "PUBLISHED_REFERENCE",
+      status: "PENDING_REVIEW",
       reviewNote:
-        `Agent staged this record as neutral catalog product "${safe.name}" ` +
+        `Agent prepared neutral directory candidate "${item.itemName}" ` +
         `(similarity ${matchScore.toFixed(2)}). Supplier identity and price were ` +
-        `withheld; they remain in the dock for authorized reconciliation.`,
+        `withheld; human review and source permission are still required.`,
     },
   });
 
@@ -266,14 +252,13 @@ async function promoteObservation(params: {
     changes: {
       agent: "catalog-staging",
       stagedItem: item.id,
-      matchedProductId: productId,
       matchedProductName: matchName,
       similarity: Number(matchScore.toFixed(4)),
       sourceName: batchSourceName,
       attributionSource: batchAttribution,
-      stagedCatalogProductId: staged.id,
-      // Explicit masking record: the catalog copy carries neither.
-      maskedSupplier: true,
+      directoryCandidateId: candidate.id,
+      // This is a supplier-neutral reference observation, not a disguised offer.
+      supplierIdentityStored: false,
       priceWithheld: true,
       observedFields: Object.keys(observed),
       // Explicit: this is an observation, not a supplier-confirmed offer.
@@ -282,5 +267,5 @@ async function promoteObservation(params: {
     },
   });
 
-  return productId;
+  return candidate.id;
 }

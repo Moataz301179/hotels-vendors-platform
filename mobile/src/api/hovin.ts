@@ -72,8 +72,17 @@ export type CatalogProduct = {
   description: string | null;
   category: string;
   unitOfMeasure: string;
+  packSize?: string | null;
+  /** Absent from the current contract; the UI falls back to "Confirmed". */
+  confirmationStatus?: 'CONFIRMED' | 'RESEARCHED_PREVIEW' | 'UNCONFIRMED';
   requestForQuote: boolean;
   images?: string[] | null;
+};
+
+export type CatalogResponse = {
+  products: CatalogProduct[];
+  categories: string[];
+  accessControlled: boolean;
 };
 
 /** Buyer-safe RFQ view; supplier view adds the matched product. */
@@ -256,6 +265,7 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
     identity: () => request<{ user: MobileIdentity }>('/api/v2/me'),
     marketplace: (query: string) =>
       request<{ products: CatalogProduct[] }>(`/api/v2/marketplace${query ? `?q=${encodeURIComponent(query)}` : ''}`),
+    catalog: () => request<CatalogResponse>('/api/v2/catalog'),
     createRfq: (input: CreateRfqInput, idempotencyKey: string) =>
       request<{ rfq: RfqRecord; idempotent?: boolean }>('/api/v2/rfq', {
         method: 'POST',

@@ -21,7 +21,7 @@ type CatalogueReference = {
   purchaseUnit: string | null;
 };
 
-type DirectoryResponse = { profiles: CatalogueReference[] };
+type ServerCartResponse = { items: Array<CatalogReferenceBasketItem & { reference: CatalogueReference }> };
 type Status = 'loading' | 'ready' | 'submitting' | 'complete' | 'error';
 
 /**
@@ -41,36 +41,36 @@ export function RequirementBasket() {
   function updateItems(next: CatalogReferenceBasketItem[]) {
     setItems(next);
     persistCatalogReferenceBasket(next);
+    void requestJson<ServerCartResponse>('/api/v2/requirement-cart', {
+      method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: next }),
+    }).catch((error: unknown) => setMessage(error instanceof Error ? error.message : 'Unable to synchronize the requirement basket.'));
   }
 
   useEffect(() => {
     let active = true;
     const selectedReference = new URL(window.location.href).searchParams.get('catalogReference')?.trim();
     const storedItems = readCatalogReferenceBasket();
-    const initialItems = selectedReference && !storedItems.some((item) => item.catalogReferenceId === selectedReference)
+    const localItems = selectedReference && !storedItems.some((item) => item.catalogReferenceId === selectedReference)
       ? addCatalogReferenceToBasket(storedItems, selectedReference)
       : storedItems;
-    persistCatalogReferenceBasket(initialItems);
-    setItems(initialItems);
-
-    if (!initialItems.length) {
-      setMessage('Choose reviewed catalogue references before starting a sourcing request.');
-      setStatus('ready');
-      return () => { active = false; };
-    }
-
-    Promise.all(initialItems.map(async (item) => {
-      const response = await requestJson<DirectoryResponse>(`/api/v2/directory?id=${encodeURIComponent(item.catalogReferenceId)}`);
-      return [item.catalogReferenceId, response.profiles[0] ?? null] as const;
-    })).then((resolved) => {
+    requestJson<ServerCartResponse>('/api/v2/requirement-cart').then(async (server) => {
+      const mergedById = new Map<string, CatalogReferenceBasketItem>();
+      for (const entry of [...server.items, ...localItems]) {
+        const existing = mergedById.get(entry.catalogReferenceId);
+        mergedById.set(entry.catalogReferenceId, {
+          catalogReferenceId: entry.catalogReferenceId,
+          quantity: Math.max(existing?.quantity ?? 0, entry.quantity),
+          idempotencyKey: entry.idempotencyKey ?? existing?.idempotencyKey,
+        });
+      }
+      const merged = [...mergedById.values()];
+      const synchronized = await requestJson<ServerCartResponse>('/api/v2/requirement-cart', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: merged }) });
       if (!active) return;
-      const visible = Object.fromEntries(resolved.filter((entry): entry is [string, CatalogueReference] => entry[1] !== null));
-      const unavailable = resolved.filter(([, entry]) => entry === null).map(([id]) => id);
-      const retained = unavailable.length ? removeCatalogReferenceBasketItems(initialItems, unavailable) : initialItems;
-      if (unavailable.length) persistCatalogReferenceBasket(retained);
+      const retained = synchronized.items.map(({ reference: _reference, ...item }) => item);
+      persistCatalogReferenceBasket(retained);
       setItems(retained);
-      setReferences(visible);
-      setMessage(unavailable.length ? `${unavailable.length} unavailable reference${unavailable.length === 1 ? ' was' : 's were'} removed from this basket.` : '');
+      setReferences(Object.fromEntries(synchronized.items.map((item) => [item.catalogReferenceId, item.reference])));
+      setMessage(retained.length ? '' : 'Choose reviewed catalogue references before starting a sourcing request.');
       setStatus('ready');
     }).catch((error: unknown) => {
       if (!active) return;
@@ -108,12 +108,12 @@ export function RequirementBasket() {
         });
         recordedIds.push(item.catalogReferenceId);
       }
-      updateItems(removeCatalogReferenceBasketItems(items, recordedIds));
+      const remaining=removeCatalogReferenceBasketItems(submissionItems, recordedIds);updateItems(remaining);
       setStatus('complete');
       setMessage(`${recordedIds.length} sealed sourcing request${recordedIds.length === 1 ? '' : 's'} created. Commercial matching starts only in the authorised workflow.`);
     } catch (error) {
       if (recordedIds.length) {
-        updateItems(removeCatalogReferenceBasketItems(items, recordedIds));
+        updateItems(removeCatalogReferenceBasketItems(submissionItems, recordedIds));
         setStatus('error');
         setMessage(`${recordedIds.length} request${recordedIds.length === 1 ? '' : 's'} were created. The remaining selections stayed in the basket and were not submitted twice.`);
       } else {

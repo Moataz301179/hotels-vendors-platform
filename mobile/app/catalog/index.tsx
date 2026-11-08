@@ -1,218 +1,128 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { createHovinClient, resolveOrigin, type CatalogProduct } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
-import * as SQLite from 'expo-sqlite';
-import * as Crypto from 'expo-crypto';
-
-import { createHovinClient, resolveOrigin, HovinApiError, type CatalogProduct, type CreateRfqInput } from '../../src/api/hovin';
-import { idempotencyKey } from '../../src/workflow';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme } from '../../src/theme';
-import { Card, Field, Header, PrimaryButton, Screen, SecondaryButton, StateView, StatusPill } from '../../src/components/ui';
-import { initializeDrafts, saveDraft } from '../../src/sync/drafts';
+import { theme, spacing, radius, typography } from '../../src/theme';
+import { Header, OfflineBanner, Screen, StateView } from '../../src/components/ui';
+import { CatalogCard, CategoryChips, SearchBar } from '../../src/components/catalog';
 
-type Mode = 'catalog' | 'unlisted';
+type LoadState = 'loading' | 'ready' | 'error';
 
-/**
- * Hotel requirement/RFQ creation. The catalog is supplier-neutral: the
- * response never exposes supplier identity, price, stock or provenance.
- */
+/** Catalogue — visual, compact, buyer-safe. No supplier identity, no price. */
 export default function CatalogScreen() {
   const router = useRouter();
-  const { isSignedIn, getToken } = useHovinAuth();
-  const [lang] = useState<Language>('en');
-  const rtl = isRTL(lang);
-  const [mode, setMode] = useState<Mode>('catalog');
-  const [query, setQuery] = useState('');
+  const { isLoaded, isSignedIn, getToken } = useHovinAuth();
+  const [lang, setLang] = useState<Language>('en');
+  const [loadState, setLoadState] = useState<LoadState>('loading');
   const [products, setProducts] = useState<CatalogProduct[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [selected, setSelected] = useState<CatalogProduct | null>(null);
-  const [tenantId, setTenantId] = useState<string | null>(null);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<string | null>(null);
+  const [offline, setOffline] = useState(false);
 
-  const [itemName, setItemName] = useState('');
-  const [unitOfMeasure, setUnitOfMeasure] = useState('');
-  const [quantity, setQuantity] = useState('');
-  const [deliveryLocation, setDeliveryLocation] = useState('');
-  const [targetPrice, setTargetPrice] = useState('');
-  const [notes, setNotes] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [draftSaved, setDraftSaved] = useState(false);
-
+  const rtl = isRTL(lang);
   const origin = useMemo(() => resolveOrigin(), []);
-  const api = useMemo(() => (origin.ok ? createHovinClient(() => getToken()) : null), [getToken, origin]);
+  const api = useMemo(() => (origin.ok ? createHovinClient(getToken) : null), [getToken, origin]);
 
-  const loadProducts = useCallback(async () => {
+  const load = useCallback(async () => {
     if (!api) return;
-    setLoading(true);
-    setError(null);
+    setLoadState('loading');
     try {
-      const result = await api.marketplace(query);
-      setProducts(result.products ?? []);
-    } catch (err) {
-      setError(err instanceof HovinApiError ? err.code : 'MARKETPLACE_UNAVAILABLE');
-    } finally {
-      setLoading(false);
+      const response = await api.catalog();
+      setProducts(response.products);
+      setCategories(response.categories);
+      setOffline(false);
+      setLoadState('ready');
+    } catch {
+      setOffline(true);
+      setLoadState('error');
     }
-  }, [api, query]);
+  }, [api]);
 
   useEffect(() => {
-    if (!isSignedIn) return;
-    let cancelled = false;
-    const timer = setTimeout(() => {
-      if (cancelled) return;
-      void loadProducts();
-      void (async () => {
-        try {
-          const ctx = await api?.context();
-          setTenantId(ctx?.user.tenantId ?? null);
-        } catch {
-          setTenantId(null);
-        }
-      })();
-    }, 0);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [api, isSignedIn, loadProducts]);
-
-  function resetForm() {
-    setItemName('');
-    setUnitOfMeasure('');
-    setQuantity('');
-    setDeliveryLocation('');
-    setTargetPrice('');
-    setNotes('');
-    setDraftSaved(false);
-  }
-
-  function buildInput(): CreateRfqInput | { error: string } {
-    const parsedQuantity = Number(quantity);
-    if (!Number.isInteger(parsedQuantity) || parsedQuantity <= 0) return { error: 'QUANTITY_REQUIRED' };
-    if (mode === 'unlisted' && (!itemName.trim() || !unitOfMeasure.trim())) return { error: 'ITEM_AND_UNIT_REQUIRED' };
-    if (mode === 'catalog' && !selected) return { error: 'PRODUCT_REQUIRED' };
-    return {
-      productId: mode === 'catalog' ? selected?.id : undefined,
-      itemName: mode === 'unlisted' ? itemName.trim() : undefined,
-      unitOfMeasure: mode === 'unlisted' ? unitOfMeasure.trim() : undefined,
-      quantity: parsedQuantity,
-      deliveryLocation: deliveryLocation.trim() || undefined,
-      targetPrice: targetPrice ? Number(targetPrice) : undefined,
-      notes: notes.trim() || undefined,
-      responseWindowHours: 24,
-    };
-  }
-
-  async function submit() {
-    if (!api) return;
-    const input = buildInput();
-    if ('error' in input) {
-      setError(input.error);
-      return;
+    if (isSignedIn && isLoaded) {
+      const timer = setTimeout(() => void load(), 0);
+      return () => clearTimeout(timer);
     }
-    const key = idempotencyKey('hovin-rfq', () => Crypto.randomUUID());
-    setSubmitting(true);
-    setError(null);
-    try {
-      await api.createRfq(input, key);
-      resetForm();
-      setSelected(null);
-      router.push('/rfq');
-    } catch (err) {
-      const code = err instanceof HovinApiError ? err.code : 'RFQ_FAILED';
-      // A draft is never presented as sent. It is stored locally with the same
-      // idempotency key so a later retry cannot create a duplicate.
-      if (tenantId) {
-        try {
-          const db = await SQLite.openDatabaseAsync('hovin-receiving.db');
-          await initializeDrafts(db);
-          await saveDraft(db, {
-            id: key,
-            tenantId,
-            kind: 'RFQ',
-            payload: JSON.stringify(input),
-            createdAt: Math.floor(Date.now() / 1000),
-          });
-          setDraftSaved(true);
-        } catch {
-          // Storage failure must not masquerade as a sent RFQ.
-        }
-      }
-      setError(code);
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  }, [isLoaded, isSignedIn, load]);
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return products.filter((product) => {
+      if (category && product.category !== category) return false;
+      if (!needle) return true;
+      return (
+        product.name.toLowerCase().includes(needle) ||
+        product.sku.toLowerCase().includes(needle) ||
+        (product.description ?? '').toLowerCase().includes(needle)
+      );
+    });
+  }, [products, query, category]);
 
   return (
-    <View style={styles.root}>
-      <Header title={t(lang, 'requirements')} subtitle={t(lang, 'newRequirement')} rtl={rtl} onBack={() => router.back()} />
-      <Screen>
-        <View style={styles.modeRow}>
-          <Pressable accessibilityRole="button" onPress={() => setMode('catalog')} style={[styles.modeButton, mode === 'catalog' && styles.modeActive]}>
-            <Text style={[styles.modeLabel, mode === 'catalog' && styles.modeLabelActive]}>{t(lang, 'search')}</Text>
+    <Screen scroll={false}>
+      <Header
+        title={t(lang, 'search')}
+        rtl={rtl}
+        onBack={() => router.back()}
+        right={
+          <Pressable accessibilityRole="button" onPress={() => setLang(lang === 'en' ? 'ar' : 'en')} style={styles.langButton}>
+            <Text style={styles.langText}>{rtl ? 'EN' : 'العربية'}</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => setMode('unlisted')} style={[styles.modeButton, mode === 'unlisted' && styles.modeActive]}>
-            <Text style={[styles.modeLabel, mode === 'unlisted' && styles.modeLabelActive]}>{t(lang, 'newRequirement')}</Text>
-          </Pressable>
+        }
+      />
+
+      <View style={styles.controls}>
+        <SearchBar value={query} onChangeText={setQuery} placeholder={rtl ? 'اسم، SKU، وصف' : 'Name, SKU, description'} rtl={rtl} />
+        <CategoryChips categories={categories} selected={category} onSelect={setCategory} rtl={rtl} />
+      </View>
+
+      {loadState === 'loading' ? (
+        <StateView kind="loading" title={t(lang, 'loading')} rtl={rtl} />
+      ) : loadState === 'error' ? (
+        <View style={styles.stateWrap}>
+          <OfflineBanner label={offline ? t(lang, 'offline') : t(lang, 'error')} />
+          <StateView kind="error" title={t(lang, 'error')} onRetry={() => void load()} rtl={rtl} />
         </View>
-
-        {mode === 'catalog' ? (
-          <>
-            <Field label={t(lang, 'search')} value={query} onChangeText={setQuery} placeholder="SKU, name" rtl={rtl} />
-            <SecondaryButton label={t(lang, 'search')} onPress={() => void loadProducts()} />
-            {loading ? <StateView kind="loading" title={t(lang, 'loading')} rtl={rtl} /> : null}
-            {!loading && products.length === 0 && !error ? <StateView kind="empty" title={t(lang, 'empty')} rtl={rtl} /> : null}
-            {error ? <StateView kind="error" title={t(lang, 'error')} message={error} rtl={rtl} onRetry={() => void loadProducts()} /> : null}
-            {products.map((product) => (
-              <Pressable key={product.id} accessibilityRole="button" onPress={() => setSelected(product)} style={[styles.productCard, selected?.id === product.id && styles.productSelected]}>
-                <View style={styles.productRow}>
-                  <View style={styles.productCopy}>
-                    <Text style={styles.productName}>{product.name}</Text>
-                    <Text style={styles.productMeta}>{product.sku} · {product.category} · {product.unitOfMeasure}</Text>
-                  </View>
-                  <StatusPill label={product.requestForQuote ? t(lang, 'rfq') : '—'} tone="accent" />
-                </View>
-              </Pressable>
-            ))}
-          </>
-        ) : null}
-
-        <Card>
-          <Text style={styles.cardTitle}>{t(lang, 'newRequirement')}</Text>
-          {mode === 'unlisted' ? (
-            <>
-              <Field label={t(lang, 'itemName')} value={itemName} onChangeText={setItemName} rtl={rtl} />
-              <Field label={t(lang, 'unitOfMeasure')} value={unitOfMeasure} onChangeText={setUnitOfMeasure} rtl={rtl} />
-            </>
-          ) : null}
-          <Field label={t(lang, 'quantity')} value={quantity} onChangeText={setQuantity} keyboardType="number-pad" rtl={rtl} />
-          <Field label="Delivery location" value={deliveryLocation} onChangeText={setDeliveryLocation} rtl={rtl} />
-          <Field label="Target price (EGP)" value={targetPrice} onChangeText={setTargetPrice} keyboardType="decimal-pad" rtl={rtl} />
-          <Field label="Notes" value={notes} onChangeText={setNotes} rtl={rtl} />
-          {draftSaved ? <Text style={styles.draftNote}>{t(lang, 'draftNotSent')}</Text> : null}
-          <PrimaryButton label={submitting ? t(lang, 'sending') : t(lang, 'createRfq')} onPress={() => void submit()} loading={submitting} />
-        </Card>
-      </Screen>
-    </View>
+      ) : visible.length === 0 ? (
+        <StateView
+          kind="empty"
+          title={t(lang, 'empty')}
+          message={rtl ? 'لا توجد منتجات مطابقة. عدّل البحث أو الفلاتر.' : 'No matching products. Adjust your search or filters.'}
+          rtl={rtl}
+        />
+      ) : (
+        <ScrollView contentContainerStyle={styles.grid}>
+          {visible.map((product) => (
+            <View key={product.id} style={styles.gridItem}>
+              <CatalogCard
+                product={product}
+                rtl={rtl}
+                onPress={() => router.push(`/catalog/${encodeURIComponent(product.id)}`)}
+              />
+            </View>
+          ))}
+        </ScrollView>
+      )}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: theme.paper },
-  modeRow: { flexDirection: 'row', gap: 8 },
-  modeButton: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 10, borderWidth: 1, borderColor: theme.borderStrong, backgroundColor: theme.card },
-  modeActive: { backgroundColor: theme.accent, borderColor: theme.accent },
-  modeLabel: { color: theme.ink, fontSize: 14 },
-  modeLabelActive: { color: theme.accentInk },
-  productCard: { backgroundColor: theme.card, borderWidth: 1, borderColor: theme.border, borderRadius: 10, padding: 14 },
-  productSelected: { borderColor: theme.accent, borderWidth: 2 },
-  productRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  productCopy: { flex: 1, gap: 4 },
-  productName: { color: theme.ink, fontSize: 15 },
-  productMeta: { color: theme.muted, fontSize: 12 },
-  cardTitle: { color: theme.ink, fontSize: 16 },
-  draftNote: { color: theme.danger, fontSize: 12 },
+  langButton: {
+    minHeight: 36,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.sm,
+    borderWidth: 1,
+    borderColor: theme.onDarkMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  langText: { color: theme.onDark, fontSize: 12 },
+  controls: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, gap: spacing.md },
+  stateWrap: { paddingHorizontal: spacing.lg, gap: spacing.md },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, padding: spacing.lg },
+  gridItem: { flexBasis: '47%', flexGrow: 1 },
 });

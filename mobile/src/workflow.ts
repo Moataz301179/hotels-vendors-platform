@@ -146,3 +146,53 @@ export function notificationRoute(type: string): string {
   if (type === 'INVOICE_ISSUED') return '/orders';
   return '/notifications';
 }
+
+export type NextAction = {
+  route: string;
+  title: Record<'en' | 'ar', string>;
+  hint: Record<'en' | 'ar', string>;
+};
+
+/**
+ * One context-aware next action for the Today dashboard. Derived only from the
+ * server context and real counts; never a client role assumption.
+ */
+export function deriveNextAction(
+  user: MobileContextUser | null,
+  counts: { approvals: number; discrepancies: number; handoffs: number },
+): NextAction | null {
+  if (!user) return null;
+  if (counts.discrepancies > 0) {
+    return {
+      route: '/receiving',
+      title: { en: 'Resolve a discrepancy', ar: 'حلّ اختلافاً' },
+      hint: { en: 'Record the received quantities and the reason.', ar: 'سجّل الكميات المستلمة والسبب.' },
+    };
+  }
+  if (counts.approvals > 0) {
+    return {
+      route: '/orders',
+      title: { en: 'Approve a pending order', ar: 'وافق على طلب معلّق' },
+      hint: { en: 'Review the order within your authority.', ar: 'راجع الطلب ضمن صلاحيتك.' },
+    };
+  }
+  if (counts.handoffs > 0) {
+    return {
+      route: '/receiving',
+      title: { en: 'Receive a delivery', ar: 'استلم تسليمة' },
+      hint: { en: 'Count each line and record discrepancies.', ar: 'احسب كل بند وسجّل الاختلافات.' },
+    };
+  }
+  if (user.permissions.includes('order:create')) {
+    return {
+      route: '/catalog',
+      title: { en: 'Prepare a requirement', ar: 'جهّز متطلباً' },
+      hint: { en: 'Search the catalogue or describe an unlisted need.', ar: 'ابحث في الكتالوج أو صف حاجة غير مدرجة.' },
+    };
+  }
+  return {
+    route: '/tasks',
+    title: { en: 'Review your tasks', ar: 'راجع مهامك' },
+    hint: { en: 'Open the task list for your role.', ar: 'افتح قائمة المهام لدورك.' },
+  };
+}

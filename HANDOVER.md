@@ -534,3 +534,34 @@ Role-specific groups, each describing the actor's real authority:
 3. **No `FIRECRAWL_API_KEY`** — the ingestion pipeline is built and tested but cannot crawl real supplier pages.
 4. **MeDo is a stub** (`enabled:false`); the npm package contains no frontend export.
 5. `P0-REDESIGN` remains open; public release gate is **NO-GO**.
+
+## Task-first public/catalogue candidate — 2026-11-08
+
+- Source revision remains `4c9c7fab11dc2fae7dde8bcb953cc06c6ecace94` on
+  `impl/sync-design-workspace`; this work is uncommitted and was not deployed.
+- Replaced the public header's presentation-oriented destinations with direct
+  operational entry points: Catalogue, Create RFQ, Track procurement,
+  Receiving and How it works. The homepage now leads with catalogue/RFQ work
+  and a compact Catalogue → RFQ → Approval → Receiving control board instead
+  of the large journey carousel and sourcing-card presentation.
+- Added a packaged, source-evidenced set of 36 Egyptian-market researched
+  product previews across Food & Beverage, Housekeeping & Cleaning and Guest
+  Amenities. These records stay outside the database, retain internal source
+  evidence, are labelled `Researched preview · unconfirmed`, and are always
+  non-transactional.
+- The public catalogue and detail view distinguish researched previews from
+  confirmed backend records, expose pack/UOM/specification data, and never
+  substitute previews silently when the connected catalogue fails.
+- RFQ submission retains the server-side eligibility gate and machine-readable
+  `CATALOG_TRANSACTION_BLOCKED` / reason response for preview or unconfirmed
+  products.
+- Verification: `npx tsc --noEmit` passed; focused P0 header and transaction
+  eligibility tests passed (5/5); `git diff --check` passed. A production build
+  passed Prisma generation and entered Next.js optimized compilation, but did
+  not complete within the local verification window and was stopped. Local
+  runtime screenshot verification is blocked in this managed environment by
+  `listen EPERM` on port 3000. The public URL still shows the prior deployment.
+- Exact next action: run the candidate build and desktop/phone browser suite in
+  a host that permits a local listener, review the visuals, then commit and
+  deploy only after owner approval. Preserve the unrelated Oliv/onboarding,
+  Prisma and recovery work already present in the dirty tree.

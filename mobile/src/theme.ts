@@ -1,25 +1,30 @@
 /**
- * HOVIN light execution theme.
+ * HOVIN design tokens — premium hospitality operations surface.
  *
  * Values are extracted from the owner-supplied website reference
  * (hv-merge-desktop-view.png) with Pillow, not guessed:
  *   paper #FDFDFB · surface #F4F3ED · card #FFFFFF · ink #212325
- *   header #312E2F · accent #276AA9 · muted #6B6C6D · border #E5E5E7
+ *   chrome #312E2F · cobalt #276AA9 · muted #6B6C6D · border #E5E5E7
  */
 export const theme = {
   paper: '#FDFDFB',
   surface: '#F4F3ED',
   card: '#FFFFFF',
   ink: '#212325',
-  header: '#312E2F',
+  chrome: '#312E2F',
+  cobalt: '#276AA9',
+  cobaltSoft: '#E8F0F7',
   accent: '#276AA9',
   accentSoft: '#E8F0F7',
   accentInk: '#FFFFFF',
   muted: '#6B6C6D',
+  mutedSoft: '#A9A9A8',
   border: '#E5E5E7',
   borderStrong: '#C9C9C7',
   success: '#2F6B4F',
   successSoft: '#E7F1EB',
+  warning: '#8A6D1F',
+  warningSoft: '#F4ECDA',
   danger: '#A33A34',
   dangerSoft: '#F7E9E8',
   onDark: '#F5F5F4',
@@ -45,6 +50,7 @@ export const radius = {
   sm: 6,
   md: 10,
   lg: 14,
+  xl: 18,
 } as const;
 
 export const typography = {
@@ -54,4 +60,4 @@ export const typography = {
   body: { fontSize: 14, lineHeight: 20 },
   meta: { fontSize: 12, lineHeight: 17 },
   action: { fontSize: 15, lineHeight: 20 },
-};
+} as const;

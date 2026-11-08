@@ -8,12 +8,12 @@ const css = readFileSync(resolve(root, 'components/marketing/public-nav.module.c
 const footer = readFileSync(resolve(root, 'components/marketing/site-footer.tsx'), 'utf8');
 
 describe('public header contract', () => {
-  it('uses the reference header labels and customer-facing partner labels in the footer', () => {
+  it('uses task-first header labels and customer-facing partner labels in the footer', () => {
     expect(nav).toContain('label: "How it works"');
     expect(nav).toContain('label: "Catalogue"');
-    expect(nav).toContain('label: "Market insights"');
-    expect(nav).toContain('label: "E-invoicing"');
-    expect(nav).toContain('label: "Partners"');
+    expect(nav).toContain('label: "Create RFQ"');
+    expect(nav).toContain('label: "Track procurement"');
+    expect(nav).toContain('label: "Receiving"');
     expect(nav).toContain('Sign in');
     expect(nav).toContain('Join the network');
     expect(footer).toContain('For Vendors');

@@ -98,7 +98,7 @@ export async function receiveRawListings(params: {
   // idempotent rather than creating a second dock full of duplicates.
   const sourceChecksum = await computeIntakeChecksum(listings);
   const existingBatch = await prisma.catalogImportBatch.findUnique({
-    where: { sourceChecksum },
+    where: { tenantId_sourceChecksum: { tenantId, sourceChecksum } },
   });
   if (existingBatch) {
     return {
@@ -126,6 +126,7 @@ export async function receiveRawListings(params: {
     const created = await tx.catalogImportBatch.create({
       data: {
         id: randomUUID(),
+        tenantId,
         sourceName,
         attributionSource,
         accessPolicy,
@@ -160,6 +161,7 @@ export async function receiveRawListings(params: {
       await tx.catalogStagingItem.create({
         data: {
           id: randomUUID(),
+          tenantId,
           importBatchId: created.id,
           categoryId: taxonomy.id,
           itemName: name,

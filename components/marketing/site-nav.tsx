@@ -7,11 +7,11 @@ import { Brand } from '@/components/v2/brand';
 import styles from "./public-nav.module.css";
 
 const links = [
-  { href: "/platform", label: "How it works" },
   { href: "/marketplace", label: "Catalogue" },
-  { href: "/solutions", label: "Market insights" },
-  { href: "/eta-connect", label: "E-invoicing" },
-  { href: "/solutions", label: "Partners" },
+  { href: "/login?redirect_url=%2Fworkspace%2Fmarketplace", label: "Create RFQ" },
+  { href: "/login?redirect_url=%2Forders", label: "Track procurement" },
+  { href: "/hovin", label: "Receiving" },
+  { href: "/platform", label: "How it works" },
 ];
 
 export function SiteNav() {

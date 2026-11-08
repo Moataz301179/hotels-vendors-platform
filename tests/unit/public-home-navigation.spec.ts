@@ -58,20 +58,22 @@ afterEach(() => {
   }
 });
 
-describe("Reconciled homepage", () => {
-  it("renders one heading, public anchors and honest sample/volume disclosures", () => {
+describe("Task-first homepage", () => {
+  it("renders one heading, operational actions and honest catalogue disclosures", () => {
     const page = loadComponent("app/(marketing)/page.tsx").default;
     if (!page) throw new Error("Homepage export is absent");
     const html = renderToStaticMarkup(createElement(page));
     expect((html.match(/<h1[ >]/g) || []).length).toBe(1);
     expect(html).toContain("Hotel procurement");
     expect(html).toContain("Egypt");
-    expect(html).toContain('id="market-compass"');
-    expect(html).toContain('id="volume-deals"');
-    expect(html).toContain("not live listings, customer records or guaranteed savings");
-    expect(html).toContain("negotiated group deals are not currently available");
-    expect(html).toContain('href="/login?redirect_url=%2Fintelligence"');
-    expect(html).toContain("View the workspace");
+    expect(html).toContain('href="/marketplace"');
+    expect(html).toContain('href="/login?redirect_url=%2Fworkspace%2Fmarketplace"');
+    expect(html).toContain("Catalogue");
+    expect(html).toContain("RFQ");
+    expect(html).toContain("Approval");
+    expect(html).toContain("Receiving");
+    expect(html).toContain("Researched preview · unconfirmed");
+    expect(html).toContain("Server blocked");
     expect(html).not.toMatch(/94%|24hr|Zero penalty|Guaranteed volume/i);
     expect(html).not.toContain("<main");
   });
@@ -92,13 +94,14 @@ describe("Reconciled homepage", () => {
 });
 
 describe("Public navigation", () => {
-  it("offers native dropdowns and consistent public Compass/volume destinations", () => {
+  it("offers direct operational destinations", () => {
     const container = mount(loadComponent("components/marketing/site-nav.tsx").SiteNav);
     expect(container.querySelector("nav")?.getAttribute("aria-label")).toBe("Main navigation");
-    expect(container.querySelectorAll("details summary")).toHaveLength(2);
-    expect(container.querySelector('a[href="/#market-compass"]')?.textContent).toBe("Market Compass overview");
-    expect(container.querySelector('a[href="/#volume-deals"]')?.textContent).toBe("Purchasing volume");
-    expect(container.querySelector('a[href="/intelligence"]')).toBeNull();
+    expect(container.querySelectorAll("details summary")).toHaveLength(0);
+    expect(container.querySelector('a[href="/marketplace"]')?.textContent).toBe("Catalogue");
+    expect(container.querySelector('a[href="/login?redirect_url=%2Fworkspace%2Fmarketplace"]')?.textContent).toBe("Create RFQ");
+    expect(container.querySelector('a[href="/login?redirect_url=%2Forders"]')?.textContent).toBe("Track procurement");
+    expect(container.querySelector('a[href="/hovin"]')?.textContent).toBe("Receiving");
   });
 
   it("opens mobile links, closes on selection and restores menu focus on Escape", () => {
@@ -110,7 +113,7 @@ describe("Public navigation", () => {
     const panelId = toggle?.getAttribute("aria-controls");
     const panel = panelId ? document.getElementById(panelId) : null;
     expect(panel?.querySelectorAll("a")).toHaveLength(7);
-    click(panel?.querySelector('a[href="/platform"]') ?? null);
+    click(panel?.querySelector('a[href="/marketplace"]') ?? null);
     expect(toggle?.getAttribute("aria-expanded")).toBe("false");
     click(toggle);
     act(() => toggle?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
@@ -118,33 +121,5 @@ describe("Public navigation", () => {
     expect(document.activeElement).toBe(toggle);
   });
 
-  it("Escape closes a desktop dropdown and preserves focus on its summary", () => {
-    const container = mount(loadComponent("components/marketing/site-nav.tsx").SiteNav);
-    const details = container.querySelector<HTMLDetailsElement>("details");
-    const summary = details?.querySelector<HTMLElement>("summary");
-    details?.setAttribute("open", "");
-    summary?.focus();
-    act(() => summary?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
-    expect(details?.hasAttribute("open")).toBe(false);
-    expect(document.activeElement).toBe(summary);
-  });
-
-  it("leaving a dropdown closes it without changing the destination focus", () => {
-    const container = mount(loadComponent("components/marketing/site-nav.tsx").SiteNav);
-    const details = container.querySelector<HTMLDetailsElement>("details");
-    const summary = details?.querySelector<HTMLElement>("summary");
-    const login = container.querySelector<HTMLAnchorElement>('a[href="/login"]');
-    details?.setAttribute("open", "");
-    act(() => summary?.focus());
-    act(() => login?.focus());
-    expect(details?.hasAttribute("open")).toBe(false);
-    expect(document.activeElement).toBe(login);
-  });
-
-  it("renders Arabic destinations through the existing language context", () => {
-    const container = mount(loadComponent("components/marketing/site-nav.tsx", "ar").SiteNav);
-    expect(container.querySelector("nav")?.getAttribute("aria-label")).toBe("التنقل الرئيسي");
-    expect(container.querySelector('a[href="/#market-compass"]')?.textContent).toBe("دليل المشتريات");
-  });
 });
 

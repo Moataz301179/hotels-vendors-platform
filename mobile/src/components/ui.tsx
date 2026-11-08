@@ -202,10 +202,74 @@ export function Card({ children }: { children: React.ReactNode }) {
   return <View style={styles.card}>{children}</View>;
 }
 
+export function OfflineBanner({ label }: { label: string }) {
+  return (
+    <View style={styles.offlineBanner}>
+      <View style={styles.offlineDot} />
+      <Text style={styles.offlineText}>{label}</Text>
+    </View>
+  );
+}
+
+export function MetricTile({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string | number;
+  tone?: 'default' | 'accent' | 'warning' | 'danger';
+}) {
+  const valueStyle =
+    tone === 'accent' ? styles.tileAccent : tone === 'warning' ? styles.tileWarning : tone === 'danger' ? styles.tileDanger : styles.tileValue;
+  return (
+    <View style={styles.tile}>
+      <Text style={valueStyle}>{value}</Text>
+      <Text style={styles.tileLabel}>{label}</Text>
+    </View>
+  );
+}
+
+export function SectionHeading({ title, action }: { title: string; action?: ReactNode }) {
+  return (
+    <View style={styles.sectionHeading}>
+      <Text style={styles.sectionTitle}>{title}</Text>
+      {action}
+    </View>
+  );
+}
+
+export function ActivityRow({
+  title,
+  subtitle,
+  time,
+  unread,
+  rtl,
+}: {
+  title: string;
+  subtitle?: string;
+  time?: string;
+  unread?: boolean;
+  rtl: boolean;
+}) {
+  return (
+    <View style={[styles.activityRow, rtlRow(rtl)]}>
+      <View style={styles.activityCopy}>
+        <Text style={styles.activityTitle}>{title}</Text>
+        {subtitle ? <Text style={styles.activitySubtitle}>{subtitle}</Text> : null}
+      </View>
+      <View style={[styles.activityMeta, rtlRow(rtl)]}>
+        {unread ? <View style={styles.unreadDot} /> : null}
+        {time ? <Text style={styles.activityTime}>{time}</Text> : null}
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: theme.paper },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxl },
-  header: { backgroundColor: theme.header, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
+  header: { backgroundColor: theme.chrome, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
   headerRow: { gap: spacing.sm },
   headerBack: { minWidth: 32, minHeight: 32, alignItems: 'center', justifyContent: 'center' },
   headerBackText: { color: theme.onDark, fontSize: 26, lineHeight: 30 },
@@ -262,4 +326,53 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   card: { backgroundColor: theme.card, borderWidth: 1, borderColor: theme.border, borderRadius: radius.md, padding: spacing.lg, gap: spacing.sm },
+  offlineBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: theme.warningSoft,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  offlineDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: theme.warning },
+  offlineText: { color: theme.warning, fontSize: 12, flex: 1 },
+  tile: {
+    flex: 1,
+    backgroundColor: theme.card,
+    borderWidth: 1,
+    borderColor: theme.border,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    gap: 2,
+    minWidth: 0,
+  },
+  tileValue: { color: theme.ink, fontSize: 22, lineHeight: 28 },
+  tileAccent: { color: theme.cobalt },
+  tileWarning: { color: theme.warning },
+  tileDanger: { color: theme.danger },
+  tileLabel: { color: theme.muted, fontSize: 11, lineHeight: 15 },
+  sectionHeading: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.md,
+    marginTop: spacing.sm,
+  },
+  sectionTitle: { color: theme.ink, fontSize: 16, lineHeight: 22 },
+  activityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.md,
+    paddingVertical: spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.border,
+  },
+  activityCopy: { flex: 1, gap: 2 },
+  activityTitle: { color: theme.ink, fontSize: 14, lineHeight: 19 },
+  activitySubtitle: { color: theme.muted, fontSize: 12, lineHeight: 17 },
+  activityMeta: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  activityTime: { color: theme.muted, fontSize: 11 },
+  unreadDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: theme.cobalt },
 });

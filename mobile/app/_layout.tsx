@@ -2,11 +2,17 @@ import { ClerkProvider } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
 import { SplashScreen, Stack } from 'expo-router';
 import { useEffect } from 'react';
-import { Text, View } from 'react-native';
+import { LogBox, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { setTestSession } from '../src/testAuth';
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+// The Clerk development-keys notice is expected in the staging build. It must
+// not cover the tab bar with the LogBox toast during device verification.
+if (__DEV__) {
+  LogBox.ignoreLogs(['Clerk: Clerk has been loaded with development keys']);
+}
 
 /**
  * DEV ONLY — staging device test hook.
