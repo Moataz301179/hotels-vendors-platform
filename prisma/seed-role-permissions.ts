@@ -33,8 +33,14 @@
 
 import { prisma } from "../lib/prisma";
 
-/** Least-privilege baseline. Additive only. Uses existing permission codes. */
-const GRANTS: Record<string, readonly string[]> = {
+/**
+ * Least-privilege baseline. Additive only. Uses existing permission codes.
+ *
+ * Exported so the invariant can be asserted in tests: no role in this map may
+ * ever be granted a code outside its declared list, and every code here must
+ * already exist in the Permission catalog.
+ */
+export const GRANTS: Record<string, readonly string[]> = {
   // Assigned shipments, delivery updates, and the order detail needed to act.
   SHIPPING_USER: [
     "shipping:read",
@@ -78,6 +84,107 @@ const GRANTS: Record<string, readonly string[]> = {
     "invoice:submit",
     "invoice:submit_eta",
   ],
+
+  // Tenant owner: full operational control within their own tenant.
+  // Platform-level powers (admin:manage_platform, admin:override_authority)
+  // are deliberately withheld — those belong to "Platform Admin".
+  Owner: [
+    "order:read",
+    "order:create",
+    "order:approve",
+    "order:reject",
+    "order:confirm",
+    "order:update",
+    "product:read",
+    "product:create",
+    "product:update",
+    "product:delete",
+    "user:read",
+    "user:create",
+    "user:update",
+    "invoice:read",
+    "invoice:create",
+    "invoice:submit",
+    "invoice:submit_eta",
+    "invoice:factor",
+    "audit:read",
+    "report:read",
+    "disputes:read",
+    "disputes:create",
+    "disputes:resolve",
+    "shipping:read",
+    "shipping:capture_proof",
+    "quote:submit",
+    "supplier:read",
+    "supplier:create",
+    "supplier:update",
+    "factoring:inquire",
+    "crm:read",
+    "crm:write",
+    "compliance:kyc:read",
+    "compliance:kyc:submit",
+    "fintech:read",
+  ],
+};
+
+/**
+ * "Owner" is a generic per-tenant role spanning hotel, supplier, factoring and
+ * carrier tenants. A single blanket baseline would over-grant — a hotel owner
+ * must never receive `supplier:create`. Owners therefore receive a common
+ * organizational core plus only the powers belonging to their own platform
+ * role. Platform-level powers are withheld from every owner flavour.
+ */
+const OWNER_CORE: readonly string[] = [
+  "admin:read",
+  "audit:read",
+  "report:read",
+  "user:read",
+  "user:create",
+  "user:update",
+  "order:read",
+];
+
+const OWNER_SCOPED: Record<string, readonly string[]> = {
+  HOTEL: [
+    "order:create",
+    "order:approve",
+    "order:confirm",
+    "order:update",
+    "order:cancel",
+    "order:reject",
+    "supplier:read",
+    "product:read",
+    "invoice:read",
+  ],
+  SUPPLIER: [
+    "product:read",
+    "product:create",
+    "product:update",
+    "product:delete",
+    "quote:submit",
+    "order:update",
+    "order:confirm",
+    "invoice:read",
+    "invoice:create",
+    "invoice:submit",
+    "invoice:submit_eta",
+    "supplier:read",
+    "supplier:update",
+  ],
+  FACTORING: [
+    "factoring:inquire",
+    "factoring:approve_credit",
+    "factoring:fund",
+    "invoice:read",
+    "invoice:factor",
+  ],
+  SHIPPING: [
+    "shipping:read",
+    "shipping:capture_proof",
+    "shipping:create_trip",
+    "order:update",
+  ],
+  ADMIN: ["order:approve"],
 };
 
 interface PlannedGrant {
@@ -92,7 +199,8 @@ async function main(): Promise<void> {
   const apply = process.argv.includes("--apply");
   const allRoles = process.argv.includes("--all-roles");
 
-  const codes = [...new Set(Object.values(GRANTS).flat())];
+  const ownerCodes = [...new Set([...OWNER_CORE, ...Object.values(OWNER_SCOPED).flat()])];
+  const codes = [...new Set([...Object.values(GRANTS).flat(), ...ownerCodes])];
 
   const permissions = await prisma.permission.findMany({
     where: { code: { in: codes } },
@@ -106,7 +214,7 @@ async function main(): Promise<void> {
   }
 
   const roles = await prisma.role.findMany({
-    where: { name: { in: Object.keys(GRANTS) } },
+    where: { name: { in: [...Object.keys(GRANTS), "Owner"] } },
     select: { id: true, name: true, tenantId: true, deletedAt: true },
   });
 
@@ -119,6 +227,26 @@ async function main(): Promise<void> {
   });
   const countByRoleId = new Map(grantCounts.map((row) => [row.roleId, row._count.roleId]));
 
+  // Which platform roles actually sit on each role row, so an Owner grant
+  // stays inside the owner's own organizational scope.
+  const roleScopes = await prisma.user.groupBy({
+    by: ["roleId", "platformRole"],
+    where: { deletedAt: null, roleId: { in: liveRoles.map((role) => role.id) } },
+  });
+  const scopesByRoleId = new Map<string, Set<string>>();
+  for (const row of roleScopes) {
+    if (!row.roleId) continue;
+    const scopes = scopesByRoleId.get(row.roleId) ?? new Set<string>();
+    scopes.add(String(row.platformRole));
+    scopesByRoleId.set(row.roleId, scopes);
+  }
+
+  const grantCodesFor = (role: { id: string; name: string }): readonly string[] => {
+    if (role.name !== "Owner") return GRANTS[role.name] ?? [];
+    const scopes = [...(scopesByRoleId.get(role.id) ?? new Set<string>())];
+    return [...new Set([...OWNER_CORE, ...scopes.flatMap((scope) => OWNER_SCOPED[scope] ?? [])])];
+  };
+
   const targetIds = new Set(
     (allRoles ? liveRoles : liveRoles.filter((role) => (countByRoleId.get(role.id) ?? 0) === 0)).map(
       (role) => role.id,
@@ -129,7 +257,7 @@ async function main(): Promise<void> {
 
   const plan: PlannedGrant[] = [];
   for (const role of targets) {
-    for (const code of GRANTS[role.name] ?? []) {
+    for (const code of grantCodesFor(role)) {
       const permissionId = permissionIdByCode.get(code);
       if (!permissionId) continue;
       plan.push({
