@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { createHovinClient, resolveOrigin, type MobileContextUser } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Card, Header, OfflineBanner, Screen, StateView, TaskCard } from '../../src/components/ui';
 import { deriveTasks } from '../../src/workflow';
 
@@ -91,7 +91,7 @@ export default function TasksScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   lang: { color: theme.onDark, fontSize: 12, minHeight: 36, paddingHorizontal: spacing.md },
   sectionLabel: { ...typography.eyebrow, color: theme.muted, marginTop: spacing.sm },
-});
+})));

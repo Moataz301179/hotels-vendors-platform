@@ -1,7 +1,7 @@
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View, type ViewStyle } from 'react-native';
 import type { ReactNode } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { theme, radius, spacing, typography } from '../theme';
+import { theme, radius, spacing, typography, themedStyles } from '../theme';
 
 export function rtlRow(rtl: boolean): ViewStyle {
   return { flexDirection: rtl ? 'row-reverse' : 'row' };
@@ -266,7 +266,7 @@ export function ActivityRow({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   screen: { flex: 1, backgroundColor: theme.paper },
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xxl },
   header: { backgroundColor: theme.chrome, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
@@ -375,4 +375,4 @@ const styles = StyleSheet.create({
   activityMeta: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   activityTime: { color: theme.muted, fontSize: 11 },
   unreadDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: theme.cobalt },
-});
+})));

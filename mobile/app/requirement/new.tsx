@@ -1,12 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import * as SQLite from 'expo-sqlite';
 import * as Crypto from 'expo-crypto';
 import { createHovinClient, resolveOrigin, HovinApiError, type CatalogProduct, type CreateRfqInput } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Card, Field, Header, PrimaryButton, Screen, SecondaryButton, StateView, StatusPill } from '../../src/components/ui';
 import { Stepper, QuantityStepper } from '../../src/components/stepper';
 import { idempotencyKey } from '../../src/workflow';
@@ -301,7 +301,7 @@ function ReviewRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -348,4 +348,4 @@ const styles = StyleSheet.create({
   errorBox: { backgroundColor: theme.dangerSoft, borderRadius: radius.sm, padding: spacing.md },
   errorText: { color: theme.danger, fontSize: typography.meta.fontSize },
   navRow: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.sm },
-});
+})));

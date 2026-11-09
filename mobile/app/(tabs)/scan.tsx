@@ -5,7 +5,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { createHovinClient, resolveOrigin } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
 import { isRTL, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Card, Header, Screen, StateView } from '../../src/components/ui';
 
 type LoadState = 'loading' | 'ready' | 'error';
@@ -112,7 +112,7 @@ export default function ScanScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -165,4 +165,4 @@ const styles = StyleSheet.create({
   resolveText: { color: theme.accentInk, fontSize: typography.action.fontSize },
   disabled: { opacity: 0.5 },
   errorText: { color: theme.danger, fontSize: typography.meta.fontSize, marginTop: spacing.sm },
-});
+})));

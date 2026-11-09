@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { createHovinClient, resolveOrigin, type CatalogProduct } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Header, OfflineBanner, Screen, StateView } from '../../src/components/ui';
 import { CatalogCard, CategoryChips, SearchBar } from '../../src/components/catalog';
 
@@ -110,7 +110,7 @@ export default function CatalogScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -125,4 +125,4 @@ const styles = StyleSheet.create({
   stateWrap: { paddingHorizontal: spacing.lg, gap: spacing.md },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, padding: spacing.lg },
   gridItem: { flexBasis: '47%', flexGrow: 1 },
-});
+})));

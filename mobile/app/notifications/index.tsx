@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useHovinAuth } from '../../src/testAuth';
 
 import { createHovinClient, resolveOrigin, HovinApiError, type NotificationRecord } from '../../src/api/hovin';
 import { notificationRoute } from '../../src/workflow';
 import { isRTL, notificationLabel, t, type Language } from '../../src/i18n';
-import { theme } from '../../src/theme';
+import { theme, themedStyles } from '../../src/theme';
 import { Header, Screen, StateView } from '../../src/components/ui';
 
 /**
@@ -88,7 +88,7 @@ export default function NotificationsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   root: { flex: 1, backgroundColor: theme.paper },
   lang: { minHeight: 44, paddingHorizontal: 12, justifyContent: 'center', borderRadius: 8, borderWidth: 1, borderColor: theme.borderStrong },
   langText: { color: theme.onDark, fontSize: 13 },
@@ -100,4 +100,4 @@ const styles = StyleSheet.create({
   body: { color: theme.muted, fontSize: 13, lineHeight: 18 },
   meta: { color: theme.muted, fontSize: 11, marginTop: 4 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: theme.accent, position: 'absolute', top: 16, right: 16 },
-});
+})));

@@ -1,5 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { theme, radius, spacing, typography } from '../theme';
+import { Pressable, Text, View } from 'react-native';
+import { theme, radius, spacing, typography, themedStyles } from '../theme';
 import { rtlRow } from './ui';
 
 export function Stepper({
@@ -67,7 +67,7 @@ export function QuantityStepper({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   step: { flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 },
   dot: {
@@ -103,4 +103,4 @@ const styles = StyleSheet.create({
   },
   qtyButtonText: { color: theme.ink, fontSize: 20 },
   qtyValue: { minWidth: 48, textAlign: 'center', color: theme.ink, fontSize: 16 },
-});
+})));

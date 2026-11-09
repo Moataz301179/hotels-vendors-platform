@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { createHovinClient, resolveOrigin, type MobileContextUser, type OrderRecord, type ReceivingHandoff } from '../../src/api/hovin';
 import { useHovinAuth, useHovinUser } from '../../src/testAuth';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import {
   ActivityRow,
   Card,
@@ -204,7 +204,7 @@ export default function TodayScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -251,4 +251,4 @@ const styles = StyleSheet.create({
   seeAll: { color: theme.cobalt, fontSize: 13 },
   chevron: { color: theme.cobalt, fontSize: 20 },
   emptyText: { color: theme.muted, fontSize: typography.body.fontSize, textAlign: 'center', paddingVertical: spacing.md },
-});
+})));

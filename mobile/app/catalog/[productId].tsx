@@ -1,10 +1,10 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { createHovinClient, resolveOrigin, type CatalogProduct } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Card, Header, OfflineBanner, Screen, StateView } from '../../src/components/ui';
 
 type LoadState = 'loading' | 'ready' | 'error';
@@ -138,7 +138,7 @@ function Spec({ label, value }: { label: string; value: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -179,4 +179,4 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg,
   },
   ctaText: { color: theme.accentInk, fontSize: typography.action.fontSize },
-});
+})));

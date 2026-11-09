@@ -1,12 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useHovinAuth } from '../../src/testAuth';
 
 import { createHovinClient, resolveOrigin, HovinApiError, type MobileContextUser, type QuoteRecord, type RfqRecord } from '../../src/api/hovin';
 import { canAcceptQuote, formatMoney, quoteTotal, rfqTitle } from '../../src/workflow';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme } from '../../src/theme';
+import { theme, themedStyles } from '../../src/theme';
 import { Card, Field, Header, PrimaryButton, Screen, StateView, StatusPill } from '../../src/components/ui';
 
 /**
@@ -181,7 +181,7 @@ export default function RfqDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   root: { flex: 1, backgroundColor: theme.paper },
   label: { color: theme.muted, fontSize: 11, textTransform: 'uppercase', letterSpacing: 1, marginTop: 8 },
   value: { color: theme.ink, fontSize: 15, marginTop: 2 },
@@ -191,4 +191,4 @@ const styles = StyleSheet.create({
   quoteTotal: { color: theme.accent, fontSize: 20, marginTop: 6 },
   meta: { color: theme.muted, fontSize: 12, marginTop: 2 },
   error: { color: theme.danger, fontSize: 12 },
-});
+})));

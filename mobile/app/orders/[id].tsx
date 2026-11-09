@@ -1,12 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useHovinAuth } from '../../src/testAuth';
 
 import { createHovinClient, resolveOrigin, HovinApiError, type MobileContextUser, type OrderRecord } from '../../src/api/hovin';
 import { formatMoney, nextOrderAction, orderTimeline, statusTone } from '../../src/workflow';
 import { isRTL, statusLabel, t, type Language } from '../../src/i18n';
-import { theme } from '../../src/theme';
+import { theme, themedStyles } from '../../src/theme';
 import { Card, Field, Header, PrimaryButton, Screen, StateView, StatusPill } from '../../src/components/ui';
 
 /**
@@ -147,7 +147,7 @@ export default function OrderDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   root: { flex: 1, backgroundColor: theme.paper },
   statusRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   total: { color: theme.accent, fontSize: 18 },
@@ -164,4 +164,4 @@ const styles = StyleSheet.create({
   itemCopy: { flex: 1 },
   itemName: { color: theme.ink, fontSize: 14 },
   error: { color: theme.danger, fontSize: 12 },
-});
+})));

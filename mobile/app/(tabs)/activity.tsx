@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { createHovinClient, resolveOrigin, type NotificationRecord } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
 import { isRTL, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Card, Header, OfflineBanner, Screen, StateView } from '../../src/components/ui';
 
 type LoadState = 'loading' | 'ready' | 'error';
@@ -82,7 +82,7 @@ export default function ActivityScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -106,4 +106,4 @@ const styles = StyleSheet.create({
   body: { color: theme.muted, fontSize: typography.meta.fontSize },
   time: { color: theme.muted, fontSize: 11 },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: theme.cobalt, marginTop: 5 },
-});
+})));

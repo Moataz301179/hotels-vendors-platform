@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useHovinAuth } from '../../src/testAuth';
 
 import { createHovinClient, resolveOrigin, HovinApiError, type OrderRecord } from '../../src/api/hovin';
 import { formatMoney, statusTone } from '../../src/workflow';
 import { isRTL, statusLabel, t, type Language } from '../../src/i18n';
-import { theme } from '../../src/theme';
+import { theme, themedStyles } from '../../src/theme';
 import { Header, Screen, StateView, StatusPill } from '../../src/components/ui';
 
 /** Orders list — hotel and supplier scopes are decided by the server. */
@@ -75,7 +75,7 @@ export default function OrdersScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   root: { flex: 1, backgroundColor: theme.paper },
   lang: { minHeight: 44, paddingHorizontal: 12, justifyContent: 'center', borderRadius: 8, borderWidth: 1, borderColor: theme.borderStrong },
   langText: { color: theme.onDark, fontSize: 13 },
@@ -85,4 +85,4 @@ const styles = StyleSheet.create({
   meta: { color: theme.muted, fontSize: 12 },
   guarantee: { color: theme.success, fontSize: 12 },
   noGuarantee: { color: theme.danger, fontSize: 12 },
-});
+})));

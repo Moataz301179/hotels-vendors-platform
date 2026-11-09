@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { LogBox, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { setTestSession } from '../src/testAuth';
+import { HovinThemeProvider } from '../src/theme-provider';
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 
@@ -88,14 +89,22 @@ export default function RootLayout() {
   }, []);
 
   if (!publishableKey) {
-    return <SafeAreaProvider><ConfigurationRequired /></SafeAreaProvider>;
+    return (
+      <SafeAreaProvider>
+        <HovinThemeProvider>
+          <ConfigurationRequired />
+        </HovinThemeProvider>
+      </SafeAreaProvider>
+    );
   }
 
   return (
     <SafeAreaProvider>
-      <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
-        <Stack screenOptions={{ headerShown: false }} />
-      </ClerkProvider>
+      <HovinThemeProvider>
+        <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
+          <Stack screenOptions={{ headerShown: false }} />
+        </ClerkProvider>
+      </HovinThemeProvider>
     </SafeAreaProvider>
   );
 }

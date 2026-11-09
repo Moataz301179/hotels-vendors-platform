@@ -1,5 +1,5 @@
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { theme, radius, spacing, typography } from '../theme';
+import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import { theme, radius, spacing, typography, themedStyles } from '../theme';
 import { rtlRow } from './ui';
 import type { CatalogProduct } from '../api/hovin';
 
@@ -112,7 +112,7 @@ export function CatalogCard({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   searchWrap: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -168,4 +168,4 @@ const styles = StyleSheet.create({
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 2 },
   statusDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: theme.success },
   statusText: { color: theme.success, fontSize: 10, letterSpacing: 0.4 },
-});
+})));

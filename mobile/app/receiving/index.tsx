@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { createHovinClient, resolveOrigin, type ReceivingHandoff } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Card, Header, OfflineBanner, Screen, StateView } from '../../src/components/ui';
 
 type LoadState = 'loading' | 'ready' | 'error';
@@ -106,7 +106,7 @@ export default function ReceivingScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -139,4 +139,4 @@ const styles = StyleSheet.create({
   statusPartial: { backgroundColor: theme.warningSoft },
   statusPartialText: { color: theme.warning, fontSize: 11 },
   chevron: { color: theme.cobalt, fontSize: 20 },
-});
+})));

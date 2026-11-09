@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
 import { useClerk } from '@clerk/expo';
 import { useHovinAuth, useHovinUser } from '../../src/testAuth';
 import { isRTL, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Card, Header, Screen } from '../../src/components/ui';
+import { ThemeSwitcher } from '../../src/components/theme-switcher';
 
 /** Profile — identity, property/company, language, sign-out. */
 export default function ProfileScreen() {
@@ -71,6 +72,11 @@ export default function ProfileScreen() {
         <Row label={rtl ? 'الإصدار' : 'Version'} value="1.0.0" />
       </Card>
 
+      <Card>
+        <Text style={styles.rowLabel}>{rtl ? 'السمة' : 'Theme'}</Text>
+        <ThemeSwitcher rtl={rtl} />
+      </Card>
+
       <Pressable accessibilityRole="button" onPress={confirmSignOut} style={styles.signOut}>
         <Text style={styles.signOutText}>{rtl ? 'تسجيل الخروج' : 'Sign out'}</Text>
       </Pressable>
@@ -91,7 +97,7 @@ function Row({ label, value }: { label: string; value: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -138,4 +144,4 @@ const styles = StyleSheet.create({
   link: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: spacing.md },
   linkText: { color: theme.cobalt, fontSize: typography.body.fontSize },
   empty: { color: theme.muted, fontSize: typography.body.fontSize, textAlign: 'center', paddingVertical: spacing.md },
-});
+})));

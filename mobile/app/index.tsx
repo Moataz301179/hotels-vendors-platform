@@ -1,10 +1,10 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
 import { useHostedAuth } from '@clerk/expo/hosted-auth';
 import { useHovinAuth } from '../src/testAuth';
 import { isRTL, t, type Language } from '../src/i18n';
-import { theme, spacing, radius, typography } from '../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../src/theme';
 import { Screen, StateView } from '../src/components/ui';
 
 /**
@@ -68,7 +68,7 @@ export default function Index() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   brandBar: { gap: 4, padding: spacing.xl, backgroundColor: theme.chrome },
   brand: { color: theme.onDark, fontSize: 22, letterSpacing: 2.4 },
   context: { color: theme.onDarkMuted, fontSize: 12 },
@@ -103,4 +103,4 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   langText: { color: theme.ink, fontSize: 13 },
-});
+})));

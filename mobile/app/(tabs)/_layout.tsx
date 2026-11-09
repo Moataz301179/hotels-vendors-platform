@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../src/theme';
+import { useTokens } from '../../src/theme-provider';
 
 const ICONS: Record<string, { active: keyof typeof Ionicons.glyphMap; inactive: keyof typeof Ionicons.glyphMap }> = {
   today: { active: 'calendar', inactive: 'calendar-outline' },
@@ -12,15 +12,16 @@ const ICONS: Record<string, { active: keyof typeof Ionicons.glyphMap; inactive: 
 };
 
 export default function TabsLayout() {
+  const tokens = useTokens();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.cobalt,
-        tabBarInactiveTintColor: theme.muted,
+        tabBarActiveTintColor: tokens.brandPrimary,
+        tabBarInactiveTintColor: tokens.textMuted,
         tabBarStyle: {
-          backgroundColor: theme.card,
-          borderTopColor: theme.border,
+          backgroundColor: tokens.navigationBackground,
+          borderTopColor: tokens.border,
           borderTopWidth: 1,
           height: Platform.select({ ios: 84, default: 60 }),
           paddingBottom: Platform.select({ ios: 28, default: 8 }),

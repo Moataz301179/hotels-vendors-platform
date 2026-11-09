@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import * as SQLite from 'expo-sqlite';
 import * as Crypto from 'expo-crypto';
 import {
@@ -12,7 +12,7 @@ import {
 } from '../../src/api/hovin';
 import { useHovinAuth } from '../../src/testAuth';
 import { isRTL, t, type Language } from '../../src/i18n';
-import { theme, spacing, radius, typography } from '../../src/theme';
+import { theme, spacing, radius, typography, themedStyles } from '../../src/theme';
 import { Card, Header, OfflineBanner, PrimaryButton, Screen, SecondaryButton, StateView } from '../../src/components/ui';
 import { QuantityStepper, Stepper } from '../../src/components/stepper';
 import { idempotencyKey } from '../../src/workflow';
@@ -302,7 +302,7 @@ function ReasonOptions({ value, onChange, rtl }: { value: string; onChange: (val
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles((() => ({
   langButton: {
     minHeight: 36,
     paddingHorizontal: spacing.md,
@@ -356,4 +356,4 @@ const styles = StyleSheet.create({
   confirmBadgeText: { color: theme.success, fontSize: 12 },
   confirmTitle: { color: theme.ink, fontSize: typography.section.fontSize, lineHeight: typography.section.lineHeight },
   confirmMeta: { color: theme.muted, fontSize: typography.meta.fontSize, marginTop: 2 },
-});
+})));
