@@ -43,7 +43,16 @@
           }
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-lockup.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#303234"
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": false,
