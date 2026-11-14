@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "HOVIN",
-    "slug": "hovin-mobile",
+    "slug": "hovin",
     "scheme": "hovin",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -64,7 +64,8 @@
       },
       "config": {
         "usesNonExemptEncryption": false
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.hotelsvendors.hovin",
@@ -88,9 +89,9 @@
         }
       },
       "eas": {
-        "projectId": "bd9d5d11-8eb4-4353-a7be-556cccd131f1"
+        "projectId": "ec9544d2-fb7d-4806-95b3-dae26d8893e9"
       }
     },
-    "owner": "hotelsvendors"
+    "owner": "hotelsvendors.com"
   }
 }
