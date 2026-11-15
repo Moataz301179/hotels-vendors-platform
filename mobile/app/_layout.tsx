@@ -9,8 +9,8 @@ import {
   useFonts as useJakarta,
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { SplashScreen, Stack } from "expo-router";
-import { useEffect, useState, type ReactNode } from "react";
-import { Image, Text, View } from "react-native";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Animated, Easing, Image, Text, View } from "react-native";
 import { LocaleProvider, useLocale } from "../src/i18n";
 import { useReduceMotion } from "../src/motion";
 import { PhoneProvider } from "../src/session/usePhone";
@@ -57,22 +57,70 @@ function AppStack() {
 }
 
 /**
- * Launch lockup supplied in the splash mockups: the approved HOVIN wordmark
- * with the parent signature beneath it, on the brand charcoal field. It holds
- * until Plus Jakarta Sans is ready, so the first painted frame is branded
- * rather than a blank rectangle.
+ * Launch intro: the approved HOVIN wordmark with the parent signature beneath
+ * it, on the brand charcoal field. The logo rises and fades in, the signature
+ * follows, and a fine cobalt trace sweeps under it while the session and fonts
+ * settle. Reduced-motion users get the same lockup, held still.
  */
 function LaunchLockup() {
+  const reduceMotion = useReduceMotion();
+  const logoOpacity = useRef(new Animated.Value(reduceMotion ? 1 : 0)).current;
+  const logoRise = useRef(new Animated.Value(reduceMotion ? 0 : 14)).current;
+  const logoScale = useRef(new Animated.Value(reduceMotion ? 1 : 0.98)).current;
+  const tagOpacity = useRef(new Animated.Value(reduceMotion ? 1 : 0)).current;
+  const sweep = useRef(new Animated.Value(-22)).current;
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const entrance = Animated.parallel([
+      Animated.timing(logoOpacity, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(logoRise, { toValue: 0, duration: 640, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(logoScale, { toValue: 1, duration: 640, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+    ]);
+    entrance.start(({ finished }) => {
+      if (!finished) return;
+      Animated.timing(tagOpacity, { toValue: 1, duration: 420, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
+    });
+    const trace = Animated.loop(
+      Animated.sequence([
+        Animated.timing(sweep, { toValue: 64, duration: 1400, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+        Animated.timing(sweep, { toValue: -22, duration: 0, useNativeDriver: true }),
+      ]),
+    );
+    trace.start();
+    return () => {
+      entrance.stop();
+      trace.stop();
+    };
+  }, [reduceMotion, logoOpacity, logoRise, logoScale, tagOpacity, sweep]);
+
   return (
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.paper, gap: 18 }}>
-      <Image
-        accessibilityLabel="HOVIN"
-        source={require("../assets/hovin-wordmark.png")}
-        style={{ width: 240, height: 89, resizeMode: "contain" }}
-      />
-      <Text style={{ color: colors.muted, fontSize: 11, letterSpacing: 2.8, textTransform: "uppercase" }}>
-        By HOTELSVENDORS
-      </Text>
+      <Animated.View style={{ opacity: logoOpacity, transform: [{ translateY: logoRise }, { scale: logoScale }] }}>
+        <Image
+          accessibilityLabel="HOVIN, by HotelsVendors"
+          source={require("../assets/hovin-wordmark.png")}
+          style={{ width: 240, height: 89, resizeMode: "contain" }}
+        />
+      </Animated.View>
+      <Animated.View style={{ alignItems: "center", gap: 12, opacity: tagOpacity }}>
+        <Text style={{ color: colors.muted, fontSize: 11, letterSpacing: 2.8, textTransform: "uppercase" }}>
+          By HOTELSVENDORS
+        </Text>
+        {reduceMotion ? null : (
+          <View style={{ width: 64, height: 2, borderRadius: 1, overflow: "hidden", backgroundColor: "rgba(255,255,255,0.14)" }}>
+            <Animated.View
+              style={{
+                width: 22,
+                height: 2,
+                borderRadius: 1,
+                backgroundColor: colors.blue,
+                transform: [{ translateX: sweep }],
+              }}
+            />
+          </View>
+        )}
+      </Animated.View>
     </View>
   );
 }
@@ -88,10 +136,10 @@ export default function RootLayout() {
   const [launchHoldDone, setLaunchHoldDone] = useState(false);
 
   useEffect(() => {
-    // Start the hold only once the brand font is ready. Measuring from mount
-    // lets a slow font load consume the window, so the lockup never paints.
+    // Start the hold only once the brand font is ready. Long enough for the
+    // entrance and trace to complete once, then hand over to the app.
     if (!fontsLoaded) return;
-    const timer = setTimeout(() => setLaunchHoldDone(true), 900);
+    const timer = setTimeout(() => setLaunchHoldDone(true), 1500);
     return () => clearTimeout(timer);
   }, [fontsLoaded]);
 
