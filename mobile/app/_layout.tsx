@@ -119,7 +119,7 @@ export default function RootLayout() {
     );
   }
   return (
-    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache} __experimental_disableNativeClientSync>
+    <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
       <PhoneProvider>{tree}</PhoneProvider>
     </ClerkProvider>
   );

@@ -1,5 +1,4 @@
-import { useClerk } from "@clerk/expo";
-import { useSignIn } from "@clerk/expo/legacy";
+import { useSignIn } from "@clerk/expo";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
@@ -12,13 +11,20 @@ type SignInStep = "email" | "code";
 
 function clerkErrorMessage(error: unknown) {
   if (!error || typeof error !== "object") return null;
-  const errors = (error as { errors?: Array<{ longMessage?: string; message?: string }> }).errors;
-  return errors?.[0]?.longMessage ?? errors?.[0]?.message ?? null;
+  const candidate = error as {
+    longMessage?: string;
+    message?: string;
+    errors?: Array<{ longMessage?: string; message?: string }>;
+  };
+  return candidate.longMessage
+    ?? candidate.message
+    ?? candidate.errors?.[0]?.longMessage
+    ?? candidate.errors?.[0]?.message
+    ?? null;
 }
 
 export default function SignIn() {
-  const { setActive } = useClerk();
-  const { isLoaded, signIn } = useSignIn();
+  const { signIn, fetchStatus } = useSignIn();
   const router = useRouter();
   const { t } = useLocale();
   const [step, setStep] = useState<SignInStep>("email");
@@ -38,18 +44,10 @@ export default function SignIn() {
     setBusy(true);
     setError(null);
     try {
-      const created = await signIn.create({ identifier });
-      const emailFactor = created.supportedFirstFactors?.find(
-        (factor) => factor.strategy === "email_code",
-      );
-      if (!emailFactor || !("emailAddressId" in emailFactor)) {
-        setError(t("signin.emailCodeUnavailable"));
-        return;
-      }
-      await created.prepareFirstFactor({
-        strategy: "email_code",
-        emailAddressId: emailFactor.emailAddressId,
+      const { error: sendError } = await signIn.emailCode.sendCode({
+        emailAddress: identifier,
       });
+      if (sendError) throw sendError;
       setCode("");
       setStep("code");
     } catch (caught) {
@@ -64,20 +62,19 @@ export default function SignIn() {
       setError(t("signin.codeRequired"));
       return;
     }
-    if (!signIn || !setActive) return;
+    if (!signIn) return;
 
     setBusy(true);
     setError(null);
     try {
-      const completed = await signIn.attemptFirstFactor({
-        strategy: "email_code",
-        code: code.trim(),
-      });
-      if (completed.status !== "complete" || !completed.createdSessionId) {
+      const { error: verifyError } = await signIn.emailCode.verifyCode({ code: code.trim() });
+      if (verifyError) throw verifyError;
+      if (signIn.status !== "complete") {
         setError(t("signin.failed"));
         return;
       }
-      await setActive({ session: completed.createdSessionId });
+      const { error: finalizeError } = await signIn.finalize();
+      if (finalizeError) throw finalizeError;
       router.replace("/");
     } catch (caught) {
       setError(clerkErrorMessage(caught) ?? t("signin.failed"));
@@ -113,7 +110,7 @@ export default function SignIn() {
                 style={inputStyle}
               />
               <Button
-                disabled={!isLoaded || busy}
+                disabled={!signIn || fetchStatus === "fetching" || busy}
                 label={t("signin.sendCode")}
                 onPress={() => void requestCode()}
                 testID="send-email-code"
@@ -136,7 +133,7 @@ export default function SignIn() {
                 style={inputStyle}
               />
               <Button
-                disabled={!isLoaded || busy}
+                disabled={!signIn || fetchStatus === "fetching" || busy}
                 label={t("signin.verifyCode")}
                 onPress={() => void verifyCode()}
                 testID="verify-email-code"

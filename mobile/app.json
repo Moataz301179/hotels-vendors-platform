@@ -52,10 +52,12 @@
           "resizeMode": "contain",
           "backgroundColor": "#303234"
         }
-      ]
+      ],
+      "@clerk/expo-native-components"
     ],
     "ios": {
       "supportsTablet": false,
+      "deploymentTarget": "17.0",
       "bundleIdentifier": "com.hotelsvendors.hovin",
       "buildNumber": "1",
       "infoPlist": {
