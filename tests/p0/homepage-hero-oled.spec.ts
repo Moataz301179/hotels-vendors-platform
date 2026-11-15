@@ -10,7 +10,7 @@ describe("homepage hero OLED fade", () => {
     expect(page).toContain("heroStyles.oled");
     expect(page).toContain("heroStyles.oledTexture");
     expect(page).toContain("heroStyles.fade");
-    expect(page).toContain("HotelsVendors");
+    expect(page).toContain("HOTELSVENDORS");
     expect(page).toContain("We are the full operating network for hotel procurement.");
     expect(page).not.toContain("One operating record for hotel purchasing");
     expect(page).toContain("See how it works");
@@ -27,15 +27,15 @@ describe("homepage hero OLED fade", () => {
     expect(css).not.toMatch(/#7c3aed|#a855f7|purple/i);
   });
 
-  it("overlays hero type in white on a dark wash — cobalt only on the CTA", () => {
+  it("uses white hero type with light-blue metadata and amber Arabic support", () => {
     expect(css).toMatch(/\.brand\s*\{[^}]*color:\s*#fff/s);
     expect(css).toMatch(/\.copy h1\s*\{[^}]*color:\s*#fff/s);
     expect(css).toMatch(/\.copy h1 em\s*\{[^}]*color:\s*inherit/s);
-    expect(css).toMatch(/\.eyebrow\s*\{[^}]*color:\s*rgba\(255,\s*255,\s*255/s);
+    expect(css).toMatch(/\.eyebrow\s*\{[^}]*color:\s*#9dc3e6/s);
+    expect(css).toMatch(/\.funderOption\s*\{[^}]*color:\s*#d9b85a/s);
     expect(css).toMatch(/\.primary\s*\{[^}]*background:\s*var\(--cobalt-600\)/s);
     expect(css).not.toMatch(/\.copy h1\s*\{[^}]*color:\s*var\(--ink\)/s);
     expect(css).not.toMatch(/\.copy h1 em\s*\{[^}]*color:\s*var\(--cobalt/s);
-    expect(css).not.toMatch(/color:\s*var\(--amber\)/i);
   });
 
   it("keeps a dark charcoal band under bottom-aligned mobile copy", () => {
@@ -47,7 +47,7 @@ describe("homepage hero OLED fade", () => {
   it("offers the Arabic 48-hour funder pathway without claiming HV lends", () => {
     expect(page).toContain('lang="ar"');
     expect(page).toContain('dir="rtl"');
-    expect(page).toContain("خيار للمورّد: الحصول على مستحقاته خلال ٤٨ ساعة عبر ممولي الشبكة");
+    expect(page).toContain("خيار للمورّد: الحصول على مستحقاته خلال ٤٨ ساعة عبر جهات تمويل مستقلة ضمن الشبكة");
     expect(page).toContain("HotelsVendors does not lend");
     expect(page).toContain("/solutions/funders");
     expect(page).not.toMatch(/HotelsVendors disburses/i);

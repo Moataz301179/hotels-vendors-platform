@@ -18,7 +18,8 @@ describe("homepage join marketing", () => {
     expect(page).not.toContain("Custom demand");
     expect(page).toContain("When the catalogue ends, keep the trail intact.");
     expect(page).toContain("Open a sealed requirement");
-    expect(page).toContain("Join the network");
+    expect(page).toContain("Network entry");
+    expect(page).toContain("The commercial trail starts with the role you actually play.");
     expect(page).toContain("Register your hotel");
     expect(page).toContain("Register as a vendor");
     expect(page).toContain("See how HOVIN works");
@@ -38,9 +39,10 @@ describe("homepage join marketing", () => {
     expect(page).toContain("/login?redirect_url=%2Fworkspace%2Fmarketplace");
   });
 
-  it("uses warm paper for the join band — not the rejected charcoal fill", () => {
-    expect(css).toMatch(/\.join\{[^}]*background:var\(--paper-100\)/s);
-    expect(css).toMatch(/\.join h2\{[^}]*color:var\(--ink\)/s);
-    expect(css).not.toMatch(/\.join\{[^}]*background:var\(--charcoal\)/s);
+  it("presents network entry as a premium charcoal operating map", () => {
+    expect(css).toMatch(/\.join\{[^}]*background:#16191c/s);
+    expect(css).toMatch(/\.join h2\{[^}]*color:#fff/s);
+    expect(css).toContain(".joinSignal");
+    expect(css).toMatch(/\.joinPaths\{[^}]*grid-template-columns:repeat\(3/s);
   });
 });
