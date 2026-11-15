@@ -44,8 +44,23 @@ export default function SignIn() {
     setBusy(true);
     setError(null);
     try {
+      if (signIn.id) {
+        const { error: resetError } = await signIn.reset();
+        if (resetError) throw resetError;
+      }
+      const { error: createError } = await signIn.create({ identifier });
+      if (createError) throw createError;
+      const emailCodeFactors = signIn.supportedFirstFactors.filter(
+        (factor): factor is Extract<(typeof signIn.supportedFirstFactors)[number], { strategy: "email_code" }> =>
+          factor.strategy === "email_code" && "emailAddressId" in factor,
+      );
+      const emailFactor = emailCodeFactors.find((factor) => factor.primary) ?? emailCodeFactors[0];
+      if (!emailFactor) {
+        setError(t("signin.emailCodeUnavailable"));
+        return;
+      }
       const { error: sendError } = await signIn.emailCode.sendCode({
-        emailAddress: identifier,
+        emailAddressId: emailFactor.emailAddressId,
       });
       if (sendError) throw sendError;
       setCode("");

@@ -2,46 +2,48 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const page = readFileSync("app/(marketing)/page.tsx", "utf8");
-const css = readFileSync("app/(marketing)/public-home-hero.module.css", "utf8");
+const heroCss = readFileSync("app/(marketing)/public-home-hero.module.css", "utf8");
+const folio = readFileSync("components/marketing/signal-folio.tsx", "utf8");
+const folioCss = readFileSync("components/marketing/signal-folio.module.css", "utf8");
 
-describe("homepage hero OLED fade", () => {
-  it("uses a full-bleed media stage that fades into the title copy", () => {
-    expect(page).toContain("heroStyles.media");
-    expect(page).toContain("heroStyles.oled");
-    expect(page).toContain("heroStyles.oledTexture");
-    expect(page).toContain("heroStyles.fade");
-    expect(page).toContain("HOTELSVENDORS");
-    expect(page).toContain("We are the full operating network for hotel procurement.");
-    expect(page).not.toContain("One operating record for hotel purchasing");
-    expect(page).toContain("See how it works");
-    expect(page).not.toContain("Technology reimagined for hotel procurement");
-    expect(page).not.toContain("Hospitality operating network");
-    expect(page).not.toContain("Authorized hospitality imagery");
-    expect(page).not.toContain("Built for operators");
+describe("homepage Signal Folio stage", () => {
+  it("uses a full-width product stage instead of a copy/photo split", () => {
+    expect(page).toContain("heroStyles.topBand");
+    expect(page).toContain("<SignalFolio />");
+    expect(heroCss).toMatch(/\.hero\s*\{[^}]*background:\s*var\(--chrome-oled\)/s);
+    expect(heroCss).toMatch(/\.topBand\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1\.18fr\) minmax\(390px, \.82fr\)/s);
+    expect(page).not.toContain("heroStyles.imageFrame");
+    expect(page).not.toContain("heroStyles.recordPlate");
   });
 
-  it("keeps the approved cobalt/charcoal palette in the OLED treatment", () => {
-    expect(css).toContain("rgba(48, 50, 52");
-    expect(css).toContain("rgba(91, 146, 254");
-    expect(css).toContain("var(--cobalt-600)");
-    expect(css).not.toMatch(/#7c3aed|#a855f7|purple/i);
+  it("shows the connected evidence path and labels the scenario as illustrative", () => {
+    expect(folio).toContain('id: "demand"');
+    expect(folio).toContain('id: "context"');
+    expect(folio).toContain('id: "signal"');
+    expect(folio).toContain('id: "action"');
+    expect(folio).toContain("Illustrative network scenario");
+    expect(folio).toContain("Evidence ledger");
+    expect(folio).toContain("Human action");
+    expect(folio).toContain("No automatic award");
+    expect(folio).toContain("Awaiting verified supplier feeds");
   });
 
-  it("uses white hero type with light-blue metadata and amber Arabic support", () => {
-    expect(css).toMatch(/\.brand\s*\{[^}]*color:\s*#fff/s);
-    expect(css).toMatch(/\.copy h1\s*\{[^}]*color:\s*#fff/s);
-    expect(css).toMatch(/\.copy h1 em\s*\{[^}]*color:\s*inherit/s);
-    expect(css).toMatch(/\.eyebrow\s*\{[^}]*color:\s*#9dc3e6/s);
-    expect(css).toMatch(/\.funderOption\s*\{[^}]*color:\s*#d9b85a/s);
-    expect(css).toMatch(/\.primary\s*\{[^}]*background:\s*var\(--cobalt-600\)/s);
-    expect(css).not.toMatch(/\.copy h1\s*\{[^}]*color:\s*var\(--ink\)/s);
-    expect(css).not.toMatch(/\.copy h1 em\s*\{[^}]*color:\s*var\(--cobalt/s);
+  it("animates one controlled signal trace with keyboard-accessible stages", () => {
+    expect(folio).toContain('role="tab"');
+    expect(folio).toContain('aria-selected={selected}');
+    expect(folio).toContain("ArrowRight");
+    expect(folioCss).toContain("@keyframes signal-flow");
+    expect(folioCss).toContain("@media (prefers-reduced-motion: reduce)");
   });
 
-  it("keeps a dark charcoal band under bottom-aligned mobile copy", () => {
-    expect(css).toContain("Copy is bottom-aligned below 950px");
-    expect(css).toContain("#303234 100%");
-    expect(css).toContain("align-items: end");
+  it("uses only approved theme tokens and the requested hero hierarchy", () => {
+    expect(heroCss).toContain("var(--chrome-oled)");
+    expect(heroCss).toContain("var(--cobalt-600)");
+    expect(heroCss).toContain("var(--amber-soft)");
+    expect(heroCss).toMatch(/\.copy h1\s*\{[^}]*font-size:\s*clamp\(54px, 7vw, 104px\)/s);
+    expect(heroCss).toMatch(/\.copy h1\s*\{[^}]*line-height:\s*\.92/s);
+    expect(heroCss).not.toMatch(/#d9b85a|#16191c|#22282c|#252b2f|#1c2023/i);
+    expect(folioCss).not.toMatch(/#d9b85a|#16191c|#22282c|#252b2f|#1c2023/i);
   });
 
   it("offers the Arabic 48-hour funder pathway without claiming HV lends", () => {
