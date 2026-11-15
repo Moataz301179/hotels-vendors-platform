@@ -2,47 +2,58 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const page = readFileSync("app/(marketing)/page.tsx", "utf8");
-const css = readFileSync("app/(marketing)/public-home.module.css", "utf8");
+const network = readFileSync("components/marketing/network-entry.tsx", "utf8");
+const css = readFileSync("components/marketing/network-entry.module.css", "utf8");
+const homeCss = readFileSync("app/(marketing)/public-home.module.css", "utf8");
 
-describe("homepage join marketing", () => {
-  it("replaces the rejected directory and operating-network copy", () => {
-    expect(page).not.toContain("Nothing suitable in the directory?");
-    expect(page).not.toContain("Enter the operating network");
-    expect(page).not.toContain("Open a workspace that matches your responsibility.");
-    expect(page).not.toContain("Create hotel workspace");
-    expect(page).not.toContain("Create vendor workspace");
-    expect(page).not.toContain("Receiving operator");
-    expect(page).not.toContain("View HOVIN workflow");
-
-    expect(page).not.toContain("Can&apos;t find the right product yet?");
-    expect(page).not.toContain("Custom demand");
-    expect(page).toContain("When the catalogue ends, keep the trail intact.");
-    expect(page).toContain("Open a sealed requirement");
-    expect(page).toContain("Network entry");
-    expect(page).toContain("The commercial trail starts with the role you actually play.");
-    expect(page).toContain("Register your hotel");
-    expect(page).toContain("Register as a vendor");
-    expect(page).toContain("See how HOVIN works");
-    expect(page).toContain("Vendor identity stays sealed until the authorized stage");
+describe("homepage network entry", () => {
+  it("renders the connected role switchboard instead of three marketing cards", () => {
+    expect(page).toContain("<NetworkEntry />");
+    expect(network).toContain("Your role becomes a live connection into the commercial trail.");
+    expect(network).toContain("Role switchboard");
+    expect(network).toContain("Open entry points / 03");
+    expect(network).toContain('id: "hotel"');
+    expect(network).toContain('id: "supplier"');
+    expect(network).toContain('id: "receiving"');
+    expect(network).not.toContain("joinPath");
   });
 
-  it("presents the sealed-requirement CTA as a ledger strip, not a wash card", () => {
-    expect(css).toMatch(/\.requirement\{[^}]*background:transparent/s);
-    expect(css).toMatch(/\.requirement\{[^}]*border-top:1px solid var\(--line\)/s);
-    expect(css).not.toMatch(/\.requirement\{[^}]*linear-gradient/s);
-  });
-
-  it("keeps hotel and vendor self-serve registration destinations", () => {
-    expect(page).toContain('href: "/hotels/signup"');
-    expect(page).toContain('href: "/suppliers/signup"');
-    expect(page).toContain('href: "/hovin"');
+  it("keeps self-serve destinations and controlled partner language", () => {
+    expect(network).toContain('href: "/hotels/signup"');
+    expect(network).toContain('href: "/suppliers/signup"');
+    expect(network).toContain('href: "/hovin"');
+    expect(network).toContain("Carriers and funders enter through controlled partner onboarding.");
     expect(page).toContain("/login?redirect_url=%2Fworkspace%2Fmarketplace");
   });
 
-  it("presents network entry as a premium charcoal operating map", () => {
-    expect(css).toMatch(/\.join\{[^}]*background:#16191c/s);
-    expect(css).toMatch(/\.join h2\{[^}]*color:#fff/s);
-    expect(css).toContain(".joinSignal");
-    expect(css).toMatch(/\.joinPaths\{[^}]*grid-template-columns:repeat\(3/s);
+  it("uses a connected map, a selected-role console, and real keyboard interaction", () => {
+    expect(network).toContain('role="tablist"');
+    expect(network).toContain('role="tab"');
+    expect(network).toContain("ArrowLeft");
+    expect(network).toContain("ArrowRight");
+    expect(css).toContain(".lanes");
+    expect(css).toContain(".laneHotel");
+    expect(css).toContain(".laneSupplier");
+    expect(css).toContain(".laneReceiving");
+    expect(css).toContain(".console");
+    expect(css).toContain("@keyframes lane-trace");
+  });
+
+  it("keeps the sourcing atlas as editorial rows rather than boxed cards", () => {
+    expect(homeCss).toMatch(/\.categoryGrid\s*\{[^}]*grid-template-columns: repeat\(2/s);
+    const cardRule = homeCss.match(/\.categoryCard\s*\{([^}]*)\}/s)?.[1] ?? "";
+    expect(cardRule).toContain("grid-template-columns");
+    expect(cardRule).toContain("border-top: 1px solid var(--line)");
+    expect(cardRule).not.toContain("border: 1px solid var(--line)");
+    expect(cardRule).not.toContain("background: var(--paper-0)");
+  });
+
+  it("uses only approved charcoal, paper, cobalt, and ice tokens", () => {
+    expect(css).toContain("var(--chrome-oled)");
+    expect(css).toContain("var(--cobalt-600)");
+    expect(css).toContain("var(--paper-100)");
+    expect(css).toContain("var(--ice-300)");
+    expect(css).not.toMatch(/#d9b85a|#16191c|#22282c|#252b2f|#1c2023/i);
+    expect(css).not.toMatch(/linear-gradient/i);
   });
 });

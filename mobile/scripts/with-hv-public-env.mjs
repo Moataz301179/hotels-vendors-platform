@@ -10,6 +10,15 @@ const visualReview = process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW === '1';
 
 let publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 if (!publishableKey) {
+  const localEnvPath = resolve(process.cwd(), '.env');
+  if (existsSync(localEnvPath)) {
+    const localEnv = readFileSync(localEnvPath, 'utf8');
+    const match = localEnv.match(/^EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=(.+)$/m);
+    publishableKey = match?.[1]?.trim().replace(/^['"]|['"]$/g, '');
+  }
+}
+
+if (!publishableKey) {
   const rootEnvPath = resolve(process.cwd(), '..', '.env.local');
   if (existsSync(rootEnvPath)) {
     const rootEnv = readFileSync(rootEnvPath, 'utf8');

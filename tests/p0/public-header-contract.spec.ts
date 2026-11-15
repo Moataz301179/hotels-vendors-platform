@@ -16,9 +16,9 @@ describe('public header contract', () => {
     expect(nav).toContain('label: "Partners"');
     expect(nav).toContain('Sign in');
     expect(nav).toContain('Join the network');
-    expect(footer).toContain('>Vendors</Link>');
-    expect(footer).toContain('>Logistics</Link>');
-    expect(footer).toContain('>Finance</Link>');
+    expect(footer).toContain('["/solutions/suppliers","Vendors"]');
+    expect(footer).toContain('["/solutions/carriers","Logistics"]');
+    expect(footer).toContain('["/solutions/funders","Finance"]');
     expect(footer).toContain('Partner enquiries');
     expect(footer).not.toContain('For Vendors');
     expect(footer).not.toContain('Logistics partners');
