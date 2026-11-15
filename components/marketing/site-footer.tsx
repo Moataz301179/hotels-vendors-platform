@@ -4,8 +4,9 @@ import { Brand } from '@/components/v2/brand';
 const linkClass = "text-[#c9d2d8] hover:text-white transition-colors";
 const headClass = "text-[11px] uppercase tracking-[.12em] text-[#8b979e] mb-3";
 function Social({ kind }: { kind: "facebook" | "instagram" | "linkedin" }) {
-  const label = kind === "facebook" ? "f" : kind === "instagram" ? "◎" : "in";
-  return <span aria-hidden className={kind === "linkedin" ? "text-[13px] font-extrabold tracking-[-.06em]" : "text-sm font-semibold"}>{label}</span>;
+  if (kind === "facebook") return <svg aria-hidden viewBox="0 0 24 24" className="h-[15px] w-[15px] fill-current"><path d="M13.6 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.8v8h3.3Z" /></svg>;
+  if (kind === "instagram") return <svg aria-hidden viewBox="0 0 24 24" className="h-[16px] w-[16px] fill-none stroke-current" strokeWidth="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><circle cx="12" cy="12" r="4" /><circle cx="17.4" cy="6.7" r=".9" fill="currentColor" stroke="none" /></svg>;
+  return <svg aria-hidden viewBox="0 0 24 24" className="h-[15px] w-[15px] fill-current"><path d="M6.4 8.3H3.2V21h3.2V8.3Zm.2-3.9C6.6 3.3 5.8 2.5 4.8 2.5S3 3.3 3 4.4s.8 1.9 1.8 1.9 1.8-.8 1.8-1.9ZM21 13.7c0-3.8-2-5.6-4.8-5.6-2.2 0-3.2 1.2-3.8 2.1V8.3H9.2V21h3.2v-6.3c0-1.7.3-3.3 2.4-3.3 2 0 2.1 1.9 2.1 3.4V21H20v-6.3Z" /></svg>;
 }
 export function SiteFooter() {
   return <footer className="hv-site-footer border-t py-12 px-6 text-white" style={{ borderColor: "rgba(255,255,255,.16)", backgroundColor: "var(--chrome)" }}><div className="max-w-6xl mx-auto">

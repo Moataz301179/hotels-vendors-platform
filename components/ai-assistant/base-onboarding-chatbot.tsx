@@ -167,11 +167,11 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
                 className="w-8 h-8 rounded-full flex items-center justify-center"
                 style={{ backgroundColor: "rgba(47,111,176,0.18)" }}
               >
-                <Icon size={16} style={{ color: `var(${accentVar})` }} />
+                <Icon size={16} color="#FFFFFF" strokeWidth={2.2} />
               </div>
               <div>
                 <p className="text-sm font-bold text-white">{config.title}</p>
-                <p className="text-[10px] text-white/40 flex items-center gap-1">
+                <p className="text-[10px] text-[#EEF1F5]/70 flex items-center gap-1">
                   <span
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ backgroundColor: `var(${accentVar})` }}
@@ -182,7 +182,8 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="p-1.5 rounded-lg hover:bg-white/5 text-white/30 hover:text-white transition-colors"
+              className="p-1.5 rounded-lg border border-transparent hover:bg-[#32C81C]/10 hover:border-[#32C81C] text-[#F3F5F7] transition-colors"
+              style={{ color: "#F3F5F7", borderColor: "#32C81C" }}
               aria-label="Close AI Assistant"
             >
               <X size={16} />
@@ -238,7 +239,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
           <div className="px-4 pb-3 pt-2 shrink-0">
             <div
               className="flex items-center gap-2 rounded-xl px-3 py-2"
-              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
+              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid #36C438" }}
             >
               <input
                 type="text"
@@ -247,19 +248,19 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
                 onKeyDown={(e) => e.key === "Enter" && handleSend()}
                 placeholder="Ask the AI Assistant..."
                 disabled={loading}
-                className="flex-1 bg-transparent text-[13px] text-white placeholder:text-white/20 focus:outline-none"
+                className="flex-1 bg-transparent text-[13px] text-[#EEF1F5] placeholder:text-[#EEF1F5]/45 focus:outline-none"
               />
               <button
                 onClick={() => handleSend()}
                 disabled={loading || !input.trim()}
-                className="p-1.5 rounded-lg transition-colors disabled:opacity-30"
-                style={{ backgroundColor: input.trim() ? `var(${accentVar})` : "transparent" }}
+                className="p-1.5 rounded-lg border transition-colors disabled:opacity-30"
+                style={{ backgroundColor: input.trim() ? "#3CD2D8" : "transparent", borderColor: "#BBCC14", color: "#3CD2D8" }}
                 aria-label="Send message"
               >
-                <Send size={14} className={input.trim() ? "text-white" : "text-white/20"} />
+                <Send size={14} color={input.trim() ? "#1A222B" : "#3CD2D8"} />
               </button>
             </div>
-            <p className="text-[9px] text-white/30 text-center mt-2 pb-0.5">
+            <p className="text-[9px] text-[#EEF1F5]/80 text-center mt-2 pb-0.5">
               Public guidance never accesses organization records.
             </p>
           </div>

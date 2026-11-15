@@ -52,6 +52,13 @@ const joinPaths = [
   },
 ];
 
+const marketSignals = [
+  { commodity: "Rice", unit: "25 kg", status: "Feed verification pending" },
+  { commodity: "Sunflower oil", unit: "1 L", status: "Feed verification pending" },
+  { commodity: "Laundry chemicals", unit: "20 L", status: "Feed verification pending" },
+  { commodity: "Guest amenities", unit: "case", status: "Feed verification pending" },
+];
+
 export default function MarketingPage() {
   return (
     <main className={styles.home}>
@@ -74,14 +81,14 @@ export default function MarketingPage() {
           </div>
           <div className={heroStyles.shell}>
             <div className={heroStyles.copy}>
-              <p className={heroStyles.brand}>HotelsVendors</p>
+              <p className={heroStyles.brand}>HOTELSVENDORS</p>
               <p className={heroStyles.eyebrow}>Egypt · Hospitality procurement software</p>
               <h1>We are the full operating network for hotel procurement.</h1>
               <p className={heroStyles.lead}>
                 Source, approve, deliver and prove what arrived—on a sealed commercial trail your teams can trust.
               </p>
               <p className={heroStyles.funderOption} lang="ar" dir="rtl">
-                خيار للمورّد: الحصول على مستحقاته خلال ٤٨ ساعة عبر ممولي الشبكة
+                خيار للمورّد: الحصول على مستحقاته خلال ٤٨ ساعة عبر جهات تمويل مستقلة ضمن الشبكة
               </p>
               <p className={heroStyles.funderOptionNote}>
                 Vendor option via independent network funders — HotelsVendors does not lend.{" "}
@@ -96,6 +103,24 @@ export default function MarketingPage() {
                 </Link>
               </div>
             </div>
+            <aside className={heroStyles.marketRail} aria-label="Daily hospitality market watch">
+              <div className={heroStyles.marketRailLead}>
+                <span className={heroStyles.marketPulse} aria-hidden="true" />
+                <div>
+                  <strong>Daily market watch</strong>
+                  <span>Verified supplier feeds only</span>
+                </div>
+              </div>
+              <div className={heroStyles.marketSignals}>
+                {marketSignals.map(({ commodity, unit, status }) => (
+                  <div className={heroStyles.marketSignal} key={commodity}>
+                    <span>{commodity}</span>
+                    <strong>{unit}</strong>
+                    <small>{status}</small>
+                  </div>
+                ))}
+              </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -134,10 +159,15 @@ export default function MarketingPage() {
 
       <section className={styles.join} aria-labelledby="join-title">
         <div className={styles.shell}>
-          <div className={styles.joinIntro}>
-            <p className={styles.joinEyebrow}>Join the network</p>
-            <h2 id="join-title">Built for hotels and vendors who need accountable procurement—not another inbox.</h2>
-            <p>Register in minutes. Hotels control purchasing. Vendors serve qualified demand. Receiving teams prove the handoff when delivery evidence is ready.</p>
+          <div className={styles.joinFrame}>
+            <div className={styles.joinIntro}>
+              <p className={styles.joinEyebrow}>Network entry</p>
+              <h2 id="join-title">The commercial trail starts with the role you actually play.</h2>
+              <p>Choose the lane that matches your operation. HOTELSVENDORS keeps demand, fulfilment and the receiving handoff on one accountable record.</p>
+            </div>
+            <div className={styles.joinSignal} aria-hidden="true">
+              <span>01</span><i /><span>02</span><i /><span>03</span>
+            </div>
           </div>
           <div className={styles.joinPaths}>
             {joinPaths.map(({ icon: Icon, eyebrow, title, detail, href, action }) => (
