@@ -1,50 +1,36 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Animated, Easing, View, useWindowDimensions } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Animated, Easing, ScrollView, Text, View } from "react-native";
 import { hotelCommodityBoard, type CommodityQuote } from "../market/commodities";
 import { useLocale } from "../i18n";
 import { useReduceMotion } from "../motion";
-import { chipStyle, colors, radius, space, type as typeScale } from "../theme";
+import { colors, space, type as typeScale } from "../theme";
 import { T } from "./ui";
 
-function Chip({ item, arabic }: { item: CommodityQuote; arabic: boolean }) {
-  const name = arabic ? item.nameAr : item.nameEn;
-  const unit = arabic ? item.unitAr : item.unitEn;
+function Quote({ item }: { item: CommodityQuote }) {
   const up = item.changePct >= 0;
   return (
-    <View
-      style={[
-        chipStyle,
-        {
-          flexDirection: arabic ? "row-reverse" : "row",
-          alignItems: "center",
-          gap: space.sm,
-          marginEnd: space.sm,
-        },
-      ]}
-    >
-      <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: colors.ink }} />
-      <Animated.Text
-        allowFontScaling
-        style={[typeScale.label, { color: colors.ink, writingDirection: arabic ? "rtl" : "ltr" }]}
-      >
-        {name}
-      </Animated.Text>
-      <Animated.Text allowFontScaling style={[typeScale.headline, { color: colors.ink }]}>
+    <View style={{ flexDirection: "row", alignItems: "center", flexShrink: 0, marginEnd: space.lg, gap: 6 }}>
+      <Text allowFontScaling style={[typeScale.label, { color: colors.ink, writingDirection: "rtl" }]}>
+        {item.nameAr}
+      </Text>
+      <Text allowFontScaling style={[typeScale.headline, { color: colors.ink }]}>
         {`${item.price} ${item.currency}`}
-      </Animated.Text>
-      <Animated.Text allowFontScaling style={[typeScale.caption, { color: colors.muted }]}>
-        {`/ ${unit}`}
-      </Animated.Text>
-      <Animated.Text allowFontScaling style={[typeScale.caption, { color: up ? colors.green : colors.danger }]}>
+      </Text>
+      <Text allowFontScaling style={[typeScale.caption, { color: colors.muted }]}>
+        {`/ ${item.unitAr}`}
+      </Text>
+      <Text allowFontScaling style={[typeScale.caption, { color: up ? colors.green : colors.danger }]}>
         {`${up ? "+" : ""}${item.changePct.toFixed(1)}%`}
-      </Animated.Text>
+      </Text>
+      <Text allowFontScaling style={[typeScale.caption, { color: colors.muted, marginStart: space.sm }]}>
+        ·
+      </Text>
     </View>
   );
 }
 
 /**
- * Market-reference strap. Continuous scroll is decorative — disabled under reduce-motion.
- * Prices are shown as static figures (never counting-up animation).
+ * Flat market-reference ticker. The second run is visual only.
  */
 export function CommodityStrap({
   items = hotelCommodityBoard,
@@ -53,64 +39,57 @@ export function CommodityStrap({
 }) {
   const { t, isRtl } = useLocale();
   const reduceMotion = useReduceMotion();
-  // Commodity names and prices stay Arabic; chrome labels follow the UI locale.
-  const arabic = true;
-  const { width } = useWindowDimensions();
   const offset = useRef(new Animated.Value(0)).current;
-  const [trackWidth, setTrackWidth] = useState(0);
-  const loop = useMemo(() => (reduceMotion ? items : [...items, ...items]), [items, reduceMotion]);
+  const [cycleWidth, setCycleWidth] = useState(0);
 
   useEffect(() => {
-    if (reduceMotion || trackWidth <= 0) {
+    if (reduceMotion || cycleWidth <= 0 || items.length === 0) {
       offset.setValue(0);
       return;
     }
     offset.setValue(0);
-    const distance = trackWidth / 2;
     const animation = Animated.loop(
       Animated.timing(offset, {
-        toValue: isRtl ? distance : -distance,
-        duration: Math.max(18000, distance * 18),
+        toValue: -cycleWidth,
+        duration: Math.max(12000, cycleWidth * 12),
         easing: Easing.linear,
         useNativeDriver: true,
       }),
     );
     animation.start();
     return () => animation.stop();
-  }, [offset, trackWidth, isRtl, reduceMotion]);
+  }, [cycleWidth, items.length, offset, reduceMotion]);
+
+  if (items.length === 0) return null;
+
+  const quotes = (duplicate: boolean) => (
+    <View
+      onLayout={duplicate ? undefined : (event) => setCycleWidth(Math.ceil(event.nativeEvent.layout.width))}
+      accessibilityElementsHidden={duplicate}
+      importantForAccessibility={duplicate ? "no-hide-descendants" : "auto"}
+      style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-start", flexShrink: 0 }}
+    >
+      {items.map((item) => <Quote key={item.id} item={item} />)}
+    </View>
+  );
 
   return (
-    <View style={{ gap: space.sm }} testID="commodity-strap">
+    <View style={{ gap: space.xs }} testID="commodity-strap">
       <View style={{ flexDirection: isRtl ? "row-reverse" : "row", justifyContent: "space-between", alignItems: "center" }}>
         <T kind="caption">{t("market.strap")}</T>
         <T kind="caption" tone="muted">{t("market.reference")}</T>
       </View>
-      <View
-        style={{
-          overflow: "hidden",
-          width: "100%",
-          borderRadius: radius.lg,
-          backgroundColor: colors.paperRaised,
-          paddingVertical: 12,
-          borderWidth: 1,
-          borderColor: colors.lineSoft,
-        }}
-      >
-        <Animated.View
-          onLayout={(event) => setTrackWidth(event.nativeEvent.layout.width)}
-          style={{
-            flexDirection: "row",
-            flexWrap: reduceMotion ? "wrap" : "nowrap",
-            transform: reduceMotion ? undefined : [{ translateX: offset }],
-            paddingHorizontal: space.sm,
-            minWidth: reduceMotion ? undefined : width,
-            gap: reduceMotion ? space.sm : 0,
-          }}
-        >
-          {loop.map((item, index) => (
-            <Chip key={`${item.id}-${index}`} item={item} arabic={arabic} />
-          ))}
-        </Animated.View>
+      <View style={{ overflow: "hidden", width: "100%", borderBottomWidth: 1, borderBottomColor: colors.lineSoft, paddingBottom: space.sm }}>
+        {reduceMotion ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ alignItems: "center" }}>
+            {quotes(false)}
+          </ScrollView>
+        ) : (
+          <Animated.View style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-start", transform: [{ translateX: offset }] }}>
+            {quotes(false)}
+            {quotes(true)}
+          </Animated.View>
+        )}
       </View>
     </View>
   );

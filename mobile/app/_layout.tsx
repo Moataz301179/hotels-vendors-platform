@@ -45,6 +45,7 @@ function AppStack() {
       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
       <Stack.Screen name="review" options={{ headerShown: false, animation: "none" }} />
       <Stack.Screen name="catalog" options={{ title: t("catalog.title") }} />
+      <Stack.Screen name="rfqs" options={{ title: t("work.rfqs") }} />
       <Stack.Screen name="quotes" options={{ title: t("quotes.title") }} />
       <Stack.Screen name="orders" options={{ title: t("orders.title") }} />
       <Stack.Screen name="requests" options={{ title: t("work.requests") }} />

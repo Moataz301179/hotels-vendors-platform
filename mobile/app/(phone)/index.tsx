@@ -21,6 +21,7 @@ export default function Today() {
         const href = hrefForTask(task);
         if (href) router.push(href);
       }}
+      onOpenCatalog={() => router.push("/catalog")}
     />
   );
 }

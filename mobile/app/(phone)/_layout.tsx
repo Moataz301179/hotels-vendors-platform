@@ -1,4 +1,5 @@
 import { Redirect, Tabs, useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { useEffect } from "react";
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
@@ -36,10 +37,11 @@ export default function PhoneLayout() {
         sceneStyle: { backgroundColor: colors.paperDeep },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: t("nav.today") }} />
-      <Tabs.Screen name="work" options={{ title: t("nav.work") }} />
-      <Tabs.Screen name="alerts" options={{ title: t("nav.alerts"), href: alerts ? undefined : null }} />
-      <Tabs.Screen name="account" options={{ title: t("nav.account") }} />
+      <Tabs.Screen name="index" options={{ title: t("nav.today"), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "home" : "home-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
+      <Tabs.Screen name="work" options={{ title: t("nav.work"), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "grid" : "grid-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
+      <Tabs.Screen name="assistant" options={{ title: t("nav.ai"), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "sparkles" : "sparkles-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
+      <Tabs.Screen name="alerts" options={{ title: t("nav.alerts"), href: alerts ? undefined : null, tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "notifications" : "notifications-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
+      <Tabs.Screen name="account" options={{ title: t("nav.account"), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "person-circle" : "person-circle-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
     </Tabs>
   );
 }

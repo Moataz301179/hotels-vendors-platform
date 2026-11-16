@@ -1,6 +1,6 @@
-import { type ReactNode } from "react";
-import { RefreshControl, ScrollView, View } from "react-native";
-import type { PhoneHome, PhoneNotification, PhoneOrder, PhoneOrderDetail, PhoneProposal, PhoneTask } from "../api/hovin";
+import { useState, type ReactNode } from "react";
+import { Image, Pressable, RefreshControl, ScrollView, View } from "react-native";
+import type { CatalogProduct, PhoneHome, PhoneNotification, PhoneOrder, PhoneOrderDetail, PhoneProposal, PhoneTask } from "../api/hovin";
 import { recordedQuoteSpan, type RecordedQuote } from "../intelligence/quotes";
 import { useLocale } from "../i18n";
 import type { MessageKey } from "../i18n/messages";
@@ -12,9 +12,10 @@ import {
 } from "../motion";
 import { colors, space } from "../theme";
 import { CommodityStrap } from "../components/CommodityStrap";
+import { buyerImageSource } from "../catalog/buyerImage";
 import { FieldShade } from "../components/FieldShade";
 import { Button, Field, Group, Notice, Pan, Row, Status, T, Wordmark, factLabel } from "../components/ui";
-import { reviewBundlePromotions, type BundlePromotion } from "../market/commodities";
+import { type BundlePromotion } from "../market/commodities";
 
 export function ChromeBar() {
   return (
@@ -87,6 +88,7 @@ export function HomeSurface({
   home,
   onOpenProposal,
   onOpenTask,
+  onOpenCatalog,
   refreshing,
   onRefresh,
   review = false,
@@ -96,6 +98,7 @@ export function HomeSurface({
   home: PhoneHome;
   onOpenProposal: (proposal: PhoneProposal) => void;
   onOpenTask: (task: PhoneTask) => void;
+  onOpenCatalog?: () => void;
   refreshing?: boolean;
   onRefresh?: () => void;
   review?: boolean;
@@ -112,7 +115,12 @@ export function HomeSurface({
         <T kind="caption" tone="muted">{t(workspaceTitle(home.plan.workspace))}</T>
         <T kind="title">{home.account.name || home.account.email || home.account.role}</T>
       </Pan>
-      <ProposalBlock tone="white" proposal={home.proposal} onPress={() => onOpenProposal(home.proposal)} />
+      {home.proposal.action === "wait" ? (
+        <View style={{ gap: space.sm }}>
+          <Notice>{t("proposal.wait.reason")}</Notice>
+          {home.plan.capabilities.includes("catalog") && onOpenCatalog ? <Button label={t("work.catalog")} tone="quiet" onPress={onOpenCatalog} /> : null}
+        </View>
+      ) : <ProposalBlock tone="white" proposal={home.proposal} onPress={() => onOpenProposal(home.proposal)} />}
       <View style={{ gap: space.sm }}>
         <T kind="caption" tone="muted">{t("home.queue")}</T>
         {home.tasks.length === 0 ? (
@@ -144,11 +152,15 @@ export function HomeSurface({
 
 export function WorkSurface({
   workspace,
+  home,
   onOpen,
+  onOpenTask,
   testID = "screen-work",
 }: {
   workspace: PhoneHome["plan"]["workspace"];
-  onOpen: (path: "catalog" | "quotes" | "orders" | "requests") => void;
+  home?: PhoneHome;
+  onOpen: (path: "catalog" | "rfqs" | "quotes" | "orders" | "requests") => void;
+  onOpenTask?: (task: PhoneTask) => void;
   testID?: string;
 }) {
   const { t } = useLocale();
@@ -158,12 +170,33 @@ export function WorkSurface({
       ? [{ id: "orders" as const, title: t("work.codes") }]
       : [
           { id: "catalog" as const, title: t("work.catalog") },
+          { id: "rfqs" as const, title: t("work.rfqs") },
           { id: "quotes" as const, title: t("work.quotes") },
           { id: "orders" as const, title: t("work.orders") },
         ];
   return (
     <Page testID={testID}>
       <T kind="title">{t("nav.work")}</T>
+      {home ? <T kind="body" tone="muted">{home.plan.summary}</T> : null}
+      {home ? (
+        <View style={{ gap: space.sm }}>
+          <T kind="caption" tone="muted">{t("home.queue")}</T>
+          {home.tasks.length ? (
+            <Group>
+              {home.tasks.map((task, index) => (
+                <Row
+                  key={task.id}
+                  title={taskCopy(task, t).title}
+                  detail={taskCopy(task, t).detail}
+                  onPress={onOpenTask ? () => onOpenTask(task) : undefined}
+                  hairline={index < home.tasks.length - 1}
+                />
+              ))}
+            </Group>
+          ) : <Notice>{t("home.empty")}</Notice>}
+        </View>
+      ) : null}
+      <T kind="caption" tone="muted">{t("work.open")}</T>
       <Group>
         {rows.map((row, index) => (
           <Row key={row.id} title={row.title} onPress={() => onOpen(row.id)} hairline={index < rows.length - 1} testID={`work-${row.id}`} />
@@ -248,11 +281,14 @@ export function CatalogSurface({
   onRequest,
   busy,
   note,
-  promotions = reviewBundlePromotions,
+  promotions = [],
   onOpenPromotion,
+  imageOrigin,
+  imageToken,
+  canRequest = true,
   testID = "screen-catalog",
 }: {
-  products: Array<{ id: string; name: string; category: string; unitOfMeasure: string }>;
+  products: CatalogProduct[];
   query: string;
   onQuery: (value: string) => void;
   quantity: string;
@@ -262,15 +298,22 @@ export function CatalogSurface({
   note?: string;
   promotions?: BundlePromotion[];
   onOpenPromotion?: (promotion: BundlePromotion) => void;
+  imageOrigin?: string | null;
+  imageToken?: string | null;
+  canRequest?: boolean;
   testID?: string;
 }) {
   const { t, language } = useLocale();
   const arabic = language === "ar";
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const categories = [...new Set(products.map((product) => product.category))];
+  const category = selectedCategory && categories.includes(selectedCategory) ? selectedCategory : null;
+  const visibleProducts = category ? products.filter((product) => product.category === category) : products;
   return (
     <Page testID={testID}>
       <T kind="title">{t("catalog.title")}</T>
-      <T kind="caption" tone="muted">{t("catalog.promotions")}</T>
-      <View style={{ gap: space.sm }}>
+      {promotions.length ? <T kind="caption" tone="muted">{t("catalog.promotions")}</T> : null}
+      {promotions.length ? <View style={{ gap: space.sm }}>
         {promotions.map((promo) => (
           <Pan key={promo.id} style={{ gap: space.md }}>
             <T kind="headline">{arabic ? promo.titleAr : promo.titleEn}</T>
@@ -284,39 +327,83 @@ export function CatalogSurface({
             />
           </Pan>
         ))}
-      </View>
+      </View> : null}
       <Field label={t("catalog.search")} value={query} onChangeText={onQuery} />
-      <Field label={t("catalog.quantity")} value={quantity} onChangeText={onQuantity} keyboardType="number-pad" />
+      {categories.length > 1 ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.sm }}>
+          {[null, ...categories].map((value) => {
+            const selected = category === value;
+            return (
+              <Pressable
+                key={value ?? "all"}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                onPress={() => setSelectedCategory(value)}
+                style={{ minHeight: 38, justifyContent: "center", borderRadius: 20, paddingHorizontal: space.md, backgroundColor: selected ? colors.cardWhite : colors.card, borderWidth: 1, borderColor: selected ? colors.cardWhite : colors.frame }}
+              >
+                <T kind="caption" style={{ color: selected ? colors.inkOnWhite : colors.ink }}>{value ?? t("catalog.all")}</T>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      ) : null}
+      {canRequest ? <Field label={t("catalog.quantity")} value={quantity} onChangeText={onQuantity} keyboardType="number-pad" /> : <Notice>{t("catalog.browseOnly")}</Notice>}
       {note ? <Notice tone="danger">{note}</Notice> : null}
       {products.length === 0 ? (
         <MotionEnter>
           <Notice>{t("catalog.empty")}</Notice>
         </MotionEnter>
       ) : (
-        <Group>
-          {products.map((product, index) => (
+        <View style={{ gap: space.sm }}>
+          {visibleProducts.map((product, index) => (
             <MotionEnter key={product.id} index={index}>
-              <Row
-                title={product.name}
-                detail={`${product.category} · ${product.unitOfMeasure}`}
-                onPress={busy ? undefined : () => onRequest(product.id)}
-                hairline={index < products.length - 1}
-                testID={`catalog-${product.id}`}
+              <CatalogItem
+                product={product}
+                imageOrigin={imageOrigin}
+                imageToken={imageToken}
+                onRequest={canRequest && !busy ? () => onRequest(product.id) : undefined}
               />
             </MotionEnter>
           ))}
-        </Group>
+        </View>
       )}
     </Page>
   );
 }
 
-export function QuotesSurface({ quotes, testID = "screen-quotes" }: { quotes: RecordedQuote[]; testID?: string }) {
+function CatalogItem({ product, imageOrigin, imageToken, onRequest }: {
+  product: CatalogProduct;
+  imageOrigin?: string | null;
+  imageToken?: string | null;
+  onRequest?: () => void;
+}) {
+  const { t } = useLocale();
+  const [imageFailed, setImageFailed] = useState(false);
+  const source = buyerImageSource(product.images?.[0], imageOrigin, imageToken);
+  return (
+    <View testID={`catalog-${product.id}`} style={{ borderWidth: 1, borderColor: colors.frame, borderRadius: 16, backgroundColor: colors.card, padding: space.sm, gap: space.sm }}>
+      <View style={{ flexDirection: "row", gap: space.md, alignItems: "center" }}>
+        <View style={{ width: 104, height: 104, borderRadius: 10, overflow: "hidden", backgroundColor: colors.paperMid, alignItems: "center", justifyContent: "center" }}>
+          {source && !imageFailed ? <Image source={source} resizeMode="cover" onError={() => setImageFailed(true)} style={{ width: 104, height: 104 }} /> : <T kind="caption" tone="muted">{t("catalog.noPhoto")}</T>}
+        </View>
+        <View style={{ flex: 1, gap: space.xs }}>
+          <T kind="headline">{product.name}</T>
+          <T kind="caption" tone="muted">{`${product.category} · ${product.unitOfMeasure}`}</T>
+          <T kind="caption" tone="muted">{t("catalog.anonymousShort")}</T>
+        </View>
+      </View>
+      {onRequest ? <Button label={t("catalog.request")} onPress={onRequest} testID={`request-${product.id}`} /> : null}
+    </View>
+  );
+}
+
+export function QuotesSurface({ quotes, requestName, testID = "screen-quotes" }: { quotes: RecordedQuote[]; requestName?: string; testID?: string }) {
   const { t } = useLocale();
   const span = recordedQuoteSpan(quotes);
   return (
     <Page testID={testID}>
       <T kind="title">{t("quotes.title")}</T>
+      {requestName ? <T kind="caption" tone="muted">{requestName}</T> : null}
       <Notice>{t("quotes.desk")}</Notice>
       {span ? (
         <View style={{ gap: space.sm }}>
@@ -325,7 +412,7 @@ export function QuotesSurface({ quotes, testID = "screen-quotes" }: { quotes: Re
           <T kind="body" tone="muted">{`${span.low.reference} · ${span.count}`}</T>
           <T kind="caption" tone="muted">{t("quotes.note")}</T>
         </View>
-      ) : <Notice>{t("quotes.empty")}</Notice>}
+      ) : <Notice>{t(requestName ? "quotes.emptyForRequest" : "quotes.empty")}</Notice>}
       {quotes.length ? (
         <Group>
           {quotes.map((quote, index) => (

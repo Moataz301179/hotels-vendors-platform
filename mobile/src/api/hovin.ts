@@ -169,6 +169,17 @@ export type SupplierRequest = {
   product?: { name: string; unitOfMeasure: string } | null;
 };
 
+export type BuyerRequest = {
+  id: string;
+  itemName: string | null;
+  productName: string | null;
+  unitOfMeasure: string | null;
+  requestedQty: number;
+  status: string;
+  matchingStatus: string;
+  createdAt: string;
+};
+
 export type PhoneNotification = {
   id: string;
   type: string;
@@ -176,6 +187,15 @@ export type PhoneNotification = {
   body: string | null;
   readAt: string | null;
   createdAt: string;
+};
+
+export type AssistantReply = {
+  text: string;
+  conversationId: string;
+  toolsUsed: string[];
+  evidence: Array<{ tool: string; source: "prisma"; scope: string; observedAt: string }>;
+  provider?: string | null;
+  model?: string | null;
 };
 
 
@@ -271,6 +291,19 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
     }),
     session: () => request<{ plan: PhonePlan; account: PhoneAccount; permissions: string[] }>('/api/v2/mobile/session'),
     home: () => request<PhoneHome>('/api/v2/mobile/home'),
+    askAssistant: async (question: string, conversationId?: string) => {
+      const reply = await request<AssistantReply & { scope?: string }>('/api/v2/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, ...(conversationId ? { conversationId } : {}) }),
+      });
+      // An invalid or unmapped Clerk session can reach the endpoint's public
+      // assistant path. Never present that answer as tenant-grounded guidance.
+      if (reply.scope === 'public-llm' || !reply.conversationId || typeof reply.text !== 'string') {
+        throw new HovinApiError(401, 'ASSISTANT_ACCOUNT_NOT_RESOLVED');
+      }
+      return reply;
+    },
     orders: () => request<{ orders: PhoneOrder[] }>('/api/v2/mobile/orders'),
     order: (orderId: string) => request<{ order: PhoneOrderDetail }>(`/api/v2/mobile/orders/${encodeURIComponent(orderId)}`),
     deliveryCode: (orderId: string) => request<PhoneOrderDetail['deliveryCode']>(`/api/v2/mobile/delivery-code?orderId=${encodeURIComponent(orderId)}`),
@@ -285,6 +318,7 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
       headers: { 'Content-Type': 'application/json', 'x-idempotency-key': idempotencyKey },
       body: JSON.stringify({ productId, quantity }),
     }),
+    buyerRequests: () => request<{ rfqs: BuyerRequest[] }>('/api/v2/rfq'),
     quotes: () => request<{ quotes: AnonymousQuote[] }>('/api/v2/quotes'),
     supplierRequests: () => request<{ rfqs: SupplierRequest[] }>('/api/v2/rfq'),
     submitQuote: (payload: { rfqId: string; unitPrice: number; quantity: number; deliveryFee: number; taxAmount: number; leadTimeDays?: number; notes?: string }) => request<{ quote: { id: string } }>('/api/v2/quotes', {

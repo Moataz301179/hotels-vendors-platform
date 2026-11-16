@@ -128,8 +128,8 @@ export const reviewQuotes: Array<{ reference: string; unitPrice: number; currenc
 ];
 
 export const reviewProducts = [
-  { id: "rice", name: "Jasmine rice 5kg", category: "Dry store", unitOfMeasure: "bag" },
-  { id: "linen", name: "Bath linen, white", category: "Housekeeping", unitOfMeasure: "piece" },
+  { id: "rice", name: "Jasmine rice 5kg", description: null, category: "Dry store", unitOfMeasure: "bag" },
+  { id: "linen", name: "Bath linen, white", description: null, category: "Housekeeping", unitOfMeasure: "piece" },
 ];
 
 export const reviewNotifications: PhoneNotification[] = [
