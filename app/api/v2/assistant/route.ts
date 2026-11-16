@@ -61,12 +61,12 @@ function observedTool(name: string, result: Record<string, unknown>, scope: stri
 // reaches the model or the client. supplierId, sourceKey, IBANs and client
 // names are never returned by the assistant.
 const FIELD_PERMISSION: Record<string, string[] | null> = {
-  catalog_snapshot: ["productId", "name", "sku", "unitPrice", "images", "status"],
-  spend_snapshot: ["orderCount", "orderTotal"],
-  rfq_pipeline: ["byStatus", "total"],
-  inventory_alerts: ["productId", "sku", "name", "stockLevel", "reorderPoint", "projectedDays", "leadTimeDays"],
+  catalog_snapshot: ["activeVerifiedProducts", "verifiedActiveSuppliers", "currency"],
+  spend_snapshot: ["orderCount", "orderTotal", "currency"],
+  rfq_pipeline: ["byStatus", "total", "currency", "PENDING", "QUOTED", "ACCEPTED", "REJECTED", "EXPIRED", "CONVERTED_TO_ORDER"],
+  inventory_alerts: ["count", "alerts", "productId", "sku", "name", "stockLevel", "reorderPoint", "projectedDays", "leadTimeDays", "observedAt"],
   opportunity_snapshot: ["openProductIntelligenceOpportunities"],
-  cashflow_alerts: ["id", "invoiceNumber", "dueDate", "total", "currency"],
+  cashflow_alerts: ["overdueInvoiceCount", "overdueAmount", "currency", "invoices", "id", "invoiceNumber", "dueDate", "total"],
   fee_calculation: ["claimedRateTotal", "hypotheticalTotal", "illustrativeTotal", "chargeable"],
 };
 

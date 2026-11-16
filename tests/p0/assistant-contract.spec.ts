@@ -115,6 +115,22 @@ describe("AI procurement assistant contract", () => {
     expect(body.evidence[0].observedAt).toEqual(expect.any(String));
     expect(m.llm.mock.calls[0][0][0].content).toContain("inventory_alerts");
     expect(m.llm.mock.calls[0][0][0].content).toContain("observedAt=");
+    const groundedContext = m.llm.mock.calls[0][0][0].content as string;
+    expect(groundedContext).toContain('"activeVerifiedProducts":76');
+    expect(groundedContext).toContain('"orderCount":2');
+    expect(groundedContext).toContain('"byStatus":{"PENDING":1}');
+    expect(groundedContext).toContain('"overdueInvoiceCount":0');
+  });
+
+  it("passes permitted inventory and invoice facts without private supplier fields", async () => {
+    m.inventoryFindMany.mockResolvedValue([{ productId: "product-1", stockLevel: 1, projectedDays: 2, createdAt: new Date("2026-11-16T10:00:00Z"), product: { sku: "TOWEL-1", name: "Bath towel", reorderPoint: 5, leadTimeDays: 3, supplierId: "private-supplier" } }]);
+    m.invoiceFindMany.mockResolvedValue([{ id: "invoice-1", invoiceNumber: "INV-1", dueDate: new Date("2026-11-15T10:00:00Z"), total: "100.00", currency: "EGP", supplierId: "private-supplier" }]);
+    await POST(request({ question: "Which alerts can you verify?" }));
+    const groundedContext = m.llm.mock.calls[0][0][0].content as string;
+    expect(groundedContext).toContain('"alerts":[{"productId":"product-1"');
+    expect(groundedContext).toContain('"overdueInvoiceCount":1');
+    expect(groundedContext).toContain('"invoiceNumber":"INV-1"');
+    expect(groundedContext).not.toContain('"supplierId":"private-supplier"');
   });
 
   it("executes no query at all for a denied tool", async () => {

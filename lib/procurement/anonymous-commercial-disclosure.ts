@@ -107,10 +107,11 @@ export function toBuyerSafeRfqRequest(rfq: {
   matchingStatus: string;
   createdAt: Date;
   updatedAt: Date;
-}) {
+}, productName: string | null = null) {
   return {
     id: rfq.id,
     itemName: rfq.itemName,
+    productName,
     unitOfMeasure: rfq.unitOfMeasure,
     deliveryLocation: rfq.deliveryLocation,
     packDescription: rfq.packDescription,

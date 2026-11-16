@@ -6,7 +6,9 @@ import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transac
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { FinancialAccessDeniedError, requireFinancialAccess } from "@/lib/auth/financial-access";
 import { hasResolvedProductEvidence } from "@/lib/catalog/resolved-product-evidence";
+import { resolvedProductEvidenceIds } from "@/lib/catalog/resolved-product-evidence";
 import { evaluateCatalogTransaction } from "@/lib/catalog/transaction-eligibility";
+import { isGenuineSupplier, isSyntheticProductName } from "@/lib/catalog/synthetic-supplier";
 import { publicMarketplaceDirectoryProfileWhere } from "@/lib/directory/public-marketplace";
 import { toBuyerSafeRfqRequest } from "@/lib/procurement/anonymous-commercial-disclosure";
 import { z } from "zod";
@@ -28,7 +30,14 @@ export async function GET() {
   }
   const where = {tenantId:user.tenantId,deletedAt:null};
   const rfqs=await prisma.rfqRequest.findMany({where,orderBy:{createdAt:"desc"},take:100});
-  return NextResponse.json({rfqs:rfqs.map(toBuyerSafeRfqRequest)});
+  const productIds=[...new Set(rfqs.flatMap(rfq=>rfq.productId?[rfq.productId]:[]))];
+  const products=productIds.length?await prisma.product.findMany({
+    where:{id:{in:productIds},status:'ACTIVE',deletedAt:null,source:{not:'FIXTURE'},supplier:{status:'ACTIVE',isVerified:true,deletedAt:null}},
+    select:{id:true,name:true,sourceKey:true,supplier:{select:{name:true}}},
+  }):[];
+  const eligibleIds=await resolvedProductEvidenceIds(prisma,products);
+  const productNameById=new Map(products.filter(product=>eligibleIds.has(product.id)&&isGenuineSupplier(product.supplier)&&!isSyntheticProductName(product.name)).map(product=>[product.id,product.name]));
+  return NextResponse.json({rfqs:rfqs.map(rfq=>toBuyerSafeRfqRequest(rfq,rfq.productId?productNameById.get(rfq.productId)??null:null))});
 }
 
 export async function POST(req:Request){

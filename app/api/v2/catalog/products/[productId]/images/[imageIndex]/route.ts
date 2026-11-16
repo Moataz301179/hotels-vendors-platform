@@ -1,8 +1,9 @@
-import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { isSupplierOwnedProductMedia } from "@/lib/catalog/owned-product-media";
 import { publicProductImageUrls } from "@/lib/catalog/public-product-images";
+import { hasResolvedProductEvidence } from "@/lib/catalog/resolved-product-evidence";
+import { isGenuineSupplier, isSyntheticProductName } from "@/lib/catalog/synthetic-supplier";
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
@@ -15,17 +16,13 @@ export async function GET(request: Request, { params }: { params: Promise<{ prod
   const index = Number(imageIndex);
   if (!Number.isSafeInteger(index) || index < 0) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
 
-  if (!actor.departmentId) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
-  const grants = await prisma.departmentCategoryAccess.findMany({ where: { departmentId: actor.departmentId, revokedAt: null }, select: { category: true } });
-  const categories = [...new Set(grants.map((grant) => grant.category))];
-  if (!categories.length) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
-  const categoryScope: Prisma.ProductWhereInput = { category: { in: categories } };
-
   const product = await prisma.product.findFirst({
-    where: { id: productId, status: "ACTIVE", deletedAt: null, source: { not: "FIXTURE" }, supplier: { status: "ACTIVE", isVerified: true, deletedAt: null }, ...categoryScope },
-    select: { images: true, sourceKey: true, supplier: { select: { website: true } } },
+    where: { id: productId, status: "ACTIVE", deletedAt: null, source: { not: "FIXTURE" }, supplier: { status: "ACTIVE", isVerified: true, deletedAt: null } },
+    select: { id: true, name: true, images: true, sourceKey: true, supplier: { select: { name: true, website: true } } },
   });
-  if (!product) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
+  if (!product || !isGenuineSupplier(product.supplier) || isSyntheticProductName(product.name) || !await hasResolvedProductEvidence(prisma, product)) {
+    return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
+  }
   const imageUrl = publicProductImageUrls(product.images)[index];
   if (!imageUrl || !product.sourceKey || !isSupplierOwnedProductMedia(imageUrl, product.sourceKey, product.supplier.website)) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
 
