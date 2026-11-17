@@ -9,7 +9,7 @@ import { deleteDraft, enqueueGrn, readDraft, saveDraft } from "../../src/sync/of
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { ReceiveSurface } from "../../src/screens/surfaces";
-import { Button, ScreenState } from "../../src/components/ui";
+import { Button, ScreenState, T } from "../../src/components/ui";
 import { colors } from "../../src/theme";
 
 type LineDraft = { received: string; accepted: string; reason: string; notes: string };
@@ -34,6 +34,8 @@ export default function Receive() {
   const [lines, setLines] = useState<Record<string, LineDraft>>({});
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [scanMode, setScanMode] = useState(false);
+  const scanLocked = useRef(false);
   const [note, setNote] = useState<string | undefined>();
   const [phase, setPhase] = useState<"loading" | "ready" | "offline" | "error">("loading");
   const [key, setKey] = useState(() => Crypto.randomUUID());
@@ -93,17 +95,45 @@ export default function Receive() {
   if (cameraOpen) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.chrome }}>
-        <CameraView ref={camera} style={{ flex: 1 }} facing="back" />
+        <CameraView
+          ref={camera}
+          style={{ flex: 1 }}
+          facing="back"
+          barcodeScannerSettings={scanMode ? { barcodeTypes: ["qr", "code128", "ean13", "code39"] } : undefined}
+          onBarcodeScanned={scanMode ? (event) => {
+            if (scanLocked.current) return;
+            const data = event?.data?.trim();
+            if (!data) return;
+            scanLocked.current = true;
+            const isDeliveryCode = /^\d{6}$/.test(data);
+            setNote(isDeliveryCode ? `${t("receive.code.scanned")}: ${data}` : `${t("receive.item.scanned")}: ${data}`);
+            setScanMode(false);
+            setCameraOpen(false);
+            setTimeout(() => { scanLocked.current = false; }, 800);
+          } : undefined}
+        />
+        {scanMode ? (
+          <View style={{ padding: 16, backgroundColor: colors.paper }}>
+            <T kind="caption" tone="muted">{t("receive.scan.hint")}</T>
+          </View>
+        ) : null}
         <View style={{ padding: 16, gap: 8, backgroundColor: colors.paper }}>
-          <Button label={t("receive.photo")} onPress={() => {
-            void camera.current?.takePictureAsync({ quality: 0.7 }).then((shot) => {
-              if (shot?.uri) {
-                setPhotoUri(shot.uri);
-                setCameraOpen(false);
-              }
-            });
-          }} />
-          <Button label={t("action.retry")} tone="quiet" onPress={() => setCameraOpen(false)} />
+          {scanMode ? (
+            <Button label={t("receive.scan.back")} tone="quiet" onPress={() => setScanMode(false)} />
+          ) : (
+            <>
+              <Button label={t("receive.photo")} onPress={() => {
+                void camera.current?.takePictureAsync({ quality: 0.7 }).then((shot) => {
+                  if (shot?.uri) {
+                    setPhotoUri(shot.uri);
+                    setCameraOpen(false);
+                  }
+                });
+              }} />
+              <Button label={t("receive.scan")} tone="blue" onPress={() => setScanMode(true)} />
+            </>
+          )}
+          <Button label={t("action.retry")} tone="quiet" onPress={() => { setScanMode(false); setCameraOpen(false); }} />
         </View>
       </View>
     );
