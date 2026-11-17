@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { Search, SearchX } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
 import { addProductToRequestList, removeRecordedRequestListItems, setRequestListQuantity, type RequestListItem } from '@/lib/procurement/request-list';
-import { operatingCategory } from '@/lib/directory/operating-category';
+import { OPERATING_GROUPS, operatingCategory } from '@/lib/directory/operating-category';
 import { ProcurementAssistant } from './procurement-assistant';
 import { FeeCalculator } from './fee-calculator';
 
@@ -15,14 +16,23 @@ type MarketOffer = { reference: string; productName: string; unitPrice?: number 
 type MarketCompareResponse = { comparison: { offers: MarketOffer[] } };
 type CatalogueReference = { id: string; name: string; category: string; subcategory: string | null; unitOfMeasure: string | null; purchaseUnit: string | null };
 type DirectoryResponse = { profiles: CatalogueReference[] };
-type WorkbenchPanel = 'plan' | 'catalogue' | 'responses';
+type WorkbenchPanel = 'catalogue' | 'responses';
 
-const hotelRequirementTemplates = [
-  { id: 'rooms', title: 'Guest rooms & amenities', detail: 'Replenishment, linen and guest-facing operating supplies.', category: 'GUEST_ROOMS_AMENITIES', unit: 'piece', responseWindowHours: 24 },
-  { id: 'housekeeping', title: 'Housekeeping turnover', detail: 'Cleaning, linen care and daily room-readiness requirements.', category: 'HOUSEKEEPING_LAUNDRY', unit: 'case', responseWindowHours: 24 },
-  { id: 'engineering', title: 'Engineering & maintenance', detail: 'Parts, equipment or specialist maintenance with a technical response window.', category: 'ENGINEERING_MAINTENANCE', unit: 'piece', responseWindowHours: 72 },
-  { id: 'opening', title: 'FF&E / pre-opening', detail: 'Furniture, fixtures or a project requirement that needs an accountable trail.', category: 'FURNITURE_FIXTURES_OUTDOOR', unit: 'piece', responseWindowHours: 72 },
-] as const;
+/** Visual operating-area tiles. Only tracked product-family photographs. */
+const AREA_TILES: Record<string, { image: string }> = {
+  'Restaurants & bars': { image: '/catalog/gastronorm-pan.jpg' },
+  'Housekeeping & laundry': { image: '/catalog/cleaning-supplies.jpg' },
+  'Guest rooms & amenities': { image: '/catalog/guest-amenities.jpg' },
+  'Engineering & maintenance': { image: '/catalog/electrical-fixture.jpg' },
+  'Furniture, fixtures & outdoor': { image: '/catalog/lobby-armchair.jpg' },
+  'Hotel services': { image: '/catalog/facility-service.jpg' },
+  'Safety & compliance': { image: '/catalog/fire-extinguisher.jpg' },
+  'Hotel technology': { image: '/catalog/guest-tv.jpg' },
+  'Uniforms & workwear': { image: '/catalog/chef-uniform.jpg' },
+};
+
+/** Technical or complex scopes get a longer response window by default. */
+const TECHNICAL_GROUPS = new Set(['Engineering & maintenance', 'Furniture, fixtures & outdoor']);
 
 const PRODUCT_IMAGE_HEIGHT = 'clamp(100px, 12vw, 150px)';
 
@@ -52,6 +62,14 @@ function ProductVisual({ product }: { product: Product }) {
   );
 }
 
+function QuantityStepper({ value, onChange, label, compact }: { value: number; onChange: (next: number) => void; label: string; compact?: boolean }) {
+  return <div className={compact ? 'qty-stepper compact' : 'qty-stepper'} aria-label={`Quantity for ${label}`}>
+    <button type="button" onClick={() => onChange(Math.max(1, value - 1))} aria-label={`Decrease ${label} quantity`}>−</button>
+    <span>{value}</span>
+    <button type="button" onClick={() => onChange(value + 1)} aria-label={`Increase ${label} quantity`}>+</button>
+  </div>;
+}
+
 export function ProcurementConsole() {
   const [products, setProducts] = useState<Product[] | null>(null);
   const [quotes, setQuotes] = useState<Quote[]>([]);
@@ -68,7 +86,10 @@ export function ProcurementConsole() {
   const [requestList, setRequestList] = useState<RequestListItem[]>([]);
   const [references, setReferences] = useState<CatalogueReference[]>([]);
   const [activePanel, setActivePanel] = useState<WorkbenchPanel>('catalogue');
+  const [cardQty, setCardQty] = useState<Record<string, number>>({});
+  const [needOpen, setNeedOpen] = useState(false);
   const requirementSubmissionKey = useRef<string | null>(null);
+  const requestListRef = useRef<HTMLElement | null>(null);
 
   async function load() {
     setBusy(true);
@@ -107,6 +128,7 @@ export function ProcurementConsole() {
       if (reference) {
         setSelectedReference(reference);
         setRequirement((current) => ({ ...current, catalogReferenceId: reference.id, itemName: reference.name, unitOfMeasure: reference.purchaseUnit ?? reference.unitOfMeasure ?? current.unitOfMeasure }));
+        setNeedOpen(true);
       } else if (catalogReferenceId) {
         setError('That catalogue reference is no longer available. You can still record a new controlled requirement.');
       }
@@ -136,10 +158,10 @@ export function ProcurementConsole() {
     event.preventDefault(); setBusy(true); setMsg('');
     try {
       const { catalogReferenceId, ...requirementFields } = requirement;
-      const idempotencyKey=requirementSubmissionKey.current??crypto.randomUUID();
-      requirementSubmissionKey.current=idempotencyKey;
+      const idempotencyKey = requirementSubmissionKey.current ?? crypto.randomUUID();
+      requirementSubmissionKey.current = idempotencyKey;
       await requestJson('/api/v2/rfq', { method: 'POST', headers: { 'content-type': 'application/json', 'x-idempotency-key': idempotencyKey }, body: JSON.stringify(catalogReferenceId ? { ...requirementFields, catalogReferenceId } : requirementFields) });
-      requirementSubmissionKey.current=null;
+      requirementSubmissionKey.current = null;
       setRequirement({ itemName: '', unitOfMeasure: 'piece', quantity: 1, deliveryLocation: '', responseWindowHours: 24, notes: '', catalogReferenceId: '' });
       setSelectedReference(null);
       setMsg('Requirement recorded in the sealed sourcing queue. It is not sent to an unverified vendor.'); await load();
@@ -147,7 +169,8 @@ export function ProcurementConsole() {
   }
 
   function addToRequestList(product: Product) {
-    setRequestList((current) => addProductToRequestList(current, product, qty));
+    const quantity = Math.max(1, Number(cardQty[product.id] ?? 1));
+    setRequestList((current) => addProductToRequestList(current, product, quantity));
     setMsg(`${product.name} was added to your request list.`);
   }
 
@@ -155,7 +178,7 @@ export function ProcurementConsole() {
     if (!requestList.length) return;
     setBusy(true); setError(''); setMsg('');
     const recordedProductIds: string[] = [];
-    const submissionItems=requestList.map((item)=>item.idempotencyKey?item:{...item,idempotencyKey:crypto.randomUUID()});
+    const submissionItems = requestList.map((item) => item.idempotencyKey ? item : { ...item, idempotencyKey: crypto.randomUUID() });
     setRequestList(submissionItems);
     try {
       for (const item of submissionItems) {
@@ -178,62 +201,122 @@ export function ProcurementConsole() {
     } finally { setBusy(false); }
   }
 
-  const availableCategories = [...new Set((products ?? []).map((product) => product.category))].sort();
-  const visibleProducts = products?.filter((product) => !selectedCategory || product.category === selectedCategory);
+  const availableCategories = useMemo(() => [...new Set((products ?? []).map((product) => product.category))].sort(), [products]);
+  const visibleProducts = useMemo(() => products?.filter((product) => !selectedCategory || product.category === selectedCategory), [products, selectedCategory]);
   const queuedRequirements = requirements.filter((item) => ['PENDING', 'QUEUED', 'QUOTED'].includes(item.status)).length;
   const approvalReady = quotes.filter((quote) => quote.rfq.status === 'QUOTED' && !(quote.rfq.responseDeadline && new Date(quote.rfq.responseDeadline) > new Date()) && quote.cost.totalCost !== null).length;
 
-  function beginTemplate(template: typeof hotelRequirementTemplates[number]) {
-    setSelectedCategory(template.category);
-    setRequirement((current) => ({ ...current, itemName: '', unitOfMeasure: template.unit, responseWindowHours: template.responseWindowHours, catalogReferenceId: '' }));
-    setSelectedReference(null);
-    setActivePanel('catalogue');
-    setMsg(`${template.title} selected. Choose a reviewed reference or record the specification once.`);
+  function chooseArea(group: string) {
+    const next = selectedCategory === group ? '' : group;
+    setSelectedCategory(next);
+    if (next) {
+      setRequirement((current) => ({
+        ...current,
+        itemName: '', catalogReferenceId: '',
+        unitOfMeasure: 'piece',
+        responseWindowHours: TECHNICAL_GROUPS.has(next) ? 72 : 24,
+      }));
+      setSelectedReference(null);
+    }
   }
 
+  function pickReference(reference: CatalogueReference) {
+    setSelectedReference(reference);
+    setRequirement((current) => ({ ...current, itemName: reference.name, unitOfMeasure: reference.unitOfMeasure || 'piece', catalogReferenceId: reference.id }));
+    setNeedOpen(true);
+  }
+
+  const activeGroup = selectedCategory ? AREA_TILES[selectedCategory] : null;
+
   return <section style={{ marginTop: 28 }}>
-    <section className="card" aria-labelledby="hotel-procurement-workbench-title" style={{ padding: 24, marginBottom: 18 }}>
-      <div className="eyebrow">Hotel procurement command center</div>
-      <h2 id="hotel-procurement-workbench-title">Start with the operating need. Follow it until receipt.</h2>
-      <p className="muted">This workspace holds the hotel&apos;s requirement, its sealed commercial comparison, approval handoff and receiving trail. Reviewed references help you start; they never expose a Vendor, availability, price or binding offer.</p>
-      <div role="tablist" aria-label="Hotel procurement workbench" className="workspace-filter-chips" style={{ marginTop: 18 }}>
-        <button type="button" role="tab" aria-selected={activePanel === 'plan'} className={`btn ${activePanel === 'plan' ? 'btn-blue' : 'btn-ghost'}`} onClick={() => setActivePanel('plan')}>1. Plan requirement</button>
-        <button type="button" role="tab" aria-selected={activePanel === 'catalogue'} className={`btn ${activePanel === 'catalogue' ? 'btn-blue' : 'btn-ghost'}`} onClick={() => setActivePanel('catalogue')}>2. Reviewed references</button>
-        <button type="button" role="tab" aria-selected={activePanel === 'responses'} className={`btn ${activePanel === 'responses' ? 'btn-blue' : 'btn-ghost'}`} onClick={() => setActivePanel('responses')}>3. Controlled responses</button>
-      </div>
-      <div className="grid3" style={{ marginTop: 18 }}>
-        <button type="button" className="card" style={{ textAlign: 'left', padding: 16, boxShadow: 'none' }} onClick={() => setActivePanel('plan')}><div className="eyebrow">Sourcing queue</div><strong>{queuedRequirements}</strong><p className="muted">Requirement{queuedRequirements === 1 ? '' : 's'} moving through controlled sourcing.</p></button>
-        <button type="button" className="card" style={{ textAlign: 'left', padding: 16, boxShadow: 'none' }} onClick={() => setActivePanel('responses')}><div className="eyebrow">Approval review</div><strong>{approvalReady}</strong><p className="muted">Comparable response{approvalReady === 1 ? '' : 's'} ready for an authorized decision.</p></button>
-        <Link className="card" style={{ padding: 16, boxShadow: 'none' }} href="/orders?view=receiving"><div className="eyebrow">Receiving queue</div><strong>Open receipt controls</strong><p className="muted">Confirm quantities and attach evidence to the approved order.</p></Link>
-      </div>
-    </section>
     <ProcurementAssistant />
     <FeeCalculator />
-    {activePanel === 'plan' && <section className="workspace-catalog-browse" aria-labelledby="requirement-template-title"><div><div className="eyebrow">Guided requirement templates</div><h2 id="requirement-template-title">Choose the work behind the request.</h2><p className="muted">Start from an operating context instead of a blank purchasing form. You will still define only the specification, quantity and delivery context that the sourcing team needs.</p></div><div className="grid4">{hotelRequirementTemplates.map((template) => <button key={template.id} type="button" className="card" style={{ textAlign: 'left', padding: 16, boxShadow: 'none' }} onClick={() => beginTemplate(template)}><strong>{template.title}</strong><p className="muted">{template.detail}</p><span className="hv-public-text-link">Open guided request →</span></button>)}</div></section>}
+    <div className="workbench-statusrow">
+      <Link className="workbench-status-pill" href="/orders?view=receiving"><strong>Receiving queue</strong><span>Confirm quantities and attach evidence</span></Link>
+      <button type="button" className="workbench-status-pill" onClick={() => setActivePanel('catalogue')}><strong>Sourcing queue</strong><span>{queuedRequirements} in controlled sourcing</span></button>
+      <button type="button" className={`workbench-status-pill${approvalReady ? ' with-count' : ''}`} onClick={() => setActivePanel('responses')}><strong>Approval review</strong><span>{approvalReady ? `${approvalReady} ready for decision` : 'No responses ready yet'}</span></button>
+    </div>
     {activePanel === 'catalogue' && <>
-    <form className="card" onSubmit={(event) => { event.preventDefault(); void load(); }} style={{ padding: 18, display: 'flex', gap: 14, alignItems: 'end', flexWrap: 'wrap' }}>
-      <label style={{ flex: 1, minWidth: 180 }}>Search catalog<input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Product name or SKU" style={{ display: 'block', width: '100%', padding: 12, marginTop: 6 }} /></label>
-      <label>Quantity<input type="number" min={1} step={1} value={qty} onChange={(event) => setQty(Number(event.target.value))} style={{ display: 'block', width: 90, padding: 12, marginTop: 6 }} /></label>
-      <button className="btn btn-blue" disabled={busy}>Search catalog</button>
-      <button type="button" className="btn btn-ghost" disabled={busy || q.trim().length < 2} onClick={() => void compare()}>Compare recorded market references</button>
-    </form>
-    {availableCategories.length > 0 && <section className="workspace-catalog-browse" aria-label="Browse reviewed catalogue by category"><div><div className="eyebrow">Browse without typing</div><p className="muted">Choose a category to narrow the reviewed catalogue, then add items to your sourcing list.</p></div><div className="workspace-filter-chips" role="list"><button type="button" className={`btn ${selectedCategory ? 'btn-ghost' : 'btn-blue'}`} onClick={() => setSelectedCategory('')} aria-pressed={!selectedCategory}>All categories</button>{availableCategories.map((category) => <button type="button" key={category} className={`btn ${selectedCategory === category ? 'btn-blue' : 'btn-ghost'}`} onClick={() => setSelectedCategory(category)} aria-pressed={selectedCategory === category}>{category.replaceAll('_', ' ')}</button>)}</div></section>}
+    <section className="card procurement-hero" aria-labelledby="catalog-hero-title">
+      <div className="procurement-hero-copy">
+        <span className="eyebrow">Catalogue</span>
+        <h2 id="catalog-hero-title">Find the product. Add it once. Send one request.</h2>
+        <p className="muted">Browse by operating area or search by name. Commercial terms and Vendor identity stay sealed until vendors respond.</p>
+      </div>
+      <form className="procurement-search" onSubmit={(event) => { event.preventDefault(); void load(); }} role="search">
+        <input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Search by product name or SKU" aria-label="Search catalog" />
+        <input type="number" min={1} step={1} value={qty} onChange={(event) => setQty(Number(event.target.value))} aria-label="Search quantity for comparison" className="procurement-search-qty" />
+        <button className="btn btn-blue" disabled={busy} aria-label="Search catalog"><Search size={16} aria-hidden="true"/>Search</button>
+        {q.trim().length >= 2 && <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => void compare()}>Compare market references</button>}
+      </form>
+    </section>
+
     {error && <div className="workspace-status" role="alert">{error} <button className="btn btn-ghost" onClick={() => void load()}>Retry</button></div>}
     {msg && <div className="workspace-status" role="status">{msg} <Link href="/orders">View orders</Link></div>}
 
-    <section className="card workspace-request-list" aria-labelledby="request-list-title">
-      <div><div className="eyebrow">Your sourcing list</div><h2 id="request-list-title">Choose products, then send one clear request list.</h2><p className="muted">Selections create sealed RFQs. Vendors cannot see each other’s terms; nothing creates a purchase order until your approval.</p></div>
-      {requestList.length ? <><div className="workspace-request-list-items">{requestList.map((item) => <div key={item.id} className="workspace-request-list-item"><div><strong>{item.name}</strong><small>{item.sku} · {item.unitOfMeasure}</small></div><div className="workspace-quantity-control" aria-label={`Quantity for ${item.name}`}><button type="button" onClick={() => setRequestList((current) => setRequestListQuantity(current, item.id, item.quantity - 1))} aria-label={`Decrease ${item.name} quantity`}>−</button><span>{item.quantity}</span><button type="button" onClick={() => setRequestList((current) => setRequestListQuantity(current, item.id, item.quantity + 1))} aria-label={`Increase ${item.name} quantity`}>+</button></div><button type="button" className="btn btn-ghost" onClick={() => setRequestList((current) => setRequestListQuantity(current, item.id, 0))}>Remove</button></div>)}</div><button className="btn btn-blue" disabled={busy} onClick={() => void submitRequestList()}>{busy ? 'Recording requests…' : `Send ${requestList.length} sourcing request${requestList.length === 1 ? '' : 's'}`}</button></> : <div className="workspace-empty"><strong>No products selected yet.</strong><p>Use “Add to request list” on a catalog card, then adjust the quantity here without retyping the item.</p></div>}
+    <section className="workspace-catalog-browse" aria-label="Browse the catalogue by operating area">
+      <div><span className="eyebrow">Shop by area</span><h2>Where is the product going?</h2></div>
+      <div className="area-tile-grid">
+        <button type="button" className={`area-tile${!selectedCategory ? ' is-active' : ''}`} onClick={() => chooseArea(selectedCategory)} aria-pressed={!selectedCategory}>
+          <span className="area-tile-face" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+          <strong>All areas</strong><small>Everything reviewed</small>
+        </button>
+        {OPERATING_GROUPS.map((group) => {
+          const tile = AREA_TILES[group];
+          const active = selectedCategory === group;
+          return <button type="button" key={group} className={`area-tile${active ? ' is-active' : ''}`} onClick={() => chooseArea(group)} aria-pressed={active}>
+            <span className="area-tile-face" aria-hidden="true" style={tile ? { backgroundImage: `url(${tile.image})` } : undefined}></span>
+            <strong>{group}</strong>
+            <small>{active ? 'Selected' : 'Browse'}</small>
+          </button>;
+        })}
+      </div>
+      {(selectedCategory || q.trim().length >= 2) && <div className="workspace-filter-chips" style={{ marginTop: 12 }}>
+        {selectedCategory && <button type="button" className="btn btn-blue" onClick={() => chooseArea(selectedCategory)} aria-pressed>{selectedCategory} · clear</button>}
+        {availableCategories.length > 0 && <><span className="eyebrow" style={{ alignSelf: 'center' }}>Recorded categories:</span>{availableCategories.map((category) => <button type="button" key={category} className={`btn ${selectedCategory === category ? 'btn-blue' : 'btn-ghost'}`} onClick={() => setSelectedCategory(selectedCategory === category ? '' : category)} aria-pressed={selectedCategory === category}>{category.replaceAll('_', ' ')}</button>)}</>}
+      </div>}
     </section>
 
-    <section className="card" style={{ padding: 24, marginTop: 18 }}><div className="eyebrow">{selectedReference ? 'Selected catalogue reference' : 'Exception intake'}</div><h2>{selectedReference ? selectedReference.name : 'Need an item that is not listed?'}</h2><p className="muted">{selectedReference ? 'This reference stays supplier-neutral. Confirm the quantity and delivery context to create a sealed sourcing request.' : 'Record the specification once; it enters a controlled sealed sourcing queue and is never represented as a published product.'}</p><form onSubmit={(event) => void submitRequirement(event)} className="workspace-form"><label>Item or specification<input required maxLength={240} value={requirement.itemName} onChange={(event) => { setSelectedReference(null); setRequirement({ ...requirement, itemName: event.target.value, catalogReferenceId: '' }); }} placeholder="e.g. Hotel-grade bath towel, 70 × 140 cm" /></label><label>Unit of measure<input required maxLength={80} value={requirement.unitOfMeasure} onChange={(event) => setRequirement({ ...requirement, unitOfMeasure: event.target.value })} placeholder="piece, carton, case" /></label><label>Quantity<input required type="number" min={1} step={1} value={requirement.quantity} onChange={(event) => setRequirement({ ...requirement, quantity: Number(event.target.value) })} /></label><label>Response window<select value={requirement.responseWindowHours} onChange={(event) => setRequirement({ ...requirement, responseWindowHours: Number(event.target.value) })}><option value={4}>Same day — 4 hours</option><option value={24}>Planned — 1 business day</option><option value={72}>Technical / complex — 3 days</option></select></label><label>Delivery location <span className="muted">(optional)</span><input maxLength={240} value={requirement.deliveryLocation} onChange={(event) => setRequirement({ ...requirement, deliveryLocation: event.target.value })} /></label><label>Requirement notes <span className="muted">(optional)</span><input maxLength={2000} value={requirement.notes} onChange={(event) => setRequirement({ ...requirement, notes: event.target.value })} /></label><button className="btn btn-blue" disabled={busy || !requirement.itemName.trim() || !requirement.unitOfMeasure.trim() || !Number.isInteger(requirement.quantity) || requirement.quantity < 1}>{busy ? 'Recording…' : selectedReference ? 'Create sealed sourcing request' : 'Send to sealed sourcing queue'}</button></form>{requirements.filter((item) => item.itemName !== null).length > 0 && <div style={{ overflowX: 'auto', marginTop: 20 }}><table className="table"><thead><tr><th>Requirement</th><th>Quantity</th><th>Matching</th><th>Status</th><th>Recorded</th></tr></thead><tbody>{requirements.filter((item) => item.itemName !== null).map((item) => <tr key={item.id}><td><strong>{item.itemName || 'Unlisted requirement'}</strong><br /><small className="muted">{item.unitOfMeasure || 'unit not stated'}{item.deliveryLocation ? ` · ${item.deliveryLocation}` : ''}</small></td><td>{item.requestedQty}</td><td>{item.matchingStatus.replaceAll('_', ' ')}</td><td>{item.status.replaceAll('_', ' ')}</td><td>{new Date(item.createdAt).toLocaleDateString()}</td></tr>)}</tbody></table></div>}</section>
+    <section className="card workspace-request-list" ref={requestListRef} aria-labelledby="request-list-title">
+      <div><div className="eyebrow">Your sourcing list</div><h2 id="request-list-title">Choose products, then send one clear request list.</h2><p className="muted">Selections create sealed RFQs. Vendors cannot see each other’s terms; nothing creates a purchase order until your approval.</p></div>
+      {requestList.length ? <><div className="workspace-request-list-items">{requestList.map((item) => <div key={item.id} className="workspace-request-list-item"><div><strong>{item.name}</strong><small>{item.sku} · {item.unitOfMeasure}</small></div><QuantityStepper value={item.quantity} onChange={(next) => setRequestList((current) => setRequestListQuantity(current, item.id, next))} label={item.name} compact /><button type="button" className="btn btn-ghost" onClick={() => setRequestList((current) => setRequestListQuantity(current, item.id, 0))}>Remove</button></div>)}</div><button className="btn btn-blue" disabled={busy} onClick={() => void submitRequestList()}>{busy ? 'Recording requests…' : `Send ${requestList.length} sourcing request${requestList.length === 1 ? '' : 's'}`}</button></> : <div className="workspace-empty"><strong>No products selected yet.</strong><p>Use “Add” on a catalog card, then fine-tune the quantities here once — no retyping, one sealed request per item.</p></div>}
+    </section>
+
+    <details className="card procurement-need" open={needOpen} onToggle={(event) => setNeedOpen((event.target as HTMLDetailsElement).open)}>
+      <summary><strong>Can’t find it in the catalogue?</strong><span>Record the need once — it goes to the sealed sourcing queue, not the public list.</span></summary>
+      <form onSubmit={(event) => void submitRequirement(event)} className="workspace-form procurement-need-form">
+        <div className="procurement-need-row">
+          <label>Item or specification<input required maxLength={240} value={requirement.itemName} onChange={(event) => { setSelectedReference(null); setRequirement({ ...requirement, itemName: event.target.value, catalogReferenceId: '' }); }} placeholder="e.g. Hotel-grade bath towel, 70 × 140 cm" /></label>
+          <QuantityStepper value={requirement.quantity} onChange={(next) => setRequirement({ ...requirement, quantity: next })} label="this requirement" compact />
+        </div>
+        <details className="procurement-need-more">
+          <summary>More options — usually the defaults are right</summary>
+          <label>Unit of measure<input required maxLength={80} value={requirement.unitOfMeasure} onChange={(event) => setRequirement({ ...requirement, unitOfMeasure: event.target.value })} placeholder="piece, carton, case" /></label>
+          <label>Response window<select value={requirement.responseWindowHours} onChange={(event) => setRequirement({ ...requirement, responseWindowHours: Number(event.target.value) })}><option value={4}>Same day — 4 hours</option><option value={24}>Planned — 1 business day</option><option value={72}>Technical / complex — 3 days</option></select></label>
+          <label>Delivery location <span className="muted">(optional)</span><input maxLength={240} value={requirement.deliveryLocation} onChange={(event) => setRequirement({ ...requirement, deliveryLocation: event.target.value })} /></label>
+          <label>Requirement notes <span className="muted">(optional)</span><input maxLength={2000} value={requirement.notes} onChange={(event) => setRequirement({ ...requirement, notes: event.target.value })} /></label>
+        </details>
+        <button className="btn btn-blue" disabled={busy || !requirement.itemName.trim() || !requirement.unitOfMeasure.trim() || !Number.isInteger(requirement.quantity) || requirement.quantity < 1}>{busy ? 'Recording…' : selectedReference ? 'Create sealed sourcing request' : 'Send to sealed sourcing queue'}</button>
+        {selectedReference && <p className="muted" style={{ margin: '8px 0 0' }}>From reference <strong>{selectedReference.name}</strong> — supplier-neutral; choosing it never reveals an organization or price.</p>}
+        {references.length > 0 && <div className="procurement-reference-chips" aria-label="Reviewed specification suggestions">
+          <span className="eyebrow">Reviewed references</span>
+          {references.slice(0, 12).map((reference) => <button type="button" key={reference.id} className={`btn btn-ghost reference-chip${requirement.catalogReferenceId === reference.id ? ' is-active' : ''}`} onClick={() => pickReference(reference)}>{reference.name}</button>)}
+        </div>}
+      </form>
+      {requirements.filter((item) => item.itemName !== null).length > 0 && <div style={{ overflowX: 'auto', marginTop: 20 }}><table className="table"><thead><tr><th>Requirement</th><th>Quantity</th><th>Matching</th><th>Status</th><th>Recorded</th></tr></thead><tbody>{requirements.filter((item) => item.itemName !== null).map((item) => <tr key={item.id}><td><strong>{item.itemName || 'Unlisted requirement'}</strong><br /><small className="muted">{item.unitOfMeasure || 'unit not stated'}{item.deliveryLocation ? ` · ${item.deliveryLocation}` : ''}</small></td><td>{item.requestedQty}</td><td>{item.matchingStatus.replaceAll('_', ' ')}</td><td>{item.status.replaceAll('_', ' ')}</td><td>{new Date(item.createdAt).toLocaleDateString()}</td></tr>)}</tbody></table></div>}
+    </details>
 
     {marketOffers.length > 0 && <section className="card" style={{ padding: 24, marginTop: 18 }}><h2>Comparable market references</h2><p className="muted">Recorded public observations for research. They are not live offers; verify terms through an RFQ before buying.</p><div style={{ overflowX: 'auto' }}><table className="table"><thead><tr><th>Reference</th><th>Product</th><th>Observed price</th><th>Pack / delivery window</th></tr></thead><tbody>{marketOffers.map((offer) => <tr key={offer.reference}><td>{offer.reference}</td><td><strong>{offer.productName}</strong></td><td>{offer.unitPrice === null || offer.unitPrice === undefined ? 'Not stated' : `${offer.unitPrice.toLocaleString()} ${offer.currency || 'EGP'}`}</td><td>{offer.packSize || 'Not stated'} · {offer.leadTimeDays == null ? 'Not stated' : `${offer.leadTimeDays} days`}</td></tr>)}</tbody></table></div></section>}
-    <section className="workspace-catalog-browse" aria-label="Reviewed specifications by operating area"><div><div className="eyebrow">Reviewed specifications</div><h2>Start from a listed operating need.</h2><p className="muted">These references are supplier-neutral specifications. Choosing one records a sealed request. It does not reveal an organization, a price, or inventory.</p></div><div className="ops-reference-grid">{references.filter((reference) => { const group = operatingCategory(reference.category, reference.name).group; return !selectedCategory || group === selectedCategory || group === operatingCategory(selectedCategory).group; }).map((reference) => { const area = operatingCategory(reference.category, reference.name); return <button type="button" className="card ops-reference-card" key={reference.id} onClick={() => { setSelectedReference(reference); setRequirement((current) => ({ ...current, itemName: reference.name, unitOfMeasure: reference.unitOfMeasure || 'piece', catalogReferenceId: reference.id })); }}><span>{area.group}</span><strong>{reference.name}</strong><small>{area.subcategory}{reference.unitOfMeasure ? ` · ${reference.unitOfMeasure}` : ''}</small></button>; })}</div>{references.length === 0 ? <p className="workspace-empty">No reviewed specifications are published in this workspace yet.</p> : null}</section>
-    {!error && products === null ? <p role="status">Loading catalog…</p> : !visibleProducts || visibleProducts.length === 0 ? <div className="card" style={{ padding: 28, marginTop: 18 }}><h3>No verified supplier products are published yet</h3><p className="muted">The catalogue only shows products from verified suppliers with cleared provenance and publishable images. Nothing has met that bar yet, so there is nothing to present — this is not a loading problem. Product sourcing is in progress separately.</p></div> : <div className="grid3" style={{ marginTop: 18 }}>{visibleProducts?.map((product) => <article className="card" style={{ padding: 0, overflow: 'hidden' }} key={product.id}><ProductVisual product={product} /><div style={{ padding: 20 }}><span className="pill">{product.category.replaceAll('_', ' ')}</span><h3>{product.name}</h3><p className="muted">{product.unitOfMeasure}</p><strong>Request for quote</strong><div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap' }}><button className="btn btn-blue" disabled={busy || !Number.isInteger(qty) || qty < 1} onClick={() => void addToRequestList(product)}>Add to request list</button><button className="btn btn-ghost" disabled={busy || !Number.isInteger(qty) || qty < 1} onClick={() => void act('/api/v2/rfq', { productId: product.id, quantity: qty }, 'rfq')}>Request now</button></div><small className="muted" style={{ display: 'block', marginTop: 10 }}>Commercial terms are evaluated as anonymized comparable offers.</small></div></article>)}</div>}
-    {!error && products?.length === 0 && <div className="workspace-status"><h2>No verified listings match.</h2><p>Try another search, review market references, or record a controlled sourcing requirement.</p></div>}
-    {!error && products && products.length > 0 && visibleProducts?.length === 0 && <div className="workspace-status"><h2>No reviewed listings in this category yet.</h2><p>Choose another category or record a controlled sourcing requirement.</p></div>}
+
+    {!error && products === null ? <div className="grid3" aria-busy="true">{[0, 1, 2].map((index) => <div className="card product-skeleton" key={index}><div /><div /><div /></div>)}</div> : !visibleProducts || visibleProducts.length === 0 ? <div className="card" style={{ padding: 28, marginTop: 18 }}><SearchX aria-hidden="true" style={{ color: 'var(--muted)' }} /><h3>{q || selectedCategory || activeGroup ? 'Nothing matches here yet' : 'No verified supplier products are published yet'}</h3><p className="muted">{q || selectedCategory ? 'Try another area, clear the filters, or open “Can’t find it” above and record the need — the sealed queue routes it to verified vendors.' : 'The catalogue only shows products from verified suppliers with cleared provenance and publishable images. Nothing has met that bar yet, so there is nothing to present — this is not a loading problem. Product sourcing is in progress separately.'}</p></div> : <div className="grid3" style={{ marginTop: 18 }}>{visibleProducts?.map((product) => <article className="card" style={{ padding: 0, overflow: 'hidden' }} key={product.id}><ProductVisual product={product} /><div style={{ padding: 20 }}><span className="pill">{product.category.replaceAll('_', ' ')}</span><h3>{product.name}</h3><p className="muted">{product.unitOfMeasure}</p><strong>Request for quote</strong><div style={{ display: 'flex', gap: 8, marginTop: 16, flexWrap: 'wrap', alignItems: 'center' }}><QuantityStepper value={cardQty[product.id] ?? 1} onChange={(next) => setCardQty((current) => ({ ...current, [product.id]: next }))} label={product.name} compact /><button className="btn btn-blue" disabled={busy} onClick={() => void addToRequestList(product)}>Add</button><button className="btn btn-ghost" disabled={busy} onClick={() => void act('/api/v2/rfq', { productId: product.id, quantity: Math.max(1, Number(cardQty[product.id] ?? 1)) }, 'rfq')}>Request now</button></div><small className="muted" style={{ display: 'block', marginTop: 10 }}>Commercial terms are evaluated as anonymized comparable offers.</small></div></article>)}</div>}
+    {!error && products?.length === 0 && <div className="workspace-status"><h2>No verified listings match.</h2><p>Try another area, review market references, or record a controlled sourcing requirement.</p></div>}
+    {!error && products && products.length > 0 && visibleProducts?.length === 0 && <div className="workspace-status"><h2>No reviewed listings in this area yet.</h2><p>Choose another area or record a controlled sourcing requirement.</p></div>}
     </>}
     {activePanel === 'responses' && <section className="card" style={{ padding: 24 }}><div className="eyebrow">Authorized comparison</div><h2>Sealed comparable responses</h2><p className="muted">Offers are anonymous and not ranked only by price. Review delivered total, tax, timing and specification fit; select after the response window closes.</p><div style={{ overflowX: 'auto' }}><table className="table"><thead><tr><th>Reference</th><th>Requested product</th><th>Quantity</th><th>Product cost</th><th>Delivery</th><th>Tax</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>{quotes.map((quote) => { const responseWindowOpen = Boolean(quote.rfq.responseDeadline && new Date(quote.rfq.responseDeadline) > new Date()); return <tr key={quote.id}><td><strong>{quote.reference}</strong></td><td><strong>{quote.rfq.product?.name || 'Product record unavailable'}</strong><br /><small className="muted">{quote.rfq.product?.sku || 'SKU unavailable'} · {quote.rfq.product?.unitOfMeasure || 'unit not stated'}</small></td><td>{quote.quantity}</td><td>{quote.cost.productCost === null ? 'Not stated' : quote.cost.productCost.toLocaleString()} {quote.currency}</td><td>{quote.cost.deliveryCost === null ? 'Not stated' : quote.cost.deliveryCost.toLocaleString()}</td><td>{quote.cost.taxCost === null ? 'Not stated' : quote.cost.taxCost.toLocaleString()}</td><td>{quote.cost.totalCost === null ? 'Incomplete' : quote.cost.totalCost.toLocaleString()}</td><td>{responseWindowOpen ? 'Responses open' : quote.rfq.status}</td><td>{quote.rfq.status === 'QUOTED' && !responseWindowOpen && quote.cost.totalCost !== null && (!quote.validUntil || new Date(quote.validUntil) > new Date()) && <button className="btn btn-blue" disabled={busy} onClick={() => void act('/api/v2/quotes/accept', { quoteId: quote.id }, 'order')}>Select for approval</button>}</td></tr>; })}</tbody></table>{!quotes.length && !error && <p className="muted">No commercial responses received yet. Comparable terms appear after a vendor responds.</p>}</div></section>}
+    {requestList.length > 0 && activePanel === 'catalogue' && <div className="request-fab-wrap" aria-hidden={true}>
+      <button type="button" className="btn btn-blue request-fab" onClick={() => requestListRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+        {requestList.length} item{requestList.length === 1 ? '' : 's'} in the sourcing list · view ⌄
+      </button>
+    </div>}
   </section>;
 }
