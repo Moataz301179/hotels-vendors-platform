@@ -54,6 +54,62 @@ export function Page({
   );
 }
 
+function initialsFor(label: string): string {
+  const parts = label.replace(/[^\p{L}\p{N} ]+/gu, " ").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "HV";
+  return parts.slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("");
+}
+
+function SurfaceHeader({ icon, title, subtitle }: { icon: keyof typeof Ionicons.glyphMap; title: string; subtitle?: string }) {
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+      <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+        <Ionicons name={icon} size={22} color={colors.blue} />
+      </View>
+      <View style={{ flex: 1, gap: 2 }}>
+        <T kind="headline">{title}</T>
+        {subtitle ? <T kind="caption" tone="muted">{subtitle}</T> : null}
+      </View>
+    </View>
+  );
+}
+
+function EmptyCard({ icon, title, hint }: { icon: keyof typeof Ionicons.glyphMap; title: string; hint?: string }) {
+  return (
+    <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
+      <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+        <Ionicons name={icon} size={26} color={colors.blue} />
+      </View>
+      <T kind="label">{title}</T>
+      {hint ? <T kind="caption" tone="muted">{hint}</T> : null}
+    </Pan>
+  );
+}
+
+function ActionCard({ icon, title, detail, onPress, testID, accent = false }: { icon: keyof typeof Ionicons.glyphMap; title: string; detail?: string; onPress: () => void; testID?: string; accent?: boolean }) {
+  return (
+    <Pressable
+      testID={testID}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flexDirection: "row", alignItems: "center", gap: 12,
+        borderRadius: 16, borderWidth: 1,
+        borderColor: pressed ? colors.blue : colors.frame,
+        backgroundColor: colors.paperRaised, padding: 14,
+      })}
+    >
+      <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: accent ? colors.blue : "rgba(91,146,254,0.16)" }}>
+        <Ionicons name={icon} size={20} color={accent ? colors.onBlue : colors.blue} />
+      </View>
+      <View style={{ flex: 1, gap: 2 }}>
+        <T kind="label">{title}</T>
+        {detail ? <T kind="caption" tone="muted">{detail}</T> : null}
+      </View>
+      <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+    </Pressable>
+  );
+}
+
 export function ProposalBlock({
   proposal,
   onPress,
@@ -281,32 +337,40 @@ export function WorkSurface({
         ];
   return (
     <Page testID={testID}>
-      <T kind="title">{t("nav.work")}</T>
-      {home ? <T kind="body" tone="muted">{home.plan.summary}</T> : null}
+      <SurfaceHeader icon="briefcase-outline" title={t("nav.work")} subtitle={home?.plan.summary} />
       {home ? (
         <View style={{ gap: space.sm }}>
           <T kind="caption" tone="muted">{t("home.queue")}</T>
           {home.tasks.length ? (
-            <Group>
-              {home.tasks.map((task, index) => (
-                <Row
-                  key={task.id}
-                  title={taskCopy(task, t).title}
-                  detail={taskCopy(task, t).detail}
-                  onPress={onOpenTask ? () => onOpenTask(task) : undefined}
-                  hairline={index < home.tasks.length - 1}
-                />
-              ))}
-            </Group>
-          ) : <Notice>{t("home.empty")}</Notice>}
+            <View style={{ gap: 8 }}>
+              {home.tasks.map((task) => {
+                const copy = taskCopy(task, t);
+                return (
+                  <ActionCard
+                    key={task.id}
+                    icon={task.module === "receive" ? "cube-outline" : task.module === "quotes" ? "chatbubbles-outline" : "bag-handle-outline"}
+                    title={copy.title}
+                    detail={copy.detail}
+                    onPress={() => onOpenTask?.(task)}
+                  />
+                );
+              })}
+            </View>
+          ) : <EmptyCard icon="file-tray-outline" title={t("home.empty.visual")} hint={t("home.empty.hint")} />}
         </View>
       ) : null}
       <T kind="caption" tone="muted">{t("work.open")}</T>
-      <Group>
-        {rows.map((row, index) => (
-          <Row key={row.id} title={row.title} onPress={() => onOpen(row.id)} hairline={index < rows.length - 1} testID={`work-${row.id}`} />
+      <View style={{ gap: 8 }}>
+        {rows.map((row) => (
+          <ActionCard
+            key={row.id}
+            icon={row.id === "catalog" ? "grid-outline" : row.id === "rfqs" ? "document-text-outline" : row.id === "quotes" ? "chatbubbles-outline" : row.id === "orders" ? "receipt-outline" : "mail-unread-outline"}
+            title={row.title}
+            onPress={() => onOpen(row.id)}
+            testID={`work-${row.id}`}
+          />
         ))}
-      </Group>
+      </View>
     </Page>
   );
 }
@@ -327,24 +391,33 @@ export function AlertsSurface({
   const { t } = useLocale();
   return (
     <Page testID={testID} refreshing={refreshing} onRefresh={onRefresh}>
-      <T kind="title">{t("alerts.title")}</T>
+      <SurfaceHeader icon="notifications-outline" title={t("alerts.title")} subtitle={notifications.length ? `${notifications.length}` : undefined} />
       {notifications.length === 0 ? (
         <MotionEnter>
-          <Notice>{t("alerts.empty")}</Notice>
+          <EmptyCard icon="mail-open-outline" title={t("alerts.empty")} />
         </MotionEnter>
       ) : (
-        <Group>
+        <View style={{ gap: 8 }}>
           {notifications.map((note, index) => (
             <MotionEnter key={note.id} index={index}>
-              <Row
-                title={note.subject || note.type}
-                detail={note.body || ""}
+              <Pressable
                 onPress={note.readAt ? undefined : () => onMark(note.id)}
-                hairline={index < notifications.length - 1}
-              />
+                style={({ pressed }) => ({
+                  flexDirection: "row", alignItems: "flex-start", gap: 12,
+                  borderRadius: 16, borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame,
+                  backgroundColor: colors.paperRaised, padding: 14,
+                })}
+              >
+                <View style={{ marginTop: 5, width: 9, height: 9, borderRadius: 5, backgroundColor: note.readAt ? colors.line : colors.blue }} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <T kind="label">{note.subject || note.type}</T>
+                  {note.body ? <T kind="caption" tone="muted">{note.body}</T> : null}
+                </View>
+                {note.readAt ? null : <Ionicons name="checkmark-circle-outline" size={18} color={colors.blue} />}
+              </Pressable>
             </MotionEnter>
           ))}
-        </Group>
+        </View>
       )}
     </Page>
   );
@@ -362,9 +435,19 @@ export function AccountSurface({
   const { t, language, setLanguage } = useLocale();
   return (
     <Page testID={testID}>
-      <T kind="title">{account.name || account.email || t("nav.account")}</T>
-      <T kind="body" tone="muted">{account.email || ""}</T>
-      <Notice>{`${t("account.role")}: ${account.role}`}</Notice>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+        <View style={{ width: 60, height: 60, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
+          <T kind="headline" style={{ color: colors.onBlue }}>{initialsFor(account.name || account.email || "HV")}</T>
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <T kind="headline">{account.name || account.email || t("nav.account")}</T>
+          <T kind="caption" tone="muted">{account.email || ""}</T>
+        </View>
+      </View>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 14, borderWidth: 1, borderColor: colors.frame, backgroundColor: colors.paperRaised, paddingHorizontal: 14, paddingVertical: 12 }}>
+        <Ionicons name="shield-checkmark-outline" size={18} color={colors.blue} />
+        <T kind="caption" tone="muted">{`${t("account.role")}: ${account.role}`}</T>
+      </View>
       <View style={{ gap: space.sm }}>
         <T kind="caption" tone="muted">{t("account.language")}</T>
         <View style={{ flexDirection: "row", gap: space.sm }}>
