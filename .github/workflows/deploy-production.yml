@@ -192,17 +192,18 @@ jobs:
             ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
             DB_HOST="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).hostname)')"
             DB_PORT="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).port || 5432)')"
-            echo "127.0.0.1 $DB_HOST" | sudo tee -a /etc/hosts >/dev/null
-            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "15432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST"
+            echo "Tunnel target ${DB_HOST}:${DB_PORT} (local forward 5432 -> remote ${DB_PORT})"
+            # Free local 5432 first: runner images ship a PostgreSQL service that
+            # may already be listening. The vaulted URL is used BYTE-EXACT after
+            # this — no string rewriting, so credentials can never be damaged.
+            ( sudo systemctl stop postgresql 2>/dev/null || sudo service postgresql stop 2>/dev/null || true )
+            ( sudo pkill -f "postgres -D" 2>/dev/null || true )
             sleep 2
-            # Rewrite ONLY the port digits with sed. A node URL round-trip
-            # re-encodes percent sequences in the password and corrupts the
-            # credential (seen as P1000 auth failure through the tunnel).
-            PRODUCTION_DATABASE_URL="$(printf '%s' "$PRODUCTION_DATABASE_URL" | sed "s|:${DB_PORT}/|:15432/|")"
-            case "$PRODUCTION_DATABASE_URL" in
-              *":15432/"*) ;;
-              *) echo "::error::Failed to rewrite the tunnel port into the database URL"; exit 1 ;;
-            esac
+            echo "127.0.0.1 $DB_HOST" | sudo tee -a /etc/hosts >/dev/null
+            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "5432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST" || {
+              echo "::error::Local port 5432 is still occupied after stopping PostgreSQL - cannot open the tunnel"; ss -ltnp 2>/dev/null | grep 5432 || true; exit 1;
+            }
+            sleep 2
           fi
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate deploy
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
