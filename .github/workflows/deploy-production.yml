@@ -167,15 +167,29 @@ jobs:
             ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
             DB_HOST="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).hostname)')"
             DB_PORT="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).port || 5432)')"
-            echo "Tunnel target ${DB_HOST}:${DB_PORT} (local forward 5432 -> remote ${DB_PORT})"
+            # The pooler endpoint is the proven-authenticating route for this
+            # project (the VPS uses it). Derive it: insert -pooler after the
+            # endpoint id (first dot) unless the host is already pooled.
+            case "$DB_HOST" in
+              *-pooler.*) POOLER_HOST="$DB_HOST" ;;
+              *) POOLER_HOST="${DB_HOST%%.*}-pooler.${DB_HOST#*.}" ;;
+            esac
+            echo "Tunnel target ${POOLER_HOST}:${DB_PORT} (direct ${DB_HOST} authenticates nowhere)"
+            # Map the pooled hostname to loopback for the tunnel, and swap the
+            # URL hostname so verify-full validates against the pooled name.
+            echo "127.0.0.1 $POOLER_HOST" | sudo tee -a /etc/hosts >/dev/null
+            PRODUCTION_DATABASE_URL="$(printf '%s' "$PRODUCTION_DATABASE_URL" | sed "s|@${DB_HOST}|@${POOLER_HOST}|")"
+            case "$PRODUCTION_DATABASE_URL" in
+              *"@${POOLER_HOST}"*) ;;
+              *) echo "::error::Failed to swap the pooled hostname into the database URL"; exit 1 ;;
+            esac
             # Free local 5432 first: runner images ship a PostgreSQL service that
             # may already be listening. The vaulted URL is used BYTE-EXACT after
             # this — no string rewriting, so credentials can never be damaged.
             ( sudo systemctl stop postgresql 2>/dev/null || sudo service postgresql stop 2>/dev/null || true )
             ( sudo pkill -f "postgres -D" 2>/dev/null || true )
             sleep 2
-            echo "127.0.0.1 $DB_HOST" | sudo tee -a /etc/hosts >/dev/null
-            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "5432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST" || {
+            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "5432:${POOLER_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST" || {
               echo "::error::Local port 5432 is still occupied after stopping PostgreSQL - cannot open the tunnel"; ss -ltnp 2>/dev/null | grep 5432 || true; exit 1;
             }
             sleep 2
