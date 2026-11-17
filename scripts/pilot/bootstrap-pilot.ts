@@ -49,9 +49,14 @@ async function main() {
   const seed = JSON.parse(readFileSync(file, "utf8")) as Seed;
 
   if (seed.confirm !== REQUIRED_CONFIRM) refuse("seed file confirm marker is not RUN_PILOT_SEED");
-  for (const [label, value] of Object.entries(seed.supplier ?? {})) {
-    if (typeof value === "string" && value.includes("CHANGE_ME")) refuse(`supplier.${label} still contains CHANGE_ME`);
+  // Tax id is NOT required for the pilot: a placeholder registration is
+  // recorded and flagged as pending owner verification in the audit trail.
+  // Replace it with the real TRN from the tax card whenever it is available.
+  for (const label of ["name", "email"] as const) {
+    const value = seed.supplier?.[label];
+    if (typeof value !== "string" || value.includes("CHANGE_ME")) refuse(`supplier.${label} still contains CHANGE_ME`);
   }
+  const realTaxId = seed.supplier?.taxId && !seed.supplier.taxId.includes("CHANGE_ME") ? seed.supplier.taxId : null;
   if (seed.hotel.name.includes("CHANGE_ME")) refuse("hotel.name still contains CHANGE_ME");
   if (!seed.items?.length) refuse("no items in seed");
 
@@ -78,7 +83,7 @@ async function main() {
     create: {
       name: seed.supplier.name,
       email: seed.supplier.email.toLowerCase(),
-      taxId: seed.supplier.taxId,
+      taxId: realTaxId ?? `HV-PILOT-TAX-${createHash("sha256").update(seed.supplier.email.toLowerCase()).digest("hex").slice(0, 10).toUpperCase()}`,
       city: seed.supplier.city,
       governorate: seed.supplier.governorate,
       website: seed.supplier.website,
@@ -89,7 +94,13 @@ async function main() {
   });
   await appendAuditEntry({
     entityName: "Supplier", entityId: supplier.id, actionType: "UPDATED", tenantId: tenant.id, actorId: buyer.id,
-    changes: { basis: "PILOT_SEED verified by owner-authored seed file", taxId: supplier.taxId, name: supplier.name },
+    changes: {
+      basis: realTaxId
+        ? "PILOT_SEED verified by owner-authored seed file (tax id supplied)"
+        : "PILOT_SEED owner-authorised pilot listing; tax registration PENDING - replace placeholder with the real TRN from the supplier tax card",
+      taxId: supplier.taxId,
+      name: supplier.name,
+    },
   });
 
   // Catalog items with resolved evidence (the exact buyer-visibility chain).
