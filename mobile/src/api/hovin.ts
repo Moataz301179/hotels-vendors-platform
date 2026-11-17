@@ -92,6 +92,17 @@ export type PhoneTask = {
   lines?: number;
 };
 
+export type ReorderSuggestion = {
+  productId: string;
+  name: string;
+  sku: string;
+  unit: string;
+  image: string | null;
+  quantity: number;
+  confidence: "HIGH" | "MEDIUM";
+  basis: string;
+};
+
 export type PhoneHome = {
   plan: PhonePlan;
   account: PhoneAccount;
@@ -313,6 +324,7 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
       body: JSON.stringify({ orderId, code }),
     }),
     catalog: (query: string) => request<{ products: CatalogProduct[] }>(`/api/v2/marketplace${query ? `?q=${encodeURIComponent(query)}` : ''}`),
+    reorder: () => request<{ suggestions: ReorderSuggestion[]; note: string }>("/api/v2/mobile/reorder"),
     createRfq: (productId: string, quantity: number, idempotencyKey: string) => request<{ rfq: { id: string }; idempotent?: boolean }>('/api/v2/rfq', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-idempotency-key': idempotencyKey },

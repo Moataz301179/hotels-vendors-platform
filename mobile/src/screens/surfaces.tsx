@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Image, ImageBackground, Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import type { CatalogProduct, PhoneHome, PhoneNotification, PhoneOrder, PhoneOrderDetail, PhoneProposal, PhoneTask } from "../api/hovin";
+import type { CatalogProduct, PhoneHome, PhoneNotification, PhoneOrder, PhoneOrderDetail, PhoneProposal, PhoneTask, ReorderSuggestion } from "../api/hovin";
 import { recordedQuoteSpan, type RecordedQuote } from "../intelligence/quotes";
 import { useLocale } from "../i18n";
 import type { MessageKey } from "../i18n/messages";
@@ -87,6 +87,7 @@ export function ProposalBlock({
 
 export function HomeSurface({
   home,
+  reorder = null,
   onOpenProposal,
   onOpenTask,
   onOpenCatalog,
@@ -97,6 +98,7 @@ export function HomeSurface({
   testID = "screen-home",
 }: {
   home: PhoneHome;
+  reorder?: ReorderSuggestion[] | null;
   onOpenProposal: (proposal: PhoneProposal) => void;
   onOpenTask: (task: PhoneTask) => void;
   onOpenCatalog?: () => void;
@@ -141,6 +143,43 @@ export function HomeSurface({
           </View>
         ))}
       </View>
+      {reorder && reorder.length > 0 ? (
+        <View style={{ gap: space.sm }}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+            <T kind="caption" tone="muted">{t("home.reorder.title")}</T>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+              <Ionicons name="sparkles-outline" size={14} color={colors.blue} />
+              <T kind="caption" tone="muted">{t("home.reorder.hint")}</T>
+            </View>
+          </View>
+          <View style={{ gap: 8 }}>
+            {reorder.map((suggestion) => (
+              <Pressable
+                key={suggestion.productId}
+                onPress={() => onOpenCatalog?.()}
+                style={({ pressed }) => ({
+                  flexDirection: "row", alignItems: "center", gap: 12,
+                  borderRadius: 16, borderWidth: 1,
+                  borderColor: pressed ? colors.blue : colors.frame,
+                  backgroundColor: colors.paperRaised, padding: 12,
+                })}
+              >
+                <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+                  <Ionicons name="repeat-outline" size={19} color={colors.blue} />
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <T kind="label">{suggestion.name}</T>
+                  <T kind="caption" tone="muted">{suggestion.basis}</T>
+                </View>
+                <View style={{ alignItems: "flex-end", gap: 2 }}>
+                  <T kind="title">{String(suggestion.quantity)}</T>
+                  <T kind="caption" tone="muted">{suggestion.unit}</T>
+                </View>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      ) : null}
       {home.proposal.action === "wait" ? (
         <View style={{ gap: space.sm }}>
           <Notice>{t("proposal.wait.reason")}</Notice>
