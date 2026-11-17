@@ -4,7 +4,7 @@
  * Prisma CLI. The VPS runtime credential works with the client (the app uses
  * it every request) while the CLI rejects it (P1000), so migrations run here.
  *
- * Behaviour: reads prisma/migrations/*/migration.sql, compares against the
+ * Behaviour: reads each prisma migrations directory SQL file, compares against the
  * _prisma_migrations table, executes missing SQL in order, records each as
  * applied with a checksum. Dollar-quoted bodies ($$ ... $$) are kept intact.
  */

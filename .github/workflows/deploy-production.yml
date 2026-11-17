@@ -386,9 +386,9 @@ jobs:
               const client = new PrismaClient();
               client.$queryRawUnsafe("SELECT 1 as ok")
                 .then(() => console.log("CLIENT-DB-OK"))
-                .catch((error) => console.log("CLIENT-DB-FAIL " + (error && error.message)))
+                .catch((error) => console.log("CLIENT-DB-FAIL", JSON.stringify({ name: error?.name, message: error?.message ?? String(error), code: error?.code, stack: (error?.stack ?? "").split("\n").slice(0, 3) })))
                 .finally(() => client.$disconnect());
-            ' || echo "CLIENT-PROBE-ERROR"
+            ' 2>&1 | head -5 || echo "CLIENT-PROBE-ERROR"
             run_prisma() {
               if [ -x ./node_modules/.bin/prisma ]; then ./node_modules/.bin/prisma "$@"; else npx --yes prisma@6.19.3 "$@"; fi
             }
