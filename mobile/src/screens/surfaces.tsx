@@ -109,11 +109,38 @@ export function HomeSurface({
     <Page testID={testID} refreshing={refreshing} onRefresh={onRefresh}>
       {review ? <Notice>{t("state.review")}</Notice> : null}
       {queued ? <Notice tone="special">{`${queued} · ${t("home.queued")}`}</Notice> : null}
-      {/* Pricing display removed - app is RECEIVING ONLY; decisions stay in web workspace */}
-      <Pan style={{ gap: 4 }}>
-        <T kind="caption" tone="muted">{t(workspaceTitle(home.plan.workspace))}</T>
-        <T kind="title">{home.account.name || home.account.email || home.account.role}</T>
+      {/* Receiving-only contract: hero + the three steps, from the /hovin section. */}
+      <Pan style={{ gap: 10 }}>
+        <T kind="caption" tone="muted">{t("home.hero.eyebrow")}</T>
+        <T kind="title">{t("home.hero.title")}</T>
+        <T kind="body" tone="muted">{t("home.hero.motif")}</T>
+        <T kind="caption" tone="muted">{`${t(workspaceTitle(home.plan.workspace))} · ${home.account.name || home.account.email || home.account.role}`}</T>
       </Pan>
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        {([
+          ["01", "home.step.see", "home.step.see.caption"],
+          ["02", "home.step.count", "home.step.count.caption"],
+          ["03", "home.step.decide", "home.step.decide.caption"],
+        ] as const).map(([index, titleKey, captionKey]) => (
+          <View
+            key={titleKey}
+            style={{
+              flex: 1,
+              gap: 4,
+              paddingVertical: 12,
+              paddingHorizontal: 10,
+              borderRadius: 12,
+              backgroundColor: colors.paperRaised,
+              borderWidth: 1,
+              borderColor: colors.frame,
+            }}
+          >
+            <T kind="caption" tone="muted">{index}</T>
+            <T kind="label">{t(titleKey)}</T>
+            <T kind="caption" tone="muted">{t(captionKey)}</T>
+          </View>
+        ))}
+      </View>
       {home.proposal.action === "wait" ? (
         <View style={{ gap: space.sm }}>
           <Notice>{t("proposal.wait.reason")}</Notice>
