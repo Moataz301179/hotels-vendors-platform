@@ -95,6 +95,20 @@ jobs:
             if (!url.hostname.endsWith(".neon.tech")) throw new Error("Production database URL must target the approved Neon host");
             if (url.searchParams.get("sslmode") !== "verify-full") throw new Error("Production database URL must set sslmode=verify-full");
           '
+          # Redacted structural fingerprint: proves what the secret actually
+          # contains (never prints credential material).
+          node -e '
+            const u = new URL(process.env.PRODUCTION_DATABASE_URL);
+            console.log("URL-SHAPE", JSON.stringify({
+              host: u.hostname,
+              explicitPort: u.port || "none",
+              usernamePresent: Boolean(u.username),
+              passwordLength: u.password ? u.password.length : 0,
+              passwordHasPercentEncoded: u.password.includes("%"),
+              database: u.pathname.replace(/^\//, ""),
+              queryKeys: [...u.searchParams.keys()]
+            }));
+          '
           # Neon computes auto-suspend on idle and can take ~30s to wake from a
           # cold start. A direct connect that races the wake fails instantly
           # with P1001, so poll until the database answers before migrating.
