@@ -6,6 +6,7 @@ import { usePhoneContext } from "../../src/session/usePhone";
 import { ScreenState } from "../../src/components/ui";
 import { Wordmark } from "../../src/components/ui";
 import { colors, fonts } from "../../src/theme";
+import { BootSplash } from "../../src/components/BootSplash";
 
 export default function PhoneLayout() {
   const phone = usePhoneContext();
@@ -14,15 +15,15 @@ export default function PhoneLayout() {
   useEffect(() => {
     if (phone.home?.plan.workspace === "desk") router.replace("/desk");
   }, [phone.home, router]);
-  if (!phone.isLoaded) return <ScreenState title={t("state.loading")} />;
+  if (!phone.isLoaded) return <BootSplash />;
   if (!phone.isSignedIn) return <Redirect href="/sign-in" />;
-  if (phone.phase === "config") return <ScreenState title={t("state.error")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
+  if (phone.phase === "config") return <BootSplash />;
   if (phone.phase === "loading" || !phone.home) {
     if (phone.phase === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
     if (phone.phase === "error") return <ScreenState title={t("state.error")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
-    return <ScreenState title={t("state.loading")} />;
+    return <BootSplash />;
   }
-  if (phone.home.plan.workspace === "desk") return <ScreenState title={t("state.loading")} />;
+  if (phone.home.plan.workspace === "desk") return <BootSplash />;
   const alerts = phone.home.plan.capabilities.includes("notifications");
   const isHotel = phone.home.plan.workspace === "hotel";
   return (

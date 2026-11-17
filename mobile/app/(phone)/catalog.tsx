@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
+import { Modal, Pressable, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@clerk/expo";
 import * as Crypto from "expo-crypto";
 import { useRouter } from "expo-router";
@@ -6,7 +8,8 @@ import { HovinApiError, isRetryableReceiptFailure, type CatalogProduct } from ".
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { CatalogSurface } from "../../src/screens/surfaces";
-import { ScreenState } from "../../src/components/ui";
+import { Button, ScreenState, T } from "../../src/components/ui";
+import { colors, space } from "../../src/theme";
 
 export default function Catalog() {
   const phone = usePhoneContext();
@@ -20,6 +23,7 @@ export default function Catalog() {
   const [phase, setPhase] = useState<"loading" | "ready" | "offline" | "error">("loading");
   const [note, setNote] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
+  const [selected, setSelected] = useState<CatalogProduct | null>(null);
   const load = useCallback(async (nextQuery: string) => {
     try {
       const [result, token] = await Promise.all([phone.client().catalog(nextQuery), getToken()]);
@@ -35,6 +39,7 @@ export default function Catalog() {
   if (phase === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => void load(query)} />;
   if (phase === "error" || !products) return <ScreenState title={phase === "loading" ? t("state.loading") : t("state.error")} action={phase === "error" ? t("action.retry") : undefined} onPress={() => void load(query)} />;
   return (
+    <>
     <CatalogSurface
       products={products}
       imageOrigin={phone.origin.ok ? phone.origin.origin : null}
@@ -59,6 +64,39 @@ export default function Catalog() {
           .catch((error: unknown) => setNote(error instanceof HovinApiError ? error.message : t("state.error")))
           .finally(() => setBusy(false));
       }}
-    />
+        onOpenItem={setSelected}
+      />
+      <Modal visible={Boolean(selected)} transparent animationType="slide" onRequestClose={() => setSelected(null)}>
+        <Pressable style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.55)" }} onPress={() => setSelected(null)} />
+        <View style={{ backgroundColor: colors.paperMid, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: space.lg, gap: space.sm, borderTopWidth: 1, borderColor: colors.frame }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+              <Ionicons name="cube-outline" size={18} color={colors.blue} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <T kind="headline">{selected?.name ?? ""}</T>
+              <T kind="caption" tone="muted">{selected ? `${selected.category} · ${selected.unitOfMeasure}` : ""}</T>
+            </View>
+          </View>
+          <T kind="caption" tone="muted">{t("catalog.anonymousShort")}</T>
+          <Button
+            label={t("catalog.request")}
+            disabled={busy || !phone.home?.permissions.includes("order:create")}
+            onPress={() => {
+              if (!selected) return;
+              const amount = Number(quantity);
+              if (!Number.isInteger(amount) || amount < 1) { setNote(t("catalog.quantity")); return; }
+              setBusy(true);
+              setNote(undefined);
+              void phone.client().createRfq(selected.id, amount, Crypto.randomUUID())
+                .then((result) => { setSelected(null); router.replace({ pathname: "/rfqs", params: { highlight: result.rfq.id } }); })
+                .catch((error: unknown) => setNote(error instanceof HovinApiError ? error.message : t("state.error")))
+                .finally(() => setBusy(false));
+            }}
+          />
+          <Button label={t("catalog.sheet.close")} tone="quiet" onPress={() => setSelected(null)} />
+        </View>
+      </Modal>
+    </>
   );
 }

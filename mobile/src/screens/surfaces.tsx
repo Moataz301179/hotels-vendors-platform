@@ -147,6 +147,7 @@ export function HomeSurface({
   onOpenProposal,
   onOpenTask,
   onOpenCatalog,
+  onOpenAssistant,
   refreshing,
   onRefresh,
   review = false,
@@ -158,6 +159,7 @@ export function HomeSurface({
   onOpenProposal: (proposal: PhoneProposal) => void;
   onOpenTask: (task: PhoneTask) => void;
   onOpenCatalog?: () => void;
+  onOpenAssistant?: () => void;
   refreshing?: boolean;
   onRefresh?: () => void;
   review?: boolean;
@@ -199,6 +201,25 @@ export function HomeSurface({
           </View>
         ))}
       </View>
+      {onOpenAssistant ? (
+        <Pressable
+          onPress={onOpenAssistant}
+          style={({ pressed }) => ({
+            flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 16,
+            borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame,
+            backgroundColor: "rgba(91,146,254,0.12)", padding: 14,
+          })}
+        >
+          <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
+            <Ionicons name="sparkles" size={20} color={colors.onBlue} />
+          </View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <T kind="label">{t("home.ask.title")}</T>
+            <T kind="caption" tone="muted">{t("home.ask.subtitle")}</T>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        </Pressable>
+      ) : null}
       {reorder && reorder.length > 0 ? (
         <View style={{ gap: space.sm }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
@@ -474,9 +495,11 @@ export function CatalogSurface({
   imageOrigin,
   imageToken,
   canRequest = true,
+  onOpenItem,
   testID = "screen-catalog",
 }: {
   products: CatalogProduct[];
+  onOpenItem?: (product: CatalogProduct) => void;
   query: string;
   onQuery: (value: string) => void;
   quantity: string;
@@ -549,6 +572,7 @@ export function CatalogSurface({
                 product={product}
                 imageOrigin={imageOrigin}
                 imageToken={imageToken}
+                onOpen={onOpenItem ? () => onOpenItem(product) : undefined}
                 onRequest={canRequest && !busy ? () => onRequest(product.id) : undefined}
               />
             </MotionEnter>
@@ -559,17 +583,18 @@ export function CatalogSurface({
   );
 }
 
-function CatalogItem({ product, imageOrigin, imageToken, onRequest }: {
+function CatalogItem({ product, imageOrigin, imageToken, onRequest, onOpen }: {
   product: CatalogProduct;
   imageOrigin?: string | null;
   imageToken?: string | null;
   onRequest?: () => void;
+  onOpen?: () => void;
 }) {
   const { t } = useLocale();
   const [imageFailed, setImageFailed] = useState(false);
   const source = buyerImageSource(product.images?.[0], imageOrigin, imageToken);
   return (
-    <View testID={`catalog-${product.id}`} style={{ borderWidth: 1, borderColor: colors.frame, borderRadius: 16, backgroundColor: colors.card, padding: space.sm, gap: space.sm }}>
+    <Pressable testID={`catalog-${product.id}`} onPress={onOpen} disabled={!onOpen} style={({ pressed }) => ({ borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame, borderRadius: 16, backgroundColor: colors.card, padding: space.sm, gap: space.sm })}>
       <View style={{ flexDirection: "row", gap: space.md, alignItems: "center" }}>
         <View style={{ width: 104, height: 104, borderRadius: 10, overflow: "hidden", backgroundColor: colors.paperMid, alignItems: "center", justifyContent: "center" }}>
           {source && !imageFailed ? <Image source={source} resizeMode="cover" onError={() => setImageFailed(true)} style={{ width: 104, height: 104 }} /> : <T kind="caption" tone="muted">{t("catalog.noPhoto")}</T>}
@@ -581,7 +606,7 @@ function CatalogItem({ product, imageOrigin, imageToken, onRequest }: {
         </View>
       </View>
       {onRequest ? <Button label={t("catalog.request")} onPress={onRequest} testID={`request-${product.id}`} /> : null}
-    </View>
+    </Pressable>
   );
 }
 
