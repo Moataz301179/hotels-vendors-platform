@@ -7,6 +7,10 @@ on:
         description: Type APPLY_AFTER_NEON_BACKUP only after a restorable Neon production branch has been created and validated.
         required: true
         type: string
+      pilot_seed:
+        description: Optional — type RUN_PILOT_SEED to create the walkable pilot purchase order from scripts/pilot/pilot-seed.json.
+        required: false
+        type: string
 
 concurrency:
   group: hv-production
@@ -86,6 +90,7 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_HOST_KEY: ${{ secrets.VPS_SSH_HOST_KEY }}
+          PILOT_SEED: ${{ inputs.pilot_seed }}
         run: |
           set -euo pipefail
           test -n "$PRODUCTION_DATABASE_URL"
@@ -156,6 +161,10 @@ jobs:
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
           DATABASE_URL="$PRODUCTION_DATABASE_URL" node scripts/verify-live-procurement-schema.mjs
           DATABASE_URL="$PRODUCTION_DATABASE_URL" HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 npx tsx scripts/catalog/publish-production-catalog.ts
+          if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
+            echo "Pilot seed requested — creating the walkable purchase order."
+            DATABASE_URL="$PRODUCTION_DATABASE_URL" npx tsx scripts/pilot/bootstrap-pilot.ts --file scripts/pilot/pilot-seed.json
+          fi
   deploy:
     needs: [require-main-ref, database]
     if: github.ref == 'refs/heads/main'

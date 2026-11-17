@@ -1,0 +1,29 @@
+{
+  "_instructions": "Fill every CHANGE_ME with REAL data, set confirm to RUN_PILOT_SEED, commit, then dispatch Production Deploy with pilot_seed=RUN_PILOT_SEED. The supplier must be a real business whose owner (you) is authorising the pilot catalog listing.",
+  "confirm": "CHANGE_ME_TO_RUN_PILOT",
+  "hotel": {
+    "name": "CHANGE_ME_HOTEL_NAME",
+    "city": "Hurghada",
+    "governorate": "Red Sea"
+  },
+  "supplier": {
+    "name": "CHANGE_ME_SUPPLIER_LEGAL_NAME",
+    "email": "CHANGE_ME@example.com",
+    "taxId": "CHANGE_ME_TAX_ID",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "website": "https://CHANGE_ME"
+  },
+  "users": {
+    "buyerEmail": "CHANGE_ME_BUYER_EMAIL",
+    "receivingEmail": "hotelsvendors.mobile@gmail.com"
+  },
+  "items": [
+    { "name": "Long-grain rice 25kg", "category": "F_AND_B", "unit": "bag", "price": 1850, "qty": 40 },
+    { "name": "Sunflower oil 18L", "category": "F_AND_B", "unit": "tin", "price": 2100, "qty": 20 },
+    { "name": "Mineral water 600ml case", "category": "F_AND_B", "unit": "case", "price": 95, "qty": 200 },
+    { "name": "Bath towel 70x140 white", "category": "GUEST_SUPPLIES", "unit": "piece", "price": 185, "qty": 150 },
+    { "name": "Laundry detergent 20kg", "category": "CONSUMABLES", "unit": "drum", "price": 1450, "qty": 12 },
+    { "name": "Guest amenity kit standard", "category": "GUEST_SUPPLIES", "unit": "set", "price": 32, "qty": 500 }
+  ]
+}
