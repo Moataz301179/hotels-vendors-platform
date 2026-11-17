@@ -174,6 +174,16 @@ jobs:
           tar -C . -rf hv-release.tar scripts/reconcile-nginx-csp.mjs
           tar -C . -rf hv-release.tar scripts/recovery/verify-production-pm2-state.mjs
           tar -C . -rf hv-release.tar deploy/pm2/start-protected.sh
+          # Database work runs on the VPS with its own runtime credential
+          # (option B: the credential never leaves the host). Ship the schema,
+          # migrations, and the scripts they need - but never node_modules dev
+          # binaries, which are resolved via pinned npx versions instead.
+          tar -C . -rf hv-release.tar prisma/schema.prisma prisma/migrations
+          tar -C . -rf hv-release.tar lib
+          tar -C . -rf hv-release.tar scripts/catalog scripts/pilot
+          tar -C . -rf hv-release.tar scripts/pilot/pilot-seed.json
+          tar -C . -rf hv-release.tar tsconfig.json
+          tar -C . -rf hv-release.tar certs 2>/dev/null || true
           gzip hv-release.tar
           mv hv-release.tar.gz hv-release.tgz
       - name: Configure SSH
@@ -370,6 +380,22 @@ jobs:
               if [ -x ./node_modules/.bin/tsx ]; then ./node_modules/.bin/tsx "$@"; else npx --yes tsx@4.23.15 "$@"; fi
             }
             run_prisma migrate deploy
+            HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 run_tsx scripts/catalog/publish-production-catalog.ts
+            if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
+              echo "Pilot seed requested — creating the walkable purchase order."
+              run_tsx scripts/pilot/bootstrap-pilot.ts --file scripts/pilot/pilot-seed.json
+            fi
+          )
+          (
+            cd "$RELEASE"
+            echo "Applying migrations with the release runtime credential (VPS-side)."
+            run_prisma() {
+              if [ -x ./node_modules/.bin/prisma ]; then ./node_modules/.bin/prisma "$@"; else npx --yes prisma@6.19.3 "$@"; fi
+            }
+            run_tsx() {
+              if [ -x ./node_modules/.bin/tsx ]; then ./node_modules/.bin/tsx "$@"; else npx --yes tsx@4.23.15 "$@"; fi
+            }
+            run_prisma migrate deploy --schema prisma/schema.prisma
             HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 run_tsx scripts/catalog/publish-production-catalog.ts
             if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
               echo "Pilot seed requested — creating the walkable purchase order."
