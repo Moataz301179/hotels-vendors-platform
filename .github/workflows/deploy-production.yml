@@ -362,32 +362,6 @@ jobs:
            esac
           (
             cd "$RELEASE"
-            # Database work runs HERE, on the VPS, with the credential the
-            # runtime actually uses. The GitHub runner's secret proved stale
-            # and the runner<->Neon path chronically flaky; this path is the
-            # one the live app authenticates with every request.
-            echo "Applying migrations with the release runtime credential (VPS-side)."
-            # Use the release's pinned CLIs. `npx` resolved prisma@8.0.0-rc
-            # from the network and refused the Prisma 7 `migrate deploy`.
-            # The release is a standalone bundle without dev CLI binaries on
-            # PATH; a quoted "npx --yes pkg@ver" string is ONE word to the
-            # shell (exit 127), and bare npx pulled prisma@8.0.0-rc. Use
-            # functions with pinned versions as the fallback.
-            run_prisma() {
-              if [ -x ./node_modules/.bin/prisma ]; then ./node_modules/.bin/prisma "$@"; else npx --yes prisma@6.19.3 "$@"; fi
-            }
-            run_tsx() {
-              if [ -x ./node_modules/.bin/tsx ]; then ./node_modules/.bin/tsx "$@"; else npx --yes tsx@4.23.15 "$@"; fi
-            }
-            run_prisma migrate deploy
-            HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 run_tsx scripts/catalog/publish-production-catalog.ts
-            if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
-              echo "Pilot seed requested — creating the walkable purchase order."
-              run_tsx scripts/pilot/bootstrap-pilot.ts --file scripts/pilot/pilot-seed.json
-            fi
-          )
-          (
-            cd "$RELEASE"
             echo "Applying migrations with the release runtime credential (VPS-side)."
             # Isolation probe: print a masked shape of the runtime URL and
             # prove client vs CLI connectivity with the same environment.
