@@ -25,7 +25,7 @@ type Seed = {
   confirm: string;
   tenantSlug?: string;
   hotel: { name: string; city: string; governorate: string };
-  supplier: { name: string; email: string; taxId: string; city: string; governorate: string; website?: string };
+  supplier: { name: string; legalName?: string; email: string; taxId: string; city: string; governorate: string; website?: string };
   users: { buyerEmail: string; receivingEmail?: string };
   items: SeedItem[];
   order?: { estimatedDeliveryDays?: number };
@@ -83,10 +83,12 @@ async function main() {
       status: "ACTIVE",
       isVerified: true,
       name: seed.supplier.name,
+      ...(seed.supplier.legalName ? { legalName: seed.supplier.legalName } : {}),
       ...(realTaxId ? { taxId: realTaxId } : {}),
     },
     create: {
       name: seed.supplier.name,
+      legalName: seed.supplier.legalName || null,
       email: seed.supplier.email.toLowerCase(),
       taxId: realTaxId ?? `HV-PILOT-TAX-${createHash("sha256").update(seed.supplier.email.toLowerCase()).digest("hex").slice(0, 10).toUpperCase()}`,
       city: seed.supplier.city,

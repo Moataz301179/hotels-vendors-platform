@@ -12,7 +12,8 @@
     "taxId": "",
     "city": "Alexandria",
     "governorate": "Alexandria",
-    "website": "https://hotelsvendors.com"
+    "website": "https://hotelsvendors.com",
+    "legalName": ""
   },
   "users": {
     "buyerEmail": "pss.alexandria@gmail.com",
