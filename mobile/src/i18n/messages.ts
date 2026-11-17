@@ -2,6 +2,8 @@ export const messages = {
   en: {
     "nav.today": "Today",
     "nav.work": "Work",
+    "nav.catalog": "Catalog",
+    "nav.orders": "Orders",
     "nav.ai": "AI",
     "nav.alerts": "Alerts",
     "nav.account": "Account",
@@ -170,6 +172,8 @@ export const messages = {
   ar: {
     "nav.today": "اليوم",
     "nav.work": "العمل",
+    "nav.catalog": "الكتالوج",
+    "nav.orders": "الطلبات",
     "nav.ai": "ذكاء",
     "nav.alerts": "التنبيهات",
     "nav.account": "الحساب",

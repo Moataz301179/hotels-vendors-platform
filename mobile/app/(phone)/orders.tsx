@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "expo-router";
-import type { PhoneOrder } from "../src/api/hovin";
-import { HovinApiError, isRetryableReceiptFailure } from "../src/api/hovin";
-import { useLocale } from "../src/i18n";
-import { usePhoneContext } from "../src/session/usePhone";
-import { OrdersSurface } from "../src/screens/surfaces";
-import { ScreenState } from "../src/components/ui";
+import type { PhoneOrder } from "../../src/api/hovin";
+import { HovinApiError, isRetryableReceiptFailure } from "../../src/api/hovin";
+import { useLocale } from "../../src/i18n";
+import { usePhoneContext } from "../../src/session/usePhone";
+import { OrdersSurface } from "../../src/screens/surfaces";
+import { ScreenState } from "../../src/components/ui";
 
 export default function Orders() {
   const phone = usePhoneContext();

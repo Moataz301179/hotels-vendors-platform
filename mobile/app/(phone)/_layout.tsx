@@ -24,6 +24,7 @@ export default function PhoneLayout() {
   }
   if (phone.home.plan.workspace === "desk") return <ScreenState title={t("state.loading")} />;
   const alerts = phone.home.plan.capabilities.includes("notifications");
+  const isHotel = phone.home.plan.workspace === "hotel";
   return (
     <Tabs
       screenOptions={{
@@ -38,8 +39,12 @@ export default function PhoneLayout() {
       }}
     >
       <Tabs.Screen name="index" options={{ title: t("nav.today"), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "home" : "home-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
-      <Tabs.Screen name="work" options={{ title: t("nav.work"), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "grid" : "grid-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
-      <Tabs.Screen name="assistant" options={{ title: t("nav.ai"), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "sparkles" : "sparkles-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
+      {/* Buyer IA (MaxAB/Cartona pattern): Home · Catalog · Orders · Alerts · Account.
+          Work is the supplier workspace; the assistant stays a route, not a tab. */}
+      <Tabs.Screen name="catalog" options={{ title: t("nav.catalog"), href: isHotel ? undefined : null, tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "grid" : "grid-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
+      <Tabs.Screen name="orders" options={{ title: t("nav.orders"), href: isHotel ? undefined : null, tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "receipt" : "receipt-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
+      <Tabs.Screen name="work" options={{ title: t("nav.work"), href: isHotel ? null : undefined, tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "grid" : "grid-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
+      <Tabs.Screen name="assistant" options={{ title: t("nav.ai"), href: null, tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "sparkles" : "sparkles-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
       <Tabs.Screen name="alerts" options={{ title: t("nav.alerts"), href: alerts ? undefined : null, tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "notifications" : "notifications-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
       <Tabs.Screen name="account" options={{ title: t("nav.account"), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? "person-circle" : "person-circle-outline"} color={typeof color === "string" ? color : colors.ink} size={size} /> }} />
     </Tabs>

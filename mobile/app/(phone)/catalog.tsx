@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@clerk/expo";
 import * as Crypto from "expo-crypto";
 import { useRouter } from "expo-router";
-import { HovinApiError, isRetryableReceiptFailure, type CatalogProduct } from "../src/api/hovin";
-import { useLocale } from "../src/i18n";
-import { usePhoneContext } from "../src/session/usePhone";
-import { CatalogSurface } from "../src/screens/surfaces";
-import { ScreenState } from "../src/components/ui";
+import { HovinApiError, isRetryableReceiptFailure, type CatalogProduct } from "../../src/api/hovin";
+import { useLocale } from "../../src/i18n";
+import { usePhoneContext } from "../../src/session/usePhone";
+import { CatalogSurface } from "../../src/screens/surfaces";
+import { ScreenState } from "../../src/components/ui";
 
 export default function Catalog() {
   const phone = usePhoneContext();
