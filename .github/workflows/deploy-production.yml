@@ -179,7 +179,9 @@ jobs:
             # chronically (Nov 11, Nov 14, Nov 17 outages) while the VPS
             # reaches Neon reliably. Tunnel the connection through the VPS:
             # map the original hostname to 127.0.0.1 so sslmode=verify-full
-            # still verifies Neon's certificate against it.
+            # still verifies Neon's certificate against it. The tunnel uses
+            # local port 15432 because runner images ship a local PostgreSQL
+            # already bound to 5432.
             echo "Direct runner connection failed after 2 minutes. Falling back to a VPS tunnel."
             test -n "$SSH_KEY" -a -n "$VPS_HOST" -a -n "$VPS_USER" -a -n "$VPS_SSH_HOST_KEY"
             install -m 700 -d ~/.ssh
@@ -191,7 +193,9 @@ jobs:
             DB_HOST="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).hostname)')"
             DB_PORT="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).port || 5432)')"
             echo "127.0.0.1 $DB_HOST" | sudo tee -a /etc/hosts >/dev/null
-            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "5432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST"
+            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "15432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST"
+            sleep 2
+            PRODUCTION_DATABASE_URL="$(node -e 'const u=new URL(process.env.PRODUCTION_DATABASE_URL); u.port="15432"; console.log(u.toString())')"
           fi
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate deploy
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
