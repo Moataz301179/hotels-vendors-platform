@@ -58,8 +58,92 @@ jobs:
           if [ "$r" = "completed success" ]; then continue; fi
           echo "::error::Required check $check on $SHA did not finish within 30 minutes."; exit 1
           done
-  deploy:
+  database:
     needs: require-main-ref
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci --legacy-peer-deps
+      - run: npx prisma generate
+      - name: Require explicit production migration confirmation
+        env:
+          PRODUCTION_MIGRATION_CONFIRMATION: ${{ inputs.production_migration_confirmation }}
+        run: |
+          set -euo pipefail
+          # Trim accidental leading/trailing whitespace from the workflow_dispatch input.
+          confirmation="$(printf '%s' "${PRODUCTION_MIGRATION_CONFIRMATION:-}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          test "$confirmation" = "APPLY_AFTER_NEON_BACKUP"
+      - name: Apply approved production migrations and verify the schema
+        env:
+          PRODUCTION_DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_HOST_KEY: ${{ secrets.VPS_SSH_HOST_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$PRODUCTION_DATABASE_URL"
+          node -e '
+            const url = new URL(process.env.PRODUCTION_DATABASE_URL);
+            if (url.protocol !== "postgresql:" && url.protocol !== "postgres:") throw new Error("Production database URL must use PostgreSQL");
+            if (!url.hostname.endsWith(".neon.tech")) throw new Error("Production database URL must target the approved Neon host");
+            if (url.searchParams.get("sslmode") !== "verify-full") throw new Error("Production database URL must set sslmode=verify-full");
+          '
+          # Neon computes auto-suspend on idle and can take ~30s to wake from a
+          # cold start. A direct connect that races the wake fails instantly
+          # with P1001, so poll until the database answers before migrating.
+          DB_AWAKE=0
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status >/dev/null 2>&1; then
+              DB_AWAKE=1
+              break
+            fi
+            echo "Database not reachable yet (attempt $attempt/12). Neon compute may be waking from suspend; retrying in 10s."
+            sleep 10
+          done
+          if [ "$DB_AWAKE" != "1" ]; then
+            # Fallback: the GitHub runner <-> Neon network path has flaked
+            # chronically (Nov 11, Nov 14, Nov 17 outages) while the VPS
+            # reaches Neon reliably. Tunnel the connection through the VPS:
+            # map the original hostname to 127.0.0.1 so sslmode=verify-full
+            # still verifies Neon's certificate against it. The tunnel uses
+            # local port 15432 because runner images ship a local PostgreSQL
+            # already bound to 5432.
+            echo "Direct runner connection failed after 2 minutes. Falling back to a VPS tunnel."
+            test -n "$SSH_KEY" -a -n "$VPS_HOST" -a -n "$VPS_USER" -a -n "$VPS_SSH_HOST_KEY"
+            install -m 700 -d ~/.ssh
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+            chmod 600 ~/.ssh/id_ed25519
+            printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
+            chmod 600 ~/.ssh/known_hosts
+            ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
+            DB_HOST="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).hostname)')"
+            DB_PORT="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).port || 5432)')"
+            echo "Tunnel target ${DB_HOST}:${DB_PORT} (local forward 5432 -> remote ${DB_PORT})"
+            # Free local 5432 first: runner images ship a PostgreSQL service that
+            # may already be listening. The vaulted URL is used BYTE-EXACT after
+            # this — no string rewriting, so credentials can never be damaged.
+            ( sudo systemctl stop postgresql 2>/dev/null || sudo service postgresql stop 2>/dev/null || true )
+            ( sudo pkill -f "postgres -D" 2>/dev/null || true )
+            sleep 2
+            echo "127.0.0.1 $DB_HOST" | sudo tee -a /etc/hosts >/dev/null
+            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "5432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST" || {
+              echo "::error::Local port 5432 is still occupied after stopping PostgreSQL - cannot open the tunnel"; ss -ltnp 2>/dev/null | grep 5432 || true; exit 1;
+            }
+            sleep 2
+          fi
+          DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate deploy
+          DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
+          DATABASE_URL="$PRODUCTION_DATABASE_URL" node scripts/verify-live-procurement-schema.mjs
+          DATABASE_URL="$PRODUCTION_DATABASE_URL" HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 npx tsx scripts/catalog/publish-production-catalog.ts
+  deploy:
+    needs: [require-main-ref, database]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -138,77 +222,6 @@ jobs:
           tar -C . -rf hv-release.tar deploy/pm2/start-protected.sh
           gzip hv-release.tar
           mv hv-release.tar.gz hv-release.tgz
-      - name: Require explicit production migration confirmation
-        env:
-          PRODUCTION_MIGRATION_CONFIRMATION: ${{ inputs.production_migration_confirmation }}
-        run: |
-          set -euo pipefail
-          # Trim accidental leading/trailing whitespace from the workflow_dispatch input.
-          confirmation="$(printf '%s' "${PRODUCTION_MIGRATION_CONFIRMATION:-}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
-          test "$confirmation" = "APPLY_AFTER_NEON_BACKUP"
-      - name: Apply approved production migrations and verify the schema
-        env:
-          PRODUCTION_DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
-          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
-          VPS_SSH_HOST_KEY: ${{ secrets.VPS_SSH_HOST_KEY }}
-        run: |
-          set -euo pipefail
-          test -n "$PRODUCTION_DATABASE_URL"
-          node -e '
-            const url = new URL(process.env.PRODUCTION_DATABASE_URL);
-            if (url.protocol !== "postgresql:" && url.protocol !== "postgres:") throw new Error("Production database URL must use PostgreSQL");
-            if (!url.hostname.endsWith(".neon.tech")) throw new Error("Production database URL must target the approved Neon host");
-            if (url.searchParams.get("sslmode") !== "verify-full") throw new Error("Production database URL must set sslmode=verify-full");
-          '
-          # Neon computes auto-suspend on idle and can take ~30s to wake from a
-          # cold start. A direct connect that races the wake fails instantly
-          # with P1001, so poll until the database answers before migrating.
-          DB_AWAKE=0
-          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
-            if DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status >/dev/null 2>&1; then
-              DB_AWAKE=1
-              break
-            fi
-            echo "Database not reachable yet (attempt $attempt/12). Neon compute may be waking from suspend; retrying in 10s."
-            sleep 10
-          done
-          if [ "$DB_AWAKE" != "1" ]; then
-            # Fallback: the GitHub runner <-> Neon network path has flaked
-            # chronically (Nov 11, Nov 14, Nov 17 outages) while the VPS
-            # reaches Neon reliably. Tunnel the connection through the VPS:
-            # map the original hostname to 127.0.0.1 so sslmode=verify-full
-            # still verifies Neon's certificate against it. The tunnel uses
-            # local port 15432 because runner images ship a local PostgreSQL
-            # already bound to 5432.
-            echo "Direct runner connection failed after 2 minutes. Falling back to a VPS tunnel."
-            test -n "$SSH_KEY" -a -n "$VPS_HOST" -a -n "$VPS_USER" -a -n "$VPS_SSH_HOST_KEY"
-            install -m 700 -d ~/.ssh
-            printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
-            chmod 600 ~/.ssh/id_ed25519
-            printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
-            chmod 600 ~/.ssh/known_hosts
-            ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
-            DB_HOST="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).hostname)')"
-            DB_PORT="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).port || 5432)')"
-            echo "Tunnel target ${DB_HOST}:${DB_PORT} (local forward 5432 -> remote ${DB_PORT})"
-            # Free local 5432 first: runner images ship a PostgreSQL service that
-            # may already be listening. The vaulted URL is used BYTE-EXACT after
-            # this — no string rewriting, so credentials can never be damaged.
-            ( sudo systemctl stop postgresql 2>/dev/null || sudo service postgresql stop 2>/dev/null || true )
-            ( sudo pkill -f "postgres -D" 2>/dev/null || true )
-            sleep 2
-            echo "127.0.0.1 $DB_HOST" | sudo tee -a /etc/hosts >/dev/null
-            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "5432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST" || {
-              echo "::error::Local port 5432 is still occupied after stopping PostgreSQL - cannot open the tunnel"; ss -ltnp 2>/dev/null | grep 5432 || true; exit 1;
-            }
-            sleep 2
-          fi
-          DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate deploy
-          DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
-          DATABASE_URL="$PRODUCTION_DATABASE_URL" node scripts/verify-live-procurement-schema.mjs
-          DATABASE_URL="$PRODUCTION_DATABASE_URL" HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 npx tsx scripts/catalog/publish-production-catalog.ts
       - name: Configure SSH
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
