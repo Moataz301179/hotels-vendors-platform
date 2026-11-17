@@ -4963,3 +4963,46 @@ model PlatformCommission {
 
   @@index([tenantId, supplierId])
 }
+
+/// Private contracted price for one hotel with one of its approved vendors.
+/// Never public: visible only to that hotel and that supplier.
+model HotelVendorPrice {
+  id            String    @id @default(cuid())
+  tenantId      String
+  hotelId       String
+  supplierId    String
+  productId     String
+  unitPrice     Decimal   @db.Decimal(12, 2)
+  currency      String    @default("EGP")
+  unitOfMeasure String?
+  specNote      String?
+  validFrom     DateTime  @default(now())
+  validUntil    DateTime?
+  createdById   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  uuid          String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt     DateTime?
+
+  @@unique([hotelId, supplierId, productId])
+  @@index([tenantId, hotelId])
+  @@index([supplierId])
+}
+
+/// The hotel's approved vendor list — the only recipients of its private RFQs.
+model HotelApprovedVendor {
+  id         String    @id @default(cuid())
+  tenantId   String
+  hotelId    String
+  supplierId String
+  status     String    @default("APPROVED")
+  note       String?
+  approvedBy String?
+  approvedAt DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+  uuid       String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt  DateTime?
+
+  @@unique([hotelId, supplierId])
+  @@index([tenantId, hotelId])
+}
