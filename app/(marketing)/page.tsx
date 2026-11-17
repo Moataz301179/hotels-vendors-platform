@@ -17,11 +17,12 @@ import heroStyles from "./public-home-hero.module.css";
 import styles from "./public-home.module.css";
 
 const categories = [
-  { title: "Restaurants & bars", body: "Ingredients, beverage operations, table service and kitchen needs.", image: "/category-food-beverage.png", alt: "Hotel food and beverage operating area", group: "Restaurants & bars", icon: ShoppingBag },
+  { title: "Restaurants & bars", body: "Ingredients, beverage operations, table service and kitchen needs.", image: "/category-food-beverage-v2.jpg", alt: "Hotel food and beverage operating area", group: "Restaurants & bars", icon: ShoppingBag },
   { title: "Housekeeping & laundry", body: "Cleaning consumables, linen, textile care and daily turnover.", image: "/category-housekeeping.png", alt: "Hotel housekeeping room with linen and cleaning supplies", group: "Housekeeping & laundry", icon: Sparkles },
   { title: "Guest rooms & amenities", body: "In-room amenities, replenishment and guest-facing operating supplies.", image: "/category-guest-supplies.png", alt: "Hotel guest amenities prepared for operational use", group: "Guest rooms & amenities", icon: PackageCheck },
   { title: "Engineering & maintenance", body: "Property systems, replacement parts, tools and planned maintenance.", image: "/category-engineering-ffe.png", alt: "Hotel engineering components on a workbench", group: "Engineering & maintenance", icon: Truck },
-  { title: "Furniture, fixtures & outdoor", body: "Rooms, lobby, pool, beach and outdoor furnishing requirements.", image: "/category-furniture-fixtures.jpg", alt: "Hotel lobby with sofa seating and fixtures", group: "Furniture, fixtures & outdoor", icon: PackageSearch },
+  { title: "Furniture, fixtures & outdoor", body: "Rooms, lobby, pool, beach and outdoor furnishing requirements.", image: "/category-furniture-fixtures-v2.jpg", alt: "Hotel lobby with sofa seating and fixtures", group: "Furniture, fixtures & outdoor", icon: PackageSearch },
+  { title: "Hotel technology", body: "Guest-room controls, connectivity and property systems for reliable hotel operations.", image: "/category-hotel-technology.jpg", alt: "Hotel guest-room technology and connected property equipment", group: "Hotel technology", icon: ShieldCheck },
   { title: "Hotel services", body: "Specialist scopes for maintenance, compliance and operating support.", image: "/hv-workspace-team.webp", alt: "Hotel operations team coordinating service requirements", group: "Hotel services", icon: ShieldCheck },
 ];
 
@@ -29,22 +30,24 @@ export default function MarketingPage() {
   return (
     <main className={styles.home}>
       <section className={heroStyles.hero} aria-label="HotelsVendors platform introduction">
+        <div className={heroStyles.media} aria-hidden="true">
+          <Image src="/hero-clean.jpeg" alt="" fill priority sizes="100vw" />
+        </div>
         <div className={heroStyles.shell}>
           <div className={heroStyles.topBand}>
             <div className={heroStyles.copy}>
-              <p className={heroStyles.brand}>HOTELSVENDORS</p>
+              <p className={heroStyles.meta}>EGYPT · HOSPITALITY PROCUREMENT SOFTWARE</p>
               <h1>We are the full operating network for hotel procurement.</h1>
             </div>
             <div className={heroStyles.brief}>
-              <p className={heroStyles.meta}>EGYPT · HOSPITALITY PROCUREMENT SOFTWARE</p>
               <p className={heroStyles.lead}>
                 Source, approve, deliver and prove what arrived—on one sealed commercial trail your teams can trust.
               </p>
-              <p className={heroStyles.funderOption} lang="ar" dir="rtl">
-                خيار للمورّد: الحصول على مستحقاته خلال ٤٨ ساعة عبر جهات تمويل مستقلة ضمن الشبكة
+              <p className={heroStyles.funderOption}>
+                A faster route to payment for suppliers: request settlement within 48 hours through an independent network funder, subject to its approval and terms.
               </p>
               <p className={heroStyles.funderOptionNote}>
-                Vendor option via independent network funders — HotelsVendors does not lend.{" "}
+                HotelsVendors does not lend.{" "}
                 <Link href="/solutions/funders">How referrals work</Link>
               </p>
               <div className={heroStyles.actions}>
@@ -58,9 +61,10 @@ export default function MarketingPage() {
               <p className={heroStyles.trustLine}>Identity and commercial terms stay sealed until the authorized stage.</p>
             </div>
           </div>
-          <SignalFolio />
         </div>
       </section>
+
+      <div className={heroStyles.networkPreview}><div className={heroStyles.shell}><SignalFolio /></div></div>
 
       <section className={styles.carouselSection} aria-labelledby="journeys-title">
         <div className={styles.shell}>
