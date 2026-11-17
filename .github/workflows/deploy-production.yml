@@ -389,17 +389,32 @@ jobs:
           (
             cd "$RELEASE"
             echo "Applying migrations with the release runtime credential (VPS-side)."
-            # Isolation probe: the app's Prisma client works with this env, so
-            # prove client vs CLI. A client success with a CLI P1000 means the
-            # CLI mishandles this URL (e.g. pooled channel_binding).
+            # Isolation probe: print a masked shape of the runtime URL and
+            # prove client vs CLI connectivity with the same environment.
+            node -e '
+              const raw = process.env.DATABASE_URL || "";
+              try {
+                const u = new URL(raw);
+                console.log("VPS-DB-SHAPE", JSON.stringify({
+                  host: u.hostname,
+                  explicitPort: u.port || "none",
+                  userLen: u.username ? u.username.length : 0,
+                  passLen: u.password ? u.password.length : 0,
+                  passHasPercent: u.password.includes("%"),
+                  params: [...u.searchParams.keys()],
+                }));
+              } catch (error) {
+                console.log("VPS-DB-SHAPE-INVALID", error.message);
+              }
+            ' || echo "SHAPE-PROBE-ERROR"
             node -e '
               const { PrismaClient } = require("@prisma/client");
               const client = new PrismaClient();
-              client.$queryRawUnsafe("SELECT 1")
+              client.$queryRawUnsafe("SELECT 1 as ok")
                 .then(() => console.log("CLIENT-DB-OK"))
-                .catch((error) => { console.error("CLIENT-DB-FAIL", error.message); })
+                .catch((error) => console.log("CLIENT-DB-FAIL " + (error && error.message)))
                 .finally(() => client.$disconnect());
-            '
+            ' || echo "CLIENT-PROBE-ERROR"
             run_prisma() {
               if [ -x ./node_modules/.bin/prisma ]; then ./node_modules/.bin/prisma "$@"; else npx --yes prisma@6.19.3 "$@"; fi
             }
