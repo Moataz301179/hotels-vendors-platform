@@ -327,6 +327,16 @@ jobs:
           cat "$RUNTIME_ARCHIVE" >> "$RELEASE/.runtime-env"
           rm -f "$RUNTIME_ARCHIVE"
           chmod 600 "$RELEASE/.runtime-env"
+          # ETA preproduction trusts its own private CA. Install the bundled
+          # root certificate at a stable path and point the runtime at it only
+          # for the preprod environment (production ETA uses public roots).
+          if [ "${ETA_ENVIRONMENT:-}" = "preprod" ] && [ -f "$RELEASE/certs/eta-preprod-root-ca.crt" ]; then
+            mkdir -p /var/www/hv-shared/eta
+            cp "$RELEASE/certs/eta-preprod-root-ca.crt" /var/www/hv-shared/eta/preprod-root-ca.crt
+            sed -i '/^NODE_EXTRA_CA_CERTS=/d' "$RELEASE/.runtime-env"
+            printf 'NODE_EXTRA_CA_CERTS=%s\n' /var/www/hv-shared/eta/preprod-root-ca.crt >> "$RELEASE/.runtime-env"
+            echo "ETA preprod CA installed for the runtime."
+          fi
           set -a
           source "$RELEASE/.runtime-env"
           set +a
