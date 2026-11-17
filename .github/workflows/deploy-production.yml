@@ -359,10 +359,14 @@ jobs:
             echo "Applying migrations with the release runtime credential (VPS-side)."
             # Use the release's pinned CLIs. `npx` resolved prisma@8.0.0-rc
             # from the network and refused the Prisma 7 `migrate deploy`.
+            # The release is a standalone bundle without dev CLI binaries on
+            # PATH, and bare `npx` pulled prisma@8.0.0-rc (refuses Prisma 6/7
+            # migrations). Prefer a local bin, otherwise pin the project's own
+            # CLI versions so VPS runs match what generated the client.
             PRISMA="./node_modules/.bin/prisma"
-            [ -x "$PRISMA" ] || PRISMA="npx --no-install prisma"
+            [ -x "$PRISMA" ] || PRISMA="npx --yes prisma@6.19.3"
             TSX="./node_modules/.bin/tsx"
-            [ -x "$TSX" ] || TSX="npx --no-install tsx"
+            [ -x "$TSX" ] || TSX="npx --yes tsx@4.23.15"
             DATABASE_URL="$DATABASE_URL" "$PRISMA" migrate deploy
             DATABASE_URL="$DATABASE_URL" HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 "$TSX" scripts/catalog/publish-production-catalog.ts
             if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
