@@ -34,6 +34,7 @@ export async function GET() {
       detail: signal.detail,
       confidence: signal.confidence,
       basis: signal.basis,
+      action: signal.action ?? null,
     })),
     summary: {
       categoriesConsidered: result.categoriesConsidered,

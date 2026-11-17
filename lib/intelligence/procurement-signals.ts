@@ -15,6 +15,8 @@ export type ProcurementSignal = {
   detail: string;
   confidence: "HIGH" | "MEDIUM";
   basis: string;
+  /** The one concrete action this signal supports. */
+  action?: { label: string; href: string };
 };
 
 export type ProcurementSignals = {
@@ -77,6 +79,7 @@ export function buildProcurementSignals(
         detail: `Recorded ${Math.round(recordedThisMonth).toLocaleString("en-EG")} EGP of an expected ~${Math.round(trailingAverage).toLocaleString("en-EG")} EGP month; consider opening the requirement while the response window allows it.`,
         confidence,
         basis,
+        action: { label: "Record the requirement", href: `/workspace/marketplace?category=${encodeURIComponent(category)}` },
       });
     }
 
@@ -90,6 +93,7 @@ export function buildProcurementSignals(
         detail: `${Math.round(recordedThisMonth).toLocaleString("en-EG")} EGP versus a ${Math.round(trailingAverage).toLocaleString("en-EG")} EGP trailing average (${Math.round(excess).toLocaleString("en-EG")} EGP above). Review the orders behind it.`,
         confidence,
         basis,
+        action: { label: "Review the orders behind it", href: "/orders" },
       });
     }
   }

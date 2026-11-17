@@ -18,7 +18,7 @@ type Opportunity = {
 
 type Receipt = { id: string; orderNumber: string; status: string; items: Array<{ productId: string }> };
 type Data = { opportunities: Opportunity[]; canVerifyOutcomes: boolean };
-type Signal = { kind: string; category: string; headline: string; detail: string; confidence: string; basis: string };
+type Signal = { kind: string; category: string; headline: string; detail: string; confidence: string; basis: string; action?: { label: string; href: string } | null };
 type SignalsResponse = { signals: Signal[]; summary: { categoriesConsidered: number; monthsConsidered: number; basisDescription: string } };
 
 const next: Record<string, [string, string]> = {
@@ -98,6 +98,7 @@ export function IntelligenceClient() {
                   <strong>{signal.headline}</strong>
                   <p className="muted">{signal.detail}</p>
                   <small className="muted">Basis: {signal.basis} · confidence {signal.confidence === "HIGH" ? "high" : "medium"}</small>
+                  {signal.action ? <Link href={signal.action.href} className="btn btn-blue" style={{ marginTop: 8, justifySelf: "start" }}>{signal.action.label} →</Link> : null}
                 </div>
               </div>
             ))}
