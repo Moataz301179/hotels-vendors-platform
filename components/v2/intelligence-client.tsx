@@ -18,6 +18,8 @@ type Opportunity = {
 
 type Receipt = { id: string; orderNumber: string; status: string; items: Array<{ productId: string }> };
 type Data = { opportunities: Opportunity[]; canVerifyOutcomes: boolean };
+type Signal = { kind: string; category: string; headline: string; detail: string; confidence: string; basis: string };
+type SignalsResponse = { signals: Signal[]; summary: { categoriesConsidered: number; monthsConsidered: number; basisDescription: string } };
 
 const next: Record<string, [string, string]> = {
   DETECTED: ["REVIEWING", "Review finding"],
@@ -31,11 +33,18 @@ const next: Record<string, [string, string]> = {
 
 export function IntelligenceClient() {
   const [data, setData] = useState<Data | null>(null);
+  const [signals, setSignals] = useState<SignalsResponse | null>(null);
   const [orders, setOrders] = useState<Receipt[]>([]);
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    requestJson<SignalsResponse>("/api/v2/intelligence/procurement-signals").then((result) => { if (active) setSignals(result); }).catch(() => { if (active) setSignals(null); });
+    return () => { active = false; };
+  }, []);
 
   async function load() {
     const [opportunities, orderData] = await Promise.all([
@@ -77,6 +86,25 @@ export function IntelligenceClient() {
       <button className="btn btn-blue" disabled={busy} onClick={() => void act("/api/v2/intelligence/scan")}>{busy ? "Working…" : "Scan received orders"}</button>
 
       {error ? <div className="workspace-status" role="alert">{error} <button className="btn btn-ghost" onClick={() => void load().catch(error => setError(error.message))}>Retry</button></div> : null}
+
+      <div className="card intelligence-signals" style={{ marginTop: 24 }}>
+        <div className="action-queue-head"><div><span className="eyebrow">Procurement signals</span><h2>Patterns from your recorded spend</h2></div>{signals && signals.signals.length > 0 && <span className="action-queue-count">{signals.signals.length}</span>}</div>
+        {!signals ? <p className="muted" role="status">Loading signals…</p> : signals.signals.length === 0 ? <p className="muted">{signals.summary.basisDescription}</p> : (
+          <div className="signal-list">
+            {signals.signals.map((signal) => (
+              <div className={`signal-row${signal.confidence === "HIGH" ? " is-high" : ""}`} key={`${signal.kind}-${signal.category}`}>
+                <span className={`signal-kind ${signal.kind === "REORDER_WINDOW" ? "is-reorder" : "is-unusual"}`}>{signal.kind === "REORDER_WINDOW" ? "Reorder window" : "Unusual spend"}</span>
+                <div>
+                  <strong>{signal.headline}</strong>
+                  <p className="muted">{signal.detail}</p>
+                  <small className="muted">Basis: {signal.basis} · confidence {signal.confidence === "HIGH" ? "high" : "medium"}</small>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
       {!data ? <p role="status">Loading recorded findings…</p> : null}
       {data && !data.opportunities.length ? <div className="workspace-status"><h2>No findings yet.</h2><p>A price comparison needs at least two received order lines for the same product.</p><Link href="/workspace/marketplace" className="btn btn-ghost">Open procurement</Link></div> : null}
 

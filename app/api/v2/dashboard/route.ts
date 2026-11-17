@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { buildProcurementSignals, type SpendRow } from "@/lib/intelligence/procurement-signals";
+import { computeCreditUsedFromLedger, type TxnSum } from "@/lib/finance/credit-ledger";
 
 const DAY_MS = 86_400_000;
 
@@ -10,6 +12,7 @@ type HotelOps = {
   spend: { current: number; series: { label: string; amount: number }[] };
   eta: { issues: number; inFlight: number };
   credit: { limit: number; used: number } | null;
+  signals: { count: number; top?: { kind: string; headline: string; detail: string; confidence: string; basis: string } };
   urgent: UrgentItem[];
 };
 
@@ -26,7 +29,7 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
     awaitingApproval, inMotion, delivered30, disputed,
     etaNeedingAttention, etaInSubmission,
     pendingApprovals, rejectedInvoices, disputedOrders,
-    spendNow, spendSeries, credit,
+    spendNow, spendSeries, spendByCategory, credit,
   ] = await Promise.all([
     prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: "PENDING_APPROVAL" } }),
     prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: { in: ["APPROVED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] } } }),
@@ -39,6 +42,7 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
     prisma.order.findMany({ where: { ...hotelScope, deletedAt: null, status: "DISPUTED" }, orderBy: { updatedAt: "asc" }, take: 2, select: { orderNumber: true } }),
     prisma.spendRecord.aggregate({ where: { ...hotelScope, deletedAt: null, year: now.getUTCFullYear(), month: now.getUTCMonth() + 1 }, _sum: { amount: true } }),
     prisma.spendRecord.groupBy({ by: ["year", "month"], where: { ...hotelScope, deletedAt: null }, _sum: { amount: true }, orderBy: [{ year: "asc" }, { month: "asc" }] }),
+    prisma.spendRecord.groupBy({ by: ["year", "month", "category"], where: { ...hotelScope, deletedAt: null }, _sum: { amount: true, orderCount: true }, orderBy: [{ year: "asc" }, { month: "asc" }, { category: "asc" }] }),
     user.hotelId
       ? prisma.hotel.findUnique({ where: { id: user.hotelId }, select: { creditLimit: true, creditUsed: true } })
       : Promise.resolve(null),
@@ -56,6 +60,33 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
     urgent.push({ title: `Delivery dispute — ${order.orderNumber}`, detail: "Disputed receipt needs resolution evidence before settlement.", href: "/orders" });
   }
 
+  const spendRows: SpendRow[] = (spendByCategory as { year: number; month: number; category: string; _sum: { amount: unknown; orderCount: unknown } }[]).map((row) => ({
+    year: row.year,
+    month: row.month,
+    category: row.category,
+    amount: Number(row._sum.amount ?? 0),
+    records: Number(row._sum.orderCount ?? 0),
+  }));
+  const signalResult = buildProcurementSignals(spendRows, now);
+  const topSignal = signalResult.signals[0];
+
+  // creditUsed is otherwise unwritten state: when the stored field is empty,
+  // derive the drawdown from the appended CreditTransaction ledger.
+  let creditValue: { limit: number; used: number } | null = null;
+  if (credit && credit.creditLimit != null) {
+    const storedUsed = credit.creditUsed == null ? null : Number(credit.creditUsed);
+    let used = storedUsed ?? 0;
+    if (storedUsed == null) {
+      const ledgerSums = await prisma.creditTransaction.groupBy({
+        by: ["type"],
+        where: { ...hotelScope, deletedAt: null },
+        _sum: { amount: true },
+      });
+      used = computeCreditUsedFromLedger(ledgerSums as unknown as readonly TxnSum[]);
+    }
+    creditValue = { limit: Number(credit.creditLimit), used };
+  }
+
   return {
     stages: { awaitingApproval, inMotion, delivered30, exceptions: disputed },
     spend: {
@@ -66,9 +97,13 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
       })),
     },
     eta: { issues: etaNeedingAttention, inFlight: etaInSubmission },
-    credit: credit && credit.creditLimit != null
-      ? { limit: Number(credit.creditLimit), used: Number(credit.creditUsed ?? 0) }
-      : null,
+    credit: creditValue,
+    signals: {
+      count: signalResult.signals.length,
+      ...(topSignal
+        ? { top: { kind: topSignal.kind, headline: topSignal.headline, detail: topSignal.detail, confidence: topSignal.confidence, basis: topSignal.basis } }
+        : {}),
+    },
     urgent: urgent.slice(0, 5),
   };
 }

@@ -15,7 +15,8 @@ import { roleWorkspace } from '@/lib/dashboard/role-workspace';
 type Metrics={potentialSavings:number|string;verifiedSavings:number|string;rfqs:number;opportunities:number;orders:number;activeProducts:number;shipments:number;fundingRequests:number};
 type Data={role:string;organizationRole:string;metrics:Metrics;hotel?:HotelOps|null};
 type UrgentItem={title:string;detail:string;href:string};
-type HotelOps={stages:{awaitingApproval:number;inMotion:number;delivered30:number;exceptions:number};spend:{current:number|string;series:{label:string;amount:number|string}[]};eta:{issues:number;inFlight:number};credit:{limit:number|string;used:number|string}|null;urgent:UrgentItem[]};
+type SignalTop={kind:string;headline:string;detail:string;confidence:string;basis:string};
+type HotelOps={stages:{awaitingApproval:number;inMotion:number;delivered30:number;exceptions:number};spend:{current:number|string;series:{label:string;amount:number|string}[]};eta:{issues:number;inFlight:number};credit:{limit:number|string;used:number|string}|null;signals:{count:number;top?:SignalTop};urgent:UrgentItem[]};
 type IconName='catalogue'|'orders'|'receipt'|'funding'|'carrier'|'controls';
 type DashboardAction={title:string;detail:string;href:string;icon:IconName};
 type RoleMetric={label:string;value:number|string;href:string;detail:string;trend?:'orders'|'rfqs'};
@@ -47,7 +48,7 @@ function HotelOpsBand({ ops }: { ops: HotelOps }) {
   </div>
   {hasActivity?<>
    <div className="ops-stage-rail">{stages.map(stage=><Link key={stage.label} href={stage.href} className={`ops-stage${stage.count?' has-count':''}`}><strong>{fmtCount(stage.count)}</strong><span>{stage.label}</span><small>{stage.note}</small></Link>)}</div>
-   <div className="ops-info-grid">
+   <div className="ops-info-grid ops-info-grid-4">
     <div className="card ops-info"><span>Recorded spend · this month</span><strong>{spendSeries.some(amount=>amount>0)?`${fmtCount(ops.spend.current)} EGP`:'Not recorded'}</strong>{spendSeries.length>0?<Sparkline values={spendSeries} label="Recorded spend trend"/>:<small>The monthly series appears once spend records begin.</small>}</div>
     <div className="card ops-info"><span>ETA invoice state</span><strong>{ops.eta.issues?`${ops.eta.issues} need resolution`:(ops.eta.inFlight?`${ops.eta.inFlight} in submission`:'No invoices on record')}</strong><small>{ops.eta.issues?`${ops.eta.inFlight?`${ops.eta.inFlight} still submitting · `:''}${ops.eta.issues} rejected or awaiting manual resolution.`:(ops.eta.inFlight?'In submission to the tax authority.':'Regulated invoices appear as they are issued against orders.')}</small></div>
     <div className="card ops-info"><span>Requested credit line</span>{ops.credit?<>
@@ -58,6 +59,11 @@ function HotelOpsBand({ ops }: { ops: HotelOps }) {
      <strong>Not recorded</strong>
      <small>A per-hotel negotiated credit line appears once commercial terms are activated.</small>
     </>}</div>
+    <div className="card ops-info"><span>Procurement signals</span><strong>{ops.signals.count?`${ops.signals.count} worth review`:'None yet'}</strong>{ops.signals.top?<>
+     <small className="ops-signal-headline">{ops.signals.top.headline}</small>
+     <small className="ops-signal-basis">{ops.signals.top.basis}</small>
+     <Link href="/intelligence" className="ops-band-link">Open signals <ArrowRight size={13}/></Link>
+    </>:<small>Signals appear with two or more recorded months behind them. Nothing is estimated before that.</small>}</div>
    </div>
    {ops.urgent.length>0?<ul className="action-queue-list ops-urgent">{ops.urgent.map(item=><li key={item.title}><Link href={item.href} className="action-queue-item is-urgent"><ArrowRight aria-hidden="true" style={{transform:'rotate(90deg)'}}/><span className="action-queue-text"><strong>{item.title}</strong><small>{item.detail}</small></span><ArrowRight aria-hidden="true"/></Link></li>)}</ul>:null}
    <p className="ops-disclaimer">Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.</p>
