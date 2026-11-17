@@ -357,11 +357,17 @@ jobs:
             # and the runner<->Neon path chronically flaky; this path is the
             # one the live app authenticates with every request.
             echo "Applying migrations with the release runtime credential (VPS-side)."
-            DATABASE_URL="$DATABASE_URL" npx prisma migrate deploy
-            DATABASE_URL="$DATABASE_URL" HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 npx tsx scripts/catalog/publish-production-catalog.ts
+            # Use the release's pinned CLIs. `npx` resolved prisma@8.0.0-rc
+            # from the network and refused the Prisma 7 `migrate deploy`.
+            PRISMA="./node_modules/.bin/prisma"
+            [ -x "$PRISMA" ] || PRISMA="npx --no-install prisma"
+            TSX="./node_modules/.bin/tsx"
+            [ -x "$TSX" ] || TSX="npx --no-install tsx"
+            DATABASE_URL="$DATABASE_URL" "$PRISMA" migrate deploy
+            DATABASE_URL="$DATABASE_URL" HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 "$TSX" scripts/catalog/publish-production-catalog.ts
             if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
               echo "Pilot seed requested — creating the walkable purchase order."
-              DATABASE_URL="$DATABASE_URL" npx tsx scripts/pilot/bootstrap-pilot.ts --file scripts/pilot/pilot-seed.json
+              DATABASE_URL="$DATABASE_URL" "$TSX" scripts/pilot/bootstrap-pilot.ts --file scripts/pilot/pilot-seed.json
             fi
           )
           (
