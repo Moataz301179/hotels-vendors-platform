@@ -4927,3 +4927,21 @@ model DeliveryConfirmationCode {
   @@index([hotelTenantId])
   @@index([carrierTenantId])
 }
+
+model LogisticsProviderCredential {
+  id             String   @id @default(cuid())
+  tenantId       String
+  providerId     String
+  status         String   @default("PENDING")
+  credentialsRef String
+  connectedAt    DateTime?
+  verifiedBy     String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  uuid           String?  @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt      DateTime?
+
+  @@unique([tenantId, providerId])
+  @@index([tenantId])
+}
