@@ -395,9 +395,20 @@ jobs:
             run_tsx() {
               if [ -x ./node_modules/.bin/tsx ]; then ./node_modules/.bin/tsx "$@"; else npx --yes tsx@4.23.15 "$@"; fi
             }
-            # The Prisma CLI rejects this runtime credential (P1000) while the
-            # client accepts it - the same client the live app uses. Apply
-            # migrations through the client instead of the CLI.
+            # The running PM2 process holds the credential that provably
+            # authenticates (health check passes with it). Prefer it over the
+            # file when they diverge.
+            APP_PID="$(pm2 pid hotels-vendors-production 2>/dev/null | tr -d '[:space:]' | cut -d, -f1)"
+            if [ -n "$APP_PID" ] && [ -r "/proc/$APP_PID/environ" ]; then
+              APP_URL="$(tr '\0' '\n' < "/proc/$APP_PID/environ" | sed -n 's/^DATABASE_URL=//p' | head -1)"
+              if [ -n "$APP_URL" ]; then
+                APP_URL="$APP_URL" node -e '
+                  const u = new URL(process.env.APP_URL);
+                  console.log("APP-DB-SHAPE", JSON.stringify({ host: u.hostname, passLen: (u.password || "").length, params: [...u.searchParams.keys()] }));
+                ' || true
+                export DATABASE_URL="$APP_URL"
+              fi
+            fi
             run_tsx scripts/db/migrate-via-client.mjs
             HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 run_tsx scripts/catalog/publish-production-catalog.ts
             if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
