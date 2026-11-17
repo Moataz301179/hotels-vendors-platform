@@ -65,13 +65,13 @@ export async function recordOrderCommission(
   });
   await appendAuditEntry(
     {
-      entityName: "PlatformCommission",
+      entityName: "ORDER",
       entityId: params.orderId,
       actionType: "CREATED",
       tenantId: params.tenantId,
       actorId: params.actorId ?? null,
       actorRole: params.actorRole ?? null,
-      changes: { orderId: params.orderId, supplierId: params.supplierId, ...breakdown },
+      changes: { commissionEntity: "PlatformCommission", orderId: params.orderId, supplierId: params.supplierId, ...breakdown },
     },
     tx,
   );
