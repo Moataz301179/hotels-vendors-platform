@@ -5006,3 +5006,53 @@ model HotelApprovedVendor {
   @@unique([hotelId, supplierId])
   @@index([tenantId, hotelId])
 }
+
+/// A partner platform (Suplyd, Qio, VerQuote, La2e, ...) or any source that
+/// supplies catalog to HV. Nothing is listed unless permission is GRANTED.
+model NetworkSource {
+  id                    String              @id @default(cuid())
+  name                  String              @unique
+  type                  String              @default("PARTNER_PLATFORM")
+  contactEmail          String?
+  permissionStatus      String              @default("PERMISSION_PENDING")
+  permissionEvidenceUrl String?
+  agreementNote         String?
+  status                String              @default("ACTIVE")
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  uuid                  String?             @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt             DateTime?
+  items                 NetworkCatalogItem[]
+
+  @@index([permissionStatus])
+}
+
+/// Public-inside-HV catalog row from a partner: brand and price are visible to
+/// hotels, as agreed in the partner's permission. Never mixed with private
+/// hotel-vendor prices (those live only in HotelVendorPrice).
+model NetworkCatalogItem {
+  id            String    @id @default(cuid())
+  sourceId      String
+  brand         String
+  name          String
+  description   String?
+  category      String
+  unit          String    @default("piece")
+  unitPrice     Decimal   @db.Decimal(12, 2)
+  currency      String    @default("EGP")
+  leadTimeDays  Int?
+  deliveryZones String[]  @default([])
+  images        Json?
+  spec          Json?
+  validUntil    DateTime?
+  status        String    @default("ACTIVE")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  uuid          String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt     DateTime?
+  source        NetworkSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@index([sourceId])
+  @@index([name])
+  @@index([category])
+}
