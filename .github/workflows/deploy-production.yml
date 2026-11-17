@@ -114,6 +114,29 @@ jobs:
               queryKeys: [...u.searchParams.keys()]
             }));
           '
+          # Establish SSH early: it powers the credential-shape probe below and
+          # the tunnel fallback further down.
+          if [ -n "${SSH_KEY:-}" ] && [ -n "${VPS_HOST:-}" ]; then
+            install -m 700 -d ~/.ssh
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+            chmod 600 ~/.ssh/id_ed25519
+            printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
+            chmod 600 ~/.ssh/known_hosts
+            ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
+            # Masked probe: compare the working VPS credential's shape with the
+            # GitHub secret's shape. Identical shapes + P1000 = stale password.
+            ssh -o ConnectTimeout=15 "$VPS_USER@$VPS_HOST" '
+              ACT=$(ls -td /var/www/hv-releases/*/ 2>/dev/null | head -1)
+              if [ -n "$ACT" ] && [ -f "${ACT}.runtime-env" ]; then
+                ( set -a; . "${ACT}.runtime-env"; set +a
+                  node -e '"'"'
+                    const u = new URL(process.env.DATABASE_URL);
+                    console.log("VPS-URL-SHAPE", JSON.stringify({ host: u.hostname, explicitPort: u.port || "none", usernamePresent: Boolean(u.username), passwordLength: u.password ? u.password.length : 0, queryKeys: [...u.searchParams.keys()] }));
+                  '"'"'
+                )
+              else echo "VPS-URL-SHAPE unavailable (runtime env not found)"; fi
+            ' 2>/dev/null || echo "VPS-URL-SHAPE probe failed"
+          fi
           # Neon computes auto-suspend on idle and can take ~30s to wake from a
           # cold start. A direct connect that races the wake fails instantly
           # with P1001, so poll until the database answers before migrating.
