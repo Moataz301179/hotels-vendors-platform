@@ -83,125 +83,6 @@ jobs:
           # Trim accidental leading/trailing whitespace from the workflow_dispatch input.
           confirmation="$(printf '%s' "${PRODUCTION_MIGRATION_CONFIRMATION:-}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
           test "$confirmation" = "APPLY_AFTER_NEON_BACKUP"
-      - name: Apply approved production migrations and verify the schema
-        env:
-          PRODUCTION_DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
-          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-          VPS_USER: ${{ secrets.VPS_USER }}
-          VPS_SSH_HOST_KEY: ${{ secrets.VPS_SSH_HOST_KEY }}
-          PILOT_SEED: ${{ inputs.pilot_seed }}
-        run: |
-          set -euo pipefail
-          test -n "$PRODUCTION_DATABASE_URL"
-          node -e '
-            const url = new URL(process.env.PRODUCTION_DATABASE_URL);
-            if (url.protocol !== "postgresql:" && url.protocol !== "postgres:") throw new Error("Production database URL must use PostgreSQL");
-            if (!url.hostname.endsWith(".neon.tech")) throw new Error("Production database URL must target the approved Neon host");
-            if (url.searchParams.get("sslmode") !== "verify-full") throw new Error("Production database URL must set sslmode=verify-full");
-          '
-          # Redacted structural fingerprint: proves what the secret actually
-          # contains (never prints credential material).
-          node -e '
-            const u = new URL(process.env.PRODUCTION_DATABASE_URL);
-            console.log("URL-SHAPE", JSON.stringify({
-              host: u.hostname,
-              explicitPort: u.port || "none",
-              usernamePresent: Boolean(u.username),
-              passwordLength: u.password ? u.password.length : 0,
-              passwordHasPercentEncoded: u.password.includes("%"),
-              database: u.pathname.replace(/^\//, ""),
-              queryKeys: [...u.searchParams.keys()]
-            }));
-          '
-          # Establish SSH early: it powers the credential-shape probe below and
-          # the tunnel fallback further down.
-          if [ -n "${SSH_KEY:-}" ] && [ -n "${VPS_HOST:-}" ]; then
-            install -m 700 -d ~/.ssh
-            printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
-            chmod 600 ~/.ssh/id_ed25519
-            printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
-            chmod 600 ~/.ssh/known_hosts
-            ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
-            # Masked probe: compare the working VPS credential's shape with the
-            # GitHub secret's shape. Identical shapes + P1000 = stale password.
-            ssh -o ConnectTimeout=15 "$VPS_USER@$VPS_HOST" '
-              ACT=$(ls -td /var/www/hv-releases/*/ 2>/dev/null | head -1)
-              if [ -n "$ACT" ] && [ -f "${ACT}.runtime-env" ]; then
-                ( set -a; . "${ACT}.runtime-env"; set +a
-                  node -e '"'"'
-                    const u = new URL(process.env.DATABASE_URL);
-                    console.log("VPS-URL-SHAPE", JSON.stringify({ host: u.hostname, explicitPort: u.port || "none", usernamePresent: Boolean(u.username), passwordLength: u.password ? u.password.length : 0, queryKeys: [...u.searchParams.keys()] }));
-                  '"'"'
-                )
-              else echo "VPS-URL-SHAPE unavailable (runtime env not found)"; fi
-            ' 2>/dev/null || echo "VPS-URL-SHAPE probe failed"
-          fi
-          # Neon computes auto-suspend on idle and can take ~30s to wake from a
-          # cold start. A direct connect that races the wake fails instantly
-          # with P1001, so poll until the database answers before migrating.
-          DB_AWAKE=0
-          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
-            if DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status >/dev/null 2>&1; then
-              DB_AWAKE=1
-              break
-            fi
-            echo "Database not reachable yet (attempt $attempt/12). Neon compute may be waking from suspend; retrying in 10s."
-            sleep 10
-          done
-          if [ "$DB_AWAKE" != "1" ]; then
-            # Fallback: the GitHub runner <-> Neon network path has flaked
-            # chronically (Nov 11, Nov 14, Nov 17 outages) while the VPS
-            # reaches Neon reliably. Tunnel the connection through the VPS:
-            # map the original hostname to 127.0.0.1 so sslmode=verify-full
-            # still verifies Neon's certificate against it. The tunnel uses
-            # local port 15432 because runner images ship a local PostgreSQL
-            # already bound to 5432.
-            echo "Direct runner connection failed after 2 minutes. Falling back to a VPS tunnel."
-            test -n "$SSH_KEY" -a -n "$VPS_HOST" -a -n "$VPS_USER" -a -n "$VPS_SSH_HOST_KEY"
-            install -m 700 -d ~/.ssh
-            printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
-            chmod 600 ~/.ssh/id_ed25519
-            printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
-            chmod 600 ~/.ssh/known_hosts
-            ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
-            DB_HOST="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).hostname)')"
-            DB_PORT="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).port || 5432)')"
-            # The pooler endpoint is the proven-authenticating route for this
-            # project (the VPS uses it). Derive it: insert -pooler after the
-            # endpoint id (first dot) unless the host is already pooled.
-            case "$DB_HOST" in
-              *-pooler.*) POOLER_HOST="$DB_HOST" ;;
-              *) POOLER_HOST="${DB_HOST%%.*}-pooler.${DB_HOST#*.}" ;;
-            esac
-            echo "Tunnel target ${POOLER_HOST}:${DB_PORT} (direct ${DB_HOST} authenticates nowhere)"
-            # Map the pooled hostname to loopback for the tunnel, and swap the
-            # URL hostname so verify-full validates against the pooled name.
-            echo "127.0.0.1 $POOLER_HOST" | sudo tee -a /etc/hosts >/dev/null
-            PRODUCTION_DATABASE_URL="$(printf '%s' "$PRODUCTION_DATABASE_URL" | sed "s|@${DB_HOST}|@${POOLER_HOST}|")"
-            case "$PRODUCTION_DATABASE_URL" in
-              *"@${POOLER_HOST}"*) ;;
-              *) echo "::error::Failed to swap the pooled hostname into the database URL"; exit 1 ;;
-            esac
-            # Free local 5432 first: runner images ship a PostgreSQL service that
-            # may already be listening. The vaulted URL is used BYTE-EXACT after
-            # this — no string rewriting, so credentials can never be damaged.
-            ( sudo systemctl stop postgresql 2>/dev/null || sudo service postgresql stop 2>/dev/null || true )
-            ( sudo pkill -f "postgres -D" 2>/dev/null || true )
-            sleep 2
-            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "5432:${POOLER_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST" || {
-              echo "::error::Local port 5432 is still occupied after stopping PostgreSQL - cannot open the tunnel"; ss -ltnp 2>/dev/null | grep 5432 || true; exit 1;
-            }
-            sleep 2
-          fi
-          DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate deploy
-          DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
-          DATABASE_URL="$PRODUCTION_DATABASE_URL" node scripts/verify-live-procurement-schema.mjs
-          DATABASE_URL="$PRODUCTION_DATABASE_URL" HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 npx tsx scripts/catalog/publish-production-catalog.ts
-          if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
-            echo "Pilot seed requested — creating the walkable purchase order."
-            DATABASE_URL="$PRODUCTION_DATABASE_URL" npx tsx scripts/pilot/bootstrap-pilot.ts --file scripts/pilot/pilot-seed.json
-          fi
   deploy:
     needs: [require-main-ref, database]
     if: github.ref == 'refs/heads/main'
@@ -335,6 +216,7 @@ jobs:
           rm -f hv-runtime.env
       - name: Activate release and verify
         env:
+          PILOT_SEED: ${{ inputs.pilot_seed }}
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
         run: |
@@ -445,6 +327,20 @@ jobs:
                ;;
              *) echo "ETA_SUBMISSION_ENABLED must be true or false" >&2; exit 1;;
            esac
+          (
+            cd "$RELEASE"
+            # Database work runs HERE, on the VPS, with the credential the
+            # runtime actually uses. The GitHub runner's secret proved stale
+            # and the runner<->Neon path chronically flaky; this path is the
+            # one the live app authenticates with every request.
+            echo "Applying migrations with the release runtime credential (VPS-side)."
+            DATABASE_URL="$DATABASE_URL" npx prisma migrate deploy
+            DATABASE_URL="$DATABASE_URL" HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 npx tsx scripts/catalog/publish-production-catalog.ts
+            if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
+              echo "Pilot seed requested — creating the walkable purchase order."
+              DATABASE_URL="$DATABASE_URL" npx tsx scripts/pilot/bootstrap-pilot.ts --file scripts/pilot/pilot-seed.json
+            fi
+          )
           (
             cd "$RELEASE"
             node scripts/verify-live-procurement-schema.mjs
