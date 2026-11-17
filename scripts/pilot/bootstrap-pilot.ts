@@ -79,7 +79,7 @@ async function main() {
   // Pilot supplier: the owner-authored seed IS the verification decision.
   const supplier = await prisma.supplier.upsert({
     where: { email: seed.supplier.email.toLowerCase() },
-    update: { status: "ACTIVE", isVerified: true },
+    update: { status: "ACTIVE", isVerified: true, name: seed.supplier.name },
     create: {
       name: seed.supplier.name,
       email: seed.supplier.email.toLowerCase(),
