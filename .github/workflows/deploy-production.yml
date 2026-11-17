@@ -389,6 +389,17 @@ jobs:
           (
             cd "$RELEASE"
             echo "Applying migrations with the release runtime credential (VPS-side)."
+            # Isolation probe: the app's Prisma client works with this env, so
+            # prove client vs CLI. A client success with a CLI P1000 means the
+            # CLI mishandles this URL (e.g. pooled channel_binding).
+            node -e '
+              const { PrismaClient } = require("@prisma/client");
+              const client = new PrismaClient();
+              client.$queryRawUnsafe("SELECT 1")
+                .then(() => console.log("CLIENT-DB-OK"))
+                .catch((error) => { console.error("CLIENT-DB-FAIL", error.message); })
+                .finally(() => client.$disconnect());
+            '
             run_prisma() {
               if [ -x ./node_modules/.bin/prisma ]; then ./node_modules/.bin/prisma "$@"; else npx --yes prisma@6.19.3 "$@"; fi
             }
