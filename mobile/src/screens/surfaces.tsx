@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { Image, Pressable, RefreshControl, ScrollView, View } from "react-native";
+import { Image, ImageBackground, Pressable, RefreshControl, ScrollView, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 import type { CatalogProduct, PhoneHome, PhoneNotification, PhoneOrder, PhoneOrderDetail, PhoneProposal, PhoneTask } from "../api/hovin";
 import { recordedQuoteSpan, type RecordedQuote } from "../intelligence/quotes";
 import { useLocale } from "../i18n";
@@ -109,35 +111,33 @@ export function HomeSurface({
     <Page testID={testID} refreshing={refreshing} onRefresh={onRefresh}>
       {review ? <Notice>{t("state.review")}</Notice> : null}
       {queued ? <Notice tone="special">{`${queued} · ${t("home.queued")}`}</Notice> : null}
-      {/* Receiving-only contract: hero + the three steps, from the /hovin section. */}
-      <Pan style={{ gap: 10 }}>
-        <T kind="caption" tone="muted">{t("home.hero.eyebrow")}</T>
-        <T kind="title">{t("home.hero.title")}</T>
-        <T kind="body" tone="muted">{t("home.hero.motif")}</T>
-        <T kind="caption" tone="muted">{`${t(workspaceTitle(home.plan.workspace))} · ${home.account.name || home.account.email || home.account.role}`}</T>
-      </Pan>
+      {/* Visual hero: photographic stage from the /hovin product language. */}
+      <View style={{ borderRadius: 20, overflow: "hidden", backgroundColor: colors.paperRaised }}>
+        <ImageBackground source={require("../../assets/receiving-field.jpg")} style={{ minHeight: 224, justifyContent: "flex-end" }} imageStyle={{ opacity: 0.9 }}>
+          <LinearGradient colors={["rgba(48,50,52,0.05)", "rgba(48,50,52,0.88)", "rgba(48,50,52,0.98)"]} style={{ paddingHorizontal: 18, paddingTop: 40, paddingBottom: 16, gap: 6 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.22)" }}>
+                <Ionicons name="scan-outline" size={18} color={colors.blue} />
+              </View>
+              <T kind="caption" tone="muted">{t("home.hero.eyebrow")}</T>
+            </View>
+            <T kind="headline">{t("home.hero.title")}</T>
+            <T kind="caption" tone="muted">{t("home.hero.motif")}</T>
+            <T kind="caption" tone="muted">{`${t(workspaceTitle(home.plan.workspace))} · ${home.account.name || home.account.email || home.account.role}`}</T>
+          </LinearGradient>
+        </ImageBackground>
+      </View>
+      {/* Live numbers: what this account could act on right now. */}
       <View style={{ flexDirection: "row", gap: 8 }}>
         {([
-          ["01", "home.step.see", "home.step.see.caption"],
-          ["02", "home.step.count", "home.step.count.caption"],
-          ["03", "home.step.decide", "home.step.decide.caption"],
-        ] as const).map(([index, titleKey, captionKey]) => (
-          <View
-            key={titleKey}
-            style={{
-              flex: 1,
-              gap: 4,
-              paddingVertical: 12,
-              paddingHorizontal: 10,
-              borderRadius: 12,
-              backgroundColor: colors.paperRaised,
-              borderWidth: 1,
-              borderColor: colors.frame,
-            }}
-          >
-            <T kind="caption" tone="muted">{index}</T>
-            <T kind="label">{t(titleKey)}</T>
-            <T kind="caption" tone="muted">{t(captionKey)}</T>
+          ["cube-outline", "home.stat.inbound", home.tasks.filter((task) => task.module === "receive").length],
+          ["chatbubbles-outline", "home.stat.quotes", home.tasks.filter((task) => task.module === "quotes").length],
+          ["checkmark-done-outline", "home.stat.actions", home.tasks.length],
+        ] as const).map(([icon, labelKey, value]) => (
+          <View key={labelKey} style={{ flex: 1, gap: 4, paddingVertical: 14, paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.paperRaised, borderWidth: 1, borderColor: colors.frame }}>
+            <Ionicons name={icon} size={18} color={colors.blue} />
+            <T kind="title">{String(value)}</T>
+            <T kind="caption" tone="muted">{t(labelKey)}</T>
           </View>
         ))}
       </View>
@@ -148,28 +148,68 @@ export function HomeSurface({
         </View>
       ) : <ProposalBlock tone="white" proposal={home.proposal} onPress={() => onOpenProposal(home.proposal)} />}
       <View style={{ gap: space.sm }}>
-        <T kind="caption" tone="muted">{t("home.queue")}</T>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+          <T kind="caption" tone="muted">{t("home.queue")}</T>
+          {home.tasks.length > 0 ? (
+            <View style={{ minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 8, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
+              <T kind="caption" tone="chrome">{String(home.tasks.length)}</T>
+            </View>
+          ) : null}
+        </View>
         {home.tasks.length === 0 ? (
           <MotionEnter>
-            <Notice>{t("home.empty")}</Notice>
+            <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
+              <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+                <Ionicons name="file-tray-outline" size={26} color={colors.blue} />
+              </View>
+              <T kind="label">{t("home.empty.visual")}</T>
+              <T kind="caption" tone="muted">{t("home.empty.hint")}</T>
+            </Pan>
           </MotionEnter>
         ) : (
-          <Group>
+          <View style={{ gap: 10 }}>
             {home.tasks.map((task, index) => {
               const copy = taskCopy(task, t);
+              const icon = task.module === "receive" ? "cube-outline" : task.module === "quotes" ? "chatbubbles-outline" : task.module === "tracking" || task.module === "code" ? "navigate-outline" : "bag-handle-outline";
               return (
                 <MotionEnter key={task.id} index={index}>
-                  <Row
-                    title={copy.title}
-                    detail={task.status}
-                    onPress={() => onOpenTask(task)}
-                    hairline={index < home.tasks.length - 1}
+                  <Pressable
                     testID={`task-${task.id}`}
-                  />
+                    onPress={() => onOpenTask(task)}
+                    style={({ pressed }) => ({
+                      borderRadius: 16,
+                      borderWidth: 1,
+                      borderColor: pressed ? colors.blue : colors.frame,
+                      backgroundColor: colors.paperRaised,
+                      padding: 14,
+                      gap: 12,
+                    })}
+                  >
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                      <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+                        <Ionicons name={icon} size={20} color={colors.blue} />
+                      </View>
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <T kind="label">{copy.title}</T>
+                        <T kind="caption" tone="muted">{copy.detail}</T>
+                      </View>
+                      <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
+                        <Ionicons name="arrow-forward" size={16} color={colors.onBlue} />
+                      </View>
+                    </View>
+                    <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                      <View style={{ flexDirection: "row", gap: 4, flex: 1 }}>
+                        {[0, 1, 2].map((step) => (
+                          <View key={step} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: step === 0 ? colors.blue : colors.lineSoft }} />
+                        ))}
+                      </View>
+                      <T kind="caption" tone="muted">{task.status}</T>
+                    </View>
+                  </Pressable>
                 </MotionEnter>
               );
             })}
-          </Group>
+          </View>
         )}
       </View>
     </Page>
