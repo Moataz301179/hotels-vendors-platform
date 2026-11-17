@@ -1,21 +1,21 @@
 {
-  "_instructions": "Fill CHANGE_ME values with REAL data. taxId is OPTIONAL for the pilot (a PENDING placeholder is recorded and flagged in the audit trail; replace it with the real TRN later). Set confirm to RUN_PILOT_SEED, commit, then dispatch Production Deploy with pilot_seed=RUN_PILOT_SEED.",
-  "confirm": "CHANGE_ME_TO_RUN_PILOT",
+  "_instructions": "SYSTEM TEST seed: owner company as supplier, owner accounts as buyer + receiving clerk, labelled pilot property, owner-declared pilot prices. Set confirm to RUN_PILOT_SEED, commit, dispatch Production Deploy with pilot_seed=RUN_PILOT_SEED.",
+  "confirm": "RUN_PILOT_SEED",
   "hotel": {
-    "name": "CHANGE_ME_HOTEL_NAME",
+    "name": "HotelsVendors Pilot (System Test)",
     "city": "Hurghada",
     "governorate": "Red Sea"
   },
   "supplier": {
-    "name": "CHANGE_ME_SUPPLIER_LEGAL_NAME",
-    "email": "CHANGE_ME@example.com",
+    "name": "Restaurants for E-Marketing",
+    "email": "pss.alexandria@gmail.com",
     "taxId": "",
-    "city": "Cairo",
-    "governorate": "Cairo",
-    "website": "https://CHANGE_ME"
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "website": "https://hotelsvendors.com"
   },
   "users": {
-    "buyerEmail": "CHANGE_ME_BUYER_EMAIL",
+    "buyerEmail": "pss.alexandria@gmail.com",
     "receivingEmail": "hotelsvendors.mobile@gmail.com"
   },
   "items": [
