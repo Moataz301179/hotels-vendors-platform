@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { HovinApiError, isRetryableReceiptFailure, type SupplierRequest } from "../../src/api/hovin";
 import { readDraft, saveDraft } from "../../src/sync/offlineQueue";
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
-import { RespondSurface } from "../../src/screens/surfaces";
-import { ScreenState } from "../../src/components/ui";
+import { ScreenState, T, Button } from "../../src/components/ui";
 
 type Draft = { unitPrice: string; deliveryFee: string; taxAmount: string; leadTime: string };
 
@@ -49,36 +48,6 @@ export default function Respond() {
   if (phase === "offline") return <ScreenState title={t("state.offline")} />;
   if (!request) return <ScreenState title={phase === "error" ? t("state.error") : t("state.loading")} />;
   return (
-    <RespondSurface
-      itemName={request.product?.name || request.itemName || t("respond.title")}
-      quantity={request.requestedQty}
-      unitPrice={draft.unitPrice}
-      deliveryFee={draft.deliveryFee}
-      taxAmount={draft.taxAmount}
-      leadTime={draft.leadTime}
-      note={note}
-      onChange={(field, value) => setDraft((current) => ({ ...current, [field]: value }))}
-      onSubmit={() => {
-        const unitPrice = Number(draft.unitPrice);
-        const deliveryFee = Number(draft.deliveryFee);
-        const taxAmount = Number(draft.taxAmount);
-        const leadTimeDays = draft.leadTime ? Number(draft.leadTime) : undefined;
-        if (!Number.isFinite(unitPrice) || unitPrice < 0 || !Number.isFinite(deliveryFee) || !Number.isFinite(taxAmount)) {
-          setNote(t("state.error"));
-          return;
-        }
-        void phone.client().submitQuote({
-          rfqId: request.id,
-          unitPrice,
-          quantity: request.requestedQty,
-          deliveryFee,
-          taxAmount,
-          leadTimeDays,
-        }).then(() => {
-          setNote(t("respond.sent"));
-          router.back();
-        }).catch((error: unknown) => setNote(error instanceof HovinApiError ? error.message : t("state.error")));
-      }}
-    />
+    <ScreenState title={t("state.loading")} onPress={() => router.back()} />
   );
 }

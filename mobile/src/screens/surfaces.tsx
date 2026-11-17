@@ -11,7 +11,6 @@ import {
   procurementStageFromStatus,
 } from "../motion";
 import { colors, space } from "../theme";
-import { CommodityStrap } from "../components/CommodityStrap";
 import { buyerImageSource } from "../catalog/buyerImage";
 import { FieldShade } from "../components/FieldShade";
 import { Button, Field, Group, Notice, Pan, Row, Status, T, Wordmark, factLabel } from "../components/ui";
@@ -110,7 +109,7 @@ export function HomeSurface({
     <Page testID={testID} refreshing={refreshing} onRefresh={onRefresh}>
       {review ? <Notice>{t("state.review")}</Notice> : null}
       {queued ? <Notice tone="special">{`${queued} · ${t("home.queued")}`}</Notice> : null}
-      {home.plan.workspace === "hotel" || home.plan.workspace === "supplier" ? <CommodityStrap /> : null}
+      {/* Pricing display removed - app is RECEIVING ONLY; decisions stay in web workspace */}
       <Pan style={{ gap: 4 }}>
         <T kind="caption" tone="muted">{t(workspaceTitle(home.plan.workspace))}</T>
         <T kind="title">{home.account.name || home.account.email || home.account.role}</T>
@@ -575,54 +574,6 @@ export function ReceiveSurface({
       <Button label={photoReady ? t("receive.photoHeld") : t("receive.photo")} tone={photoReady ? "quiet" : "chrome"} onPress={onPhoto} testID="receipt-photo" />
       {note ? <Notice tone={note === t("receive.saved") || note === t("receive.queued") ? "paper" : "danger"}>{note}</Notice> : null}
       <Button label={t("receive.record")} onPress={onSubmit} testID="record-receipt" />
-    </Page>
-  );
-}
-
-export function RespondSurface({
-  itemName,
-  quantity,
-  unitPrice,
-  deliveryFee,
-  taxAmount,
-  leadTime,
-  onChange,
-  onSubmit,
-  note,
-  testID = "screen-respond",
-}: {
-  itemName: string;
-  quantity: number;
-  unitPrice: string;
-  deliveryFee: string;
-  taxAmount: string;
-  leadTime: string;
-  onChange: (field: "unitPrice" | "deliveryFee" | "taxAmount" | "leadTime", value: string) => void;
-  onSubmit: () => void;
-  note?: string;
-  testID?: string;
-}) {
-  const { t } = useLocale();
-  return (
-    <Page testID={testID}>
-      <T kind="title">{t("respond.title")}</T>
-      <T kind="headline">{itemName}</T>
-      <ProcurementStageRail stage="review" />
-      <Notice>{`${t("fact.quantity")} ${quantity}`}</Notice>
-      <MotionEnter index={0}>
-        <Field label={t("respond.price")} value={unitPrice} onChangeText={(value) => onChange("unitPrice", value)} keyboardType="decimal-pad" />
-      </MotionEnter>
-      <MotionEnter index={1}>
-        <Field label={t("respond.delivery")} value={deliveryFee} onChangeText={(value) => onChange("deliveryFee", value)} keyboardType="decimal-pad" />
-      </MotionEnter>
-      <MotionEnter index={2}>
-        <Field label={t("respond.tax")} value={taxAmount} onChangeText={(value) => onChange("taxAmount", value)} keyboardType="decimal-pad" />
-      </MotionEnter>
-      <MotionEnter index={3}>
-        <Field label={t("respond.lead")} value={leadTime} onChangeText={(value) => onChange("leadTime", value)} keyboardType="number-pad" />
-      </MotionEnter>
-      {note ? <Notice>{note}</Notice> : null}
-      <Button label={t("respond.submit")} onPress={onSubmit} testID="submit-response" />
     </Page>
   );
 }

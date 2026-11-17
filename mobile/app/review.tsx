@@ -27,7 +27,6 @@ import {
   OrdersSurface,
   QuotesSurface,
   ReceiveSurface,
-  RespondSurface,
   SignInSurface,
   TrackingSurface,
   WorkSurface,
@@ -67,20 +66,7 @@ export default function Review() {
       />
     );
   }
-  if (name === "respond") {
-    return (
-      <RespondSurface
-        itemName="Jasmine rice 5kg"
-        quantity={40}
-        unitPrice="86"
-        deliveryFee="0"
-        taxAmount="0"
-        leadTime="3"
-        onChange={() => undefined}
-        onSubmit={() => undefined}
-      />
-    );
-  }
+
   if (name === "desk") return <DeskSurface deskPath="/orders" onOpen={() => undefined} onSignOut={() => undefined} />;
   if (name === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => undefined} />;
   if (name === "error") return <ScreenState title={t("state.error")} action={t("action.retry")} onPress={() => undefined} />;
