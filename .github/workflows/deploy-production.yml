@@ -195,7 +195,14 @@ jobs:
             echo "127.0.0.1 $DB_HOST" | sudo tee -a /etc/hosts >/dev/null
             ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "15432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST"
             sleep 2
-            PRODUCTION_DATABASE_URL="$(node -e 'const u=new URL(process.env.PRODUCTION_DATABASE_URL); u.port="15432"; console.log(u.toString())')"
+            # Rewrite ONLY the port digits with sed. A node URL round-trip
+            # re-encodes percent sequences in the password and corrupts the
+            # credential (seen as P1000 auth failure through the tunnel).
+            PRODUCTION_DATABASE_URL="$(printf '%s' "$PRODUCTION_DATABASE_URL" | sed "s|:${DB_PORT}/|:15432/|")"
+            case "$PRODUCTION_DATABASE_URL" in
+              *":15432/"*) ;;
+              *) echo "::error::Failed to rewrite the tunnel port into the database URL"; exit 1 ;;
+            esac
           fi
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate deploy
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
