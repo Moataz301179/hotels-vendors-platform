@@ -158,6 +158,22 @@ jobs:
             if (!url.hostname.endsWith(".neon.tech")) throw new Error("Production database URL must target the approved Neon host");
             if (url.searchParams.get("sslmode") !== "verify-full") throw new Error("Production database URL must set sslmode=verify-full");
           '
+          # Neon computes auto-suspend on idle and can take ~30s to wake from a
+          # cold start. A direct connect that races the wake fails instantly
+          # with P1001, so poll until the database answers before migrating.
+          DB_AWAKE=0
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status >/dev/null 2>&1; then
+              DB_AWAKE=1
+              break
+            fi
+            echo "Database not reachable yet (attempt $attempt/12). Neon compute may be waking from suspend; retrying in 10s."
+            sleep 10
+          done
+          if [ "$DB_AWAKE" != "1" ]; then
+            echo "::error::Production database unreachable after 2 minutes of wake attempts (P1001 persisted). Check the Neon branch compute."
+            exit 1
+          fi
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate deploy
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
           DATABASE_URL="$PRODUCTION_DATABASE_URL" node scripts/verify-live-procurement-schema.mjs
