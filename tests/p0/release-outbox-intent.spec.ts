@@ -31,7 +31,7 @@ vi.mock("@/lib/prisma", () => ({
 
 import { PATCH } from "@/app/api/v2/orders/route";
 
-const tx = { order: { updateMany: m.updateMany } };
+const tx = { order: { updateMany: m.updateMany }, platformCommission: { findUnique: async () => null, create: async () => ({}) } };
 
 function patch(status: string) {
   return PATCH(new Request("https://hotelsvendors.com/api/v2/orders", {
