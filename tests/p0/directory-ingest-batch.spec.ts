@@ -92,6 +92,24 @@ describe("directory batch ingestion (persisted)", () => {
     expect(result.productsCreated).toBe(0);
   });
 
+  it("never grants inline verification: a claimed-verified supplier lands PENDING and its products are refused", async () => {
+    m.supplierFindUnique.mockResolvedValue(null);
+    const result = await ingestDirectoryBatch(baseBatch()); // claims isVerified: true
+    expect(m.supplierCreate).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ status: "PENDING", isVerified: false }) }));
+    expect(result.productsCreated).toBe(0);
+    expect(result.evidenceCreated).toBe(0);
+    expect(m.productCreate).not.toHaveBeenCalled();
+    expect(result.productsRefused.join(" ")).toMatch(/onboarding verification/);
+  });
+
+  it("refuses products for an existing supplier that claims verification it does not hold", async () => {
+    m.supplierFindUnique.mockResolvedValue({ id: "sup-pending", isVerified: false, status: "PENDING" });
+    const result = await ingestDirectoryBatch(baseBatch());
+    expect(result.productsCreated).toBe(0);
+    expect(m.productCreate).not.toHaveBeenCalled();
+    expect(result.productsRefused.join(" ")).toMatch(/not a verified ACTIVE supplier/);
+  });
+
   it("stores price only when provided and leaves it sealed otherwise", async () => {
     await ingestDirectoryBatch(baseBatch());
     expect(m.productCreate.mock.calls[0][0].data.unitPrice).toBe(1850);

@@ -124,13 +124,20 @@ export async function ingestDirectoryBatch(batch: IngestBatch): Promise<IngestRe
   });
   result.sourceCreated = !existingSource;
 
-  // Suppliers: upsert by unique email. Verification is never granted implicitly.
+  // Suppliers: created or matched ONLY through the platform's onboarding
+  // workflow. A batch can never mint a verified supplier — verification is a
+  // human decision (tax registration, legal identity, admin review), not a
+  // JSON field. A claimed-verified supplier that does not already exist as
+  // verified lands PENDING and its products are refused.
   let supplierId: string | null = null;
   if (batch.supplier) {
     if (isSyntheticSupplierName(batch.supplier.name)) throw new Error("SYNTHETIC_SUPPLIER_NAME");
     if (!batch.supplier.email) throw new Error("SUPPLIER_EMAIL_REQUIRED");
     const existingSupplier = await prisma.supplier.findUnique({ where: { email: batch.supplier.email.toLowerCase() } });
     if (existingSupplier) {
+      if (batch.supplier.isVerified && !(existingSupplier.isVerified && existingSupplier.status === "ACTIVE")) {
+        result.productsRefused.push(`${batch.supplier.name} — claims verification but is not a verified ACTIVE supplier on the platform`);
+      }
       supplierId = existingSupplier.id;
     } else {
       const created = await prisma.supplier.create({
@@ -141,12 +148,16 @@ export async function ingestDirectoryBatch(batch: IngestBatch): Promise<IngestRe
           governorate: batch.supplier.governorate,
           taxId: batch.supplier.taxId || `HV-PENDING-${createHash("sha256").update(batch.supplier.name + batch.supplier.email).digest("hex").slice(0, 12).toUpperCase()}`,
           website: batch.supplier.website,
-          status: batch.supplier.isVerified ? "ACTIVE" : "PENDING",
-          isVerified: batch.supplier.isVerified === true,
+          // Ingestion NEVER grants verification or ACTIVE status inline.
+          status: "PENDING",
+          isVerified: false,
         },
       });
       supplierId = created.id;
       result.suppliersCreated += 1;
+      if (batch.supplier.isVerified) {
+        result.productsRefused.push(`${batch.supplier.name} — supplier must pass platform onboarding verification before its products become buyer-visible`);
+      }
     }
   }
 
