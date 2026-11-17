@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getActor } from "@/lib/v2-auth";
 import { listProviderConnectionStatuses, resolveProviderConnection } from "@/lib/logistics/adapter";
+import { EGYPT_PROVIDERS } from "@/lib/logistics/providers";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
   }
   const body = (await req.json().catch(() => null)) as { providerId?: string; notes?: string } | null;
   const providerId = String(body?.providerId ?? "");
-  if (!["bosta", "mylerz", "onetrolley", "r2s", "sprint", "naqla", "aramex"].includes(providerId)) {
+  if (!EGYPT_PROVIDERS.some((provider) => provider.id === providerId)) {
     return NextResponse.json({ error: "UNKNOWN_PROVIDER" }, { status: 400 });
   }
 
