@@ -13,7 +13,9 @@ import { roleDisplayName, type WorkspaceRole, workspaceRole } from '@/lib/dashbo
 import { roleWorkspace } from '@/lib/dashboard/role-workspace';
 
 type Metrics={potentialSavings:number|string;verifiedSavings:number|string;rfqs:number;opportunities:number;orders:number;activeProducts:number;shipments:number;fundingRequests:number};
-type Data={role:string;organizationRole:string;metrics:Metrics};
+type Data={role:string;organizationRole:string;metrics:Metrics;hotel?:HotelOps|null};
+type UrgentItem={title:string;detail:string;href:string};
+type HotelOps={stages:{awaitingApproval:number;inMotion:number;delivered30:number;exceptions:number};spend:{current:number|string;series:{label:string;amount:number|string}[]};eta:{issues:number;inFlight:number};credit:{limit:number|string;used:number|string}|null;urgent:UrgentItem[]};
 type IconName='catalogue'|'orders'|'receipt'|'funding'|'carrier'|'controls';
 type DashboardAction={title:string;detail:string;href:string;icon:IconName};
 type RoleMetric={label:string;value:number|string;href:string;detail:string;trend?:'orders'|'rfqs'};
@@ -27,6 +29,44 @@ const models:Record<WorkspaceRole,DashboardModel>={
  ADMIN:{eyebrow:'Network controls',title:'Protect the operating network. Do not become the transaction.',detail:'Network administration governs access, provenance, policy and audit evidence. Hotels own buying, Vendors own their terms, carriers own handoffs and funders own decisions.',sectionTitle:'Today’s network controls',primary:{title:'Open network health',detail:'Review operational queues and release identity before acting.',href:'/admin?mode=health',icon:'controls'},actions:[{title:'Review trust & access',detail:'Review organization onboarding, Vendor verification and scoped access.',href:'/admin?mode=trust',icon:'orders'},{title:'Govern catalogue evidence',detail:'Review source permissions, candidates and unmatched requirements.',href:'/admin?mode=catalogue',icon:'catalogue'},{title:'Set auditable policy',detail:'Open explicit policy controls only for a deliberate governed change.',href:'/admin?mode=governance',icon:'controls'}],journey:['Review network health','Protect identity and access','Govern provenance','Inspect auditable policy changes']}
 };
 const iconFor=(icon:IconName)=>({catalogue:PackageCheck,orders:ClipboardCheck,receipt:FileText,funding:WalletCards,carrier:Truck,controls:ShieldCheck})[icon];
+const fmtCount=(value:number|string)=>Number(value).toLocaleString('en-EG');
+function HotelOpsBand({ ops }: { ops: HotelOps }) {
+ const stages=[
+  {count:ops.stages.awaitingApproval,label:'Awaiting approval',href:'/orders?view=approval',note:'Purchase records at the authority gate.'},
+  {count:ops.stages.inMotion,label:'In motion',href:'/orders?view=receiving',note:'Approved, confirmed or arriving.'},
+  {count:ops.stages.delivered30,label:'Received · 30 days',href:'/orders',note:'Delivered with recorded receipt evidence.'},
+  {count:ops.stages.exceptions,label:'Disputes',href:'/orders?view=receiving',note:'Receipts under dispute—resolve before settlement.'},
+ ];
+ const spendSeries=ops.spend.series.map(point=>Number(point.amount));
+ const hasActivity=ops.stages.awaitingApproval+ops.stages.inMotion+ops.stages.delivered30+ops.stages.exceptions>0||spendSeries.some(amount=>amount>0)||ops.urgent.length>0;
+ const creditPercent=ops.credit&&Number(ops.credit.limit)>0?Math.min(100,Math.max(0,(Number(ops.credit.used)/Number(ops.credit.limit))*100)):0;
+ return <section className="card ops-band" aria-label="Hotel operations today">
+  <div className="ops-band-head">
+   <div><span className="eyebrow">Today’s operating picture</span><h2>Where the hotel’s work stands</h2></div>
+   <Link href="/orders" className="ops-band-link">All records <ArrowRight size={14} aria-hidden="true"/></Link>
+  </div>
+  {hasActivity?<>
+   <div className="ops-stage-rail">{stages.map(stage=><Link key={stage.label} href={stage.href} className={`ops-stage${stage.count?' has-count':''}`}><strong>{fmtCount(stage.count)}</strong><span>{stage.label}</span><small>{stage.note}</small></Link>)}</div>
+   <div className="ops-info-grid">
+    <div className="card ops-info"><span>Recorded spend · this month</span><strong>{spendSeries.some(amount=>amount>0)?`${fmtCount(ops.spend.current)} EGP`:'Not recorded'}</strong>{spendSeries.length>0?<Sparkline values={spendSeries} label="Recorded spend trend"/>:<small>The monthly series appears once spend records begin.</small>}</div>
+    <div className="card ops-info"><span>ETA invoice state</span><strong>{ops.eta.issues?`${ops.eta.issues} need resolution`:(ops.eta.inFlight?`${ops.eta.inFlight} in submission`:'No invoices on record')}</strong><small>{ops.eta.issues?`${ops.eta.inFlight?`${ops.eta.inFlight} still submitting · `:''}${ops.eta.issues} rejected or awaiting manual resolution.`:(ops.eta.inFlight?'In submission to the tax authority.':'Regulated invoices appear as they are issued against orders.')}</small></div>
+    <div className="card ops-info"><span>Requested credit line</span>{ops.credit?<>
+     <strong>{fmtCount(ops.credit.used)} / {fmtCount(ops.credit.limit)} EGP</strong>
+     <span className="ops-credit-bar" aria-hidden="true"><i style={{width:`${creditPercent}%`}}/></span>
+     <small>{Math.round(creditPercent)}% drawn on the hotel’s negotiated line.</small>
+    </>:<>
+     <strong>Not recorded</strong>
+     <small>A per-hotel negotiated credit line appears once commercial terms are activated.</small>
+    </>}</div>
+   </div>
+   {ops.urgent.length>0?<ul className="action-queue-list ops-urgent">{ops.urgent.map(item=><li key={item.title}><Link href={item.href} className="action-queue-item is-urgent"><ArrowRight aria-hidden="true" style={{transform:'rotate(90deg)'}}/><span className="action-queue-text"><strong>{item.title}</strong><small>{item.detail}</small></span><ArrowRight aria-hidden="true"/></Link></li>)}</ul>:null}
+   <p className="ops-disclaimer">Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.</p>
+  </>:<div className="ops-band-empty">
+   <div><strong>Your operating rail is clear.</strong><p>Approvals, deliveries and disputes appear here only as recorded events—nothing is estimated or invented.</p></div>
+   <div className="ops-band-empty-actions"><Link href="/workspace/marketplace" className="btn btn-blue">Frame a requirement</Link><Link href="/demand-aggregation" className="btn btn-ghost">Plan recurring demand</Link></div>
+  </div>}
+ </section>;
+}
 function RoleGlyph({ name }: { name: IconName }) {
   if (name === 'catalogue') return <PackageCheck aria-hidden="true" />;
   if (name === 'orders') return <ClipboardCheck aria-hidden="true" />;
@@ -66,6 +106,7 @@ export default function Dashboard(){
   <header className="role-dashboard-hero"><div><span className="eyebrow">{roleDisplayName(data.role)} workspace</span><h1>{scopedWorkspace?.title ?? model.title}</h1><p>{scopedWorkspace?.description ?? model.detail}</p></div><Link href={primary.href} className="role-dashboard-primary"><RoleGlyph name={primary.icon}/><span><small>Next action</small><strong>{primary.title}</strong><em>{primary.detail}</em></span><ArrowRight aria-hidden="true"/></Link></header>
   <nav className="ops-workboard" aria-label="Role workboard">{workboard.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
   {role === 'HOTEL' ? <HotelSelectionTray /> : null}
+  {role === 'HOTEL' && data.hotel ? <HotelOpsBand ops={data.hotel} /> : null}
   <section className="role-dashboard-metrics" aria-label={`${roleDisplayName(data.role)} workspace status`}>{metrics.map(metric=><Link href={metric.href} className="card role-dashboard-metric" key={metric.label}><span>{metric.label}</span><strong>{metric.value}</strong><small>{metric.detail}</small>{metric.trend&&trends&&<Sparkline values={(trends[metric.trend]??[]).map(point=>point.count)} label={metric.label}/>}<ArrowRight aria-hidden="true"/></Link>)}</section>
   <ActionQueue />
  <section className="role-dashboard-main"><div className="role-dashboard-actions"><div className="workspace-section-heading"><div><span className="eyebrow">Role-owned action queue</span><h2>{model.sectionTitle}</h2></div></div><div className="role-dashboard-action-grid">{actions.map(action=>{const Icon=iconFor(action.icon);return <Link href={action.href} className="card role-dashboard-action" key={action.title}><Icon aria-hidden="true"/><h3>{action.title}</h3><p>{action.detail}</p><span>Open <ArrowRight aria-hidden="true"/></span></Link>})}</div></div><aside className="card role-dashboard-journey" aria-label="How work moves"><span className="eyebrow">Controlled sequence</span><ol>{journey.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,'0')}</span><strong>{step}</strong></li>)}</ol><p><Building2 aria-hidden="true"/> Each stage preserves its own organization-scoped evidence.</p></aside></section>
