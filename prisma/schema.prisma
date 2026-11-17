@@ -4945,3 +4945,21 @@ model LogisticsProviderCredential {
   @@unique([tenantId, providerId])
   @@index([tenantId])
 }
+
+model PlatformCommission {
+  id          String    @id @default(cuid())
+  orderId     String    @unique
+  tenantId    String
+  supplierId  String
+  grossAmount Decimal   @db.Decimal(12, 2)
+  rate        Decimal   @db.Decimal(6, 4)
+  commission  Decimal   @db.Decimal(12, 2)
+  netAmount   Decimal   @db.Decimal(12, 2)
+  currency    String    @default("EGP")
+  basis       String    @default("MARKETPLACE_ORDER_CONFIRMATION")
+  createdAt   DateTime  @default(now())
+  uuid        String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt   DateTime?
+
+  @@index([tenantId, supplierId])
+}
