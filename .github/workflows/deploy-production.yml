@@ -149,6 +149,10 @@ jobs:
       - name: Apply approved production migrations and verify the schema
         env:
           PRODUCTION_DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_HOST_KEY: ${{ secrets.VPS_SSH_HOST_KEY }}
         run: |
           set -euo pipefail
           test -n "$PRODUCTION_DATABASE_URL"
@@ -171,8 +175,23 @@ jobs:
             sleep 10
           done
           if [ "$DB_AWAKE" != "1" ]; then
-            echo "::error::Production database unreachable after 2 minutes of wake attempts (P1001 persisted). Check the Neon branch compute."
-            exit 1
+            # Fallback: the GitHub runner <-> Neon network path has flaked
+            # chronically (Nov 11, Nov 14, Nov 17 outages) while the VPS
+            # reaches Neon reliably. Tunnel the connection through the VPS:
+            # map the original hostname to 127.0.0.1 so sslmode=verify-full
+            # still verifies Neon's certificate against it.
+            echo "Direct runner connection failed after 2 minutes. Falling back to a VPS tunnel."
+            test -n "$SSH_KEY" -a -n "$VPS_HOST" -a -n "$VPS_USER" -a -n "$VPS_SSH_HOST_KEY"
+            install -m 700 -d ~/.ssh
+            printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+            chmod 600 ~/.ssh/id_ed25519
+            printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
+            chmod 600 ~/.ssh/known_hosts
+            ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
+            DB_HOST="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).hostname)')"
+            DB_PORT="$(node -e 'console.log(new URL(process.env.PRODUCTION_DATABASE_URL).port || 5432)')"
+            echo "127.0.0.1 $DB_HOST" | sudo tee -a /etc/hosts >/dev/null
+            ssh -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=15 -L "5432:${DB_HOST}:${DB_PORT}" "$VPS_USER@$VPS_HOST"
           fi
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate deploy
           DATABASE_URL="$PRODUCTION_DATABASE_URL" npx prisma migrate status
