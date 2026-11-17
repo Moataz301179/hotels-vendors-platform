@@ -180,7 +180,7 @@ jobs:
           # binaries, which are resolved via pinned npx versions instead.
           tar -C . -rf hv-release.tar prisma/schema.prisma prisma/migrations
           tar -C . -rf hv-release.tar lib
-          tar -C . -rf hv-release.tar scripts/catalog scripts/pilot
+          tar -C . -rf hv-release.tar scripts/catalog scripts/pilot scripts/db
           tar -C . -rf hv-release.tar scripts/pilot/pilot-seed.json
           tar -C . -rf hv-release.tar tsconfig.json
           tar -C . -rf hv-release.tar certs 2>/dev/null || true
@@ -421,7 +421,10 @@ jobs:
             run_tsx() {
               if [ -x ./node_modules/.bin/tsx ]; then ./node_modules/.bin/tsx "$@"; else npx --yes tsx@4.23.15 "$@"; fi
             }
-            run_prisma migrate deploy --schema prisma/schema.prisma
+            # The Prisma CLI rejects this runtime credential (P1000) while the
+            # client accepts it - the same client the live app uses. Apply
+            # migrations through the client instead of the CLI.
+            run_tsx scripts/db/migrate-via-client.mjs
             HV_ALLOW_PRODUCTION_DIRECTORY_PUBLICATION=1 run_tsx scripts/catalog/publish-production-catalog.ts
             if [ "${PILOT_SEED:-}" = "RUN_PILOT_SEED" ]; then
               echo "Pilot seed requested — creating the walkable purchase order."
