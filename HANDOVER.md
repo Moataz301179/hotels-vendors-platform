@@ -1,5 +1,20 @@
 # HotelsVendors — Production-Ready Handover
 
+## Dual-price engine + factoring gate shipped; dirty tree cleaned — 2026-11-18
+
+- Source: `/Users/Moatazi/hotels-vendors-new` on `main` at `fba41c2c` (pushed to `origin/main`). Working tree clean after this commit.
+- Shipped the dual-price engine + factoring gate (48h supplier-payment automation basis):
+  - `lib/fintech/dual-price-engine.ts` — pure resolver for credit/cash/buffer scenarios (12% default buffer, 8% factoring minimum; integer-bps arithmetic, no float drift).
+  - `lib/fintech/factoring-gate.ts` — composite release gate (price viable + ETA UUID bound/ACCEPTED + ACTIVE facility + not already factorized); writes `FACTORING_RELEASED`/`FACTORING_BLOCKED` hash-chained audit entries and carries the mandatory orchestrator disclaimer.
+  - Wired into `app/api/v2/funding/route.ts` (referral creation), `lib/factoring/queue.ts` (before disbursement), `app/api/v2/quotes/route.ts` (resolve at submission), `app/api/v2/quotes/accept/route.ts` (copy to order lines), `lib/fintech/factoring-bridge.ts` (instruction payload).
+  - Schema: `creditPrice/cashPrice/bufferRateBps/supplierConfirmedConversion` on `HotelVendorPrice`, `ProcurementQuote`, `OrderItem`; `resolvedCashEquivalent/resolvedBufferBps/convertedToCash/bufferAmount/supplierConfirmedAt` on `FactoringRequest`; `ActionType` gains `FACTORING_RELEASED`/`FACTORING_BLOCKED`.
+  - Migrations: `20261117120000_dual_price_credit_cash_buffer` (columns + indexes), `20261117130000_dual_price_audit_enum` (audit enum expansion).
+- Verification: `npx tsc --noEmit` clean; `tests/p0/dual-price-engine.spec.ts` 17/17; `tests/p0/funding-referral-lifecycle.spec.ts` 8/8 (mocks extended for gate: creditFacility/orderItem/ETA fields); `tests/p0/audit-enum-contract.spec.ts` hardened to catch ternary action literals; mobile tsc clean + 28/28 mobile tests. Full vitest: 862 passed / 1 failed.
+- The 1 failure remains the pre-existing preserved owner edit `lib/directory/listing-visual.ts` (scenic category covers) vs `tests/p0/marketplace-sourcing-areas.spec.ts` — owner decision still required (adopt + amend spec, or discard edit).
+- Dirty tree cleaned: removed scratch/research artifacts (`.jarvis-office-research/`, `DELIVERABLE_SUMMARY.md`, campaign JSONs/MDs, `data/test-write*.json`, scratch `*.ts`/`chv000_q.js`, design HTMLs, generated `mobile/ios/HOVIN.xcworkspace/`). Preserved `tests/unit/permission-matrix.invariant.spec.ts` and `tests/browser/header-hit-test.spec.ts` (restored after an over-eager deletion; both are intentionally untracked local aids, now committed for safety).
+- Live state: `GET /api/health` → `database: ready`, `authorization: configured`, live release `github-783db7f1` (this dual-price commit is NOT deployed yet; production deploy is manual via `deploy-production.yml` with `APPLY_AFTER_NEON_BACKUP`).
+- Next action: owner dispatches production deploy for `fba41c2c` (CI must be green first) OR resolves the listing-visual spec decision; deploy applies both new migrations after Neon backup confirmation.
+
 ## Credit-ledger reconciliation, procurement signals, and persisted catalog ingestion — 2026-11-17
 
 - Shipped `b7a79e66`: `Hotel.creditUsed` was written by no code path (dead state). Dashboard credit drawdown now derives from the appended `CreditTransaction` ledger when the stored field is empty; new read-only `/api/v2/finance/credit-ledger` (ADMIN tenant-wide drift report, HOTEL self-only, SUPPLIER 403). New deterministic intelligence: `lib/intelligence/procurement-signals.ts` — reorder-window and unusual-spend signals from recorded `SpendRecord` rows only (≥2 trailing months required; every signal carries basis/confidence); `/api/v2/intelligence/procurement-signals` (hotel-scoped), signals panel on `/intelligence`, signals card in dashboard ops band. 12 tests.
