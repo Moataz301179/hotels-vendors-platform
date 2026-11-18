@@ -10,6 +10,8 @@ const m = vi.hoisted(() => ({
   companyFindFirst: vi.fn(),
   invoiceFindFirst: vi.fn(),
   invoiceUpdate: vi.fn(),
+  facilityFindFirst: vi.fn(),
+  orderItemFindFirst: vi.fn(),
   audit: vi.fn(),
 }));
 
@@ -25,6 +27,8 @@ vi.mock("@/lib/prisma", () => {
       factoringRequest: { findMany: m.requestFindMany, findFirst: m.requestFindFirst },
       factoringCompany: { findMany: m.companyFindMany, findFirst: m.companyFindFirst },
       invoice: { findFirst: m.invoiceFindFirst },
+      creditFacility: { findFirst: m.facilityFindFirst },
+      orderItem: { findFirst: m.orderItemFindFirst },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     },
   };
@@ -44,8 +48,27 @@ describe("provider-controlled funding referral lifecycle", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     m.requestFindFirst.mockResolvedValue(null);
-    m.invoiceFindFirst.mockResolvedValue({ id: "invoice-1", tenantId: "hotel-tenant", total: 1000, factoringRequests: null });
+    // ETA-accepted invoice bound to its UUID — the factoring gate requires it.
+    m.invoiceFindFirst.mockResolvedValue({
+      id: "invoice-1",
+      tenantId: "hotel-tenant",
+      total: 1000,
+      etaUuid: "eta-uuid-1",
+      etaStatus: "ACCEPTED",
+      hotelId: "hotel-1",
+      orderId: "order-1",
+      factoringRequests: null,
+    });
     m.companyFindFirst.mockResolvedValue({ id: "funder-1" });
+    // ACTIVE hotel credit facility.
+    m.facilityFindFirst.mockResolvedValue({ status: "ACTIVE" });
+    // Supplier gave BOTH prices: credit 100 / cash 88 → 12% buffer, factorable.
+    m.orderItemFindFirst.mockResolvedValue({
+      creditPrice: 100,
+      cashPrice: 88,
+      unitPrice: 100,
+      supplierConfirmedConversion: false,
+    });
     m.requestCreate.mockResolvedValue({ id: "referral-1", status: "PENDING" });
     m.requestUpdateMany.mockResolvedValue({ count: 1 });
     m.invoiceUpdate.mockResolvedValue({ id: "invoice-1" });
@@ -84,7 +107,7 @@ describe("provider-controlled funding referral lifecycle", () => {
 
   it("accepts a first referral when the one-to-one relation is null", async () => {
     m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-1", platformRole: "SUPPLIER" });
-    m.invoiceFindFirst.mockResolvedValue({ id: "invoice-1", tenantId: "hotel-tenant", total: 1000, factoringRequests: null });
+    m.invoiceFindFirst.mockResolvedValue({ id: "invoice-1", tenantId: "hotel-tenant", total: 1000, etaUuid: "eta-uuid-1", etaStatus: "ACCEPTED", hotelId: "hotel-1", orderId: "order-1", factoringRequests: null });
     const response = await POST(request("POST", { invoiceId: "invoice-1", factoringCompanyId: "funder-1" }));
     expect(response.status).toBe(201);
     expect(m.requestCreate).toHaveBeenCalledTimes(1);

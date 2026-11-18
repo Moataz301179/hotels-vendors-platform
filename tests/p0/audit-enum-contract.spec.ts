@@ -27,8 +27,14 @@ describe("tamper-evident audit enum contract", () => {
       for (const [, value] of source.matchAll(/entityName\s*:\s*["']([A-Z][A-Z0-9_]*)["']/g)) {
         if (!entities.has(value)) violations.push(`${file}: EntityName.${value}`);
       }
+      // Match direct literals: actionType:"VALUE"
       for (const [, value] of source.matchAll(/actionType\s*:\s*["']([A-Z][A-Z0-9_]*)["']/g)) {
         if (!actions.has(value)) violations.push(`${file}: ActionType.${value}`);
+      }
+      // Match ternary branches: actionType: released ? "X" : "Y"
+      for (const [, releasedValue, unreleasedValue] of source.matchAll(/actionType\s*:\s*released\s*\?\s*"([A-Z][A-Z0-9_]*)"\s*:\s*"([A-Z][A-Z0-9_]*)"/g)) {
+        if (!actions.has(releasedValue)) violations.push(`${file}: ActionType.${releasedValue}`);
+        if (!actions.has(unreleasedValue)) violations.push(`${file}: ActionType.${unreleasedValue}`);
       }
     }
     expect(violations).toEqual([]);

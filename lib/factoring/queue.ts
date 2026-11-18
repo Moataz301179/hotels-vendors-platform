@@ -18,6 +18,7 @@ import { assessRisk } from "@/lib/fintech/risk-engine";
 import { inquireAll, fundThroughPartner, getPartner } from "@/lib/fintech/factoring-bridge";
 import { addEmailJob } from "@/lib/notifications/queue";
 import { factoringDisbursedTemplate } from "@/lib/notifications/email";
+import { evaluateFactoringGate } from "@/lib/fintech/factoring-gate";
 
 // ── Queue ──
 export const factoringQueue = new Queue("factoring-disbursement", {
@@ -121,6 +122,51 @@ export function createFactoringWorker(): Worker {
           if (request.status !== "APPROVED") {
             throw new Error(`Cannot fund request in status ${request.status}`);
           }
+
+          // ── DUAL-PRICE GATE: enforce before any disbursement ──
+          // The 48h supplier payment automation negotiates on the CASH price
+          // only. If the supplier gave only a credit price, it is converted at
+          // the 12% buffer and supplier confirmation is required. A buffer
+          // below 8% blocks factoring. The ETA UUID + clearance must pass.
+          const facility = await prisma.creditFacility.findFirst({
+            where: { hotelId: invoice.hotelId, deletedAt: null },
+            orderBy: { createdAt: "desc" },
+            select: { status: true },
+          });
+          const orderItems = await prisma.orderItem.findMany({
+            where: { orderId: invoice.orderId, deletedAt: null },
+            select: { creditPrice: true, cashPrice: true, unitPrice: true, productId: true },
+          });
+          const line = orderItems[0];
+          const supplierCreditPrice = line?.creditPrice != null ? Number(line.creditPrice) : null;
+          const supplierCashPrice = line?.cashPrice != null ? Number(line.cashPrice) : null;
+          const supplierConfirmedConversion = line?.supplierConfirmedConversion ?? false;
+
+          const gate = await evaluateFactoringGate({
+            tenantId,
+            entityId: factoringRequestId,
+            actorId: null,
+            actorRole: "SYSTEM",
+            etaUuid: invoice.etaUuid,
+            etaAccepted: invoice.etaStatus === "ACCEPTED",
+            facilityStatus: facility?.status ?? "PENDING",
+            alreadyFactorized: false, // this request IS the one being funded; the bind layer blocks duplicates
+            supplierCreditPrice,
+            supplierCashPrice,
+            supplierConfirmedConversion,
+            invoiceAmount: Number(invoice.total ?? 0),
+          });
+
+          if (!gate.released) {
+            await recordSwarmEvent("factoring_gate_blocked", "WARNING", {
+              jobId: job.id,
+              factoringRequestId,
+              blockingGate: gate.decision.blockingGate,
+              reason: gate.decision.reason,
+            });
+            throw new Error(`FACTORING_GATE_BLOCKED: ${gate.decision.blockingGate} — ${gate.decision.reason}`);
+          }
+          // ── /GATE ──
 
           const platformFee = Number(request.platformFee || Number(invoice.total) * 0.025);
           const partnerFee = Number(request.factoringFee || 0);

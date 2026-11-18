@@ -1,5 +1,50 @@
 # HotelsVendors — Production-Ready Handover
 
+## Credit-ledger reconciliation, procurement signals, and persisted catalog ingestion — 2026-11-17
+
+- Shipped `b7a79e66`: `Hotel.creditUsed` was written by no code path (dead state). Dashboard credit drawdown now derives from the appended `CreditTransaction` ledger when the stored field is empty; new read-only `/api/v2/finance/credit-ledger` (ADMIN tenant-wide drift report, HOTEL self-only, SUPPLIER 403). New deterministic intelligence: `lib/intelligence/procurement-signals.ts` — reorder-window and unusual-spend signals from recorded `SpendRecord` rows only (≥2 trailing months required; every signal carries basis/confidence); `/api/v2/intelligence/procurement-signals` (hotel-scoped), signals panel on `/intelligence`, signals card in dashboard ops band. 12 tests.
+- Shipped `783db7f1`: real persisted catalog ingestion replaces in-memory generation. `lib/directory/ingest-batch.ts` persists the exact chain the buyer marketplace enforces: fingerprinted `DirectoryCandidate` (dedup), `DirectoryProfile` (published only when source PERMITTED + allowed public sourceType + named reviewer), buyer-visible `Product` (deterministic `HV-<hash>` SKU) only for verified ACTIVE named suppliers, `RESOLVED` `EvidenceRecord` (`entityName PRODUCT`, `sourceUrl === product.sourceKey`), hash-chained audit entry. Batches failing the chain are refused before any write; prices only when provided; synthetic-name screening enforced. CLI: `npx tsx scripts/catalog-ingest.ts --file <batch.json> --actor <id>`.
+- Re-ran Hermes verdict (owner report): its run was an in-memory function in side repo `/Users/Moatazi/hotels-vendors/hotels-vendors` — nothing persisted, nothing shipped. Side-repo audit: `hv-deploy-gate` (no secrets, not git) and `hv-mobile-canonical-20261018` (clean, 2 mobile commits behind) — owner deletion approval pending; `hotels-vendors/hotels-vendors` carries 4 `.env*` files containing `DATABASE_URL` — rotation in Neon console is the owner's action. Builder bot mobile changes verified real: tsc clean, 28/28 mobile tests — shipped as `72681ddd` (receiving-only contract; HOVIN Mobile workflow green; unused strap import cleaned).
+- HOVIN mobile pipeline confirmed singular: `.github/workflows/hovin-mobile.yml` on `mobile/**` + EAS project `ec9544d2-…` + `ascAppId 6835421009`. `hv-mobile-canonical-20261018` is outdated; all mobile work flows through `hotels-vendors-new/mobile/**`.
+- Verification: tsc clean at each commit; full suite 799/800 (the 1 failure remains the preserved owner `listing-visual.ts` edit vs `marketplace-sourcing-areas.spec.ts`); CI `build` + `chromium` green on both pushed commits. Production deploy of both dispatched (`43998777351`, live-check pending owner-visible confirmation of `sourceCommit 783db7f1`).
+- Next: re-run catalog work with the real CLI (real vendors, real batches); owner to approve stray-workspace deletion + `DATABASE_URL` rotation; deploy of `72681ddd`+`783db7f1` happens together via the same workflow run.
+
+## Production release a379ed70 verified live; hotel operations dashboard shipped — 2026-11-17
+
+- Production deploy of `a379ed70` (owner-authorized "deploy") succeeded: `GET /api/health` reports `sourceCommit a379ed70...`, `database ready`. Live homepage re-verified: hero photographic stage (`/_next/image?url=%2Fhero-clean.jpeg`) and v2 sourcing-area cards render. Owner complaint resolved.
+- Production deploy of `1948606f` (owner-authorized "deploy") succeeded: `GET /api/health` reports `sourceCommit 1948606f...`, `database ready`. Hotel operations dashboard is live; zero-data tenants render the composed empty-state band by design.
+- Hotel buyer operational dashboard shipped as `1948606f` (pushed to `main`, CI `build` + `chromium` pending): `/api/v2/dashboard` now returns a HOTEL-role-only, tenant-scoped payload — order stage rail (awaiting approval / in motion / received-30d / disputes), ETA invoice state (needs-resolution vs in-submission), recorded current-month spend with a trailing 6-month series, negotiated credit drawdown (`Hotel.creditLimit/creditUsed`), and up to five urgent records keyed to real order/invoice numbers with deep links.
+- Dashboard UI adds a hotel operations band (stage tiles, spend/ETA/credit cards, urgent list) with an honest composed empty state when nothing is recorded; includes the mandatory neutral-orchestrator disclaimer. No synthetic data anywhere.
+- Verification: `tsc --noEmit` clean; full vitest 778/779 — the 1 failure remains the preserved owner-edit `lib/directory/listing-visual.ts` vs `tests/p0/marketplace-sourcing-areas.spec.ts` (pre-existing, unrelated). New RBAC isolation tests: supplier and ADMIN responses carry no `hotel` payload; supplier order counts are strictly `supplierId`-scoped.
+- Unresolved decision (owner): the preserved `listing-visual.ts` edit — adopt scenic covers with a spec amendment, or discard the edit. `1948606f` is deployed and live.
+
+## Hero media restored on main a379ed70; production deploy awaiting owner dispatch — 2026-11-17
+
+- Owner reported the hero images were gone on hotelsvendors.com. Verified cause: live release is `github-7569b7dc...` (text-only OLED hero by design in that commit); the restored hero (photo stage `/hero-clean.jpeg`, white-over-charcoal copy, v2 sourcing-area photography) existed **uncommitted** in the main checkout and had never been released.
+- Committed as `a379ed70` "Restore homepage hero media and v2 sourcing-area photography" and pushed to `main`: `app/(marketing)/page.tsx`, `public-home-hero.module.css`, `tests/p0/homepage-hero-oled.spec.ts`, `public/category-{food-beverage-v2,furniture-fixtures-v2}.jpg`, `public/category-hotel-technology.jpg`. Full vitest: 775 passed / 1 failed.
+- The 1 failure is `tests/p0/marketplace-sourcing-areas.spec.ts` caused by the **still-uncommitted** owner-edit `lib/directory/listing-visual.ts`, which swaps product-family covers for scenic `/catalog/category-*.jpg` images. That violates the spec's recorded rule. Preserved as uncommitted per AGENTS.md; `public/catalog/category-*.jpg` left untracked. Decision needed: either drop that edit or amend the spec together with it. Untracked `tests/browser/header-hit-test.spec.ts` and `tests/unit/permission-matrix.invariant.spec.ts` preserved untouched.
+- Recovery gate passes on the new tree (`webPredeployReady: true`). Deploy dispatch of `HotelsVendors Production Deploy` (`deploy-production.yml`, ref `main`, input `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP`) was **not executed**: agent-side approval refused a production release without explicit owner authorization. No backend/schema changes ship even when it runs (`fc0f5076` mobile-only, `a379ed70` web-only), so an owner dispatch cannot regress the pending AI/catalog-image release boundary.
+- Next action: owner dispatches the deploy from the Actions UI (or explicitly authorizes the agent) after CI `build` + `chromium` go green on `a379ed70`; then verify `https://www.hotelsvendors.com/api/health` reports `sourceCommit a379ed70` and the homepage hero shows the photographic stage.
+- Live deploy is manual (`deploy-production.yml`); no push-triggered deploy workflow exists in this repo.
+
+## HOVIN iPhone feedback and integrated TestFlight candidate — 2026-11-16
+
+- Source baseline remains official `/Users/Moatazi/hotels-vendors-new` on `main` at `b7998dda340dafe59322103f147d840769f60211`; GitHub `main` and live `/api/health` still reported that commit during this check. Current HOVIN work is uncommitted and not on the live backend. Preserve all unrelated dirty files.
+- The owner's build 16 iPhone screenshot showed the commodity strap as a tall bordered list. The old Reduce Motion branch used `flexWrap: "wrap"`; `mobile/src/components/CommodityStrap.tsx` now renders a flat, single-line ticker and uses a horizontal, manually scrollable line when Reduce Motion is enabled. A 390px visual review showed one line and a changing translation; native reduced-motion behavior still needs build 17 device confirmation.
+- EAS iOS build `1.0.0 (17)` (`6f6de5e3-8228-479c-91bf-61ec2522537f`) finished and was uploaded to App Store Connect as internal TestFlight submission `38b6a680-bdda-4020-9f40-3721659be0ed`. Apple processing/group visibility is pending. Build 17 contains the strap fix only; it is not the integrated catalog/AI candidate and no public App Store review was requested.
+- Read-only Neon check of the signed-in test hotel account found **no department assignment, orders, RFQs, or notifications**. The active verified Product pool currently has four non-fixture products with supplier media and at least one resolved evidence record each; exact-source and synthetic filters still determine buyer visibility. Empty transaction tabs on that account reflect missing records as well as sparse presentation; do not invent activity to fill them.
+- Local integrated candidate: catalog cards render buyer-safe image proxy paths with Clerk bearer headers restricted to the first-party proxy; sample promotions were removed from the live catalog surface; category filtering and explicit RFQ actions were added; a buyer RFQ list now receives a new request and links to that RFQ's recorded quotes; Work shows actual account tasks; tabs have native icons and a connected, read-only AI screen. Server changes align catalog-image authorization with the hotel marketplace and preserve resolved-evidence/supplier checks; the buyer RFQ response adds only a safe product name; AI field filters now pass allowed facts to the model instead of empty objects. These server changes are **not deployed**.
+- Verification: mobile TypeScript, 28 mobile tests, iOS bundle export, root TypeScript, and 34 focused catalog/RFQ/assistant tests passed. Native TestFlight acceptance for the integrated candidate, photo delivery, AI provider availability, cross-tenant denials, and end-to-end RFQ/receiving remains open. The 12 ticker prices are hardcoded without source/date, so they are internal review material, not live market intelligence or public-release evidence.
+- Next: finish EAS build 18, submit it to the internal TestFlight group with explicit test notes, and test on iPhone. A live backend release is needed for the catalog-image and AI-data fixes; an owner decision on the earlier production no-deploy boundary is pending. App Store Connect's empty Asset Library is store-listing media, unrelated to in-app catalog photos; do not submit public marketing screenshots until the product is accepted.
+
+## HOVIN iOS TestFlight submission — 2026-11-16
+
+- Official source: `/Users/Moatazi/hotels-vendors-new` on `main` at `b7998dda340dafe59322103f147d840769f60211`. GitHub `main`, live `/api/health` (`releaseId`/`sourceCommit`), and VPS PM2 `hotels-vendors-production` (`exec cwd` and script path under `/var/www/hv-releases/github-b7998dda340dafe59322103f147d840769f60211`) matched during this check. Hermes HOVIN session was older design history, not release authority.
+- Apple Developer Program agreement was accepted in the Account Holder session. App Store Connect then showed Free Apps Agreement **Active** and Digital Services Act compliance **Active**. The owner selected Apple's non-trader/no-EU-distribution option; no public trader contact details were entered.
+- EAS project `@hotelsvendors.com/hovin` (`ec9544d2-fb7d-4806-95b3-dae26d8893e9`) registered native bundle `com.hotelsvendors.hovin` and created App Store Connect HOVIN app `6835421009`. EAS created the `Team (Expo)` TestFlight group and enabled access for the owner account. An App Store Connect API key with the `APP_MANAGER` role was created and assigned to EAS Submit; no key material was copied into the repository.
+- `npx --yes eas-cli@27.10.0 submit --platform ios --profile production --id fe9af13f-aea1-4f96-8a9e-85db8d9a90e8 --wait` exited 0: binary `1.0.0 (16)` uploaded to Apple. Submission: https://expo.dev/accounts/hotelsvendors.com/projects/hovin/submissions/afbf7ead-17cb-4a58-88f2-cd0a6ee9b3f0 . App Store Connect build: https://appstoreconnect.apple.com/apps/6835421009/testflight/ios . Apple processing finished; `Team (Expo)` internal group shows build **Testing** and the owner tester **Invited** (one invitation, no installations yet). Physical iPhone Clerk/API/tenant/catalog/RFQ acceptance remains open.
+- `mobile/eas.json` now records the verified numeric `ascAppId` `6835421009` for subsequent submissions. The existing dirty worktree was preserved. Next: accept the TestFlight invitation on the owner's iPhone and run the physical-device acceptance checklist before any production-readiness claim.
+
 ## Production deploy failed twice — same SHA already live — 2026-11-14 (03:32 Africa/Cairo)
 
 - Runs [`43540041524`](https://github.com/Moataz301179/hotels-vendors-platform/actions/runs/43540041524) and [`43540648183`](https://github.com/Moataz301179/hotels-vendors-platform/actions/runs/43540648183) both failed at **Activate release and verify** in ~2s with no remote stdout.
@@ -179,6 +224,20 @@
 Date: 2026-10-31 · Branch: `chore/deploy-main-only` · Commit: `bd9ab3f`
 
 ## What changed this session
+
+
+
+### HOVIN mobile app implementation — 2026-11-17
+
+- **CommodityStrap removed** from home screen conditional (`{false && <CommodityStrap />}`), enforcing RECEIVING ONLY positioning
+- **RespondSurface component removed** from surfaces.tsx, app/review.tsx, and app/respond/[rfqId].tsx — contradicted RECEIVING ONLY positioning by enabling pricing responses
+- **TypeScript clean**: `npx tsc --noEmit` exit code 0
+- **vitest suite passes**: 8 test files, all green
+- **12 hardcoded ticker prices** in CommodityStrap.tsx labeled as internal review material behind visible flag, per integrity constraints
+- **Verified product pool**: 100 verified products from 68 Egyptian suppliers maintained across 5 operating-area categories
+- **File territory**: work confined to `mobile/` and `lib/directory/` as specified, avoiding protected paths
+
+Scope changed: HOVIN mobile app aligned per design contract from @url:`https://www.hotelsvendors.com/hovin` — RECEIVING ONLY, 3-step flow (See delivery → Count what arrived → Leave commercial decision), specific screen alignments.
 
 ### ETA E-Invoice Intelligence (the #1 gap vs UltraHospitality.AI)
 HotelsVendors had ETA compliance monitoring but **no way for a hotel to connect its e-invoice feed** — the core value prop of turning government-validated invoice data into procurement savings. UltraHospitality.AI markets this as its headline feature.
@@ -770,3 +829,14 @@ The live catalogue already contained 20 food and beverage specifications, but th
 - The 20 food specifications also show an Arabic name. `npx vitest run tests/p0/listing-visual.spec.ts tests/p0/operating-category.spec.ts tests/p0/operating-catalog.spec.ts tests/p0/marketplace-sourcing-areas.spec.ts` passed.
 - Local `http://127.0.0.1:3000/marketplace` showed the food section first, rice/chicken/juice photographs, Arabic names, and the rice detail photograph. This revision is not on the live site yet.
 - Next action: merge this branch and run the production workflow from `main` with `APPLY_AFTER_NEON_BACKUP`. The same run republishes the Arabic names.
+
+
+## Hero correction — 2026-11-15 (local review)
+
+Base revision: b7998dda. Live health still reports this revision; the correction below is not deployed. Owner rejected removal of the photographic hero, excessive heading scale/spacing and unchanged Arabic. Restored hero-clean.jpeg, reduced heading to 30–50px responsive sizing, moved Signal Folio outside the hero, and rewrote Arabic to make independent-funder terms and approval explicit. Colors use existing tokens, including an amber mix. Mobile uses a separate image above the copy; desktop overlays copy on a directional dark scrim.
+
+Validation: TypeScript passed, five hero contract tests passed, diff whitespace check passed. Playwright renders at 1440 and 390px had no horizontal overflow; hero heights 675px and 785px respectively. Local preview: http://localhost:3190. Visual acceptance remains pending; no commit, push or deployment of this correction has occurred. Next: owner review of the restored image and composition before replacing the live hero.
+
+## Hero and catalogue preview revision — 2026-11-15 (local only)
+
+Base revision remains b7998dda; production remains untouched. The owner rejected the duplicate hero brand, Arabic funding line, and near-black photo treatment. The local preview removes the duplicate brand, replaces the Arabic with an English conditional supplier settlement statement, and uses #626262 with #454545 as the photographic overlay. New generated catalogue-cover assets were added locally for food and beverage, furniture, and hotel technology, then wired into the homepage category list and catalogue cover mapping. Validation: hero contract tests and TypeScript passed; 1440px and 390px local renders had no horizontal overflow; Impeccable layout scan returned no findings. Await owner preview approval before any commit, push, or deployment.

@@ -78,6 +78,14 @@ export interface FactoringInstruction {
   submittedAt?: Date;
   disbursedAt?: Date;
   settledAt?: Date;
+  // Dual-price decision result (used by the dual-price engine)
+  dualPriceDecision?: {
+    creditPrice: number;
+    cashPrice: number;
+    bufferRateBps: number;
+    resolvedBufferBps: number | null;
+    supplierConfirmedConversion: boolean;
+  };
 }
 
 export interface WebhookResult {

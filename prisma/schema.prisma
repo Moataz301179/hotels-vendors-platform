@@ -9,113 +9,113 @@ datasource db {
 }
 
 model Tenant {
-  id                          String                      @id @default(cuid())
-  name                        String
-  slug                        String                      @unique
-  type                        TenantType                  @default(HOTEL_GROUP)
-  status                      TenantStatus                @default(ACTIVE)
-  taxId                       String?                     @unique
-  logoUrl                     String?
-  primaryColor                String?
-  createdAt                   DateTime                    @default(now())
-  updatedAt                   DateTime                    @updatedAt
-  kycLevel                    Int                         @default(0)
-  kycStatus                   String                      @default("NOT_STARTED")
-  kycVerifiedAt               DateTime?
-  parentTenantId              String?
-  relation                    TenantRelation              @default(STANDALONE)
-  verificationStatus          VerificationStatus          @default(UNVERIFIED)
-  verifiedAt                  DateTime?
-  verifiedBy                  String?
-  legalName                   String?
-  billingContactName          String?
-  billingContactEmail         String?
-  billingContactPhone         String?
-  uuid                        String?                     @unique(map: "Tenant_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt                   DateTime?
-  defaultConsentLegalBasis    ConsentLegalBasis           @default(EXPLICIT_CONSENT)
-  aiSubscriptions             AISubscription[]
-  agentRuns                   AgentRun[]
-  auditLogs                   AuditLog[]
-  carts                       Cart[]
-  competitors                 Competitor[]
-  consentRecords              ConsentRecord[]
-  consolidatedInvoices        ConsolidatedInvoice[]
-  consolidatedOrders          ConsolidatedOrder[]
-  creditFacilities            CreditFacility[]
-  creditLineApplications      CreditLineApplication[]
-  creditTransactions          CreditTransaction[]
-  deliveryZones               DeliveryZone[]
-  disputes                    Dispute[]
-  documents                   Document[]
-  documentProcessings         DocumentProcessing[]
-  etaCredential               EtaCredential?
-  etaDeadLetterJobs           EtaDeadLetterJob[]
-  factoringCompanies          FactoringCompany[]
-  factoringRequests           FactoringRequest[]
-  factoringTransactions       FactoringTransaction[]
-  featureProposals            FeatureProposal[]
-  forecastAccuracies          ForecastAccuracy[]
-  hotels                      Hotel[]
-  hotelSuppliers              HotelSupplier[]
-  inventorySnapshots          InventorySnapshot[]
-  physicalInventoryCounts     PhysicalInventoryCount[]
-  invoPartners                InvoPartner[]
-  invoSubscriptions           InvoSubscription[]
-  invoices                    Invoice[]
-  journalEntries              JournalEntry[]
-  leads                       Lead[]
-  ledgerEntries               LedgerEntry[]
-  logisticsHubs               LogisticsHub[]
-  marketInsights              MarketInsight[]
-  olivCreditFacilities        OlivCreditFacility[]
-  olivOnboardingAudits        OlivOnboardingAudit[]
-  olivSyncLogs                OlivSyncLog[]
-  orders                      Order[]
-  outlets                     Outlet[]
-  payments                    Payment[]
-  PaymentTerm                 PaymentTerm[]
-  paymentTransactions         PaymentTransaction[]
-  products                    Product[]
-  catalogReceivingBatches     CatalogReceivingBatch[]
-  productSeasonalities        ProductSeasonality[]
-  promoCodes                  PromoCode[]
-  properties                  Property[]
-  refreshTokens               RefreshToken[]
-  roles                       Role[]
-  spendRecords                SpendRecord[]
-  spendUploadRecords          SpendUploadRecord[]
-  suppliers                   Supplier[]
-  procurementQuotes           ProcurementQuote[]
-  contractRateBaselines       ContractRateBaseline[]
-  hotelEInvoiceImports        HotelEInvoiceImport[]
-  supplierListIngestions      SupplierListIngestion[]
+  id                                String                             @id @default(cuid())
+  name                              String
+  slug                              String                             @unique
+  type                              TenantType                         @default(HOTEL_GROUP)
+  status                            TenantStatus                       @default(ACTIVE)
+  taxId                             String?                            @unique
+  logoUrl                           String?
+  primaryColor                      String?
+  createdAt                         DateTime                           @default(now())
+  updatedAt                         DateTime                           @updatedAt
+  kycLevel                          Int                                @default(0)
+  kycStatus                         String                             @default("NOT_STARTED")
+  kycVerifiedAt                     DateTime?
+  parentTenantId                    String?
+  relation                          TenantRelation                     @default(STANDALONE)
+  verificationStatus                VerificationStatus                 @default(UNVERIFIED)
+  verifiedAt                        DateTime?
+  verifiedBy                        String?
+  legalName                         String?
+  billingContactName                String?
+  billingContactEmail               String?
+  billingContactPhone               String?
+  uuid                              String?                            @unique(map: "Tenant_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt                         DateTime?
+  defaultConsentLegalBasis          ConsentLegalBasis                  @default(EXPLICIT_CONSENT)
+  aiSubscriptions                   AISubscription[]
+  agentRuns                         AgentRun[]
+  auditLogs                         AuditLog[]
+  carts                             Cart[]
+  competitors                       Competitor[]
+  consentRecords                    ConsentRecord[]
+  consolidatedInvoices              ConsolidatedInvoice[]
+  consolidatedOrders                ConsolidatedOrder[]
+  creditFacilities                  CreditFacility[]
+  creditLineApplications            CreditLineApplication[]
+  creditTransactions                CreditTransaction[]
+  deliveryZones                     DeliveryZone[]
+  disputes                          Dispute[]
+  documents                         Document[]
+  documentProcessings               DocumentProcessing[]
+  etaCredential                     EtaCredential?
+  etaDeadLetterJobs                 EtaDeadLetterJob[]
+  factoringCompanies                FactoringCompany[]
+  factoringRequests                 FactoringRequest[]
+  factoringTransactions             FactoringTransaction[]
+  featureProposals                  FeatureProposal[]
+  forecastAccuracies                ForecastAccuracy[]
+  hotels                            Hotel[]
+  hotelSuppliers                    HotelSupplier[]
+  inventorySnapshots                InventorySnapshot[]
+  physicalInventoryCounts           PhysicalInventoryCount[]
+  invoPartners                      InvoPartner[]
+  invoSubscriptions                 InvoSubscription[]
+  invoices                          Invoice[]
+  journalEntries                    JournalEntry[]
+  leads                             Lead[]
+  ledgerEntries                     LedgerEntry[]
+  logisticsHubs                     LogisticsHub[]
+  marketInsights                    MarketInsight[]
+  olivCreditFacilities              OlivCreditFacility[]
+  olivOnboardingAudits              OlivOnboardingAudit[]
+  olivSyncLogs                      OlivSyncLog[]
+  orders                            Order[]
+  outlets                           Outlet[]
+  payments                          Payment[]
+  PaymentTerm                       PaymentTerm[]
+  paymentTransactions               PaymentTransaction[]
+  products                          Product[]
+  catalogReceivingBatches           CatalogReceivingBatch[]
+  productSeasonalities              ProductSeasonality[]
+  promoCodes                        PromoCode[]
+  properties                        Property[]
+  refreshTokens                     RefreshToken[]
+  roles                             Role[]
+  spendRecords                      SpendRecord[]
+  spendUploadRecords                SpendUploadRecord[]
+  suppliers                         Supplier[]
+  procurementQuotes                 ProcurementQuote[]
+  contractRateBaselines             ContractRateBaseline[]
+  hotelEInvoiceImports              HotelEInvoiceImport[]
+  supplierListIngestions            SupplierListIngestion[]
   connectedSupplierPriceComparisons ConnectedSupplierPriceComparison[]
-  hotelConnectors                HotelConnector[]
-  supplierAudits              SupplierAudit[]
-  swarmJobs                   SwarmJob[]
-  swarmMemories               SwarmMemory[]
-  Tenant                      Tenant?                     @relation("TenantToTenant", fields: [parentTenantId], references: [id], onUpdate: NoAction, map: "Tenant_parent_fkey")
-  other_Tenant                Tenant[]                    @relation("TenantToTenant")
-  trips                       Trip[]
-  tripStops                   TripStop[]
-  users                       User[]
-  Workspace                   Workspace[]
-  goodsReceiptNotes           GoodsReceiptNote[]
-  carrierProfiles             CarrierProfile[]
-  consumptionForecasts        ConsumptionForecast[]
-  inventoryReconciliations    InventoryReconciliation[]
-  onboardingProgresses        OnboardingProgress[]
-  pushTokens                  PushToken[]
-  scheduledOrders             ScheduledOrder[]
-  supportTickets              SupportTicket[]
-  opportunities               Opportunity[]
-  savingsLedger               SavingsLedger[]
-  departments                 Department[]
-  procurementApprovalPolicies ProcurementApprovalPolicy[]
-  userPermissionGrants       UserPermissionGrant[]
-  networkTransactions        NetworkTransaction[]
-  networkTransactionEvents   NetworkTransactionEvent[]
+  hotelConnectors                   HotelConnector[]
+  supplierAudits                    SupplierAudit[]
+  swarmJobs                         SwarmJob[]
+  swarmMemories                     SwarmMemory[]
+  Tenant                            Tenant?                            @relation("TenantToTenant", fields: [parentTenantId], references: [id], onUpdate: NoAction, map: "Tenant_parent_fkey")
+  other_Tenant                      Tenant[]                           @relation("TenantToTenant")
+  trips                             Trip[]
+  tripStops                         TripStop[]
+  users                             User[]
+  Workspace                         Workspace[]
+  goodsReceiptNotes                 GoodsReceiptNote[]
+  carrierProfiles                   CarrierProfile[]
+  consumptionForecasts              ConsumptionForecast[]
+  inventoryReconciliations          InventoryReconciliation[]
+  onboardingProgresses              OnboardingProgress[]
+  pushTokens                        PushToken[]
+  scheduledOrders                   ScheduledOrder[]
+  supportTickets                    SupportTicket[]
+  opportunities                     Opportunity[]
+  savingsLedger                     SavingsLedger[]
+  departments                       Department[]
+  procurementApprovalPolicies       ProcurementApprovalPolicy[]
+  userPermissionGrants              UserPermissionGrant[]
+  networkTransactions               NetworkTransaction[]
+  networkTransactionEvents          NetworkTransactionEvent[]
 
   @@index([deletedAt], map: "Tenant_deleted_idx")
   @@index([parentTenantId], map: "Tenant_parent_idx")
@@ -142,15 +142,15 @@ model Role {
 }
 
 model Permission {
-  id              String           @id @default(cuid())
-  code            String           @unique
+  id              String                @id @default(cuid())
+  code            String                @unique
   name            String
   description     String?
-  createdAt       DateTime         @default(now())
-  uuid            String?          @unique(map: "Permission_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt       DateTime              @default(now())
+  uuid            String?               @unique(map: "Permission_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   deletedAt       DateTime?
   rolePermissions RolePermission[]
-  roles           Role[]           @relation("PermissionToRole")
+  roles           Role[]                @relation("PermissionToRole")
   userGrants      UserPermissionGrant[]
 
   @@index([deletedAt], map: "Permission_deleted_idx")
@@ -170,52 +170,52 @@ model RolePermission {
 }
 
 model Hotel {
-  id                       String                    @id @default(cuid())
-  tenantId                 String
-  name                     String
-  legalName                String?
-  taxId                    String                    @unique
-  commercialReg            String?
-  address                  String?
-  city                     String
-  governorate              String
-  phone                    String?
-  email                    String?
-  starRating               Int?
-  roomCount                Int?
-  tier                     HotelTier                 @default(CORE)
-  status                   HotelStatus               @default(ACTIVE)
-  riskScore                Int?                      @default(50)
-  riskTier                 RiskTier?                 @default(MEDIUM)
-  createdAt                DateTime                  @default(now())
-  updatedAt                DateTime                  @updatedAt
-  uuid                     String?                   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt                DateTime?
-  creditLimit              Decimal?                  @db.Decimal(14, 2)
-  creditUsed               Decimal?                  @db.Decimal(14, 2)
-  carts                    Cart[]
-  consolidatedInvoices     ConsolidatedInvoice[]
-  creditFacilities         CreditFacility[]
-  creditTransactions       CreditTransaction[]
-  tenant                   Tenant                    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  mandatedSuppliers        HotelSupplier[]
-  invoices                 Invoice[]
-  journalEntries           JournalEntry[]
-  orders                   Order[]
-  payments                 Payment[]
-  properties               Property[]
-  spendRecords             SpendRecord[]
-  tripStops                TripStop[]
-  users                    User[]
-  goodsReceiptNotes        GoodsReceiptNote[]
-  consumptionForecasts     ConsumptionForecast[]
-  inventoryReconciliations InventoryReconciliation[]
-  physicalInventoryCounts  PhysicalInventoryCount[]
-  scheduledOrders          ScheduledOrder[]
-  contractRateBaselines    ContractRateBaseline[]
-  eInvoiceImports          HotelEInvoiceImport[]
+  id                                String                             @id @default(cuid())
+  tenantId                          String
+  name                              String
+  legalName                         String?
+  taxId                             String                             @unique
+  commercialReg                     String?
+  address                           String?
+  city                              String
+  governorate                       String
+  phone                             String?
+  email                             String?
+  starRating                        Int?
+  roomCount                         Int?
+  tier                              HotelTier                          @default(CORE)
+  status                            HotelStatus                        @default(ACTIVE)
+  riskScore                         Int?                               @default(50)
+  riskTier                          RiskTier?                          @default(MEDIUM)
+  createdAt                         DateTime                           @default(now())
+  updatedAt                         DateTime                           @updatedAt
+  uuid                              String?                            @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt                         DateTime?
+  creditLimit                       Decimal?                           @db.Decimal(14, 2)
+  creditUsed                        Decimal?                           @db.Decimal(14, 2)
+  carts                             Cart[]
+  consolidatedInvoices              ConsolidatedInvoice[]
+  creditFacilities                  CreditFacility[]
+  creditTransactions                CreditTransaction[]
+  tenant                            Tenant                             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  mandatedSuppliers                 HotelSupplier[]
+  invoices                          Invoice[]
+  journalEntries                    JournalEntry[]
+  orders                            Order[]
+  payments                          Payment[]
+  properties                        Property[]
+  spendRecords                      SpendRecord[]
+  tripStops                         TripStop[]
+  users                             User[]
+  goodsReceiptNotes                 GoodsReceiptNote[]
+  consumptionForecasts              ConsumptionForecast[]
+  inventoryReconciliations          InventoryReconciliation[]
+  physicalInventoryCounts           PhysicalInventoryCount[]
+  scheduledOrders                   ScheduledOrder[]
+  contractRateBaselines             ContractRateBaseline[]
+  eInvoiceImports                   HotelEInvoiceImport[]
   connectedSupplierPriceComparisons ConnectedSupplierPriceComparison[]
-  connectors               HotelConnector[]
+  connectors                        HotelConnector[]
 
   @@index([tenantId])
   @@index([city])
@@ -266,7 +266,7 @@ model User {
   canOverride                    Boolean                     @default(false)
   inviteToken                    String?                     @unique
   inviteExpiresAt                DateTime?
-  clerkUserId                    String?                    @unique
+  clerkUserId                    String?                     @unique
   invitedBy                      String?
   createdAt                      DateTime                    @default(now())
   updatedAt                      DateTime                    @updatedAt
@@ -443,61 +443,61 @@ model PairingCode {
 }
 
 model Supplier {
-  id                    String                 @id @default(cuid())
-  name                  String
-  legalName             String?
-  taxId                 String                 @unique
-  commercialReg         String?
-  address               String?
-  city                  String
-  governorate           String
-  phone                 String?
-  email                 String                 @unique
-  website               String?
-  description           String?
-  logoUrl               String?
-  status                SupplierStatus         @default(PENDING)
-  tier                  SupplierTier           @default(CORE)
-  type                  SupplierType           @default(WHOLESALER)
-  isVerified            Boolean                @default(false)
-  returnPolicyDays      Int                    @default(14)
-  rating                Float?                 @default(0)
-  reviewCount           Int                    @default(0)
-  certifications        String?
-  bankAccount           String?
-  bankName              String?
-  tenantId              String
-  olivUserId            String?
-  olivFacilityId        String?
-  olivSyncAt            DateTime?
-  olivStatus            String?
-  createdAt             DateTime               @default(now())
-  updatedAt             DateTime               @updatedAt
-  uuid                  String?                @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt             DateTime?
-  deliveryZones         DeliveryZone[]
-  documentProcessings   DocumentProcessing[]
-  hotelMandates         HotelSupplier[]
-  invoSubscription      InvoSubscription?
-  invoices              Invoice[]
-  olivCreditFacilities  OlivCreditFacility[]
-  orders                Order[]
-  products              Product[]
-  spendUploadRecords    SpendUploadRecord[]
-  opportunities         Opportunity[]
-  tenant                Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  audits                SupplierAudit[]
-  users                 User[]
-  goodsReceiptNotes     GoodsReceiptNote[]
-  scheduledOrders       ScheduledOrder[]
-  savingsLedger         SavingsLedger[]
-  procurementQuotes     ProcurementQuote[]
-  contractRateBaselines ContractRateBaseline[]
+  id                                String                             @id @default(cuid())
+  name                              String
+  legalName                         String?
+  taxId                             String                             @unique
+  commercialReg                     String?
+  address                           String?
+  city                              String
+  governorate                       String
+  phone                             String?
+  email                             String                             @unique
+  website                           String?
+  description                       String?
+  logoUrl                           String?
+  status                            SupplierStatus                     @default(PENDING)
+  tier                              SupplierTier                       @default(CORE)
+  type                              SupplierType                       @default(WHOLESALER)
+  isVerified                        Boolean                            @default(false)
+  returnPolicyDays                  Int                                @default(14)
+  rating                            Float?                             @default(0)
+  reviewCount                       Int                                @default(0)
+  certifications                    String?
+  bankAccount                       String?
+  bankName                          String?
+  tenantId                          String
+  olivUserId                        String?
+  olivFacilityId                    String?
+  olivSyncAt                        DateTime?
+  olivStatus                        String?
+  createdAt                         DateTime                           @default(now())
+  updatedAt                         DateTime                           @updatedAt
+  uuid                              String?                            @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt                         DateTime?
+  deliveryZones                     DeliveryZone[]
+  documentProcessings               DocumentProcessing[]
+  hotelMandates                     HotelSupplier[]
+  invoSubscription                  InvoSubscription?
+  invoices                          Invoice[]
+  olivCreditFacilities              OlivCreditFacility[]
+  orders                            Order[]
+  products                          Product[]
+  spendUploadRecords                SpendUploadRecord[]
+  opportunities                     Opportunity[]
+  tenant                            Tenant                             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  audits                            SupplierAudit[]
+  users                             User[]
+  goodsReceiptNotes                 GoodsReceiptNote[]
+  scheduledOrders                   ScheduledOrder[]
+  savingsLedger                     SavingsLedger[]
+  procurementQuotes                 ProcurementQuote[]
+  contractRateBaselines             ContractRateBaseline[]
   connectedSupplierPriceComparisons ConnectedSupplierPriceComparison[]
-  priceFeedConsentStatus    SupplierConsentStatus @default(NOT_REQUESTED)
-  priceFeedConsentedAt      DateTime?
-  priceFeedConsentExpiresAt DateTime?
-  priceFeedSlaLevel         String?
+  priceFeedConsentStatus            SupplierConsentStatus              @default(NOT_REQUESTED)
+  priceFeedConsentedAt              DateTime?
+  priceFeedConsentExpiresAt         DateTime?
+  priceFeedSlaLevel                 String?
 
   @@index([tenantId])
   @@index([city])
@@ -546,59 +546,59 @@ model DeliveryZone {
 }
 
 model Product {
-  id                      String                   @id @default(cuid())
-  sku                     String                   @unique
-  name                    String
-  description             String?
-  category                ProductCategory
-  subcategory             String?
-  currency                String                   @default("EGP")
-  volumeTiers             String?
-  stockQuantity           Int                      @default(0)
-  minOrderQty             Int                      @default(1)
-  leadTimeDays            Int                      @default(1)
-  reorderPoint            Int                      @default(10)
-  reorderQty              Int                      @default(50)
-  avgDailyUsage           Float                    @default(0)
-  lastCountedAt           DateTime?
-  aiForecast              String?
-  unitOfMeasure           String                   @default("piece")
-  shelfLifeDays           Int?
-  temperatureReq          String?
-  images                  String?
-  specs                   String?
-  status                  ProductStatus            @default(ACTIVE)
-  supplierId              String
-  tenantId                String
-  createdAt               DateTime                 @default(now())
-  updatedAt               DateTime                 @updatedAt
-  uuid                    String?                  @unique(map: "Product_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt               DateTime?
-  unitPrice               Decimal?                 @db.Decimal(12, 2)
-  basePrice               Decimal?                 @db.Decimal(12, 2)
-  pricingMode             PricingMode              @default(FIXED)
-  rfqThresholdQty         Int?
-  source                  ProductSource            @default(FIXTURE)
-  sourceProvider          String?
-  sourceKey               String?
-  cartItems               CartItem[]
-  inventorySnapshots      InventorySnapshot[]
-  orderItems              OrderItem[]
-  supplier                Supplier                 @relation(fields: [supplierId], references: [id], onDelete: Cascade)
-  tenant                  Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  reviews                 ProductReview[]
-  seasonalities           ProductSeasonality[]
-  ProductTierPrice        ProductTierPrice[]
-  grnLineItems            GrnLineItem[]
-  consumptionForecasts    ConsumptionForecast[]
-  physicalInventoryCounts PhysicalInventoryCount[]
-  productVariations       ProductVariation[]
-  reconciliationLineItems ReconciliationLineItem[] @relation("ProductReconciliationLineItems")
-  scheduledOrderItems     ScheduledOrderItem[]
-  opportunities           Opportunity[]
-  spendUploadRecords      SpendUploadRecord[]
-  savingsLedger           SavingsLedger[]
-  contractRateBaselines   ContractRateBaseline[]
+  id                                String                             @id @default(cuid())
+  sku                               String                             @unique
+  name                              String
+  description                       String?
+  category                          ProductCategory
+  subcategory                       String?
+  currency                          String                             @default("EGP")
+  volumeTiers                       String?
+  stockQuantity                     Int                                @default(0)
+  minOrderQty                       Int                                @default(1)
+  leadTimeDays                      Int                                @default(1)
+  reorderPoint                      Int                                @default(10)
+  reorderQty                        Int                                @default(50)
+  avgDailyUsage                     Float                              @default(0)
+  lastCountedAt                     DateTime?
+  aiForecast                        String?
+  unitOfMeasure                     String                             @default("piece")
+  shelfLifeDays                     Int?
+  temperatureReq                    String?
+  images                            String?
+  specs                             String?
+  status                            ProductStatus                      @default(ACTIVE)
+  supplierId                        String
+  tenantId                          String
+  createdAt                         DateTime                           @default(now())
+  updatedAt                         DateTime                           @updatedAt
+  uuid                              String?                            @unique(map: "Product_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt                         DateTime?
+  unitPrice                         Decimal?                           @db.Decimal(12, 2)
+  basePrice                         Decimal?                           @db.Decimal(12, 2)
+  pricingMode                       PricingMode                        @default(FIXED)
+  rfqThresholdQty                   Int?
+  source                            ProductSource                      @default(FIXTURE)
+  sourceProvider                    String?
+  sourceKey                         String?
+  cartItems                         CartItem[]
+  inventorySnapshots                InventorySnapshot[]
+  orderItems                        OrderItem[]
+  supplier                          Supplier                           @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  tenant                            Tenant                             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  reviews                           ProductReview[]
+  seasonalities                     ProductSeasonality[]
+  ProductTierPrice                  ProductTierPrice[]
+  grnLineItems                      GrnLineItem[]
+  consumptionForecasts              ConsumptionForecast[]
+  physicalInventoryCounts           PhysicalInventoryCount[]
+  productVariations                 ProductVariation[]
+  reconciliationLineItems           ReconciliationLineItem[]           @relation("ProductReconciliationLineItems")
+  scheduledOrderItems               ScheduledOrderItem[]
+  opportunities                     Opportunity[]
+  spendUploadRecords                SpendUploadRecord[]
+  savingsLedger                     SavingsLedger[]
+  contractRateBaselines             ContractRateBaseline[]
   connectedSupplierPriceComparisons ConnectedSupplierPriceComparison[]
 
   @@index([tenantId])
@@ -634,10 +634,10 @@ model DirectorySource {
 /// An unpublished normalized product or service observation. Candidates must
 /// pass human review before a directory profile is created.
 model DirectoryCandidate {
-  id                String            @id @default(cuid())
+  id                String                   @id @default(cuid())
   sourceId          String
   sourceRecordKey   String?
-  sourceFingerprint String            @unique
+  sourceFingerprint String                   @unique
   normalizedName    String
   searchText        String
   itemType          String
@@ -652,15 +652,15 @@ model DirectoryCandidate {
   images            Json
   searchTerms       Json
   sourceSnapshot    Json
-  reviewStatus      String            @default("PENDING_REVIEW")
+  reviewStatus      String                   @default("PENDING_REVIEW")
   duplicateOfId     String?
   reviewNote        String?
   reviewedAt        DateTime?
   reviewedById      String?
-  createdAt         DateTime          @default(now())
-  updatedAt         DateTime          @updatedAt
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
   deletedAt         DateTime?
-  source            DirectorySource   @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  source            DirectorySource          @relation(fields: [sourceId], references: [id], onDelete: Restrict)
   profile           DirectoryProfile?
   receivingRecords  CatalogReceivingRecord[]
 
@@ -912,21 +912,25 @@ model SavingsLedger {
 }
 
 model OrderItem {
-  id               String        @id @default(cuid())
-  quantity         Int
-  receivedQuantity Int?
-  returnedQuantity Int?          @default(0)
-  returnReason     String?
-  orderId          String
-  productId        String
-  notes            String?
-  uuid             String?       @unique(map: "OrderItem_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt        DateTime?
-  unitPrice        Decimal?      @db.Decimal(12, 2)
-  total            Decimal?      @db.Decimal(12, 2)
-  order            Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  product          Product       @relation(fields: [productId], references: [id])
-  grnLineItems     GrnLineItem[]
+  id                          String        @id @default(cuid())
+  quantity                    Int
+  receivedQuantity            Int?
+  returnedQuantity            Int?          @default(0)
+  returnReason                String?
+  orderId                     String
+  productId                   String
+  notes                       String?
+  uuid                        String?       @unique(map: "OrderItem_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt                   DateTime?
+  unitPrice                   Decimal?      @db.Decimal(12, 2)
+  creditPrice                 Decimal?      @db.Decimal(12, 2)
+  cashPrice                   Decimal?      @db.Decimal(12, 2)
+  bufferRateBps               Int           @default(1200)
+  supplierConfirmedConversion Boolean       @default(false)
+  total                       Decimal?      @db.Decimal(12, 2)
+  order                       Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product                     Product       @relation(fields: [productId], references: [id])
+  grnLineItems                GrnLineItem[]
 
   @@index([deletedAt], map: "OrderItem_deleted_idx")
 }
@@ -1121,8 +1125,8 @@ model AuditLog {
   changes      Json?
   tenant       Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  evidenceRecords   EvidenceRecord[]
-  intelligenceEdges IntelligenceEdge[]
+  evidenceRecords          EvidenceRecord[]
+  intelligenceEdges        IntelligenceEdge[]
   networkTransactionEvents NetworkTransactionEvent[]
 
   @@index([actorId])
@@ -1133,24 +1137,24 @@ model AuditLog {
 /// Durable internal root record for a single procurement lifecycle. It links
 /// mutable operational projections to append-only transaction evidence.
 model NetworkTransaction {
-  id                String                   @id @default(cuid())
-  tenantId          String
-  rootRfqId         String?                  @unique
-  orderId           String?                  @unique
-  invoiceId         String?                  @unique
-  status            NetworkTransactionStatus @default(OPEN)
-  retentionClass    String                   @default("PROCUREMENT_TRANSACTION")
-  retentionUntil    DateTime?
-  finalizedAt       DateTime?
-  archivedAt        DateTime?
+  id                  String                   @id @default(cuid())
+  tenantId            String
+  rootRfqId           String?                  @unique
+  orderId             String?                  @unique
+  invoiceId           String?                  @unique
+  status              NetworkTransactionStatus @default(OPEN)
+  retentionClass      String                   @default("PROCUREMENT_TRANSACTION")
+  retentionUntil      DateTime?
+  finalizedAt         DateTime?
+  archivedAt          DateTime?
   archiveManifestHash String?
-  latestEventHash   String?
-  eventCount        Int                      @default(0)
-  createdAt         DateTime                 @default(now())
-  updatedAt         DateTime                 @updatedAt
-  uuid              String?                  @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  latestEventHash     String?
+  eventCount          Int                      @default(0)
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
+  uuid                String?                  @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
 
-  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  tenant Tenant                    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
   events NetworkTransactionEvent[]
 
   @@index([tenantId, status, createdAt])
@@ -1160,14 +1164,14 @@ model NetworkTransaction {
 /// Immutable business-evidence event. Corrections must append a superseding
 /// event; prior evidence is never overwritten or deleted.
 model NetworkTransactionEvent {
-  id                   String             @id @default(cuid())
+  id                   String      @id @default(cuid())
   networkTransactionId String
   tenantId             String
   sourceEntityName     EntityName?
   sourceEntityId       String
   eventType            ActionType?
   occurredAt           DateTime
-  recordedAt           DateTime           @default(now())
+  recordedAt           DateTime    @default(now())
   actorId              String?
   actorRole            String?
   verificationMethod   String?
@@ -1177,13 +1181,13 @@ model NetworkTransactionEvent {
   previousHash         String
   hash                 String
   supersedesEventId    String?
-  auditLogId           String?            @unique
-  uuid                 String?            @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  auditLogId           String?     @unique
+  uuid                 String?     @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
 
-  networkTransaction NetworkTransaction      @relation(fields: [networkTransactionId], references: [id], onDelete: Restrict)
-  tenant             Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Restrict)
-  auditLog           AuditLog?               @relation(fields: [auditLogId], references: [id], onDelete: Restrict)
-  supersedesEvent    NetworkTransactionEvent? @relation("NetworkTransactionEventSupersession", fields: [supersedesEventId], references: [id], onDelete: Restrict)
+  networkTransaction NetworkTransaction        @relation(fields: [networkTransactionId], references: [id], onDelete: Restrict)
+  tenant             Tenant                    @relation(fields: [tenantId], references: [id], onDelete: Restrict)
+  auditLog           AuditLog?                 @relation(fields: [auditLogId], references: [id], onDelete: Restrict)
+  supersedesEvent    NetworkTransactionEvent?  @relation("NetworkTransactionEventSupersession", fields: [supersedesEventId], references: [id], onDelete: Restrict)
   supersededBy       NetworkTransactionEvent[] @relation("NetworkTransactionEventSupersession")
 
   @@index([networkTransactionId, recordedAt])
@@ -1244,42 +1248,47 @@ model CreditTransaction {
 }
 
 model FactoringRequest {
-  id                    String                 @id @default(cuid())
-  consolidatedInvoiceId String?                @unique
-  invoiceId             String?                @unique
-  requestedAt           DateTime               @default(now())
-  factoringCompanyId    String
-  status                FactoringRequestStatus @default(PENDING)
-  riskScore             Int?                   @default(50)
-  riskTier              RiskTier               @default(MEDIUM)
-  disbursedAt           DateTime?
-  settledAt             DateTime?
-  maturityDate          DateTime?
-  hotelPaidAt           DateTime?
-  isNonRecourse         Boolean                @default(true)
-  partnerResponse       String?
-  tenantId              String
-  createdAt             DateTime               @default(now())
-  updatedAt             DateTime               @updatedAt
-  uuid                  String?                @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt             DateTime?
-  requestedAmount       Decimal?               @db.Decimal(12, 2)
+  id                     String                 @id @default(cuid())
+  consolidatedInvoiceId  String?                @unique
+  invoiceId              String?                @unique
+  requestedAt            DateTime               @default(now())
+  factoringCompanyId     String
+  status                 FactoringRequestStatus @default(PENDING)
+  riskScore              Int?                   @default(50)
+  riskTier               RiskTier               @default(MEDIUM)
+  disbursedAt            DateTime?
+  settledAt              DateTime?
+  maturityDate           DateTime?
+  hotelPaidAt            DateTime?
+  isNonRecourse          Boolean                @default(true)
+  partnerResponse        String?
+  tenantId               String
+  createdAt              DateTime               @default(now())
+  updatedAt              DateTime               @updatedAt
+  uuid                   String?                @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt              DateTime?
+  requestedAmount        Decimal?               @db.Decimal(12, 2)
   referralIdempotencyKey String?
-  advanceRate           Decimal?               @db.Decimal(5, 4)
-  discountRate          Decimal?               @db.Decimal(5, 4)
-  membershipDiscount    Decimal?               @db.Decimal(5, 4)
-  grossAmount           Decimal?               @db.Decimal(12, 2)
-  factoringFee          Decimal?               @db.Decimal(12, 2)
-  disbursedAmount       Decimal?               @db.Decimal(12, 2)
-  platformFee           Decimal?               @db.Decimal(12, 2)
-  platformFeeRate       Decimal?               @db.Decimal(5, 4)
-  consolidatedInvoice   ConsolidatedInvoice?   @relation(fields: [consolidatedInvoiceId], references: [id], onDelete: Cascade)
-  factoringCompany      FactoringCompany       @relation(fields: [factoringCompanyId], references: [id])
-  invoice               Invoice?               @relation(fields: [invoiceId], references: [id])
-  tenant                Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  advanceRate            Decimal?               @db.Decimal(5, 4)
+  discountRate           Decimal?               @db.Decimal(5, 4)
+  membershipDiscount     Decimal?               @db.Decimal(5, 4)
+  grossAmount            Decimal?               @db.Decimal(12, 2)
+  factoringFee           Decimal?               @db.Decimal(12, 2)
+  disbursedAmount        Decimal?               @db.Decimal(12, 2)
+  platformFee            Decimal?               @db.Decimal(12, 2)
+  platformFeeRate        Decimal?               @db.Decimal(5, 4)
+  resolvedCashEquivalent Decimal?               @db.Decimal(12, 2)
+  resolvedBufferBps      Int?
+  convertedToCash        Boolean                @default(false)
+  bufferAmount           Decimal?               @db.Decimal(12, 2)
+  supplierConfirmedAt    DateTime?
+  consolidatedInvoice    ConsolidatedInvoice?   @relation(fields: [consolidatedInvoiceId], references: [id], onDelete: Cascade)
+  factoringCompany       FactoringCompany       @relation(fields: [factoringCompanyId], references: [id])
+  invoice                Invoice?               @relation(fields: [invoiceId], references: [id])
+  tenant                 Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
-  @@index([deletedAt], map: "FactoringRequest_deleted_idx")
   @@unique([tenantId, referralIdempotencyKey])
+  @@index([deletedAt], map: "FactoringRequest_deleted_idx")
 }
 
 /// INVO subscription — Supplier pays flat monthly fee to be listed.
@@ -2404,35 +2413,35 @@ model LeadCapture {
 /// PDPL-compliant consent record for data sharing with Oliv Finance.
 /// Every data share event must have a corresponding consent record.
 model ConsentRecord {
-  id               String        @id @default(cuid())
-  userId           String
-  tenantId         String
+  id                  String            @id @default(cuid())
+  userId              String
+  tenantId            String
   /// What consent was given: "OLIV_DATA_SHARING", "OLIV_CREDIT_ASSESSMENT", etc.
-  consentType      String
+  consentType         String
   /// Which partner data is shared with: "oliv_finance"
-  partnerId        String
+  partnerId           String
   /// Version of the consent text the user agreed to
-  consentVersion   String
+  consentVersion      String
   /// What data categories were consented: ["business_registration", "eta_invoices", "bank_details"]
-  dataCategories   String
+  dataCategories      String
   /// IP address at time of consent
-  ipAddress        String?
+  ipAddress           String?
   /// User agent at time of consent
-  userAgent        String?
+  userAgent           String?
   /// Consent status: GRANTED, WITHDRAWN, EXPIRED
-  status           ConsentStatus @default(GRANTED)
+  status              ConsentStatus     @default(GRANTED)
   /// When consent was withdrawn (if applicable)
-  withdrawnAt      DateTime?
+  withdrawnAt         DateTime?
   /// Reason for withdrawal (if provided)
-  withdrawalReason String?
+  withdrawalReason    String?
   /// Audit hash for tamper-proofing
-  hash             String?
-  createdAt        DateTime      @default(now())
-  updatedAt        DateTime      @updatedAt
-  uuid             String?       @unique(map: "ConsentRecord_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt        DateTime?
-  tenant           Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hash                String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  uuid                String?           @unique(map: "ConsentRecord_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt           DateTime?
+  tenant              Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user                User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   legalBasis          ConsentLegalBasis @default(EXPLICIT_CONSENT)
   legalBasisReference String?
   processingPurposes  String            @default("NOT_SPECIFIED")
@@ -2807,27 +2816,27 @@ model ReturnRequest {
 }
 
 model GoodsReceiptNote {
-  id                String    @id @default(cuid())
-  grnNumber         String    @unique
-  status            GrnStatus @default(PENDING)
-  orderId           String
-  hotelId           String
-  supplierId        String
-  tenantId          String
-  receivedById      String?
-  warehouseLocation String?
-  deliveryNoteRef   String?
-  vehiclePlate      String?
-  notes             String?
-  receivedAt        DateTime  @default(now())
-  inspectedAt       DateTime?
-  acceptedAt        DateTime?
+  id                           String    @id @default(cuid())
+  grnNumber                    String    @unique
+  status                       GrnStatus @default(PENDING)
+  orderId                      String
+  hotelId                      String
+  supplierId                   String
+  tenantId                     String
+  receivedById                 String?
+  warehouseLocation            String?
+  deliveryNoteRef              String?
+  vehiclePlate                 String?
+  notes                        String?
+  receivedAt                   DateTime  @default(now())
+  inspectedAt                  DateTime?
+  acceptedAt                   DateTime?
   quantityVarianceAcceptedAt   DateTime?
   quantityVarianceAcceptedById String?
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
-  uuid              String?   @unique(map: "GoodsReceiptNote_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt         DateTime?
+  createdAt                    DateTime  @default(now())
+  updatedAt                    DateTime  @updatedAt
+  uuid                         String?   @unique(map: "GoodsReceiptNote_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt                    DateTime?
   shipmentId                   String?
   /// Client-supplied retry key for a single receiving submission. Optional so
   /// existing browser receipts remain compatible; HOVIN always supplies one.
@@ -2840,13 +2849,13 @@ model GoodsReceiptNote {
   lineItems GrnLineItem[]
   shipment  Shipment?     @relation(fields: [shipmentId], references: [id], onDelete: SetNull)
 
+  @@unique([tenantId, idempotencyKey], map: "GoodsReceiptNote_tenantId_idempotencyKey_key")
   @@index([tenantId])
   @@index([orderId])
   @@index([hotelId])
   @@index([status])
   @@index([deletedAt], map: "GRN_deleted_idx")
   @@index([shipmentId])
-  @@unique([tenantId, idempotencyKey], map: "GoodsReceiptNote_tenantId_idempotencyKey_key")
 }
 
 model GrnLineItem {
@@ -3556,6 +3565,8 @@ enum ActionType {
   EVALUATE_AUTHORITY
   EXTEND_LIMIT
   FACTORING_SETTLED
+  FACTORING_RELEASED
+  FACTORING_BLOCKED
   FULLY_PAID
   HOLD_ORDER
   INQUIRE
@@ -3922,45 +3933,45 @@ model ReconciliationLineItem {
 }
 
 model RfqRequest {
-  id                 String                @id @default(cuid())
-  buyerId            String
-  productId          String?
-  contractBaselineId String?
-  supplierId         String?
-  catalogItemId      String?
+  id                   String                @id @default(cuid())
+  buyerId              String
+  productId            String?
+  contractBaselineId   String?
+  supplierId           String?
+  catalogItemId        String?
   /// Supplier-neutral HoReCa reference selected during public discovery. This
   /// is distinct from a Vendor-owned Product and never discloses a commercial
   /// source in buyer-facing discovery.
   catalogStagingItemId String?
-  itemName           String?
-  unitOfMeasure      String?
-  deliveryLocation   String?
-  matchingStatus     String                @default("QUEUED")
-  baselineId         String?
-  normalizedItemKey  String?
-  packDescription    String?
-  requestedQty       Int
-  targetPrice        Decimal?              @db.Decimal(12, 2)
-  deliveryTimeline   String?
-  specialReq         String?
-  notes              String?
+  itemName             String?
+  unitOfMeasure        String?
+  deliveryLocation     String?
+  matchingStatus       String                @default("QUEUED")
+  baselineId           String?
+  normalizedItemKey    String?
+  packDescription      String?
+  requestedQty         Int
+  targetPrice          Decimal?              @db.Decimal(12, 2)
+  deliveryTimeline     String?
+  specialReq           String?
+  notes                String?
   /// A sealed commercial-response deadline. Selection before this point needs
   /// a separately recorded exception reason.
-  responseDeadline   DateTime?
-  procurementMethod  String                @default("SEALED_RFQ")
-  exceptionReason    String?
-  status             RfqStatus             @default(PENDING)
-  estimatedResponse  String?
-  webhookPayload     String?
-  webhookResponse    String?
-  idempotencyKey     String?
-  tenantId           String
-  createdAt          DateTime              @default(now())
-  updatedAt          DateTime              @updatedAt
-  uuid               String?               @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt          DateTime?
-  quotes             ProcurementQuote[]
-  contractBaseline   ContractRateBaseline? @relation(fields: [contractBaselineId], references: [id], onDelete: SetNull)
+  responseDeadline     DateTime?
+  procurementMethod    String                @default("SEALED_RFQ")
+  exceptionReason      String?
+  status               RfqStatus             @default(PENDING)
+  estimatedResponse    String?
+  webhookPayload       String?
+  webhookResponse      String?
+  idempotencyKey       String?
+  tenantId             String
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  uuid                 String?               @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt            DateTime?
+  quotes               ProcurementQuote[]
+  contractBaseline     ContractRateBaseline? @relation(fields: [contractBaselineId], references: [id], onDelete: SetNull)
 
   @@unique([tenantId, buyerId, idempotencyKey])
   @@index([buyerId])
@@ -3992,20 +4003,20 @@ model CatalogTaxonomy {
 /// Immutable source-import record. It contains no Vendor relationship and
 /// cannot itself become a commercial offer.
 model CatalogImportBatch {
-  id                 String              @id
-  sourceName         String
-  attributionSource  String
-  accessPolicy       String
-  sourceChecksum     String              @unique
-  status             CatalogImportStatus @default(UPLOADED)
-  submittedById      String?
-  reviewedById       String?
-  reviewedAt         DateTime?
-  rowCount           Int                 @default(0)
-  acceptedCount      Int                 @default(0)
-  rejectedCount      Int                 @default(0)
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
+  id                String              @id
+  sourceName        String
+  attributionSource String
+  accessPolicy      String
+  sourceChecksum    String              @unique
+  status            CatalogImportStatus @default(UPLOADED)
+  submittedById     String?
+  reviewedById      String?
+  reviewedAt        DateTime?
+  rowCount          Int                 @default(0)
+  acceptedCount     Int                 @default(0)
+  rejectedCount     Int                 @default(0)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
 
   @@index([status, createdAt])
 }
@@ -4096,32 +4107,40 @@ model ContractRateBaseline {
 }
 
 model ProcurementQuote {
-  id           String      @id @default(cuid())
-  rfqId        String
-  tenantId     String
-  supplierId   String
-  buyerId      String
+  id                          String      @id @default(cuid())
+  rfqId                       String
+  tenantId                    String
+  supplierId                  String
+  buyerId                     String
   /// The vendor-owned product selected during controlled matching. This does
   /// not appear in buyer-facing comparison DTOs.
-  productId    String?
-  unitPrice    Decimal     @db.Decimal(12, 2)
-  quantity     Int
-  currency     String      @default("EGP")
-  leadTimeDays Int?
-  deliveryFee  Decimal?    @db.Decimal(12, 2)
+  productId                   String?
+  unitPrice                   Decimal     @db.Decimal(12, 2)
+  creditPrice                 Decimal?    @db.Decimal(12, 2)
+  cashPrice                   Decimal?    @db.Decimal(12, 2)
+  bufferRateBps               Int         @default(1200)
+  supplierConfirmedConversion Boolean     @default(false)
+  factoringDecision           String      @default("PENDING")
+  factoringDecisionReason     String?
+  factoringBlockedGate        String?
+  factoringAllowedAt          DateTime?
+  quantity                    Int
+  currency                    String      @default("EGP")
+  leadTimeDays                Int?
+  deliveryFee                 Decimal?    @db.Decimal(12, 2)
   /// Supplier-stated tax. A quote cannot be converted when it is unknown.
-  taxAmount    Decimal?    @db.Decimal(12, 2)
-  validUntil   DateTime?
-  notes        String?
-  status       QuoteStatus @default(SUBMITTED)
-  submittedAt  DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
-  uuid         String?     @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt    DateTime?
-  rfq          RfqRequest  @relation(fields: [rfqId], references: [id], onDelete: Cascade)
-  supplier     Supplier    @relation(fields: [supplierId], references: [id], onDelete: Cascade)
-  tenant       Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  buyer        User        @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  taxAmount                   Decimal?    @db.Decimal(12, 2)
+  validUntil                  DateTime?
+  notes                       String?
+  status                      QuoteStatus @default(SUBMITTED)
+  submittedAt                 DateTime    @default(now())
+  updatedAt                   DateTime    @updatedAt
+  uuid                        String?     @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt                   DateTime?
+  rfq                         RfqRequest  @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  supplier                    Supplier    @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  tenant                      Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  buyer                       User        @relation(fields: [buyerId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, rfqId])
   @@index([supplierId, status])
@@ -4148,33 +4167,33 @@ model OnboardingProgress {
 }
 
 model CarrierProfile {
-  id                    String        @id @default(cuid())
-  userId                String        @unique
+  id                    String                   @id @default(cuid())
+  userId                String                   @unique
   tenantId              String
   city                  String
   governorate           String
   address               String?
   taxId                 String?
-  vehicleCount          Int           @default(1)
+  vehicleCount          Int                      @default(1)
   zones                 String[]
   vehicleTypes          String[]
   maxWeight             Float?
-  temperatureControlled Boolean       @default(false)
-  rating                Float         @default(0)
-  reviewCount           Int           @default(0)
-  status                CarrierStatus @default(PENDING_VERIFICATION)
+  temperatureControlled Boolean                  @default(false)
+  rating                Float                    @default(0)
+  reviewCount           Int                      @default(0)
+  status                CarrierStatus            @default(PENDING_VERIFICATION)
   verifiedAt            DateTime?
   verifiedBy            String?
   insuranceExpiry       DateTime?
   licenseExpiry         DateTime?
   documents             String[]
   notes                 String?
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-  uuid                  String?       @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt             DateTime                 @default(now())
+  updatedAt             DateTime                 @updatedAt
+  uuid                  String?                  @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   deletedAt             DateTime?
-  tenant                Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  user                  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant                Tenant                   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user                  User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
   orderAssignments      CarrierOrderAssignment[]
 
   @@index([city])
@@ -4183,28 +4202,28 @@ model CarrierProfile {
 }
 
 model Shipment {
-  id               String    @id @default(cuid())
-  tenantId         String
-  orderIds         String[]
-  corridor         String
-  truckType        String
-  vehicleNumber    String?
-  driverName       String?
-  driverMobile     String?
-  originHub        String
-  destinationHub   String
-  dispatchDate     DateTime?
-  estimatedArrival DateTime?
-  totalWeightKg    Float?
-  orderCount       Int       @default(0)
-  status           String    @default("PLANNED")
-  waybillId        String?
-  qrCode           String?
-  savingsPercent   Float?
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
-  uuid             String?   @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt        DateTime?
+  id                String                  @id @default(cuid())
+  tenantId          String
+  orderIds          String[]
+  corridor          String
+  truckType         String
+  vehicleNumber     String?
+  driverName        String?
+  driverMobile      String?
+  originHub         String
+  destinationHub    String
+  dispatchDate      DateTime?
+  estimatedArrival  DateTime?
+  totalWeightKg     Float?
+  orderCount        Int                     @default(0)
+  status            String                  @default("PLANNED")
+  waybillId         String?
+  qrCode            String?
+  savingsPercent    Float?
+  createdAt         DateTime                @default(now())
+  updatedAt         DateTime                @updatedAt
+  uuid              String?                 @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt         DateTime?
   assignmentId      String?                 @unique
   assignment        CarrierOrderAssignment? @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
   goodsReceiptNotes GoodsReceiptNote[]
@@ -4611,28 +4630,28 @@ enum ComparisonStatus {
 }
 
 model HotelEInvoiceImport {
-  id                   String            @id @default(cuid())
-  tenantId             String
-  hotelId              String
-  sourceType           String
-  sourceReference      String
+  id              String       @id @default(cuid())
+  tenantId        String
+  hotelId         String
+  sourceType      String
+  sourceReference String
   /// Allow-listed, non-PII intake metadata only. Raw source documents belong
   /// in the hotel-controlled connector or approved encrypted evidence store.
-  payloadSummary       Json
-  recordCount          Int               @default(0)
-  successfulCount      Int               @default(0)
-  failedCount          Int               @default(0)
-  status               ImportStatus      @default(PENDING)
-  errorSummary         String?
-  importedAt           DateTime?
-  createdAt            DateTime          @default(now())
-  updatedAt            DateTime          @updatedAt
-  uuid                 String?           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt            DateTime?
+  payloadSummary  Json
+  recordCount     Int          @default(0)
+  successfulCount Int          @default(0)
+  failedCount     Int          @default(0)
+  status          ImportStatus @default(PENDING)
+  errorSummary    String?
+  importedAt      DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  uuid            String?      @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt       DateTime?
 
-  tenant               Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  hotel                Hotel             @relation(fields: [hotelId], references: [id], onDelete: Restrict)
-  supplierLists        SupplierListIngestion[]
+  tenant        Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hotel         Hotel                   @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+  supplierLists SupplierListIngestion[]
 
   @@index([tenantId, hotelId])
   @@index([status])
@@ -4640,30 +4659,30 @@ model HotelEInvoiceImport {
 }
 
 model SupplierListIngestion {
-  id                   String            @id @default(cuid())
-  tenantId             String
+  id                    String          @id @default(cuid())
+  tenantId              String
   hotelEInvoiceImportId String
-  supplierName         String
-  supplierTaxId        String?
-  productName          String
-  productCategory      String?
-  quantity             Int
-  unitPrice            Decimal           @db.Decimal(12, 2)
-  totalAmount          Decimal           @db.Decimal(12, 2)
-  currency             String            @default("EGP")
-  invoiceDate          DateTime
-  sourceLineItemId     String?
-  matchedProductId     String?
-  matchedSupplierId    String?
-  matchConfidence      Float?
-  status               IngestionStatus   @default(PENDING)
-  createdAt            DateTime          @default(now())
-  updatedAt            DateTime          @updatedAt
-  uuid                 String?           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt            DateTime?
+  supplierName          String
+  supplierTaxId         String?
+  productName           String
+  productCategory       String?
+  quantity              Int
+  unitPrice             Decimal         @db.Decimal(12, 2)
+  totalAmount           Decimal         @db.Decimal(12, 2)
+  currency              String          @default("EGP")
+  invoiceDate           DateTime
+  sourceLineItemId      String?
+  matchedProductId      String?
+  matchedSupplierId     String?
+  matchConfidence       Float?
+  status                IngestionStatus @default(PENDING)
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  uuid                  String?         @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt             DateTime?
 
-  tenant                Tenant            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  hotelEInvoiceImport   HotelEInvoiceImport @relation(fields: [hotelEInvoiceImportId], references: [id], onDelete: Cascade)
+  tenant              Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hotelEInvoiceImport HotelEInvoiceImport @relation(fields: [hotelEInvoiceImportId], references: [id], onDelete: Cascade)
 
   @@index([tenantId, hotelEInvoiceImportId])
   @@index([matchedProductId])
@@ -4673,30 +4692,30 @@ model SupplierListIngestion {
 }
 
 model ConnectedSupplierPriceComparison {
-  id                    String           @id @default(cuid())
-  tenantId              String
-  hotelId               String
-  supplierId            String
-  productId             String
-  historicalPrice       Decimal          @db.Decimal(12, 2)
-  currentSupplierPrice  Decimal          @db.Decimal(12, 2)
-  quantity              Int
-  currency              String           @default("EGP")
-  comparisonDate        DateTime         @default(now())
-  priceDifference       Decimal          @db.Decimal(12, 2)
-  percentageChange      Decimal?         @db.Decimal(5, 4)
-  comparisonBasis       String
-  sourceReference       String?
-  status                ComparisonStatus @default(OBSERVED)
-  createdAt             DateTime         @default(now())
-  updatedAt             DateTime         @updatedAt
-  uuid                  String?          @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt             DateTime?
+  id                   String           @id @default(cuid())
+  tenantId             String
+  hotelId              String
+  supplierId           String
+  productId            String
+  historicalPrice      Decimal          @db.Decimal(12, 2)
+  currentSupplierPrice Decimal          @db.Decimal(12, 2)
+  quantity             Int
+  currency             String           @default("EGP")
+  comparisonDate       DateTime         @default(now())
+  priceDifference      Decimal          @db.Decimal(12, 2)
+  percentageChange     Decimal?         @db.Decimal(5, 4)
+  comparisonBasis      String
+  sourceReference      String?
+  status               ComparisonStatus @default(OBSERVED)
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+  uuid                 String?          @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt            DateTime?
 
-  tenant    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  hotel     Hotel     @relation(fields: [hotelId], references: [id], onDelete: Restrict)
-  supplier  Supplier  @relation(fields: [supplierId], references: [id], onDelete: Restrict)
-  product   Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hotel    Hotel    @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+  supplier Supplier @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
 
   @@index([tenantId, hotelId, productId])
   @@index([tenantId, supplierId])
@@ -4705,20 +4724,20 @@ model ConnectedSupplierPriceComparison {
 }
 
 model HotelConnector {
-  id                 String          @id @default(cuid())
-  tenantId           String
-  hotelId            String
-  adapterType        String          // FILE_DROP | WEBHOOK | OPERA | GENERIC_REST
-  status             ConnectorStatus @default(PENDING)
-  config             Json            // endpoint, pollIntervalMs, allowedIps, mapping, etc.
-  credentialsRef     String?         // opaque reference to vault/secret store
-  lastSyncAt         DateTime?
-  lastError          String?
-  healthCheckUrl     String?
-  createdAt          DateTime        @default(now())
-  updatedAt          DateTime        @updatedAt
-  uuid               String?         @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt          DateTime?
+  id             String          @id @default(cuid())
+  tenantId       String
+  hotelId        String
+  adapterType    String // FILE_DROP | WEBHOOK | OPERA | GENERIC_REST
+  status         ConnectorStatus @default(PENDING)
+  config         Json // endpoint, pollIntervalMs, allowedIps, mapping, etc.
+  credentialsRef String? // opaque reference to vault/secret store
+  lastSyncAt     DateTime?
+  lastError      String?
+  healthCheckUrl String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  uuid           String?         @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt      DateTime?
 
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   hotel  Hotel  @relation(fields: [hotelId], references: [id], onDelete: Restrict)
@@ -4752,7 +4771,6 @@ enum ConsentLegalBasis {
   VITAL_INTERESTS
   PUBLIC_TASK
 }
-
 
 enum CatalogReceivingBatchStatus {
   RECEIVED
@@ -4790,26 +4808,26 @@ enum CatalogSubagentRunStatus {
 /// Raw market intake. Supplier identity and observed commercial terms stay
 /// here, behind administrator authorization; this is never a buyer catalog.
 model CatalogReceivingBatch {
-  id                     String                       @id @default(cuid())
+  id                     String                      @id @default(cuid())
   tenantId               String
   sourceName             String
   sourceUrl              String
   sourceType             String
-  sourcePermissionStatus String                       @default("PERMISSION_UNKNOWN")
+  sourcePermissionStatus String                      @default("PERMISSION_UNKNOWN")
   sourcePermissionNote   String?
   sourceObservedAt       DateTime
   payloadChecksum        String
-  status                 CatalogReceivingBatchStatus  @default(RECEIVED)
+  status                 CatalogReceivingBatchStatus @default(RECEIVED)
   receivedById           String
-  recordCount            Int                          @default(0)
-  acceptedCount          Int                          @default(0)
-  rejectedCount          Int                          @default(0)
-  exportedCount          Int                          @default(0)
-  receivedAt             DateTime                     @default(now())
-  createdAt              DateTime                     @default(now())
-  updatedAt              DateTime                     @updatedAt
+  recordCount            Int                         @default(0)
+  acceptedCount          Int                         @default(0)
+  rejectedCount          Int                         @default(0)
+  exportedCount          Int                         @default(0)
+  receivedAt             DateTime                    @default(now())
+  createdAt              DateTime                    @default(now())
+  updatedAt              DateTime                    @updatedAt
   deletedAt              DateTime?
-  tenant                 Tenant                       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tenant                 Tenant                      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   records                CatalogReceivingRecord[]
   agentRuns              CatalogAgentRun[]
 
@@ -4823,7 +4841,7 @@ model CatalogReceivingBatch {
 /// source page, image URLs and observed price are retained for admin-only RFQ
 /// research. Exported directory candidates deliberately omit those fields.
 model CatalogReceivingRecord {
-  id                       String                           @id @default(cuid())
+  id                       String                         @id @default(cuid())
   batchId                  String
   sourceRecordKey          String?
   dedupeKey                String
@@ -4838,13 +4856,13 @@ model CatalogReceivingRecord {
   rawPackSize              String?
   rawUnitOfMeasure         String?
   rawPurchaseUnit          String?
-  observedPrice            Decimal?                         @db.Decimal(14, 2)
-  observedCurrency         String                            @default("EGP")
+  observedPrice            Decimal?                       @db.Decimal(14, 2)
+  observedCurrency         String                         @default("EGP")
   rawStockText             String?
-  imageUrls                String[]                          @default([])
+  imageUrls                String[]                       @default([])
   rawPayload               Json
-  qualityStatus            CatalogReceivingQualityStatus     @default(PENDING)
-  taxonomyStatus           CatalogReceivingTaxonomyStatus    @default(PENDING)
+  qualityStatus            CatalogReceivingQualityStatus  @default(PENDING)
+  taxonomyStatus           CatalogReceivingTaxonomyStatus @default(PENDING)
   qualityOutput            Json?
   taxonomyOutput           Json?
   normalizedName           String?
@@ -4855,14 +4873,14 @@ model CatalogReceivingRecord {
   normalizedPurchaseUnit   String?
   normalizedSpecifications Json?
   directoryCandidateId     String?
-  receivedAt               DateTime                          @default(now())
+  receivedAt               DateTime                       @default(now())
   processedAt              DateTime?
   exportedAt               DateTime?
-  createdAt                DateTime                          @default(now())
-  updatedAt                DateTime                          @updatedAt
+  createdAt                DateTime                       @default(now())
+  updatedAt                DateTime                       @updatedAt
   deletedAt                DateTime?
-  batch                    CatalogReceivingBatch             @relation(fields: [batchId], references: [id], onDelete: Restrict)
-  directoryCandidate       DirectoryCandidate?               @relation(fields: [directoryCandidateId], references: [id], onDelete: SetNull)
+  batch                    CatalogReceivingBatch          @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  directoryCandidate       DirectoryCandidate?            @relation(fields: [directoryCandidateId], references: [id], onDelete: SetNull)
 
   @@index([batchId, qualityStatus, taxonomyStatus])
   @@index([dedupeKey, receivedAt])
@@ -4873,21 +4891,21 @@ model CatalogReceivingRecord {
 
 /// Auditable execution record for each of the two catalog subagents.
 model CatalogAgentRun {
-  id             String                    @id @default(cuid())
-  batchId        String
-  stage          CatalogSubagentStage
-  status         CatalogSubagentRunStatus  @default(COMPLETED)
-  engineVersion  String
-  inputCount     Int                       @default(0)
-  acceptedCount  Int                       @default(0)
-  rejectedCount  Int                       @default(0)
-  reviewCount    Int                       @default(0)
-  output         Json
-  requestedById  String
-  startedAt      DateTime                  @default(now())
-  completedAt    DateTime                  @default(now())
-  createdAt      DateTime                  @default(now())
-  batch          CatalogReceivingBatch     @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  id            String                   @id @default(cuid())
+  batchId       String
+  stage         CatalogSubagentStage
+  status        CatalogSubagentRunStatus @default(COMPLETED)
+  engineVersion String
+  inputCount    Int                      @default(0)
+  acceptedCount Int                      @default(0)
+  rejectedCount Int                      @default(0)
+  reviewCount   Int                      @default(0)
+  output        Json
+  requestedById String
+  startedAt     DateTime                 @default(now())
+  completedAt   DateTime                 @default(now())
+  createdAt     DateTime                 @default(now())
+  batch         CatalogReceivingBatch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
 
   @@index([batchId, stage, createdAt])
 }
@@ -4929,17 +4947,17 @@ model DeliveryConfirmationCode {
 }
 
 model LogisticsProviderCredential {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   tenantId       String
   providerId     String
-  status         String   @default("PENDING")
+  status         String    @default("PENDING")
   credentialsRef String
   connectedAt    DateTime?
   verifiedBy     String?
   notes          String?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  uuid           String?  @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  uuid           String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   deletedAt      DateTime?
 
   @@unique([tenantId, providerId])
@@ -4967,22 +4985,26 @@ model PlatformCommission {
 /// Private contracted price for one hotel with one of its approved vendors.
 /// Never public: visible only to that hotel and that supplier.
 model HotelVendorPrice {
-  id            String    @id @default(cuid())
-  tenantId      String
-  hotelId       String
-  supplierId    String
-  productId     String
-  unitPrice     Decimal   @db.Decimal(12, 2)
-  currency      String    @default("EGP")
-  unitOfMeasure String?
-  specNote      String?
-  validFrom     DateTime  @default(now())
-  validUntil    DateTime?
-  createdById   String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  uuid          String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt     DateTime?
+  id                          String    @id @default(cuid())
+  tenantId                    String
+  hotelId                     String
+  supplierId                  String
+  productId                   String
+  unitPrice                   Decimal   @db.Decimal(12, 2)
+  creditPrice                 Decimal?  @db.Decimal(12, 2)
+  cashPrice                   Decimal?  @db.Decimal(12, 2)
+  bufferRateBps               Int       @default(1200)
+  supplierConfirmedConversion Boolean   @default(false)
+  currency                    String    @default("EGP")
+  unitOfMeasure               String?
+  specNote                    String?
+  validFrom                   DateTime  @default(now())
+  validUntil                  DateTime?
+  createdById                 String?
+  createdAt                   DateTime  @default(now())
+  updatedAt                   DateTime  @updatedAt
+  uuid                        String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt                   DateTime?
 
   @@unique([hotelId, supplierId, productId])
   @@index([tenantId, hotelId])
@@ -5010,17 +5032,17 @@ model HotelApprovedVendor {
 /// A partner platform (Suplyd, Qio, VerQuote, La2e, ...) or any source that
 /// supplies catalog to HV. Nothing is listed unless permission is GRANTED.
 model NetworkSource {
-  id                    String              @id @default(cuid())
-  name                  String              @unique
-  type                  String              @default("PARTNER_PLATFORM")
+  id                    String               @id @default(cuid())
+  name                  String               @unique
+  type                  String               @default("PARTNER_PLATFORM")
   contactEmail          String?
-  permissionStatus      String              @default("PERMISSION_PENDING")
+  permissionStatus      String               @default("PERMISSION_PENDING")
   permissionEvidenceUrl String?
   agreementNote         String?
-  status                String              @default("ACTIVE")
-  createdAt             DateTime            @default(now())
-  updatedAt             DateTime            @updatedAt
-  uuid                  String?             @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  status                String               @default("ACTIVE")
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  uuid                  String?              @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   deletedAt             DateTime?
   items                 NetworkCatalogItem[]
 
@@ -5031,24 +5053,24 @@ model NetworkSource {
 /// hotels, as agreed in the partner's permission. Never mixed with private
 /// hotel-vendor prices (those live only in HotelVendorPrice).
 model NetworkCatalogItem {
-  id            String    @id @default(cuid())
+  id            String        @id @default(cuid())
   sourceId      String
   brand         String
   name          String
   description   String?
   category      String
-  unit          String    @default("piece")
-  unitPrice     Decimal   @db.Decimal(12, 2)
-  currency      String    @default("EGP")
+  unit          String        @default("piece")
+  unitPrice     Decimal       @db.Decimal(12, 2)
+  currency      String        @default("EGP")
   leadTimeDays  Int?
-  deliveryZones String[]  @default([])
+  deliveryZones String[]      @default([])
   images        Json?
   spec          Json?
   validUntil    DateTime?
-  status        String    @default("ACTIVE")
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  uuid          String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  status        String        @default("ACTIVE")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  uuid          String?       @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   deletedAt     DateTime?
   source        NetworkSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
 

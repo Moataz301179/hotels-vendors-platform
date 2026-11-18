@@ -8,9 +8,10 @@ import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { FinancialAccessDeniedError, requireFinancialAccess } from "@/lib/auth/financial-access";
 import { hasResolvedProductEvidence } from "@/lib/catalog/resolved-product-evidence";
 import { toAnonymousQuoteComparison } from "@/lib/procurement/anonymous-commercial-disclosure";
+import { resolveDualPrice, DualPriceEngineError, BUFFER_DEFAULT_RATE_BPS } from "@/lib/fintech/dual-price-engine";
 import { z } from "zod";
 
-const quoteInput=z.object({rfqId:z.string().min(1),unitPrice:z.number().finite().positive().max(10_000_000),quantity:z.number().int().positive().max(1_000_000),deliveryFee:z.number().finite().min(0).max(1_000_000),taxAmount:z.number().finite().min(0).max(1_000_000),leadTimeDays:z.number().int().positive().max(365).optional(),validUntil:z.coerce.date().optional(),notes:z.string().trim().max(2000).optional()});
+const quoteInput=z.object({rfqId:z.string().min(1),unitPrice:z.number().finite().positive().max(10_000_000),quantity:z.number().int().positive().max(1_000_000),deliveryFee:z.number().finite().min(0).max(1_000_000),taxAmount:z.number().finite().min(0).max(1_000_000),leadTimeDays:z.number().int().positive().max(365).optional(),validUntil:z.coerce.date().optional(),notes:z.string().trim().max(2000).optional(),creditPrice:z.number().finite().positive().max(10_000_000).optional(),cashPrice:z.number().finite().positive().max(10_000_000).optional(),supplierConfirmedConversion:z.boolean().optional()});
 
 async function requireProcurementPermission(user:{id:string;tenantId:string;platformRole:string},code:string,errorCode:string){
  try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},code);return null;}
@@ -64,11 +65,31 @@ export async function POST(req:Request){
   if(claimedAccess.count!==1)throw new Error('RFQ_RESPONSE_ALREADY_SUBMITTED');
   const claimed=await tx.rfqRequest.updateMany({where:{id:rfq.id,tenantId:grant.hotelTenantId,status:{in:['PENDING','QUOTED']},deletedAt:null},data:{status:"QUOTED"}});
   if(claimed.count!==1)throw new Error('RFQ_ALREADY_CLOSED');
-  const created=await tx.procurementQuote.create({data:{rfqId,tenantId:rfq.tenantId,supplierId:supplier.id,buyerId:rfq.buyerId,productId,unitPrice,quantity,currency:"EGP",leadTimeDays:b?.leadTimeDays?Number(b.leadTimeDays):undefined,deliveryFee:Number(b.deliveryFee),taxAmount:Number(b.taxAmount),validUntil:b?.validUntil?new Date(b.validUntil):undefined,notes:b?.notes||undefined}});
-  const auditLogId=await appendAuditEntry({entityName:"PROCUREMENT_QUOTE",entityId:created.id,actionType:"SUBMITTED",tenantId:rfq.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{rfqId,productId,unitPrice,quantity,supplierId:user.supplierId}},tx);
-  await appendNetworkTransactionEvent(tx,{tenantId:rfq.tenantId,rootRfqId:rfq.id,sourceEntityName:'PROCUREMENT_QUOTE',sourceEntityId:created.id,eventType:'SUBMITTED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'VERIFIED_VENDOR_RESPONSE',payload:{quantity,unitPrice,deliveryFee:Number(b.deliveryFee),taxAmount:Number(b.taxAmount),validUntil:b.validUntil?.toISOString()??null},auditLogId});
+  // Dual-price resolution: the supplier may submit credit only, cash only, or
+  // both. The engine records the scenario + buffer; the 48h automation later
+  // negotiates on the cash price only. A credit-only price is recorded
+  // unconverted — conversion + supplier confirmation happen at factoring.
+  let dualPrice: { creditPrice: number | null; cashPrice: number | null; bufferRateBps: number; resolvedBufferBps: number | null; scenario: string; factorable: boolean; blockingGate: string | null; } = { creditPrice: null, cashPrice: null, bufferRateBps: BUFFER_DEFAULT_RATE_BPS, resolvedBufferBps: null, scenario: "NONE", factorable: false, blockingGate: null };
+  if (b.creditPrice != null || b.cashPrice != null) {
+    try {
+      const r = resolveDualPrice({
+        supplierCreditPrice: b.creditPrice ?? null,
+        supplierCashPrice: b.cashPrice ?? null,
+        supplierConfirmedConversion: b.supplierConfirmedConversion === true,
+      });
+      dualPrice = { creditPrice: r.creditPrice, cashPrice: r.cashPrice, bufferRateBps: BUFFER_DEFAULT_RATE_BPS, resolvedBufferBps: r.resolvedBufferBps, scenario: r.scenario, factorable: r.factorable, blockingGate: r.blockingGate === "NONE" ? null : r.blockingGate };
+    } catch (e) {
+      if (e instanceof DualPriceEngineError) throw new Error(`DUAL_PRICE_${e.message}`);
+      throw e;
+    }
+  }
+  const created=await tx.procurementQuote.create({data:{rfqId,tenantId:rfq.tenantId,supplierId:supplier.id,buyerId:rfq.buyerId,productId,unitPrice,quantity,currency:"EGP",leadTimeDays:b?.leadTimeDays?Number(b.leadTimeDays):undefined,deliveryFee:Number(b.deliveryFee),taxAmount:Number(b.taxAmount),validUntil:b?.validUntil?new Date(b.validUntil):undefined,notes:b?.notes||undefined,creditPrice:dualPrice.creditPrice,cashPrice:dualPrice.cashPrice,bufferRateBps:dualPrice.bufferRateBps,supplierConfirmedConversion:b.supplierConfirmedConversion===true,factoringDecision:dualPrice.scenario==="NONE"?"NOT_FACTORABLE":dualPrice.scenario==="CASH_ONLY"?"BLOCKED_CASH_ONLY":dualPrice.scenario==="CREDIT_ONLY"?"PENDING_CONVERSION":dualPrice.factorable?"ALLOWED":"BLOCKED_BUFFER_LOW",factoringDecisionReason:"Dual-price engine resolved at quote submission",factoringBlockedGate:dualPrice.blockingGate}});
+  const auditLogId=await appendAuditEntry({entityName:"PROCUREMENT_QUOTE",entityId:created.id,actionType:"SUBMITTED",tenantId:rfq.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{rfqId,productId,unitPrice,quantity,supplierId:user.supplierId,creditPrice:dualPrice.creditPrice,cashPrice:dualPrice.cashPrice,bufferRateBps:dualPrice.bufferRateBps,scenario:dualPrice.scenario}},tx);
+  await appendNetworkTransactionEvent(tx,{tenantId:rfq.tenantId,rootRfqId:rfq.id,sourceEntityName:'PROCUREMENT_QUOTE',sourceEntityId:created.id,eventType:'SUBMITTED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'VERIFIED_VENDOR_RESPONSE',payload:{quantity,unitPrice,deliveryFee:Number(b.deliveryFee),taxAmount:Number(b.taxAmount),validUntil:b.validUntil?.toISOString()??null,creditPrice:dualPrice.creditPrice,cashPrice:dualPrice.cashPrice,scenario:dualPrice.scenario},auditLogId});
   return created;
  });
  return NextResponse.json({quote,cost:costBreakdown(quote)},{status:201});
- }catch(error){if(error instanceof Error&&['RFQ_RESPONSE_ALREADY_SUBMITTED','RFQ_ALREADY_CLOSED'].includes(error.message))return NextResponse.json({error:'This request is no longer accepting a response from your vendor account.'},{status:409});throw error;}
+ }catch(error){
+  if(error instanceof Error&&error.message.startsWith('DUAL_PRICE_'))return NextResponse.json({error:'The submitted credit/cash price pair is not usable.',detail:error.message.slice('DUAL_PRICE_'.length)},{status:400});
+  if(error instanceof Error&&['RFQ_RESPONSE_ALREADY_SUBMITTED','RFQ_ALREADY_CLOSED'].includes(error.message))return NextResponse.json({error:'This request is no longer accepting a response from your vendor account.'},{status:409});throw error;}
 }
