@@ -143,6 +143,7 @@ describe('procurement lifecycle against the isolated database', () => {
     });
 
     const hotel = await prisma.hotel.create({ data: { tenantId: ids.hotelTenant, name: `Hotel ${run}`, taxId: `HT${run.slice(0, 19)}`, city: 'Cairo', governorate: 'Cairo', status: 'ACTIVE', riskTier: 'LOW' } });
+    await prisma.creditFacility.create({ data: { tenantId: ids.hotelTenant, hotelId: hotel.id, status: 'ACTIVE' } });
     const department = await prisma.department.create({ data: { tenantId: ids.hotelTenant, name: 'Lifecycle procurement', code: `IT-${run.slice(0, 12)}` } });
     departmentId = department.id;
     await prisma.departmentCategoryAccess.create({ data: { departmentId, category: 'GUEST_SUPPLIES' } });
@@ -287,7 +288,7 @@ describe('procurement lifecycle against the isolated database', () => {
     const { rfq } = await rfqResponse.json() as { rfq: { id: string } };
 
     asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
-    const quoteResponse = await submitQuote(request('https://hotelsvendors.test/api/v2/quotes', { rfqId: rfq.id, unitPrice: 100, quantity: 4, deliveryFee: 20, taxAmount: 14, leadTimeDays: 2 }));
+    const quoteResponse = await submitQuote(request('https://hotelsvendors.test/api/v2/quotes', { rfqId: rfq.id, unitPrice: 100, quantity: 4, deliveryFee: 20, taxAmount: 14, leadTimeDays: 2, creditPrice: 100, cashPrice: 88 }));
     expect(quoteResponse.status).toBe(201);
     const { quote } = await quoteResponse.json() as { quote: { id: string } };
 
