@@ -183,6 +183,7 @@ jobs:
           # migrations, and the scripts they need - but never node_modules dev
           # binaries, which are resolved via pinned npx versions instead.
           tar -C . -rf hv-release.tar prisma/schema.prisma prisma/migrations
+          tar -C . -rf hv-release.tar data/directory
           tar -C . -rf hv-release.tar lib
           tar -C . -rf hv-release.tar scripts/catalog scripts/pilot scripts/db
           tar -C . -rf hv-release.tar scripts/pilot/pilot-seed.json
