@@ -167,6 +167,10 @@ jobs:
       - name: Package standalone release
         run: |
           set -euo pipefail
+          for pkg in @prisma/adapter-pg @prisma/driver-adapter-utils @prisma/debug; do
+            mkdir -p ".next/standalone/node_modules/$(dirname "$pkg")"
+            cp -R "node_modules/$pkg" ".next/standalone/node_modules/$pkg"
+          done
           tar -C .next/standalone -cf hv-release.tar .
           tar -C .next --transform='s,^static,.next/static,' -rf hv-release.tar static
           tar -C . -rf hv-release.tar public
