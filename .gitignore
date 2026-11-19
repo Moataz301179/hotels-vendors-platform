@@ -104,3 +104,6 @@ docs/backups/**/*.tar.gz
 /data/catalog-preview/
 /data/catalog-import-results.json
 /data/catalog-revert-results.json
+
+# Accidental local release tarball (142MB) — never commit
+hv-release.tgz
