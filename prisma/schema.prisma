@@ -786,6 +786,37 @@ model Order {
   @@index([deletedAt], map: "Order_deleted_idx")
 }
 
+model POJourneyEvent {
+  id                String    @id @default(cuid())
+  orderId           String
+  tenantId          String
+  hotelId           String?
+  supplierId        String?
+  carrierProfileId  String?
+  factoringCompanyId String?
+  pillar            String    // PROCUREMENT | APPROVAL | LOGISTICS | PAYMENT
+  phase             String    // e.g. REQUISITION, QUOTE_SUBMITTED, ORDER_CONFIRMED, SHIPMENT_CREATED, FUNDING_REFERRAL, DELIVERED, SETTLED
+  actorRole         String    // PlatformRole of who triggered
+  actorId           String?
+  fromStatus        String?
+  toStatus          String?
+  payload           Json      @default("{}")
+  evidenceHash      String    // hash-chained to previous event
+  previousEventId   String?
+  correlationId     String    // same across all events for one PO journey
+  slaDeadlineAt     DateTime?
+  slaBreachedAt     DateTime?
+  disclaimer        String    @default("Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.")
+  createdAt         DateTime  @default(now())
+
+  @@index([orderId])
+  @@index([correlationId])
+  @@index([pillar])
+  @@index([tenantId])
+  @@index([slaDeadlineAt])
+  @@index([createdAt])
+}
+
 enum OpportunityType {
   PRICE_DRIFT
   SUPPLIER_CONCENTRATION
@@ -3629,6 +3660,7 @@ enum EntityName {
   HOTEL_CONNECTOR
   OLIV_ONBOARDING
   SUPPLIER_RESEARCH_REGISTER
+  PO_JOURNEY
 }
 
 enum NotificationChannel {
