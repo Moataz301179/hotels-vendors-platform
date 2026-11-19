@@ -60,6 +60,7 @@ model Tenant {
   hotelSuppliers                    HotelSupplier[]
   inventorySnapshots                InventorySnapshot[]
   physicalInventoryCounts           PhysicalInventoryCount[]
+  supplierStock                     SupplierStock[]
   invoPartners                      InvoPartner[]
   invoSubscriptions                 InvoSubscription[]
   invoices                          Invoice[]
@@ -497,6 +498,7 @@ model Supplier {
   priceFeedConsentStatus            SupplierConsentStatus              @default(NOT_REQUESTED)
   priceFeedConsentedAt              DateTime?
   priceFeedConsentExpiresAt         DateTime?
+  supplierStock                     SupplierStock[]
   priceFeedSlaLevel                 String?
   strikeCount                       Int                                @default(0)
   strikeReason                      String?
@@ -599,6 +601,7 @@ model Product {
   grnLineItems                      GrnLineItem[]
   consumptionForecasts              ConsumptionForecast[]
   physicalInventoryCounts           PhysicalInventoryCount[]
+  supplierStock                     SupplierStock[]
   productVariations                 ProductVariation[]
   reconciliationLineItems           ReconciliationLineItem[]           @relation("ProductReconciliationLineItems")
   scheduledOrderItems               ScheduledOrderItem[]
@@ -1725,6 +1728,37 @@ model PhysicalInventoryCount {
   @@unique([tenantId, clientSubmissionId])
   @@index([tenantId, productId, createdAt])
   @@index([hotelId, status, createdAt])
+  @@index([deletedAt])
+}
+
+model SupplierStock {
+  id              String   @id @default(cuid())
+  tenantId        String
+  supplierId      String
+  productId       String?
+  sku             String
+  barcode         String?
+  gtin            String?
+  supplierSku     String
+  unspsc          String?
+  quantity        Int
+  unitOfMeasure   String
+  location        String?
+  remarks         String?
+  source          String   @default("EXCEL")
+  status          String   @default("VERIFIED")
+  capturedAt      DateTime @default(now())
+  deletedAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  supplier Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  product  Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+  tenant   Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, supplierSku])
+  @@index([tenantId, supplierId])
+  @@index([tenantId, sku])
   @@index([deletedAt])
 }
 
@@ -3638,6 +3672,7 @@ enum EntityName {
   DISPUTE
   RETURN_REQUEST
   CREDIT_NOTE
+  SUPPLIER_STOCK
   PAYMENT_TERM
   // Added for Smart Settlement Worker audit trail (2026-09-23)
   PAYMENT
