@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, space } from "../theme";
 import { Button, T, Pan } from "../components/ui";
@@ -70,7 +70,7 @@ export function TemperatureScreen({
         </View>
 
         <T kind="headline">Temperature Check</T>
-        <T kind="body">{zone} · Expected range: {formatRange()}</T>
+        <T kind="body">{`${zone} · Expected range: ${formatRange()}`}</T>
 
         <View style={styles.inputSection}>
           <View style={styles.inputWrapper}>
@@ -97,13 +97,13 @@ export function TemperatureScreen({
               label="°C"
               onPress={() => setUnit("C")}
               disabled={unit === "C"}
-              style={unit === "C" ? "primary" : "ghost"}
+              tone={unit === "C" ? "blue" : "quiet"}
             />
             <Button
               label="°F"
               onPress={() => setUnit("F")}
               disabled={unit === "F"}
-              style={unit === "F" ? "primary" : "ghost"}
+              tone={unit === "F" ? "blue" : "quiet"}
             />
           </View>
         </View>
@@ -140,15 +140,11 @@ export function TemperatureScreen({
               },
             ]}
           >
-            <T kind="caption" tone={reading.isWithinRange ? "success" : "destructive"}>
+            <T kind="caption" style={{ color: reading.isWithinRange ? colors.green : colors.danger }}>
               {reading.isWithinRange ? "✓ Within range" : "✗ Out of range"}
             </T>
-            <T kind="body">
-              {reading.value}°{reading.unit} · {zone}
-            </T>
-            <T kind="caption" tone="muted">
-              Recorded: {new Date(reading.timestamp).toLocaleTimeString()}
-            </T>
+<T kind="body">{`${reading.value}°${reading.unit} · ${zone}`}</T>
+            <T kind="caption" tone="muted">{`Recorded: ${new Date(reading.timestamp).toLocaleTimeString()}`}</T>
           </View>
         ) : null}
 
@@ -156,8 +152,6 @@ export function TemperatureScreen({
           label="Record Temperature"
           onPress={handleRecord}
           disabled={isLoading || !inputValue}
-          style="primary"
-          icon="checkmark-circle-sharp"
         />
       </Pan>
     </View>
@@ -167,12 +161,12 @@ export function TemperatureScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.paper,
     paddingHorizontal: space.lg,
     paddingTop: space.xl + 20,
   },
   card: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: space.lg,
     gap: space.lg,
@@ -195,7 +189,7 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.background,
+    backgroundColor: colors.paperDeep,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: colors.frame,
@@ -227,7 +221,7 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 12,
-    backgroundColor: colors.background,
+    backgroundColor: colors.paperDeep,
     borderWidth: 1,
     borderColor: colors.frame,
     alignItems: "center",

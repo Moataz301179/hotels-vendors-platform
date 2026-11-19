@@ -8,7 +8,7 @@ const VIEWPORTS = [
 
 async function loadAuth(page: import("@playwright/test").Page, role: string) {
   await page.context().clearCookies();
-  await page.goto("http://127.0.0.1:3000/dashboard", { waitUntil: "networkidle" });
+  await page.goto("/dashboard", { waitUntil: "networkidle" });
   await page.waitForTimeout(1500);
 }
 
@@ -22,7 +22,7 @@ test.describe("header & nav hit-test — no control blocked", () => {
           await page.context().storageState({ path: statePath });
 
           await page.setViewportSize({ width: vp.width, height: vp.height });
-          await page.goto("http://127.0.0.1:3000/dashboard", { waitUntil: "networkidle" });
+          await page.goto("/dashboard", { waitUntil: "networkidle" });
 
           // Header should be present and clickable
           const header = page.locator("header");

@@ -15,7 +15,7 @@ export function GpsScreen({ onComplete }: GpsScreenProps) {
   const [watchId, setWatchId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!Platform.OS === "web") {
+    if (Platform.OS !== "web") {
       const watch = navigator.geolocation.watchPosition(
         (position) => {
           setLocation({
@@ -31,7 +31,7 @@ export function GpsScreen({ onComplete }: GpsScreenProps) {
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
       );
-      setWatchId(watch);
+      setWatchId(String(watch));
     }
 
     return () => {
@@ -77,7 +77,7 @@ export function GpsScreen({ onComplete }: GpsScreenProps) {
 
         {error ? (
           <View style={styles.errorCard}>
-            <T kind="caption" tone="destructive">{error}</T>
+            <T kind="caption" tone="danger">{error}</T>
           </View>
         ) : null}
 
@@ -87,8 +87,8 @@ export function GpsScreen({ onComplete }: GpsScreenProps) {
             <Text style={styles.coordinateText}>
               {location.latitude.toFixed(6)}, {location.longitude.toFixed(6)}
             </Text>
-            <T kind="caption">Accuracy: ±{Math.round(location.accuracy)}m</T>
-            <T kind="caption">Timestamp: {new Date(location.timestamp).toLocaleTimeString()}</T>
+            <T kind="caption">{`Accuracy: ±${Math.round(location.accuracy)}m`}</T>
+            <T kind="caption">{`Timestamp: ${new Date(location.timestamp).toLocaleTimeString()}`}</T>
           </View>
         ) : (
           <View style={styles.placeholderCard}>
@@ -101,8 +101,6 @@ export function GpsScreen({ onComplete }: GpsScreenProps) {
           label={loading ? "Loading..." : "Get Current Location"}
           onPress={getCurrentLocation}
           disabled={loading}
-          style="primary"
-          icon="location-sharp"
         />
 
         {onComplete && location ? (
@@ -110,7 +108,7 @@ export function GpsScreen({ onComplete }: GpsScreenProps) {
             style={styles.completeButton}
             onPress={() => onComplete(location)}
           >
-            <T kind="caption" tone="success">Confirm Location</T>
+            <T kind="caption" style={{ color: colors.green }}>Confirm Location</T>
           </TouchableOpacity>
         ) : null}
       </Pan>
@@ -121,12 +119,12 @@ export function GpsScreen({ onComplete }: GpsScreenProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.paper,
     paddingHorizontal: space.lg,
     paddingTop: space.xl + 20,
   },
   card: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: space.lg,
     gap: space.md,

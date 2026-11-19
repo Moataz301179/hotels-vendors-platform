@@ -374,7 +374,7 @@ describe('procurement lifecycle against the isolated database', () => {
 
     await prisma.invoice.update({
       where: { id: invoice.id },
-      data: { status: 'VALIDATED', etaStatus: 'ACCEPTED', etaUuid: `eta-funding-${run}`, digitalSignature: `provider-signature-${run}` },
+      data: { status: 'VALIDATED', etaStatus: 'ACCEPTED', etaUuid: `eta-funding-${run}`, digitalSignature: `provider-signature-${run}`, taxInvoiceVerified: true },
     });
     asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
     const fundingResponse = await submitFundingReferral(fundingRequest({ invoiceId: invoice.id, factoringCompanyId, requestedAmount: 400 }));

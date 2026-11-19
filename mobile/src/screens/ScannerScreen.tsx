@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, StyleSheet, TouchableOpacity, Pressable } from "react-native";
+import { View, StyleSheet, TextInput, TouchableOpacity, Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, space } from "../theme";
 import { Button, T, Pan } from "../components/ui";
@@ -47,15 +47,13 @@ export function ScannerScreen({
             label="Camera"
             onPress={() => setMode("camera")}
             disabled={mode === "camera"}
-            style={mode === "camera" ? "primary" : "ghost"}
-            icon="camera-sharp"
+            tone={mode === "camera" ? "blue" : "quiet"}
           />
           <Button
             label="Manual"
             onPress={() => setMode("manual")}
             disabled={mode === "manual"}
-            style={mode === "manual" ? "primary" : "ghost"}
-            icon="keypad-sharp"
+            tone={mode === "manual" ? "blue" : "quiet"}
           />
         </View>
 
@@ -69,13 +67,11 @@ export function ScannerScreen({
               label={isScanning ? "Scanning..." : "Start Scan"}
               onPress={() => setIsScanning(true)}
               disabled={isScanning}
-              style="primary"
-              icon="scan-sharp"
             />
           </View>
         ) : (
           <View style={styles.manualArea}>
-            <Text
+            <TextInput
               style={styles.manualInput}
               placeholder="Enter item code"
               placeholderTextColor={colors.muted}
@@ -87,22 +83,21 @@ export function ScannerScreen({
               label="Add Code"
               onPress={handleManualSubmit}
               disabled={!manualInput.trim()}
-              style="primary"
             />
           </View>
         )}
 
         {scannedCode ? (
           <View style={styles.scannedCard}>
-            <T kind="caption" tone="success">✓ Scanned</T>
-            <T kind="headline" tone="success">{scannedCode}</T>
+            <T kind="caption" style={{ color: colors.green }}>✓ Scanned</T>
+            <T kind="headline" style={{ color: colors.green }}>{scannedCode}</T>
             <T kind="caption" tone="muted">Last scan just now</T>
           </View>
         ) : null}
 
         {scanHistory.length > 0 ? (
           <View style={styles.historySection}>
-            <T kind="caption">Recent scans ({scanHistory.length})</T>
+            <T kind="caption">{`Recent scans (${scanHistory.length})`}</T>
             {scanHistory.map((item, index) => (
               <View key={index} style={styles.historyItem}>
                 <T kind="caption" tone="muted">{new Date(item.timestamp).toLocaleTimeString()}</T>
@@ -120,7 +115,7 @@ export function ScannerScreen({
             setIsScanning(false);
           }}
           disabled={scanHistory.length === 0}
-          style="ghost"
+          tone="quiet"
         />
       </Pan>
     </View>
@@ -130,12 +125,12 @@ export function ScannerScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.paper,
     paddingHorizontal: space.lg,
     paddingTop: space.xl + 20,
   },
   card: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: space.lg,
     gap: space.md,
@@ -161,7 +156,7 @@ const styles = StyleSheet.create({
     gap: space.md,
   },
   cameraFrame: {
-    backgroundColor: colors.background,
+    backgroundColor: colors.paperDeep,
     borderRadius: 12,
     borderWidth: 2,
     borderColor: colors.blue,
@@ -174,7 +169,7 @@ const styles = StyleSheet.create({
     gap: space.md,
   },
   manualInput: {
-    backgroundColor: colors.background,
+    backgroundColor: colors.paperDeep,
     borderWidth: 1,
     borderColor: colors.frame,
     borderRadius: 12,

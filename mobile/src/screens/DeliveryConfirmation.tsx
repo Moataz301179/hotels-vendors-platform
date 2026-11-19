@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, TextInput } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, space } from "../theme";
 import { Button, T, Pan } from "../components/ui";
@@ -67,7 +67,7 @@ export function DeliveryConfirmation({
 
         <T kind="headline">Delivery Confirmation</T>
         {orderId ? (
-          <T kind="caption" tone="muted">Order: {orderId}</T>
+          <T kind="caption" tone="muted">{`Order: ${orderId}`}</T>
         ) : null}
 
         <T kind="body">Confirm receipt of delivered items against the authorized order.</T>
@@ -83,22 +83,20 @@ export function DeliveryConfirmation({
               <View key={item.lineId} style={styles.itemRow}>
                 <View style={styles.itemInfo}>
                   <T kind="body">{item.name}</T>
-                  <T kind="caption" tone="muted">
-                    Expected: {item.expectedQuantity} {item.unit}
-                  </T>
+                  <T kind="caption" tone="muted">{`Expected: ${item.expectedQuantity} ${item.unit}`}</T>
                 </View>
                 <View style={styles.quantityControl}>
                   <Button
                     label="-"
                     onPress={() => toggleItem(item.lineId)}
-                    style="ghost"
+                    tone="quiet"
                     disabled={item.receivedQuantity <= 0}
                   />
-                  <T kind="headline>{item.receivedQuantity}</T>
+                  <T kind="headline">{String(item.receivedQuantity)}</T>
                   <Button
                     label="+"
                     onPress={() => toggleItem(item.lineId)}
-                    style="ghost"
+                    tone="quiet"
                     disabled={item.receivedQuantity >= item.expectedQuantity}
                   />
                 </View>
@@ -109,15 +107,13 @@ export function DeliveryConfirmation({
 
         <View style={styles.notesSection}>
           <T kind="caption">Delivery Notes</T>
-          <Text style={styles.notesInput} placeholder="Add delivery notes" placeholderTextColor={colors.muted} value={confirmationNotes} onChangeText={setConfirmationNotes} />
+          <TextInput style={styles.notesInput} placeholder="Add delivery notes" placeholderTextColor={colors.muted} value={confirmationNotes} onChangeText={setConfirmationNotes} />
         </View>
 
         <Button
           label="Confirm Delivery Receipt"
           onPress={handleConfirm}
           disabled={!orderId || receivedItems.length === 0}
-          style="primary"
-          icon="checkmark-circle-sharp"
         />
       </Pan>
     </View>
@@ -127,12 +123,12 @@ export function DeliveryConfirmation({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colors.paper,
     paddingHorizontal: space.lg,
     paddingTop: space.xl + 20,
   },
   card: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: space.lg,
     gap: space.md,
@@ -181,7 +177,7 @@ const styles = StyleSheet.create({
     gap: space.sm,
   },
   notesInput: {
-    backgroundColor: colors.background,
+    backgroundColor: colors.paperDeep,
     borderWidth: 1,
     borderColor: colors.frame,
     borderRadius: 8,
