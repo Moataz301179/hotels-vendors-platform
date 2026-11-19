@@ -1,4 +1,4 @@
-// SUPPLIER DASHBOARD MODULE (G6 — role-specific, DB-connected)
+// SUPPLIER DASHBOARD MODULE (G6 — role-specific, redesigned per DESIGN.md)
 // Real dashboard for Vendor / supplier organizations.
 
 "use client";
@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   PackageCheck, ClipboardCheck, FileText, ShieldCheck, ArrowRight,
-  AlertTriangle, TrendingUp, RefreshCw
+  AlertTriangle, TrendingUp, RefreshCw, Clipboard, Receipt
 } from "lucide-react";
 import { requestJson } from "@/lib/v2-http";
 import { LoadingPage } from "@/components/dashboards/shared/loading-card";
@@ -25,6 +25,19 @@ interface DashboardMetrics {
   verifiedSavings: number;
   potentialSavings: number;
 }
+
+const arabicLabels = {
+  orders: "الطلبات",
+  rfqs: "طلبات العروض",
+  shipments: "الشحنات",
+  fundingRequests: "طلبات التمويل",
+  opportunities: "الفرص",
+  activeProducts: "المنتجات النشطة",
+  activeSuppliers: "الموردين النشطين",
+  realizedSavings: "المدخرات المحققة",
+  verifiedSavings: "المدخرات المؤكدة",
+  potentialSavings: "المدخرات المحتملة",
+} as const;
 
 export function SupplierDashboard() {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
@@ -50,10 +63,33 @@ export function SupplierDashboard() {
   );
 
   const fmt = (n: number) => n.toLocaleString("en-EG");
+  const t = (key: keyof typeof arabicLabels) => (key === "orders" ? "الطلبات" : key);
+
+  const metricItems = [
+    { label: "Assigned RFQs", value: fmt(metrics.rfqs), icon: Clipboard, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Only requests allocated to your organization." },
+    { label: "Active catalogue records", value: fmt(metrics.activeProducts), icon: PackageCheck, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Vendor-owned records with their own publication status." },
+    { label: "Orders to fulfil", value: fmt(metrics.orders), icon: ClipboardCheck, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Confirmed work requiring a controlled handoff." },
+    { label: "Active suppliers", value: fmt(metrics.activeSuppliers), icon: ShieldCheck, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Verified supplier identities in the network." },
+  ];
+
+  const actionItems = [
+    { title: "Manage catalogue & stock", description: "Add or update your own product evidence, availability and commercial data.", href: "/suppliers", icon: PackageCheck },
+    { title: "Respond to assigned RFQs", description: "Prepare complete terms only for sourcing events allocated to your organization.", href: "/suppliers", icon: ClipboardCheck },
+    { title: "Confirm fulfilment", description: "Follow confirmed purchase orders and handoff requirements.", href: "/orders", icon: FileText },
+    { title: "Prepare ETA records", description: "Review the regulated invoice-record workflow.", href: "/eta-compliance", icon: ShieldCheck }
+  ];
+
+  const journeySteps = [
+    { step: 1, title: "Maintain catalogue" },
+    { step: 2, title: "Receive allocated RFQ" },
+    { step: 3, title: "Submit protected commercial terms" },
+    { step: 4, title: "Confirm awarded order" },
+    { step: 5, title: "Dispatch and resolve exceptions" }
+  ];
 
   return (
     <div className="role-dashboard" data-role="supplier">
-      <div className="role-dashboard-hero">
+      <header className="role-dashboard-hero">
         <div>
           <span className="eyebrow">Vendor workspace</span>
           <h1>Keep your catalogue current. Respond only when work is assigned.</h1>
@@ -61,78 +97,58 @@ export function SupplierDashboard() {
         </div>
         <Link href="/suppliers" className="role-dashboard-primary">
           <PackageCheck aria-hidden="true" />
-          <span><small>Start here</small><strong>Manage catalogue &amp; stock</strong><em>Add or update your own product evidence, availability and commercial data.</em></span>
+          <span>
+            <small>Start here</small>
+            <strong>Manage catalogue &amp; stock</strong>
+            <em>Add or update your own product evidence, availability and commercial data.</em>
+          </span>
           <ArrowRight aria-hidden="true" />
         </Link>
-      </div>
+      </header>
 
       <section className="role-dashboard-metrics" aria-label="Supplier workspace status">
-        <Link href="/suppliers" className="card role-dashboard-metric">
-          <span>Assigned RFQs</span>
-          <strong>{fmt(metrics.rfqs)}</strong>
-          <small>Only requests allocated to your organization.</small>
-          <ArrowRight aria-hidden="true" />
-        </Link>
-        <Link href="/suppliers" className="card role-dashboard-metric">
-          <span>Active catalogue records</span>
-          <strong>{fmt(metrics.activeProducts)}</strong>
-          <small>Vendor-owned records with their own publication status.</small>
-          <ArrowRight aria-hidden="true" />
-        </Link>
-        <Link href="/orders" className="card role-dashboard-metric">
-          <span>Orders to fulfil</span>
-          <strong>{fmt(metrics.orders)}</strong>
-          <small>Confirmed work requiring a controlled handoff.</small>
-          <ArrowRight aria-hidden="true" />
-        </Link>
-        <Link href="/eta-compliance" className="card role-dashboard-metric">
-          <span>Active suppliers</span>
-          <strong>{fmt(metrics.activeSuppliers)}</strong>
-          <small>Verified supplier identities in the network.</small>
-          <ArrowRight aria-hidden="true" />
-        </Link>
+        {metricItems.map((item) => (
+          <div key={item.label} className="card role-dashboard-metric">
+            <span>{item.label}</span>
+            <strong>{item.value}</strong>
+            <small>{item.description}</small>
+            <item.icon aria-hidden="true" />
+          </div>
+        ))}
       </section>
 
       <section className="role-dashboard-main">
         <div className="role-dashboard-actions">
           <div className="workspace-section-heading">
-            <div><span className="eyebrow">Your next actions</span><h2>Choose one clear task.</h2></div>
+            <div>
+              <span className="eyebrow">Your next actions</span>
+              <h2>Choose one clear task.</h2>
+            </div>
           </div>
           <div className="role-dashboard-action-grid">
-            <Link href="/suppliers" className="card role-dashboard-action">
-              <PackageCheck aria-hidden="true" /><h3>Manage catalogue &amp; stock</h3>
-              <p>Add or update your own product evidence, availability and commercial data.</p>
-              <span>Open <ArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link href="/suppliers" className="card role-dashboard-action">
-              <ClipboardCheck aria-hidden="true" /><h3>Respond to assigned RFQs</h3>
-              <p>Prepare complete terms only for sourcing events allocated to your organization.</p>
-              <span>Open <ArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link href="/orders" className="card role-dashboard-action">
-              <FileText aria-hidden="true" /><h3>Confirm fulfilment</h3>
-              <p>Follow confirmed purchase orders and handoff requirements.</p>
-              <span>Open <ArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link href="/eta-compliance" className="card role-dashboard-action">
-              <ShieldCheck aria-hidden="true" /><h3>Prepare ETA records</h3>
-              <p>Review the regulated invoice-record workflow.</p>
-              <span>Open <ArrowRight aria-hidden="true" /></span>
-            </Link>
+            {actionItems.map((item) => (
+              <Link key={item.title} href={item.href} className="card role-dashboard-action">
+                <item.icon aria-hidden="true" />
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span>Open <ArrowRight aria-hidden="true" /></span>
+              </Link>
+            ))}
           </div>
         </div>
         <aside className="card role-dashboard-journey" aria-label="How work moves">
           <span className="eyebrow">How work moves</span>
           <ol>
-            <li><span>01</span><strong>Maintain catalogue</strong></li>
-            <li><span>02</span><strong>Receive assigned RFQ</strong></li>
-            <li><span>03</span><strong>Submit terms</strong></li>
-            <li><span>04</span><strong>Confirm awarded PO</strong></li>
-            <li><span>05</span><strong>Dispatch, invoice and resolve exceptions</strong></li>
+            {journeySteps.map((step) => (
+              <li key={step.step}>
+                <span>{String(step.step).padStart(2, '0')}</span>
+                <strong>{step.title}</strong>
+              </li>
+            ))}
           </ol>
           <p><TrendingUp aria-hidden="true" /> Each commercial response is recorded against the authorised buyer organisation and audited.</p>
         </aside>
-      <RoleAuditWidget />
+        <RoleAuditWidget />
       </section>
     </div>
   );

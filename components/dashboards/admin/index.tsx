@@ -1,4 +1,4 @@
-// ADMIN DASHBOARD MODULE (G6 — role-specific, DB-connected)
+// ADMIN DASHBOARD MODULE (G6 — role-specific, redesigned per DESIGN.md)
 // Real dashboard for platform administrators.
 
 "use client";
@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ShieldCheck, ArrowRight, AlertTriangle, RefreshCw,
-  Users, Settings, FileText, Clock, CheckCircle2, TrendingUp
+  Users, Settings, FileText, Clock, CheckCircle2, TrendingUp, Clipboard, ShieldCheck as ShieldIcon
 } from "lucide-react";
 import { requestJson } from "@/lib/v2-http";
 import { RoleAuditWidget } from "@/components/v2/role-audit-widget";
@@ -51,9 +51,30 @@ export function AdminDashboard() {
 
   const fmt = (n: number) => n.toLocaleString("en-EG");
 
+  const metricItems = [
+    { label: "Pending registrations", value: fmt(data.pendingRegistrations), icon: Users, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Awaiting verification" },
+    { label: "Catalogue reviews", value: fmt(data.pendingCatalogReviews), icon: Clipboard, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Products awaiting publication review" },
+    { label: "Directory candidates", value: fmt(data.pendingDirectoryCandidates), icon: ShieldCheck, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Source observations awaiting permission decision" },
+    { label: "Invoice rows", value: fmt(data.invoiceRows), icon: FileText, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Recorded invoice line items" },
+  ];
+
+  const actionItems = [
+    { title: "Access & governance", description: "Manage organization access, source governance and verification controls.", href: "/admin", icon: Users },
+    { title: "Inspect audit trail", description: "Review recorded security and lifecycle events.", href: "/audit", icon: FileText },
+    { title: "Security & access", description: "Review the account and platform security surface.", href: "/admin", icon: ShieldIcon },
+    { title: "Operations overview", description: "Review queues, pending work and platform health indicators.", href: "/admin?mode=health", icon: Settings }
+  ];
+
+  const journeySteps = [
+    { step: 1, title: "Control access" },
+    { step: 2, title: "Set governance rules" },
+    { step: 3, title: "Review exceptions" },
+    { step: 4, title: "Inspect auditable policy changes" }
+  ];
+
   return (
     <div className="role-dashboard" data-role="admin">
-      <div className="role-dashboard-hero">
+      <header className="role-dashboard-hero">
         <div>
           <span className="eyebrow">Network controls</span>
           <h1>Govern access, policy and evidence — not commercial buying.</h1>
@@ -61,73 +82,58 @@ export function AdminDashboard() {
         </div>
         <Link href="/admin" className="role-dashboard-primary">
           <ShieldCheck aria-hidden="true" />
-          <span><small>Start here</small><strong>Open access &amp; governance</strong><em>Manage organization access, source governance and verification controls.</em></span>
+          <span>
+            <small>Start here</small>
+            <strong>Open access &amp; governance</strong>
+            <em>Manage organization access, source governance and verification controls.</em>
+          </span>
           <ArrowRight aria-hidden="true" />
         </Link>
-      </div>
+      </header>
 
       <section className="role-dashboard-metrics" aria-label="Admin workspace status">
-        <div className="card role-dashboard-metric">
-          <span>Pending registrations</span>
-          <strong>{fmt(data.pendingRegistrations)}</strong>
-          <small>Awaiting verification</small>
-        </div>
-        <div className="card role-dashboard-metric">
-          <span>Catalogue reviews</span>
-          <strong>{fmt(data.pendingCatalogReviews)}</strong>
-          <small>Products awaiting publication review</small>
-        </div>
-        <div className="card role-dashboard-metric">
-          <span>Directory candidates</span>
-          <strong>{fmt(data.pendingDirectoryCandidates)}</strong>
-          <small>Source observations awaiting permission decision</small>
-        </div>
-        <div className="card role-dashboard-metric">
-          <span>Invoice rows</span>
-          <strong>{fmt(data.invoiceRows)}</strong>
-          <small>Recorded invoice line items</small>
-        </div>
+        {metricItems.map((item) => (
+          <div key={item.label} className="card role-dashboard-metric">
+            <span>{item.label}</span>
+            <strong>{item.value}</strong>
+            <small>{item.description}</small>
+            <item.icon aria-hidden="true" />
+          </div>
+        ))}
       </section>
 
       <section className="role-dashboard-main">
         <div className="role-dashboard-actions">
           <div className="workspace-section-heading">
-            <div><span className="eyebrow">Your next actions</span><h2>Choose one clear task.</h2></div>
+            <div>
+              <span className="eyebrow">Your next actions</span>
+              <h2>Choose one clear task.</h2>
+            </div>
           </div>
           <div className="role-dashboard-action-grid">
-            <Link href="/admin" className="card role-dashboard-action">
-              <Users aria-hidden="true" /><h3>Access &amp; governance</h3>
-              <p>Manage organization access, source governance and verification controls.</p>
-              <span>Open <ArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link href="/audit" className="card role-dashboard-action">
-              <FileText aria-hidden="true" /><h3>Inspect audit trail</h3>
-              <p>Review recorded security and lifecycle events.</p>
-              <span>Open <ArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link href="/admin" className="card role-dashboard-action">
-              <Settings aria-hidden="true" /><h3>Security &amp; access</h3>
-              <p>Review the account and platform security surface.</p>
-              <span>Open <ArrowRight aria-hidden="true" /></span>
-            </Link>
-            <Link href="/admin" className="card role-dashboard-action">
-              <TrendingUp aria-hidden="true" /><h3>Operations overview</h3>
-              <p>Review queues, pending work and platform health indicators.</p>
-              <span>Open <ArrowRight aria-hidden="true" /></span>
-            </Link>
+            {actionItems.map((item) => (
+              <Link key={item.title} href={item.href} className="card role-dashboard-action">
+                <item.icon aria-hidden="true" />
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span>Open <ArrowRight aria-hidden="true" /></span>
+              </Link>
+            ))}
           </div>
         </div>
         <aside className="card role-dashboard-journey" aria-label="How work moves">
           <span className="eyebrow">How work moves</span>
           <ol>
-            <li><span>01</span><strong>Control access</strong></li>
-            <li><span>02</span><strong>Set governance rules</strong></li>
-            <li><span>03</span><strong>Review exceptions</strong></li>
-            <li><span>04</span><strong>Inspect audit evidence</strong></li>
+            {journeySteps.map((step) => (
+              <li key={step.step}>
+                <span>{String(step.step).padStart(2, '0')}</span>
+                <strong>{step.title}</strong>
+              </li>
+            ))}
           </ol>
           <p><CheckCircle2 aria-hidden="true" /> Admin Control does not render marketplace intake, catalogue review, product candidate review, or requirement matching surfaces.</p>
         </aside>
-      <RoleAuditWidget />
+        <RoleAuditWidget />
       </section>
     </div>
   );
