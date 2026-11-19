@@ -50,7 +50,12 @@ const GROUP_ICONS: Record<string, ComponentType<{ size?: number; 'aria-hidden'?:
 function taxonomyFor(entry: MarketplaceDirectoryEntry): Taxonomy {
   if (entry.itemType === 'SERVICE') return { group: 'Hotel services', subcategory: 'Maintenance, compliance & specialist services', icon: ClipboardCheck };
   const area = operatingCategory(entry.category, entry.name);
-  return { group: area.group, subcategory: area.subcategory, icon: GROUP_ICONS[area.group] ?? ClipboardCheck };
+  const tax = {
+    group: area.group,
+    subcategory: area.subcategory ?? "All",
+    icon: GROUP_ICONS[area.group] ?? ClipboardCheck,
+  };
+  return tax;
 }
 
 export function MarketplaceDirectory({ entries, initialCategory }: { entries: MarketplaceDirectoryEntry[]; initialCategory?: string }) {

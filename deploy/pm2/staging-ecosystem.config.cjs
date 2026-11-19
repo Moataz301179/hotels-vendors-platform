@@ -36,6 +36,7 @@ module.exports = {
       HV_RUNTIME_ENV_FILE: process.env.HV_RUNTIME_ENV_FILE,
       HV_RELEASE_ID: process.env.HV_RELEASE_ID,
       HV_SOURCE_SHA: process.env.HV_SOURCE_SHA,
+      HV_RELEASE_SMOKE: "1",
     },
   }],
 };

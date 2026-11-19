@@ -498,6 +498,9 @@ model Supplier {
   priceFeedConsentedAt              DateTime?
   priceFeedConsentExpiresAt         DateTime?
   priceFeedSlaLevel                 String?
+  strikeCount                       Int                                @default(0)
+  strikeReason                      String?
+  attestation                       String?
 
   @@index([tenantId])
   @@index([city])
@@ -581,6 +584,10 @@ model Product {
   source                            ProductSource                      @default(FIXTURE)
   sourceProvider                    String?
   sourceKey                         String?
+  unspsc                            String?
+  gtin                              String?
+  supplierSku                       String?
+  barcode                           String?
   cartItems                         CartItem[]
   inventorySnapshots                InventorySnapshot[]
   orderItems                        OrderItem[]

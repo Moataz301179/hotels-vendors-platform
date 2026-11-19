@@ -25,8 +25,9 @@ Defined centrally in app/globals.css using OKLCH graded ramps:
 Use the semantic aliases in components and graded tokens only when a deliberate shade is needed. Avoid near-duplicate hard-coded hex values. Do not use color alone to communicate status. Keep text contrast WCAG AA or better.
 
 ## Typography
-- Display: **Archivo**, variable weight; strong, compact commercial headings.
-- Body and UI: **Source Sans 3**, variable weight; clear labels, tables and long-form reading.
+- Display: **Plus Jakarta Sans**, variable weight; strong, compact commercial headings.
+- Body and UI: **Plus Jakarta Sans**, variable weight; clear labels, tables and long-form reading.
+- Arabic: **Cairo**, paired with Plus Jakarta Sans fallback.
 - Headings use fluid clamp() scales, intentional weight contrast, and tracking no tighter than -0.04em.
 - Marketing/body copy: 14–16px desktop, at least 14px on mobile. Dense metadata may be smaller only when it remains secondary and legible.
 - Keep paragraphs to a comfortable measure (about 65–75 characters); never shrink essential workflow text to fit a composition.

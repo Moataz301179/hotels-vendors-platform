@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>HotelsVendors Dashboards Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap">
+  <style>
+    :root{
+      --paper-0:#ffffff; --paper-50:#f7f7f0; --paper-100:#f1f0e8; --paper-200:#e6e7de;
+      --ink:#1a222b; --muted:#5f6b73; --line:#d7dbd9; --line-soft:#e4e6df;
+      --ice-100:#e3eef7; --ice-300:#9dc3e6;
+      --cobalt-600:#5B92FE; --cobalt-700:#3f78e0;
+      --green-600:#2f7d4f; --red-600:#b0432f;
+      --charcoal:#303234;
+      --font-body:'Source Sans 3','SF Pro Text',system-ui,sans-serif;
+      --font-display:'Archivo','SF Pro Display',system-ui,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body),sans-serif;font-size:16px;line-height:1.5;padding:24px}
+    h1,h2,h3{font-family:var(--font-display);color:var(--ink);margin:0 0 16px}
+    p{margin:0}
+    a{color:var(--blue-strong);text-decoration:none}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* ===== TABS ===== */
+.tablist{display:flex;gap:4px;margin-bottom:16px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tablist button{flex:1;padding:12px 8px;font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:none;cursor:pointer;transition:color .18s,border-color .18s}
+.tablist button:hover{color:var(--ink)}
+.tablist button.active{color:var(--ink);border-bottom:2px solid var(--blue-strong)}
+
+/* ===== TAB CONTENT ===== */
+.tabcontent{display:none;padding:24px;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px}
+.tabcontent.active{display:block}
+
+/* ===== DASHBOARD TAB ===== */
+.dashboard .ops-band{background:var(--surface-raised);border:1px solid var(--line);border-radius:8px;padding:24px;margin:0 0 24px}
+.ops-band-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}
+.ops-band-head h2{font-size:clamp(1.2rem,2vw,1.5rem);font-weight:700;margin:0}
+.ops-disclaimer{font-size:12px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ops-band h2{font-family:var(--font-display);font-weight:700;color:var(--ink);margin:0 0 8px}
+.ops-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0 0 20px}
+.ops-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px}
+.ops-card h3{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--ink);margin:0 0 8px}
+.ops-card p{color:var(--muted);font-size:0.875rem;margin:0}
+.urgent-list{margin:0;padding:0;list-style:none}
+.urgent-list li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:8px 0;display:flex;align-items:center;gap:8px}
+.urgent-list .dot{width:8px;height:8px;border-radius:50%;background:var(--red-600);flex:none}
+
+/* ===== ORDERS TAB ===== */
+.orders .workspace-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.workspace-form label{display:grid;gap:7px;font-size:14px;color:var(--ink)}
+.workspace-form input,.workspace-form select{min-height:44px;padding:11px 12px;border:1px solid var(--line);background:var(--surface-raised);color:var(--ink)}
+.workspace-form input:focus,.workspace-form select:focus{outline:2px solid var(--cobalt-600);outline-offset:1px;border-color:#9dc3e6}
+.order-table .table thead th,.order-table .table tbody td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.55;vertical-align:top}
+.order-table .table thead th{background:var(--paper-0);color:#59666f;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+
+/* ===== MARKETING HOMEPAGE TAB ===== */
+.marketing .hero{background:var(--paper-100);color:var(--ink);padding:64px 0}
+.hero .shell{max-width:1320px;margin-inline:auto;padding:0 24px}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,2.8rem);font-weight:700;letter-spacing:-0.04em;line-height:1.02;margin:0 0 24px}
+.hero p{color:var(--muted);font-size:1rem;line-height:1.8;margin:0 0 32px}
+.hero .actions{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:8px;background:var(--cobalt-600);color:#0d1a2a;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer}
+.hero .secondary{background:transparent;color:var(--ink);border:1px solid var(--line);cursor:pointer}
+
+/* ===== HOVIN TAB ===== */
+.hovin .brand-hero{background:#f7f8f9;color:var(--ink);padding:48px 0}
+.hovin-brand-wordmark{width:min(100%,220px);height:auto;object-fit:contain;background:#fff;border-radius:8px;margin:0 0 20px}
+.hovin-brand-copy{display:grid;gap:14px;margin:0 0 24px}
+.hovin-brand-cta{display:flex;gap:8px;flex-wrap:wrap}
+.hovin-store-badge{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:#111827;color:#fff;text-decoration:none;font-size:12px;font-weight:700;text-transform:uppercase}
+
+/* ===== NOT BUILT TAB ===== */
+.not-built{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:48px 24px;text-align:center}
+.not-built h2{color:var(--muted);font-size:2rem;margin:0 0 16px}
+.not-built p{color:var(--muted);font-size:1rem;margin:0}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:720px){
+  .tablist button{padding:8px;font-size:12px}
+  .tabcontent{padding:16px}
+}
+  </style>
+</head>
+<body>
+
+<header style="background:var(--chrome);color:var(--chrome-text);padding:14px 0;margin:0 -24px 24px">
+  <div style="max-width:1320px;margin-inline:auto;padding:0 24px;display:flex;align-items:center;gap:16px">
+    <div style="font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:-0.02em">HotelsVendors Dashboards</div>
+    <nav style="display:flex;gap:12px"><a style="color:var(--chrome-text)" href="#dashboard">Dashboard</a><a style="color:var(--chrome-text)" href="#orders">Orders</a><a style="color:var(--chrome-text)" href="#marketing">Marketing</a><a style="color:var(--chrome-text)" href="#hovin">HOVIN</a></nav>
+  </div>
+</header>
+
+<div class="tablist">
+  <button class="active" data-tab="dashboard">Dashboard</button>
+  <button data-tab="orders">Orders</button>
+  <button data-tab="marketing">Marketing</button>
+  <button data-tab="hovin">HOVIN</button>
+</div>
+
+<div id="dashboard" class="tabcontent active">
+  <h2>Dashboard — Operations Console</h2>
+  <div class="ops-band">
+    <div class="ops-band-head">
+      <div>
+        <span class="eyebrow">Today's operating picture</span>
+        <h2>Where the hotel's work stands</h2>
+      </div>
+      <a href="#" class="ops-band-link">All records <svg width="14" height="14" aria-hidden="true"><polygon points="8,1 15,8 8,15"/></svg></a>
+    </div>
+    <div class="ops-disclaimer">Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.</div>
+    <div class="ops-info-grid">
+      <div class="ops-card"><span>Recorded spend · this month</span><strong>Not recorded</strong></div>
+      <div class="ops-card"><span>ETA invoice state</span><strong>No invoices on record</strong></div>
+      <div class="ops-card"><span>Requested credit line</span><strong>Not recorded</strong></div>
+      <div class="ops-card"><span>Procurement signals</span><strong>None yet</strong></div>
+    </div>
+    <p class="ops-band-empty">Your operating rail is clear. Approvals, deliveries and disputes appear here only as recorded events—nothing is estimated or invented.</p>
+    <div class="ops-band-empty-actions"><a href="#" class="btn btn-ghost">Frame a requirement</Link><a href="#" class="btn btn-ghost">Plan recurring demand</Link></div>
+  </div>
+
+  <h3>Hotel Operations Band</h3>
+  <div class="ops-stage-rail">
+    <div><strong>3</strong><span>Awaiting approval</span></div>
+    <div><strong>2</strong><span>In motion</span></div>
+    <div><strong>1</strong><span>Received · 30 days</span></div>
+    <div><strong>0</strong><span>Disputes</span></div>
+  </div>
+
+  <div class="ops-info-grid">
+    <div class="ops-card"><span>Recorded spend · this month</span><strong>450,000 EGP</strong></div>
+    <div class="ops-card"><span>ETA invoice state</span><strong>1 need resolution</strong></div>
+    <div class="ops-card"><span>Requested credit line</span><strong>1.2M / 2.5M EGP</strong></div>
+    <div class="ops-card"><span>Procurement signals</span><strong>1 worth review</strong></div>
+  </div>
+
+  {hasActivity?<>
+    <ul class="action-queue-list ops-urgent">
+      {ops.urgent.map(item=><li key={item.title}><Link href={item.href} className="action-queue-item is-urgent"><svg width="14" height="14" aria-hidden="true" style={{transform:'rotate(90deg)'}}/><span className="action-queue-text"><strong>{item.title}</strong><small>{item.detail}</small></svg></Link></li>)}</ul>
+  }:null}
+  <p className="ops-disclaimer">Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.</p>}
+</div>
+
+<div id="orders" class="tabcontent">
+  <h2>Orders — Purchase Records</h2>
+  <div class="workspace-form">
+    <label>Category <select><option>F&B</option><option>Housekeeping</option><option>Guest Rooms</option><option>Engineering</option></select></label>
+    <label>Status <select><option>PENDING_APPROVAL</option><option>APPROVED</option><option>IN_TRANSIT</option></select></label>
+    <label>Hotel <select><option>Hotel A</option><option>Hotel B</option><option>Hotel C</option></select></label>
+  </div>
+
+  <div class="order-table">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Hotel</th>
+          <th>Supplier</th>
+          <th>Status</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PO-1042</td>
+          <td>Hotel A</td>
+          <td>Supplier X</td>
+          <td>PENDING_APPROVAL</td>
+          <td>3,500 EGP</td>
+          <td><button class="btn btn-ghost">View</button></td>
+        </tr>
+        <tr>
+          <td>PO-1043</td>
+          <td>Hotel B</td>
+          <td>Supplier Y</td>
+          <td>APPROVED</td>
+          <td>2,800 EGP</td>
+          <td><button class="btn btn-ghost">View</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="marketing" class="tabcontent">
+  <h2>Marketing — Homepage</h2>
+  <section class="hero">
+    <div class="shell">
+      <div>
+        <p class="eyebrow">Egypt · Hospitality Procurement Software</p>
+        <h1>We are the full operating network for hotel procurement.</h1>
+        <p>Source, approve, deliver and prove what arrived — on one sealed commercial trail your teams can trust. One PO, one delivery, one invoice.</p>
+        <div class="actions">
+          <button class="btn btn-primary">See how it works</button>
+          <button class="btn secondary">Register your hotel</button>
+        </div>
+      </div>
+      <aside class="folio">
+        <p class="eyebrow">Signal Folio</p>
+        <div class="folio-step"><span class="folio-node">1</span><div><strong>Source activity</strong><small>Requirement raised.</small></div></div>
+        <div class="folio-step"><span class="folio-node">2</span><div><strong>Connected context</strong><small>Supplier terms resolved.</small></div></div>
+        <div class="folio-step"><span class="folio-node">3</span><div><strong>Potential finding</strong><small>Price vs inflation.</small></div></div>
+        <div class="folio-step"><span class="folio-node">4</span><div><strong>Human action</strong><small>Approve, change, or reject.</small></div></div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<div id="hovin" class="tabcontent">
+  <h2>HOVIN Mobile App — Receiving</h2>
+  <div class="brand-hero">
+    <div class="hovin-brand-wordmark"></div>
+    <div class="hovin-brand-copy">
+      <div style="font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#3a4a52">Hotel Procurement</div>
+      <div style="font-size:24px;font-weight:650;letter-spacing:.04em;margin:0 0 8px">HotelsVendors</div>
+    </div>
+    <a href="#" class="hovin-store-badge" style="background:#111827;color:#fff">View on App Store</a>
+    <a href="#" class="hovin-store-badge" style="background:#111827;color:#fff">View on Play Store</a>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 24px">
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#3a4a52">Departure</div>
+      <div style="font-size:2rem;font-weight:800;color:var(--ink)">Warehouse</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#3a4a52">Arrival</div>
+      <div style="font-size:2rem;font-weight:800;color:var(--ink)">Hotel</div>
+    </div>
+  </div>
+  <p style="color:var(--muted);font-size:13px;line-height:1.7">Receive delivery → Scan items → Leave commercial decision. No prices shown. No supplier identity exposed.</p>
+</div>
+
+<div id="cashflow" class="tabcontent not-built">
+  <h2>Cashflow — NOT BUILT</h2>
+  <div class="not-built">
+    <h2>⚠️ NOT BUILT</h2>
+    <p>Cashflow screen not yet implemented. Dashboard shows spend via ops band but no dedicated cashflow visualization.</p>
+  </div>
+</div>
+
+<div id="invoices" class="tabcontent not-built">
+  <h2>Invoices — NOT BUILT</h2>
+  <div class="not-built">
+    <h2>⚠️ NOT BUILT</h2>
+    <p>Invoice module exists at /app/api/v2/invoices/route.ts and /app/(app)/eta-compliance/page.tsx but no dedicated buyer-facing invoice screen is built.</p>
+  </div>
+</div>
+
+<div id="po-journey-ui" class="tabcontent not-built">
+  <h2>PO Journey UI — NOT BUILT</h2>
+  <div class="not-built">
+    <h2>⚠️ NOT BUILT</h2>
+    <p>PO Journey backend orchestrator (lib/agents/po-journey-orchestrator.ts) and API route (app/api/v2/po-journey/[correlationId]/route.ts) exist but no front-end wizard UI built.</p>
+  </div>
+</div>
+
+<div id="gps-temp" class="tabcontent not-built">
+  <h2>GPS + Temp / Cold Run — NOT BUILT</h2>
+  <div class="not-built">
+    <h2>⚠️ NOT BUILT</h2>
+    <p>Cold Run GPS/temperature checking not yet built. GPS Map + temp log fields exist in TripStop model but no UI.</p>
+  </div>
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tablist button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tablist button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tabcontent').forEach(c => c.classList.remove('active'));
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Initialize first tab active
+  document.querySelector('.tablist button').classList.add('active');
+  document.querySelector('.tabcontent').classList.add('active');
+</script>
+</body>
+</html>

@@ -4,7 +4,10 @@ import { getActor } from "@/lib/v2-auth";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 
-export async function POST(req: Request) {
+type RouteContext = { params: Promise<{ connectorId: string }> };
+
+export async function POST(_req: Request, { params }: RouteContext) {
+  const { connectorId } = await params;
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   if (actor.platformRole !== "HOTEL" && actor.platformRole !== "ADMIN") {
@@ -15,10 +18,6 @@ export async function POST(req: Request) {
   } catch (error) {
     if (error instanceof PermissionDeniedError) return NextResponse.json({ error: "INTEGRATION_MANAGE_PERMISSION_REQUIRED" }, { status: 403 });
     throw error;
-  }
-  const { connectorId } = await req.json().catch(() => null);
-  if (!connectorId || typeof connectorId !== "string") {
-    return NextResponse.json({ error: "connectorId required" }, { status: 400 });
   }
   const connector = await prisma.hotelConnector.findFirst({
     where: { id: connectorId, tenantId: actor.tenantId, deletedAt: null },
