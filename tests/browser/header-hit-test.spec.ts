@@ -29,9 +29,8 @@ test.describe("header & nav hit-test — no control blocked", () => {
           // box and are skipped — visible controls must not be obscured.
           await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
           const hit = await page.evaluate(
-            (x, y) => document.elementFromPoint(x, y),
-            box.x + box.width / 2,
-            box.y + box.height / 2
+            ({ x, y }) => document.elementFromPoint(x, y),
+            { x: box.x + box.width / 2, y: box.y + box.height / 2 }
           );
           expect(hit).toBeTruthy();
         }
