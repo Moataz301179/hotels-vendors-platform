@@ -16,7 +16,7 @@ const transitionSchema = z.object({
   phase: z.string().min(1).max(60),
   fromStatus: z.string().max(60).optional(),
   toStatus: z.string().max(60).optional(),
-  payload: z.record(z.unknown()).optional(),
+  payload: z.record(z.string(), z.unknown()).optional(),
   slaHours: z.number().int().positive().max(24 * 30).optional(),
 });
 

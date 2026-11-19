@@ -16,6 +16,7 @@
  */
 
 import { createHash } from "node:crypto";
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 
@@ -138,14 +139,14 @@ export class POJourneyOrchestrator {
     const eventData = {
       orderId: context.orderId,
       tenantId: context.tenantId,
-      hotelId: context.hotelId,
-      supplierId: context.supplierId,
-      carrierProfileId: context.carrierProfileId,
-      factoringCompanyId: context.factoringCompanyId,
+      hotelId: context.hotelId ?? null,
+      supplierId: context.supplierId ?? null,
+      carrierProfileId: context.carrierProfileId ?? null,
+      factoringCompanyId: context.factoringCompanyId ?? null,
       pillar,
       phase,
       actorRole: context.actorRole,
-      actorId: context.actorId,
+      actorId: context.actorId ?? null,
       fromStatus: fromStatus ?? null,
       toStatus: toStatus ?? null,
       payload,
@@ -162,6 +163,7 @@ export class POJourneyOrchestrator {
       data: {
         ...eventData,
         evidenceHash,
+        payload: eventData.payload as unknown as Prisma.InputJsonValue,
       },
     });
 
@@ -377,13 +379,13 @@ export class POJourneyOrchestrator {
     return signals;
   }
 
-  private async emitRoleSignal(event: POJourneyEvent): Promise<void> {
+  private async emitRoleSignal(event: { id: string; tenantId: string; pillar: string; phase: string; correlationId: string; actorRole: string }): Promise<void> {
     await appendAuditEntry({
       entityName: "PO_JOURNEY",
       entityId: event.id,
       actionType: "CREATED",
       tenantId: event.tenantId,
-      actorId: event.actorId,
+      actorId: null,
       actorRole: event.actorRole,
       changes: {
         pillar: event.pillar,

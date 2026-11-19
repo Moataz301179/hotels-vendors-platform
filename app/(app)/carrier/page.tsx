@@ -1,3 +1,7 @@
 import { requireActorRole } from "@/lib/v2-auth";
-import {CarrierConsole} from '@/components/v2/carrier-console';
-export default async function Carrier(){await requireActorRole(['SHIPPING', 'ADMIN']);return <><header className="workspace-page-header"><div className="workspace-page-header-copy"><div className="eyebrow">Carrier workspace</div><h1>Authorized handoffs, not an open dispatch board.</h1><p className="workspace-page-lead muted">Respond to a hotel assignment, create a shipment record only after acceptance, then preserve pickup and delivery evidence against that controlled handoff.</p></div></header><CarrierConsole/></>}
+import { CarrierPageClient } from "@/components/v2/carrier-page-client";
+
+export default async function CarrierPage() {
+  await requireActorRole(['SHIPPING', 'ADMIN']);
+  return <CarrierPageClient />;
+}
