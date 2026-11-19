@@ -76,7 +76,7 @@ export function RegulatoryConnectionNotice({ compact = false }: RegulatoryConnec
           </div>
         </div>
       </div>
-      <p className="flex items-start gap-2" style={{ margin: "18px 0 0", fontSize: 12, color: "#566978", lineHeight: 1.55 }}>
+      <p className="flex items-start gap-2" style={{ margin: "18px 0 0", fontSize: 12, color: "#5f6b73", lineHeight: 1.55 }}>
         <ShieldCheck size={15} aria-hidden="true" style={{ marginTop: 2, flex: "0 0 auto", color: "#315d8a" }} />
         {text.boundary}
       </p>

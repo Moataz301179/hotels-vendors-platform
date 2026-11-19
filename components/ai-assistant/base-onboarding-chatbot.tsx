@@ -149,7 +149,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
         <div
           className="fixed bottom-6 right-6 z-50 w-[400px] max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-4rem)] rounded-2xl flex flex-col overflow-hidden transition-all duration-300"
           style={{
-            backgroundColor: "#0f0f0f",
+            backgroundColor: "#141516",
             border: "1px solid rgba(255,255,255,0.08)",
             boxShadow: "0 25px 60px rgba(0,0,0,0.5)",
             fontFamily: "var(--font-body), 'Plus Jakarta Sans', sans-serif",
@@ -171,7 +171,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
               </div>
               <div>
                 <p className="text-sm font-bold text-white">{config.title}</p>
-                <p className="text-[10px] text-[#EEF1F5]/70 flex items-center gap-1">
+                <p className="text-[10px] text-[#e3eef7]/70 flex items-center gap-1">
                   <span
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ backgroundColor: `var(${accentVar})` }}
@@ -182,8 +182,8 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="p-1.5 rounded-lg border border-transparent hover:bg-[#32C81C]/10 hover:border-[#32C81C] text-[#F3F5F7] transition-colors"
-              style={{ color: "#F3F5F7", borderColor: "#32C81C" }}
+              className="p-1.5 rounded-lg border border-transparent hover:bg-[#2f7d4f]/10 hover:border-[#2f7d4f] text-[#ffffff] transition-colors"
+              style={{ color: "#ffffff", borderColor: "#2f7d4f" }}
               aria-label="Close AI Assistant"
             >
               <X size={16} />
@@ -239,7 +239,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
           <div className="px-4 pb-3 pt-2 shrink-0">
             <div
               className="flex items-center gap-2 rounded-xl px-3 py-2"
-              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid #36C438" }}
+              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid #2f7d4f" }}
             >
               <input
                 type="text"
@@ -248,19 +248,19 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
                 onKeyDown={(e) => e.key === "Enter" && handleSend()}
                 placeholder="Ask the AI Assistant..."
                 disabled={loading}
-                className="flex-1 bg-transparent text-[13px] text-[#EEF1F5] placeholder:text-[#EEF1F5]/45 focus:outline-none"
+                className="flex-1 bg-transparent text-[13px] text-[#e3eef7] placeholder:text-[#e3eef7]/45 focus:outline-none"
               />
               <button
                 onClick={() => handleSend()}
                 disabled={loading || !input.trim()}
                 className="p-1.5 rounded-lg border transition-colors disabled:opacity-30"
-                style={{ backgroundColor: input.trim() ? "#3CD2D8" : "transparent", borderColor: "#BBCC14", color: "#3CD2D8" }}
+                style={{ backgroundColor: input.trim() ? "#5b92fe" : "transparent", borderColor: "#3f78e0", color: "#5b92fe" }}
                 aria-label="Send message"
               >
-                <Send size={14} color={input.trim() ? "#1A222B" : "#3CD2D8"} />
+                <Send size={14} color={input.trim() ? "#1A222B" : "#5b92fe"} />
               </button>
             </div>
-            <p className="text-[9px] text-[#EEF1F5]/80 text-center mt-2 pb-0.5">
+            <p className="text-[9px] text-[#e3eef7]/80 text-center mt-2 pb-0.5">
               Public guidance never accesses organization records.
             </p>
           </div>

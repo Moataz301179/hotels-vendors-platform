@@ -49,6 +49,9 @@ model Tenant {
   disputes                          Dispute[]
   documents                         Document[]
   documentProcessings               DocumentProcessing[]
+  consentSignoffs                   ConsentSignoff[]                @relation("TenantToConsentSignoff")
+  termsAndConditions                TermsAndConditions[]            @relation("TenantToTerms")
+  disclosures                       Disclosure[]                    @relation("TenantToDisclosure")
   etaCredential                     EtaCredential?
   etaDeadLetterJobs                 EtaDeadLetterJob[]
   factoringCompanies                FactoringCompany[]
@@ -217,6 +220,9 @@ model Hotel {
   eInvoiceImports                   HotelEInvoiceImport[]
   connectedSupplierPriceComparisons ConnectedSupplierPriceComparison[]
   connectors                        HotelConnector[]
+  disclosures                       Disclosure[]             @relation("HotelToDisclosure")
+  consentSignoffs                   ConsentSignoff[]       @relation("HotelToConsentSignoff")
+  termsAndConditions                TermsAndConditions[]   @relation("HotelToTerms")
 
   @@index([tenantId])
   @@index([city])
@@ -1026,6 +1032,7 @@ model Invoice {
   platformFeeRate       Decimal              @default(0)
   hotelAdminFeeRate     Decimal              @default(0)
   hotelAdminFeeAmount   Decimal              @default(0)
+  taxInvoiceVerified    Boolean              @default(false)  // system only approves funding on verified tax invoices
   createdAt             DateTime             @default(now())
   updatedAt             DateTime             @updatedAt
   uuid                  String?              @default(dbgenerated("gen_random_uuid()")) @db.Uuid
@@ -3303,6 +3310,13 @@ enum DocCategory {
   CONTRACT
   AUDIT_REPORT
   OTHER
+  INVENTORY_COUNT
+  GRN_PDF
+  INVOICE_SCAN
+  FUNDING_AGREEMENT
+  SCHEDULE_AGREEMENT
+  DISCLOSURE_DOC
+  CONSENT_SIGNED
 }
 
 enum PaymentMethod {
@@ -3655,6 +3669,19 @@ enum ActionType {
   SPLIT_PAYMENT
   PRICE_FEED_CONSENT_GRANTED
   PRICE_FEED_CONSENT_REVOKED
+  PO_BLOCKED
+  RECONCILED
+  CREDIT_NOTE
+  POSTED
+  OPEN
+  RESOLVED
+  APPLIED
+  SIGNED
+  REVOKED
+  CONSENT_SIGNED
+  CONSENT_WITHDRAWN
+  DISCLOSURE_SIGNED
+  DISCLOSURE_REVOKED
 }
 
 enum EntityName {
@@ -3703,6 +3730,20 @@ enum EntityName {
   OLIV_ONBOARDING
   SUPPLIER_RESEARCH_REGISTER
   PO_JOURNEY
+  // Accounting wiring
+  CHART_OF_ACCOUNT
+  JOURNAL_ENTRY
+  SCHEDULE
+  PAYMENT_ALLOCATION
+  INTEREST_ACCRUAL
+  DISPUTE_CREDIT
+  ACCOUNTING_EVENT
+  TOLERANCE_RULE
+  CREDIT_LINE
+  CONSENT_SIGNOFF
+  TERMS_AND_CONDITIONS
+  DISCLOSURE
+  DOCUMENT
 }
 
 enum NotificationChannel {
@@ -5155,3 +5196,292 @@ model NetworkCatalogItem {
   @@index([name])
   @@index([category])
 }
+
+// ──────────────────────────────────────────────────────────────────────
+// ACCOUNTING — CHART OF ACCOUNTS & JOURNAL WIRING
+// Per-tenant, per-hotel accounts. HV tracks; HV does NOT own balances.
+// ──────────────────────────────────────────────────────────────────────
+
+enum CoaAccountType {
+  INVENTORY
+  GR_IR_CLEARING
+  AP_SUPPLIER
+  AP_FUNDER
+  AR_FUNDER
+  AP_HV_FEE
+  AR_HV_FEE
+  CASH_SUPPLIER
+  CASH_FUNDER
+  CREDIT_LINE
+  ACCRUED_INTEREST
+  @@map("CoaAccountType")
+}
+
+enum JournalLineSide {
+  DEBIT
+  CREDIT
+  @@map("JournalLineSide")
+}
+
+model ChartOfAccount {
+  id              String        @id @default(cuid())
+  tenantId        String
+  hotelId         String?
+  code            String
+  name            String
+  accountType    CoaAccountType
+  parentCode      String?
+  balance         Decimal?      @db.Decimal(14, 2)
+  currency        String        @default("EGP")
+  status          String        @default("ACTIVE")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  uuid            String?       @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt       DateTime?
+
+  lines           JournalLine[]
+
+  @@unique([tenantId, hotelId, code])
+  @@index([tenantId, hotelId])
+  @@index([tenantId, accountType])
+}
+
+model JournalLine {
+  id            String           @id @default(cuid())
+  tenantId      String
+  entryId       String
+  accountId     String
+  side          JournalLineSide
+  amount        Decimal          @db.Decimal(14, 2)
+  narration     String?
+  poId          String?
+  grnId         String?
+  invoiceId     String?
+  fundingId     String?
+  scheduleId    String?
+  paymentId     String?
+  disputeId     String?
+  creditNoteId  String?
+  version       Int              @default(1)
+  createdAt     DateTime         @default(now())
+
+  chartOfAccount ChartOfAccount @relation(fields: [accountId], references: [id])
+
+  @@index([tenantId, entryId])
+  @@index([accountId])
+}
+
+model ToleranceRule {
+  id              String   @id @default(cuid())
+  tenantId        String
+  category        String
+  weightTolBps    Int      @default(200)
+  countTolBps     Int      @default(0)
+  priceTolBps     Int      @default(0)
+  minExpiryDays   Int?
+  status          String   @default("ACTIVE")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([tenantId, category])
+  @@index([tenantId, status])
+}
+
+model CreditLine {
+  id            String   @id @default(cuid())
+  tenantId      String
+  hotelId       String
+  limit         Decimal   @db.Decimal(14, 2)
+  used          Decimal   @db.Decimal(14, 2) @default(0)
+  status        String    @default("ACTIVE")
+  validFrom     DateTime
+  validTo       DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  deletedAt     DateTime?
+
+  @@index([tenantId, hotelId])
+  @@index([hotelId])
+}
+
+model Schedule {
+  id            String    @id @default(cuid())
+  tenantId      String
+  hotelId       String
+  invoiceId     String
+  fundingId     String
+  scheduleType  String
+  dueDate       DateTime
+  amount        Decimal    @db.Decimal(14, 2)
+  interestRate  Decimal    @db.Decimal(5, 4) @default(0)
+  paidAmount    Decimal    @db.Decimal(14, 2) @default(0)
+  status        String     @default("ACTIVE")
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  deletedAt     DateTime?
+
+  @@index([tenantId, status, dueDate])
+  @@index([hotelId, dueDate])
+  @@index([invoiceId])
+  @@index([fundingId])
+}
+
+model PaymentAllocation {
+  id               String   @id @default(cuid())
+  paymentId        String
+  scheduleId       String
+  allocationType   String
+  amount           Decimal   @db.Decimal(14, 2)
+  allocatedAt      DateTime  @default(now())
+
+  @@index([paymentId])
+  @@index([scheduleId])
+}
+
+model InterestAccrual {
+  id            String   @id @default(cuid())
+  tenantId      String
+  hotelId       String
+  scheduleId    String
+  periodMonths  Int
+  rateBps       Decimal   @db.Decimal(5, 4)
+  amount        Decimal    @db.Decimal(14, 2)
+  accruedAt     DateTime
+  postedAt      DateTime?
+  status        String    @default("ACCRUED")
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([tenantId, status])
+  @@index([scheduleId])
+}
+
+model DisputeCredit {
+  id            String   @id @default(cuid())
+  tenantId      String
+  invoiceId     String
+  disputeId     String
+  amount        Decimal    @db.Decimal(14, 2)
+  reason        String
+  status        String    @default("OPEN")
+  resolvedAt    DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([tenantId, status])
+  @@index([invoiceId])
+}
+
+model AccountingEvent {
+  id              String    @id @default(cuid())
+  eventType       String
+  tenantId        String
+  entityId        String
+  entityType      String
+  actorId         String
+  actorRole       String
+  amount          Decimal    @db.Decimal(14, 2)
+  metadata        Json?
+  linkId          String?
+  timestamp       DateTime   @default(now())
+  sourceId        String?
+
+  @@index([tenantId, eventType])
+  @@index([entityType, entityId])
+  @@index([timestamp])
+}
+
+model InterestAccrualRule {
+  id            String    @id @default(cuid())
+  tenantId      String
+  hotelId       String?
+  ruleType      String
+  rateBps       Decimal   @db.Decimal(5, 4)
+  accrualMonths Int
+  status        String    @default("ACTIVE")
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@unique([tenantId, ruleType, effectiveFrom])
+  @@index([tenantId, status])
+}
+
+model TermsAndConditions {
+  id               String   @id @default(cuid())
+  tenantId         String
+  hotelId          String?
+  version          String
+  title            String
+  titleAr          String?
+  content          String
+  contentAr        String?
+  htmlContent      String?
+  htmlContentAr    String?
+  effectiveFrom    DateTime
+  effectiveTo      DateTime?
+  status           String   @default("ACTIVE")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  uuid             String?  @unique(map: "TermsAndConditions_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt        DateTime?
+
+  hotel            Hotel?   @relation("HotelToTerms", fields: [hotelId], references: [id])
+  tenant           Tenant   @relation("TenantToTerms", fields: [tenantId], references: [id], onDelete: Cascade)
+  consentSignoffs  ConsentSignoff[]                @relation("TermsToConsent")
+
+  @@unique([tenantId, hotelId, version])
+  @@index([tenantId, hotelId, status])
+}
+
+model Disclosure {
+  id                String   @id @default(cuid())
+  tenantId          String
+  hotelId           String?
+  type              String   // REVERSE_FACTORING, CREDIT_LINE, INTEREST_ACCRUAL, HV_FEE, CREDIT_LINE_EXTENSION
+  title             String
+  titleAr           String?
+  content           String
+  contentAr         String?
+  isSigned          Boolean  @default(false)
+  signedBy          String?
+  signedAt          DateTime?
+  relatedEntityType String?   // PO, GRN, INVOICE, FUNDING_REQUEST, SCHEDULE, PAYMENT
+  relatedEntityId   String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  uuid              String?  @unique(map: "Disclosure_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt         DateTime?
+
+  hotel             Hotel?   @relation("HotelToDisclosure", fields: [hotelId], references: [id])
+  tenant            Tenant   @relation("TenantToDisclosure", fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, type])
+  @@index([tenantId, isSigned])
+}
+
+model ConsentSignoff {
+  id                     String   @id @default(cuid())
+  tenantId               String
+  hotelId                String?
+  termsAndConditionsId   String
+  signedBy               String
+  signedAt               DateTime
+  scope                  String   // FUNDING, SCHEDULE, CREDIT_LINE, DISCLOSURE, ALL
+  status                 String   @default("PENDING") // PENDING, SIGNED, WITHDRAWN
+  ipAddress              String?
+  userAgent              String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+  uuid                   String?  @unique(map: "ConsentSignoff_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt              DateTime?
+
+  termsAndConditions     TermsAndConditions @relation("TermsToConsent", fields: [termsAndConditionsId], references: [id])
+  hotel                  Hotel?   @relation("HotelToConsentSignoff", fields: [hotelId], references: [id])
+  tenant                 Tenant   @relation("TenantToConsentSignoff", fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, signedBy, termsAndConditionsId])
+  @@index([tenantId, status])
+}
+

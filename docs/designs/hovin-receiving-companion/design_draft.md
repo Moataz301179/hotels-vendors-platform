@@ -178,8 +178,8 @@ The visual direction is the repository `DESIGN.md`, implemented for native in
 - **Rhythm:** 4px base spacing scale.
 - **Type:** system family; display titles at weight 700 with negative tracking,
   eyebrows at weight 800 with positive tracking and uppercase. The repository
-  DESIGN.md specifies Archivo and Source Sans 3; the app does not ship those
-  font files yet.
+  DESIGN.md specifies Plus Jakarta Sans (design lock); the app ships it via
+  @fontsource/plus-jakarta-sans.
 - **States:** every tap target has a pressed opacity, a 44px minimum height, and
   hit slop. Disabled actions expose `accessibilityState.disabled`.
 

@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "version": "1.0",
+    "decision": "Option A — Professional Human Translation + Glossary. No AI-only translation.",
+    "date": "2026-11-19",
+    "rule": "Use only these terms. Do not invent synonyms. If a term is not here, stop and ask human, do not translate.",
+    "font": "Plus Jakarta Sans"
+  },
+  "glossary": {
+    "PO": { "en": "PO", "ar": "أمر شراء" },
+    "RFQ": { "en": "RFQ", "ar": "طلب عرض سعر" },
+    "GRN": { "en": "GRN", "ar": "إشعار استلام البضاعة" },
+    "Invoice": { "en": "Invoice", "ar": "فاتورة" },
+    "Funding": { "en": "Funding", "ar": "تمويل" },
+    "Credit Line": { "en": "Credit Line", "ar": "خط الائتمان" },
+    "Temp HOLD": { "en": "Temp HOLD", "ar": "تعليق بسبب الحرارة" },
+    "REJECT": { "en": "REJECT", "ar": "مرفوض" },
+    "HOLD": { "en": "HOLD", "ar": "معلق" },
+    "Zero Defect": { "en": "Zero Defect", "ar": "بدون عيوب" },
+    "Buffer": { "en": "Buffer", "ar": "احتياطي" },
+    "Supplier": { "en": "Supplier", "ar": "مورد" },
+    "Carrier": { "en": "Carrier", "ar": "شركة شحن" },
+    "Funder": { "en": "Funder", "ar": "جهة التمويل" },
+    "Hotel": { "en": "Hotel", "ar": "فندق" },
+    "Marketplace": { "en": "Marketplace", "ar": "السوق" },
+    "Weekly Price Map": { "en": "Weekly Price Map", "ar": "خريطة الأسعار الأسبوعية" },
+    "Onboarding": { "en": "Onboarding", "ar": "التسجيل" },
+    "Support": { "en": "Support", "ar": "الدعم" },
+    "Alert": { "en": "Alert", "ar": "تنبيه" },
+    "Violation": { "en": "Violation", "ar": "مخالفة" },
+    "Appeal": { "en": "Appeal", "ar": "اعتراض" }
+  },
+  "never_translate": [
+    "HotelsVendors",
+    "HOVIN",
+    "HV",
+    "Brand names",
+    "Company legal names",
+    "SKU",
+    "Barcode",
+    "GTIN",
+    "UNSPSC",
+    "UUID",
+    "PO / RFQ / Invoice numbers",
+    "ETA UUID",
+    "Person names as in ID",
+    "kg",
+    "°C"
+  ],
+  "rules": {
+    "numbers": "Use Western digits 0-9 in both languages for PO, temp, weight, price. Do NOT use Arabic-Indic digits.",
+    "mixed_content": "Every English / number token in Arabic sentence must be wrapped in <span dir='ltr'>.",
+    "legal": "T&Cs, Violations, ETA, Funding, Temp alerts, Onboarding consent = Human translation only, never AI-only.",
+    "product": "Product has name_en + name_ar. Never overwrite name_en. Search works in both languages."
+  }
+}

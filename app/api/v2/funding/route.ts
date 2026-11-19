@@ -78,6 +78,7 @@ export async function POST(req: Request) {
         etaStatus: "ACCEPTED",
         etaUuid: { not: null },
         digitalSignature: { not: null },
+        taxInvoiceVerified: true, // only verified tax invoices may be funded
         deletedAt: null,
         order: { status: "DELIVERED", paymentGuaranteed: true, goodsReceiptNotes: { some: { status: { in: ["ACCEPTED", "PARTIALLY_ACCEPTED"] }, deletedAt: null } } },
       },
@@ -211,6 +212,11 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "EXTERNAL_PROVIDER_REFERENCE_REQUIRED" }, { status: 400 });
   }
 
+  // Funder sets their own rates (not HV deciding) — allowed on UNDER_REVIEW or APPROVED
+  const funderDiscountRate = typeof body.discountRate === "number" && body.discountRate >= 0 && body.discountRate <= 1 ? body.discountRate : null;
+  const funderAdvanceRate = typeof body.advanceRate === "number" && body.advanceRate >= 0 && body.advanceRate <= 1 ? body.advanceRate : null;
+  const funderMembershipDiscount = typeof body.membershipDiscount === "number" && body.membershipDiscount >= 0 && body.membershipDiscount <= 1 ? body.membershipDiscount : null;
+
   const now = new Date();
   const providerEvidence = {
     ...recordedEvidence,
@@ -228,6 +234,9 @@ export async function PATCH(req: Request) {
         partnerResponse: JSON.stringify(providerEvidence),
         ...(body.status === "DISBURSED" ? { disbursedAt: now } : {}),
         ...(body.status === "SETTLED" ? { settledAt: now } : {}),
+        ...(funderDiscountRate !== null ? { discountRate: funderDiscountRate } : {}),
+        ...(funderAdvanceRate !== null ? { advanceRate: funderAdvanceRate } : {}),
+        ...(funderMembershipDiscount !== null ? { membershipDiscount: funderMembershipDiscount } : {}),
       },
     });
     if (updated.count !== 1) return false;
@@ -238,7 +247,7 @@ export async function PATCH(req: Request) {
       tenantId: request.tenantId,
       actorId: actor.id,
       actorRole: actor.platformRole,
-      changes: { from: request.status, to: body.status, externalReference: providerEvidence.externalReference ?? null },
+      changes: { from: request.status, to: body.status, externalReference: providerEvidence.externalReference ?? null, funderDiscountRate, funderAdvanceRate, funderMembershipDiscount },
     }, tx);
     return true;
   });

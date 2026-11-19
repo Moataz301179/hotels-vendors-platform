@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPinned, PackageCheck, ScanLine, ShieldCheck, Truck } from "lucide-react";
 import { EGYPT_PROVIDERS } from "@/lib/logistics/providers";
@@ -42,22 +43,27 @@ export default function CarrierSolutionPage() {
   return (
     <main className="hv-public-page">
       <section className="hv-public-hero">
-        <div className="shell">
-          <div className="eyebrow">Logistics</div>
-          <h1>Delivery that stays on the same purchase record.</h1>
-          <p>
-            HotelsVendors gives verified carriers a focused workspace for hotel-authorized movements—
-            accept the assignment, record the handoff, and share a delivery code with the receiving team.
-            Live courier booking networks are prepared in the product registry, not yet switched on.
-          </p>
-          <div className="hv-public-actions">
-            <Link className="btn btn-blue" href="/carriers/portal">
-              Open carrier portal <ArrowRight size={16} />
-            </Link>
-            <Link className="hv-public-text-link" href="/contact">
-              Partner enquiry
-            </Link>
+        <div className="shell hv-public-hero-inner hv-public-photo-layout">
+          <div>
+            <div className="eyebrow">Logistics</div>
+            <h1>Delivery that stays on the same purchase record.</h1>
+            <p>
+              HotelsVendors gives verified carriers a focused workspace for hotel-authorized movements—
+              accept the assignment, record the handoff, and share a delivery code with the receiving team.
+              Live courier booking networks are prepared in the product registry, not yet switched on.
+            </p>
+            <div className="hv-public-actions">
+              <Link className="btn btn-blue" href="/carriers/portal">
+                Open carrier portal <ArrowRight size={16} />
+              </Link>
+              <Link className="hv-public-text-link" href="/contact">
+                Partner enquiry
+              </Link>
+            </div>
           </div>
+          <figure className="hv-public-photo">
+            <Image src="/roles/carriers.svg" alt="" fill unoptimized sizes="(max-width: 900px) 100vw, 42vw" />
+          </figure>
         </div>
       </section>
 

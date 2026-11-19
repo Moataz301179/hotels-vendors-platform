@@ -98,6 +98,10 @@ const ITEM_IMAGES: ItemVisual[] = [
   // Services
   { test: /\bpest control\b/i, image: "/catalog/pest-control.jpg" },
   { test: /\b(laundry service|linen rental|waste|hvac|hood cleaning|elevator|inspection|maintenance service)\b/i, image: "/catalog/facility-service.jpg" },
+  // Safety equipment — general PPE after specific fire / first-aid matches
+  { test: /\b(hard hat|safety helmet|safety vest|hi-vis|goggles|face shield|ear defenders|safety shoes)\b/i, image: "/catalog/safety.jpg" },
+  // General ICT & AV — after specific TV / network-equipment matches
+  { test: /\b(projector|printer|scanner|cctv|security camera|digital signage|set-top box|laptop|computer|router|modem)\b/i, image: "/catalog/technology.jpg" },
 ];
 
 const FOOD_ARABIC: Record<string, string> = {

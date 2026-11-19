@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, FileCheck2, Landmark, LockKeyhole, Scale, ShieldCheck } from "lucide-react";
 import { publicPageMetadata } from "@/lib/seo";
@@ -48,22 +49,27 @@ export default function FunderSolutionPage() {
   return (
     <main className="hv-public-page">
       <section className="hv-public-hero">
-        <div className="shell">
-          <div className="eyebrow">Finance</div>
-          <h1>Independent institutions. Consented evidence.</h1>
-          <p>
-            HotelsVendors surfaces the procurement record a hotel has already authorized—so an external
-            funder can underwrite with context, not with a platform that pretends to be a bank.
-            Financing decisions, terms, and disbursement stay with the funder.
-          </p>
-          <div className="hv-public-actions">
-            <Link className="btn btn-blue" href="/funders/portal">
-              Open funder portal <ArrowRight size={16} />
-            </Link>
-            <Link className="hv-public-text-link" href="/contact">
-              Partner enquiry
-            </Link>
+        <div className="shell hv-public-hero-inner hv-public-photo-layout">
+          <div>
+            <div className="eyebrow">Finance</div>
+            <h1>Independent institutions. Consented evidence.</h1>
+            <p>
+              HotelsVendors surfaces the procurement record a hotel has already authorized—so an external
+              funder can underwrite with context, not with a platform that pretends to be a bank.
+              Financing decisions, terms, and disbursement stay with the funder.
+            </p>
+            <div className="hv-public-actions">
+              <Link className="btn btn-blue" href="/funders/portal">
+                Open funder portal <ArrowRight size={16} />
+              </Link>
+              <Link className="hv-public-text-link" href="/contact">
+                Partner enquiry
+              </Link>
+            </div>
           </div>
+          <figure className="hv-public-photo">
+            <Image src="/roles/funders.svg" alt="" fill unoptimized sizes="(max-width: 900px) 100vw, 42vw" />
+          </figure>
         </div>
       </section>
 

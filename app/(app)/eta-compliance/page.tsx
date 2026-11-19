@@ -5,11 +5,11 @@ import { EtaConnectPanel } from "@/components/v2/eta-connect-panel";
 import { RegulatoryConnectionNotice } from "@/components/v2/regulatory-connection-notice";
 
 const tone: Record<EtaComplianceStatus, string> = {
-  MISSING: "#8b5a17",
-  OVERDUE: "#a34242",
-  DUE_SOON: "#9a6a18",
-  ON_TRACK: "#236d56",
-  CLOSED: "#66737b",
+  MISSING: "#9a6a12",
+  OVERDUE: "#b0432f",
+  DUE_SOON: "#9a6a12",
+  ON_TRACK: "#2f7d4f",
+  CLOSED: "#5f6b73",
 };
 
 export default async function EtaCompliancePage() {
@@ -46,10 +46,10 @@ export default async function EtaCompliancePage() {
 
       <div className="grid4" style={{ marginTop: 28 }}>
         {([
-          ["Orders monitored", rows.length, "#315d8a"],
-          ["Needs attention", attention.length, attention.length ? "#a34242" : "#236d56"],
-          ["Missing ETA", rows.filter(row => row.compliance === "MISSING").length, "#8b5a17"],
-          ["Past ETA", rows.filter(row => row.compliance === "OVERDUE").length, "#a34242"],
+          ["Orders monitored", rows.length, "#3f78e0"],
+          ["Needs attention", attention.length, attention.length ? "#b0432f" : "#2f7d4f"],
+          ["Missing ETA", rows.filter(row => row.compliance === "MISSING").length, "#9a6a12"],
+          ["Past ETA", rows.filter(row => row.compliance === "OVERDUE").length, "#b0432f"],
         ] as const).map(([label, value, color]) => (
           <section className="card" style={{ padding: 22 }} key={label}>
             <div className="eyebrow">{label}</div>
