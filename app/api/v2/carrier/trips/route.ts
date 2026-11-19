@@ -46,9 +46,9 @@ export async function GET() {
   const trips = assignments.map((a) => ({
     id: a.id,
     tripNumber: a.id,
-    driverName: null,
-    driverPhone: null,
-    vehiclePlate: null,
+    driverName: a.driverName ?? null,
+    driverPhone: a.driverPhone ?? null,
+    vehiclePlate: a.vehiclePlate ?? null,
     status: a.status,
     hub: null,
     stops: (a.order.tripStops ?? []).map(s => ({
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
   }
 
   const body = await req.json().catch(() => null);
-  const { orderId, driverName, vehiclePlate } = body ?? {};
+  const { orderId, driverName, driverPhone, vehiclePlate } = body ?? {};
 
   if (!orderId || typeof orderId !== "string") {
     return NextResponse.json({ error: "orderId required" }, { status: 400 });
@@ -105,6 +105,9 @@ export async function POST(req: Request) {
       carrierTenantId: actor.tenantId,
       status: "ASSIGNED",
       assignedById: actor.id,
+      driverName: driverName ?? null,
+      driverPhone: driverPhone ?? null,
+      vehiclePlate: vehiclePlate ?? null,
     },
     include: {
       order: { select: { id: true, orderNumber: true, status: true } },

@@ -4318,6 +4318,9 @@ model CarrierOrderAssignment {
   assignedAt       DateTime       @default(now())
   respondedAt      DateTime?
   deliveredAt      DateTime?
+  driverName       String?
+  driverPhone      String?
+  vehiclePlate     String?
   deliveryEvidence Json?
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt
