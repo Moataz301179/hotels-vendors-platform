@@ -49,7 +49,7 @@ interface Provider {
 
 function ollamaProvider(): Provider {
   const url = process.env.OLLAMA_URL || "http://127.0.0.1:11434";
-  const model = process.env.OLLAMA_MODEL || "llama3.2:latest";
+  const model = process.env.OLLAMA_MODEL || "llama3.2:3b";
   return {
     name: "ollama",
     model,
@@ -65,6 +65,7 @@ function ollamaProvider(): Provider {
           model,
           prompt: systemMsg ? `${systemMsg}\n\n${userMsgs}` : userMsgs,
           stream: false,
+          keep_alive: -1,
           options: { temperature, num_predict: maxTokens },
           format: jsonMode ? "json" : undefined,
         }),
@@ -260,7 +261,7 @@ export async function executeLLMStream(
   options: RouterOptions
 ): Promise<ReadableStream> {
   const ollamaUrl = process.env.OLLAMA_URL || "http://127.0.0.1:11434";
-  const ollamaModel = process.env.OLLAMA_MODEL || "llama3.2:latest";
+  const ollamaModel = process.env.OLLAMA_MODEL || "llama3.2:3b";
   const { temperature = 0.7, maxTokens = 1024 } = options;
 
   const chatMessages = messages.map((m) => ({
@@ -275,6 +276,7 @@ export async function executeLLMStream(
       model: ollamaModel,
       messages: chatMessages,
       stream: true,
+      keep_alive: -1,
       options: { temperature, num_predict: maxTokens },
     }),
   });

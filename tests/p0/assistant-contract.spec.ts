@@ -86,6 +86,13 @@ describe("AI procurement assistant contract", () => {
     expect(m.conversationCreate).not.toHaveBeenCalled();
   });
 
+  it("allows enough time for a cold local model", async () => {
+    m.actor.mockResolvedValue(null);
+    const response = await POST(request({ question: "Can you help with procurement?" }));
+    expect(response.status).toBe(200);
+    expect(m.llm.mock.calls[0][1]).toMatchObject({ timeoutMs: 90_000 });
+  });
+
   it("returns an honest unavailable error when the public LLM chain cannot be reached", async () => {
     m.actor.mockResolvedValue(null);
     m.llm.mockResolvedValue({ content: "AI service temporarily unavailable. No model provider could be reached.", available: false });

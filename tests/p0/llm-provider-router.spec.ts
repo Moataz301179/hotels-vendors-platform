@@ -43,7 +43,19 @@ describe("LLM provider router", () => {
     expect(result.available).toBe(true);
     expect(result.content).toBe("Supplier A");
     expect(result.provider).toBe("ollama");
-    expect(result.model).toBe("llama3.2:latest");
+    expect(result.model).toBe("llama3.2:3b");
+    const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    expect(body.keep_alive).toBe(-1);
+  });
+
+  it("uses the configured local model", async () => {
+    process.env.OLLAMA_MODEL = "llama3.2:1b";
+    fetchMock.mockResolvedValueOnce(jsonResponse({ response: "configured" }));
+    const result = await executeLLM(messages, { allowExternal: false });
+    const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    expect(result.available).toBe(true);
+    expect(result.model).toBe("llama3.2:1b");
+    expect(body.model).toBe("llama3.2:1b");
   });
 
   it("never calls an external provider when allowExternal is false", async () => {

@@ -132,7 +132,7 @@ async function answerPublicAssistant(question: string, prior: LLMMessage[]) {
   const result = await executeLLM([system, ...prior, { role: "user", content: question }], {
     temperature: 0.25,
     maxTokens: 550,
-    timeoutMs: 40_000,
+    timeoutMs: 90_000,
     taskComplexity: "simple",
   });
   if (!result.available || !result.content) {
@@ -350,7 +350,7 @@ export async function POST(req: Request) {
   };
 
   const historyForModel = trustedHistory.length > 0 ? trustedHistory : safePrior;
-  const result = await executeLLM([system, ...historyForModel, { role: "user", content: safeQuestion }], { temperature: 0.2, maxTokens: 700, timeoutMs: 45_000, taskComplexity: "medium" });
+  const result = await executeLLM([system, ...historyForModel, { role: "user", content: safeQuestion }], { temperature: 0.2, maxTokens: 700, timeoutMs: 90_000, taskComplexity: "medium" });
 
   // Honest unavailable state: every provider in the chain was tried and none
   // could be reached. Never a fabricated answer.

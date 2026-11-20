@@ -81,7 +81,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
             const last = next[next.length - 1];
             if (last?.role === "assistant") {
               last.content =
-                "The AI Assistant model is offline in this environment (no LLM provider key). Public product pages still work — use a link below, or ask the owner to set GROQ_API_KEY / OLLAMA.";
+                "The AI Assistant is temporarily unavailable right now. Public product pages still work — use a link below, or try again in a moment.";
               last.actions = Array.isArray(payload.actions) ? payload.actions.slice(0, 4) : undefined;
             }
             return next;
