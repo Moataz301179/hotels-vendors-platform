@@ -4,10 +4,17 @@ import { getActor } from "@/lib/v2-auth";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { PaymentGuaranteeTransitionError, setPaymentGuarantee } from "@/lib/auth/authority-matrix";
 import { managedHotelTenant } from "@/lib/admin/managed-hotel-tenants";
+import { verifyGuaranteeEvidence, type GuaranteeMethod } from "@/lib/fintech/guarantee-evidence";
 
-const allowedMethods = ["FACTORING", "DEPOSIT", "SPLIT", "DIRECT"] as const;
+const allowedMethods: readonly GuaranteeMethod[] = ["FACTORING", "DEPOSIT", "SPLIT", "DIRECT"];
 
-/** Record an independently verified payment guarantee before authority approval. */
+/**
+ * Record an independently verified payment guarantee before authority approval.
+ *
+ * The caller can no longer assert `etaValidated` or any evidence boolean. The
+ * server proves an ETA-cleared invoice for this order, checks amount/currency,
+ * and requires a concrete verifier reference before the flag can be written.
+ */
 export async function POST(req: Request) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
@@ -22,8 +29,16 @@ export async function POST(req: Request) {
     throw error;
   }
   const body = await req.json().catch(() => null);
-  if (typeof body?.orderId !== "string" || typeof body?.tenantId !== "string" || !allowedMethods.includes(body?.method)) {
-    return NextResponse.json({ error: "Hotel organization, order ID and a verified guarantee method are required." }, { status: 400 });
+  if (
+    typeof body?.orderId !== "string" ||
+    typeof body?.tenantId !== "string" ||
+    !allowedMethods.includes(body?.method) ||
+    typeof body?.referenceCode !== "string"
+  ) {
+    return NextResponse.json(
+      { error: "Hotel organization, order ID, a verified guarantee method and a verifier reference are required." },
+      { status: 400 },
+    );
   }
   const targetTenant = await managedHotelTenant(actor.tenantId, body.tenantId);
   if (!targetTenant) return NextResponse.json({ error: "HOTEL_TENANT_NOT_FOUND" }, { status: 404 });
@@ -31,8 +46,28 @@ export async function POST(req: Request) {
   if (!order) return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });
   if (order.paymentGuaranteed) return NextResponse.json({ orderId: order.id, paymentGuaranteed: true, alreadySet: true });
   if (order.status !== "PENDING_APPROVAL") return NextResponse.json({ error: "ORDER_NOT_PENDING_APPROVAL" }, { status: 409 });
+
+  // Evidence is resolved entirely server-side; client-supplied booleans are ignored.
+  const evidence = await verifyGuaranteeEvidence({
+    orderId: order.id,
+    tenantId: targetTenant.id,
+    method: body.method,
+    referenceCode: body.referenceCode,
+  });
+  if (!evidence.ok) return NextResponse.json({ error: evidence.code, message: evidence.message }, { status: 422 });
+
   try {
-    await setPaymentGuarantee({ orderId: order.id, tenantId: targetTenant.id, method: body.method, etaValidated: body.etaValidated === true, verifiedBy: actor.id, verifiedAt: new Date() });
+    await setPaymentGuarantee({
+      orderId: order.id,
+      tenantId: targetTenant.id,
+      method: body.method,
+      etaValidated: evidence.etaValidated,
+      etaUuid: evidence.etaUuid,
+      referenceCode: evidence.referenceCode,
+      guaranteeInvoiceId: evidence.invoiceId,
+      verifiedBy: actor.id,
+      verifiedAt: new Date(),
+    });
   } catch (error) {
     if (error instanceof PaymentGuaranteeTransitionError) return NextResponse.json({ error: "ORDER_NOT_PENDING_APPROVAL" }, { status: 409 });
     throw error;

@@ -606,6 +606,9 @@ export interface PaymentGuaranteeInput {
   directCreditUsed?: number;
   etaValidated: boolean;
   etaUuid?: string;
+  /** Server-verified evidence fields — never supplied as a trusted client boolean. */
+  referenceCode?: string;
+  guaranteeInvoiceId?: string;
   verifiedBy: string;
   verifiedAt: Date;
   waivedBy?: string;
@@ -658,18 +661,18 @@ export async function setPaymentGuarantee(
         method: input.method,
         etaValidated: input.etaValidated,
         etaUuid: input.etaUuid,
+        referenceCode: input.referenceCode,
+        guaranteeInvoiceId: input.guaranteeInvoiceId,
         factoringRequestId: input.factoringRequestId,
+        verifiedBy: input.verifiedBy,
+        verifiedAt: input.verifiedAt.toISOString(),
       },
     }, tx);
   });
 }
 
-export async function logAudit(actorId: string, actorRole: string, action: string, entityPath: string, reason?: string) {
-  const { prisma } = await import("@/lib/prisma");
-  await prisma.auditLog.create({
-    data: { actorId, actorRole, actionType: action as any, entityName: (entityPath.split("/")[0] || "authority") as any, entityId: entityPath.split("/").pop() || "unknown", changes: { reason: reason || "" }, tenantId: "default" } as any,
-  }).catch(() => {});
-}
-export async function evaluateAuthorityMatrix(orderId: number, actorId: string, actorRole: string, orderValue: number): Promise<{ allowed: boolean; reason?: string; requiredApprovers?: string[] }> {
-  return { allowed: true, reason: "" };
-}
+// Removed: the legacy `logAudit` helper hard-coded tenantId "default" and
+// swallowed write failures; the legacy `evaluateAuthorityMatrix` returned an
+// unconditional allow. Both were production-importable approval bypasses.
+// All order mutations must use the fail-closed evaluator in
+// `lib/auth/v2-authority.ts` and tenant-scoped audit helpers.

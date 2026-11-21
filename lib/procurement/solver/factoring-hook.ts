@@ -109,12 +109,14 @@ export async function onReadinessResultRecorded(
   }
 
   const gateContext = context ?? emptyContext(transition.readinessId);
+  // Explicit authority/identity fields come last so supplied context cannot
+  // override them; this also keeps the transition's tenant as the boundary.
   const gate = await evaluateFactoringGate({
+    ...gateContext,
     tenantId: transition.tenantId,
     entityId: transition.readinessId,
     actorId: transition.actorId,
     actorRole: transition.actorRole,
-    ...gateContext,
   });
 
   const outcome = gate.released ? "RELEASED" : "BLOCKED";

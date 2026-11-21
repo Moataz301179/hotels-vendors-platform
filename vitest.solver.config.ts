@@ -15,6 +15,7 @@ export default defineConfig({
       'tests/unit/grid-auction.spec.ts',
       'tests/unit/payment-guarantee-gate.spec.ts',
       'tests/unit/procurement-budgetary-module.spec.ts',
+      'tests/unit/smart-fix-autonomy.spec.ts',
     ],
     exclude: ['node_modules/**'],
     sequence: { sequential: true },

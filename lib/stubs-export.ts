@@ -14,7 +14,6 @@ export const DISPUTES = [{ id: 'd1', orderId: 'o1', reason: 'late', status: 'ope
 export const CsvPortalLogo = () => null;
 export const CoupaLogo = () => null;
 export const CONTRACTS = [{ id: 'c1', supplier: 'Test', value: 1000, status: 'active' }];
-export const evaluateAuthorityMatrix = (...args: any[]) => ({ allowed: true, reason: "" });
 
 export const Btn = ({ children }: { children?: any }) => children || null;
 export const Card = ({ children }: { children?: any }) => children || null;

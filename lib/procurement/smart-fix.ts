@@ -19,4 +19,15 @@ export function isSmartFixTrigger(trigger: string): trigger is SmartFixTrigger {
   return SMART_FIX_TRIGGERS.includes(trigger as SmartFixTrigger);
 }
 
-export { SMART_FIX_IDEMPOTENCY, type SmartFixRun };
+/** Idempotency namespace for autonomous fix runs. */
+export const SMART_FIX_IDEMPOTENCY = { key: idempotencyKey } as const;
+
+/** Auditable record of one autonomous fix decision. */
+export type SmartFixRun = {
+  orderId: string;
+  trigger: SmartFixTrigger;
+  idempotencyKey: string;
+  status: "RECORDED" | "SKIPPED";
+  route: "EXTERNAL";
+  reason?: string;
+};

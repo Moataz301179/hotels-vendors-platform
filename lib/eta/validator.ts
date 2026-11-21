@@ -20,8 +20,24 @@ const RULES = {
   UUID_FORMAT: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
   VALID_STATUSES: ["ACCEPTED", "VALIDATED"] as const,
   SIGNATURE_REQUIRED: true,
-  AMOUNT_TOLERANCE: 0.01, // EGP
+  AMOUNT_TOLERANCE_MINOR_UNITS: 1, // 0.01 EGP, compared as integer minor units
 };
+
+/**
+ * Convert a decimal-like value to integer minor units (piasters) without
+ * binary-float arithmetic. Rejects anything non-decimal or unsafe. Invoice
+ * amounts are far below Number.MAX_SAFE_INTEGER, so number is sufficient.
+ */
+function toMinorUnits(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const text = String(value).trim();
+  if (!/^-?\d+(?:\.\d+)?$/.test(text)) return null;
+  const negative = text.startsWith("-");
+  const [whole, fraction = ""] = text.replace("-", "").split(".");
+  const magnitude = Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
+  if (!Number.isSafeInteger(magnitude)) return null;
+  return negative ? -magnitude : magnitude;
+}
 
 // ─────────────────────────────────────────
 // 2. MAIN VALIDATION FUNCTION
@@ -100,18 +116,28 @@ export async function validateForFactoring(invoiceId: string): Promise<EtaValida
       };
     }
 
-    // Amount match check
-    if (Math.abs(Number(etaRecord.total) - Number(invoice.total || 0)) > RULES.AMOUNT_TOLERANCE) {
+    // Amount match check — integer minor units avoid binary-float drift.
+    const platformMinor = toMinorUnits(invoice.total);
+    const etaMinor = toMinorUnits(etaRecord.total);
+    if (platformMinor === null || etaMinor === null) {
       return {
         valid: false,
         code: "ETA_AMOUNT_MISMATCH",
-        message: `Amount mismatch: Platform=${Number(invoice.total || 0).toFixed(2)}, ETA=${Number(etaRecord.total).toFixed(2)}`,
-        details: { platformAmount: Number(invoice.total || 0), etaAmount: Number(etaRecord.total) },
+        message: "Invoice or ETA amount is not a comparable decimal value.",
+      };
+    }
+    const amountDelta = platformMinor > etaMinor ? platformMinor - etaMinor : etaMinor - platformMinor;
+    if (amountDelta > RULES.AMOUNT_TOLERANCE_MINOR_UNITS) {
+      return {
+        valid: false,
+        code: "ETA_AMOUNT_MISMATCH",
+        message: `Amount mismatch: Platform=${platformMinor.toString()}, ETA=${etaMinor.toString()} minor units`,
+        details: { platformAmountMinorUnits: platformMinor.toString(), etaAmountMinorUnits: etaMinor.toString() },
       };
     }
 
-    // Tax ID match check
-    if (etaRecord.issuerId !== invoice.supplier.taxId && etaRecord.receiverId !== invoice.hotel.taxId) {
+    // Tax ID match check — BOTH sides must match; a single match is not sufficient.
+    if (etaRecord.issuerId !== invoice.supplier.taxId || etaRecord.receiverId !== invoice.hotel.taxId) {
       return {
         valid: false,
         code: "ETA_TAX_ID_MISMATCH",

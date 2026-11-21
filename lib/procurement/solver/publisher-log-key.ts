@@ -15,4 +15,4 @@ export const publisherLogKeyRow = {
   createdAt: "TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP",
 } as const;
 
-export constPublisherLogKeyModel = "PublisherLogKey";
+export const PublisherLogKeyModel = "PublisherLogKey";
