@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { managedHotelTenant, managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
+import { ensureRoleIdForUserRole } from "@/lib/auth/role-mapping";
 
 const roleInput = z.object({ tenantId: z.string().min(1), userId: z.string().min(1), role: z.enum(["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "DEPARTMENT_HEAD", "CLERK", "RECEIVING_CLERK", "LOGISTICS_COORDINATOR"]) });
 
@@ -51,11 +52,15 @@ export async function PATCH(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "TENANT_USER_AND_ROLE_REQUIRED" }, { status: 400 });
   const targetTenant = await managedHotelTenant(auth.actor.tenantId, parsed.data.tenantId);
   if (!targetTenant) return NextResponse.json({ error: "HOTEL_TENANT_NOT_FOUND" }, { status: 404 });
-  const user = await prisma.user.findFirst({ where: { id: parsed.data.userId, tenantId: targetTenant.id, status: "ACTIVE", deletedAt: null }, select: { id: true, role: true } });
+  const user = await prisma.user.findFirst({ where: { id: parsed.data.userId, tenantId: targetTenant.id, status: "ACTIVE", deletedAt: null }, select: { id: true, role: true, roleId: true } });
   if (!user) return NextResponse.json({ error: "HOTEL_MEMBER_NOT_FOUND" }, { status: 404 });
   const updated = await prisma.$transaction(async (tx) => {
-    const member = await tx.user.update({ where: { id: user.id }, data: { role: parsed.data.role } });
-    await appendAuditEntry({ entityName: "USER", entityId: member.id, actionType: "UPDATED", tenantId: targetTenant.id, actorId: auth.actor.id, actorRole: auth.actor.platformRole, changes: { organizationRole: { from: user.role, to: member.role } } }, tx);
+    // G2: the enum alone drives the Authority Matrix, but RBAC reads roleId.
+    // Resolve the permission-bearing Role for this tenant and write both so a
+    // demotion actually removes access and a promotion actually grants it.
+    const roleId = await ensureRoleIdForUserRole(tx, targetTenant.id, parsed.data.role);
+    const member = await tx.user.update({ where: { id: user.id }, data: { role: parsed.data.role, roleId } });
+    await appendAuditEntry({ entityName: "USER", entityId: member.id, actionType: "UPDATED", tenantId: targetTenant.id, actorId: auth.actor.id, actorRole: auth.actor.platformRole, changes: { organizationRole: { from: user.role, to: member.role }, roleId: { from: user.roleId, to: roleId } } }, tx);
     return member;
   });
   return NextResponse.json({ user: updated });

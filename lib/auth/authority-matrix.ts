@@ -536,13 +536,12 @@ export async function adminOverride(
       return { success: false as const, error: "Order not found" as const };
     }
 
+    // G10: the payment guarantee is absolute. This override changes only the
+    // approval status; it never writes or clears the guarantee flag. Any
+    // verified guarantee must already be recorded via setPaymentGuarantee.
     await tx.order.update({
       where: { id: req.orderId },
-      data: {
-        status: "APPROVED",
-        paymentGuaranteed: req.waivePaymentGuarantee ? true : order[0].paymentGuaranteed,
-        paymentGuaranteeMethod: req.waivePaymentGuarantee ? "WAIVED" : order[0].paymentGuaranteeMethod,
-      },
+      data: { status: "APPROVED" },
     });
 
     await tx.orderApproval.create({
@@ -572,7 +571,7 @@ export async function adminOverride(
         actorId: req.authorizerId,
         changes: {
           before: { status: order[0].status, paymentGuaranteed: order[0].paymentGuaranteed, paymentGuaranteeMethod: order[0].paymentGuaranteeMethod },
-          after: { status: "APPROVED", paymentGuaranteed: req.waivePaymentGuarantee, waivedBy: `${req.authorizerId}+${req.coAuthorizerId}`, waivedReason: req.reason },
+          after: { status: "APPROVED", paymentGuaranteed: order[0].paymentGuaranteed, paymentGuaranteeMethod: order[0].paymentGuaranteeMethod, authorizedBy: `${req.authorizerId}+${req.coAuthorizerId}`, reason: req.reason },
         },
       },
     });
@@ -597,7 +596,7 @@ export async function adminOverride(
 export interface PaymentGuaranteeInput {
   orderId: string;
   tenantId: string;
-  method: "FACTORING" | "DEPOSIT" | "SPLIT" | "DIRECT" | "WAIVED";
+  method: "FACTORING" | "DEPOSIT" | "SPLIT" | "DIRECT";
   factoringRequestId?: string;
   factoringCompanyId?: string;
   advanceRate?: number;
@@ -610,15 +609,14 @@ export interface PaymentGuaranteeInput {
   splitCreditPaid?: boolean;
   directCreditLimit?: number;
   directCreditUsed?: number;
-  etaValidated: boolean;
-  etaUuid?: string;
-  /** Server-verified evidence fields — never supplied as a trusted client boolean. */
-  referenceCode?: string;
-  guaranteeInvoiceId?: string;
+  /** @deprecated Ignored. Evidence is re-verified server-side by this helper. */
+  etaValidated?: boolean;
+  /** Server-verified evidence identity — all three are mandatory. */
+  etaUuid: string;
+  referenceCode: string;
+  guaranteeInvoiceId: string;
   verifiedBy: string;
   verifiedAt: Date;
-  waivedBy?: string;
-  waivedReason?: string;
 }
 
 export class PaymentGuaranteeTransitionError extends Error {
@@ -628,13 +626,43 @@ export class PaymentGuaranteeTransitionError extends Error {
   }
 }
 
+export class PaymentGuaranteeEvidenceError extends Error {
+  constructor() {
+    super("GUARANTEE_EVIDENCE_REQUIRED");
+    this.name = "PaymentGuaranteeEvidenceError";
+  }
+}
+
 /**
  * Set the PaymentGuaranteed flag on an order.
+ *
+ * G10 boundary: the caller cannot assert evidence. The named ETA-accepted,
+ * digitally signed invoice is re-proved against this exact order and tenant
+ * inside the same transaction before the flag can be written.
  */
 export async function setPaymentGuarantee(
   input: PaymentGuaranteeInput
 ): Promise<void> {
   await prisma.$transaction(async (tx) => {
+    const evidence =
+      input.guaranteeInvoiceId &&
+      input.etaUuid &&
+      input.referenceCode?.trim().length >= 4
+        ? await tx.invoice.findFirst({
+            where: {
+              id: input.guaranteeInvoiceId,
+              orderId: input.orderId,
+              tenantId: input.tenantId,
+              deletedAt: null,
+              etaStatus: "ACCEPTED",
+              etaUuid: input.etaUuid,
+              digitalSignature: { not: null },
+            },
+            select: { id: true },
+          })
+        : null;
+    if (!evidence) throw new PaymentGuaranteeEvidenceError();
+
     // The route performs a user-facing preflight, but this conditional write
     // is the authority boundary: it prevents a concurrent status transition
     // from receiving a guarantee after the approval stage has closed.
@@ -665,7 +693,7 @@ export async function setPaymentGuarantee(
       actorId: input.verifiedBy,
       changes: {
         method: input.method,
-        etaValidated: input.etaValidated,
+        etaValidated: true, // re-proved server-side above, never caller-supplied
         etaUuid: input.etaUuid,
         referenceCode: input.referenceCode,
         guaranteeInvoiceId: input.guaranteeInvoiceId,

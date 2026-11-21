@@ -1,9 +1,9 @@
 "use client";
 
-/* CashOutModal — factoring breakdown for the "Cash out in 48h →" CTA.
-   Per the platform spec: clicking Cash out presents a transparent financial
-   summary — Gross Invoice Value, Disbursal Timeline, Factoring Spread,
-   Net Disbursed Amount — plus live trust/compliance status badges. */
+/* CashOutModal — indicative funding-referral breakdown. HotelsVendors does not
+   lend, underwrite, approve, disburse or settle; the licensed provider makes its
+   own assessment. All timing and net figures are provider-confirmed, never a
+   platform promise. */
 
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -83,8 +83,8 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
         <div className="px-5 py-4 space-y-3">
           {[
             { label: "Gross Invoice Value", val: `EGP ${gross.toLocaleString("en-EG")}` },
-            { label: "Disbursal Timeline", val: "48 hours" },
-            { label: "Factoring Spread", val: `${spreadPct.toFixed(1)}%` },
+            { label: "Provider Response Time", val: "Set by provider" },
+            { label: "Indicative Provider Fee", val: `${spreadPct.toFixed(1)}%` },
             { label: "Single-Instance Lock", val: "Active" },
           ].map((r) => (
             <div key={r.label} className="flex items-center justify-between text-sm">
@@ -94,10 +94,10 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
           ))}
         </div>
 
-        {/* net disbursed */}
+        {/* indicative net — provider-confirmed, never a platform promise */}
         <div className="mx-5 py-4 border-t border-slate-200">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-600">Net Disbursed Amount</span>
+            <span className="text-sm text-slate-600">Indicative Net (provider-confirmed)</span>
             <span className="text-xl font-bold text-emerald-700 tabular-nums">
               EGP {net.toLocaleString("en-EG")}
             </span>
@@ -113,7 +113,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
           {[
             { icon: FileCheck2, label: "ETA Validated" },
             { icon: ShieldCheck, label: "FRA Compliant" },
-            { icon: CheckCircle2, label: "Non-Recourse" },
+            { icon: CheckCircle2, label: "Provider Terms Apply" },
             { icon: Lock, label: "Single-Instance Lock" },
           ].map((b) => (
             <div
@@ -138,7 +138,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
             <ArrowRight size={14} />
           </button>
           <p className="mt-2 text-center text-[10px] text-slate-400">
-            Full breakdown shown before any disbursal. No hidden fees.
+            Indicative figures shown before you continue to the provider. No hidden platform fees.
           </p>
         </div>
       </div>

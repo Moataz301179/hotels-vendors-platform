@@ -19,8 +19,9 @@ import "server-only";
  *  - The credential gate: a live API key may only be requested after 3-4
  *    verified onboardings are recorded (see `verifiedOnboardingAt`).
  *
- * A one-time opaque token is used for any outbound attribution so that no raw
- * credential and no personal data is carried in a browser-visible URL.
+ * A stable, per-record opaque attribution reference is used for any outbound
+ * attribution so that no raw credential and no personal data is carried in a
+ * browser-visible URL. It is not single-use and carries no expiry or consent.
  */
 
 /** Internal partner id. Server-side only; never rendered or logged. */
@@ -57,7 +58,7 @@ export type HandoffPayload = {
   appStoreUrl: string | null;
   playStoreUrl: string | null;
   route: FunderRoute;
-  /** Opaque, single-use, non-reversible reference for internal attribution. */
+  /** Opaque, stable-per-record, non-reversible reference for internal attribution. */
   handoffToken: string;
   /** Whether the credential gate (3-4 verified onboardings) is satisfied. */
   credentialGateSatisfied: boolean;
@@ -87,8 +88,8 @@ export function buildHandoff(params: {
     appStoreUrl: FUNDER_PUBLIC.appStoreUrl,
     playStoreUrl: FUNDER_PUBLIC.playStoreUrl,
     route: params.route,
-    // Opaque, single-use, non-reversible. Derived from server-held material and
-    // the readiness id; it encodes nothing readable and carries no PII.
+    // Opaque, stable per record, non-reversible. Derived from server-held
+    // material and the readiness id; it encodes nothing readable and no PII.
     handoffToken: createOpaqueToken(params.readinessId, params.tenantId),
     credentialGateSatisfied: params.verifiedOnboardings >= CREDENTIAL_GATE_COUNT,
     verifiedOnboardings: params.verifiedOnboardings,

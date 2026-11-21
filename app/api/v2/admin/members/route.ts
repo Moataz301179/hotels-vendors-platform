@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { managedHotelTenant } from "@/lib/admin/managed-hotel-tenants";
+import { ensureRoleIdForUserRole } from "@/lib/auth/role-mapping";
 
 const roles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "DEPARTMENT_HEAD", "CLERK", "RECEIVING_CLERK", "LOGISTICS_COORDINATOR"] as const;
 const input = z.object({ tenantId: z.string().min(1), email: z.string().trim().email().max(320), role: z.enum(roles) });
@@ -22,9 +23,12 @@ export async function POST(request: Request) {
   if (member.status !== "PENDING_VERIFICATION") return NextResponse.json({ error: "MEMBER_MUST_BE_PENDING_VERIFICATION" }, { status: 409 });
   if (member.platformRole !== "HOTEL" || member.hotelId || member.supplierId) return NextResponse.json({ error: "MEMBER_CANNOT_BE_MOVED_FROM_AN_ACTIVE_WORKSPACE" }, { status: 409 });
   if (member.tenantId === targetTenant.id) return NextResponse.json({ error: "MEMBER_ALREADY_IN_ORGANIZATION" }, { status: 409 });
-  const role = await prisma.role.upsert({ where: { tenantId_name: { tenantId: targetTenant.id, name: "HOTEL_MEMBER" } }, update: {}, create: { tenantId: targetTenant.id, name: "HOTEL_MEMBER" } });
   const updated = await prisma.$transaction(async (tx) => {
-    const user = await tx.user.update({ where: { id: member.id }, data: { tenantId: targetTenant.id, roleId: role.id, role: parsed.data.role, status: "ACTIVE" } });
+    // A permission-less HOTEL_MEMBER role was previously assigned on onboarding,
+    // leaving new members with no effective RBAC permissions. Resolve the real
+    // permission-bearing role for the requested organization role instead.
+    const roleId = await ensureRoleIdForUserRole(tx, targetTenant.id, parsed.data.role);
+    const user = await tx.user.update({ where: { id: member.id }, data: { tenantId: targetTenant.id, roleId, role: parsed.data.role, status: "ACTIVE" } });
     await appendAuditEntry({ entityName: "USER", entityId: user.id, actionType: "UPDATED", tenantId: targetTenant.id, actorId: actor.id, actorRole: actor.platformRole, changes: { organizationMembership: { fromTenantId: member.tenantId, toTenantId: targetTenant.id, role: parsed.data.role }, email } }, tx);
     return user;
   });

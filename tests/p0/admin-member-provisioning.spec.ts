@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const m = vi.hoisted(() => ({ actor: vi.fn(), managed: vi.fn(), user: vi.fn(), role: vi.fn(), update: vi.fn(), audit: vi.fn(), transaction: vi.fn() }));
+const m = vi.hoisted(() => ({ actor: vi.fn(), managed: vi.fn(), user: vi.fn(), role: vi.fn(), permissionUpsert: vi.fn(), rolePermissionUpsert: vi.fn(), update: vi.fn(), audit: vi.fn(), transaction: vi.fn() }));
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
 vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenant: m.managed }));
 vi.mock("@/lib/audit/tamper-proof", () => ({ appendAuditEntry: m.audit }));
-vi.mock("@/lib/prisma", () => ({ prisma: { user: { findFirst: m.user }, role: { upsert: m.role }, $transaction: m.transaction } }));
+vi.mock("@/lib/prisma", () => ({ prisma: { user: { findFirst: m.user }, role: { upsert: m.role }, permission: { upsert: m.permissionUpsert }, rolePermission: { upsert: m.rolePermissionUpsert }, $transaction: m.transaction } }));
 
 import { POST } from "@/app/api/v2/admin/members/route";
 
@@ -16,10 +16,17 @@ describe("hotel organization member provisioning", () => {
     m.actor.mockResolvedValue({ id: "admin", tenantId: "platform", platformRole: "ADMIN" });
     m.managed.mockResolvedValue({ id: "hotel-tenant" });
     m.user.mockResolvedValue({ id: "new-member", email: "member@hotel.test", tenantId: "pending-tenant", platformRole: "HOTEL", status: "PENDING_VERIFICATION", hotelId: null, supplierId: null });
-    m.role.mockResolvedValue({ id: "hotel-member-role" });
+    m.role.mockResolvedValue({ id: "hotel-member-role", name: "Clerk", tenantId: "hotel-tenant" });
+    m.permissionUpsert.mockImplementation((args: { where: { code: string } }) => Promise.resolve({ id: `perm-${args.where.code}`, code: args.where.code }));
+    m.rolePermissionUpsert.mockResolvedValue({ roleId: "hotel-member-role" });
     m.update.mockResolvedValue({ id: "new-member", email: "member@hotel.test", role: "CLERK", tenantId: "hotel-tenant" });
     m.audit.mockResolvedValue(undefined);
-    m.transaction.mockImplementation((fn: (tx: unknown) => unknown) => fn({ user: { update: m.update } }));
+    m.transaction.mockImplementation((fn: (tx: unknown) => unknown) => fn({
+      user: { update: m.update },
+      role: { upsert: m.role },
+      permission: { upsert: m.permissionUpsert },
+      rolePermission: { upsert: m.rolePermissionUpsert },
+    }));
   });
 
   it("activates a signed-in pending hotel user only in the administrator-selected hotel tenant and audits it", async () => {

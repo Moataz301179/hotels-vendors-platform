@@ -84,7 +84,6 @@ describe("payment guarantee verification boundary", () => {
       orderId: "order-a",
       tenantId: "hotel-a",
       verifiedBy: "platform-admin",
-      etaValidated: true,
       etaUuid: "eta-1",
       referenceCode: "BANK-12345",
       guaranteeInvoiceId: "inv-1",

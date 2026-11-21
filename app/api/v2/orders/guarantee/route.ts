@@ -61,7 +61,6 @@ export async function POST(req: Request) {
       orderId: order.id,
       tenantId: targetTenant.id,
       method: body.method,
-      etaValidated: evidence.etaValidated,
       etaUuid: evidence.etaUuid,
       referenceCode: evidence.referenceCode,
       guaranteeInvoiceId: evidence.invoiceId,

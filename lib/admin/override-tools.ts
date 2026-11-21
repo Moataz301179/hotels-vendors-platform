@@ -411,6 +411,13 @@ export async function manualApprovalOverride(
 ): Promise<OverrideResult> {
   await requirePermission(ctx.auth, PERMISSIONS.MANUAL_APPROVAL);
 
+  // G10: the payment guarantee is absolute. A manual approval override can
+  // change the approval status but can never create, waive or clear the
+  // guarantee flag; verified evidence must go through setPaymentGuarantee.
+  if (request.waivePaymentGuarantee) {
+    return { success: false, error: "PAYMENT_GUARANTEE_CANNOT_BE_WAIVED" };
+  }
+
   // Validate reason length (G10: 20+ character reason required)
   if (!request.reason || request.reason.length < 20) {
     return { success: false, error: "Reason must be at least 20 characters" };
@@ -465,13 +472,10 @@ export async function manualApprovalOverride(
       },
     });
 
-    // Update order status
+    // Update order status only. Never write the payment-guarantee flag here.
     await tx.order.update({
       where: { id: request.orderId },
-      data: {
-        status: "APPROVED",
-        paymentGuaranteed: !request.waivePaymentGuarantee,
-      },
+      data: { status: "APPROVED" },
     });
   });
 

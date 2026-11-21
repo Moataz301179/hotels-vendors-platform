@@ -4,7 +4,7 @@
 - **Source revision:** branch `staging/5-code-stack-onboarding-coverage-operating-category` (this cleanup pass)
 - **Method:** read-only live queries against the owner-recovered Neon production URL (gitignored `.env.local`, never printed or committed) plus `prisma migrate diff --from-url ... --to-schema-datamodel prisma/schema.prisma --script` into a temporary file outside the repo. No destructive SQL was applied.
 
-## Verified facts
+## Pre-fix verified facts (historical snapshot, superseded by the ledger closure below)
 
 | Measurement | Value |
 |---|---|
@@ -13,7 +13,7 @@
 | Model names with an exact live table name | 157 |
 | Schema models with **no** live table | 27 |
 | Live tables with **no** schema model | 27 |
-| Repository migration folders | 75 (74 previously applied + `20261121020000_audit_log_immutability`) |
+| Repository migration folders | 75 at the pre-fix snapshot (74 previously applied + `20261121020000_audit_log_immutability`); **76** at current HEAD after `20261121030000_add_chart_of_accounts_and_journal_lines` |
 | Pending migrations at check time | 0 after applying the audit-trigger migration |
 
 ### 27 schema models without a live table
@@ -37,11 +37,11 @@ The full schema→live diff contains 27 `CREATE TABLE`, 25 `DROP TABLE`, 143 `AL
 ## Ledger runtime drift — CLOSED at `b9ba5d5c`
 
 - **Live-reachable gap:** `GET /api/v2/finance/ledger` → `lib/accounting/ledger-summary.ts:39,44` queries `ChartOfAccount` and `JournalLine`. With no live tables this path returned `500 LEDGER_UNAVAILABLE`.
-- **Fix:** `prisma/migrations/20261121030000_add_chart_of_accounts_and_journal_lines/migration.sql` is additive-only and idempotent: it creates enums `CoaAccountType`/`JournalLineSide`, both tables with the exact schema columns/indexes, and the `JournalLine_accountId_fkey`. No `DROP`/`ALTER`/DML. Applied to production with `prisma migrate deploy`.
+- **Fix:** `prisma/migrations/20261121030000_add_chart_of_accounts_and_journal_lines/migration.sql` is additive-only and idempotent: it creates enums `CoaAccountType`/`JournalLineSide`, both tables with the exact schema columns/indexes, and one guarded `ALTER TABLE ... ADD CONSTRAINT` for `JournalLine_accountId_fkey`. There is no `DROP`, column `ALTER`, or DML. Applied to production with `prisma migrate deploy`; the committed SQL checksum matches `_prisma_migrations`.
 - **Live verification:** `ChartOfAccount` and `JournalLine` exist with both enums; tenant-scoped `chartOfAccount.findMany()` and `journalLine.findMany()` return cleanly (0 rows). No destructive DDL was applied.
 - **Post-fix parity (measured live at `b9ba5d5c`):** 184 models, 186 live base tables, **25** schema models without a live table (down from 27), 27 live tables without a schema model. `ChartOfAccount` and `JournalLine` are no longer in the model-only set.
 
 ## Remaining risk (owner-gated)
 
-- Live table parity and repository migration reproducibility are not equivalent. Runtime features backed by the 27 schema-only models have no live table and must be treated as unavailable until the additive plan is applied.
+- Live table parity and repository migration reproducibility are not equivalent. Runtime features backed by the remaining **25** schema-only models have no live table and must be treated as unavailable until the additive plan is applied. A static import-graph check found no `app/**/route.ts` or `page.tsx` reaching these today, so the drift is latent rather than live-reachable; wiring any of them into a route without additive tables would recreate a runtime failure.
 - A scheduled `verifyAuditChain()` worker with alerting is not yet implemented; the append-only trigger is the enforced control, chain verification remains on-demand via `exportAuditLog()`.

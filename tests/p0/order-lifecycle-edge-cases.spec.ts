@@ -175,12 +175,13 @@ describe("order lifecycle edge cases", () => {
       });
     });
 
-    it("allows an override to bypass a blocked gate, and records that it did", async () => {
+    it("fails closed on a blocked payment-guarantee gate (no override escape hatch)", async () => {
       m.orderFindUnique.mockResolvedValue({ id: "order-1", status: "APPROVED", paymentGuaranteed: false });
-      m.orderUpdate.mockResolvedValue({ id: "order-1", status: "CONFIRMED" });
-      const result = await atomicStatusUpdate("order-1", "CONFIRMED", "user-1", "tenant-1", true);
-      expect(result.success).toBe(true);
-      expect(m.auditLogCreate).toHaveBeenCalledTimes(1);
+      const result = await atomicStatusUpdate("order-1", "CONFIRMED", "user-1", "tenant-1");
+      expect(result.success).toBe(false);
+      expect(result.error).toMatch(/requires payment guarantee/);
+      expect(m.orderUpdate).not.toHaveBeenCalled();
+      expect(m.auditLogCreate).not.toHaveBeenCalled();
     });
   });
 });

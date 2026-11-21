@@ -108,8 +108,7 @@ export async function atomicStatusUpdate(
   orderId: string,
   requestedStatus: OrderStatus,
   actorId: string,
-  tenantId: string,
-  override?: boolean
+  tenantId: string
 ): Promise<AtomicStatusUpdateResult> {
   // Use transaction with SELECT FOR UPDATE
   const result = await prisma.$transaction(async (tx) => {
@@ -125,13 +124,13 @@ export async function atomicStatusUpdate(
 
     // Validate transition
     const transition = validateStatusTransition(order.status as OrderStatus, requestedStatus);
-    if (!transition.valid && !override) {
+    if (!transition.valid) {
       return { success: false, error: transition.reason };
     }
 
     // Check gates
     const gate = getTransitionGate(order.status as OrderStatus, requestedStatus);
-    if (gate && !override) {
+    if (gate) {
       if (gate.requires.paymentGuarantee && !order.paymentGuaranteed) {
         return {
           success: false,

@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const m = vi.hoisted(() => ({ actor: vi.fn(), tenants: vi.fn(), tenant: vi.fn(), grants: vi.fn(), users: vi.fn(), user: vi.fn(), userUpdate: vi.fn(), permission: vi.fn(), upsert: vi.fn(), revoke: vi.fn(), audit: vi.fn(), transaction: vi.fn() }));
+const m = vi.hoisted(() => ({ actor: vi.fn(), tenants: vi.fn(), tenant: vi.fn(), grants: vi.fn(), users: vi.fn(), user: vi.fn(), userUpdate: vi.fn(), permission: vi.fn(), roleUpsert: vi.fn(), permissionUpsert: vi.fn(), rolePermissionUpsert: vi.fn(), upsert: vi.fn(), revoke: vi.fn(), audit: vi.fn(), transaction: vi.fn() }));
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
 vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: m.tenants, managedHotelTenant: m.tenant }));
 vi.mock("@/lib/audit/tamper-proof", () => ({ appendAuditEntry: m.audit }));
-vi.mock("@/lib/prisma", () => ({ prisma: { userPermissionGrant: { findMany: m.grants, upsert: m.upsert, update: m.revoke }, user: { findMany: m.users, findFirst: m.user, update: m.userUpdate }, permission: { findFirst: m.permission }, $transaction: m.transaction } }));
+vi.mock("@/lib/prisma", () => ({ prisma: { userPermissionGrant: { findMany: m.grants, upsert: m.upsert, update: m.revoke }, user: { findMany: m.users, findFirst: m.user, update: m.userUpdate }, permission: { findFirst: m.permission, upsert: m.permissionUpsert }, role: { upsert: m.roleUpsert }, rolePermission: { upsert: m.rolePermissionUpsert }, $transaction: m.transaction } }));
 
 import { DELETE, GET, PATCH, POST } from "@/app/api/v2/admin/user-permissions/route";
 
@@ -24,13 +24,22 @@ describe("hotel organization permission authority (G2: role-assigned only)", () 
     m.tenant.mockResolvedValue({ id: "hotel-tenant", name: "Cairo Hotel Group" });
     m.grants.mockResolvedValue([]);
     m.users.mockResolvedValue([{ id: "hotel-owner", name: "Hotel Owner", email: "owner@example.test", role: "OWNER" }]);
-    m.user.mockResolvedValue({ id: "hotel-owner", role: "DEPARTMENT_HEAD" });
-    m.userUpdate.mockResolvedValue({ id: "hotel-owner", role: "OWNER" });
+    m.user.mockResolvedValue({ id: "hotel-owner", role: "DEPARTMENT_HEAD", roleId: "old-role-id" });
+    m.userUpdate.mockResolvedValue({ id: "hotel-owner", role: "OWNER", roleId: "role-owner" });
     m.permission.mockResolvedValue({ id: "approve-permission", code: "order:approve" });
+    m.roleUpsert.mockResolvedValue({ id: "role-owner", name: "Owner", tenantId: "hotel-tenant" });
+    m.permissionUpsert.mockImplementation((args: { where: { code: string } }) => Promise.resolve({ id: `perm-${args.where.code}`, code: args.where.code }));
+    m.rolePermissionUpsert.mockResolvedValue({ roleId: "role-owner", permissionId: "perm-order:create" });
     m.upsert.mockResolvedValue({ id: "grant-1", tenantId: "hotel-tenant", userId: "hotel-owner" });
     m.revoke.mockResolvedValue({ id: "grant-1" });
     m.audit.mockResolvedValue(undefined);
-    m.transaction.mockImplementation((fn: (tx: unknown) => unknown) => fn({ userPermissionGrant: { upsert: m.upsert, update: m.revoke }, user: { update: m.userUpdate } }));
+    m.transaction.mockImplementation((fn: (tx: unknown) => unknown) => fn({
+      userPermissionGrant: { upsert: m.upsert, update: m.revoke },
+      user: { update: m.userUpdate },
+      role: { upsert: m.roleUpsert },
+      permission: { upsert: m.permissionUpsert },
+      rolePermission: { upsert: m.rolePermissionUpsert },
+    }));
   });
 
   it("lists only active hotel members, never individual permission grants", async () => {
@@ -59,12 +68,19 @@ describe("hotel organization permission authority (G2: role-assigned only)", () 
     expect(m.revoke).not.toHaveBeenCalled();
   });
 
-  it("assigns an explicit organization approver role to a selected hotel member and audits it", async () => {
+  it("assigns both the organization role enum and the permission-bearing roleId, and audits it", async () => {
     const response = await PATCH(request({ tenantId: "hotel-tenant", userId: "hotel-owner", role: "OWNER" }));
 
     expect(response.status).toBe(200);
-    expect(m.user).toHaveBeenCalledWith({ where: { id: "hotel-owner", tenantId: "hotel-tenant", status: "ACTIVE", deletedAt: null }, select: { id: true, role: true } });
-    expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "hotel-owner" }, data: { role: "OWNER" } });
-    expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({ tenantId: "hotel-tenant", changes: expect.objectContaining({ organizationRole: { from: "DEPARTMENT_HEAD", to: "OWNER" } }) }), expect.anything());
+    expect(m.user).toHaveBeenCalledWith({ where: { id: "hotel-owner", tenantId: "hotel-tenant", status: "ACTIVE", deletedAt: null }, select: { id: true, role: true, roleId: true } });
+    expect(m.roleUpsert).toHaveBeenCalledWith(expect.objectContaining({ where: { tenantId_name: { tenantId: "hotel-tenant", name: "Owner" } } }));
+    expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "hotel-owner" }, data: { role: "OWNER", roleId: "role-owner" } });
+    expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({
+      tenantId: "hotel-tenant",
+      changes: expect.objectContaining({
+        organizationRole: { from: "DEPARTMENT_HEAD", to: "OWNER" },
+        roleId: { from: "old-role-id", to: "role-owner" },
+      }),
+    }), expect.anything());
   });
 });

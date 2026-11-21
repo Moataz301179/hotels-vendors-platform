@@ -33,16 +33,12 @@ const results = [];
 const fixtures = [];
 
 /**
- * Mirrors lib/auth/rbac.ts hasPermission() for a non-ADMIN actor: a delegated
- * user grant wins, otherwise the assigned role's permissions are checked.
+ * Mirrors lib/auth/rbac.ts hasPermission() for a non-ADMIN actor. Under G2 only
+ * the assigned role's permissions are authoritative; individual
+ * UserPermissionGrant rows are deliberately ignored here and in production.
  */
 async function hasPermission(user, permissionCode) {
   if (user.platformRole === 'ADMIN') return true;
-  const delegated = await prisma.userPermissionGrant.findFirst({
-    where: { tenantId: user.tenantId, userId: user.id, revokedAt: null, permission: { code: permissionCode, deletedAt: null } },
-    select: { id: true },
-  });
-  if (delegated) return true;
   if (!user.roleId) return false;
   const rolePermission = await prisma.rolePermission.findFirst({
     where: { roleId: user.roleId, permission: { code: permissionCode } },
