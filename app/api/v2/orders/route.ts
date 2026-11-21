@@ -6,7 +6,6 @@ import { evaluateV2Authority } from "@/lib/auth/v2-authority";
 import { orderActions } from "@/lib/v2-order-actions";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
-import { recordOrderCommission } from "@/lib/fintech/order-commission";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
 import { classifyEtaCompliance } from "@/lib/logistics/eta-compliance";
@@ -93,7 +92,10 @@ export async function PATCH(req:Request){
  const result=await prisma.$transaction(async tx=>{
   const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,deletedAt:null},data:{status:b.status,...(estimatedDelivery?{estimatedDelivery}:{})}});
   if(changed.count===1){const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'STATUS_CHANGED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{from:order.status,to:b.status,...(estimatedDelivery?{estimatedDelivery:estimatedDelivery.toISOString()}:{}),}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'STATUS_CHANGED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_WORKSPACE_WRITE',payload:{from:order.status,to:b.status,estimatedDelivery:estimatedDelivery?.toISOString()??null},auditLogId});
-   if(b.status==='CONFIRMED'){const intent=await persistReleaseIntent(tx,{tenantId:order.tenantId,userId:order.requesterId,orderId:order.id,orderReference:order.id.slice(-8),releasedById:user.id,releasedByRole:user.platformRole,channel:'IN_APP'});releaseIntentId=intent.id;await recordOrderCommission(tx,{orderId:order.id,tenantId:order.tenantId,supplierId:order.supplierId,grossAmount:Number(order.total??0),currency:order.currency,actorId:user.id,actorRole:user.platformRole});}}
+   // Production is strictly referral-only: no marketplace commission is charged
+   // on confirmation. Historical PlatformCommission rows remain readable for
+   // audit, but no new charge is ever created from this path.
+   if(b.status==='CONFIRMED'){const intent=await persistReleaseIntent(tx,{tenantId:order.tenantId,userId:order.requesterId,orderId:order.id,orderReference:order.id.slice(-8),releasedById:user.id,releasedByRole:user.platformRole,channel:'IN_APP'});releaseIntentId=intent.id;}}
   return changed;
  });
  if(result.count!==1)return NextResponse.json({error:'The order changed. Refresh before acting.'},{status:409});
