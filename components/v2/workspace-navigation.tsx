@@ -4,7 +4,7 @@ import {usePathname, useSearchParams} from 'next/navigation';
 import { BarChart3, BriefcaseBusiness, Building2, ChartNoAxesCombined, ClipboardCheck, FileCheck2, Handshake, House, Landmark, PackageCheck, Route, ScanSearch, Search, ShieldCheck, SlidersHorizontal, type LucideIcon } from 'lucide-react';
 import { navigationForRole, type NavigationIcon } from '@/lib/dashboard/role-navigation';
 
-const icons: Record<NavigationIcon, LucideIcon> = { home: House, search: Search, approval: ClipboardCheck, receipt: PackageCheck, insights: ChartNoAxesCombined, planning: BarChart3, funding: Landmark, catalogue: ScanSearch, fulfilment: Handshake, invoice: FileCheck2, carrier: Route, handoff: BriefcaseBusiness, evidence: FileCheck2, governance: SlidersHorizontal, audit: ShieldCheck, security: ShieldCheck, profile: Building2 };
+const icons: Record<NavigationIcon, LucideIcon> = { home: House, search: Search, approval: ClipboardCheck, receipt: PackageCheck, insights: ChartNoAxesCombined, planning: BarChart3, funding: Landmark, catalogue: ScanSearch, fulfilment: Handshake, invoice: FileCheck2, carrier: Route, handoff: BriefcaseBusiness, evidence: FileCheck2, governance: SlidersHorizontal, audit: ShieldCheck, security: ShieldCheck, profile: Building2, readiness: ShieldCheck };
 
 export function isWorkspaceNavigationActive(href: string, pathname: string, search: string) {
  const target = new URL(href, 'https://workspace.invalid');
