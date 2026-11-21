@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-preview-theme="synthesis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HotelsVendors — G7 theme preview (dual model)</title>
+<style>
+  :root{
+    --mark:#ed1c24; --mark-sub:#6d6e71;
+    --ice:#5B92FE; --ice-strong:#3f78e0; --ice-wash:#e3eef7; --ice-line:#9dc3e6;
+    --mint:#2f7d4f; --amber:#a46a00; --red:#b3261e;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  /* ---------- Direction B: charcoal shell + opaque porcelain planes ---------- */
+  html[data-preview-theme="synthesis"]{
+    --shell:#14181c; --shell-2:#0f1215; --shell-text:#e8edf1; --shell-muted:#93a2ad; --shell-line:#2a3137;
+    --plane:#fbfbf7; --plane-2:#f1f0e8; --plane-ink:#1a222b; --plane-muted:#5f6b73; --plane-line:#d7dbd9;
+    --accent:#3f78e0; --accent-soft:#e3eef7;
+    --panel-radius:8px; --panel-blur:none; --panel-bg:var(--plane); --panel-border:1px solid var(--plane-line);
+    --panel-shadow:0 1px 2px rgba(20,37,48,.05);
+    --header-bg:var(--shell); --header-text:#fff;
+    --frame-bg:var(--shell-2);
+  }
+
+  /* ---------- Direction A: current G7 dark glassmorphism ---------- */
+  html[data-preview-theme="glass"]{
+    --shell:rgba(10,14,19,.72); --shell-2:radial-gradient(1200px 600px at 15% -10%, #16283a 0%, #080b0f 58%, #05070a 100%);
+    --shell-text:#f3f7fa; --shell-muted:#a7b6c2; --shell-line:rgba(255,255,255,.10);
+    --plane:rgba(255,255,255,.05); --plane-2:rgba(255,255,255,.035);
+    --plane-ink:#f3f7fa; --plane-muted:#a7b6c2; --plane-line:rgba(255,255,255,.10);
+    --accent:#5B92FE; --accent-soft:rgba(91,146,254,.14);
+    --panel-radius:16px; --panel-blur:blur(14px); --panel-bg:var(--plane); --panel-border:1px solid rgba(255,255,255,.10);
+    --panel-shadow:0 18px 48px rgba(0,0,0,.28);
+    --header-bg:rgba(8,11,15,.66); --header-text:#fff;
+    --frame-bg:#05070a;
+  }
+
+  html[data-preview-theme="glass"] .mark-path{fill:#fff !important}
+  html[data-preview-theme="synthesis"] .mark-path{fill:#333132 !important}
+  html[data-preview-theme="glass"] .logo-word{fill:#fff !important}
+  html[data-preview-theme="synthesis"] .logo-word{fill:#1a222b !important}
+
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);background:#e9ecee;color:#1a222b;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit}
+  .stage{padding:18px;display:grid;gap:14px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:18px;align-items:end;max-width:1440px;margin:0 auto;width:100%}
+  .control{display:grid;gap:6px}
+  .control>span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5f6b73;font-weight:800}
+  .seg{display:inline-flex;border:1px solid #cbd3d1;background:#fff;border-radius:8px;overflow:hidden}
+  .seg button{border:0;background:transparent;padding:9px 13px;font-size:12px;font-weight:700;color:#40515c;cursor:pointer}
+  .seg button+button{border-left:1px solid #d7dbd9}
+  .seg button[aria-pressed="true"]{background:#1a222b;color:#fff}
+  .hint{max-width:1440px;margin:0 auto;width:100%;font-size:11.5px;line-height:1.6;color:#4e5c65;border-left:3px solid var(--ice-strong);padding-left:10px}
+
+  .frame{max-width:1440px;margin:0 auto;width:100%;background:var(--frame-bg);border:1px solid #cfd5d3;overflow:hidden;transition:max-width .2s ease}
+  .frame[data-vp="1024"]{max-width:1024px}
+  .frame[data-vp="768"]{max-width:768px}
+  .frame[data-vp="390"]{max-width:390px}
+
+  .topbar{height:60px;display:flex;align-items:center;gap:14px;padding:0 22px;background:var(--header-bg);color:var(--header-text);border-bottom:1px solid var(--shell-line)}
+  .topbar svg{width:74px;height:40px;flex:none}
+  .topbar .divider{width:1px;height:24px;background:var(--shell-line)}
+  .topbar .appname{font-size:13px;font-weight:750;letter-spacing:-.01em}
+  .topbar .spacer{flex:1}
+  .topbar .rolechip{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--shell-line);border-radius:999px;color:var(--shell-text)}
+  .topbar .avatar{width:28px;height:28px;border-radius:50%;background:#3f78e0;display:grid;place-items:center;font-size:11px;font-weight:800}
+
+  .demo{display:flex;align-items:center;gap:8px;padding:8px 22px;background:#fff4d6;color:#7a5200;font-size:10.5px;font-weight:750;letter-spacing:.06em;border-bottom:1px solid #e9c26d}
+  .demo b{background:#7a5200;color:#fff;padding:2px 6px;border-radius:3px;letter-spacing:.1em}
+
+  .layout{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:640px}
+  .side{background:var(--shell);color:var(--shell-text);border-right:1px solid var(--shell-line);padding:18px 12px}
+  .side .label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--shell-muted);padding:0 10px 8px;font-weight:800}
+  .side a{display:flex;align-items:center;gap:9px;min-height:38px;padding:0 10px;border-radius:8px;color:var(--shell-muted);font-size:12px;font-weight:650;text-decoration:none;margin:2px 0}
+  .side a.active{background:var(--accent-soft);color:var(--accent)}
+  .side .sep{height:1px;background:var(--shell-line);margin:14px 10px}
+  .side small{display:block;padding:8px 10px;color:var(--shell-muted);font-size:10px;line-height:1.5}
+
+  .body{padding:26px 28px 34px;background:var(--shell-2);color:var(--shell-text);min-width:0}
+  .eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:850}
+  h1{font-size:29px;line-height:1.08;letter-spacing:-.045em;margin:8px 0 6px}
+  .lede{margin:0 0 20px;color:var(--shell-muted);font-size:12px;line-height:1.6;max-width:760px}
+
+  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
+  .kpi{background:var(--panel-bg);border:var(--panel-border);border-radius:var(--panel-radius);backdrop-filter:var(--panel-blur);-webkit-backdrop-filter:var(--panel-blur);box-shadow:var(--panel-shadow);padding:11px 12px;min-width:0}
+  .kpi span{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--plane-muted);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi strong{display:block;margin-top:6px;font-size:19px;letter-spacing:-.03em;color:var(--plane-ink);font-variant-numeric:tabular-nums}
+  .kpi small{display:block;margin-top:3px;font-size:9.5px;color:var(--plane-muted)}
+
+  .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
+  .panel{background:var(--panel-bg);border:var(--panel-border);border-radius:var(--panel-radius);backdrop-filter:var(--panel-blur);-webkit-backdrop-filter:var(--panel-blur);box-shadow:var(--panel-shadow);overflow:hidden;min-width:0}
+  .panel-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--plane-line)}
+  .panel-head h2{margin:0;font-size:13px;letter-spacing:-.01em;color:var(--plane-ink)}
+  .panel-head .tag{margin-left:auto;font-size:9px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--plane-line);border-radius:999px;color:var(--plane-muted)}
+  .panel-head .tag.laneA{color:var(--accent);border-color:var(--accent)}
+  .panel-body{padding:6px 15px 14px}
+
+  table{width:100%;border-collapse:collapse;font-size:11px;color:var(--plane-ink);font-variant-numeric:tabular-nums}
+  th{text-align:left;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--plane-muted);font-weight:850;padding:8px 6px;border-bottom:1px solid var(--plane-line);white-space:nowrap}
+  td{padding:9px 6px;border-bottom:1px solid var(--plane-line);vertical-align:top;line-height:1.4}
+  tr:last-child td{border-bottom:0}
+  td b{font-weight:700}
+  td small{display:block;color:var(--plane-muted);font-size:9.5px;margin-top:2px}
+  .withheld{color:var(--plane-muted);font-style:italic}
+  .st{display:inline-block;font-size:8.5px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:4px;border:1px solid currentColor}
+  .st.ok{color:var(--mint)} .st.wait{color:var(--amber)} .st.hold{color:var(--red)} .st.info{color:var(--accent)}
+  .note{font-size:9.5px;line-height:1.5;color:var(--plane-muted);padding:9px 15px;border-top:1px solid var(--plane-line)}
+
+  .lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px}
+  .trail{list-style:none;margin:0;padding:8px 15px 14px;display:grid;gap:0}
+  .trail li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--plane-line)}
+  .trail li:last-child{border-bottom:0}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:4px}
+  .trail strong{font-size:11px;color:var(--plane-ink)}
+  .trail small{display:block;font-size:9.5px;color:var(--plane-muted);margin-top:2px}
+
+  .fund{padding:12px 15px 14px;display:grid;gap:9px}
+  .bal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .bal div{border:1px solid var(--plane-line);border-radius:6px;padding:9px;background:var(--plane-2)}
+  .bal span{display:block;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--plane-muted);font-weight:800}
+  .bal strong{display:block;margin-top:5px;font-size:15px;color:var(--plane-ink);font-variant-numeric:tabular-nums}
+  .flow{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--plane-muted);flex-wrap:wrap}
+  .flow b{color:var(--plane-ink)}
+  .flow i{font-style:normal;color:var(--accent)}
+
+  .assistant{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 15px}
+  .assistant .badge{font-size:9px;font-weight:850;letter-spacing:.1em;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:4px 6px}
+  .assistant p{margin:0;font-size:11px;color:var(--plane-ink);line-height:1.5}
+  .assistant p small{display:block;color:var(--plane-muted);font-size:9.5px;margin-top:3px}
+  .assistant button{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}
+
+  .decision{max-width:1440px;margin:0 auto;width:100%;background:#fff;border:1px solid #cbd3d1;padding:14px 16px;font-size:11.5px;line-height:1.7;color:#40515c}
+  .decision b{color:#1a222b}
+
+  @media(max-width:1024px){
+    .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cols,.lower{grid-template-columns:1fr}
+    .layout{grid-template-columns:180px minmax(0,1fr)}
+  }
+  @media(max-width:768px){
+    .layout{grid-template-columns:1fr}
+    .side{display:none}
+    .body{padding:20px 18px 28px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    h1{font-size:26px}
+  }
+  @media(max-width:390px){
+    .topbar{padding:0 12px;gap:8px}.topbar .appname{font-size:11px}
+    .body{padding:16px 12px 24px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .kpi strong{font-size:16px}
+    table{font-size:10px}th,td{padding:7px 4px}
+    .bal{grid-template-columns:1fr}
+    .assistant{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="toolbar">
+    <div class="control">
+      <span>G7 direction</span>
+      <div class="seg" id="themeSeg">
+        <button data-theme="synthesis" aria-pressed="true">B · Charcoal + porcelain</button>
+        <button data-theme="glass" aria-pressed="false">A · Dark glassmorphism</button>
+      </div>
+    </div>
+    <div class="control">
+      <span>Lane</span>
+      <div class="seg" id="laneSeg">
+        <button data-lane="both" aria-pressed="true">Both</button>
+        <button data-lane="a" aria-pressed="false">A · Sealed RFQ</button>
+        <button data-lane="b" aria-pressed="false">B · Direct sourcing</button>
+      </div>
+    </div>
+    <div class="control">
+      <span>Breakpoint</span>
+      <div class="seg" id="vpSeg">
+        <button data-vp="1440" aria-pressed="true">1440</button>
+        <button data-vp="1024" aria-pressed="false">1024</button>
+        <button data-vp="768" aria-pressed="false">768</button>
+        <button data-vp="390" aria-pressed="false">390</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint">This is a static <b>prototype for a theme decision</b>, not a running screen. All numbers are labelled DEMO FIXTURE. Compare the same content under both directions; use the breakpoint buttons to check that nothing clips.</p>
+
+  <div class="frame" id="frame" data-vp="1440">
+    <div class="topbar">
+      <svg viewBox="0 0 71.2 37.97" aria-label="HotelsVendors logo" role="img">
+        <g>
+          <path class="mark-path" fill="#ed1c24" d="M40.5,11.73 35.94,7.1 33.33,7.1 40.5,14.2 42.26,12.55 42.26,1.98 40.5,1.98 40.5,11.73Z"/>
+          <path class="mark-path" fill="#ed1c24" d="M28.96,17.67 32.39,21.15 35.01,21.15 28.96,15.13 28.96,17.67Z"/>
+          <path class="mark-path" fill="#ed1c24" d="M35.6,0s-3.13,.52-5.04,2.76-1.61,5.04-1.61,5.04l5.75,5.76-1.16,1.16-4.59-4.57v2.5l8.41,8.48h2.62l-5.15-5.13,1.16-1.16,6.27,6.29v-2.62L30.79,7.06s.07-1.91,1.46-3.44c1.38-1.53,3.7-1.64,3.7-1.64h4.56l1.76-1.98h-6.66Z"/>
+        </g>
+        <g class="logo-word" fill="#333132">
+          <path d="M4.84,26.57v5.83h-1.17v-2.48H1.17v2.48H0v-5.83H1.17v2.4H3.67v-2.4h1.17Z"/>
+          <path d="M7.19,32.07c-.46-.26-.82-.61-1.09-1.07-.27-.45-.4-.97-.4-1.54s.13-1.08,.4-1.53c.27-.45,.63-.81,1.09-1.07,.46-.26,.96-.38,1.5-.38s1.05,.13,1.51,.38c.45,.26,.81,.61,1.08,1.07,.26,.45,.4,.96,.4,1.53s-.13,1.09-.4,1.54c-.26,.45-.62,.81-1.08,1.07s-.96,.38-1.5,.38-1.05-.13-1.5-.38Zm2.43-.9c.27-.16,.48-.38,.63-.68,.15-.3,.23-.64,.23-1.03s-.08-.73-.23-1.02c-.15-.29-.36-.52-.63-.67-.27-.16-.58-.23-.93-.23s-.66,.08-.93,.23c-.27,.16-.48,.38-.63,.67s-.23,.63-.23,1.02,.08,.73,.23,1.03c.15,.29,.36,.52,.63,.68,.27,.16,.58,.24,.93,.24s.66-.08,.93-.24Z"/>
+          <path d="M16.51,26.57v.94h-1.55v4.88h-1.17v-4.88h-1.55v-.94h4.28Z"/>
+          <path d="M18.53,27.51v1.46h1.96v.93h-1.96v1.54h2.21v.95h-3.38v-5.84h3.38v.95h-2.21Z"/>
+          <path d="M22.97,31.47h1.92v.93h-3.09v-5.83h1.17v4.9Z"/>
+          <path d="M37.95,26.57l-2.14,5.83h-1.42l-2.14-5.83h1.25l1.6,4.63,1.59-4.63h1.24Z"/>
+          <path d="M48.08,32.4h-1.17l-2.65-4v4h-1.17v-5.84h1.17l2.65,4.01v-4.01h1.17v5.84Z"/>
+          <path d="M52.88,26.93c.46,.24,.82,.58,1.08,1.02,.25,.44,.38,.96,.38,1.54s-.13,1.1-.38,1.53c-.25,.44-.61,.77-1.08,1.01-.47,.24-1,.36-1.62,.36h-2.04v-5.83h2.04c.61,0,1.15,.12,1.62,.36Zm-.24,3.98c.33-.33,.5-.8,.5-1.41s-.17-1.08-.5-1.42c-.33-.34-.81-.51-1.42-.51h-.83v3.85h.83c.61,0,1.09-.17,1.42-.5Z"/>
+        </g>
+      </svg>
+      <div class="divider"></div>
+      <div class="appname">Network Workbench</div>
+      <div class="spacer"></div>
+      <div class="rolechip">Hotel buyer · Demo tenant</div>
+      <div class="avatar">HV</div>
+    </div>
+
+    <div class="demo"><b>DEMO FIXTURE</b> Synthetic values only. No live supplier, hotel, funder or ETA data is shown.</div>
+
+    <div class="layout">
+      <aside class="side">
+        <div class="label">Procurement</div>
+        <a class="active" href="#">Decision desk</a>
+        <a href="#">Sealed RFQ</a>
+        <a href="#">Direct sourcing</a>
+        <a href="#">Orders &amp; receipts</a>
+        <div class="sep"></div>
+        <div class="label">Governance</div>
+        <a href="#">Budget &amp; authority</a>
+        <a href="#">Evidence trail</a>
+        <a href="#">Funding desk</a>
+        <div class="sep"></div>
+        <small>Role and tenant are server-controlled. This prototype does not implement switching.</small>
+      </aside>
+
+      <main class="body">
+        <div class="eyebrow">Hotel buyer · period W-27</div>
+        <h1>Procurement control desk</h1>
+        <p class="lede">Two sourcing lanes on one screen. Lane A keeps supplier identity sealed until authorised execution. Lane B shows supplier-owned listings as information only — never an HV binding offer — and records provenance for the data engine.</p>
+
+        <section class="kpis" aria-label="Key figures">
+          <div class="kpi"><span>Approved budget</span><strong>EGP 1.42m</strong><small>W-27 · Finance signed</small></div>
+          <div class="kpi"><span>Committed</span><strong>EGP 684k</strong><small>48% of envelope</small></div>
+          <div class="kpi"><span>Projected</span><strong>EGP 901k</strong><small>L0–L3 bands</small></div>
+          <div class="kpi"><span>Evidence coverage</span><strong>86%</strong><small>INFERENCE · E-114</small></div>
+          <div class="kpi"><span>Cash gap</span><strong>88 days</strong><small>Partner-funded · demo</small></div>
+          <div class="kpi"><span>Exceptions</span><strong>2</strong><small>Awaiting Finance</small></div>
+        </section>
+
+        <div class="cols">
+          <section class="panel" id="laneA">
+            <div class="panel-head"><h2>Sealed RFQ — supplier-neutral</h2><span class="tag laneA">Lane A</span></div>
+            <div class="panel-body">
+              <table>
+                <thead><tr><th>Requirement</th><th>Qty</th><th>Responses</th><th>Price band</th><th>State</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Laundry detergent · 20L</b><small>REF-2281 · housekeeping</small></td><td>120</td><td>6 sealed</td><td>EGP 148–171</td><td><span class="st ok">Comparable</span></td></tr>
+                  <tr><td><b>Linen bags · 40×60</b><small>REF-2294 · laundry</small></td><td>900</td><td>4 sealed</td><td>EGP 6.2–7.1</td><td><span class="st ok">Comparable</span></td></tr>
+                  <tr><td><b>Room amenity set</b><small>REF-2306 · guest supplies</small></td><td>2,400</td><td>2 sealed</td><td><span class="withheld">Below min responses</span></td><td><span class="st wait">Insufficient</span></td></tr>
+                  <tr><td><b>Steam iron spare parts</b><small>REF-2312 · engineering</small></td><td>18</td><td class="withheld">Withheld</td><td class="withheld">Withheld until award</td><td><span class="st info">Sealed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note">Supplier identity, source URL, stock, binding offers and private terms are withheld in Lane A until authorised execution and invoicing.</div>
+          </section>
+
+          <section class="panel" id="laneB">
+            <div class="panel-head"><h2>Direct sourcing — known suppliers</h2><span class="tag">Lane B</span></div>
+            <div class="panel-body">
+              <table>
+                <thead><tr><th>Supplier listing</th><th>SKU</th><th>Listed price*</th><th>Provenance</th><th>Funding</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Demo Supplier 01</b><small>Supplier-owned website</small></td><td>LD-20L</td><td>EGP 155</td><td><span class="st info">Rights reviewed</span></td><td><span class="st ok">Eligible</span></td></tr>
+                  <tr><td><b>Demo Supplier 02</b><small>Supplier-owned catalogue</small></td><td>LB-4060</td><td>EGP 6.8</td><td><span class="st info">Rights reviewed</span></td><td><span class="st wait">Pending ETA</span></td></tr>
+                  <tr><td><b>Fixture distributor — private</b><small>Hotel-referred</small></td><td>AM-SET</td><td class="withheld">Not published</td><td><span class="st hold">Unqualified</span></td><td><span class="st hold">Blocked</span></td></tr>
+                  <tr><td><b>Demo Supplier 03</b><small>Supplier-owned website</small></td><td>SI-118</td><td>EGP 940</td><td><span class="st wait">Source pending</span></td><td><span class="st hold">Hold</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note">* Informational listing price from the supplier's own site. Not an HV offer, not stock, not a binding term. Referred suppliers stay tenant-private until platform-qualified.</div>
+          </section>
+        </div>
+
+        <div class="lower">
+          <section class="panel">
+            <div class="panel-head"><h2>Execution evidence trail</h2><span class="tag">Append-only target</span></div>
+            <ul class="trail">
+              <li><span class="dot"></span><span><strong>Requirement approved</strong><small>Authority matrix · hash H-8812 · before/after snapshot</small></span><span class="st ok">Verified</span></li>
+              <li><span class="dot"></span><span><strong>Sealed responses compared</strong><small>6 responses · band EGP 148–171 · no identity disclosed</small></span><span class="st ok">Verified</span></li>
+              <li><span class="dot"></span><span><strong>PO issued</strong><small>PO-4471 · split across 3 sources · hotel sees one PO</small></span><span class="st ok">Verified</span></li>
+              <li><span class="dot"></span><span><strong>Goods receipt</strong><small>2 line variances · photo evidence attached</small></span><span class="st wait">Review</span></li>
+              <li><span class="dot"></span><span><strong>ETA invoice</strong><small>UUID present · submission target, not live in this prototype</small></span><span class="st hold">Not live</span></li>
+            </ul>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Partner funding desk</h2><span class="tag">Demo</span></div>
+            <div class="fund">
+              <div class="bal">
+                <div><span>Funder available</span><strong>100,000</strong></div>
+                <div><span>Local reservations</span><strong>20,000</strong></div>
+                <div><span>Available to order</span><strong>80,000</strong></div>
+              </div>
+              <div class="flow"><b>chv000</b><i>→</i> reserve <i>→</i> partner approval <i>→</i> drawn <i>→</i> repay. HV holds no cash and no inventory. Funder owns underwriting.</div>
+              <div class="flow">No funder credentials, ETA tokens or supplier PII appear in any URL or client bundle.</div>
+              <div class="flow"><span class="st hold">No funder provisioned</span> <span class="st hold">ETA submission disabled</span></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel assistant">
+          <span class="badge">INFERENCE</span>
+          <p>Within the approved envelope, reallocation of EGP 18,400 from amenity sets to laundry consumables is recommended; evidence E-114, E-207. Auditor verdict required before any directive.<small>Recommendation only — no purchase is initiated by this assistant.</small></p>
+          <button type="button">View evidence</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="decision">
+    <b>What to check before approving.</b>
+    Direction B: charcoal frame, opaque porcelain data planes, ice-blue only as signal, no stacked translucency — legible at 390px.
+    Direction A: translucent panels, blurred layers, near-black ground, ice-blue accents — check whether dense tables stay readable.
+    The content is identical in both so the decision is about the system, not the sample data. Switching lanes changes disclosure, not the theme.
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const frame = document.getElementById('frame');
+  function wire(id, attr, onPick){
+    const seg = document.getElementById(id);
+    seg.addEventListener('click', e => {
+      const b = e.target.closest('button'); if(!b) return;
+      seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      onPick(b.dataset[attr]);
+    });
+  }
+  wire('themeSeg','theme', v => root.dataset.previewTheme = v);
+  wire('vpSeg','vp', v => frame.dataset.vp = v);
+  wire('laneSeg','lane', v => {
+    document.getElementById('laneA').style.display = (v === 'b') ? 'none' : '';
+    document.getElementById('laneB').style.display = (v === 'a') ? 'none' : '';
+  });
+</script>
+</body>
+</html>
