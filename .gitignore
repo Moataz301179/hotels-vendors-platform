@@ -25,6 +25,7 @@ tools.yaml
 
 # production
 /build
+/release/
 
 # HOVIN generated runtime artifacts. Native source projects remain trackable.
 /mobile/node_modules/
@@ -86,7 +87,6 @@ crew/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
 *.rdb
-mktemp(5792) MallocStackLogging: could not tag MSL-related memory as no_footprint, so those pages will be included in process footprint - No such file or directory (2)
 
 # Generated recovery reports
 recovery-reports/
