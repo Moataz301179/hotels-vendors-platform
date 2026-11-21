@@ -489,6 +489,12 @@ export interface AdminOverrideRequest {
 export async function adminOverride(
   req: AdminOverrideRequest
 ): Promise<{ success: boolean; error?: string }> {
+  // G10: the payment guarantee is absolute. No override may waive it; a
+  // verified guarantee must be recorded through setPaymentGuarantee first.
+  if (req.waivePaymentGuarantee) {
+    return { success: false, error: "PAYMENT_GUARANTEE_CANNOT_BE_WAIVED" };
+  }
+
   // Validate reason length
   if (req.reason.length < 20) {
     return { success: false, error: "Reason must be at least 20 characters" };

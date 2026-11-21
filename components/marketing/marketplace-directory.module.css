@@ -17,7 +17,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.toolbar h2 {
+.toolbar h1 {
   max-width: 760px;
   margin: 8px 0 8px;
   font-family: var(--font-display);
@@ -537,7 +537,7 @@
     padding: 34px 0 22px;
     gap: 14px;
   }
-  .toolbar h2 {
+  .toolbar h1 {
     font-size: 31px;
   }
   .toolbar > div > p:not(.eyebrow) {

@@ -15,8 +15,10 @@ const PUBLIC_PATHS = new Set([
   "/verify-email", "/catalog", "/sandbox", "/demo", "/hotels", "/hotels/join",
   "/marketplace", "/platform", "/solutions", "/security-overview", "/hotels/signup", "/suppliers/signup", "/carriers/portal", "/suppliers/join", "/about", "/pricing", "/solutions",
   "/contact", "/become-supplier", "/social-media", "/offline", "/help", "/flow",
-  // Funder-specific paths and pre-handoff branding are not public (referral-only
-  // disclosure boundary). Partner portal access is authenticated, not anonymous.
+  // Funder-named paths (/financing/oliv, /oliv/referral) and pre-handoff
+  // branding are removed from the explicit public allow-list (referral-only
+  // disclosure boundary). The generic /funders/portal sign-in page remains a
+  // normal marketing page via the default non-protected pass-through.
   "/api/health", "/api/v1/products",
   "/api/v1/contact", "/api/v1/cms/content", "/api/v1/leads/capture",
 ]);

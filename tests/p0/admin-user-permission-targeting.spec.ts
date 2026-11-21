@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const m = vi.hoisted(() => ({ actor: vi.fn(), tenants: vi.fn(), tenant: vi.fn(), grants: vi.fn(), users: vi.fn(), user: vi.fn(), userUpdate: vi.fn(), permission: vi.fn(), upsert: vi.fn(), audit: vi.fn(), transaction: vi.fn() }));
+const m = vi.hoisted(() => ({ actor: vi.fn(), tenants: vi.fn(), tenant: vi.fn(), grants: vi.fn(), users: vi.fn(), user: vi.fn(), userUpdate: vi.fn(), permission: vi.fn(), upsert: vi.fn(), revoke: vi.fn(), audit: vi.fn(), transaction: vi.fn() }));
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
 vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: m.tenants, managedHotelTenant: m.tenant }));
 vi.mock("@/lib/audit/tamper-proof", () => ({ appendAuditEntry: m.audit }));
-vi.mock("@/lib/prisma", () => ({ prisma: { userPermissionGrant: { findMany: m.grants, upsert: m.upsert }, user: { findMany: m.users, findFirst: m.user }, permission: { findFirst: m.permission }, $transaction: m.transaction } }));
+vi.mock("@/lib/prisma", () => ({ prisma: { userPermissionGrant: { findMany: m.grants, upsert: m.upsert, update: m.revoke }, user: { findMany: m.users, findFirst: m.user, update: m.userUpdate }, permission: { findFirst: m.permission }, $transaction: m.transaction } }));
 
-import { GET, PATCH, POST } from "@/app/api/v2/admin/user-permissions/route";
+import { DELETE, GET, PATCH, POST } from "@/app/api/v2/admin/user-permissions/route";
 
 const actor = { id: "platform-admin", tenantId: "platform-tenant", platformRole: "ADMIN", role: "OWNER" };
 const request = (body: unknown) => new Request("https://hotelsvendors.com/api/v2/admin/user-permissions", {
@@ -16,7 +16,7 @@ const request = (body: unknown) => new Request("https://hotelsvendors.com/api/v2
   body: JSON.stringify(body),
 });
 
-describe("hotel organization permission grants", () => {
+describe("hotel organization permission authority (G2: role-assigned only)", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     m.actor.mockResolvedValue(actor);
@@ -28,34 +28,35 @@ describe("hotel organization permission grants", () => {
     m.userUpdate.mockResolvedValue({ id: "hotel-owner", role: "OWNER" });
     m.permission.mockResolvedValue({ id: "approve-permission", code: "order:approve" });
     m.upsert.mockResolvedValue({ id: "grant-1", tenantId: "hotel-tenant", userId: "hotel-owner" });
+    m.revoke.mockResolvedValue({ id: "grant-1" });
     m.audit.mockResolvedValue(undefined);
-    m.transaction.mockImplementation((fn: (tx: unknown) => unknown) => fn({ userPermissionGrant: { upsert: m.upsert }, user: { update: m.userUpdate } }));
+    m.transaction.mockImplementation((fn: (tx: unknown) => unknown) => fn({ userPermissionGrant: { upsert: m.upsert, update: m.revoke }, user: { update: m.userUpdate } }));
   });
 
-  it("lists grants and active hotel members only for the selected hotel organization", async () => {
+  it("lists only active hotel members, never individual permission grants", async () => {
     const response = await GET(new Request("https://hotelsvendors.com/api/v2/admin/user-permissions?tenantId=hotel-tenant"));
 
     expect(response.status).toBe(200);
-    expect(m.grants).toHaveBeenCalledWith(expect.objectContaining({ where: { tenantId: "hotel-tenant" } }));
+    expect(m.grants).not.toHaveBeenCalled();
+    expect(await response.json()).toMatchObject({ grants: [] });
     expect(m.users).toHaveBeenCalledWith(expect.objectContaining({ where: { tenantId: "hotel-tenant", status: "ACTIVE", deletedAt: null } }));
   });
 
-  it("grants order approval to a selected hotel member and audits that hotel tenant", async () => {
+  it("refuses to grant an individual permission", async () => {
     const response = await POST(request({ tenantId: "hotel-tenant", userId: "hotel-owner", permissionCode: "order:approve" }));
 
-    expect(response.status).toBe(201);
-    expect(m.user).toHaveBeenCalledWith({ where: { id: "hotel-owner", tenantId: "hotel-tenant", status: "ACTIVE", deletedAt: null }, select: { id: true } });
-    expect(m.upsert).toHaveBeenCalledWith(expect.objectContaining({ where: { tenantId_userId_permissionId: { tenantId: "hotel-tenant", userId: "hotel-owner", permissionId: "approve-permission" } } }));
-    expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({ tenantId: "hotel-tenant", changes: expect.objectContaining({ delegatedPermission: "order:approve" }) }), expect.anything());
+    expect(response.status).toBe(410);
+    expect(await response.json()).toMatchObject({ error: "INDIVIDUAL_GRANTS_RETIRED" });
+    expect(m.upsert).not.toHaveBeenCalled();
+    expect(m.audit).not.toHaveBeenCalled();
   });
 
-  it("does not grant access when the selected hotel organization is unavailable", async () => {
-    m.tenant.mockResolvedValue(null);
+  it("refuses to revoke an individual permission", async () => {
+    const response = await DELETE(request({ tenantId: "hotel-tenant", grantId: "grant-1" }));
 
-    const response = await POST(request({ tenantId: "other-tenant", userId: "hotel-owner", permissionCode: "order:approve" }));
-
-    expect(response.status).toBe(404);
-    expect(m.upsert).not.toHaveBeenCalled();
+    expect(response.status).toBe(410);
+    expect(await response.json()).toMatchObject({ error: "INDIVIDUAL_GRANTS_RETIRED" });
+    expect(m.revoke).not.toHaveBeenCalled();
   });
 
   it("assigns an explicit organization approver role to a selected hotel member and audits it", async () => {

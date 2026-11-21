@@ -63,9 +63,9 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
           <div>
             <div className="flex items-center gap-2">
               <Banknote size={16} className="text-emerald-600" />
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Cash-out in 48h</span>
+              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Funding referral</span>
             </div>
-            <h3 className="mt-1 text-lg font-bold text-slate-900 tracking-tight">Reverse-factoring breakdown</h3>
+            <h3 className="mt-1 text-lg font-bold text-slate-900 tracking-tight">Referral breakdown</h3>
             <p className="text-[11px] text-slate-400 font-mono mt-0.5">
               {poRef} · {property}
             </p>
@@ -103,8 +103,8 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
             </span>
           </div>
           <p className="mt-1.5 text-[10px] text-slate-400 leading-relaxed">
-            48h disbursal via licensed grantors. Non-recourse facility — credit
-            underwriting held against the corporate hotel buyer, off HOTELSVENDORS' balance sheet.
+            Referral only. HOTELSVENDORS does not approve, underwrite, disburse or
+            settle funding. The licensed provider makes its own assessment.
           </p>
         </div>
 
@@ -134,7 +134,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
             className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-md hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <Clock size={14} />
-            Request 48h cash-out
+            Continue to referral
             <ArrowRight size={14} />
           </button>
           <p className="mt-2 text-center text-[10px] text-slate-400">
