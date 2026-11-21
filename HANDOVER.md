@@ -1,5 +1,16 @@
 # HotelsVendors — Production-Ready Handover
 
+## Current release candidate — 2026-11-21 (supersedes the pass below)
+
+- **Source revision:** `2a6cc5a8` on `staging/5-code-stack-onboarding-coverage-operating-category` (18 ahead of `origin/main` before these two commits; clean fast-forward). Commits added since the pass below: `9c5965f3` and `2a6cc5a8`. Pushed: **no**. Deployed: **no**.
+- **Commission removed by owner decision:** `app/api/v2/orders/route.ts` no longer writes `PlatformCommission` on `CONFIRMED`; `lib/fintech/order-commission.ts` is a read-only historical reconciliation helper with no writer. Live backup clone shows **0** `PlatformCommission` rows, so nothing was ever charged.
+- **Review residuals closed in `9c5965f3`:** role `enum`/`roleId` split-brain (new `lib/auth/role-mapping.ts` writes both, tenant-scoped); onboarding no longer assigns a permission-less role; RBAC ignores live `UserPermissionGrant` rows; `setPaymentGuarantee` re-proves ETA evidence in-transaction; `WAIVED` removed; manual override and atomic status update can no longer create/bypass the guarantee gate; funding copy genericized.
+- **Verification at `2a6cc5a8`:** `npx tsc --noEmit` clean; **900/900 tests** pass (184 files); targeted eslint 0 errors. Render proof from the prior pass remains 16/16 at 1440/1024/768/390; the two new commits touch no public page, layout or component used by those routes.
+- **Restorable Neon backup created and verified:** branch `predeploy-20261121-2a6cc5a8` (`br-proud-silence-b5kl1ah6`), child of production `br-green-block-b5wfx1ft` at parent LSN `0/1F1689C0`, created `2026-11-21T03:45:32Z`, state `ready`, read-write endpoint live. Query proof: 186 public base tables, 83 applied migrations (last `2026-11-21T03:17:42Z`), `User` 23 / `Tenant` 23 / `Order` 2 / `AuditLog` 376 / `PlatformCommission` 0 / `ChartOfAccount` 0 / `JournalLine` 0. No credential printed or committed.
+- **Review status:** architecture/data **VETO LIFTED**; security **VETO LIFTED**; fintech internal-demo **VETO LIFTED**, production condition (commission) now satisfied in code. Fintech production re-review on `2a6cc5a8` still to be re-run.
+- **Still owner-gated:** explicit owner + CRO **G7 signature** (owner stated they will provide it; not yet in repo); signed CFO/legal referral-only ruling if required beyond the commission removal; final merge approval to `main`; workflow dispatch. Full global `npm run lint` has legacy errors and is not a deploy gate.
+- **Exact next action:** push this branch, merge to `main` (clean fast-forward), wait for green `build` + `chromium` check-runs on the resulting SHA, obtain the G7 owner + CRO signature, then dispatch `HotelsVendors Production Deploy` from `main` with `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP` and verify `https://www.hotelsvendors.com/api/health` → 200. Do not fabricate the signature, ruling, backup confirmation or merge approval.
+
 ## Gate remediation pass — 2026-11-21
 
 - **Source revision:** `b9ba5d5c` on `staging/5-code-stack-onboarding-coverage-operating-category`, ahead 20 of its upstream. Pushed/deployed: **no**. `release/` is untracked standalone build output and was not staged.
