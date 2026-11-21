@@ -40,6 +40,7 @@ model Tenant {
   carts                             Cart[]
   competitors                       Competitor[]
   consentRecords                    ConsentRecord[]
+  funderReadinessChecks             FunderReadinessCheck[]
   consolidatedInvoices              ConsolidatedInvoice[]
   consolidatedOrders                ConsolidatedOrder[]
   creditFacilities                  CreditFacility[]
@@ -120,6 +121,9 @@ model Tenant {
   userPermissionGrants              UserPermissionGrant[]
   networkTransactions               NetworkTransaction[]
   networkTransactionEvents          NetworkTransactionEvent[]
+  publisherLogKeys                  PublisherLogKey[]
+  publisherItems                    PublisherItem[]
+  funderReadinessRows               FunderReadinessRow[]
 
   @@index([deletedAt], map: "Tenant_deleted_idx")
   @@index([parentTenantId], map: "Tenant_parent_idx")
@@ -297,6 +301,7 @@ model User {
   aiUsage                        AiUsage?
   carts                          Cart?
   consentRecords                 ConsentRecord[]
+  funderReadinessChecks          FunderReadinessCheck[]
   conversations                  Conversation[]
   Notification                   Notification[]
   NotificationPreference         NotificationPreference[]
@@ -2532,6 +2537,81 @@ model ConsentRecord {
   @@index([partnerId, status])
   @@index([tenantId])
   @@index([deletedAt], map: "ConsentRecord_deleted_idx")
+
+  funderReadinessChecks FunderReadinessCheck[]
+}
+
+/// Referral-only readiness checklist for an introduction to a licensed funder.
+///
+/// HotelsVendors records the member's self-declared answers, the readiness
+/// verdict, the consent and the handoff — never a credit decision. The licensed
+/// funder alone underwrites, prices, approves and funds. No funder identity is
+/// resolved until the handoff step, which happens server-side.
+///
+/// Referral lifecycle is MANUAL until a live partner API exists: every
+/// funder-owned field below is member-reported or staff-recorded, never an API
+/// response, and is labelled as such in the workspace.
+model FunderReadinessCheck {
+  id             String        @id @default(cuid())
+  tenantId       String
+  userId         String
+  /// HOTEL routes to Purchase Financing; SUPPLIER routes to Sales Financing.
+  platformRole   PlatformRole
+  /// PURCHASE_FINANCING | SALES_FINANCING
+  route          String
+  /// Version of the checklist wording the member saw.
+  checklistVersion String       @default("v1")
+
+  // ── Published eligibility gates, self-declared by the member ──────────────
+  /// Business registered in Egypt.
+  egyptianBusiness Boolean
+  /// Enrolled on the Egyptian Tax Authority e-invoicing platform.
+  etaEnrolled     Boolean
+  /// First invoice issued on that platform; must predate application by >6 months.
+  etaFirstInvoiceAt DateTime?
+  /// Sales recorded on that platform in the last 12 months (EGP) — must be >= 5,000,000.
+  etaSalesT12M    Decimal?      @db.Decimal(14, 2)
+
+  // ── Readiness verdict — never "approved" ─────────────────────────────────
+  /// READY_TO_APPLY | NOT_YET | NEEDS_REVIEW
+  verdict         String        @default("NOT_YET")
+  /// JSON array of unmet or pending gate codes shown back to the member.
+  verdictReasons  String        @default("[]")
+
+  // ── Consent ──────────────────────────────────────────────────────────────
+  consentRecordId String?
+  consent         ConsentRecord? @relation(fields: [consentRecordId], references: [id], onDelete: SetNull)
+
+  // ── Referral lifecycle (manual until a live API exists) ──────────────────
+  /// CHECKLIST_STARTED | CONSENTED | HANDED_OFF | MEMBER_CONFIRMED_APP |
+  /// RESULT_RECORDED | CLOSED
+  status          String        @default("CHECKLIST_STARTED")
+  handedOffAt     DateTime?
+  /// Member confirms they continued in the funder's mobile app.
+  memberConfirmedAt DateTime?
+  /// Reference the member supplies from the funder's app. Member-reported.
+  memberReference String?
+  /// Staff-recorded outcome. Never an API-sourced decision.
+  resultStatus    String?
+  resultNote      String?
+  resultRecordedAt DateTime?
+  resultRecordedBy String?
+  /// Set when staff verify this onboarding. Counts toward the credential gate
+  /// (3-4 verified onboardings before a partner API key may be requested).
+  verifiedOnboardingAt DateTime?
+
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  uuid            String?       @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt       DateTime?
+  tenant          Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@index([tenantId, platformRole])
+  @@index([userId, route])
+  @@index([verifiedOnboardingAt])
+  @@index([deletedAt], map: "FunderReadinessCheck_deleted_idx")
 }
 
 /// Oliv credit facility — synced from Oliv via webhooks.
@@ -3744,6 +3824,7 @@ enum EntityName {
   TERMS_AND_CONDITIONS
   DISCLOSURE
   DOCUMENT
+  FUNDER_READINESS
 }
 
 enum NotificationChannel {
@@ -5485,3 +5566,508 @@ model ConsentSignoff {
   @@index([tenantId, status])
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Procurement + Budgetary Models — M1 (5 days, "Filler 17 new models seeded per tenant; all tenant-scoped")
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum PoJourneyState {
+  DRAFT
+  SUBMITTED
+  APPROVAL_PENDING
+  APPROVED
+  CONFIRMED
+  IN_TRANSIT
+  DELIVERED
+  SETTLED
+  REJECTED
+  CANCELLED
+}
+
+model PurchaseOrder {
+  id            String          @id @default(cuid())
+  tenantId      String                            // G1
+  hotelId       String?
+  departmentId  String?
+  supplierId    String?
+  category      ProductCategory?
+  journeyState  PoJourneyState  @default(DRAFT)
+  totalAmount   Decimal?        @db.Decimal(12,2)
+  currency      String          @default("EGP")
+  createdById   String
+  submittedAt   DateTime?
+  approvedAt    DateTime?
+  confirmedAt   DateTime?
+  cancelledAt   DateTime?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  deletedAt     DateTime?
+  uuid          String?         @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  lineItems     PurchaseOrderLineItem[]
+  approvals     PurchaseOrderApproval[]
+  history       PurchaseOrderHistory[]
+  options       PurchaseOption[]
+  @@index([tenantId, journeyState])
+  @@index([hotelId])
+  @@index([departmentId])
+}
+
+model PurchaseOrderLineItem {
+  id             String          @id @default(cuid())
+  purchaseOrderId String                           // FK → PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  purchaseOrder  PurchaseOrder   @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  sku            String?
+  productId      String?
+  name           String
+  category       ProductCategory?
+  unitPrice      Decimal         @db.Decimal(12,2)
+  qty            Int             @default(1)
+  total          Decimal         @db.Decimal(12,2)
+  supplierId     String?
+  createdAt      DateTime        @default(now())
+  deletedAt      DateTime?
+  uuid           String?         @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([purchaseOrderId])
+}
+
+enum PoApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model PurchaseOrderApproval {
+  id              String           @id @default(cuid())
+  purchaseOrderId String                           // FK → PurchaseOrder (Restrict)
+  purchaseOrder   PurchaseOrder    @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  gate            String                           // e.g. "ZEE_GATE", "RFQ_SEAL_GATE", …
+  roleApproverId  String
+  approverName    String                           // approved-by-name (F4)
+  approverRole    String?
+  status          PoApprovalStatus  @default(PENDING)
+  text            String?                          // approval UI text (F4)
+  quotedNumbers   Json?                            // quoted numbers (F4)
+  approvedAt      DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  deletedAt       DateTime?
+  uuid            String?           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([purchaseOrderId, gate])
+}
+
+model PurchaseOrderHistory {
+  id              String           @id @default(cuid())
+  purchaseOrderId String                           // FK → PurchaseOrder (Cascade)
+  purchaseOrder   PurchaseOrder    @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  action          String                           // SUBMITTED, APPROVED, REJECTED, MODIFIED, NOTE_ADDED, CANCELLED
+  text            String?                          // entry text (F4)
+  previousState   PoJourneyState?
+  newState        PoJourneyState?
+  approverName    String?                          // approved-by-name
+  quotedAmounts   Json?                            // quoted numbers
+  createdAt       DateTime          @default(now())
+  deletedAt       DateTime?
+  uuid            String?           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([purchaseOrderId, createdAt])
+}
+
+enum SolverWaitStatus {
+  ACTIVE
+  EXPIRED
+  BLOCKED
+}
+
+model SolverApprovalWaitPeriod {
+  id              String           @id @default(cuid())
+  tenantId        String
+  purchaseOrderId String?                          // context PO (optional)
+  supplierId      String?
+  hotelId         String?
+  solverApprovalId String?
+  periodStart     DateTime
+  periodEnd       DateTime                         // = periodStart + waitDays
+  waitDays        Int              @default(10)    // "solver-10"
+  status          SolverWaitStatus @default(ACTIVE)
+  notes           String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  deletedAt       DateTime?
+  uuid            String?          @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([tenantId, supplierId, hotelId, status])
+}
+
+enum PurchaseOptionType {
+  PURCHASE
+  FINANCE_SALE
+  DIRECT
+}
+
+model PurchaseOption {
+  id                         String             @id @default(cuid())
+  purchaseOrderId            String                           // FK → PurchaseOrder (Cascade)
+  purchaseOrder              PurchaseOrder      @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  optionType                 PurchaseOptionType
+  description                String?
+  unitPrice                  Decimal             @db.Decimal(12,2)
+  qty                        Int                @default(1)
+  total                      Decimal             @db.Decimal(12,2)
+  estimatedCostReductionBps  Int                 @default(0)   // 10% = 1000 bps (F8)
+  costReductionBasis         String?
+  appliedCostReductionBps    Int                 @default(0)   // applied on approval (F8)
+  appliedAt                  DateTime?
+  isSelected                 Boolean             @default(false)
+  createdAt                  DateTime             @default(now())
+  updatedAt                  DateTime             @updatedAt
+  deletedAt                  DateTime?
+  uuid                       String?             @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([purchaseOrderId, optionType])
+}
+
+enum DepartmentBudgetStatus {
+  DRAFT
+  APPROVED
+  ACTIVE
+  SUPERSEDED
+  DROPPED
+}
+
+model DepartmentBudgetEstablishment {
+  id                String                      @id @default(cuid())
+  tenantId          String
+  departmentId      String
+  periodStart       DateTime
+  periodEnd         DateTime
+  status            DepartmentBudgetStatus     @default(DRAFT)
+  establishedById   String?
+  version           Int                         @default(1)
+  description       String?
+  createdAt         DateTime                    @default(now())
+  updatedAt         DateTime                    @updatedAt
+  deletedAt         DateTime?
+  uuid              String?                     @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([tenantId, departmentId, status])
+}
+
+enum DepartmentBudgetAssignmentStatus {
+  PENDING
+  ASSIGNED
+  REVOKED
+}
+
+model DepartmentBudgetAssignment {
+  id               String                           @id @default(cuid())
+  establishmentId  String                                           // FK → DepartmentBudgetEstablishment (Restrict)
+  editorId         String?
+  editorName       String?
+  role             String                            @default("Editor")
+  status           DepartmentBudgetAssignmentStatus  @default(ASSIGNED)
+  assignedAt       DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime                          @default(now())
+  uuid             String?                           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([establishmentId])
+}
+
+model DepartmentBudget {
+  id                String                      @id @default(cuid())
+  tenantId          String
+  establishmentId   String                                           // FK → Establishment (Restrict)
+  departmentId      String                                           // FK → Department (Restrict)
+  periodStart       DateTime                                          // DateTime SQL (DATETIME)
+  periodEnd         DateTime                                          // DateTime SQL (DATETIME)
+  amount            Decimal                       @db.Decimal(12,2)
+  currency          String                         @default("EGP")
+  status            DepartmentBudgetStatus        @default(ACTIVE)
+  parentBudgetId    String?                                           // FK self → DepartmentBudget (Restrict) — inheritance link
+  createdAt         DateTime                       @default(now())
+  updatedAt         DateTime                       @updatedAt
+  deletedAt         DateTime?
+  uuid              String?                        @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([tenantId, departmentId, status, periodStart, periodEnd])
+}
+
+enum DepartmentBudgetDropViewPolicy {
+  DROP_VIEW
+  FALLBACK
+}
+enum DepartmentBudgetInheritanceStatus {
+  ACTIVE
+  DROPPED
+  INACTIVE
+}
+
+model DepartmentBudgetInheritance {
+  id                       String                                  @id @default(cuid())
+  departmentId             String                                  // child department (the inheriting one)
+  inheritsFromDepartmentId String?                                  // parent department (via DepartmentBudget.parentBudgetId)
+  establishmentId          String?                                  // child's own establishment (fallback)
+  dropViewPolicy           DepartmentBudgetDropViewPolicy          @default(DROP_VIEW)
+  status                   DepartmentBudgetInheritanceStatus       @default(ACTIVE)
+  resolvedAt               DateTime?
+  effectiveBudgetId        String?                                  // last resolved effective budget
+  createdAt                DateTime                                 @default(now())
+  updatedAt                DateTime                                 @updatedAt
+}
+
+enum DimensionWindowType {
+  PRIMARY_24H_1D
+  FALLBACK_LT_3D
+}
+
+model DimensionRecord {
+  id           String                 @id @default(cuid())
+  tenantId     String
+  storeId      String                                   // FK → DimensionStore (Cascade)
+  topic        String
+  category     String
+  key          String                                   // dimension key (e.g., SKU, department)
+  value        Json                                     // dimension value payload
+  windowStart  DateTime?
+  windowEnd    DateTime?
+  computedAt   DateTime               @default(now())
+  source       String
+  validUntil   DateTime?
+  status       DimensionRecordStatus   @default(ACTIVE)
+  confidence   Float?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+  deletedAt    DateTime?
+  uuid         String?                @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([storeId, topic, category, key, computedAt])
+}
+
+enum DimensionRecordStatus {
+  ACTIVE
+  EXPIRED
+  DELETED
+}
+
+enum DimensionHeatStatus {
+  ACTIVE
+  STALE
+}
+
+model LatestPriceWinnerHeat {
+  id                   String                  @id @default(cuid())
+  tenantId             String
+  storeId              String                                      // FK → DimensionStore (Cascade)
+  topic                String
+  category             String
+  key                  String                                      // entity key (SKU / product)
+  latestPriceWinner    String?
+  priceWinnerSource    String?
+  price                Decimal?                 @db.Decimal(12,2)
+  heatScore            Int?                                        // 0–100 movement heat
+  primaryLookbackHours Int                      @default(24)
+  primaryLookbackDays  Int                      @default(1)
+  fallbackWindowLabel  String                   @default("< 3 days")
+  windowType           DimensionWindowType?
+  measuredAt           DateTime                 @default(now())
+  status               DimensionHeatStatus     @default(ACTIVE)
+  createdAt            DateTime                 @default(now())
+  updatedAt            DateTime                 @updatedAt
+  deletedAt            DateTime?
+  uuid                 String?                  @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([storeId, topic, category, key, measuredAt])
+}
+
+enum TimeSpentStatus {
+  ACTIVE
+  EXPIRED
+}
+
+model TimeSpentRecord {
+  id            String                   @id @default(cuid())
+  tenantId      String
+  storeId       String                                      // FK → DimensionStore (Cascade)
+  key           String                                      // entity key (user/department/hotel/sku)
+  timeSpentMs   Decimal?                  @db.Decimal(14,0)
+  timeSpentHours Float?
+  windowType    DimensionWindowType       @default(PRIMARY_24H_1D)
+  windowStart   DateTime
+  windowEnd     DateTime
+  source        String
+  computedAt    DateTime                  @default(now())
+  validUntil    DateTime?
+  status        TimeSpentStatus           @default(ACTIVE)
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
+  deletedAt     DateTime?
+  uuid          String?                   @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([storeId, key, windowType, computedAt])
+}
+
+enum AiChatSessionStatus {
+  ACTIVE
+  ARCHIVED
+  DELETED
+}
+
+model AiChatSession {
+  id              String                  @id @default(cuid())
+  tenantId        String
+  userId          String                                   // FK → User (Cascade)
+  workspaceId     String                                   // workspace scope (Department id / Hotel id)
+  workspaceName   String?
+  title           String?
+  status          AiChatSessionStatus     @default(ACTIVE)
+  contextSeeded   Boolean                  @default(false)
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
+  deletedAt       DateTime?
+  uuid            String?                  @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([userId, tenantId])
+  @@index([workspaceId, status])
+}
+
+// M1 end. Approval + history tables live in the same M1 migration window.
+// ─────────────────────────────────────────────────────────────────────────────
+// DimensionStore family — M1 (5 days, "Filler 17 new models seeded per tenant; all tenant-scoped")
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum DimensionStoreStatus {
+  ACTIVE
+  PAUSED
+  ARCHIVED
+}
+
+model DimensionStore {
+  id           String                   @id @default(cuid())
+  tenantId     String
+  name         String
+  status       DimensionStoreStatus    @default(ACTIVE)
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
+  deletedAt    DateTime?
+  uuid         String?                  @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([tenantId, status])
+}
+
+enum DimensionStoreConfigStatus {
+  ACTIVE
+  UPDATED
+}
+
+model DimensionStoreConfig {
+  id                   String                      @id @default(cuid())
+  storeId              String                                      // FK → DimensionStore (Cascade)
+  tenantId             String
+  topics               Json                                        // dimension topic list
+  primaryLookbackHours Int                         @default(24)
+  primaryLookbackDays  Int                         @default(1)     // 24h + 1d
+  fallbackWindowLabel  String                      @default("< 3 days")
+  fallbackDays         Int                         @default(3)
+  retentionDays        Int                         @default(180)
+  heatWindowDays       Int                         @default(7)
+  status               DimensionStoreConfigStatus  @default(ACTIVE)
+  createdAt            DateTime                    @default(now())
+  updatedAt            DateTime                    @updatedAt
+  deletedAt            DateTime?
+  uuid                 String?                     @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@index([storeId])
+}
+
+model DimensionStoreTopicConfig {
+  id         String        @id @default(cuid())
+  configId   String                                   // FK → DimensionStoreConfig (Cascade)
+  storeId    String                                   // FK → DimensionStore (Cascade)
+  tenantId   String
+  topic      String
+  categories Json                                       // dimension categories list per topic
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+  deletedAt  DateTime?
+  uuid       String?           @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  @@unique([storeId, topic])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Solver Layer — Batch 1 (proof fixtures + publisher log keys + factoring hook)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// B1a — idempotent publisher log key. `keyHash` is a SHA-256 digest of the
+/// stable tuple `tenantId|category|sku|publisherSlug`; `rowHash` is a second,
+/// independent digest that acts as the unique backstop for writer races.
+model PublisherLogKey {
+  id            String   @id @default(cuid())
+  tenantId      String
+  category      String
+  sku           String
+  publisherSlug String
+  keyHash       String   @unique
+  rowHash       String   @unique
+  createdAt     DateTime @default(now())
+  uuid          String?  @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant        Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, category, sku])
+  @@index([tenantId, publisherSlug])
+}
+
+/// B1b — write-once dead-letter bridge row created when a FunderReadinessCheck
+/// reaches RESULT_RECORDED. Holds only the recorded gate outcome; it is never a
+/// credit decision, a binding offer or a settlement instruction.
+model FunderReadinessRow {
+  id                String    @id @default(cuid())
+  tenantId          String
+  /// FunderReadinessCheck.id — unique gives write-once/idempotent semantics.
+  funderReadinessId String    @unique
+  status            String    @default("CHECKLIST_STARTED")
+  /// RELEASED | BLOCKED | PENDING
+  gateOutcome       String    @default("PENDING")
+  gateReason        String?
+  decidedAt         DateTime?
+  /// 7-day manual resolution deadline when BLOCKED/PENDING.
+  deadlineAt        DateTime?
+  dlqMovedAt        DateTime?
+  dlqReason         String?
+  notified          DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  uuid              String?   @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenant            Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@index([tenantId, gateOutcome])
+  @@index([deadlineAt])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Solver Layer — Batch 2 (supplier-neutral publisher matrix)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// B2 — one anonymous publisher-matrix row. No supplier/hotel identity, no
+/// source URL, no ETA UUID/tax id; the supplier is a stable anonymous key only.
+/// `productCategory` stores a verified ProductCategory value or "UNMAPPED".
+/// `rowHash` is the idempotency digest; `offerSerial` is derived server-side.
+model PublisherItem {
+  id              String   @id @default(cuid())
+  tenantId        String
+  publisherSlug   String
+  /// Anonymous stable supplier key — never a Supplier FK, name or tax id.
+  supplierKey     String
+  productId       String
+  productSku      String
+  /// 6-value DNA operational taxonomy (matrix key).
+  dnaCategory     String
+  /// 5-value ProductCategory enum value, or literal "UNMAPPED".
+  productCategory String
+  /// Stable digest of productId; compounds the per-product offer uniqueness.
+  productKey      String
+  /// Internal-only network capacity; never exposed to a buyer.
+  capacity        Int?
+  /// Internal-only cost Decimal(12,2) string; never exposed to a buyer.
+  cost            Decimal? @db.Decimal(12, 2)
+  /// ETA status signal only — never an ETA UUID or tax id (G4).
+  etaCleared      Boolean  @default(false)
+  rowHash         String   @unique
+  offerSerial     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  tenant          Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, rowHash])
+  @@unique([tenantId, dnaCategory, productKey])
+  @@index([tenantId, publisherSlug])
+  @@index([tenantId, dnaCategory])
+}
