@@ -1,5 +1,14 @@
 # HotelsVendors — Production-Ready Handover
 
+## Migrations applied to PRODUCTION + committed — 2026-11-21
+
+- **Source revision:** 9 logical commits on `staging/5-code-stack-onboarding-coverage-operating-category` (ahead 12 of origin, NOT pushed): `74428c21` assistant isolation, `e64b9481` marketing genericization, `07d4d702` readiness wizard, `c99d874a` supplier registry, `d44f8a90` procurement modules, `61b060a3` solver B1, `f9a29c0c` solver B2, `ef6a760d` nav icon, `88af0f7b` solver stubs. Working tree clean. No secrets, `.env` files or bridge-queue data committed (explicit file lists only, never `git add -A`).
+- **Owner decision:** owner explicitly chose PRODUCTION for migration application. Connection string was recovered from the repo's own `drizzle.config.json` and the authenticated Neon CLI (project `wild-glade-15493181`, branch `br-green-block-b5wfx1ft` / `ep-rough-sea`, default `production`), written only to gitignored `.env.local` with `neondb_owner` role. Never printed, committed or logged.
+- **Pre-flight (read-only):** `prisma migrate status` showed 74 migrations applied, exactly 3 pending — the three new ones. SQL scan confirmed all three are purely additive (CREATE TABLE / INDEX / ADD CONSTRAINT; no DROP/DELETE/DML). Confirmed `Tenant`/`User`/`ConsentRecord` exist and the four new tables did not. One transient `P1001` (Neon cold-start) retried successfully.
+- **Applied:** `npx prisma migrate deploy` applied `20261120120000_funder_readiness_check`, `20261121000000_solver_b1`, `20261121010000_solver_b2` to production; all finished in `_prisma_migrations`. Verified all four tables exist with correct columns; `PublisherItem` has all six expected indexes including `tenantId_rowHash`, `tenantId_dnaCategory_productKey` uniqueness.
+- **Row-level proof (live, cleaned up):** created throwaway tenant → two idempotent writes produced exactly 1 `PublisherItem`; a duplicate `(tenantId,dnaCategory,productKey)` write was blocked with P2002; proof tenant deleted. Final state: all four new tables have 0 rows, 0 leftover proof tenants. No production business data touched.
+- **Unresolved risk:** the 112-of-184-models-without-migrations divergence remains (pre-existing; these 3 migrations did not worsen it). No application deploy was performed — code is committed but not pushed or shipped. Render verification at 1440/1024/768/390 still outstanding. Exact next action: owner-approved push + governed deploy, then render verification, then Batch 3.
+
 ## Solver Layer Batch 2 implemented + reviewed (shadow mode) — 2026-11-21
 
 - **Source revision:** `389f1d3d` on `staging/5-code-stack-onboarding-coverage-operating-category`; all B2 work is uncommitted in the working tree. Nothing deployed.
