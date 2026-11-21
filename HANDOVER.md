@@ -1,5 +1,15 @@
 # HotelsVendors — Production-Ready Handover
 
+## Deployed release — 2026-11-21 (verified live; supersedes the candidate note below)
+
+- **Source revision deployed:** `fb2ea76818eb95fc24efd903eb4d86044c6cedec` on `main` (fast-forward from `8d1dafbc`). Staging branch and `main` both pushed to this SHA.
+- **CI:** `build` and `chromium` both `completed success` on `fb2ea768`. The earlier `8d1dafbc` build failure was the procurement-lifecycle integration fixture recording `paymentGuaranteed` before ETA-cleared evidence; `fb2ea768` fixes the fixture to persist an ETA-accepted, signed invoice with the order's total/currency and pass a concrete `referenceCode` first. Integration suite: **6/6 pass** against an isolated Neon scratch database (`prisma db push` into a blank database on child branch of the verified backup); scratch branch deleted afterwards.
+- **Deploy:** `HotelsVendors Production Deploy` run `44865194634` dispatched from `main` with `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP`; jobs `require-main-ref`, `database`, `deploy` all completed; run conclusion **success**.
+- **Production health verified:** `https://www.hotelsvendors.com/api/health` → 200 with `releaseId=github-fb2ea768…`, `sourceCommit=fb2ea768…` (matches `origin/main`), `database=ready`, timestamp `2026-11-21T04:23:24Z`.
+- **Backup used:** `predeploy-20261121-2a6cc5a8` / `br-proud-silence-b5kl1ah6`, child of production `br-green-block-b5wfx1ft`; verified restorable before dispatch. No credential printed or committed.
+- **Scope of this release:** backend/compliance only (RBAC role mapping, guarantee evidence gate, commission removal, integration fixture fix). **No visual redesign and no taxonomy/classification changes were deployed** — the owner's "generic pages / rejected classifications" complaint is a separate, still-open track.
+- **Next action:** apply the owner-provided dashboard + second reference images (recovered from the clipboard/temp area) and the signed `DESIGN.md` direction to the authenticated workspaces and HOVIN mobile receiving flow; re-run 1440/1024/768/390 render gates and client-bundle disclosure scan; then a separate governed deploy. Do not fabricate any G7/CRO signature or CFO/legal ruling.
+
 ## Current release candidate — 2026-11-21 (supersedes the pass below)
 
 - **Source revision:** `2a6cc5a8` on `staging/5-code-stack-onboarding-coverage-operating-category` (18 ahead of `origin/main` before these two commits; clean fast-forward). Commits added since the pass below: `9c5965f3` and `2a6cc5a8`. Pushed: **no**. Deployed: **no**.
