@@ -179,7 +179,7 @@ export default function AboutPage() {
             </div>
             <p>
               CEO &amp; Founder of HotelsVendors. Based in Cairo. More than seventeen years across audit,
-              hospitality finance, and digital commercial platforms—and an Oliv Finance partner for
+              hospitality finance, and digital commercial platforms—and a licensed funder partner for
               independent supplier-financing referrals.
             </p>
           </div>

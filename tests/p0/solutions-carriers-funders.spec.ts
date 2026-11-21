@@ -17,12 +17,14 @@ describe("carriers and funders solutions honesty", () => {
     expect(carriers).toContain("not yet switched on");
   });
 
-  it("keeps funders on referral boundaries and names Oliv as non-live API", () => {
+  it("keeps funders on referral boundaries without naming a funder before handoff", () => {
     expect(funders).toContain("HotelsVendors is not a lender");
     expect(funders).toContain("moneyMoved as false");
-    expect(funders).toContain("Oliv Finance");
+    expect(funders).toContain("independent funders");
     expect(funders).toContain("Live API keys, webhooks, and production routes are not provisioned");
     expect(funders).toContain("empty connected set");
+    expect(funders).not.toContain("Oliv");
+    expect(funders).not.toContain("CHV000");
     expect(funders).not.toMatch(/HotelsVendors disburses/i);
   });
 
@@ -33,7 +35,7 @@ describe("carriers and funders solutions honesty", () => {
     expect(about).toContain("Deloitte");
     expect(about).toContain("Better Homes Qatar");
     expect(about).toContain("Al Manna Group");
-    expect(about).toContain("Oliv Finance partner");
+    expect(about).toContain("licensed funder partner");
     expect(about).toContain("https://www.linkedin.com/in/moatazabdelghani");
     expect(about).toContain("does not lend");
   });

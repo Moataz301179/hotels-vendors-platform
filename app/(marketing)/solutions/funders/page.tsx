@@ -34,9 +34,9 @@ const builtToday = [
 
 const partnerTargets = [
   {
-    name: "Oliv Finance",
+    name: "Licensed Factoring Partner",
     status: "Referral partner path",
-    body: "Marketing referral CTAs and adapter scaffolding exist for Oliv. Live API keys, webhooks, and production routes are not provisioned in this release. Oliv remains an independent FRA-facing finance partner when credentials and contracts are complete.",
+    body: "Marketing referral CTAs and adapter scaffolding exist for a licensed FRA-regulated factoring partner. Live API keys, webhooks, and production routes are not provisioned in this release. The partner remains an independent FRA-facing finance partner when credentials and contracts are complete.",
   },
   {
     name: "Institutional funders & banks",

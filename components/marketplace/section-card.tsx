@@ -147,7 +147,7 @@ export const HV_SECTIONS: SectionCardData[] = [
     title: "Supplier Network",
     subtitle: "Reach 68+ verified Egyptian suppliers",
     description:
-      "SME suppliers compete directly with large distributors. Fixed pricing, no bidding. Get paid within 48 hours via our Oliv credit facility partnership.",
+      "SME suppliers compete directly with large distributors. Fixed pricing, no bidding. Get paid within the licensed funder's published 48h target.",
     learnHref: "/suppliers",
     images: {
       main: "https://images.unsplash.com/photo-warehouse-1571590939494-2c7b1bdb4249?w=800&h=600&fit=crop",

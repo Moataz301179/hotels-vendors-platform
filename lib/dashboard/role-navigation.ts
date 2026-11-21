@@ -1,11 +1,12 @@
 export type WorkspaceRole = 'HOTEL' | 'SUPPLIER' | 'SHIPPING' | 'FACTORING' | 'ADMIN';
 
-export type NavigationIcon = 'home' | 'search' | 'approval' | 'receipt' | 'insights' | 'planning' | 'funding' | 'catalogue' | 'fulfilment' | 'invoice' | 'carrier' | 'handoff' | 'evidence' | 'governance' | 'audit' | 'security' | 'profile';
+export type NavigationIcon = 'home' | 'search' | 'approval' | 'receipt' | 'insights' | 'planning' | 'funding' | 'catalogue' | 'fulfilment' | 'invoice' | 'carrier' | 'handoff' | 'evidence' | 'governance' | 'audit' | 'security' | 'profile' | 'readiness';
 export type NavigationItem = { href: string; label: string; icon: NavigationIcon; detail?: string };
 export type NavigationGroup = { label: string; items: NavigationItem[] };
 
 const sharedAccount: NavigationItem[] = [
   { href: '/onboarding', label: 'Organization profile', icon: 'profile' },
+  { href: '/onboarding/readiness', label: 'Financing readiness', icon: 'readiness' },
   { href: '/security', label: 'Security & access', icon: 'security' },
 ];
 

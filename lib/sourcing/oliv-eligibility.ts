@@ -3,11 +3,14 @@
  *
  * Due-diligence pipeline that identifies suppliers ELIGIBLE for an Oliv credit
  * line regardless of whether they have signed up on HotelsVendors, then routes
- * them to the HOVIN mobile app / membership with a CHV000-attributed referral.
+ * them to the HOVIN mobile app / membership with a server-side attribution
+ * credential. The credential is never rendered to a browser bundle.
  *
- * Eligibility criteria (hard):
+ * Eligibility criteria (hard), per Oliv's published application criteria
+ * (oliv.finance/apply, last confirmed 2026-11-20):
  *   - TRN (tax registration) present
- *   - Estimated annual revenue >= EGP 10,000,000
+ *   - EGP 5,000,000 or more of sales on the ETA e-invoicing platform in the
+ *     last 12 months
  *
  * All data is REAL (sourced from the Egyptian market dataset / live supplier
  * registrations). NO-FAKE-DATA: no invented suppliers, tax IDs, or revenues.
@@ -15,7 +18,7 @@
 
 import { prisma } from "@/lib/prisma";
 
-export const OLIV_MIN_ANNUAL_REVENUE = 10_000_000;
+export const OLIV_MIN_ANNUAL_REVENUE = 5_000_000;
 export const OLIV_REFERRAL_CODE = "CHV000";
 export const SOURCE = "OLIV_ELIGIBILITY";
 

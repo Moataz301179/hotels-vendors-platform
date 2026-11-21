@@ -420,7 +420,6 @@ export interface OlivHotelReferralPayload {
   propertyType: string;
   numberOfProperties: string;
   financingType: "factoring" | "reverse_factoring";
-  etaToken?: string;
 }
 
 export interface OlivCheckoutPayload {
@@ -464,7 +463,6 @@ export function generateOlivHotelReferralUrl(payload: OlivHotelReferralPayload):
     financingType: payload.financingType,
     source: "hotelsvendors",
   });
-  if (payload.etaToken) params.set("etaToken", payload.etaToken);
   return `https://oliv.finance/hotel-apply?${params.toString()}`;
 }
 

@@ -2,7 +2,7 @@
 
 /* AudienceRouter — smart intent routing below the hero.
    Zero-refresh persona toggle (Hotel / Supplier / Funder), driven by
-   ?role=hotel|supplier|funder URL param (or ?ref=CHV000 → supplier persona).
+   ?role=hotel|supplier|funder URL param (or ?ref → supplier persona).
    Each persona surfaces role-specific moats + primary CTAs. */
 
 import { useEffect, useState } from "react";
@@ -38,7 +38,7 @@ const PERSONAS: Record<Audience, { heading: string; points: string[]; ctaPrimary
     heading: "List free, get paid in 48 hours. Zero platform friction.",
     points: [
       "0% platform & listing fees — keep more of every order",
-      "Instant 48h cash-out via Oliv — promo code CHV000",
+      "Cash-out through the licensed funder's published 48h target",
       "HOVIN scan-to-fulfill — accept orders, scan, ship from your phone",
       "3× profile verification boost for faster buyer trust",
     ],
@@ -52,7 +52,7 @@ const PERSONAS: Record<Audience, { heading: string; points: string[]; ctaPrimary
     heading: "FRA-compliant factoring pool with institutional-grade risk controls.",
     points: [
       "FRA-compliant e-factoring registry with single-instance invoice locks",
-      "Oliv integrated facility for pooled liquidity",
+      "Licensed funder facility for pooled liquidity",
       "Automated credit-risk scoring on verified GRN-backed invoices",
       "48h reverse-factoring pool across Egyptian hospitality suppliers",
     ],
@@ -82,7 +82,7 @@ export function AudienceRouter() {
   const searchParams = useSearchParams();
   const ref = searchParams.get("ref");
   const paramRole = searchParams.get("role");
-  // ?ref=CHV000 is a supplier tie-in; explicit ?role wins.
+  // ?ref is a supplier attribution tie-in; explicit ?role wins.
   const initial: Audience =
     (paramRole as Audience) || (ref ? "supplier" : "hotel") || "hotel";
   const [active, setActive] = useState<Audience>(initial);
@@ -157,8 +157,7 @@ export function AudienceRouter() {
               {active === "supplier" && (
                 <>
                   <p className="flex justify-between"><span className="text-slate-500">Platform + listing fees</span><span className="font-medium text-emerald-700">0%</span></p>
-                  <p className="flex justify-between"><span className="text-slate-500">Cash-out</span><span className="font-medium text-slate-900">48h via Oliv</span></p>
-                  <p className="flex justify-between"><span className="text-slate-500">Promo code</span><span className="font-medium text-slate-900">CHV000</span></p>
+                  <p className="flex justify-between"><span className="text-slate-500">Cash-out</span><span className="font-medium text-slate-900">48h via licensed funder</span></p>
                   <p className="flex justify-between"><span className="text-slate-500">Profile verification</span><span className="font-medium text-emerald-700">3× boost</span></p>
                 </>
               )}

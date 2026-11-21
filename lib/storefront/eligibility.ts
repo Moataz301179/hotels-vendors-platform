@@ -1,8 +1,8 @@
 /**
  * SME / "Factory-Direct" Tier — eligibility + route-to-market policy.
  *
- * Oliv factoring requires ~EGP 10M annual supplier revenue. Underrated SME
- * makers below that threshold can't access 48h factoring, but they still win a
+ * Licensed funder published criteria require EGP 5M annual supplier revenue.
+ * SME makers below that threshold can't access factoring, but they still win a
  * route into hotel procurement. Their catalog is sold CASH-BASIS via two paths:
  *
  *   PATH A — Direct cash sale: any buyer (hotel OR supplier) buys COD /
@@ -15,7 +15,7 @@
  * Pure functions, no I/O — unit-testable.
  */
 
-export const FACTORING_REVENUE_THRESHOLD = 10_000_000; // EGP, Oliv <10M ineligible
+export const FACTORING_REVENUE_THRESHOLD = 5_000_000; // EGP, licensed funder published threshold: EGP 5M
 
 export type CreditBand = "sme-cash" | "factoring-eligible";
 export type TradePath = "cash-direct" | "trade-desk-resale";
@@ -63,5 +63,5 @@ export function allowedTradePaths(productBand: CreditBand, buyer: BuyerEligibili
 export const SME_TIER_MESSAGE = {
   badging: "SME · Factory-Direct · Cash basis",
   pathA: "Buy cash — COD/InstaPay/Paymob prepaid. No 90-day wait, no factoring needed.",
-  pathB: "Resell: eligible suppliers (≥EGP 10M, rating ≥4) can aggregate this catalog, buy wholesale cash, and re-sell to hotels with 48h factoring.",
+  pathB: "Resell: eligible suppliers (≥EGP 5M, rating ≥4) can aggregate this catalog, buy wholesale cash, and re-sell to hotels with 48h factoring.",
 };

@@ -68,7 +68,7 @@ export function InteractiveSandbox() {
     log("[factoring] FRA audit passed — single-instance lock acquired", true);
     log("[factoring] verifying ETA e-invoice #ETA-1004-88231", undefined);
     await new Promise((r) => setTimeout(r, 450));
-    log("[factoring] early payout approved (promo CHV000 applied)", true);
+    log("[factoring] early payout approved", true);
     log("[factoring] net cash-out: EGP 14,098 (2.1% fee)", true);
   }
 
@@ -145,10 +145,10 @@ export function InteractiveSandbox() {
 
           {role === "supplier" && (
             <>
-              {actionBtn("Trigger 48h Cash-Out via Oliv", Landmark, runCashOut)}
+              {actionBtn("Trigger 48h Cash-Out via Licensed Funder", Landmark, runCashOut)}
               {actionBtn("Simulate HOVIN Dock Scan", ScanLine, runDockScan)}
               <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs text-emerald-800">
-                <span className="font-bold">Promo CHV000</span> · 0% subscription · instant 48h liquidity fixing
+                <span className="font-bold">Licensed Funder Referral</span> · 0% subscription · 48h target liquidity fixing
               </div>
             </>
           )}

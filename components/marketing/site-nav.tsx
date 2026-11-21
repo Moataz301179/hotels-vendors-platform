@@ -10,6 +10,7 @@ import styles from "./public-nav.module.css";
 const links = [
   { href: "/platform", label: "How it works" },
   { href: "/marketplace", label: "Catalogue" },
+  { href: "/suppliers/registry", label: "Suppliers" },
   { href: "/solutions", label: "Market insights" },
   { href: "/eta-connect", label: "E-invoicing" },
   { href: "/solutions", label: "Partners" },

@@ -4,10 +4,11 @@ import { useCallback, useEffect, useState } from "react";
 import { Banknote, CheckCircle2, RefreshCw, ShieldCheck, Users, FileSearch, BadgeCheck } from "lucide-react";
 
 /**
- * Oliv Supplier Eligibility & Referral Tracker.
- * Reads real eligible suppliers (TRN + est. annual >= EGP 10M) and their Oliv
- * attribution/referral status from /api/v1/oliv/eligibility. NO-FAKE-DATA:
- * only real supplier rows are shown.
+ * Supplier Eligibility & Referral Tracker.
+ * Reads real eligible suppliers and their referral status.
+ * Pre-handoff safe: does not name the licensed funder, never exposes a
+ * referral credential, and routes to the readiness wizard rather than a
+ * funder URL.
  */
 
 interface EligibleLead {
@@ -26,7 +27,7 @@ interface Audit {
   supplierId: string;
   supplierTaxId: string;
   companyName: string;
-  olivStatus: string;
+  referralStatus: string;
   attributionSource: string;
   createdAt: string;
 }
@@ -43,7 +44,7 @@ interface Payload {
 
 const fmt = (n?: number) => (n == null ? "—" : "EGP " + n.toLocaleString("en-US"));
 
-export function OlivEligibilityTracker({ tone = "light" }: { tone?: "light" | "dark" }) {
+export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   const [data, setData] = useState<NonNullable<Payload["data"]> | null>(null);
   const [loading, setLoading] = useState(true);
@@ -54,7 +55,7 @@ export function OlivEligibilityTracker({ tone = "light" }: { tone?: "light" | "d
   const load = useCallback(async () => {
     setErr(null);
     try {
-      const res = await fetch("/api/v1/oliv/eligibility");
+      const res = await fetch("/api/v2/funding/eligibility");
       const json: Payload = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error || "Failed to load eligibility");
       setData(json.data ?? null);
@@ -65,13 +66,12 @@ export function OlivEligibilityTracker({ tone = "light" }: { tone?: "light" | "d
     }
   }, []);
 
-  // Initial load (loading starts true; deferred so no sync setState in effect).
   useEffect(() => { const t = setTimeout(load, 0); return () => clearTimeout(t); }, [load]);
 
   const runMilestone = async () => {
     setRunning(true); setResult(null);
     try {
-      const res = await fetch("/api/v1/oliv/eligibility", { method: "POST" });
+      const res = await fetch("/api/v2/funding/eligibility", { method: "POST" });
       const json: Payload = await res.json();
       setResult(json.data?.message || "Referral updated.");
       await load();
@@ -85,16 +85,18 @@ export function OlivEligibilityTracker({ tone = "light" }: { tone?: "light" | "d
   const mil = data?.milestone;
 
   return (
-    <section aria-labelledby="oliv-eligibility-heading" className="mt-16">
+    <section aria-labelledby="eligibility-heading" className="mt-16">
       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
         <div>
-          <p className={`text-[11px] font-semibold uppercase tracking-widest ${dark ? "text-[#ABA294]" : "text-[#8a6d3b]"}`}>Oliv Due Diligence</p>
-          <h2 id="oliv-eligibility-heading" className={`text-2xl md:text-3xl font-bold tracking-tight mt-1 ${dark ? "text-white" : "text-[#111827]"}`}>
+          <p className={`text-[11px] font-semibold uppercase tracking-widest ${dark ? "text-[#ABA294]" : "text-[#8a6d3b]"}`}>Licensed Funder Referral</p>
+          <h2 id="eligibility-heading" className={`text-2xl md:text-3xl font-bold tracking-tight mt-1 ${dark ? "text-white" : "text-[#111827]"}`}>
             Supplier Eligibility &amp; Referral Pipeline
           </h2>
           <p className={`text-sm mt-2 max-w-2xl ${dark ? "text-white/50" : "text-slate-600"}`}>
-            Real Egyptian suppliers with a TRN and estimated annual revenue ≥ EGP 10M are
-            flagged as eligible for an Oliv credit line — independent of HOTELSVENDORS signup.
+            Real Egyptian suppliers with a TRN and estimated annual revenue ≥ EGP 5M are
+            flagged as potentially eligible for a licensed funder's published criteria —
+            independent of HOTELSVENDORS signup. HotelsVendors runs the readiness checklist only;
+            the licensed funder decides.
           </p>
         </div>
         <button
@@ -103,7 +105,7 @@ export function OlivEligibilityTracker({ tone = "light" }: { tone?: "light" | "d
           className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-[#314B43] text-white rounded-lg hover:bg-[#3a544a] disabled:opacity-40 ${dark ? "" : "shadow-sm"}`}
         >
           {running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Banknote className="w-4 h-4" />}
-          {running ? "Referring…" : "Run Referral (CHV000)"}
+          {running ? "Referring…" : "Run Readiness Check"}
         </button>
       </div>
 
@@ -115,18 +117,16 @@ export function OlivEligibilityTracker({ tone = "light" }: { tone?: "light" | "d
       {err && <div className={`text-xs mb-4 px-3 py-2 rounded-md ${dark ? "bg-red-500/10 text-red-300" : "bg-red-50 text-red-700"}`}>{err}</div>}
 
       {loading ? (
-        <div className="text-sm text-slate-400">Loading real eligibility data…</div>
+        <div className="text-sm text-slate-400">Loading eligibility data…</div>
       ) : mil ? (
         <>
-          {/* KPI row */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <Kpi tone={tone} icon={Users} label="Eligible suppliers" value={String(mil.eligibleCount)} />
-            <Kpi tone={tone} icon={BadgeCheck} label="Min annual revenue" value="EGP 10M" />
-            <Kpi tone={tone} icon={FileSearch} label="Referral code" value="CHV000" />
-            <Kpi tone={tone} icon={ShieldCheck} label="Referred to Oliv" value={String((data?.audits ?? []).filter(a => a.olivStatus).length)} />
+            <Kpi tone={tone} icon={BadgeCheck} label="Min annual revenue" value="EGP 5M" />
+            <Kpi tone={tone} icon={FileSearch} label="Referral code" value="—" />
+            <Kpi tone={tone} icon={ShieldCheck} label="Referred to licensed funder" value={String((data?.audits ?? []).filter(a => a.referralStatus).length)} />
           </div>
 
-          {/* Top eligible table */}
           <div className={`${dark ? "bg-[#12121a] border-white/10" : "bg-white border-slate-200"} border rounded-xl overflow-hidden`}>
             <div className={`px-5 py-3 border-b text-xs font-semibold uppercase tracking-wider ${dark ? "text-white/40 border-white/[0.08]" : "text-slate-500 border-slate-100"}`}>
               Top eligible real suppliers
@@ -149,7 +149,7 @@ export function OlivEligibilityTracker({ tone = "light" }: { tone?: "light" | "d
                         : (dark ? "bg-white/5 text-white/50 border-white/10" : "bg-slate-50 text-slate-500 border-slate-200")
                     }`}>
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      {referred ? "Referred to Oliv" : "Eligible · pending"}
+                      {referred ? "Referred to licensed funder" : "Eligible · pending"}
                     </span>
                   </div>
                 );

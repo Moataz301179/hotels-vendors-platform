@@ -22,7 +22,7 @@ const BADGES: Badge[] = [
   {
     icon: Landmark,
     title: "FRA-Compliant Factoring",
-    sub: "OLIV facility via licensed credit partner",
+    sub: "Licensed funder facility via credit partner",
   },
   {
     icon: ShieldCheck,

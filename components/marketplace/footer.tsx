@@ -32,7 +32,7 @@ export const HV_FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "Supplier Central", href: "/supplier" },
       { label: "Become a Supplier", href: "/supplier/register" },
-      { label: "Oliv Credit Facility", href: "/supplier/credit" },
+      { label: "Financing Readiness", href: "/onboarding/readiness" },
       { label: "Supplier Terms", href: "/terms/supplier" },
     ],
   },

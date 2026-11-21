@@ -156,7 +156,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
                     <Landmark size={14} className="text-emerald-700" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-slate-900">48-Hour Factoring via Oliv</div>
+                    <div className="text-sm font-semibold text-slate-900">48-Hour Factoring via Licensed Funder</div>
                     <div className="text-[11px] text-slate-500">FRA compliant · Non-recourse</div>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
                 </div>
 
                 <button className="w-full mt-3 py-2.5 rounded-md bg-[#314B43] text-white text-xs font-semibold hover:bg-[#3a544a] transition-colors flex items-center justify-center gap-2">
-                  Trigger 48h Cash-Out via Oliv
+                  Trigger 48h Cash-Out via Licensed Funder
                   <ChevronRight size={14} />
                 </button>
               </div>

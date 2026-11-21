@@ -30,6 +30,7 @@ const PUBLIC_ROUTES = [
   '/support',
   '/hotels/join',
   '/suppliers/join',
+  '/suppliers/registry',
   '/terms',
   '/privacy',
 ];
@@ -57,6 +58,7 @@ const LAST_MODIFIED: Record<string, string> = {
   '/support': '2026-11-05',
   '/hotels/join': '2026-11-05',
   '/suppliers/join': '2026-11-05',
+  '/suppliers/registry': '2026-11-20',
   '/terms': '2026-11-05',
   '/privacy': '2026-11-05',
 };
