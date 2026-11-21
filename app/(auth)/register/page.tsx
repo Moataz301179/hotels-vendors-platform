@@ -23,6 +23,9 @@ const workspaces = [
 export default async function Register({ searchParams }: { searchParams: Promise<{ choose?: string; reason?: string }> }) {
   const params = await searchParams;
   const choosing = params.choose === '1';
+  // Development-only review path for environments without Clerk. Never active
+  // in a production build, and it writes no organization or identity record.
+  const localPreview = process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_HOVIN_LOCAL_PREVIEW === '1';
   return (
     <>
       <SiteNav />
@@ -53,7 +56,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
                 <div><h3 id="procurement-roles-title">Commercial workspaces</h3><p>One protected workflow connects the hotel requirement and the eligible Vendor response.</p></div>
               </div>
               <div className="hv-register-card-grid">
-                {choosing ? <WorkspaceChoice reason={params.reason} /> : workspaces.slice(0, 2).map(({ title, description, href, action, icon: Icon }) => (
+                {choosing ? <WorkspaceChoice reason={params.reason} preview={localPreview} /> : workspaces.slice(0, 2).map(({ title, description, href, action, icon: Icon }) => (
                   <Link className="card entry-card hv-register-card" href={href} key={title}>
                     <span className="hv-register-icon"><Icon size={21} aria-hidden="true" /></span>
                     <h3>{title}</h3>

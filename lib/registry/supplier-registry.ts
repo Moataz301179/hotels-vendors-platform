@@ -20,6 +20,14 @@ export const REGISTRY_CATEGORIES = [
   "GUEST_AMENITIES",
   "LINEN_TEXTILES",
   "PACKAGING_DISPOSABLES",
+  // Durables / operating equipment — the categories that were missing and
+  // caused real suppliers to be forced into the wrong buckets.
+  "COMMERCIAL_KITCHEN",
+  "TABLEWARE_BUFFET",
+  "FFE_FURNITURE",
+  "STAFF_UNIFORMS",
+  "OUTDOOR_POOL",
+  "IN_ROOM_EQUIPMENT",
 ] as const;
 
 export type RegistryCategory = (typeof REGISTRY_CATEGORIES)[number];
@@ -45,6 +53,17 @@ export type RegistryEntry = {
   verificationNote?: string | null;
   sourceUrl: string;
   observedAt: string;
+  /** First-party logo asset under /public. Never a third-party hotlink. */
+  logo?: string | null;
+  /** Product or frontpage image captured from the supplier's own site. */
+  heroImage?: string | null;
+  /** URL on the supplier's own site that proves the category claim. */
+  categoryEvidence?: string | null;
+  /** Machine-checked in the verification pipeline. */
+  siteStatus?: "LIVE" | "PARKED" | "BROKEN" | null;
+  lastCheckedAt?: string | null;
+  reviewedBy?: string | null;
+  reviewedAt?: string | null;
 };
 
 export type RegistryCategoryMeta = {
@@ -129,6 +148,54 @@ export const REGISTRY_CATEGORY_META: Record<RegistryCategory, RegistryCategoryMe
     families: ["Containers", "Cups", "Foil", "Cling film", "Trays"],
     image: "/catalog/food-storage.jpg",
     rank: 8,
+  },
+  COMMERCIAL_KITCHEN: {
+    code: "COMMERCIAL_KITCHEN",
+    label: "Commercial kitchens",
+    blurb: "Fabricated kitchen equipment, refrigeration, cooking lines and stainless fabrication.",
+    families: ["Cooking lines", "Refrigeration", "Stainless steel", "Dishwashers"],
+    image: "/catalog/gastronorm-pan.jpg",
+    rank: 9,
+  },
+  TABLEWARE_BUFFET: {
+    code: "TABLEWARE_BUFFET",
+    label: "Tableware & buffet",
+    blurb: "Chinaware, glassware, cutlery, buffet serviceware and tabletop supplies.",
+    families: ["Chinaware", "Glassware", "Cutlery", "Buffet ware"],
+    image: "/catalog/water-tumbler.jpg",
+    rank: 10,
+  },
+  FFE_FURNITURE: {
+    code: "FFE_FURNITURE",
+    label: "Furniture, fixtures & equipment",
+    blurb: "Hotel furniture, fixtures, operating supplies and fit-out for rooms and public areas.",
+    families: ["Guestroom", "Lobby", "Fixtures", "Operating supplies"],
+    image: "/catalog/category-furniture.jpg",
+    rank: 11,
+  },
+  STAFF_UNIFORMS: {
+    code: "STAFF_UNIFORMS",
+    label: "Staff uniforms",
+    blurb: "Uniforms and workwear for housekeeping, front office, F&B and engineering.",
+    families: ["Housekeeping", "Front office", "Chef wear", "Engineering"],
+    image: "/catalog/chef-uniform.jpg",
+    rank: 12,
+  },
+  OUTDOOR_POOL: {
+    code: "OUTDOOR_POOL",
+    label: "Outdoor & pool",
+    blurb: "Outdoor furniture, pool equipment, shading and resort outdoor supplies.",
+    families: ["Outdoor furniture", "Shading", "Pool equipment", "Resort supplies"],
+    image: "/catalog/outdoor-furniture.jpg",
+    rank: 13,
+  },
+  IN_ROOM_EQUIPMENT: {
+    code: "IN_ROOM_EQUIPMENT",
+    label: "In-room equipment",
+    blurb: "In-room technology, televisions, fixtures and guest-room operating equipment.",
+    families: ["Televisions", "Lighting", "Fixtures", "Room technology"],
+    image: "/catalog/guest-tv.jpg",
+    rank: 14,
   },
 };
 

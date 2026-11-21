@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { publicPageMetadata } from "@/lib/seo";
-import { REGISTRY_SEED } from "@/lib/registry/registry-seed";
-import { isRegistryCategory } from "@/lib/registry/supplier-registry";
+import { REGISTRY_ENTRIES } from "@/lib/registry/registry-data";
 import { SupplierRegistry } from "@/components/registry/supplier-registry";
 
 export const metadata: Metadata = publicPageMetadata(
@@ -18,8 +17,9 @@ export const metadata: Metadata = publicPageMetadata(
  * funding approval, a price check or an HV endorsement.
  */
 export default function SupplierRegistryPage() {
-  // Seed entries are the owner-confirmed Phase 1 source set.
-  const entries = REGISTRY_SEED.filter((entry) => isRegistryCategory(entry.category));
+  // Merged, deduplicated registry: owner-confirmed seed + machine-evidenced
+  // imports. All remain public company references pending human review.
+  const entries = REGISTRY_ENTRIES;
 
   return (
     <main className="hv-public-page">

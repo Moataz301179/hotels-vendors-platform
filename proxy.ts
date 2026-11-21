@@ -13,7 +13,7 @@ import { isProtectedPage } from "@/lib/security/protected-page-routes";
 const PUBLIC_PATHS = new Set([
   "/", "/login", "/register", "/sign-in", "/sign-up", "/auth-complete", "/forgot-password",
   "/verify-email", "/catalog", "/sandbox", "/demo", "/hotels", "/hotels/join",
-  "/marketplace", "/platform", "/solutions", "/security-overview", "/hotels/signup", "/suppliers/signup", "/carriers/portal", "/suppliers/join", "/about", "/pricing", "/solutions",
+  "/marketplace", "/platform", "/solutions", "/security-overview", "/hotels/signup", "/suppliers/signup", "/carriers/portal", "/suppliers/join", "/suppliers/registry", "/about", "/pricing", "/solutions",
   "/contact", "/become-supplier", "/social-media", "/offline", "/help", "/flow",
   // Funder-named paths (/financing/oliv, /oliv/referral) and pre-handoff
   // branding are removed from the explicit public allow-list (referral-only
@@ -30,6 +30,7 @@ const CLERK_CONTEXT_PUBLIC_PATHS = new Set([
   "/sign-up",
   "/register",
   "/marketplace",
+  "/suppliers/registry",
   "/about",
   "/contact",
   "/support",

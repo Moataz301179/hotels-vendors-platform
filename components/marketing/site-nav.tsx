@@ -13,7 +13,8 @@ const links = [
   { href: "/suppliers/registry", label: "Suppliers" },
   { href: "/solutions", label: "Market insights" },
   { href: "/eta-connect", label: "E-invoicing" },
-  { href: "/solutions", label: "Partners" },
+  { href: "/solutions/suppliers", label: "Partners" },
+  { href: "/about", label: "About" },
 ];
 
 export function SiteNav() {

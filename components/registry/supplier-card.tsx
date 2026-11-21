@@ -52,31 +52,59 @@ export function SupplierCard({ entries, onOpen, activeId }: Props) {
               aria-label={`Open ${entry.name} — ${verification.label}`}
               aria-expanded={isActive}
             >
-              {/* Product family strip — first-party catalog imagery, drifting */}
-              <span className={styles.strip} aria-hidden="true">
-                {meta.families.map((family, index) => (
-                  <span
-                    className={styles.stripCell}
-                    key={family}
-                    style={{ ["--drift" as string]: `${index * 1.4}s` }}
-                  >
+              {/* Own-site imagery: when the supplier's own hero/product shot was
+                  captured, show it full-width. Otherwise fall back to the generic
+                  first-party family strip so no third party is hotlinked. */}
+              {entry.heroImage ? (
+                <span className={`${styles.strip} ${styles.stripSingle}`} aria-hidden="true">
+                  <span className={styles.stripCell}>
                     <Image
-                      src={meta.image}
+                      src={entry.heroImage}
                       alt=""
                       fill
-                      sizes="(max-width: 760px) 90px, 110px"
+                      sizes="(max-width: 760px) 100vw, 360px"
                       className={styles.stripImage}
                       loading="lazy"
                     />
-                    <span className={styles.stripLabel}>{family}</span>
                   </span>
-                ))}
-              </span>
+                </span>
+              ) : (
+                <span className={styles.strip} aria-hidden="true">
+                  {meta.families.map((family, index) => (
+                    <span
+                      className={styles.stripCell}
+                      key={family}
+                      style={{ ["--drift" as string]: `${index * 1.4}s` }}
+                    >
+                      <Image
+                        src={meta.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 760px) 90px, 110px"
+                        className={styles.stripImage}
+                        loading="lazy"
+                      />
+                      <span className={styles.stripLabel}>{family}</span>
+                    </span>
+                  ))}
+                </span>
+              )}
 
               <span className={styles.body}>
                 <span className={styles.head}>
-                  <span className={styles.mark} aria-hidden="true">
-                    {initials || "—"}
+                  <span className={`${styles.mark}${entry.logo ? ` ${styles["has-logo"]}` : ""}`} aria-hidden="true">
+                    {entry.logo ? (
+                      <Image
+                        src={entry.logo}
+                        alt=""
+                        fill
+                        sizes="72px"
+                        className={styles.logoImage}
+                        loading="lazy"
+                      />
+                    ) : (
+                      initials || "—"
+                    )}
                   </span>
                   <span className={styles.identity}>
                     <span className={styles.name}>{entry.name}</span>

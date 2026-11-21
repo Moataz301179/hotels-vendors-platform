@@ -58,6 +58,9 @@
   overflow: hidden;
 }
 
+.stripSingle { grid-template-columns: 1fr; }
+.stripSingle .stripCell { aspect-ratio: 16 / 7; }
+
 .stripCell {
   position: relative;
   display: block;
@@ -122,18 +125,31 @@
 }
 
 .mark {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 64px;
+  height: 52px;
   background: var(--paper-100);
   border: 1px solid var(--line);
   font-family: var(--font-display), sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: -.02em;
   color: #3f78e0;
+  overflow: hidden;
+}
+
+/* First-party logo: contain inside the mark so a wide or square asset is
+   never cropped. Monogram stays as the fallback for unverified assets. */
+.mark.has-logo {
+  background: #fff;
+  padding: 5px;
+}
+
+.logoImage {
+  object-fit: contain;
 }
 
 .identity {

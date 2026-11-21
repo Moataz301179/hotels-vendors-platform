@@ -1022,3 +1022,38 @@ Final verdict: 203 claim IDs — 100 VALIDATED (50 blockers, 41 constraints, 6 c
 Unresolved risks: no provisioned funder or live ETA rail, no ETA legal-role opinion, no rights-cleared catalogue (8 candidate URLs, 0 permissioned, 94/0 provenance file scan), no named humans for any gate, G7 theme unsigned, four role dashboards unchosen, DB counts (209/4/94/100-68) never certified by SQL, CRO veto mechanisms unremediated, economics uncertifiable.
 
 Exact next action: owner must (1) accept or reject `docs/reconstruction-report-v2-dual-model.md`, (2) sign one G7 direction after reviewing `docs/designs/g7-theme-preview.html`, (3) choose the full role-dashboard set (Admin unchanged unless directed), (4) sign one fee rate ≤2.5% and define Lane-B revenue in writing, (5) sign the dual-model amendment to `CONTEXT.md`/`AGENTS.md`, and (6) assign named humans to every gate. External funder/ETA/legal documents remain owner-unforceable. Until all are satisfied, do not implement, deploy, redesign, or build out any dashboard.
+
+## Receiving classification and dark contrast — 2026-11-21 (local, not deployed)
+
+Source revision: working tree on branch `staging/5-code-stack-onboarding-coverage-operating-category`, uncommitted. Production remains on `fb2ea768` (verified earlier). No deploy was started.
+
+Owner direction captured verbatim in scope: (1) replace the rejected consumer five-tab strip with a proper receiving classification grounded in the HOVIN receiving reference and non-MaxAB/Cartona sources; (2) use the exact Dribbble reference colours; (3) apply dark backgrounds in sidebars and other pages so contrast is permanent; (4) refine spacing, sizing and accent usage with the installed design skills; (5) use finance/SaaS wording, no meaningless tabs.
+
+Changed scope:
+- `mobile/app/(phone)/_layout.tsx`: replaced Home·Catalog·Orders·Alerts·Account with receiving-state classifications. Hotel tabs are now Receipt queue / Inspection / Variances / AP handoff; supplier tabs RFQs / Fulfilment / Activity; carrier tabs Shipments / Activity. Account is a header action, not a tab. Every tab maps to a real route; no dead tabs.
+- `mobile/app/(phone)/handoff.tsx` (new): AP-handoff receiving surface carrying the reference's five steps (Identify → Inspect → Receipt evidence → Confirm → Handoff) as a stage rail, with an honest empty state and a queued-receipts notice. No money movement, no funder identity, no vendor identity.
+- `mobile/src/i18n/messages.ts`: EN/AR labels for the new classifications and handoff copy.
+- `mobile/src/theme/index.ts`: reconciled to the measured reference palette — #303030 charcoal page, #101010 chrome, #F0F0F0 off-white type, #5090F0 blue fill with regular black type. Pale cream #F0F0D0 added for special notices; existing lime notification token kept.
+- `app/globals.css`: defined the previously undefined dark Tailwind semantic tokens (`bg-canvas`, `bg-surface-*`, `text-foreground-*`, `border-*`, `bg-accent-base`) and the matching `var(--…)` aliases. The shell/sidebar now render with a dark frame instead of no background. Added the full reference colour ramp as plain properties.
+- `app/(marketing)/eta-connect/page.tsx`: one light-section paragraph moved off `text-foreground-muted` to `var(--muted)` to prevent light-grey-on-porcelain after the token change.
+
+Verification evidence:
+- Mobile `npx tsc --noEmit` clean.
+- `npm run build` clean with a throwaway `SESSION_SECRET` (production build requires that secret; none committed).
+- Browser render (`playwright`, system Chrome): 24 checks = 6 public routes × 4 viewports (1440/1024/768/390), all HTTP 200, visible h1, horizontal overflow 0, no affirmative disclosure probes. Probe hits were reviewed and are negative/explanatory copy only ("stay out of this directory", "does not move the money", "does not turn a directory reference into a binding offer").
+- Generated Tailwind CSS confirms `.bg-surface-1` → `#303030`, `.bg-canvas` → `#101010`, `.bg-accent-base` → `#5090f0`. Computed contrast: primary on sidebar 11.58:1, muted on sidebar 6.37:1, black CTA type on #5090F0 5.97:1 (all above WCAG AA).
+- Framework installed Next.js is 16.3.1 locally (AGENTS.md states 16.2.4); no API changes were made in this pass.
+
+Unresolved risks:
+- G7 formal owner + CRO signature is still absent. The owner gave explicit verbal colour/contrast direction here; no CRO sign-off was fabricated and no authenticated dashboard implementation was started.
+- `mobile/src/assistant/model.spec.ts` has one pre-existing failure (`mode: workspace` added to the request body); unrelated to this diff and left untouched.
+- Mobile visual acceptance is pending; no Expo/simulator screenshot review was performed in this pass. The second reference image (golden-hour `EGYPT` plate photo) was not used as a literal asset and rights remain unconfirmed.
+- The local library/API question over undefined shadcn tokens (`bg-surface-raised`, `bg-surface-hover`, `--accent-*`) was only partially addressed; those utilities remain no-ops where used, as before this change.
+
+No-auth tab preview — 2026-11-21 (local, not deployed)
+
+The owner asked to review the classification itself without Clerk sign-in. Added `mobile/src/navigation/receiving-tabs.ts` as the single source of truth for tab name, title key, icons, visibility and badge. Both the authenticated `(phone)` layout and a new `TabClassificationSurface` consume that model, so the preview cannot drift from production. `mobile/app/review.tsx` now exposes `?screen=tabs` (three role frames: hotel / supplier / carrier) and `?screen=handoff`. The handoff route body was extracted into a reusable `HandoffSurface` in `src/screens/surfaces.tsx`; the old inline rgba blue was corrected to the reference `#5090F0` tint.
+
+Local previews: web `http://localhost:3000`; Expo web `http://localhost:8081/review?screen=tabs|handoff|receive|hotel-home|orders|alerts` (watermarked, no Clerk). Rendered all review screens at 390px and the tabs preview at 390px + 1440px: zero runtime/console errors, horizontal overflow 0. Computed tab-bar styles verified: bar `#101010`, top hairline `rgba(255,255,255,0.12)`, 58px height, active label `#5090F0`, inactive `#C4C4C4`, 11px Plus Jakarta Medium / 0.2px tracking, badge `#5090F0` with black type. Contrast: active 16.70:1, inactive 10.91:1, badge 6.59:1. Mobile `tsc --noEmit` clean. Screenshots saved to `/tmp/hovin-tabs-phone.png` and `/tmp/hovin-tabs-desktop.png` for owner inspection.
+
+Exact next action: owner to review the `?screen=tabs` and `?screen=handoff` previews and either approve or request specific changes; then commit only after G7 sign-off is recorded. Do not deploy this pass.

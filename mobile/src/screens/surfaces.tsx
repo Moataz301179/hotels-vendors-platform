@@ -809,6 +809,78 @@ export function SignInSurface({ onSignIn, failed, testID = "screen-sign-in" }: {
   );
 }
 
+/** The owner's HOVIN receiving reference, expressed as the last workflow step. */
+const receivingStages = [
+  "receive.stage.identify",
+  "receive.stage.inspect",
+  "receive.stage.evidence",
+  "receive.stage.confirm",
+  "receive.stage.handoff",
+] as const;
+
+function ReceivingStageRail() {
+  const { t } = useLocale();
+  return (
+    <View style={{ gap: space.sm }} accessibilityRole="summary">
+      <View style={{ flexDirection: "row", gap: 4 }}>
+        {receivingStages.map((key, index) => (
+          <View key={key} style={{ flex: 1, height: 3, borderRadius: 2, backgroundColor: index === receivingStages.length - 1 ? colors.blue : colors.lineSoft }} />
+        ))}
+      </View>
+      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+        {receivingStages.map((key, index) => (
+          <T key={key} kind="caption" tone={index === receivingStages.length - 1 ? "ink" : "muted"}
+            style={{ flex: 1, textAlign: index === 0 ? "left" : index === receivingStages.length - 1 ? "right" : "center" }}>
+            {t(key)}
+          </T>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+export function HandoffSurface({ queued = 0, onOpenDesk, testID = "screen-handoff" }: {
+  queued?: number;
+  onOpenDesk?: () => void;
+  testID?: string;
+}) {
+  const { t } = useLocale();
+  return (
+    <Page testID={testID}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+        <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(80,144,240,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+          <Ionicons name="swap-horizontal" size={22} color={colors.blue} />
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <T kind="headline">{t("nav.handoff")}</T>
+          <T kind="caption" tone="muted">{`${t("receive.stage.handoff")} · 05`}</T>
+        </View>
+      </View>
+
+      <ReceivingStageRail />
+
+      {queued > 0 ? <Notice tone="special">{`${queued} · ${t("handoff.queued")}`}</Notice> : null}
+
+      <Pan style={{ gap: space.md }}>
+        <T kind="label" tone="muted">{t("handoff.nextOwner")}</T>
+        <T kind="body">{t("handoff.body")}</T>
+        <View style={{ height: 1, backgroundColor: colors.lineSoft }} />
+        <T kind="caption" tone="muted">{t("handoff.emptyHint")}</T>
+        {onOpenDesk ? <Button label={t("action.openDesk")} tone="blue" onPress={onOpenDesk} testID="handoff-open-desk" /> : null}
+      </Pan>
+
+      <View testID="handoff-empty">
+        <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
+          <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(80,144,240,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+            <Ionicons name="swap-horizontal-outline" size={26} color={colors.blue} />
+          </View>
+          <T kind="label">{t("handoff.empty")}</T>
+        </Pan>
+      </View>
+    </Page>
+  );
+}
+
 export function ConfigSurface({ testID = "screen-config" }: { testID?: string }) {
   const { t } = useLocale();
   return (

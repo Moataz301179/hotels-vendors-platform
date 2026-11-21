@@ -3,6 +3,7 @@ import { type ReactNode } from "react";
 import { View } from "react-native";
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { ScreenState } from "../src/components/ui";
+import { TabClassificationSurface } from "../src/screens/TabClassificationSurface";
 import { useLocale } from "../src/i18n";
 import { colors } from "../src/theme";
 import {
@@ -23,6 +24,7 @@ import {
   ChromeBar,
   ConfigSurface,
   DeskSurface,
+  HandoffSurface,
   HomeSurface,
   OrdersSurface,
   QuotesSurface,
@@ -52,6 +54,8 @@ export default function Review() {
   if (name === "catalog") return <CatalogSurface products={reviewProducts} query="" onQuery={() => undefined} quantity="4" onQuantity={() => undefined} onRequest={() => undefined} />;
   if (name === "quotes") return <QuotesSurface quotes={reviewQuotes} />;
   if (name === "orders") return <OrdersSurface orders={reviewOrders} onOpen={() => undefined} />;
+  if (name === "handoff") return <Frame><HandoffSurface onOpenDesk={() => undefined} /></Frame>;
+  if (name === "tabs") return <TabClassificationSurface />;
   if (name === "tracking") return <TrackingSurface detail={reviewTracking} codeEntry="" onCode={() => undefined} onConfirm={() => undefined} />;
   if (name === "carrier-code") return <TrackingSurface detail={reviewTracking} codeEntry="" onCode={() => undefined} onConfirm={() => undefined} canConfirm={false} testID="screen-carrier-code" />;
   if (name === "receive") {

@@ -18,11 +18,11 @@ export async function getActor(): Promise<User | null> {
  * protected operational APIs or dashboards, and a user resolved this way is
  * still blocked from every permissioned action by the route-level gates.
  */
-export async function getOnboardingActor(): Promise<User | null> {
-  return getActorInternal(true);
+export async function getOnboardingActor(roleHint?: "HOTEL" | "SUPPLIER"): Promise<User | null> {
+  return getActorInternal(true, roleHint);
 }
 
-async function getActorInternal(allowPending: boolean): Promise<User | null> {
+async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUPPLIER"): Promise<User | null> {
   const { userId } = await auth();
   if (!userId) return null;
   const cu = await currentUser();
@@ -47,7 +47,12 @@ async function getActorInternal(allowPending: boolean): Promise<User | null> {
     // new test identity must never inherit elevated access from an old email.
     if (!user.clerkUserId) {
       if (!isVerified || !["HOTEL", "SUPPLIER"].includes(user.platformRole)) return null;
-      const signupIntent = String(cu.unsafeMetadata?.platformRole || "").toUpperCase();
+      // Clerk's currentUser() is cached for the lifetime of a request. The
+      // workspace handoff writes platformRole then immediately re-resolves the
+      // actor, so callers that just wrote the role pass it explicitly. Without
+      // this hint the stale cached metadata made provisioning return null and
+      // the endpoint answered 409 on every choice.
+      const signupIntent = roleHint ?? String(cu.unsafeMetadata?.platformRole || "").toUpperCase();
       if (signupIntent && signupIntent !== user.platformRole) return null;
 
       // Legacy public identities are bound at their first verified Clerk
@@ -72,7 +77,7 @@ async function getActorInternal(allowPending: boolean): Promise<User | null> {
 
   // Signup role is onboarding intent only. After provisioning, DB platformRole is authoritative.
   // ADMIN can never be self-provisioned from Clerk metadata.
-  const requestedRole = String(cu.unsafeMetadata?.platformRole || "").toUpperCase();
+  const requestedRole = roleHint ?? String(cu.unsafeMetadata?.platformRole || "").toUpperCase();
   // Public Clerk metadata is user-editable. Only hotel and supplier are public signup roles;
   // carriers and funders must be provisioned through controlled partner onboarding.
   if (!["HOTEL", "SUPPLIER"].includes(requestedRole)) return null;

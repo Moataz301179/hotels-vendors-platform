@@ -76,47 +76,83 @@
   color: var(--muted);
 }
 
-/* ── Search ─────────────────────────────────────────────────── */
+/* ── Search — flex row, not an absolutely-positioned icon over the text.
+      The old overlay made the lens sit on top of the first typed character. */
 .searchWrap {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
   max-width: 560px;
+  min-height: 52px;
+  padding: 0 14px;
+  background: #101010;
+  border: 1px solid #303030;
+  border-radius: 0;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.searchWrap:focus-within {
+  border-color: #5090F0;
+  box-shadow: 0 0 0 3px rgba(80, 144, 240, .22);
 }
 
 .searchIcon {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #79858c;
+  flex: none;
+  color: #5090F0;
   pointer-events: none;
 }
 
 .search {
-  width: 100%;
-  min-height: 50px;
-  padding: 12px 14px 12px 42px;
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: 0;
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  appearance: none;
   font-family: var(--font-body), sans-serif;
   font-size: 14px;
-  color: var(--ink);
+  color: #F0F0F0;
 }
 
-.search:focus {
-  outline: none;
-  border-color: #9dc3e6;
-  box-shadow: 0 0 0 3px rgba(157, 195, 230, .35);
+.search::placeholder { color: #8a949c; opacity: 1; }
+
+/* Strip Chrome's native magnifier / clear button — we render our own. */
+.search::-webkit-search-cancel-button,
+.search::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 
-/* ── Category rail ──────────────────────────────────────────── */
+.searchClear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  background: rgba(255, 255, 255, .08);
+  border: 0;
+  color: #c9d5e5;
+  cursor: pointer;
+}
+
+.searchClear:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+
+/* ── Category rail — dark toolbar with a symbol per category ─── */
 .rail {
   display: flex;
   gap: 0;
   overflow-x: auto;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--paper-0);
+  border-top: 1px solid #303030;
+  border-bottom: 1px solid #303030;
+  background: #101010;
+}
+
+.railIcon {
+  flex: none;
+  color: #5090F0;
 }
 
 .railItem {
@@ -127,8 +163,8 @@
   padding: 14px 17px;
   background: transparent;
   border: 0;
-  border-right: 1px solid var(--line-soft);
-  color: var(--muted);
+  border-right: 1px solid #303030;
+  color: #c9d5e5;
   font-family: var(--font-body), sans-serif;
   font-size: 12px;
   font-weight: 650;
@@ -139,12 +175,14 @@
 
 .railItem:last-child { border-right: 0; }
 
-.railItem:hover { background: var(--paper-100); color: var(--ink); }
+.railItem:hover { background: #303030; color: #fff; }
 
 .railItem.is-active {
-  background: var(--ink);
-  color: #f6f8f8;
+  background: #5090F0;
+  color: #101010;
 }
+
+.railItem.is-active .railIcon { color: #101010; }
 
 .railCount {
   display: inline-grid;
@@ -152,15 +190,16 @@
   min-width: 22px;
   height: 20px;
   padding: 0 5px;
-  background: rgba(95, 107, 115, .12);
+  background: rgba(255, 255, 255, .10);
+  color: #eef3fa;
   font-size: 10px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .railItem.is-active .railCount {
-  background: rgba(255, 255, 255, .16);
-  color: #fff;
+  background: rgba(16, 16, 16, .18);
+  color: #101010;
 }
 
 /* ── Category banner ────────────────────────────────────────── */
@@ -292,6 +331,42 @@
 
 .sheetClose:hover { background: var(--paper-100); color: var(--ink); }
 
+/* Full-bleed image captured from the supplier's own website */
+.sheetHero {
+  position: relative;
+  margin: -34px -32px 0;
+  height: 190px;
+  background: var(--paper-100);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.sheetHeroImage { object-fit: cover; }
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sheetMark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 62px;
+  height: 54px;
+  background: var(--paper-0);
+  border: 1px solid var(--line);
+  font-family: var(--font-display), sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: #5B92FE;
+  overflow: hidden;
+}
+
+.sheetLogo { object-fit: contain; padding: 5px; }
+
 .sheetEyebrow {
   margin: 0;
   color: #5B92FE;
@@ -418,6 +493,29 @@
   line-height: 1.75;
   color: #79858c;
 }
+
+.pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 0 6px;
+}
+.pagination p { margin: 0; color: var(--muted); font-size: 12px; }
+.loadMore {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.loadMore:hover { background: #3f78e0; border-color: #3f78e0; transform: translateY(-2px); }
+.loadMore:focus-visible { outline: 2px solid #9dc3e6; outline-offset: 2px; }
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slide { from { transform: translateX(24px); } to { transform: translateX(0); } }
