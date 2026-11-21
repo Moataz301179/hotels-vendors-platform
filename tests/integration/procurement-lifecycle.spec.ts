@@ -82,7 +82,7 @@ function asActor(actor: Record<string, unknown>) {
 async function persistAcceptedEtaClearance(orderId: string) {
   const order = await prisma.order.findUniqueOrThrow({
     where: { id: orderId },
-    select: { id: true, tenantId: true, hotelId: true, supplierId: true },
+    select: { id: true, tenantId: true, hotelId: true, supplierId: true, total: true, currency: true },
   });
   const suffix = randomUUID();
   return prisma.invoice.create({
@@ -93,6 +93,9 @@ async function persistAcceptedEtaClearance(orderId: string) {
       etaStatus: 'ACCEPTED',
       etaUuid: `eta-test-${suffix}`,
       digitalSignature: `test-callback-signature-${suffix}`,
+      // The evidence gate proves amount and currency against this exact order.
+      total: order.total,
+      currency: order.currency,
       orderId: order.id,
       hotelId: order.hotelId,
       supplierId: order.supplierId,
@@ -301,8 +304,11 @@ describe('procurement lifecycle against the isolated database', () => {
     expect(storedApprovalPolicy.procurementApprovalPolicyId).not.toBeNull();
     expect(storedApprovalPolicy.approvalPolicySnapshot).toMatchObject({ requiredApproverIds: [ids.approver] });
 
+    // G10: the guarantee can only be recorded after a server-proven,
+    // ETA-accepted invoice exists for this exact order and amount.
+    await persistAcceptedEtaClearance(order.id);
     asActor({ id: ids.admin, tenantId: ids.platformTenant, platformRole: 'ADMIN', role: 'OWNER' });
-    expect((await recordGuarantee(request('https://hotelsvendors.test/api/v2/orders/guarantee', { orderId: order.id, tenantId: ids.hotelTenant, method: 'DIRECT', etaValidated: false }))).status).toBe(201);
+    expect((await recordGuarantee(request('https://hotelsvendors.test/api/v2/orders/guarantee', { orderId: order.id, tenantId: ids.hotelTenant, method: 'DIRECT', referenceCode: `BANK-VERIFIED-${run.slice(0, 8)}` }))).status).toBe(201);
 
     asActor({ id: ids.buyer, tenantId: ids.hotelTenant, platformRole: 'HOTEL', role: 'GM', departmentId });
     expect((await transitionOrder(request('https://hotelsvendors.test/api/v2/orders', { id: order.id, status: 'APPROVED' }, 'PATCH'))).status).toBe(403);
@@ -469,8 +475,10 @@ describe('procurement lifecycle against the isolated database', () => {
     expect(orderResponse.status).toBe(201);
     const { order } = await orderResponse.json() as { order: { id: string } };
 
+    // G10: prove real ETA clearance before the guarantee, not after it.
+    await persistAcceptedEtaClearance(order.id);
     asActor({ id: ids.admin, tenantId: ids.platformTenant, platformRole: 'ADMIN', role: 'OWNER' });
-    expect((await recordGuarantee(request('https://hotelsvendors.test/api/v2/orders/guarantee', { orderId: order.id, tenantId: ids.hotelTenant, method: 'DIRECT', etaValidated: false }))).status).toBe(201);
+    expect((await recordGuarantee(request('https://hotelsvendors.test/api/v2/orders/guarantee', { orderId: order.id, tenantId: ids.hotelTenant, method: 'DIRECT', referenceCode: `BANK-VERIFIED-${run.slice(0, 8)}` }))).status).toBe(201);
     asActor({ id: ids.approver, tenantId: ids.hotelTenant, platformRole: 'HOTEL', role: 'GM' });
     expect((await transitionOrder(request('https://hotelsvendors.test/api/v2/orders', { id: order.id, status: 'APPROVED' }, 'PATCH'))).status).toBe(200);
     await persistAcceptedEtaClearance(order.id);
