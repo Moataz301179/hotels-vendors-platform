@@ -1,5 +1,10 @@
 "use client";
 
+/* LATENT / DO-NOT-WIRE pending design review (RFC: docs/rfc-marketplace-design-boundary-and-cleanup.md).
+   No active page imports this component. Do not wire it into a public route
+   without confirming the neutral-directory boundary and verifying imagery;
+   its own header below still claims a homepage render that is not present. */
+
 /* CategoryAlbums — album-cover grid for the marketplace categories.
    Renders on the HOMEPAGE (after the hero) as the single "catalog" navigation.
    Covers are marketing photography (NO-FAKE-DATA-exempt); product images remain

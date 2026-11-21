@@ -1,5 +1,11 @@
 "use client";
 
+/* DO-NOT-WIRE — DISCLOSURE RISK (RFC: docs/rfc-marketplace-design-boundary-and-cleanup.md).
+   This latent storefront component renders prices, stock-like fields and vendor
+   attribution. The public /marketplace surface is a supplier-neutral reviewed
+   specification directory (AGENTS.md §21-24). Do not import into any active
+   page or route without an owner + CRO authorized-stage disclosure ruling. */
+
 /* Marketplace — the categorized procurement catalog cover page.
    Top: category cover-photo grid (click a cover → that category).
    Below: smart search + sidebar (categories/subcategories) + product grid.

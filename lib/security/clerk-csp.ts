@@ -41,7 +41,9 @@ export function buildClerkContentSecurityPolicy(publishableKey: string | undefin
     // directly by the browser. Keep the policy HTTPS-only: no server-side
     // image proxy fetches untrusted supplier URLs.
     "img-src 'self' data: blob: https: https://img.clerk.com",
-    `connect-src 'self' ${configuredClerkOrigins} https://*.clerk.accounts.dev https://api.clerk.com https://api.clerk.dev https://clerk-telemetry.com wss://*.clerk.accounts.dev https://api.oliv.finance https://sandbox.oliv.finance https://invoicing.eta.gov.eg https://api.fawry.com https://*.protect.clerk.com:*`,
+    // ETA and funder endpoints are server-only (G4 invisible bridge; referral-only
+    // funder handoff). They must never appear in a browser connect-src policy.
+    `connect-src 'self' ${configuredClerkOrigins} https://*.clerk.accounts.dev https://api.clerk.com https://api.clerk.dev https://clerk-telemetry.com wss://*.clerk.accounts.dev https://api.fawry.com https://*.protect.clerk.com:*`,
     `frame-src 'self' ${configuredClerkOrigins} https://*.clerk.accounts.dev https://challenges.cloudflare.com ${CLERK_PROTECT}`,
     "frame-ancestors 'none'",
     "base-uri 'self'",

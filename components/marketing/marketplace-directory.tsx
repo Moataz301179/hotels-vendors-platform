@@ -121,7 +121,7 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
         <h2 id="directory-title">{selectedCategory === 'All' ? 'Select specifications. Send them from the hotel list.' : groupLabel(selectedCategory)}</h2>
         <p>Each row is a supplier-neutral specification. Set a quantity and add it to the hotel list. Prices, stock and vendor names stay out of this directory.</p>
       </div>
-      <div className={styles.count} aria-live="polite"><ClipboardCheck size={18}/><strong>{visibleEntries.length}</strong><span>available records</span></div>
+      <div className={styles.count} aria-live="polite"><ClipboardCheck size={18}/><strong>{visibleEntries.length}</strong><span>reviewed specifications</span></div>
     </div>
 
     <div className={styles.controls}>

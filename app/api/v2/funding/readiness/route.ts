@@ -26,6 +26,15 @@ import { buildHandoff, credentialState, type FunderRoute } from "@/lib/funding/f
 
 const ALLOWED_ROLES = ["HOTEL", "SUPPLIER", "ADMIN"] as const;
 
+/** Closed vocabulary for a staff-recorded licensed-funder result. */
+const resultStatusSchema = z.enum([
+  "ACCEPTED",
+  "DECLINED",
+  "MORE_INFORMATION_REQUIRED",
+  "WITHDRAWN",
+  "NO_DECISION",
+]);
+
 const answersSchema = z.object({
   egyptianBusiness: z.boolean(),
   etaEnrolled: z.boolean(),
@@ -48,8 +57,8 @@ const transitionSchema = z.object({
     "VERIFY_ONBOARDING",
     "CLOSE",
   ]),
-  /** Required for RECORD_RESULT. */
-  resultStatus: z.string().trim().min(2).max(60).optional(),
+  /** Required for RECORD_RESULT — closed, auditable vocabulary. */
+  resultStatus: resultStatusSchema.optional(),
   resultNote: z.string().trim().max(1000).optional(),
   /** Required for MEMBER_CONFIRMED_APP — the reference the member saw in-app. */
   memberReference: z.string().trim().max(160).optional(),
@@ -349,6 +358,15 @@ export async function PATCH(req: Request) {
     if (!check.consentRecordId) {
       return NextResponse.json(
         { error: "CONSENT_REQUIRED", detail: "Consent is required before any handoff." },
+        { status: 409 },
+      );
+    }
+    // Funder identity is released only at this authorized stage. The published
+    // readiness verdict must be affirmatively met on the server, not just in the
+    // wizard UI, before any introduction can be produced.
+    if (check.verdict !== "READY_TO_APPLY") {
+      return NextResponse.json(
+        { error: "READY_TO_APPLY_REQUIRED", detail: "The published readiness gates must be met before a funder introduction." },
         { status: 409 },
       );
     }
