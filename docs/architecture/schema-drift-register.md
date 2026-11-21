@@ -34,6 +34,13 @@ The full schema→live diff contains 27 `CREATE TABLE`, 25 `DROP TABLE`, 143 `AL
 - Verified live: trigger `hv_audit_log_immutable` exists on `"AuditLog"`.
 - Verified behaviour: a guarded `UPDATE` against one existing row was rejected with `append-only`; `AuditLog` row count was unchanged (376 rows). No business data was modified.
 
+## Ledger runtime drift — CLOSED at `b9ba5d5c`
+
+- **Live-reachable gap:** `GET /api/v2/finance/ledger` → `lib/accounting/ledger-summary.ts:39,44` queries `ChartOfAccount` and `JournalLine`. With no live tables this path returned `500 LEDGER_UNAVAILABLE`.
+- **Fix:** `prisma/migrations/20261121030000_add_chart_of_accounts_and_journal_lines/migration.sql` is additive-only and idempotent: it creates enums `CoaAccountType`/`JournalLineSide`, both tables with the exact schema columns/indexes, and the `JournalLine_accountId_fkey`. No `DROP`/`ALTER`/DML. Applied to production with `prisma migrate deploy`.
+- **Live verification:** `ChartOfAccount` and `JournalLine` exist with both enums; tenant-scoped `chartOfAccount.findMany()` and `journalLine.findMany()` return cleanly (0 rows). No destructive DDL was applied.
+- **Post-fix parity (measured live at `b9ba5d5c`):** 184 models, 186 live base tables, **25** schema models without a live table (down from 27), 27 live tables without a schema model. `ChartOfAccount` and `JournalLine` are no longer in the model-only set.
+
 ## Remaining risk (owner-gated)
 
 - Live table parity and repository migration reproducibility are not equivalent. Runtime features backed by the 27 schema-only models have no live table and must be treated as unavailable until the additive plan is applied.
