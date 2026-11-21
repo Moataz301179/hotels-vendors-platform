@@ -32,7 +32,7 @@ export function ProcurementAssistant() {
       const res = await fetch('/api/v2/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q, role: 'hotel' }),
+        body: JSON.stringify({ question: q, role: 'hotel', mode: 'workspace' }),
       });
       const payload = (await res.json().catch(() => ({}))) as { text?: string; content?: string; error?: string };
       if (!res.ok) {

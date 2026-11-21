@@ -63,7 +63,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
         const res = await fetch("/api/v2/assistant", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: userMsg.content, messages: [...messages, userMsg] }),
+          body: JSON.stringify({ question: userMsg.content, messages: [...messages, userMsg], mode: "public" }),
         });
 
         const payload = (await res.json().catch(() => ({}))) as {

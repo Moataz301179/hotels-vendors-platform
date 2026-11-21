@@ -54,6 +54,7 @@ export function AISupportChat() {
         body: JSON.stringify({
           question: text,
           messages: [...messages.filter((m) => m.content), { role: "user", content: text }],
+          mode: "public",
         }),
       });
       const payload = await res.json().catch(() => null) as { text?: string; content?: string; code?: string } | null;

@@ -49,6 +49,7 @@ export default function SmartAssistant({ role, tenantId }: SmartAssistantProps) 
           question: userMsg,
           role,
           tenantId,
+          mode: "workspace",
         }),
       });
 

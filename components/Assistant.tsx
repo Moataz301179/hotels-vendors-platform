@@ -122,7 +122,7 @@ export default function Assistant() {
       const response = await fetch("/api/v2/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: text, messages: safeHistory, conversationId }),
+        body: JSON.stringify({ question: text, messages: safeHistory, conversationId, mode: "workspace" }),
       });
       const payload = await response.json().catch(() => ({})) as { text?: string; content?: string; conversationId?: string; error?: string };
       if (!response.ok) throw new Error(payload.error || `Assistant request failed (${response.status})`);

@@ -8,6 +8,7 @@ describe("AI procurement assistant widget contract", () => {
   it("sends question text instead of a React message object", () => {
     expect(source).toContain("question: userMsg.content");
     expect(source).not.toContain("question: userMsg, messages");
+    expect(source).toContain('mode: "public"');
   });
 
   it("labels the floating widget as AI Assistant and keeps the public privacy notice", () => {

@@ -306,7 +306,7 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
       const reply = await request<AssistantReply & { scope?: string }>('/api/v2/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, ...(conversationId ? { conversationId } : {}) }),
+        body: JSON.stringify({ question, mode: "workspace", ...(conversationId ? { conversationId } : {}) }),
       });
       // An invalid or unmapped Clerk session can reach the endpoint's public
       // assistant path. Never present that answer as tenant-grounded guidance.

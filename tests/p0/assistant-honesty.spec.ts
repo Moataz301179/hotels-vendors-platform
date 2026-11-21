@@ -17,6 +17,15 @@ describe("assistant honesty contract", () => {
     expect(route).not.toContain("No model was consulted for this message.");
   });
 
+  it("resolves public mode before any session lookup", () => {
+    expect(route).toContain('mode: z.enum(["public", "workspace"]).default("workspace")');
+    const publicMode = route.indexOf('parsed.data.mode === "public"');
+    const actorLookup = route.indexOf("await getActor()");
+    expect(publicMode).toBeGreaterThan(-1);
+    expect(actorLookup).toBeGreaterThan(-1);
+    expect(publicMode).toBeLessThan(actorLookup);
+  });
+
   it("consults a real provider for authenticated users", () => {
     expect(route).toContain("executeLLM(");
     expect(route).toMatch(/provider:\s*result\.provider/);

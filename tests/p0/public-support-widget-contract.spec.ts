@@ -8,6 +8,7 @@ describe("public support assistant widget contract", () => {
   it("uses the supported v2 public-guidance contract instead of the removed legacy route", () => {
     expect(source).toContain('fetch("/api/v2/assistant"');
     expect(source).toContain("question: text");
+    expect(source).toContain('mode: "public"');
     expect(source).not.toContain("/api/v1/ai/public");
   });
 

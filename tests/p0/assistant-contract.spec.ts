@@ -86,6 +86,30 @@ describe("AI procurement assistant contract", () => {
     expect(m.conversationCreate).not.toHaveBeenCalled();
   });
 
+  it("forces public mode even when a signed-in member is on a public page", async () => {
+    m.actor.mockResolvedValue({ id: "user-1", tenantId: "cmuxvn6x00000cro82pssicya", platformRole: "HOTEL" });
+    m.llm.mockResolvedValue({
+      content: "Hello! Ask me about hotel registration, supplier onboarding, or HOVIN.",
+      provider: "ollama",
+      model: "llama3.2:3b",
+      tokensUsed: 12,
+      latencyMs: 9,
+      available: true,
+    });
+
+    const response = await POST(request({ question: "hi", mode: "public" }));
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body).toMatchObject({ scope: "public-llm", toolsUsed: [] });
+
+    // No session resolution and no tenant work may happen on a public surface.
+    expect(m.actor).not.toHaveBeenCalled();
+    expect(m.productCount).not.toHaveBeenCalled();
+    expect(m.orderAggregate).not.toHaveBeenCalled();
+    expect(m.rfqGroupBy).not.toHaveBeenCalled();
+    expect(m.conversationCreate).not.toHaveBeenCalled();
+  });
+
   it("allows enough time for a cold local model", async () => {
     m.actor.mockResolvedValue(null);
     const response = await POST(request({ question: "Can you help with procurement?" }));
@@ -262,5 +286,27 @@ describe("AI procurement assistant contract", () => {
     const sent = m.llm.mock.calls[0][0].map((message: LLMMessage) => message.content).join("\n");
     expect(sent).not.toContain("admin permissions");
     expect(sent).not.toContain("other tenants");
+  });
+
+  it("scrubs internal CUIDs, tool names and raw JSON from the member-facing answer", async () => {
+    m.llm.mockResolvedValue({
+      content:
+        "I checked spend_snapshot for tenant cmuxvn6x00000cro82pssicya. Raw: {\"byStatus\":{\"PENDING\":1},\"observedAt\":\"2026-11-21T00:08:46Z\"}",
+      provider: "ollama",
+      model: "llama3.2:3b",
+      tokensUsed: 30,
+      latencyMs: 15,
+      available: true,
+    });
+
+    const response = await POST(request({ question: "hi", mode: "workspace" }));
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body.text).not.toContain("cmuxvn6x00000cro82pssicya");
+    expect(body.text).not.toContain("spend_snapshot");
+    expect(body.text).not.toContain("byStatus");
+    expect(body.text).not.toContain("observedAt");
+    expect(body.text).not.toContain("PENDING");
+    expect(body.warnings.internalLeakScrubbed).toBe(true);
   });
 });

@@ -8,6 +8,11 @@ describe("public AI Assistant grounding", () => {
     expect(PUBLIC_ASSISTANT_SYSTEM).toMatch(/never invent supplier names/i);
   });
 
+  it("keeps greetings conversational and hides internal fields", () => {
+    expect(PUBLIC_ASSISTANT_SYSTEM).toMatch(/simple greeting/i);
+    expect(PUBLIC_ASSISTANT_SYSTEM).toMatch(/never expose internal tool names/i);
+  });
+
   it("returns supplier registration actions for supplier questions", () => {
     const actions = resolvePublicActions("How do I register as a supplier?");
     expect(actions.some((action) => action.href.includes("/register"))).toBe(true);
