@@ -1,5 +1,14 @@
 # HotelsVendors — Production-Ready Handover
 
+## Unauthorized design change reverted — 2026-11-22
+
+- **Owner finding:** the owner never instructed a dark-blue hero background in either Light or Dark theme. Background, font-colour, typography and palette changes require explicit owner instruction or acceptance; no inferred design direction or benchmark measurement grants permission.
+- **Action taken:** `local-redesign-preview` and `main` were returned to `cec8598a`; the preview commits and all preview working-tree files are no longer in the active checkout. Reversible backups are at `/private/var/folders/jq/gd9mhx1s0m7_27g6q4yn7rlc0000gp/T/hv-preview-backup-20261122/`.
+- **Interference:** another active session switched the checkout back to the preview at 07:14 and reintroduced it during this work. That reintroduction was also reverted; the other session must be closed by the owner before this state is stable.
+- **Standing rule added:** recorded in `AGENTS.md` that no background, text colour, typography or palette change may be made without explicit owner approval.
+- **Not performed:** no push, deploy, PM2, database or migration change.
+- **Next action:** owner closes the other session and lists any remaining violations; no colour/font/theme edits until explicitly instructed.
+
 ## Deployed release — 2026-11-21 (supplier registry + dark toolbar; verified live)
 
 - **Source revision deployed:** `e771033dedb19b9364adbf2d95131427d94a5c33` on `main`. It contains code commit `c2e04907` (registry/search/toolbar, workspace preview fix, nav fix, mobile surfaces) plus docs commit `e771033d`. Previous deployed SHA was `fb2ea768`.

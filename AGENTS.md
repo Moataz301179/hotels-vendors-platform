@@ -22,6 +22,14 @@ Claude memory, chat history, or external agent-memory services for project truth
   discovery and RFQ flows must not disclose vendor identity, private commercial
   data, source URLs, stock, or binding offers before the authorized execution and
   invoicing stages.
+- **No visual colour changes without explicit owner approval.** Never change a
+  background colour, text/font colour, typography, or theme palette unless the
+  owner explicitly instructed or approved that exact change in the current task
+  or repository record. The existing tokens in `app/globals.css` and the rules in
+  `company/brand-voice.md` and `DESIGN.md` are authoritative. A reference site,
+  screenshot, benchmark measurement, or inferred "design direction" is not
+  permission. Do not make such changes preemptively, and never claim an owner
+  instruction that is not actually recorded.
 - Before material implementation, release, database, or infrastructure work, read
   this file and the relevant current handover or release evidence in the repository.
   Separate verified facts, assumptions, and unknowns; code presence and a green CI
