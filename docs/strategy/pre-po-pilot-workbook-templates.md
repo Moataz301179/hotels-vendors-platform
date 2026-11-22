@@ -6,6 +6,24 @@ Companion: `docs/strategy/pre-po-cost-intelligence-90-day-pilot-protocol.md`
 
 ---
 
+## Sheet 0 — Tenant Decision Profile (versioned)
+
+| Column | Required | Notes |
+|---|---|---|
+| profile_version | yes | e.g. `v1` |
+| effective_week_id | yes | First week this profile applies |
+| storage_model | yes | NONE / LIMITED / FULL |
+| portfolio_topology | yes | SINGLE / MULTI_SITE / CHAIN |
+| weight_occupancy | yes | 0–1 |
+| weight_expiry_waste | yes | 0–1 |
+| weight_budget | yes | 0–1 |
+| weight_cash | yes | 0–1 |
+| service_protection_floor_note | yes | Plain language rules |
+| declared_food_cost_band | optional | Hotel-specific, not industry default |
+| declared_waste_ceiling | optional | Hotel-specific baseline |
+| approved_by_role | yes | CFO / Controller |
+| change_reason | if not v1 | Why weights changed |
+
 ## Sheet A — SKU baseline
 
 | Column | Required | Notes |

@@ -3,14 +3,14 @@
 ## Strategy — Pre-PO Cost Intelligence pilot design — 2026-11-22
 
 - **Source revision:** docs on branch `cursor/pre-po-cost-intelligence-pilot-f8ba` (commit recorded at merge). No production deploy; no runtime/solver authorization.
-- **Changed scope:** Locked Phase A commercial wedge and signal set; published 90-day shadow pilot protocol, Ghost finding taxonomy, success/kill criteria, and blank workbook column templates. Does not change OpenCode web/mobile rails scope.
+- **Changed scope:** Locked Phase A commercial wedge and signal set; published 90-day shadow pilot protocol, Ghost finding taxonomy, success/kill criteria, and blank workbook column templates. Owner follow-up locked the product class as **tenant-configurable decision SaaS** (Ops/Budget/Finance force mix; storage + portfolio topology first-class) — not a global cost-% template. Does not change OpenCode web/mobile rails scope.
 - **Artifacts:**
-  - `docs/strategy/pre-po-cost-intelligence-wedge-decision.md` — persona = Owner/CFO + F&B Controller; category = perishable F&B; signals = occupancy, stock/expiry, invoices, budget/cash only.
-  - `docs/strategy/pre-po-cost-intelligence-90-day-pilot-protocol.md` — weekly rhythm, `PREPO_*` taxonomy, evidence grades, Savings stage discipline, Pass/Kill gates.
-  - `docs/strategy/pre-po-pilot-workbook-templates.md` — Sheets A–D column schemas (no hotel data).
+  - `docs/strategy/pre-po-cost-intelligence-wedge-decision.md` — persona = Owner/CFO + F&B Controller; category = perishable F&B; signals = occupancy, stock/expiry, invoices, budget/cash only; §1A configurable force-mix law.
+  - `docs/strategy/pre-po-cost-intelligence-90-day-pilot-protocol.md` — weekly rhythm, `PREPO_*` taxonomy, Tenant Decision Profile at week 0, evidence grades, Savings stage discipline, Pass/Kill gates.
+  - `docs/strategy/pre-po-pilot-workbook-templates.md` — Sheet 0 profile + Sheets A–D column schemas (no hotel data).
 - **Verification evidence:** document cross-check against `PRODUCT.md`, ADR-0002 (Proposed), `lib/intelligence/core/types.ts` evidence labels, and existing Ghost audit addendum. No code, schema, or CI change in this step.
-- **Unresolved risks:** no pilot hotel nominated yet (`company/customers.md` still discovery-pending); ADR-0002 remains Proposed (no runtime); marketing must not claim savings until a realized ledger exists.
-- **Exact next action:** owner nominates one coastal 4–5★ pilot (contacts offline — no PII in repo), approves protocol without expanding signals, and keeps OpenCode rails work unblocked. Engineering starts no solver sprint until protocol §6.4 Pass criteria.
+- **Unresolved risks:** no pilot hotel nominated yet (`company/customers.md` still discovery-pending); ADR-0002 remains Proposed (no runtime); marketing must not claim savings until a realized ledger exists; without a versioned Tenant Decision Profile, “per-client ratios” collapses into unscalable consulting.
+- **Exact next action:** owner nominates one coastal 4–5★ pilot (contacts offline — no PII in repo), fills Sheet 0 profile (storage/topology/weights), approves protocol without expanding signals, and keeps OpenCode rails work unblocked. Engineering starts no solver sprint until protocol §6.4 Pass criteria.
 
 ## Deployed release — 2026-11-21 (supplier registry + dark toolbar; verified live)
 

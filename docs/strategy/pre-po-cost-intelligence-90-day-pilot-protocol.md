@@ -28,6 +28,25 @@ If the pilot cannot show measured savings (or a clear, evidence-backed kill reas
 
 **SKU set size:** 15–40 SKUs with known units, shelf life, and at least 8 weeks of purchase history. Prefer high-velocity protein, dairy, produce, and beverage lines the F&B Controller already tracks for food cost %.
 
+### 1.1 Tenant profile & force mix (required at week 0)
+
+This product is **not** a one-template cost-% pack. Before any finding is issued, lock a versioned **Tenant Decision Profile** for the pilot hotel:
+
+| Profile field | Why it changes computation |
+|---|---|
+| Storage model (`NONE` / `LIMITED` / `FULL`) | No-store properties force smaller, higher-frequency buys; full stores allow cover days and FEFO math |
+| Portfolio topology (`SINGLE` / `MULTI_SITE` / `CHAIN`) | Budget ownership, aggregation, and approval path differ |
+| Occupancy force weight (0–1) | How hard occupancy outlook pulls quantity |
+| Expiry / waste force weight (0–1) | How hard shelf-life and waste history pull “buy less / FEFO” |
+| Budget force weight (0–1) | Envelope protection vs service protection |
+| Cash force weight (0–1) | Timing of buys inside cash-tight weeks |
+| Service-protection floor | Minimum cover days or “never cut SKU X in peak” rules |
+| Declared ratios / perspectives | Client-stated targets (e.g. food-cost band, waste ceiling) — **hotel-specific**, never a global industry default sold as truth |
+
+Weights must sum to a documented policy (normalize to 1.0 or record absolute priorities with a written tie-break). Changing weights mid-pilot creates a new profile version; prior weeks keep their version for fair reconciliation.
+
+Phase A still uses only the four signal families; the profile changes **how** those signals are mixed, not which deferred signals are unlocked.
+
 ---
 
 ## 2. Roles and RACI
