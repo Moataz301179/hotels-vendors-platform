@@ -42,6 +42,16 @@ Same inputs with `storageModel: NONE` cut chicken recommended qty to **20** (cad
 
 ---
 
+## UI (where it shows)
+
+See `docs/strategy/pre-po-ui-placement.md`.
+
+- `/dashboard` — HOTEL panel “Pre-PO Cost Control”  
+- `/pre-po` — deep page + nav under Plan and control  
+- `GET /api/v2/pre-po/concept` — JSON  
+
+Still **concept preview** (synthetic SKUs), not live hotel feeds.
+
 ## What this does *not* prove yet
 
 - Live hotel data completeness (Devil gate 1)  

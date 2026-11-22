@@ -972,3 +972,29 @@ html[data-theme="dark"] .btn-blue{color:#000;background:var(--blue);border-color
 .hv-preview-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.7}
 .hv-preview-steps span{color:#3f78e0;font-family:var(--font-mono);font-size:11px}
 .hv-preview-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px}
+
+/* Pre-PO Cost Control concept panel */
+.pre-po-panel{display:grid;gap:14px;padding:22px 24px;border:1px solid var(--line);background:var(--surface)}
+.pre-po-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pre-po-panel-head h2{margin:4px 0 6px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.pre-po-disclaimer{margin:0;max-width:62ch;color:var(--muted);font-size:12.5px;line-height:1.6}
+.pre-po-panel-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pre-po-storage{display:grid;gap:4px;font-size:11px;font-weight:700;color:var(--muted)}
+.pre-po-storage select{min-width:140px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13px}
+.pre-po-meta{display:flex;flex-wrap:wrap;gap:10px 16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.pre-po-meta strong{color:var(--ink)}
+.pre-po-hash{margin:0;color:var(--muted);font-size:11px;font-family:var(--font-mono,ui-monospace,monospace)}
+.pre-po-hash code{color:var(--ink)}
+.pre-po-table-wrap{overflow-x:auto}
+.pre-po-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.pre-po-table th,.pre-po-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pre-po-table th{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pre-po-action{display:inline-block;padding:2px 7px;border-radius:999px;background:var(--accent-wash,#eef5fa);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.02em}
+.pre-po-action-do_not_buy,.pre-po-action-hold,.pre-po-action-defer{background:#f3f1ea}
+.pre-po-action-protect_buy,.pre-po-action-buy,.pre-po-action-buy_less{background:#e7f0e9}
+.pre-po-foot,.pre-po-error{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.pre-po-error{color:#8a2f2f}
+.pre-po-docs{padding:20px 22px}
+.pre-po-docs ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.7}
+.pre-po-page .role-dashboard-hero{margin-bottom:4px}
+@media(max-width:760px){.pre-po-panel{padding:18px}.pre-po-panel-head{flex-direction:column}}

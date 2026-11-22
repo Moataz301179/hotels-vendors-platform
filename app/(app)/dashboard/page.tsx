@@ -9,6 +9,7 @@ import { RoleAuditWidget } from '@/components/v2/role-audit-widget';
 import { ActionQueue } from '@/components/v2/action-queue';
 import { Sparkline } from '@/components/v2/sparkline';
 import { HotelSelectionTray } from '@/components/v2/hotel-selection-tray';
+import { PrePoDecisionPanel } from '@/components/pre-po/pre-po-decision-panel';
 import { roleDisplayName, type WorkspaceRole, workspaceRole } from '@/lib/dashboard/role-navigation';
 import { roleWorkspace } from '@/lib/dashboard/role-workspace';
 
@@ -113,6 +114,7 @@ export default function Dashboard(){
   <nav className="ops-workboard" aria-label="Role workboard">{workboard.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
   {role === 'HOTEL' ? <HotelSelectionTray /> : null}
   {role === 'HOTEL' && data.hotel ? <HotelOpsBand ops={data.hotel} /> : null}
+  {role === 'HOTEL' ? <PrePoDecisionPanel variant="compact" /> : null}
   <section className="role-dashboard-metrics" aria-label={`${roleDisplayName(data.role)} workspace status`}>{metrics.map(metric=><Link href={metric.href} className="card role-dashboard-metric" key={metric.label}><span>{metric.label}</span><strong>{metric.value}</strong><small>{metric.detail}</small>{metric.trend&&trends&&<Sparkline values={(trends[metric.trend]??[]).map(point=>point.count)} label={metric.label}/>}<ArrowRight aria-hidden="true"/></Link>)}</section>
   <ActionQueue />
  <section className="role-dashboard-main"><div className="role-dashboard-actions"><div className="workspace-section-heading"><div><span className="eyebrow">Role-owned action queue</span><h2>{model.sectionTitle}</h2></div></div><div className="role-dashboard-action-grid">{actions.map(action=>{const Icon=iconFor(action.icon);return <Link href={action.href} className="card role-dashboard-action" key={action.title}><Icon aria-hidden="true"/><h3>{action.title}</h3><p>{action.detail}</p><span>Open <ArrowRight aria-hidden="true"/></span></Link>})}</div></div><aside className="card role-dashboard-journey" aria-label="How work moves"><span className="eyebrow">Controlled sequence</span><ol>{journey.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,'0')}</span><strong>{step}</strong></li>)}</ol><p><Building2 aria-hidden="true"/> Each stage preserves its own organization-scoped evidence.</p></aside></section>
