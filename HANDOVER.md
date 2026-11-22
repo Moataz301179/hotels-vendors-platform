@@ -1,5 +1,17 @@
 # HotelsVendors — Production-Ready Handover
 
+## Strategy — Pre-PO Cost Intelligence pilot design — 2026-11-22
+
+- **Source revision:** docs on branch `cursor/pre-po-cost-intelligence-pilot-f8ba` (commit recorded at merge). No production deploy; no runtime/solver authorization.
+- **Changed scope:** Locked Phase A commercial wedge and signal set; published 90-day shadow pilot protocol, Ghost finding taxonomy, success/kill criteria, and blank workbook column templates. Does not change OpenCode web/mobile rails scope.
+- **Artifacts:**
+  - `docs/strategy/pre-po-cost-intelligence-wedge-decision.md` — persona = Owner/CFO + F&B Controller; category = perishable F&B; signals = occupancy, stock/expiry, invoices, budget/cash only.
+  - `docs/strategy/pre-po-cost-intelligence-90-day-pilot-protocol.md` — weekly rhythm, `PREPO_*` taxonomy, evidence grades, Savings stage discipline, Pass/Kill gates.
+  - `docs/strategy/pre-po-pilot-workbook-templates.md` — Sheets A–D column schemas (no hotel data).
+- **Verification evidence:** document cross-check against `PRODUCT.md`, ADR-0002 (Proposed), `lib/intelligence/core/types.ts` evidence labels, and existing Ghost audit addendum. No code, schema, or CI change in this step.
+- **Unresolved risks:** no pilot hotel nominated yet (`company/customers.md` still discovery-pending); ADR-0002 remains Proposed (no runtime); marketing must not claim savings until a realized ledger exists.
+- **Exact next action:** owner nominates one coastal 4–5★ pilot (contacts offline — no PII in repo), approves protocol without expanding signals, and keeps OpenCode rails work unblocked. Engineering starts no solver sprint until protocol §6.4 Pass criteria.
+
 ## Deployed release — 2026-11-21 (supplier registry + dark toolbar; verified live)
 
 - **Source revision deployed:** `e771033dedb19b9364adbf2d95131427d94a5c33` on `main`. It contains code commit `c2e04907` (registry/search/toolbar, workspace preview fix, nav fix, mobile surfaces) plus docs commit `e771033d`. Previous deployed SHA was `fb2ea768`.
