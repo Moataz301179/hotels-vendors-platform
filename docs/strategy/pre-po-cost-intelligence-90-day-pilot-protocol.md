@@ -9,9 +9,11 @@
 
 ## 0. Purpose
 
-Prove — with one coastal hotel and one perishable F&B SKU set — that HotelsVendors can surface **controllable money leakage before a purchase order is raised**, get humans to act or deliberately refuse, and measure **realized EGP** outcomes.
+This protocol is a **measurement beachhead** for a primary product class (tenant-configurable Pre-PO decision SaaS for Ops / Budget / Finance). It is not the definition of the product. Illustrative forces (including expiry) are examples only.
 
-If the pilot cannot show measured savings (or a clear, evidence-backed kill reason), do not expand into a full multi-signal solver harness.
+Prove — with one coastal hotel and one category beachhead — that HotelsVendors can surface **controllable pre-PO decision quality**, get humans to act or deliberately refuse, and measure **realized EGP** outcomes under that hotel’s own force mix.
+
+If the beachhead cannot show measured savings (or a clear, evidence-backed kill reason), do not claim the category is validated — but do not shrink the product class into a single-example feature either. Category exploration belongs to `docs/strategy/pre-po-cost-intelligence-exploration-panel.md`.
 
 ---
 

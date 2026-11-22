@@ -1,9 +1,19 @@
 # Pre-PO Cost Intelligence — Wedge Decision Record
 
-**Status:** Locked for Phase A pilot design (strategy only; no runtime authorization).  
+**Status:** Locked product-class framing + Phase A exploration design (strategy only; no runtime authorization).  
 **Date:** 2026-11-22  
-**Basis:** Owner-accepted strategic assessment *Pre-PO Cost Intelligence*; ADR-0002 (Proposed); `PRODUCT.md` Virtual Ghost mandate.  
+**Basis:** Owner brief (Pre-PO fintech/ops intelligence as a major SaaS); ADR-0002 (Proposed); `PRODUCT.md` Virtual Ghost mandate; SAP/Oracle category research in `docs/strategy/pre-po-cost-intelligence-exploration-panel.md`.  
 **Does not authorize:** solver engineering, schema changes, dashboard flags, OpenCode scope changes, or production claims of savings.
+
+---
+
+## 0. Product-class correction (owner-directed)
+
+This is **not** a by-product of ordering, factoring, or system integration. It is a **primary scalable SaaS decision product**: a configurable intelligence layer that collapses Operations / Budgeting / Finance debates **before** the purchase order.
+
+Any single input named in conversation (expiry, occupancy, contracts, recycling, guarantees, etc.) is an **illustrative force**, not the product definition. The product is the **tenant-configurable force mix and decision engine** — the same category pattern SAP IBP/MRP and Oracle Hospitality Materials Control / Inventory Management occupy at enterprise scale.
+
+Exploration of this class must use the specialized panel in `docs/strategy/pre-po-cost-intelligence-exploration-panel.md`, not a single general advisor.
 
 ---
 
@@ -11,13 +21,14 @@
 
 | Decision | Locked value | Rationale |
 |---|---|---|
-| Primary economic buyers | **Hotel Owner / CFO** (savings & cash) + **F&B Controller** (waste & expiry) | Economic pain lives with finance and food cost control, not with PO clerks |
+| Product stature | **Primary product class** (decision OS); network/RFQ/fintech are execution and accelerants | Owner: moves hotels for cost intelligence, not ordering cosmetics |
+| Primary economic buyers | **Hotel Owner / CFO** + **Ops / F&B / Budget controllers** | Cross-function decision debates — not PO-clerk convenience |
 | Operator (not economic buyer) | **Purchasing** | Executes / pauses / routes accepted recommendations; does not own the ROI story |
-| First category | **Perishable F&B** (chilled / frozen / short-shelf SKUs) at a coastal 4–5★ property | Highest observable waste + occupancy correlation; matches ICP in `company/customers.md` |
-| Property profile | Coastal 4–5★, 100+ rooms (Sharm / Hurghada preferred) | Seasonality and cash-cycle pressure make timing advice valuable |
-| Differentiator framing | **Pre-PO Cost Control Plane** — “what should we not buy, reduce, or reschedule this week?” | Stronger adoption driver than factoring, ordering UX, or system integration alone |
+| First proof context (not the whole product) | One coastal 4–5★; one category beachhead for measurement | Proof of realized EGP ≠ definition of the SaaS |
+| Property profile | Coastal 4–5★, 100+ rooms (Sharm / Hurghada preferred); profile must record storage + portfolio topology | Seasonality and cash-cycle pressure; chain vs 1–2 sites changes force mix |
+| Differentiator framing | **Pre-PO Cost Control Plane** — configurable “buy / don’t buy / when / under which constraints” | Same class as enterprise planning/cost control; Egypt-native + anonymous network rails |
 | Product class | **Tenant-configurable decision SaaS** for Operations + Budgeting + Finance — not a fixed cost-% template pack | Client perspectives, input ratios, and force mix differ; one global formula is false |
-| Explicit non-goals for Phase A | Full digital twin; maintenance contracts; guarantee graphs; recycling/yield math; automated settlement; replace the buyer; multi-tenant force marketplace | Avoid roadmap vanity and data-starved theater |
+| Explicit non-goals for Phase A | Treating one example force as the product; full digital twin day one; automated settlement; replace the buyer; claiming ERP displacement without integration strategy | Keep category stature without example-creep or consulting folklore |
 
 ## 1A. Product law — configurable force mix (locked)
 
@@ -78,4 +89,8 @@ Operational detail lives in:
 
 `docs/strategy/pre-po-cost-intelligence-90-day-pilot-protocol.md`
 
-Exact next owner action after this decision: nominate one coastal pilot hotel (or confirm discovery is still pending) and approve the 90-day protocol without expanding the signal set.
+Exact next owner actions:
+
+1. Confirm exploration via the specialized panel (`docs/strategy/pre-po-cost-intelligence-exploration-panel.md`) — not a single general agent.  
+2. Nominate one coastal pilot hotel (or confirm discovery is still pending) only as a **measurement beachhead**, not as the product definition.  
+3. Approve protocol without mistaking illustrative forces for the whole model.
