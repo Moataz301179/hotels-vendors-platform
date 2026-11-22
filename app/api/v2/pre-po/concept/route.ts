@@ -1,5 +1,7 @@
 /**
  * Legacy alias — product surface is Cost Control Plane.
- * Forwards to the same concept payload shape via shared engine.
+ * Route segment config must be declared in-file (Next.js forbids re-exporting `dynamic`).
  */
-export { GET, dynamic } from "@/app/api/v2/cost-control/concept/route";
+export const dynamic = "force-dynamic";
+
+export { GET } from "@/app/api/v2/cost-control/concept/route";
