@@ -1,5 +1,15 @@
 # HotelsVendors — Production-Ready Handover
 
+## Unauthorized design change reverted — 2026-11-22
+
+- **Owner finding:** the owner never instructed a dark-blue hero background in either Light or Dark theme. Background, font-colour, typography and palette changes require explicit owner instruction or acceptance; no inferred design direction or benchmark measurement grants permission.
+- **Action taken:** `local-redesign-preview` was reset from `556f15ad` to `main` at `cec8598a`; its two preview commits and all 36 modified + 7 untracked preview files are no longer in the working tree. The workspace is now on `main`, clean and tracking `origin/main`.
+- **Reversible backup:** pre-revert patch, copies of the untracked files and a status manifest are at `/private/var/folders/jq/gd9mhx1s0m7_27g6q4yn7rlc0000gp/T/hv-preview-backup-20261122/` (outside the repository). This is recovery evidence only, not a design reference.
+- **Local server:** stopped stale `next-server` PID 97020 and restarted `npm run dev` from clean `main`. Do not present `localhost:3000` as owner-reviewed evidence until the owner confirms the restored background.
+- **Standing rule added:** recorded in `AGENTS.md` that no background, text colour, typography or palette change may be made without explicit owner approval.
+- **Not performed:** no commit or push of the preview, no deploy, no PM2, no database or migration change.
+- **Next action:** owner lists any remaining violations; no colour/font/theme edits until explicitly instructed.
+
 ## Codex web-to-mobile design sync verification — 2026-11-22 (not deployed)
 
 - **Source checked:** shared ChatGPT session `cx_6b023a4756ac8191889ca576ec838fc9` plus local worktree at `cec8598a` on `local-redesign-preview` (211 dirty files preserved). Owner's final design thread explicitly moved from `/hovin` marketing fixes to "the changes to be in the mobile app layer not just the marketing page."
