@@ -2,13 +2,14 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const page = readFileSync("app/(marketing)/page.tsx", "utf8");
+const editorial = readFileSync("components/marketing/homepage-editorial.tsx", "utf8");
 const network = readFileSync("components/marketing/network-entry.tsx", "utf8");
 const css = readFileSync("components/marketing/network-entry.module.css", "utf8");
 const homeCss = readFileSync("app/(marketing)/public-home.module.css", "utf8");
 
 describe("homepage network entry", () => {
-  it("renders the connected role switchboard instead of three marketing cards", () => {
-    expect(page).toContain("<NetworkEntry />");
+  it("renders the editorial homepage and keeps the connected role switchboard intact", () => {
+    expect(page).toContain("<HomepageEditorial");
     expect(network).toContain("Your role becomes a live connection into the commercial trail.");
     expect(network).toContain("Role switchboard");
     expect(network).toContain("Open entry points / 03");
@@ -23,7 +24,12 @@ describe("homepage network entry", () => {
     expect(network).toContain('href: "/suppliers/signup"');
     expect(network).toContain('href: "/hovin"');
     expect(network).toContain("Carriers and funders enter through controlled partner onboarding.");
-    expect(page).toContain("/login?redirect_url=%2Fworkspace%2Fmarketplace");
+    // The redesigned homepage exposes the same three role destinations through
+    // the editorial strip; no raw Clerk widget is mounted on the public page.
+    expect(editorial).toContain('href: "/hotels"');
+    expect(editorial).toContain('href: "/suppliers/join"');
+    expect(editorial).toContain('href: "/hovin"');
+    expect(page).not.toContain("<SignUp");
   });
 
   it("uses a connected map, a selected-role console, and real keyboard interaction", () => {
@@ -43,16 +49,17 @@ describe("homepage network entry", () => {
     expect(homeCss).toMatch(/\.categoryGrid\s*\{[^}]*grid-template-columns: repeat\(2/s);
     const cardRule = homeCss.match(/\.categoryCard\s*\{([^}]*)\}/s)?.[1] ?? "";
     expect(cardRule).toContain("grid-template-columns");
-    expect(cardRule).toContain("border-top: 1px solid var(--line)");
-    expect(cardRule).not.toContain("border: 1px solid var(--line)");
-    expect(cardRule).not.toContain("background: var(--paper-0)");
+    expect(cardRule).toContain("border-top: 1px solid var(--hv-border)");
+    expect(cardRule).toContain("background: transparent");
+    expect(cardRule).not.toContain("border: 1px solid var(--hv-border)");
+    expect(cardRule).not.toContain("background: var(--hv-surface)");
   });
 
-  it("uses only approved charcoal, paper, cobalt, and ice tokens", () => {
-    expect(css).toContain("var(--chrome-oled)");
-    expect(css).toContain("var(--cobalt-600)");
-    expect(css).toContain("var(--paper-100)");
-    expect(css).toContain("var(--ice-300)");
+  it("uses only the institutional hv tokens without gradients or legacy hex", () => {
+    expect(css).toContain("var(--hv-border)");
+    expect(css).toContain("var(--hv-header)");
+    expect(css).toContain("var(--hv-text-primary)");
+    expect(css).toContain("var(--hv-button-bg)");
     expect(css).not.toMatch(/#d9b85a|#16191c|#22282c|#252b2f|#1c2023/i);
     expect(css).not.toMatch(/linear-gradient/i);
   });

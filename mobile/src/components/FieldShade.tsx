@@ -3,7 +3,7 @@ import { StyleSheet, View, type ViewStyle } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { colors, paperFade } from "../theme";
 
-/** Charcoal field `#303234` with a light wash — no fade into black. */
+/** Website canvas token with the shared layered surface wash. */
 export function FieldShade({
   children,
   style,

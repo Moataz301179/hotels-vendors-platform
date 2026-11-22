@@ -17,9 +17,9 @@ const SIZE_MAP = {
 };
 
 const COLOR_MAP = {
-  dark: { text: "var(--text-primary)", accent: "var(--success)" },
-  light: { text: "var(--foreground)", accent: "var(--success)" },
-  green: { text: "var(--success)", accent: "var(--success)" },
+  dark: { text: "var(--hv-text-primary)", accent: "var(--status-verified)" },
+  light: { text: "var(--hv-text-primary)", accent: "var(--status-verified)" },
+  green: { text: "var(--status-verified)", accent: "var(--status-verified)" },
 };
 
 /**
@@ -47,7 +47,7 @@ export function OlivLogo({ className, size = "md", variant = "dark" }: OlivLogoP
       <path
         d="M16 12 C20 10, 24 12, 26 18"
         fill="none"
-        stroke={variant === "light" ? "#ffffff" : "var(--bg-canvas)"}
+        stroke={variant === "light" ? "var(--hv-text-primary)" : "var(--hv-canvas)"}
         strokeWidth="1.5"
         strokeLinecap="round"
         opacity="0.5"

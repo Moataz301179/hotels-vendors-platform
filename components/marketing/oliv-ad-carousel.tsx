@@ -33,28 +33,28 @@ const SLIDE_SKELETON: Omit<FinancingSlide, "title" | "subtitle" | "badge" | "cta
     id: 1,
     image: "https://images.unsplash.com/photo-1582192688549-e38c0329be50?w=1920&q=85",
     alt: "Business team reviewing financial documents",
-    badgeColor: "var(--success)",
+    badgeColor: "var(--status-verified)",
     ctaHref: FINANCING_CTA_HREF,
   },
   {
     id: 2,
     image: "https://images.unsplash.com/photo-1581091012933-6dc5ce5f532c?w=1920&q=85",
     alt: "Digital payment processing interface",
-    badgeColor: "var(--accent-base)",
+    badgeColor: "var(--hv-button-bg)",
     ctaHref: FINANCING_CTA_HREF,
   },
   {
     id: 3,
     image: "https://images.unsplash.com/photo-1551288040-b9147c221ab3?w=1920&q=85",
     alt: "Warehouse and logistics operations",
-    badgeColor: "var(--purple-base)",
+    badgeColor: "var(--hv-button-bg)",
     ctaHref: FINANCING_CTA_HREF,
   },
   {
     id: 4,
     image: "https://images.unsplash.com/photo-1519052537548-9b1eba2f6f4f?w=1920&q=85",
     alt: "Licensed financial institution branding",
-    badgeColor: "var(--success)",
+    badgeColor: "var(--status-verified)",
     ctaHref: FINANCING_CTA_HREF,
   },
 ];
@@ -111,11 +111,11 @@ export function FinancingCarousel() {
     <div
       className="relative overflow-hidden rounded-2xl border will-change-transform"
       style={{
-        borderColor: "rgba(var(--accent-base-rgb),0.25)",
-        background: "linear-gradient(135deg, rgba(12,12,18,0.96) 0%, rgba(18,18,26,0.99) 100%)",
+        borderColor: "var(--hv-text-secondary)",
+        background: "linear-gradient(135deg, var(--hv-button-bg) 0%, var(--hv-button-bg) 100%)",
         backdropFilter: "none",
         WebkitBackdropFilter: "blur(16px)",
-        boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 40px rgba(var(--accent-base-rgb),0.12)",
+        boxShadow: "none",
       }}
     >
       <AnimatePresence custom={direction} mode="wait">
@@ -139,7 +139,7 @@ export function FinancingCarousel() {
                 <a
                   href={slide.ctaHref}
                   className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-semibold rounded-lg transition-all group"
-                  style={{ backgroundColor: slide.badgeColor, color: "var(--surface)" }}
+                  style={{ backgroundColor: slide.badgeColor, color: "var(--hv-surface)" }}
                 >
                   {slide.ctaText}
                   <ExternalLink size={13} className="group-hover:translate-x-0.5 transition-transform" />

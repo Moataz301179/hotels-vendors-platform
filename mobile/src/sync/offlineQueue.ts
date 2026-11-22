@@ -75,6 +75,19 @@ export async function enqueueGrn(db: SQLiteDatabase, tenantId: string, id: strin
   });
 }
 
+/**
+ * Persist evidence learned during a flush (for example a successful photo
+ * upload) so a later submit retry never uploads the same receipt twice.
+ * Tenant-scoped: a row owned by another organization is never rewritten.
+ */
+export async function updateGrnPayload(db: SQLiteDatabase, tenantId: string, id: string, payload: string): Promise<void> {
+  if (!tenantId || !id) throw new Error('Tenant and stable GRN ID are required');
+  await db.runAsync(
+    'UPDATE hovin_outbox SET payload = ? WHERE id = ? AND tenant_id = ?',
+    payload, id, tenantId,
+  );
+}
+
 /** Caller must supply authenticated tenant-scoped transport and server-side deduplication. */
 export async function flushGrns(
   db: SQLiteDatabase,

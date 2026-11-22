@@ -59,14 +59,14 @@ export function MarketTicker() {
   // Theme-aware colors
   const isHercules = false;
   const isOriginal = false;
-  const accentColor = "#FF6B00";
-  const bgColor = isHercules ? "#0a1628" : "#050505";
-  const borderColor = isHercules ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.04)";
-  const textColor = isHercules ? "#f0f4f8" : "#ffffff";
-  const textMuted = isHercules ? "#94a3b8" : "rgba(255,255,255,0.70)";
-  const textFaint = isHercules ? "#64748b" : "rgba(255,255,255,0.30)";
-  const textPrice = isHercules ? "#94a3b8" : "rgba(255,255,255,0.40)";
-  const sepColor = isHercules ? "rgba(61, 46, 30, 0.6)" : "rgba(255,255,255,0.10)";
+  const accentColor = "var(--hv-text-secondary)";
+  const bgColor = isHercules ? "var(--hv-button-bg)" : "var(--hv-text-secondary)";
+  const borderColor = isHercules ? "var(--hv-text-primary)" : "var(--hv-text-primary)";
+  const textColor = isHercules ? "var(--hv-text-primary)" : "var(--hv-text-primary)";
+  const textMuted = isHercules ? "var(--hv-button-bg)" : "var(--hv-text-primary)";
+  const textFaint = isHercules ? "var(--hv-button-bg)" : "var(--hv-text-primary)";
+  const textPrice = isHercules ? "var(--hv-button-bg)" : "var(--hv-text-primary)";
+  const sepColor = isHercules ? "var(--hv-text-secondary)" : "var(--hv-text-primary)";
 
   return (
     <div
@@ -100,7 +100,7 @@ export function MarketTicker() {
                   </span>
                   <span
                     className="font-mono text-[10px] flex items-center gap-0.5"
-                    style={{ color: isUp ? "var(--success)" : "var(--error)" }}
+                    style={{ color: isUp ? "var(--status-verified)" : "var(--hv-text-primary)" }}
                   >
                     {isUp ? "▲" : "▼"}
                     {Math.abs(item.change).toFixed(1)}%

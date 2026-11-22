@@ -69,7 +69,7 @@ export function CheckpointRail({
       <View
         style={{
           height: 3,
-          borderRadius: 2,
+          borderRadius: 0,
           backgroundColor: colors.lineSoft,
           overflow: "hidden",
         }}
@@ -80,7 +80,7 @@ export function CheckpointRail({
           style={[
             {
               height: "100%",
-              borderRadius: 2,
+              borderRadius: 0,
               backgroundColor: colors.blue,
             },
             fillStyle,
@@ -103,7 +103,7 @@ export function CheckpointRail({
                 style={{
                   width: 10,
                   height: 10,
-                  borderRadius: 5,
+                  borderRadius: 0,
                   backgroundColor: markerColor(visual),
                   borderWidth: visual === "waiting" ? 1 : 0,
                   borderColor: colors.line,

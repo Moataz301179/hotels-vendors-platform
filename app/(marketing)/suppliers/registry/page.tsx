@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { publicPageMetadata } from "@/lib/seo";
 import { REGISTRY_ENTRIES } from "@/lib/registry/registry-data";
+import { supplierVisualFor, sanitizeSupplierPublicText } from "@/lib/registry/supplier-visuals";
+import styles from "@/components/registry/supplier-registry.module.css";
 import { SupplierRegistry } from "@/components/registry/supplier-registry";
 
 export const metadata: Metadata = publicPageMetadata(
@@ -17,17 +19,21 @@ export const metadata: Metadata = publicPageMetadata(
  * funding approval, a price check or an HV endorsement.
  */
 export default function SupplierRegistryPage() {
-  // Merged, deduplicated registry: owner-confirmed seed + machine-evidenced
-  // imports. All remain public company references pending human review.
-  const entries = REGISTRY_ENTRIES;
+  const entries = REGISTRY_ENTRIES.map((entry) => {
+    const visual = supplierVisualFor(entry.id, entry.website);
+    return {
+      ...entry,
+      city: entry.city ?? visual?.city ?? null,
+      logo: visual?.logo ?? entry.logo ?? null,
+      heroImage: visual?.images[0] ?? entry.heroImage ?? null,
+      note: sanitizeSupplierPublicText(entry.note) ?? '',
+      verificationNote: null,
+    };
+  });
 
   return (
-    <main className="hv-public-page">
-      <section className="hv-public-section" style={{ paddingTop: 72 }}>
-        <div className="shell">
-          <SupplierRegistry entries={entries} />
-        </div>
-      </section>
-    </main>
+    <div className={styles.page}>
+        <SupplierRegistry entries={entries} />
+    </div>
   );
 }

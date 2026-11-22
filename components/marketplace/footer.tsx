@@ -6,7 +6,7 @@ import { DataTicker, SAMPLE_TICKER_ITEMS } from "@/components/marketplace/data-t
 /**
  * HOTELSVENDORS Footer
  * Mirrors ICE.com's institutional footer:
- * - Dark charcoal background (#0A0A0A)
+ * - Dark charcoal background (var(--hv-text-secondary))
  * - Multi-column link grid (Products, Suppliers, Support, About, Legal)
  * - Trust/regulatory footer (ETA ID, tax registration, payment partner logos)
  * - No bold fonts, 2px borders

@@ -15,7 +15,7 @@ describe("public marketplace HoReCa source gate", () => {
     expect(isPublicHoRecaDirectorySourceType("VENDOR_AUTHORIZED_HORECA_CATALOG")).toBe(true);
   });
 
-  it("keeps open-data consumer exports and unknown source types out of public discovery", () => {
+  it("keeps unknown or unverified source types out of public discovery", () => {
     expect(isPublicHoRecaDirectorySourceType("OPEN_LICENSED_BULK_EXPORT")).toBe(false);
     expect(isPublicHoRecaDirectorySourceType("PUBLIC_CATALOG_OBSERVATION")).toBe(false);
     expect(isPublicHoRecaDirectorySourceType("PERMISSION_UNKNOWN")).toBe(false);

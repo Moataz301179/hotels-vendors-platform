@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-11-05",
+  "recordedAt": "2026-11-22",
   "canonical": {
     "repository": "Moataz301179/hotels-vendors-platform",
     "branch": "main",
     "path": "mobile",
     "applicationName": "HOVIN",
-    "expoSlug": "hovin-mobile",
+    "expoSlug": "hovin",
     "iosBundleIdentifier": "com.hotelsvendors.hovin",
     "androidPackage": "com.hotelsvendors.hovin",
     "apiContract": "/api/v2"

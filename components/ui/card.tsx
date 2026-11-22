@@ -16,7 +16,7 @@ const Card = React.forwardRef<
     className={cn(
       "rounded-xl border text-foreground shadow-sm",
       glass
-        ? "bg-[var(--glass-bg)] backdrop-blur-md border-[var(--glass-border)]"
+        ? "bg-[var(--hv-surface)] backdrop-blur-md border-[var(--hv-border)]"
         : "bg-surface border-[var(--border-default)]",
       className
     )}

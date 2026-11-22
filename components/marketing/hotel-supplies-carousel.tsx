@@ -19,14 +19,14 @@ export function HotelSuppliesCarousel() {
   const [canScrollRight, setCanScrollRight] = useState(true);
 
   const supplies: SupplyItem[] = [
-    { id: 1, label: t("supplies.linen"), color: "var(--accent-base)", href: "/marketplace?category=linen" },
-    { id: 2, label: t("supplies.bathroom"), color: "var(--orange-base)", href: "/marketplace?category=bathroom" },
-    { id: 3, label: t("supplies.kitchen"), color: "var(--purple-base)", href: "/marketplace?category=kitchen" },
-    { id: 4, label: t("supplies.cleaning"), color: "var(--accent-base)", href: "/marketplace?category=cleaning" },
-    { id: 5, label: t("supplies.furniture"), color: "var(--orange-base)", href: "/marketplace?category=furniture" },
-    { id: 6, label: t("supplies.hvac"), color: "var(--purple-base)", href: "/marketplace?category=hvac" },
-    { id: 7, label: t("supplies.bedding"), color: "var(--accent-base)", href: "/marketplace?category=bedding" },
-    { id: 8, label: t("supplies.poolSpa"), color: "var(--orange-base)", href: "/marketplace?category=pool-spa" },
+    { id: 1, label: t("supplies.linen"), color: "var(--hv-button-bg)", href: "/marketplace?category=linen" },
+    { id: 2, label: t("supplies.bathroom"), color: "var(--hv-button-bg)", href: "/marketplace?category=bathroom" },
+    { id: 3, label: t("supplies.kitchen"), color: "var(--hv-button-bg)", href: "/marketplace?category=kitchen" },
+    { id: 4, label: t("supplies.cleaning"), color: "var(--hv-button-bg)", href: "/marketplace?category=cleaning" },
+    { id: 5, label: t("supplies.furniture"), color: "var(--hv-button-bg)", href: "/marketplace?category=furniture" },
+    { id: 6, label: t("supplies.hvac"), color: "var(--hv-button-bg)", href: "/marketplace?category=hvac" },
+    { id: 7, label: t("supplies.bedding"), color: "var(--hv-button-bg)", href: "/marketplace?category=bedding" },
+    { id: 8, label: t("supplies.poolSpa"), color: "var(--hv-button-bg)", href: "/marketplace?category=pool-spa" },
   ];
 
   const checkScroll = () => {
@@ -64,9 +64,9 @@ export function HotelSuppliesCarousel() {
             <span
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium tracking-wider uppercase border"
               style={{
-                borderColor: "var(--border-accent)",
-                background: "var(--accent-muted)",
-                color: "var(--accent-base)",
+                borderColor: "var(--hv-border)",
+                background: "var(--hv-surface)",
+                color: "var(--hv-button-bg)",
               }}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-accent-base animate-pulse" />

@@ -1,8 +1,9 @@
 .footer {
-  padding: 56px max(32px, calc((100vw - 1320px) / 2)) 22px;
-  border-top: 1px solid rgba(255,255,255,.14);
-  background: var(--chrome-oled);
-  color: #fff;
+  padding: 48px 20px;
+
+  border-top: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-surface);
+  color: var(--hv-text-primary);
 }
 
 .inner {
@@ -13,22 +14,27 @@
 .grid {
   display: grid;
   grid-template-columns: minmax(250px, 1.7fr) repeat(4, minmax(120px, .65fr));
-  gap: clamp(28px, 4vw, 58px);
-  padding-bottom: 42px;
+  gap: 16px;
+  padding-block-end: 42px;
 }
 
 .brandCol :global(.hv-brand-lockup) {
-  color: #fff;
+  color: var(--hv-text-primary);
 }
 
 .brandCol :global(.hv-brand-lockup > img) {
+  filter: brightness(0) saturate(100%);
+}
+
+:global(html[data-theme="dark"]) .brandCol :global(.hv-brand-lockup > img) {
   filter: brightness(0) invert(1);
 }
 
 .brandText {
   max-width: 390px;
-  margin: 18px 0 0;
-  color: rgba(255,255,255,.68);
+  margin-block: 18px 0;
+  margin-inline: 0;
+  color: var(--hv-text-secondary);
   font-size: 13px;
   line-height: 1.75;
 }
@@ -37,12 +43,12 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-top: 22px;
+  margin-block-start: 22px;
 }
 
 .socialLabel,
 .heading {
-  color: rgba(255,255,255,.48);
+  color: var(--hv-text-secondary);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .14em;
@@ -58,16 +64,16 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.22);
-  border-radius: var(--radius-control);
-  color: #fff;
+  border: 1px solid var(--hv-border-subtle);
+  border-radius:0px;
+  color: var(--hv-text-primary);
   transition: border-color .16s, color .16s, background .16s;
 }
 
 .socialLink:hover {
-  border-color: var(--cobalt-600);
-  background: color-mix(in srgb, var(--cobalt-600) 12%, transparent);
-  color: var(--ice-300);
+  border-color: var(--hv-border-subtle);
+  background: var(--hv-bg-elevated);
+  color: var(--hv-text-primary);
 }
 
 .socialIcon {
@@ -87,7 +93,7 @@
 }
 
 .heading {
-  margin-bottom: 16px;
+  margin-block-end: 16px;
 }
 
 .links {
@@ -99,7 +105,7 @@
 }
 
 .link {
-  color: rgba(255,255,255,.76);
+  color: var(--hv-text-secondary);
   font-size: 12.5px;
   line-height: 1.45;
   text-decoration: none;
@@ -107,18 +113,19 @@
 }
 
 .link:hover {
-  color: var(--ice-300);
+  color: var(--hv-text-primary);
+  text-decoration: underline;
 }
 
 .bottom {
-  padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,.12);
-  color: rgba(255,255,255,.44);
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--hv-border-subtle);
+  color: var(--hv-text-secondary);
   font-size: 10.5px;
 }
 
 .footer a:focus-visible {
-  outline: 3px solid var(--cobalt-600);
+  outline: 2px solid var(--hv-button-bg);
   outline-offset: 3px;
 }
 
@@ -134,12 +141,13 @@
 
 @media (max-width: 650px) {
   .footer {
-    padding: 46px 18px 22px;
+    padding: 36px 16px;
+
   }
 
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 24px;
+    gap: 16px;
   }
 
   .bottom {

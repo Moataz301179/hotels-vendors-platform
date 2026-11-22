@@ -12,19 +12,19 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-transparent bg-[var(--accent-700)]/20 text-[var(--accent-400)]",
+          "border-transparent bg-[var(--hv-button-bg)]/20 text-[var(--hv-button-bg)]",
         secondary:
           "border-transparent bg-surface-raised text-foreground-secondary",
         outline:
           "border-[var(--border-default)] text-foreground-secondary",
         success:
-          "border-transparent bg-[var(--success)]/15 text-[var(--success)]",
+          "border-transparent bg-[var(--status-verified)]/15 text-[var(--status-verified)]",
         warning:
-          "border-transparent bg-[var(--warning)]/15 text-[var(--warning)]",
+          "border-transparent bg-[var(--hv-text-secondary)]/15 text-[var(--hv-text-secondary)]",
         error:
-          "border-transparent bg-[var(--error)]/15 text-[var(--error)]",
+          "border-transparent bg-[var(--hv-text-primary)]/15 text-[var(--hv-text-primary)]",
         info:
-          "border-transparent bg-[var(--info)]/15 text-[var(--info)]",
+          "border-transparent bg-[var(--hv-button-bg)]/15 text-[var(--hv-button-bg)]",
       },
     },
     defaultVariants: {

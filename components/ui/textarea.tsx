@@ -14,8 +14,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       <textarea
         className={cn(
           "flex min-h-[80px] w-full rounded-lg border border-[var(--border-default)] bg-surface px-3 py-2 text-sm text-foreground shadow-sm transition-colors",
-          "placeholder:text-[var(--foreground-muted)]",
-          "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-600)] focus-visible:border-[var(--accent-600)]",
+          "placeholder:text-[var(--hv-text-secondary)]",
+          "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--hv-button-bg)] focus-visible:border-[var(--hv-button-bg)]",
           "disabled:cursor-not-allowed disabled:opacity-50",
           className
         )}

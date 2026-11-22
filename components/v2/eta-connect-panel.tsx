@@ -119,7 +119,7 @@ export function EtaConnectPanel() {
         )}
       </div>
 
-      <div className="card" style={{ padding: 24, marginTop: 16, background: 'var(--surface-raised)' }}>
+      <div className="card" style={{ padding: 24, marginTop: 16, background: 'var(--hv-surface)' }}>
         <h3 className="font-semibold mb-3 flex items-center gap-2"><TrendingUp size={18} /> What happens after intake</h3>
         <ol className="text-sm text-foreground-secondary space-y-2 list-decimal list-inside">
           <li>An authorized organization submits a source reference and records the purpose for import.</li>

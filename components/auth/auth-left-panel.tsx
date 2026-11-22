@@ -40,7 +40,7 @@ export function AuthLeftPanel() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at 50% 100%, rgba(var(--orange-base-rgb), 0.04) 0%, transparent 60%)",
+          background: "radial-gradient(ellipse at 50% 100%, var(--hv-text-secondary) 0%, transparent 60%)",
         }}
       />
     </aside>

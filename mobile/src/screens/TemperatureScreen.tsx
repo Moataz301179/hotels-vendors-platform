@@ -132,11 +132,11 @@ export function TemperatureScreen({
               styles.readingCard,
               {
                 backgroundColor: reading.isWithinRange
-                  ? "rgba(34, 197, 160, 0.08)"
-                  : "rgba(239, 68, 68, 0.08)",
+                  ? colors.verifiedWash
+                  : colors.dangerWash,
                 borderColor: reading.isWithinRange
-                  ? "rgba(34, 197, 160, 0.2)"
-                  : "rgba(239, 68, 68, 0.2)",
+                  ? colors.green
+                  : colors.danger,
               },
             ]}
           >
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.card,
-    borderRadius: 16,
+    borderRadius: 0,
     padding: space.lg,
     gap: space.lg,
   },
@@ -175,8 +175,8 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     width: 72,
     height: 72,
-    borderRadius: 36,
-    backgroundColor: "rgba(91, 146, 254, 0.12)",
+    borderRadius: 0,
+    backgroundColor: colors.iceWash,
     borderWidth: 1,
     borderColor: colors.frame,
     alignItems: "center",
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: colors.paperDeep,
-    borderRadius: 12,
+    borderRadius: 0,
     borderWidth: 1,
     borderColor: colors.frame,
     paddingHorizontal: space.md,
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   key: {
     width: 72,
     height: 72,
-    borderRadius: 12,
+    borderRadius: 0,
     backgroundColor: colors.paperDeep,
     borderWidth: 1,
     borderColor: colors.frame,
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   },
   readingCard: {
     padding: space.md,
-    borderRadius: 8,
+    borderRadius: 0,
     gap: space.xs,
     borderWidth: 1,
   },

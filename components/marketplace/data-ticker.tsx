@@ -3,7 +3,7 @@ import { HV_THEME } from "@/components/theme/tokens";
 /**
  * HOTELSVENDORS Live Data Ticker
  * Mirrors ICE.com's commodity data ticker:
- * - Dark background (#0A0A0A)
+ * - Dark background (var(--hv-text-secondary))
  * - Horizontal scrolling live data
  * - Category label, ticker symbol, value, change %
  * - 2px borders, no bold fonts
@@ -86,7 +86,7 @@ function TickerItemRow({ item }: { item: TickerItem }) {
       <span
         className="text-xs"
         style={{
-          color: isPositive ? "#4ADE80" : "#F87171",
+          color: isPositive ? "var(--status-verified)" : "var(--hv-text-secondary)",
           fontWeight: 400,
         }}
       >

@@ -5,10 +5,12 @@
  *    masking, dynamic margin layer.
  * 2. Order splitting → supplier POs, temporary inventory locks, dispatch webhooks.
  * 3. Merchant of Record — single unified ETA invoice, delivery-validation,
- *    48h Oliv reverse-factoring trigger (CHV000).
+ *    licensed-funder referral handoff (no payout or settlement instruction).
  *
  * All prices in EGP, rounded to 2dp. Deterministic, idempotent.
  */
+
+import { referralHandoffUrl } from "@/lib/funding/funder-handoff";
 
 /* ── 1. SKU masking + canonical identity ──────────────────────────────────── */
 export function maskSku(vendorSku: string, vendorId: string): string {
@@ -109,14 +111,12 @@ export function buildUnifiedInvoice(orderRef: string, lines: EtaInvoiceLine[]): 
   return { orderRef, lines: rows, subtotal, tax, total: round2(subtotal + tax) };
 }
 
-/* ── 4. 48h reverse-factoring trigger (Oliv, referral CHV000) ────────────── */
-export function buildOlivPayoutRequest(amountEGP: number, invoiceRef: string) {
+/* ── 4. Referral-only funder handoff (no payout / settlement) ────────────── */
+export function buildFunderReferralIntent(referenceId: string) {
   return {
-    invoiceRef,
-    amountEGP: round2(amountEGP),
-    promo: "CHV000",
-    settlement: "48h",
-    // In production this hits POST /api/v1/oliv/payout with server-signed HMAC.
+    kind: "FUNDER_REFERRAL" as const,
+    moneyMoved: false as const,
+    handoffUrl: referralHandoffUrl({ route: "PURCHASE_FINANCING", referenceId }),
   };
 }
 

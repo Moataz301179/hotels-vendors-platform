@@ -23,7 +23,7 @@ const STEPS: Step[] = [
     id: 1,
     title: "Automated Onboarding",
     desc: "Enter your Commercial Register and Tax ID. Our onboarding agent verifies credentials directly with Egyptian government databases in under 60 seconds.",
-    proofLabel: "ETA Tax ID #382-910-112 Verified in 42s",
+    proofLabel: "ETA Tax ID var(--status-verified)-910-112 Verified in 42s",
     proofIcon: "✓",
     hotelView: "Register on Web → Upload CR + Tax ID → Auto-verified by AI agent",
     supplierView: "Download HOVIN → Enter phone → KYC auto-fills → Ready in 60s",
@@ -33,7 +33,7 @@ const STEPS: Step[] = [
       "[FRA Check] Commercial registry: Active · No flags",
       "[System] Onboarding complete in 42s · Status: CLEARED",
     ],
-    color: "var(--accent-base)",
+    color: "var(--hv-button-bg)",
   },
   {
     id: 2,
@@ -49,7 +49,7 @@ const STEPS: Step[] = [
       "[Catalog] 1,203 products enriched · 44 flagged for manual review",
       "[System] Marketplace updated · All SKUs ETA-compliant",
     ],
-    color: "var(--orange-base)",
+    color: "var(--hv-button-bg)",
   },
   {
     id: 3,
@@ -65,7 +65,7 @@ const STEPS: Step[] = [
       "[Mobile] Push notification sent to HOVIN: 'New Order #HV-8812'",
       "[Supplier] Order accepted in 3m · Packing started",
     ],
-    color: "var(--purple-base)",
+    color: "var(--hv-button-bg)",
   },
   {
     id: 4,
@@ -82,7 +82,7 @@ const STEPS: Step[] = [
       "[Payout] EGP 14,400 disbursed to bank account · Fee: 2.1% = EGP 302",
       "[System] Net payout: EGP 14,098 · Estimated arrival: 38h",
     ],
-    color: "#10B981",
+    color: "var(--status-verified)",
   },
 ];
 
@@ -98,7 +98,7 @@ export function GoalProofWorkflow() {
   return (
     <section className="py-24 max-w-6xl mx-auto px-6">
       <div className="text-center mb-14 animate-on-scroll">
-        <span className="text-xs tracking-widest uppercase" style={{ color: "#10B981" }}>
+        <span className="text-xs tracking-widest uppercase" style={{ color: "var(--status-verified)" }}>
           AI Automation Engine
         </span>
         <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-3 text-foreground">
@@ -201,26 +201,26 @@ export function GoalProofWorkflow() {
         {/* Right: Terminal / Proof */}
         <div
           className="rounded-2xl border bg-surface-1 overflow-hidden"
-          style={{ borderColor: "#10B98133", boxShadow: "0 0 30px rgba(16,185,129,0.1)" }}
+          style={{ borderColor: "var(--status-verified)", boxShadow: "none" }}
         >
           {/* Terminal header */}
           <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/[0.06] bg-canvas/50">
-            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#ff5f57" }} />
-            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#febc2e" }} />
-            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#10B981" }} />
+            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--hv-surface)" }} />
+            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--hv-surface)" }} />
+            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--status-verified)" }} />
             <span className="flex-1 text-center text-[10px] text-foreground-muted font-mono">
               hotelsvendors-agent ~ swarm logs
             </span>
           </div>
 
           {/* Terminal content */}
-          <div className="p-4 font-mono text-xs space-y-1.5 min-h-[280px]" style={{ background: "#080c14" }}>
+          <div className="p-4 font-mono text-xs space-y-1.5 min-h-[280px]" style={{ background: "var(--hv-button-bg)" }}>
             {showTerminal ? (
               step.terminalOut.map((line, i) => (
                 <div key={i} className={`flex gap-2 ${
                   line.includes("ERROR") ? "text-red-400" :
                   line.includes("APPROVED") || line.includes("COMPLETE") || line.includes("disbursed") ? "text-emerald-400" :
-                  line.includes("⚠") ? "text-amber-400" :
+                  line.includes("⚠") ? "text-[var(--hv-text-secondary)]" :
                   "text-foreground-muted"
                 }`}>
                   <span className="text-foreground-muted shrink-0">[{i + 1}]</span>

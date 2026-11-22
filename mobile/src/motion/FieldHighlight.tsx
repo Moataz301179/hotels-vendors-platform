@@ -53,7 +53,7 @@ export function FieldHighlight({
       <View
         style={[
           style,
-          active ? { borderColor: colors.danger, borderWidth: 1, borderRadius: 8 } : null,
+          active ? { borderColor: colors.danger, borderWidth: 1, borderRadius: 0 } : null,
         ]}
       >
         {children}
@@ -61,5 +61,5 @@ export function FieldHighlight({
     );
   }
 
-  return <Animated.View style={[style, { borderRadius: 8 }, ring]}>{children}</Animated.View>;
+  return <Animated.View style={[style, { borderRadius: 0 }, ring]}>{children}</Animated.View>;
 }

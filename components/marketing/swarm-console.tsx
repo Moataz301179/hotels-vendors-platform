@@ -64,7 +64,7 @@ function StatusBadge({ status }: { status: string }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+    <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[var(--hv-surface)] text-[var(--hv-text-secondary)] border border-[var(--hv-border)] font-semibold">
       <Activity size={11} /> Running
     </span>
   );
@@ -134,14 +134,14 @@ export function SwarmConsole() {
   return (
     <div className="space-y-8">
       {/* Control panel */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5">
+      <div className="bg-white border border-[var(--hv-border)] rounded-xl p-5">
         <div className="flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-lg bg-[#314B43] flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-[var(--status-verified)] flex items-center justify-center shrink-0">
             <Cpu size={15} className="text-white" />
           </div>
           <div>
-            <div className="text-sm font-bold text-slate-900">Run the swarm</div>
-            <div className="text-[11px] text-slate-500">
+            <div className="text-sm font-bold text-[var(--hv-text-primary)]">Run the swarm</div>
+            <div className="text-[11px] text-[var(--hv-text-secondary)]">
               Live orchestration against your real data &mdash; each run persists to the agent log.
             </div>
           </div>
@@ -149,14 +149,14 @@ export function SwarmConsole() {
 
         <div className="grid sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-[11px] font-semibold uppercase tracking-wide text-[#8a6d3b]">
+            <label className="text-[11px] font-semibold uppercase tracking-wide text-[var(--hv-text-secondary)]">
               Workflow
             </label>
             <select
               value={workflow}
               onChange={(e) => setWorkflow(e.target.value)}
               disabled={loading || !!singleAgent}
-              className="mt-1 w-full px-3 py-2 border border-slate-200 rounded-md bg-white text-sm text-slate-800 disabled:opacity-50"
+              className="mt-1 w-full px-3 py-2 border border-[var(--hv-border)] rounded-md bg-white text-sm text-[var(--hv-text-primary)] disabled:opacity-50"
             >
               {WORKFLOWS.map((w) => (
                 <option key={w.id} value={w.id}>
@@ -166,14 +166,14 @@ export function SwarmConsole() {
             </select>
           </div>
           <div>
-            <label className="text-[11px] font-semibold uppercase tracking-wide text-[#8a6d3b]">
+            <label className="text-[11px] font-semibold uppercase tracking-wide text-[var(--hv-text-secondary)]">
               Single agent (optional)
             </label>
             <select
               value={singleAgent}
               onChange={(e) => setSingleAgent(e.target.value)}
               disabled={loading}
-              className="mt-1 w-full px-3 py-2 border border-slate-200 rounded-md bg-white text-sm text-slate-800 disabled:opacity-50"
+              className="mt-1 w-full px-3 py-2 border border-[var(--hv-border)] rounded-md bg-white text-sm text-[var(--hv-text-primary)] disabled:opacity-50"
             >
               <option value="">— Run whole workflow —</option>
               {agents.map((a) => (
@@ -186,7 +186,7 @@ export function SwarmConsole() {
         </div>
 
         <div className="mt-3">
-          <label className="text-[11px] font-semibold uppercase tracking-wide text-[#8a6d3b]">
+          <label className="text-[11px] font-semibold uppercase tracking-wide text-[var(--hv-text-secondary)]">
             Custom prompt (optional)
           </label>
           <input
@@ -194,14 +194,14 @@ export function SwarmConsole() {
             onChange={(e) => setCustomPrompt(e.target.value)}
             placeholder="e.g. Focus on ETA compliance gaps"
             disabled={loading}
-            className="mt-1 w-full px-3 py-2 border border-slate-200 rounded-md bg-white text-sm text-slate-800 placeholder:text-slate-400 disabled:opacity-50"
+            className="mt-1 w-full px-3 py-2 border border-[var(--hv-border)] rounded-md bg-white text-sm text-[var(--hv-text-primary)] placeholder:text-[var(--hv-text-secondary)] disabled:opacity-50"
           />
         </div>
 
         <button
           onClick={runWorkflow}
           disabled={loading}
-          className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[#314B43] text-white text-sm font-semibold rounded-md hover:bg-[#3a544a] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--status-verified)] text-white text-sm font-semibold rounded-md hover:bg-[var(--status-verified)] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <Loader2 size={15} className="animate-spin" />
@@ -222,8 +222,8 @@ export function SwarmConsole() {
 
       {/* Loading state */}
       {loading && (
-        <div className="flex items-center justify-center gap-3 py-14 text-slate-500">
-          <Loader2 size={20} className="animate-spin text-[#314B43]" />
+        <div className="flex items-center justify-center gap-3 py-14 text-[var(--hv-text-secondary)]">
+          <Loader2 size={20} className="animate-spin text-[var(--status-verified)]" />
           <span className="text-sm font-medium">
             Agents working on live data&hellip;
           </span>
@@ -232,14 +232,14 @@ export function SwarmConsole() {
 
       {/* Results */}
       {!loading && results.length === 0 && !runError && (
-        <p className="text-sm text-slate-400 py-6 text-center">
+        <p className="text-sm text-[var(--hv-text-secondary)] py-6 text-center">
           No output yet &mdash; choose a workflow or agent and hit &ldquo;Run the swarm&rdquo;.
         </p>
       )}
 
       {!loading && results.length > 0 && (
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--hv-text-secondary)]">
             <Activity size={13} /> {results.length} task{results.length === 1 ? "" : "s"} returned by the orchestrator
           </div>
           {results.map((r) => {
@@ -247,38 +247,38 @@ export function SwarmConsole() {
             return (
               <div
                 key={r.taskId}
-                className="bg-white border border-slate-200 rounded-lg p-4"
+                className="bg-white border border-[var(--hv-border)] rounded-lg p-4"
               >
                 <div className="flex items-center gap-3">
                   <div
                     className="w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0"
-                    style={{ backgroundColor: ag ? `${ag.color}22` : "#e2e8f0" }}
+                    style={{ backgroundColor: ag ? `${ag.color}22` : "var(--hv-text-secondary)" }}
                   >
                     {ag?.avatar ?? "🤖"}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold text-slate-900 truncate">
+                    <div className="text-sm font-semibold text-[var(--hv-text-primary)] truncate">
                       {ag?.name ?? r.agentId}
                     </div>
-                    <div className="text-[11px] text-slate-500 truncate">
+                    <div className="text-[11px] text-[var(--hv-text-secondary)] truncate">
                       {ag?.role ?? r.agentId}
                     </div>
                   </div>
                   <StatusBadge status={r.status} />
                 </div>
 
-                <div className="mt-3 text-xs text-slate-600 leading-relaxed">
+                <div className="mt-3 text-xs text-[var(--hv-text-secondary)] leading-relaxed">
                   {r.findings ? (
                     truncate(r.findings)
                   ) : r.output ? (
                     truncate(r.output)
                   ) : (
-                    <span className="text-slate-400">No findings returned.</span>
+                    <span className="text-[var(--hv-text-secondary)]">No findings returned.</span>
                   )}
                 </div>
 
                 {r.durationMs !== null && r.durationMs !== undefined && (
-                  <div className="mt-2 text-[11px] text-slate-400">
+                  <div className="mt-2 text-[11px] text-[var(--hv-text-secondary)]">
                     Completed in {(r.durationMs / 1000).toFixed(1)}s
                   </div>
                 )}
@@ -290,7 +290,7 @@ export function SwarmConsole() {
 
       {/* Agent catalog */}
       <div>
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 mb-3">
+        <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--hv-text-secondary)] mb-3">
           Swarm roster &middot; {agents.length} live agents
         </div>
         {catalogError ? (
@@ -298,13 +298,13 @@ export function SwarmConsole() {
             {catalogError}
           </div>
         ) : agents.length === 0 ? (
-          <p className="text-sm text-slate-400">Loading agents…</p>
+          <p className="text-sm text-[var(--hv-text-secondary)]">Loading agents…</p>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {agents.map((a) => (
               <div
                 key={a.id}
-                className="bg-white border border-slate-200 rounded-lg p-4 hover:border-slate-300 hover:shadow-md transition-all"
+                className="bg-white border border-[var(--hv-border)] rounded-lg p-4 hover:border-[var(--hv-border)] hover:shadow-md transition-all"
               >
                 <div className="flex items-center gap-2.5 mb-2">
                   <div
@@ -319,17 +319,17 @@ export function SwarmConsole() {
                     aria-label="agent color"
                   />
                 </div>
-                <div className="text-sm font-semibold text-slate-900 truncate">
+                <div className="text-sm font-semibold text-[var(--hv-text-primary)] truncate">
                   {a.name}
                 </div>
-                <div className="text-[11px] text-slate-500 leading-snug mt-0.5 line-clamp-2">
+                <div className="text-[11px] text-[var(--hv-text-secondary)] leading-snug mt-0.5 line-clamp-2">
                   {a.role}
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1">
                   {a.capabilities.slice(0, 2).map((c) => (
                     <span
                       key={c}
-                      className="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-medium"
+                      className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--hv-surface)] text-[var(--hv-text-secondary)] font-medium"
                     >
                       {c.replace(/_/g, " ")}
                     </span>

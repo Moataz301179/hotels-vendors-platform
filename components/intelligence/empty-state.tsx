@@ -18,7 +18,7 @@ export default function EmptyIntelligenceState({ page, description }: EmptyState
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="bg-surface-1 border border-border-subtle rounded-xl p-8 text-center">
-          <AlertCircle size={32} className="mx-auto text-amber-400 mb-3" />
+          <AlertCircle size={32} className="mx-auto text-[var(--hv-text-secondary)] mb-3" />
           <h3 className="text-lg font-medium text-white mb-1">No Data Available</h3>
           <p className="text-foreground-muted text-sm max-w-md mx-auto mb-4">
             {page} requires external data sources or discovery processes to be connected.

@@ -9,6 +9,12 @@ export async function GET(request: Request) {
   const phone = actor as PhoneActor;
   const session = await loadSession(phone);
   if (session.plan.workspace === "desk") return NextResponse.json({ error: "MOBILE_DESK_REQUIRED", deskPath: session.plan.deskPath }, { status: 403 });
+  try {
+    await requirePermission({ userId: phone.id, tenantId: phone.tenantId, platformRole: phone.platformRole }, "order:read");
+  } catch (error) {
+    if (error instanceof PermissionDeniedError) return NextResponse.json({ error: "DELIVERY_CODE_PERMISSION_REQUIRED" }, { status: 403 });
+    throw error;
+  }
   const orderId = new URL(request.url).searchParams.get("orderId")?.trim() ?? "";
   if (!orderId) return NextResponse.json({ error: "ORDER_ID_REQUIRED" }, { status: 400 });
   const code = await ensureDeliveryCode(phone, session.plan, orderId);

@@ -6,6 +6,7 @@ import * as Crypto from "expo-crypto";
 import { confirmPulse } from "../../src/feedback/haptic";
 import { HovinApiError, isRetryableReceiptFailure, type ReceiptContext, type ReceiptSubmission } from "../../src/api/hovin";
 import { deleteDraft, enqueueGrn, readDraft, saveDraft } from "../../src/sync/offlineQueue";
+import { encodeQueuedReceipt } from "../../src/sync/photoReceiptPayload";
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { ReceiveSurface } from "../../src/screens/surfaces";
@@ -39,6 +40,8 @@ export default function Receive() {
   const [note, setNote] = useState<string | undefined>();
   const [phase, setPhase] = useState<"loading" | "ready" | "offline" | "error">("loading");
   const [key, setKey] = useState(() => Crypto.randomUUID());
+  const [queued, setQueued] = useState(false);
+  const [reloadNonce, setReloadNonce] = useState(0);
   const busy = useRef(false);
 
   useEffect(() => {
@@ -69,16 +72,24 @@ export default function Receive() {
       }
     })();
     return () => { cancelled = true; };
-  }, [orderId, phone.database, phone.accountId, phone.client]);
+  }, [orderId, phone.database, phone.accountId, phone.client, reloadNonce]);
 
   useEffect(() => {
     if (!phone.database || !phone.accountId || !orderId || phase !== "ready") return;
     void saveDraft(phone.database, phone.accountId, `receipt:${orderId}`, { lines, photoUri, idempotencyKey: key } satisfies StoredDraft);
   }, [lines, photoUri, key, orderId, phase, phone.database, phone.accountId]);
 
+  const retryContext = () => {
+    setPhase("loading");
+    setReloadNonce((value) => value + 1);
+    void phone.refresh();
+  };
+
   if (!phone.home?.plan.capabilities.includes("receive")) return <ScreenState title={t("state.error")} />;
-  if (phase === "offline") return <ScreenState title={t("state.offline")} />;
-  if (!context || !orderId) return <ScreenState title={phase === "error" ? t("state.error") : t("state.loading")} />;
+  if (phase === "offline") {
+    return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={retryContext} />;
+  }
+  if (!context || !orderId) return <ScreenState title={phase === "error" ? t("state.error") : t("state.loading")} action={phase === "error" ? t("action.retry") : undefined} onPress={phase === "error" ? retryContext : undefined} />;
 
   const payload = (): ReceiptSubmission => ({
     orderId,
@@ -166,18 +177,25 @@ export default function Receive() {
         busy.current = true;
         const body = payload();
         const submittedKey = key;
+        const heldPhoto = photoUri;
         const tenantId = phone.home?.account.tenantId;
         void (async () => {
+          let evidenceFileIds: string[] = [];
           try {
-            let evidenceFileIds: string[] = [];
-            if (photoUri) {
-              const uploaded = await phone.client().uploadReceiptPhoto({ uri: photoUri, name: "receipt.jpg", type: "image/jpeg" });
+            if (heldPhoto) {
+              const uploaded = await phone.client().uploadReceiptPhoto({ uri: heldPhoto, name: "receipt.jpg", type: "image/jpeg" });
               evidenceFileIds = [uploaded.id];
             }
-            const submission = { ...body, evidenceFileIds };
-            await phone.client().submitReceipt(submission, submittedKey);
+            await phone.client().submitReceipt({ ...body, evidenceFileIds }, submittedKey);
             confirmPulse();
-            if (phone.database && phone.accountId && orderId) await deleteDraft(phone.database, phone.accountId, `receipt:${orderId}`);
+            if (phone.database && phone.accountId && orderId) {
+              try {
+                await deleteDraft(phone.database, phone.accountId, `receipt:${orderId}`);
+              } catch {
+                // Best effort: a surviving draft cannot create a second GRN.
+              }
+            }
+            setQueued(false);
             setPhotoUri(null);
             setKey(Crypto.randomUUID());
             setNote(t("receive.saved"));
@@ -190,10 +208,23 @@ export default function Receive() {
             }
           } catch (error) {
             const retryable = isRetryableReceiptFailure(error) || (error instanceof HovinApiError && error.status === 0);
-            if (retryable && !photoUri && phone.database && tenantId) {
-              await enqueueGrn(phone.database, tenantId, submittedKey, body);
-              setNote(t("receive.queued"));
-              return;
+            // A photo never disqualifies the queue. Carry either the server
+            // file ids (upload completed) or the local URI (upload failed),
+            // always under the same idempotency key, so flush can finish it.
+            if (retryable && phone.database && tenantId) {
+              try {
+                await enqueueGrn(
+                  phone.database,
+                  tenantId,
+                  submittedKey,
+                  encodeQueuedReceipt({ ...body, evidenceFileIds }, heldPhoto),
+                );
+                setQueued(true);
+                setNote(t("receive.queued"));
+                return;
+              } catch {
+                // Fall through to the honest error note below.
+              }
             }
             setNote(error instanceof HovinApiError ? error.message : t("state.error"));
           } finally {
@@ -201,6 +232,7 @@ export default function Receive() {
           }
         })();
       }}
+      onRetry={queued ? () => { if (!busy.current) void phone.refresh(); } : undefined}
     />
   );
 }

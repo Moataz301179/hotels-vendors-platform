@@ -42,7 +42,7 @@ function TabBar({ tabs, activeIndex }: { tabs: ReceivingTab[]; activeIndex: numb
               {tab.badge ? (
                 <View style={{
                   position: "absolute", top: -4, right: -9, minWidth: 16, height: 16,
-                  borderRadius: 8, backgroundColor: colors.blue, alignItems: "center", justifyContent: "center",
+                  borderRadius: 0, backgroundColor: colors.blue, alignItems: "center", justifyContent: "center",
                   paddingHorizontal: 3,
                 }}>
                   <T kind="caption" style={{ color: colors.onBlue, fontSize: 10, lineHeight: 13 }}>{tab.badge}</T>
@@ -71,7 +71,7 @@ function Frame({ workspace, labelKey, hint }: { workspace: "hotel" | "supplier" 
       </View>
       <View style={{
         height: 250,
-        borderRadius: 20,
+        borderRadius: 0,
         overflow: "hidden",
         borderWidth: 1,
         borderColor: colors.frame,

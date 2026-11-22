@@ -17,9 +17,12 @@
  */
 
 import { prisma } from "@/lib/prisma";
+import { partnerReferralCredential } from "@/lib/funding/funder-handoff";
 
 export const OLIV_MIN_ANNUAL_REVENUE = 5_000_000;
-export const OLIV_REFERRAL_CODE = "CHV000";
+/** Attribution value is resolved through the sole server-side handoff boundary;
+ *  the raw credential is never written in this module or any URL. */
+export const OLIV_REFERRAL_CODE = partnerReferralCredential();
 export const SOURCE = "OLIV_ELIGIBILITY";
 
 export interface EligibilityLead {

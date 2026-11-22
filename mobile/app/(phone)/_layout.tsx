@@ -4,6 +4,8 @@ import { useEffect, type ComponentProps } from "react";
 import { Pressable, type ColorValue } from "react-native";
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
+import { phoneBlockingSurface } from "../../src/session/phonePhase";
+import { ConfigSurface } from "../../src/screens/surfaces";
 import { ScreenState } from "../../src/components/ui";
 import { Wordmark } from "../../src/components/ui";
 import { colors, fonts } from "../../src/theme";
@@ -33,10 +35,14 @@ export default function PhoneLayout() {
 
   if (!phone.isLoaded) return <BootSplash />;
   if (!phone.isSignedIn) return <Redirect href="/sign-in" />;
-  if (phone.phase === "config") return <BootSplash />;
+  const blocking = phoneBlockingSurface(phone.phase);
+  // An API-origin failure is a build/configuration defect. Show it plainly;
+  // never hold the receiver on the boot splash waiting for a fix that cannot
+  // arrive from the network.
+  if (blocking === "config") return <ConfigSurface />;
   if (phone.phase === "loading" || !phone.home) {
-    if (phone.phase === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
-    if (phone.phase === "error") return <ScreenState title={t("state.error")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
+    if (blocking === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
+    if (blocking === "error") return <ScreenState title={t("state.error")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
     return <BootSplash />;
   }
   if (phone.home.plan.workspace === "desk") return <BootSplash />;

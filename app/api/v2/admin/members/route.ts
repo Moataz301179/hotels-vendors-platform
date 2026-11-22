@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   if (actor.platformRole !== "ADMIN") return NextResponse.json({ error: "ADMIN_ROLE_REQUIRED" }, { status: 403 });
   const parsed = input.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "TENANT_MEMBER_EMAIL_AND_ROLE_REQUIRED" }, { status: 400 });
-  const targetTenant = await managedHotelTenant(actor.tenantId, parsed.data.tenantId);
+  const targetTenant = await managedHotelTenant({ userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole }, parsed.data.tenantId);
   if (!targetTenant) return NextResponse.json({ error: "HOTEL_TENANT_NOT_FOUND" }, { status: 404 });
   const email = parsed.data.email.toLowerCase();
   const member = await prisma.user.findFirst({ where: { email, deletedAt: null }, select: { id: true, tenantId: true, platformRole: true, status: true, hotelId: true, supplierId: true } });

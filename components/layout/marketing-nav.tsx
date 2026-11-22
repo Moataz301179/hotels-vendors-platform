@@ -61,7 +61,7 @@ export function MarketingNav() {
           <Link
             href="/register"
             className="text-[13px] py-2 px-5 font-medium rounded-lg transition-all hover:shadow-accent"
-            style={{ backgroundColor: "var(--accent-base)", color: "var(--surface)" }}
+            style={{ backgroundColor: "var(--hv-button-bg)", color: "var(--hv-surface)" }}
           >
             Get Started
           </Link>
@@ -98,7 +98,7 @@ export function MarketingNav() {
               <Link
                 href="/register"
                 className="flex-1 text-center py-2.5 text-[13px] font-medium rounded-lg transition-all"
-                style={{ backgroundColor: "var(--accent-base)", color: "#000000" }}
+                style={{ backgroundColor: "var(--hv-button-bg)", color: "var(--hv-text-secondary)" }}
               >
                 Get Started
               </Link>

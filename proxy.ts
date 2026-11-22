@@ -137,6 +137,12 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
     return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
   }
 
+  // The catalog triage route is writable only in local development; its handler
+  // separately checks the exact localhost origin and validates the product ID.
+  if (process.env.NODE_ENV === "development" && securedRequest.nextUrl.pathname === "/api/dev/reject-product-image" && securedRequest.nextUrl.hostname === "localhost") {
+    return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
+  }
+
   const pathname = securedRequest.nextUrl.pathname;
   if (isPublic(pathname) && !CLERK_CONTEXT_PUBLIC_PATHS.has(pathname)) {
     return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);

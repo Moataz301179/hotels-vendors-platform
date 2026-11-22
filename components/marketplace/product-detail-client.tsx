@@ -40,7 +40,7 @@ function ProductImage({ product }: { product: MarketplaceProduct }) {
     );
   }
 
-  const colors = resolved.type === "gradient" ? resolved.colors : ["#1a1a2e", "#2a2a4a", "#4a4a7a"];
+  const colors = resolved.type === "gradient" ? resolved.colors : ["var(--hv-button-bg)", "var(--hv-button-bg)", "var(--hv-button-bg)"];
   const initials = resolved.type === "gradient"
     ? resolved.initials
     : product.name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -91,7 +91,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
   const lowStock = product.stockQuantity > 0 && product.stockQuantity < 20;
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
+    <div className="min-h-screen bg-[var(--hv-text-secondary)] text-white">
       <MarketingNav />
 
       {/* Breadcrumb + Actions */}
@@ -130,7 +130,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Image */}
-          <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/[0.06] bg-[#0a0a0a]">
+          <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/[0.06] bg-[var(--hv-text-secondary)]">
             <ProductImage product={product} />
           </div>
 
@@ -142,7 +142,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
                   {cat?.code || product.category}
                 </span>
                 {product.supplierTier === "PREMIER" && (
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-amber-400 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20">
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-[var(--hv-text-secondary)] px-2 py-0.5 rounded-md bg-[var(--hv-surface)] border border-[var(--hv-border)]">
                     {t("premier")}
                   </span>
                 )}
@@ -153,7 +153,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
 
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5">
-                <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
+                <Star className="w-4 h-4 text-[var(--hv-text-secondary)] fill-[var(--hv-button-bg)]" />
                 <span className="text-sm font-medium text-white/70">{product.supplierRating.toFixed(1)}</span>
                 <span className="text-xs text-white/25">({product.supplierReviewCount} reviews)</span>
               </div>
@@ -197,7 +197,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
                   {tc("outOfStock")}
                 </span>
               ) : lowStock ? (
-                <span className="px-3 py-1.5 rounded-lg text-xs font-medium text-amber-400 bg-amber-500/10 border border-amber-500/20">
+                <span className="px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--hv-text-secondary)] bg-[var(--hv-surface)] border border-[var(--hv-border)]">
                   {tc("lowStock")} — {product.stockQuantity} {t("unitsLeft")}
                 </span>
               ) : (
@@ -235,7 +235,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
               <button
                 onClick={handleAdd}
                 disabled={!inStock}
-                className="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent-base hover:bg-[#6B0000] disabled:opacity-30 disabled:cursor-not-allowed text-white font-medium transition-all"
+                className="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent-base hover:bg-[var(--hv-text-secondary)] disabled:opacity-30 disabled:cursor-not-allowed text-white font-medium transition-all"
               >
                 {added ? (
                   <>
@@ -260,7 +260,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
                   <p className="text-xs text-white/30">{product.supplierCity}</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                  <Star className="w-3.5 h-3.5 text-[var(--hv-text-secondary)] fill-[var(--hv-button-bg)]" />
                   <span className="text-sm text-white/60">{product.supplierRating.toFixed(1)}</span>
                 </div>
               </div>

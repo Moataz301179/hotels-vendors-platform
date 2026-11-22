@@ -283,7 +283,7 @@ export function CommandPalette({ role, open, onClose }: CommandPaletteProps) {
 
       {/* Panel */}
       <div
-        className="relative w-full max-w-lg mx-4 rounded-2xl border border-border-subtle bg-surface-1/95 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.8)] overflow-hidden"
+        className="relative w-full max-w-lg mx-4 rounded-2xl border border-border-subtle bg-surface-1/95 backdrop-blur-2xl shadow-[0_24px_80px_var(--hv-text-secondary)] overflow-hidden"
         onKeyDown={handleKeyDown}
       >
         {/* Search Input */}

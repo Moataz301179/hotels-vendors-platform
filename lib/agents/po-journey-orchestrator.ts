@@ -176,11 +176,25 @@ export class POJourneyOrchestrator {
   }
 
   /**
+   * Server-derived identity for a correlationId. Persisted events are the only
+   * authority for which tenant and order a journey belongs to; a client-supplied
+   * correlationId is never treated as proof of access.
+   */
+  async getJourneyTenant(correlationId: string): Promise<{ tenantId: string; orderId: string } | null> {
+    const first = await prisma.pOJourneyEvent.findFirst({
+      where: { correlationId },
+      orderBy: { createdAt: "asc" },
+      select: { tenantId: true, orderId: true },
+    });
+    return first ? { tenantId: first.tenantId, orderId: first.orderId } : null;
+  }
+
+  /**
    * Get full journey for a correlationId (audit view).
    */
-  async getJourney(correlationId: string): Promise<JourneyState> {
+  async getJourney(correlationId: string, tenantId?: string): Promise<JourneyState> {
     const events = await prisma.pOJourneyEvent.findMany({
-      where: { correlationId },
+      where: { correlationId, ...(tenantId ? { tenantId } : {}) },
       orderBy: { createdAt: "asc" },
     });
     const mapped = events.map(this.mapEvent);
@@ -197,8 +211,8 @@ export class POJourneyOrchestrator {
   /**
    * Get role-specific next actions for a given PO.
    */
-  async getRoleNextActions(correlationId: string, role: string): Promise<RoleSignal[]> {
-    const journey = await this.getJourney(correlationId);
+  async getRoleNextActions(correlationId: string, role: string, tenantId?: string): Promise<RoleSignal[]> {
+    const journey = await this.getJourney(correlationId, tenantId);
     return this.computeRoleSignals(journey, role);
   }
 

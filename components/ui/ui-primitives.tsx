@@ -54,10 +54,10 @@ export type Tone = "ok" | "warn" | "bad" | "info" | "sky" | "mute" | "brass";
 
 const TONE_CLS: Record<Tone, string> = {
   ok: "bg-emerald-600/10 text-emerald-800 text-emerald-700 border-emerald-600/25",
-  warn: "bg-amber-500/10 text-amber-800 text-amber-700 border-amber-500/30",
+  warn: "bg-[var(--hv-surface)] text-[var(--hv-text-secondary)] text-[var(--hv-text-secondary)] border-[var(--hv-border)]",
   bad: "bg-red-600/10 text-red-800 text-red-700 border-red-600/25",
-  info: "bg-blue-700/10 text-blue-800 text-blue-700 border-blue-700/25",
-  sky: "bg-sky-600/10 text-sky-800 text-sky-700 border-sky-600/25",
+  info: "bg-[var(--hv-button-bg)] text-[var(--hv-button-bg)] text-[var(--hv-button-bg)] border-[var(--hv-border)]",
+  sky: "bg-[var(--hv-button-bg)] text-[var(--hv-button-bg)] text-[var(--hv-button-bg)] border-[var(--hv-border)]",
   mute: "bg-ink-500/10 text-ink-600 text-ink-600 border-ink-500/25",
   brass: "bg-brass-500/10 text-brass-700 text-brass-700 border-brass-500/30",
 };

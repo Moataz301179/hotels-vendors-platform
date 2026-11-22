@@ -1,12 +1,12 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowLeft, ClipboardCheck, PackageCheck } from 'lucide-react';
 import { notFound } from 'next/navigation';
+/* eslint-disable @next/next/no-img-element -- Only directly stored DirectoryProfile images are displayed. */
 import { prisma } from '@/lib/prisma';
 import { publicMarketplaceDirectoryProfileWhere } from '@/lib/directory/public-marketplace';
 import { MarketplaceSelectionAction } from '@/components/marketing/marketplace-selection-action';
 import { operatingCategory } from '@/lib/directory/operating-category';
-import { groupLabel, listingArabicName, listingImage } from '@/lib/directory/listing-visual';
+import { firstDirectoryImage, groupLabel, listingArabicName } from '@/lib/directory/listing-visual';
 import { publicDirectoryFields, publicDirectorySpecifications, publicDirectoryText } from '@/lib/directory/public-directory-profile';
 
 export const dynamic = 'force-dynamic';
@@ -31,7 +31,7 @@ export default async function MarketplaceReferencePage({ params }: { params: Pro
   const specifications = publicDirectorySpecifications(entry.attributes);
   const material = specifications.material ?? null;
   const description = publicDirectoryText(entry.description);
-  const image = listingImage(fields.name, fields.category);
+  const image = firstDirectoryImage(entry.images, entry.attributes);
   const arabic = listingArabicName(fields.name, fields.nameAr);
 
   return <main className="hv-public-page hv-marketplace-reference">
@@ -39,7 +39,9 @@ export default async function MarketplaceReferencePage({ params }: { params: Pro
       <Link href="/marketplace" className="hv-public-text-link"><ArrowLeft size={16} /> Back to catalogue</Link>
       <div className="hv-reference-layout">
         <div className="hv-reference-media">
-          {image ? <Image src={image} alt="" fill sizes="(max-width: 800px) 100vw, 50vw" /> : <PackageCheck size={62} aria-hidden="true" />}
+          {image
+            ? <img src={image} alt={fields.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+            : <div className="hv-reference-empty-spec"><PackageCheck size={28} aria-hidden="true" /><span>{fields.category.replaceAll('_', ' ')}</span><strong>{fields.name}</strong><small>{fields.unitOfMeasure ?? 'Unit set in requirement'}</small></div>}
         </div>
         <div className="hv-reference-summary">
           <span className="eyebrow">{groupLabel(area.group)}{fields.subcategory ? ` · ${fields.subcategory}` : ` · ${area.subcategory}`}</span>

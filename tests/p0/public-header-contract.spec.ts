@@ -8,18 +8,18 @@ const css = readFileSync(resolve(root, 'components/marketing/public-nav.module.c
 const footer = readFileSync(resolve(root, 'components/marketing/site-footer.tsx'), 'utf8');
 
 describe('public header contract', () => {
-  it('uses the reference header labels and customer-facing partner labels in the footer', () => {
-    expect(nav).toContain('label: "How it works"');
-    expect(nav).toContain('label: "Catalogue"');
-    expect(nav).toContain('label: "Market insights"');
-    expect(nav).toContain('label: "E-invoicing"');
-    expect(nav).toContain('label: "Partners"');
-    expect(nav).toContain('Sign in');
-    expect(nav).toContain('Join the network');
-    expect(footer).toContain('["/solutions/suppliers","Vendors"]');
-    expect(footer).toContain('["/solutions/carriers","Logistics"]');
-    expect(footer).toContain('["/solutions/funders","Finance"]');
-    expect(footer).toContain('Partner enquiries');
+  it('uses the reference header translation keys and customer-facing partner labels in the footer', () => {
+    expect(nav).toContain('label: "nav.howItWorks"');
+    expect(nav).toContain('label: "nav.catalogue"');
+    expect(nav).toContain('label: "nav.marketInsights"');
+    expect(nav).toContain('label: "nav.eInvoicing"');
+    expect(nav).toContain('label: "nav.networkRoles"');
+    expect(nav).toContain('t("nav.signIn")');
+    expect(nav).toContain('t("nav.join")');
+    expect(footer).toContain('["/solutions/suppliers",t("footer.vendors")]');
+    expect(footer).toContain('["/solutions/carriers",t("footer.logistics")]');
+    expect(footer).toContain('["/solutions/funders",t("footer.finance")]');
+    expect(footer).toContain('t("footer.partnerEnquiries")');
     expect(footer).not.toContain('For Vendors');
     expect(footer).not.toContain('Logistics partners');
     expect(footer).not.toContain('Finance partners');
@@ -27,14 +27,15 @@ describe('public header contract', () => {
     expect(footer).not.toContain('Funder partner portal');
   });
 
-  it('uses the OLED chrome token and cobalt action system', () => {
-    expect(css).toContain('background:var(--chrome)');
-    expect(css).toContain('background:var(--blue)');
-    expect(css).toContain('color:#fff');
-    expect(css).toContain('background:#fff');
+  it('uses the institutional hv token system rather than legacy OLED chrome', () => {
+    expect(css).toContain('background: var(--hv-header)');
+    expect(css).toContain('border-bottom: 1px solid var(--hv-border-subtle)');
+    expect(css).toContain('color: var(--hv-text-primary)');
+    expect(css).not.toContain('var(--chrome-oled)');
+    expect(css).not.toContain('var(--chrome)');
     const globals = readFileSync(resolve(root, 'app/globals.css'), 'utf8');
-    expect(globals).toContain('--chrome-oled:#141516');
-    expect(globals).toMatch(/--chrome:\s*var\(--chrome-oled\)/);
-    expect(globals).not.toMatch(/--chrome:\s*var\(--charcoal\)/);
+    expect(globals).toContain('--hv-header:');
+    expect(globals).toContain('--hv-button-bg:');
+    expect(globals).toContain('--hv-text-primary:');
   });
 });

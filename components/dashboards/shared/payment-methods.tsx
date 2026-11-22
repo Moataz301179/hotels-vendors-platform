@@ -208,11 +208,11 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
                   y={0}
                   width={bar.w}
                   height={40}
-                  fill="#000"
+                  fill="var(--hv-text-secondary)"
                 />
               ))}
             </svg>
-            <p className="text-[9px] text-gray-400 text-center font-mono tracking-[0.5em] mt-1">
+            <p className="text-[9px] text-[var(--hv-text-secondary)] text-center font-mono tracking-[0.5em] mt-1">
               {fawryData.referenceNumber}
             </p>
           </div>

@@ -10,6 +10,7 @@
 
 import * as crypto from "crypto";
 import {requireLiveFunderConfiguration} from "@/lib/fintech/external-only";
+import {referralHandoffUrl} from "@/lib/funding/funder-handoff";
 import type {
   FactoringPartnerAdapter,
   InvoiceDataForPartner,
@@ -438,45 +439,21 @@ export interface OlivReferralResponse {
   error?: string;
 }
 
+/**
+ * Referral-only destinations. All construction is delegated to the single
+ * server-side handoff boundary; no supplier/hotel identity, tax id, email,
+ * order/invoice reference, amount or line item is ever serialized into a URL.
+ */
 export function generateOlivReferralUrl(payload: OlivReferralPayload): string {
-  const params = new URLSearchParams({
-    ref: payload.supplierId,
-    order: payload.orderId,
-    invoice: payload.invoiceId,
-    amount: payload.amount.toString(),
-    currency: payload.currency,
-    name: payload.supplierName,
-    email: payload.supplierEmail,
-    source: "hotelsvendors",
-  });
-  return `https://oliv.finance/apply?${params.toString()}`;
+  return referralHandoffUrl({ route: "SALES_FINANCING", referenceId: payload.supplierId });
 }
 
 export function generateOlivHotelReferralUrl(payload: OlivHotelReferralPayload): string {
-  const params = new URLSearchParams({
-    ref: payload.hotelId,
-    name: payload.hotelName,
-    email: payload.hotelEmail,
-    taxId: payload.taxId,
-    propertyType: payload.propertyType,
-    properties: payload.numberOfProperties,
-    financingType: payload.financingType,
-    source: "hotelsvendors",
-  });
-  return `https://oliv.finance/hotel-apply?${params.toString()}`;
+  return referralHandoffUrl({ route: "PURCHASE_FINANCING", referenceId: payload.hotelId });
 }
 
 export function generateOlivCheckoutUrl(payload: OlivCheckoutPayload): string {
-  const params = new URLSearchParams({
-    hotel: payload.hotelId,
-    hotelName: payload.hotelName,
-    order: payload.orderId,
-    amount: payload.amount.toString(),
-    currency: payload.currency,
-    source: "hotelsvendors_checkout",
-  });
-  params.set("items", JSON.stringify(payload.items));
-  return `https://oliv.finance/checkout?${params.toString()}`;
+  return referralHandoffUrl({ route: "PURCHASE_FINANCING", referenceId: payload.orderId });
 }
 
 export async function createOlivReferral(payload: OlivReferralPayload) {

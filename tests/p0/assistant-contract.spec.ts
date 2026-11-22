@@ -164,6 +164,18 @@ describe("AI procurement assistant contract", () => {
     expect(groundedContext).not.toContain('"supplierId":"private-supplier"');
   });
 
+  it("scopes the verified catalog count to the actor's own tenant", async () => {
+    await POST(request({ question: "Show the catalog." }));
+    expect(m.productCount).toHaveBeenCalledWith({
+      where: {
+        tenantId: "tenant-1",
+        deletedAt: null,
+        status: "ACTIVE",
+        supplier: { deletedAt: null, status: "ACTIVE", isVerified: true },
+      },
+    });
+  });
+
   it("executes no query at all for a denied tool", async () => {
     m.hasPermission.mockImplementation(async (_ctx: unknown, permission: string) => permission === "order:read");
     const response = await POST(request({ question: "Show inventory and cashflow." }));

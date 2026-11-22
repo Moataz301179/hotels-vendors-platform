@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HovinStoreBadges } from "@/components/marketing/hovin-store-badges";
+import { HovinAppTabsPreview } from "@/components/marketing/hovin-app-tabs-preview";
+import { HovinHeroPhones } from "@/components/marketing/hovin-hero-phones";
 
 const androidUrl = process.env.NEXT_PUBLIC_ANDROID_DOWNLOAD_URL;
 const iosUrl = process.env.NEXT_PUBLIC_IOS_DOWNLOAD_URL;
@@ -58,62 +60,15 @@ export default function HovinDownloadPage() {
             </div>
           </div>
           <figure className="hovin-brand-visual">
-            <Image
-              src="/brand/hovin/product-trio.jpg"
-              alt="HOVIN product screens: delivery verification, splash with download QR, and procurement catalogue"
-              width={1408}
-              height={768}
-              className="hovin-product-trio"
-              priority
-            />
+            <HovinHeroPhones />
             <figcaption>
-              Scan the QR on the splash phone to open this HOVIN page from another device.
+              Updated HOVIN receiving, catalogue and supplier screens using the HotelsVendors Light and Dark color tokens.
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section className="mobile-release-options shell" aria-labelledby="mobile-release-options-title">
-        <div className="mobile-release-heading">
-          <p className="eyebrow">Release availability</p>
-          <h2 id="mobile-release-options-title">iOS and Android.</h2>
-          <p>Each installation link is shown only after its signed build and distribution path are verified.</p>
-        </div>
-        <div className="mobile-release-cards">
-          <article className="mobile-release-card">
-            <span className="mobile-release-kicker">iOS</span>
-            <h3>iPhone and iPad</h3>
-            <p>
-              {iosUrl
-                ? "A verified iOS distribution link is available."
-                : "No TestFlight or App Store link has been published yet. The web workspace remains available."}
-            </p>
-            {iosUrl ? (
-              <a className="btn btn-blue" href={iosUrl}>
-                Open iOS release
-              </a>
-            ) : (
-              <span className="mobile-release-status">Not published</span>
-            )}
-          </article>
-          <article className="mobile-release-card">
-            <span className="mobile-release-kicker">Android</span>
-            <h3>Android package</h3>
-            <p>
-              {androidUrl
-                ? "A signed Android package is available for download."
-                : "No signed Android package has been published yet. The web workspace remains available."}
-            </p>
-            {androidUrl ? (
-              <a className="btn btn-blue" href={androidUrl}>
-                Download Android app
-              </a>
-            ) : (
-              <span className="mobile-release-status">Not published</span>
-            )}
-          </article>
-        </div>
-      </section>
+      <HovinAppTabsPreview />
 
       <section className="hv-public-section">
         <div className="shell">

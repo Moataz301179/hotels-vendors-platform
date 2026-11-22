@@ -71,7 +71,7 @@ export function Dot3DBackground() {
       time += 0.016;
       animationId = requestAnimationFrame(animate);
 
-      ctx.fillStyle = "rgba(12, 12, 18, 0.85)";
+      ctx.fillStyle = "var(--hv-button-bg)";
       ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < dots.length; i++) {
@@ -123,7 +123,7 @@ export function Dot3DBackground() {
 
         ctx.beginPath();
         ctx.arc(spiralX, spiralY, dot.radius + depthFactor * 0.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${Math.round(colorR)}, ${Math.round(colorG)}, ${Math.round(colorB)}, ${alpha})`;
+        ctx.fillStyle = `var(--hv-text-secondary)`;
         ctx.fill();
 
         for (let j = 0; j < dots.length; j++) {
@@ -134,7 +134,7 @@ export function Dot3DBackground() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 80) {
             const lineAlpha = (1 - dist / 80) * 0.15 * alpha;
-            ctx.strokeStyle = `rgba(139, 92, 246, ${lineAlpha})`;
+            ctx.strokeStyle = `var(--hv-text-secondary)`;
             ctx.lineWidth = 0.5;
             ctx.beginPath();
             ctx.moveTo(spiralX, spiralY);

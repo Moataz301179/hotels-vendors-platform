@@ -1,16 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
+import { Search, SlidersHorizontal, FileText } from '@/components/ui/editorial-marks';
 import { SignInButton, useAuth } from '@clerk/nextjs';
-import { Armchair, BedDouble, ClipboardCheck, Search, SlidersHorizontal, Sparkles, UtensilsCrossed, Wrench } from 'lucide-react';
-import { useEffect, useMemo, useState, type ComponentType } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import styles from './marketplace-directory.module.css';
-import { MarketplaceCarousel } from './marketplace-carousel';
+import { RealSupplierProductGallery } from './real-supplier-product-gallery';
+import type { RealSupplierProduct } from '@/lib/catalog/real-supplier-catalog';
+import { specificationImage } from '@/lib/directory/specification-images';
 import { operatingCategory } from '@/lib/directory/operating-category';
-import { APPROVED_COVERS, canonicalOperatingGroup, edibleRank, groupLabel, listingArabicName, listingImage, orderedOperatingGroups } from '@/lib/directory/listing-visual';
+import { canonicalOperatingGroup, edibleRank, firstDirectoryImage, groupLabel, listingArabicName, orderedOperatingGroups } from '@/lib/directory/listing-visual';
 import { addCatalogReferenceToBasket, persistCatalogReferenceBasket, readCatalogReferenceBasket, setCatalogReferenceBasketQuantity, type CatalogReferenceBasketItem } from '@/lib/procurement/catalog-reference-basket';
 import { BuyingPath } from '@/components/procurement/buying-path';
+import { useLanguage } from '@/lib/i18n/language-context';
+import type { TranslationKey } from '@/lib/i18n/translations';
 
 export type MarketplaceDirectoryEntry = {
   id: string;
@@ -26,39 +29,65 @@ export type MarketplaceDirectoryEntry = {
 };
 
 function HotelListLink({ count }: { count: number }) {
+  const { t } = useLanguage();
   const { isLoaded, isSignedIn } = useAuth();
   const href = '/workspace/marketplace/basket';
-  const label = count ? `Open hotel list (${count})` : 'Open hotel list';
+  const label = count ? `${t("market.hotelListCount")} (${count})` : t("market.hotelList");
   if (isLoaded && isSignedIn) return <Link className={styles.listContinue} href={href}>{label}</Link>;
   return <SignInButton mode="modal" forceRedirectUrl={href} signUpForceRedirectUrl={href}><button type="button" className={styles.listContinue}>{label}</button></SignInButton>;
 }
 
-type Taxonomy = { group: string; subcategory: string; icon: ComponentType<{ size?: number; 'aria-hidden'?: boolean }> };
-
-const GROUP_ICONS: Record<string, ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
-  'Restaurants & bars': UtensilsCrossed,
-  'Housekeeping & laundry': Sparkles,
-  'Guest rooms & amenities': BedDouble,
-  'Engineering & maintenance': Wrench,
-  'Furniture, fixtures & outdoor': Armchair,
-  'Hotel services': ClipboardCheck,
-  'Safety & compliance': ClipboardCheck,
-  'Hotel technology': ClipboardCheck,
-  'Uniforms & workwear': ClipboardCheck,
-};
+type Taxonomy = { group: string; subcategory: string };
 
 function taxonomyFor(entry: MarketplaceDirectoryEntry): Taxonomy {
-  if (entry.itemType === 'SERVICE') return { group: 'Hotel services', subcategory: 'Maintenance, compliance & specialist services', icon: ClipboardCheck };
+  if (entry.itemType === 'SERVICE') return { group: 'Hotel services', subcategory: 'Maintenance, compliance & specialist services' };
   const area = operatingCategory(entry.category, entry.name);
   const tax = {
     group: area.group,
     subcategory: area.subcategory ?? "All",
-    icon: GROUP_ICONS[area.group] ?? ClipboardCheck,
   };
   return tax;
 }
 
-export function MarketplaceDirectory({ entries, initialCategory }: { entries: MarketplaceDirectoryEntry[]; initialCategory?: string }) {
+type ResolvedVisual = {
+  image: string | null;
+  source: 'directory' | 'specification';
+};
+
+function ReferenceVisual({ entry, visual }: { entry: MarketplaceDirectoryEntry; visual: ResolvedVisual }) {
+  const { t } = useLanguage();
+  const [failed, setFailed] = useState(false);
+  if (!visual.image || failed) {
+    return <span className={styles.specificationCode}>
+      <FileText size={18} />
+      <span>{entry.itemType === 'SERVICE' ? t("market.serviceSpec") : t("market.photoPending")}</span>
+    </span>;
+  }
+  return <span className={styles.thumbMedia} data-image-source={visual.source}>
+    {/* eslint-disable-next-line @next/next/no-img-element -- Stored directory photo or exact reviewed local specification match. */}
+    <img src={visual.image} alt={`${entry.name}${visual.source === 'specification' ? ' — reference photograph' : ''}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
+  </span>;
+}
+
+const groupKeys: Record<string, TranslationKey> = {
+  'Restaurants & bars': 'areas.restaurants',
+  'Housekeeping & laundry': 'areas.housekeeping',
+  'Guest rooms & amenities': 'areas.guestRooms',
+  'Engineering & maintenance': 'areas.engineering',
+  'Furniture, fixtures & outdoor': 'areas.furniture',
+  'Hotel technology': 'areas.technology',
+  'Hotel services': 'areas.services',
+};
+
+function unitLabel(value: string | null | undefined, isArabic: boolean) {
+  if (!value) return null;
+  if (!isArabic) return value;
+  return ({ kilogram: 'كجم', kg: 'كجم', piece: 'قطعة', liter: 'لتر', litre: 'لتر', carton: 'كرتونة', case: 'كرتونة', set: 'طقم' } as Record<string, string>)[value.toLowerCase()] ?? value;
+}
+
+export function MarketplaceDirectory({ entries: rawEntries, initialCategory, products = [], unavailable = false }: { entries: MarketplaceDirectoryEntry[]; initialCategory?: string; products?: RealSupplierProduct[]; unavailable?: boolean }) {
+  const { isArabic, t, tx } = useLanguage();
+  const entries = useMemo(() => rawEntries.filter((entry) => !/\b(?:nurse|scrubs?|medical|surgical|clinic(?:al)?|hospitals?)\b|(?:سكرب|سكراب|طبي|طبية|تمريض|مستشفى)/i.test(entry.name)), [rawEntries]);
   const [activeCategory, setActiveCategory] = useState(canonicalOperatingGroup(initialCategory ?? 'All'));
   const [activeSubcategory, setActiveSubcategory] = useState('All');
   const [query, setQuery] = useState('');
@@ -74,7 +103,7 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
     });
     return () => { active = false; };
   }, []);
-  const categories = useMemo(() => ['All', ...orderedOperatingGroups(entries.map(entry => taxonomyFor(entry).group))], [entries]);
+  const categories = useMemo(() => ['All', ...orderedOperatingGroups([...entries.map(entry => taxonomyFor(entry).group), ...products.map(product => product.operatingGroup)])], [entries, products]);
   const selectedCategory = categories.includes(activeCategory) ? activeCategory : 'All';
   const subcategories = useMemo(() => ['All', ...Array.from(new Set(entries.filter(entry => selectedCategory === 'All' || taxonomyFor(entry).group === selectedCategory).map(entry => taxonomyFor(entry).subcategory))).sort()], [selectedCategory, entries]);
   const visibleEntries = useMemo(() => entries.filter(entry => {
@@ -84,6 +113,21 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
     const haystack = `${entry.name} ${listingArabicName(entry.name, entry.nameAr) ?? ''} ${taxonomy.group} ${groupLabel(taxonomy.group)} ${taxonomy.subcategory} ${entry.subcategory ?? ''} ${entry.description ?? ''}`.toLowerCase();
     return matchesCategory && matchesSubcategory && haystack.includes(query.trim().toLowerCase());
   }), [selectedCategory, activeSubcategory, entries, query]);
+  const visibleProducts = useMemo(() => products.filter(product => {
+    const matchesCategory = selectedCategory === 'All' || product.operatingGroup === selectedCategory;
+    const text = `${product.productTitle} ${product.supplierName} ${product.categoryLabel} ${product.operatingGroup}`.toLowerCase();
+    return matchesCategory && activeSubcategory === 'All' && text.includes(query.trim().toLowerCase());
+  }), [products, selectedCategory, activeSubcategory, query]);
+  const resolvedVisuals = useMemo(() => {
+    const resolved = new Map<string, ResolvedVisual>();
+    for (const entry of visibleEntries) {
+      const directoryImage = firstDirectoryImage(entry.image);
+      resolved.set(entry.id, directoryImage
+        ? { image: directoryImage, source: 'directory' }
+        : { image: entry.itemType === 'PRODUCT' ? specificationImage(entry.name) : null, source: 'specification' });
+    }
+    return resolved;
+  }, [visibleEntries]);
   const listedUnits = basket.reduce((total, item) => total + item.quantity, 0);
   function listedQuantity(id: string) {
     return basket.find((item) => item.catalogReferenceId === id)?.quantity ?? 0;
@@ -101,10 +145,8 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
     setQuantities((current) => ({ ...current, [id]: quantity }));
   }
 
-  const covers = Object.entries(APPROVED_COVERS).map(([id, cover]) => ({ id, title: groupLabel(id), detail: cover.detail, image: cover.image }));
   const grouped = categories.filter((category) => category !== 'All').map((group) => ({
     group,
-    cover: APPROVED_COVERS[group]?.image ?? null,
     entries: visibleEntries.filter((entry) => taxonomyFor(entry).group === group).sort((left, right) => {
       const leftSubcategory = left.subcategory || taxonomyFor(left).subcategory;
       const rightSubcategory = right.subcategory || taxonomyFor(right).subcategory;
@@ -113,63 +155,69 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
   })).filter((group) => group.entries.length);
 
   return <section className={styles.directory} aria-labelledby="directory-title">
-    <MarketplaceCarousel slides={covers} onSelect={(title) => { setActiveCategory(title); setActiveSubcategory('All'); }} />
-    <div className="shell">
+    <div className={styles.shell}>
     <div className={styles.toolbar}>
       <div>
-        <p className={styles.eyebrow}>{selectedCategory === 'All' ? 'Reviewed directory' : `${groupLabel(selectedCategory)} catalogue`}</p>
-        <h1 id="directory-title">{selectedCategory === 'All' ? 'Select specifications. Send them from the hotel list.' : groupLabel(selectedCategory)}</h1>
-        <p>Each row is a supplier-neutral specification. Set a quantity and add it to the hotel list. Prices, stock and vendor names stay out of this directory.</p>
+        <p className={styles.eyebrow}>{selectedCategory === 'All' ? t("market.reviewedSpecs") : groupLabel(selectedCategory)}</p>
+        <h1 id="directory-title">{selectedCategory === 'All' ? t("market.title") : groupLabel(selectedCategory)}</h1>
+        <p>{t("market.intro")}</p>
       </div>
-      <div className={styles.count} aria-live="polite"><ClipboardCheck size={18}/><strong>{visibleEntries.length}</strong><span>reviewed specifications</span></div>
+      <div className={styles.count} aria-live="polite"><FileText size={16}/><strong>{visibleEntries.length}</strong><span>{t("market.reviewedSpecs")}</span></div>
     </div>
 
     <div className={styles.controls}>
-      <label className={styles.search}><Search size={18} aria-hidden="true"/><span className="sr-only">Search reviewed directory</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search a product, service or category" /></label>
-      <div className={styles.filters} aria-label="Filter by operating area"><SlidersHorizontal size={16} aria-hidden="true"/>{categories.map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => { setActiveCategory(category); setActiveSubcategory('All'); }}>{category === 'All' ? category : groupLabel(category)}</button>)}</div>
-      {selectedCategory !== 'All' && subcategories.length > 2 && <div className={styles.subfilters} aria-label="Filter by subcategory">{subcategories.map(subcategory => <button key={subcategory} type="button" aria-pressed={activeSubcategory === subcategory} onClick={() => setActiveSubcategory(subcategory)}>{subcategory}</button>)}</div>}
+      <label className={styles.search}><Search size={18} aria-hidden="true"/><span className="sr-only">{t("market.search")}</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder={t("market.search")} /></label>
+      <div className={styles.filters} aria-label={t("market.filterArea")}><SlidersHorizontal size={16} aria-hidden="true"/>{categories.map(category => <button key={category} type="button" aria-pressed={selectedCategory === category} onClick={() => { setActiveCategory(category); setActiveSubcategory('All'); }}>{category === 'All' ? t("market.all") : (groupKeys[category] ? t(groupKeys[category]) : groupLabel(category))}</button>)}</div>
+      {selectedCategory !== 'All' && subcategories.length > 2 && <div className={styles.subfilters} aria-label={t("market.filterSubcategory")}>{subcategories.map(subcategory => <button key={subcategory} type="button" aria-pressed={activeSubcategory === subcategory} onClick={() => setActiveSubcategory(subcategory)}>{tx(subcategory)}</button>)}</div>}
     </div>
 
-    <div className={styles.selectionBar}><div><strong>{basket.length ? `${basket.length} reference${basket.length === 1 ? '' : 's'} · ${listedUnits} units` : 'Nothing selected yet'}</strong><span>The hotel list is not checkout. An order is created only after approval. Funding, if used, comes from an external funder.</span></div><HotelListLink count={basket.length} /></div>
+    <div className={styles.selectionBar}><div><strong>{basket.length ? `${basket.length} ${t("registry.references")} · ${listedUnits} ${t("market.quantity")}` : t("market.nothingSelected")}</strong><span>{t("market.intro")}</span></div><HotelListLink count={basket.length} /></div>
+    {visibleProducts.length > 0 && <section aria-labelledby="supplier-products-title">
+      <header className={styles.album}><div><h2 id="supplier-products-title">{t("market.supplierProducts")}</h2><p>{visibleProducts.length} {t("market.supplierProductsIntro")}</p></div></header>
+      <RealSupplierProductGallery products={visibleProducts} />
+    </section>}
+    {unavailable && <div className={styles.empty} role="status"><h2>{t("market.unavailableTitle")}</h2><p>{t("market.unavailableBody")}</p><Link href="/marketplace">{t("market.reload")}</Link></div>}
     {grouped.length ? grouped.map((group) => <section key={group.group} aria-labelledby={`album-${group.group}`}>
       <header className={styles.album} id={`album-${group.group}`}>
-        {group.cover ? <Image src={group.cover} alt="" width={120} height={80} /> : <span className={styles.albumMark}>No approved cover</span>}
-        <div><h3>{groupLabel(group.group)}</h3><p>{group.entries.length} specification{group.entries.length === 1 ? '' : 's'}. {group.group === 'Restaurants & bars' ? 'Food and beverage items are listed before kitchen equipment.' : 'Each row shows an item picture or the area cover.'}</p></div>
+        <div><h2>{groupKeys[group.group] ? t(groupKeys[group.group]) : groupLabel(group.group)}</h2><p>{group.entries.length} {t("market.reviewedGroup")}</p></div>
       </header>
-      <div className={styles.list} role="table" aria-label={group.group}>
-      <div className={styles.listHead} role="row"><span>Specification</span><span>Unit</span><span>How it is bought</span><span>Quantity</span><span>List</span></div>
+      <div className={styles.grid}>
       {group.entries.map(entry => {
         const taxonomy = taxonomyFor(entry);
-        const Icon = taxonomy.icon;
         const saved = listedQuantity(entry.id);
         const draft = draftQuantity(entry.id);
         const unchanged = saved > 0 && draft === saved;
-        const image = listingImage(entry.name, entry.category);
+        const visual = resolvedVisuals.get(entry.id) ?? { image: null, source: 'specification' as const };
         const arabic = listingArabicName(entry.name, entry.nameAr);
-        return <article className={styles.row} role="row" key={entry.id}>
-          <div className={styles.identity}>
-            <span className={styles.thumb}>{image ? <Image src={image} alt="" width={72} height={72} /> : null}</span>
-            <span>
-              <Link href={`/marketplace/${entry.id}`}>{entry.name}</Link>
-              {arabic ? <em lang="ar" dir="rtl">{arabic}</em> : null}
-              <small><Icon size={14} aria-hidden={true} />{entry.subcategory || taxonomy.subcategory}</small>
-            </span>
-          </div>
-          <span className={styles.parameter}>{entry.unitOfMeasure ?? 'Set later'}</span>
-          <span className={styles.parameter}>{entry.purchaseUnit ?? 'Quantity set in the request'}</span>
-          <span className={styles.stepper} aria-label={`Quantity for ${entry.name}`}>
-            <button type="button" onClick={() => setQuantities((current) => ({ ...current, [entry.id]: Math.max(1, draft - 1) }))} aria-label={`Decrease ${entry.name}`}>−</button>
-            <input inputMode="numeric" aria-label={`${entry.name} quantity`} value={draft} onChange={(event) => {
+        return <article className={styles.card} key={entry.id} aria-labelledby={`spec-${entry.id}`}>
+          <div className={styles.frame}><ReferenceVisual key={visual.image} entry={entry} visual={visual} /></div>
+          <div className={styles.cardBody}>
+            <span className={styles.categoryTag}>{String(categories.indexOf(group.group)).padStart(2, '0')} · {entry.subcategory || taxonomy.subcategory}</span>
+            <div className={styles.identity}>
+              <h3 id={`spec-${entry.id}`}><Link href={`/marketplace/${entry.id}`}>{entry.name}</Link></h3>
+              {arabic ? <p lang="ar" dir="rtl">{arabic}</p> : null}
+            </div>
+            <dl className={styles.parameters}>
+              <div><dt>{t("market.unit")}</dt><dd>{unitLabel(entry.unitOfMeasure, isArabic) ?? t("common.notRecorded")}</dd></div>
+              {entry.purchaseUnit && <div><dt>{t("market.pack")}</dt><dd>{tx(entry.purchaseUnit)}</dd></div>}
+            </dl>
+          <div className={styles.cardActions}>
+          <span className={styles.quantityLabel}>{t("market.quantity")}</span>
+          <div className={styles.stepper} role="group" aria-label={`Quantity for ${entry.name}`}>
+            <button type="button" disabled={draft <= 1} onClick={() => setQuantities((current) => ({ ...current, [entry.id]: Math.max(1, draft - 1) }))} aria-label={`Decrease ${entry.name}`}>−</button>
+            <input inputMode="numeric" aria-label={`${entry.name} · ${t("market.quantity")}`} value={draft} onChange={(event) => {
               const next = Number(event.target.value);
               if (Number.isInteger(next) && next > 0 && next < 100000) setQuantities((current) => ({ ...current, [entry.id]: next }));
             }} />
-            <button type="button" onClick={() => setQuantities((current) => ({ ...current, [entry.id]: draft + 1 }))} aria-label={`Increase ${entry.name}`}>+</button>
-          </span>
-          <button type="button" className={styles.add} disabled={unchanged} onClick={() => saveQuantity(entry.id)}>{unchanged ? 'In the list' : saved ? 'Update' : 'Add to list'}</button>
+            <button type="button" disabled={draft >= 99999} onClick={() => setQuantities((current) => ({ ...current, [entry.id]: Math.min(99999, draft + 1) }))} aria-label={`Increase ${entry.name}`}>+</button>
+          </div>
+          <button type="button" className={styles.add} disabled={unchanged} onClick={() => saveQuantity(entry.id)}>{unchanged ? t("market.inRequirement") : saved ? t("market.updateRequirement") : t("market.addRequirement")}</button>
+          </div>
+          </div>
         </article>;
       })}
       </div>
-    </section>) : <div className={styles.empty}><h3>{selectedCategory === 'All' ? 'No records match this selection.' : `No reviewed records are available in ${groupLabel(selectedCategory)} yet.`}</h3><p>{selectedCategory === 'All' ? 'Clear the search or choose another operating category. If the item is absent, a hotel can still create a structured requirement.' : 'This is a category-specific view. You can return to all sourcing areas or create a controlled requirement for the exact item.'}</p><button type="button" onClick={() => { setActiveCategory('All'); setActiveSubcategory('All'); setQuery(''); }}>{selectedCategory === 'All' ? 'Show all records' : 'Show all sourcing areas'}</button></div>}
+    </section>) : <div className={styles.empty}><h3>{selectedCategory === 'All' ? t("market.noRecords") : t("market.noAreaRecords")}</h3><p>{t("market.intro")}</p><button type="button" onClick={() => { setActiveCategory('All'); setActiveSubcategory('All'); setQuery(''); }}>{selectedCategory === 'All' ? t("market.showAll") : t("market.showAreas")}</button></div>}
     <BuyingPath />
     </div>
   </section>;

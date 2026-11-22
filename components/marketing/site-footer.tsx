@@ -1,6 +1,9 @@
 "use client";
+
 import Link from "next/link";
 import { Brand } from '@/components/v2/brand';
+import { useLanguage } from "@/lib/i18n/language-context";
+import type { TranslationKey } from "@/lib/i18n/translations";
 import styles from "./site-footer.module.css";
 function Social({ kind }: { kind: "facebook" | "instagram" | "linkedin" }) {
   if (kind === "facebook") return <svg aria-hidden viewBox="0 0 24 24" className={styles.socialIcon} fill="currentColor"><path d="M13.6 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.8v8h3.3Z" /></svg>;
@@ -8,14 +11,15 @@ function Social({ kind }: { kind: "facebook" | "instagram" | "linkedin" }) {
   return <svg aria-hidden viewBox="0 0 24 24" className={styles.socialIcon} fill="currentColor"><path d="M6.4 8.3H3.2V21h3.2V8.3Zm.2-3.9C6.6 3.3 5.8 2.5 4.8 2.5S3 3.3 3 4.4s.8 1.9 1.8 1.9 1.8-.8 1.8-1.9ZM21 13.7c0-3.8-2-5.6-4.8-5.6-2.2 0-3.2 1.2-3.8 2.1V8.3H9.2V21h3.2v-6.3c0-1.7.3-3.3 2.4-3.3 2 0 2.1 1.9 2.1 3.4V21H20v-6.3Z" /></svg>;
 }
 export function SiteFooter() {
+  const { t } = useLanguage();
   return <footer className={`${styles.footer} hv-site-footer`}><div className={styles.inner}>
     <div className={styles.grid}>
-      <div className={styles.brandCol}><Brand /><p className={styles.brandText}>The operating network for hotel requirements, reviewed supply capacity, controlled decisions and accountable receiving evidence.</p><div className={styles.socialRow}><span className={styles.socialLabel}>Follow us</span><a href="https://facebook.com/hotelsvendors" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={styles.socialLink}><Social kind="facebook" /></a><a href="https://instagram.com/hotelsvendors" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={styles.socialLink}><Social kind="instagram" /></a><a href="https://linkedin.com/company/hotelsvendors" target="_blank" rel="noopener noreferrer" aria-label="HOTELSVENDORS on LinkedIn" className={styles.socialLink}><Social kind="linkedin" /></a></div></div>
-      <FooterColumn title="Platform" links={[["/platform","How it works"],["/marketplace","Catalogue"],["/solutions","Market insights"],["/eta-connect","E-invoicing"],["/login","Sign in"]]} />
-      <FooterColumn title="Partners" links={[["/solutions/suppliers","Vendors"],["/solutions/carriers","Logistics"],["/solutions/funders","Finance"],["/contact","Partner enquiries"]]} />
-      <FooterColumn title="Company" links={[["/about","About"],["/investors","Investors"],["/support","Support"],["/contact","Contact"]]} />
-      <FooterColumn title="Legal" links={[["/privacy","Privacy policy"],["/terms","Terms of use"]]} />
-    </div><div className={styles.bottom}>&copy; {new Date().getFullYear()} Restaurants for E-Marketing. All rights reserved.</div>
+      <div className={styles.brandCol}><Brand /><p className={styles.brandText}>{t("footer.brand")}</p><div className={styles.socialRow}><span className={styles.socialLabel}>{t("footer.follow")}</span><a href="https://facebook.com/hotelsvendors" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={styles.socialLink}><Social kind="facebook" /></a><a href="https://instagram.com/hotelsvendors" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={styles.socialLink}><Social kind="instagram" /></a><a href="https://linkedin.com/company/hotelsvendors" target="_blank" rel="noopener noreferrer" aria-label="HOTELSVENDORS on LinkedIn" className={styles.socialLink}><Social kind="linkedin" /></a></div></div>
+      <FooterColumn title={t("footer.platform")} links={[["/platform",t("footer.howItWorks")],["/marketplace",t("nav.catalogue")],["/solutions",t("footer.marketInsights")],["/eta-connect",t("footer.eInvoicing")],["/login",t("nav.signIn")]]} />
+      <FooterColumn title={t("footer.partners")} links={[["/solutions/suppliers",t("footer.vendors")],["/solutions/carriers",t("footer.logistics")],["/solutions/funders",t("footer.finance")],["/contact",t("footer.partnerEnquiries")]]} />
+      <FooterColumn title={t("footer.company")} links={[["/about",t("nav.about")],["/investors",t("nav.investors")],["/support",t("nav.support")],["/contact",t("nav.contact")]]} />
+      <FooterColumn title={t("footer.legal")} links={[["/privacy",t("footer.privacy")],["/terms",t("footer.terms")]]} />
+    </div><div className={styles.bottom}>&copy; {new Date().getFullYear()} {t("footer.rights")}</div>
   </div></footer>;
 }
 

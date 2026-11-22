@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ThemeProvider } from "@/components/theme/theme-provider";
 import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SupplierOnboardingBot } from "@/components/ai-assistant/supplier-onboarding-chatbot";
@@ -128,16 +127,16 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <ThemeProvider>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <SiteNav />
-      <main id="main-content">{children}</main>
+      <main id="main-content" className="hv-marketing-shell">{children}</main>
       <SiteFooter />
       <SupplierOnboardingBot />
-    </ThemeProvider>
+    </>
   );
 }
 

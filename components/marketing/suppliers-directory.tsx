@@ -55,17 +55,17 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const CATEGORY_COLORS: Record<string, string> = {
-  chemicals: "var(--accent-base)",
-  food_ingredients: "#1a5d1a",
-  poultry: "#b8860b",
-  meat: "var(--accent-base)",
-  seafood: "#1e6091",
-  dairy: "#4a7c59",
-  beverages: "#8B4513",
-  linens: "#6b4c7a",
-  furniture: "#5d4e37",
-  electronics: "#2c3e50",
-  logistics: "#7f8c8d",
+  chemicals: "var(--hv-button-bg)",
+  food_ingredients: "var(--status-verified)",
+  poultry: "var(--hv-text-secondary)",
+  meat: "var(--hv-button-bg)",
+  seafood: "var(--hv-button-bg)",
+  dairy: "var(--status-verified)",
+  beverages: "var(--hv-text-secondary)",
+  linens: "var(--hv-text-secondary)",
+  furniture: "var(--hv-text-secondary)",
+  electronics: "var(--hv-button-bg)",
+  logistics: "var(--hv-text-secondary)",
 };
 
 export function SuppliersDirectory() {
@@ -103,7 +103,7 @@ export function SuppliersDirectory() {
         <h1 className="text-[28px] md:text-[32px] font-bold text-white tracking-[-0.02em]">
           Egyptian Industrial Suppliers
         </h1>
-        <p className="mt-2 text-[14px] text-gray-400 max-w-xl">
+        <p className="mt-2 text-[14px] text-[var(--hv-text-secondary)] max-w-xl">
           {SUPPLIERS.length}+ verified suppliers from industrial clusters across
           Egypt. 6th of October, 10th of Ramadan, Damietta, Port Said, and
           Alexandria.
@@ -138,13 +138,13 @@ export function SuppliersDirectory() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="p-4 rounded-xl bg-[#111] border border-white/10"
+            className="p-4 rounded-xl bg-[var(--hv-text-secondary)] border border-white/10"
           >
-            <stat.icon className="w-4 h-4 text-gray-600 mb-2" />
+            <stat.icon className="w-4 h-4 text-[var(--hv-text-secondary)] mb-2" />
             <p className="text-[22px] font-bold text-white tracking-tight">
               {stat.value}
             </p>
-            <p className="text-[11px] font-medium text-gray-500 uppercase tracking-wider">
+            <p className="text-[11px] font-medium text-[var(--hv-text-secondary)] uppercase tracking-wider">
               {stat.label}
             </p>
           </div>
@@ -153,13 +153,13 @@ export function SuppliersDirectory() {
 
       {/* Search */}
       <div className="relative mb-6">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--hv-text-secondary)]" />
         <input
           type="text"
           placeholder="Search suppliers by name, city, or industrial zone..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-11 pr-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder:text-gray-600 outline-none focus:border-accent-base/40 transition-all"
+          className="w-full pl-11 pr-4 py-3 rounded-xl border border-white/10 bg-white/5 text-sm text-white placeholder:text-[var(--hv-text-secondary)] outline-none focus:border-accent-base/40 transition-all"
         />
       </div>
 
@@ -172,7 +172,7 @@ export function SuppliersDirectory() {
             className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
               activeCategory === cat
                 ? "bg-accent-base text-white"
-                : "bg-[#111] text-gray-400 border border-white/10 hover:text-white hover:border-white/15"
+                : "bg-[var(--hv-text-secondary)] text-[var(--hv-text-secondary)] border border-white/10 hover:text-white hover:border-white/15"
             }`}
           >
             {cat === "all" ? "All Categories" : CATEGORY_LABELS[cat] || cat}
@@ -188,7 +188,7 @@ export function SuppliersDirectory() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: i * 0.02 }}
-            className="group p-5 rounded-xl bg-[#111] border border-white/10 hover:border-white/15 transition-all duration-300"
+            className="group p-5 rounded-xl bg-[var(--hv-text-secondary)] border border-white/10 hover:border-white/15 transition-all duration-300"
           >
             <div className="flex items-start justify-between mb-3">
               <div
@@ -215,28 +215,28 @@ export function SuppliersDirectory() {
               {supplier.name}
             </h3>
 
-            <p className="text-[11px] font-medium text-gray-500 mb-3">
+            <p className="text-[11px] font-medium text-[var(--hv-text-secondary)] mb-3">
               {CATEGORY_LABELS[supplier.category] || supplier.category}
             </p>
 
-            <div className="space-y-1.5 text-[12px] text-gray-400">
+            <div className="space-y-1.5 text-[12px] text-[var(--hv-text-secondary)]">
               <div className="flex items-center gap-1.5">
-                <MapPin className="w-3 h-3 text-gray-600" />
+                <MapPin className="w-3 h-3 text-[var(--hv-text-secondary)]" />
                 {supplier.city}, {supplier.governorate}
               </div>
               <div className="flex items-center gap-1.5">
-                <Factory className="w-3 h-3 text-gray-600" />
+                <Factory className="w-3 h-3 text-[var(--hv-text-secondary)]" />
                 {supplier.industrial_zone}
               </div>
               <div className="flex items-center gap-1.5">
-                <TrendingUp className="w-3 h-3 text-gray-600" />
+                <TrendingUp className="w-3 h-3 text-[var(--hv-text-secondary)]" />
                 EGP {(supplier.monthly_capacity_egp / 1000000).toFixed(1)}M/mo
                 capacity
               </div>
             </div>
 
             <div className="mt-3 pt-3 border-t border-white/[0.06]">
-              <span className="text-[10px] font-mono text-gray-600">
+              <span className="text-[10px] font-mono text-[var(--hv-text-secondary)]">
                 Tax ID: {supplier.tax_id}
               </span>
             </div>
@@ -246,8 +246,8 @@ export function SuppliersDirectory() {
 
       {filtered.length === 0 && (
         <div className="text-center py-16">
-          <Filter className="w-10 h-10 text-gray-700 mx-auto mb-3" />
-          <p className="text-sm text-gray-500">No suppliers match your search</p>
+          <Filter className="w-10 h-10 text-[var(--hv-text-primary)] mx-auto mb-3" />
+          <p className="text-sm text-[var(--hv-text-secondary)]">No suppliers match your search</p>
         </div>
       )}
     </div>

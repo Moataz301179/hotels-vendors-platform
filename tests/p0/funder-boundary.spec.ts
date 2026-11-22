@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {CashFlowAgent} from '@/lib/agents/cash-flow';
 import {checkCreditLimit,releaseCredit,reserveCredit} from '@/lib/credit-gate';
@@ -17,4 +18,16 @@ describe('external-only funder primitives',()=>{
  it('rejects missing category scope, expiry and revocation',()=>{expect(()=>authorizeFunderRead(grant,{...read,scope:'ledger:read'})).toThrow();expect(()=>authorizeFunderRead(grant,{...read,now:new Date('2026-10-06')})).toThrow();expect(()=>authorizeFunderRead({...grant,revokedAt:new Date()},read)).toThrow()});
  it('binds snapshot integrity to tenant, grant and event contents',()=>{const snapshot={tenantId:'own',grantId:'grant',schemaVersion:1,cutoff:'2026-10-05',events:[{status:'RECEIVED',id:'o'}]};const hash=hashSnapshot(snapshot);expect(hashSnapshot({...snapshot,events:[{id:'o',status:'RECEIVED'}]})).toBe(hash);expect(hashSnapshot({...snapshot,tenantId:'foreign'})).not.toBe(hash);expect(hashSnapshot({...snapshot,grantId:'other'})).not.toBe(hash);expect(hashSnapshot({...snapshot,events:[]})).not.toBe(hash)});
  it('does not register mock or unavailable funders as connected',()=>{const registry=new FunderRegistry();expect(registry.connected()).toEqual([]);expect(()=>registry.get('unknown')).toThrow('FUNDER_UNAVAILABLE')});
+ it('resolves funder identity only through the single server-side handoff boundary',()=>{
+  const route=readFileSync('app/api/v2/funding/readiness/route.ts','utf8');
+  const wizard=readFileSync('lib/funding/readiness-wizard.ts','utf8');
+  expect(route).toContain('from "@/lib/funding/funder-handoff"');
+  expect(route).toContain('buildHandoff(');
+  expect(route).not.toMatch(/etaToken|fetch\(/i);
+  // The wizard's lowercase "chv000" entry is an intentional banned-phrase
+  // guard, not a credential literal; only the uppercase credential is barred.
+  expect(wizard).not.toMatch(/etaToken/i);
+  expect(wizard).not.toMatch(/CHV000/);
+  expect(wizard).not.toMatch(/oliv\.finance/i);
+ });
 });

@@ -92,10 +92,10 @@ export function AISupportChat() {
   }
 
   return (
-    <div className="border border-slate-200 rounded-xl overflow-hidden bg-white flex flex-col h-[460px]">
+    <div className="border border-[var(--hv-border)] rounded-xl overflow-hidden bg-white flex flex-col h-[460px]">
       {/* Header */}
-      <div className="flex items-center gap-2.5 px-4 py-3 bg-[#314B43]">
-        <div className="w-8 h-8 rounded-full bg-[#ABA294] flex items-center justify-center">
+      <div className="flex items-center gap-2.5 px-4 py-3 bg-[var(--status-verified)]">
+        <div className="w-8 h-8 rounded-full bg-[var(--hv-text-secondary)] flex items-center justify-center">
           <Bot size={16} className="text-white" />
         </div>
         <div className="flex-1">
@@ -106,13 +106,13 @@ export function AISupportChat() {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-slate-50">
+      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[var(--hv-surface)]">
         {messages.map((m, i) =>
           m.content ? (
             <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[13px] leading-relaxed ${
-                  m.role === "user" ? "bg-[#314B43] text-white" : "bg-white border border-slate-200 text-[#111827]"
+                  m.role === "user" ? "bg-[var(--status-verified)] text-white" : "bg-white border border-[var(--hv-border)] text-[var(--hv-button-bg)]"
                 }`}
               >
                 {m.content}
@@ -121,7 +121,7 @@ export function AISupportChat() {
           ) : null
         )}
         {loading && (
-          <div className="flex items-center gap-2 text-[12px] text-[#646367]">
+          <div className="flex items-center gap-2 text-[12px] text-[var(--hv-text-secondary)]">
             <Loader2 size={13} className="animate-spin" /> Thinking…
           </div>
         )}
@@ -129,7 +129,7 @@ export function AISupportChat() {
       </div>
 
       {/* Input */}
-      <div className="px-3 py-3 border-t border-slate-200 bg-white">
+      <div className="px-3 py-3 border-t border-[var(--hv-border)] bg-white">
         {error && <p className="text-[11px] text-red-600 mb-2">{error}</p>}
         <div className="flex items-center gap-2">
           <input
@@ -139,12 +139,12 @@ export function AISupportChat() {
             onKeyDown={(e) => e.key === "Enter" && send()}
             placeholder="How can we help?"
             disabled={loading}
-            className="flex-1 border border-slate-200 rounded-lg px-3 py-2 text-[13px] bg-white text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#314B43]"
+            className="flex-1 border border-[var(--hv-border)] rounded-lg px-3 py-2 text-[13px] bg-white text-[var(--hv-button-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--status-verified)]"
           />
           <button
             onClick={send}
             disabled={loading || !input.trim()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#314B43] text-white text-[13px] font-semibold rounded-lg hover:bg-[#3a544a] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[var(--status-verified)] text-white text-[13px] font-semibold rounded-lg hover:bg-[var(--status-verified)] disabled:opacity-40"
           >
             <Send size={14} />
             <span className="hidden sm:inline">Send</span>

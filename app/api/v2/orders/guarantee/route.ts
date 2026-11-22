@@ -40,7 +40,7 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
-  const targetTenant = await managedHotelTenant(actor.tenantId, body.tenantId);
+  const targetTenant = await managedHotelTenant({ userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole }, body.tenantId);
   if (!targetTenant) return NextResponse.json({ error: "HOTEL_TENANT_NOT_FOUND" }, { status: 404 });
   const order = await prisma.order.findFirst({ where: { id: body.orderId, tenantId: targetTenant.id, deletedAt: null }, select: { id: true, paymentGuaranteed: true, status: true } });
   if (!order) return NextResponse.json({ error: "ORDER_NOT_FOUND" }, { status: 404 });

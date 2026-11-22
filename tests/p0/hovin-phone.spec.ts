@@ -143,3 +143,18 @@ describe("receipt photo EXIF policy", () => {
     expect(source).toContain('session.plan.workspace !== "carrier-code"');
   });
 });
+
+describe("delivery code tenant isolation", () => {
+  it("scopes both delivery-code lookups to the assignment's hotel and carrier tenants", () => {
+    const source = readFileSync(new URL("../../lib/mobile/phone-work.ts", import.meta.url), "utf8");
+    const start = source.indexOf("export async function ensureDeliveryCode");
+    const end = source.indexOf("export async function confirmDeliveryCode", start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const body = source.slice(start, end);
+    expect(body.match(/deliveryConfirmationCode\.findFirst\(/g)).toHaveLength(2);
+    const scopedWhere = /where:\s*\{\s*orderId,\s*hotelTenantId: assignment\.hotelTenantId,\s*carrierTenantId: assignment\.carrierTenantId,\s*deletedAt: null,\s*\}/g;
+    expect(body.match(scopedWhere)).toHaveLength(2);
+    expect(body).not.toContain("where: { orderId, deletedAt: null }");
+  });
+});

@@ -28,7 +28,7 @@ export function MetricTile({
         )}
       </div>
       <p className="text-2xl font-bold text-white">{value}</p>
-      <p className="text-[11px] text-[var(--foreground-muted)] mt-1 uppercase tracking-wider">{label}</p>
+      <p className="text-[11px] text-[var(--hv-text-secondary)] mt-1 uppercase tracking-wider">{label}</p>
     </div>
   );
 }

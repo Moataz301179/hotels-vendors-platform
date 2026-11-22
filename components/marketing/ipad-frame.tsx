@@ -14,19 +14,19 @@ export function IPadFrame({ children, accentColor }: IPadFrameProps) {
       <div
         className="relative rounded-[28px] p-[10px]"
         style={{
-          background: "linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%)",
-          boxShadow: `0 0 0 1px rgba(255,255,255,0.06), 0 20px 60px rgba(0,0,0,0.6), 0 0 80px ${accentColor}08`,
+          background: "linear-gradient(145deg, var(--hv-surface) 0%, var(--hv-surface) 100%)",
+          boxShadow: "none",
         }}
       >
         {/* iPad camera notch */}
-        <div className="absolute top-[18px] left-1/2 -translate-x-1/2 w-[8px] h-[8px] rounded-full z-10" style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.04)" }} />
+        <div className="absolute top-[18px] left-1/2 -translate-x-1/2 w-[8px] h-[8px] rounded-full z-10" style={{ backgroundColor: "var(--hv-canvas)", border: "1px solid var(--hv-border)" }} />
         {/* iPad screen bezel */}
         <div
           className="rounded-[18px] overflow-hidden relative"
-          style={{ border: "1px solid rgba(255,255,255,0.04)" }}
+          style={{ border: "1px solid var(--hv-border)" }}
         >
           {/* Screen content */}
-          <div className="bg-[#000000]">
+          <div className="bg-[var(--hv-text-secondary)]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={accentColor}
@@ -41,7 +41,7 @@ export function IPadFrame({ children, accentColor }: IPadFrameProps) {
           </div>
         </div>
         {/* iPad home indicator */}
-        <div className="absolute bottom-[6px] left-1/2 -translate-x-1/2 w-[60px] h-[3px] rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
+        <div className="absolute bottom-[6px] left-1/2 -translate-x-1/2 w-[60px] h-[3px] rounded-full" style={{ backgroundColor: "var(--hv-canvas)" }} />
       </div>
       {/* Reflection / glow underneath */}
       <div

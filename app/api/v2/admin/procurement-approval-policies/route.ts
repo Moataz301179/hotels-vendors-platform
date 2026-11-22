@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   if (user.platformRole !== 'ADMIN') return NextResponse.json({ error: 'ADMIN_ROLE_REQUIRED' }, { status: 403 });
   const tenantId = new URL(request.url).searchParams.get('tenantId');
   if (!tenantId) return NextResponse.json({ policies: [] });
-  const targetTenant = await managedHotelTenant(user.tenantId, tenantId);
+  const targetTenant = await managedHotelTenant({ userId: user.id, tenantId: user.tenantId, platformRole: user.platformRole }, tenantId);
   if (!targetTenant) return NextResponse.json({ error: 'HOTEL_TENANT_NOT_FOUND' }, { status: 404 });
   const policies = await prisma.procurementApprovalPolicy.findMany({
     where: { tenantId: targetTenant.id, deletedAt: null },
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   if (!body || typeof body.tenantId !== 'string' || typeof body.primaryApproverId !== 'string' || (body.secondaryApproverId !== undefined && body.secondaryApproverId !== null && typeof body.secondaryApproverId !== 'string')) {
     return NextResponse.json({ error: 'HOTEL_TENANT_AND_PRIMARY_APPROVER_REQUIRED' }, { status: 400 });
   }
-  const targetTenant = await managedHotelTenant(user.tenantId, body.tenantId);
+  const targetTenant = await managedHotelTenant({ userId: user.id, tenantId: user.tenantId, platformRole: user.platformRole }, body.tenantId);
   if (!targetTenant) return NextResponse.json({ error: 'HOTEL_TENANT_NOT_FOUND' }, { status: 404 });
   const minAmount = body.minAmount === undefined || body.minAmount === null ? null : Number(body.minAmount);
   const maxAmount = body.maxAmount === undefined || body.maxAmount === null ? null : Number(body.maxAmount);

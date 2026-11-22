@@ -8,7 +8,7 @@ afterEach(() => {
 });
 
 describe("mobile assistant contract", () => {
-  it("sends only a user question and owned conversation ID with the Clerk token", async () => {
+  it("sends the user question, owned conversation ID, and workspace mode with the Clerk token", async () => {
     process.env.EXPO_PUBLIC_HOVIN_API_ORIGIN = "https://staging.example.com";
     const fetchReply = vi.fn().mockResolvedValue(new Response(JSON.stringify({ text: "Two orders were observed.", conversationId: "conversation-1", toolsUsed: ["spend_snapshot"], evidence: [] }), { headers: { "content-type": "application/json" } }));
     vi.stubGlobal("fetch", fetchReply);
@@ -17,7 +17,7 @@ describe("mobile assistant contract", () => {
     expect(answer.conversationId).toBe("conversation-1");
     const [url, init] = fetchReply.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://staging.example.com/api/v2/assistant");
-    expect(JSON.parse(String(init.body))).toEqual({ question: "What orders can you verify?", conversationId: "conversation-1" });
+    expect(JSON.parse(String(init.body))).toEqual({ question: "What orders can you verify?", conversationId: "conversation-1", mode: "workspace" });
     expect(new Headers(init.headers).get("Authorization")).toBe("Bearer clerk-token");
   });
 

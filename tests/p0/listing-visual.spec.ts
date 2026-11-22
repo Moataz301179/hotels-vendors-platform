@@ -1,29 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { edibleRank, listingArabicName, listingImage, orderedOperatingGroups } from "@/lib/directory/listing-visual";
+import { edibleRank, firstDirectoryImage, listingArabicName, orderedOperatingGroups } from "@/lib/directory/listing-visual";
+import { specificationImage } from "@/lib/directory/specification-images";
 
 describe("listing visuals", () => {
-  it("maps products to local catalog photographs instead of repeated scenic covers", () => {
-    expect(listingImage("Long-grain white rice", "FOOD_BEVERAGE")).toBe("/catalog/rice.jpg");
-    expect(listingImage("Frozen chicken breast", "FOOD_BEVERAGE")).toBe("/catalog/chicken.jpg");
-    expect(listingImage("Orange juice", "FOOD_BEVERAGE")).toBe("/catalog/juice.jpg");
-    expect(listingImage("Still mineral water, 330 ml", "FOOD_BEVERAGE")).toBe("/catalog/water.jpg");
-    expect(listingImage("Stainless steel gastronorm food pan", "FOOD_BEVERAGE")).toBe("/catalog/gastronorm-pan.jpg");
-    expect(listingImage("Hot-water boiler inspection", "SERVICES")).toBe("/catalog/facility-service.jpg");
-    expect(listingImage("Lobby armchair", "FFE")).toBe("/catalog/lobby-armchair.jpg");
-    expect(listingImage("White bath towel, 100 × 150 cm", "LINEN_TEXTILES")).toBe("/catalog/bath-towel.jpg");
-    expect(listingImage("Guest shampoo, single use", "GUEST_SUPPLIES")).toBe("/catalog/guest-amenities.jpg");
-    expect(listingImage("Guest-room television", "ICT_AV")).toBe("/catalog/guest-tv.jpg");
-    expect(listingImage("Portable fire extinguisher", "SAFETY_SECURITY")).toBe("/catalog/fire-extinguisher.jpg");
-    expect(listingImage("Long-grain white rice", "FOOD_BEVERAGE")).not.toMatch(/^https?:/);
-    expect(listingImage("White bath towel, 100 × 150 cm", "LINEN_TEXTILES")).not.toMatch(/category-/);
+  it("uses only an explicitly stored directory image and never infers one from a product name", () => {
+    expect(firstDirectoryImage(["/catalog/rice.jpg"])).toBe("/catalog/rice.jpg");
+    expect(firstDirectoryImage({ images: ["/catalog/bath-towel.jpg"] })).toBe("/catalog/bath-towel.jpg");
+    expect(firstDirectoryImage({ image: "https://example.test/photo.jpg" })).toBe("https://example.test/photo.jpg");
+    expect(firstDirectoryImage(null, { photo: "/catalog/guest-amenities.jpg" })).toBe("/catalog/guest-amenities.jpg");
+    expect(firstDirectoryImage([])).toBeNull();
+    expect(firstDirectoryImage({ name: "Long-grain white rice", category: "FOOD_BEVERAGE" })).toBeNull();
+    expect(firstDirectoryImage({ image: "//evil.test/photo" })).toBeNull();
+    expect(firstDirectoryImage({ image: "javascript:alert(1)" })).toBeNull();
   });
 
-  it("does not map housekeeping glass cleaner or network switches to unrelated product photos", () => {
-    expect(listingImage("Glass and mirror cleaner", "HOUSEKEEPING")).toBe("/catalog/cleaning-supplies.jpg");
-    expect(listingImage("Glass and mirror cleaner", "HOUSEKEEPING")).not.toBe("/catalog/water-tumbler.jpg");
-    expect(listingImage("Network access switch", "ICT_AV")).toBe("/catalog/network-equipment.jpg");
-    expect(listingImage("Network access switch", "ICT_AV")).not.toBe("/catalog/electrical-fixture.jpg");
-    expect(listingImage("Wall light switch", "ENGINEERING_MRO")).toBe("/catalog/electrical-fixture.jpg");
+  it("maps reviewed specification names to local catalog photographs without category-cover inference", () => {
+    expect(specificationImage("Long-grain white rice")).toBe("/catalog/rice.jpg");
+    expect(specificationImage("Frozen chicken breast")).toBe("/catalog/chicken.jpg");
+    expect(specificationImage("Orange juice")).toBe("/catalog/juice.jpg");
+    expect(specificationImage("Still mineral water, 330 ml")).toBe("/catalog/water.jpg");
+    expect(specificationImage("Stainless steel gastronorm food pan")).toBe("/catalog/gastronorm-pan.jpg");
+    expect(specificationImage("Lobby armchair")).toBe("/catalog/lobby-armchair.jpg");
+    expect(specificationImage("White bath towel, 70 × 140 cm")).toBe("/catalog/bath-towel.jpg");
+    expect(specificationImage("Guest-room television")).toBe("/catalog/guest-tv.jpg");
+    expect(specificationImage("Portable fire extinguisher")).toBe("/catalog/fire-extinguisher.jpg");
+    expect(specificationImage("Long-grain white rice")).not.toMatch(/^https?:/);
+    // Unknown or unrelated items must not receive a guessed photo.
+    expect(specificationImage("Glass and mirror cleaner")).toBeNull();
+    expect(specificationImage("Network access switch")).toBeNull();
+    expect(specificationImage("Guest shampoo, single use")).toBeNull();
   });
 
   it("puts food and beverage first and shows its Arabic name", () => {

@@ -1,54 +1,54 @@
 const BADGE_STYLES: Record<string, { bg: string; text: string; label: string }> = {
   // Procurement states
-  draft: { bg: "rgba(var(--foreground-tertiary-rgb),0.15)", text: "var(--foreground-tertiary)", label: "Draft" },
-  pending_approval: { bg: "var(--warning-bg)", text: "var(--warning)", label: "Pending Approval" },
-  approved: { bg: "rgba(var(--accent-base-rgb),0.12)", text: "var(--accent-base)", label: "Approved" },
-  ordered: { bg: "var(--info-bg)", text: "var(--info)", label: "Ordered" },
-  shipped: { bg: "var(--info-bg)", text: "var(--info)", label: "Shipped" },
-  delivered: { bg: "rgba(var(--accent-base-rgb),0.15)", text: "var(--accent-base)", label: "Delivered" },
-  invoiced: { bg: "var(--purple-base)/10", text: "var(--purple-base)", label: "Invoiced" },
-  paid: { bg: "rgba(var(--accent-base-rgb),0.15)", text: "var(--accent-base)", label: "Paid" },
-  disputed: { bg: "var(--error-bg)", text: "var(--error)", label: "Disputed" },
-  cancelled: { bg: "rgba(var(--foreground-tertiary-rgb),0.15)", text: "var(--foreground-tertiary)", label: "Cancelled" },
+  draft: { bg: "var(--hv-text-secondary)", text: "var(--hv-text-secondary)", label: "Draft" },
+  pending_approval: { bg: "var(--hv-surface)", text: "var(--hv-text-secondary)", label: "Pending Approval" },
+  approved: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Approved" },
+  ordered: { bg: "var(--hv-surface)", text: "var(--hv-button-bg)", label: "Ordered" },
+  shipped: { bg: "var(--hv-surface)", text: "var(--hv-button-bg)", label: "Shipped" },
+  delivered: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Delivered" },
+  invoiced: { bg: "var(--hv-button-bg)/10", text: "var(--hv-button-bg)", label: "Invoiced" },
+  paid: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Paid" },
+  disputed: { bg: "var(--hv-surface)", text: "var(--hv-text-primary)", label: "Disputed" },
+  cancelled: { bg: "var(--hv-text-secondary)", text: "var(--hv-text-secondary)", label: "Cancelled" },
   // Invoice qualification
-  pending_documents: { bg: "var(--warning-bg)", text: "var(--warning)", label: "Pending Documents" },
-  qualified: { bg: "rgba(var(--accent-base-rgb),0.15)", text: "var(--accent-base)", label: "Qualified" },
-  rejected: { bg: "var(--error-bg)", text: "var(--error)", label: "Rejected" },
-  expired: { bg: "rgba(var(--foreground-tertiary-rgb),0.15)", text: "var(--foreground-tertiary)", label: "Expired" },
+  pending_documents: { bg: "var(--hv-surface)", text: "var(--hv-text-secondary)", label: "Pending Documents" },
+  qualified: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Qualified" },
+  rejected: { bg: "var(--hv-surface)", text: "var(--hv-text-primary)", label: "Rejected" },
+  expired: { bg: "var(--hv-text-secondary)", text: "var(--hv-text-secondary)", label: "Expired" },
   // Fraud gate
   // (pending already mapped above)
-  cleared: { bg: "rgba(var(--accent-base-rgb),0.15)", text: "var(--accent-base)", label: "Cleared" },
-  flagged: { bg: "rgba(var(--orange-base-rgb),0.15)", text: "var(--orange-base)", label: "Flagged" },
-  blocked: { bg: "var(--error-bg)", text: "var(--error)", label: "Blocked" },
+  cleared: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Cleared" },
+  flagged: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Flagged" },
+  blocked: { bg: "var(--hv-surface)", text: "var(--hv-text-primary)", label: "Blocked" },
   // ETA
-  submitted: { bg: "rgba(var(--accent-base-rgb),0.15)", text: "var(--accent-base)", label: "Submitted" },
-  failed: { bg: "var(--error-bg)", text: "var(--error)", label: "Failed" },
+  submitted: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Submitted" },
+  failed: { bg: "var(--hv-surface)", text: "var(--hv-text-primary)", label: "Failed" },
   // Factoring match
-  not_submitted: { bg: "rgba(var(--foreground-tertiary-rgb),0.15)", text: "var(--foreground-tertiary)", label: "Not Submitted" },
-  matched: { bg: "var(--info-bg)", text: "var(--info)", label: "Matched" },
-  funded: { bg: "rgba(var(--accent-base-rgb),0.15)", text: "var(--accent-base)", label: "Funded" },
+  not_submitted: { bg: "var(--hv-text-secondary)", text: "var(--hv-text-secondary)", label: "Not Submitted" },
+  matched: { bg: "var(--hv-surface)", text: "var(--hv-button-bg)", label: "Matched" },
+  funded: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Funded" },
   // Subscription
-  trial: { bg: "var(--warning-bg)", text: "var(--warning)", label: "Trial" },
-  active: { bg: "rgba(var(--accent-base-rgb),0.12)", text: "var(--accent-base)", label: "Active" },
-  past_due: { bg: "rgba(var(--orange-base-rgb),0.15)", text: "var(--orange-base)", label: "Past Due" },
+  trial: { bg: "var(--hv-surface)", text: "var(--hv-text-secondary)", label: "Trial" },
+  active: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Active" },
+  past_due: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Past Due" },
   // Alerts
-  open: { bg: "var(--error-bg)", text: "var(--error)", label: "Open" },
-  acknowledged: { bg: "var(--warning-bg)", text: "var(--warning)", label: "Acknowledged" },
-  resolved: { bg: "rgba(var(--accent-base-rgb),0.15)", text: "var(--accent-base)", label: "Resolved" },
+  open: { bg: "var(--hv-surface)", text: "var(--hv-text-primary)", label: "Open" },
+  acknowledged: { bg: "var(--hv-surface)", text: "var(--hv-text-secondary)", label: "Acknowledged" },
+  resolved: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Resolved" },
   // Risk bands
-  low: { bg: "rgba(var(--accent-base-rgb),0.12)", text: "var(--accent-base)", label: "Low Risk" },
-  medium: { bg: "var(--warning-bg)", text: "var(--warning)", label: "Medium Risk" },
-  high: { bg: "rgba(var(--orange-base-rgb),0.15)", text: "var(--orange-base)", label: "High Risk" },
-  critical: { bg: "var(--error-bg)", text: "var(--error)", label: "Critical Risk" },
+  low: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Low Risk" },
+  medium: { bg: "var(--hv-surface)", text: "var(--hv-text-secondary)", label: "Medium Risk" },
+  high: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "High Risk" },
+  critical: { bg: "var(--hv-surface)", text: "var(--hv-text-primary)", label: "Critical Risk" },
   // Compliance
-  pass: { bg: "rgba(var(--accent-base-rgb),0.15)", text: "var(--accent-base)", label: "Pass" },
-  fail: { bg: "var(--error-bg)", text: "var(--error)", label: "Fail" },
-  not_applicable: { bg: "rgba(var(--foreground-tertiary-rgb),0.15)", text: "var(--foreground-tertiary)", label: "N/A" },
+  pass: { bg: "var(--hv-text-secondary)", text: "var(--hv-button-bg)", label: "Pass" },
+  fail: { bg: "var(--hv-surface)", text: "var(--hv-text-primary)", label: "Fail" },
+  not_applicable: { bg: "var(--hv-text-secondary)", text: "var(--hv-text-secondary)", label: "N/A" },
   // Bidding
-  bidding_open: { bg: "var(--info-bg)", text: "var(--info)", label: "Bidding Open" },
+  bidding_open: { bg: "var(--hv-surface)", text: "var(--hv-button-bg)", label: "Bidding Open" },
 };
 
-const DEFAULT_BADGE = { bg: "rgba(var(--foreground-tertiary-rgb),0.15)", text: "var(--foreground-tertiary)", label: "Unknown" };
+const DEFAULT_BADGE = { bg: "var(--hv-text-secondary)", text: "var(--hv-text-secondary)", label: "Unknown" };
 
 export function StatusBadge({ status, className = "" }: { status: string; className?: string }) {
   const style = BADGE_STYLES[status] || { ...DEFAULT_BADGE, label: status };

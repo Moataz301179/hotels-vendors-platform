@@ -227,7 +227,7 @@ export function HeroFilmBackground() {
 
       {/* legibility scrim — heavier at the top and bottom for type */}
       <div className="absolute inset-0 bg-gradient-to-b from-ink-950/85 via-ink-950/55 to-ink-950/92" />
-      <div className="absolute inset-0 via-transparent bg-[radial-gradient(120%_80%_at_80%_0%,rgba(200,163,91,0.18),transparent_60%)]" />
+      <div className="absolute inset-0 via-transparent bg-[radial-gradient(120%_80%_at_80%_0%,var(--hv-text-secondary),transparent_60%)]" />
       <div className="grid-ink absolute inset-0 opacity-[0.35]" />
     </div>
   );

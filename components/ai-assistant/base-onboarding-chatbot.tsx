@@ -130,15 +130,15 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
             <div
               className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
               style={{
-                backgroundColor: "var(--chrome, #141516)",
-                border: "2px solid #5B92FE",
-                boxShadow: "0 0 24px rgba(91,146,254,0.28)",
+                backgroundColor: "var(--hv-surface)",
+                border: "2px solid var(--hv-button-bg)",
+                boxShadow: "none",
               }}
             >
-              <Icon size={24} color="#e3eef7" strokeWidth={2} />
+              <Icon size={24} color="var(--hv-text-primary)" strokeWidth={2} />
             </div>
-            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#5B92FE] border-2 border-[#141516] animate-pulse" />
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg bg-[#141516] border border-white/10 text-[11px] text-white/80 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--hv-button-bg)] border-2 border-[var(--hv-text-secondary)] animate-pulse" />
+            <div className="absolute -top-12 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg border text-[11px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" style={{ background: "var(--hv-surface)", borderColor: "var(--hv-border)", color: "var(--hv-text-primary)" }}>
               {config.tooltip}
             </div>
           </div>
@@ -149,29 +149,29 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
         <div
           className="fixed bottom-6 right-6 z-50 w-[400px] max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-4rem)] rounded-2xl flex flex-col overflow-hidden transition-all duration-300"
           style={{
-            backgroundColor: "#141516",
-            border: "1px solid rgba(255,255,255,0.08)",
-            boxShadow: "0 25px 60px rgba(0,0,0,0.5)",
+            backgroundColor: "var(--hv-surface)",
+            border: "1px solid var(--hv-border)",
+            boxShadow: "none",
             fontFamily: "var(--font-body), 'Plus Jakarta Sans', sans-serif",
           }}
         >
           <div
             className="flex items-center justify-between px-4 py-3 shrink-0"
             style={{
-              borderBottom: "1px solid rgba(255,255,255,0.06)",
-              backgroundColor: "rgba(255,255,255,0.02)",
+              borderBottom: "1px solid var(--hv-text-primary)",
+              backgroundColor: "var(--hv-canvas)",
             }}
           >
             <div className="flex items-center gap-2.5">
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center"
-                style={{ backgroundColor: "rgba(47,111,176,0.18)" }}
+                style={{ backgroundColor: "var(--hv-button-bg)" }}
               >
-                <Icon size={16} color="#FFFFFF" strokeWidth={2.2} />
+                <Icon size={16} color="var(--hv-button-text)" strokeWidth={2.2} />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">{config.title}</p>
-                <p className="text-[10px] text-[#e3eef7]/70 flex items-center gap-1">
+                <p className="text-sm font-bold" style={{ color: "var(--hv-text-primary)" }}>{config.title}</p>
+                <p className="text-[10px] flex items-center gap-1" style={{ color: "var(--hv-text-secondary)" }}>
                   <span
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ backgroundColor: `var(${accentVar})` }}
@@ -182,8 +182,8 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
             </div>
             <button
               onClick={() => setOpen(false)}
-              className="p-1.5 rounded-lg border border-transparent hover:bg-[#2f7d4f]/10 hover:border-[#2f7d4f] text-[#ffffff] transition-colors"
-              style={{ color: "#ffffff", borderColor: "#2f7d4f" }}
+              className="p-1.5 rounded-lg border border-transparent hover:bg-[var(--status-verified)]/10 hover:border-[var(--status-verified)] text-[var(--hv-text-primary)] transition-colors"
+              style={{ color: "var(--hv-text-primary)", borderColor: "var(--status-verified)" }}
               aria-label="Close AI Assistant"
             >
               <X size={16} />
@@ -196,12 +196,12 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
                 <div className="max-w-[85%] space-y-2">
                   <div
                     className={`rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${
-                      msg.role === "user" ? "text-white" : "text-white/70"
+                      msg.role === "user" ? "" : ""
                     }`}
                     style={
                       msg.role === "user"
-                        ? { backgroundColor: `var(${accentVar})`, color: "var(--surface)" }
-                        : { backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)" }
+                        ? { backgroundColor: "var(--hv-button-bg)", color: "var(--hv-button-text)" }
+                        : { backgroundColor: "var(--hv-canvas)", border: "1px solid var(--hv-border)", color: "var(--hv-text-primary)" }
                     }
                   >
                     {msg.content}
@@ -212,8 +212,8 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
                         <Link
                           key={action.id}
                           href={action.href}
-                          className="inline-flex items-center rounded-full px-3 py-1.5 text-[11px] font-medium text-white/90 transition-colors hover:text-white"
-                          style={{ backgroundColor: "rgba(47,111,176,0.28)", border: "1px solid rgba(157,195,230,0.35)" }}
+                          className="inline-flex items-center rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors"
+                          style={{ backgroundColor: "var(--hv-surface)", border: "1px solid var(--hv-border)", color: "var(--hv-text-primary)" }}
                         >
                           {action.label}
                         </Link>
@@ -227,7 +227,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
               <div className="flex justify-start">
                 <div
                   className="rounded-2xl px-4 py-3"
-                  style={{ backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)" }}
+                  style={{ backgroundColor: "var(--hv-canvas)", border: "1px solid var(--hv-border)" }}
                 >
                   <Loader2 size={16} className="animate-spin" style={{ color: `var(${accentVar})` }} />
                 </div>
@@ -239,7 +239,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
           <div className="px-4 pb-3 pt-2 shrink-0">
             <div
               className="flex items-center gap-2 rounded-xl px-3 py-2"
-              style={{ backgroundColor: "rgba(255,255,255,0.03)", border: "1px solid #2f7d4f" }}
+              style={{ backgroundColor: "var(--hv-canvas)", border: "1px solid var(--status-verified)" }}
             >
               <input
                 type="text"
@@ -248,19 +248,20 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
                 onKeyDown={(e) => e.key === "Enter" && handleSend()}
                 placeholder="Ask the AI Assistant..."
                 disabled={loading}
-                className="flex-1 bg-transparent text-[13px] text-[#e3eef7] placeholder:text-[#e3eef7]/45 focus:outline-none"
+                className="flex-1 bg-transparent text-[13px] text-[var(--hv-text-primary)] placeholder:text-[var(--hv-text-secondary)] focus:outline-none"
+                style={{ caretColor: "var(--hv-text-primary)" }}
               />
               <button
                 onClick={() => handleSend()}
                 disabled={loading || !input.trim()}
                 className="p-1.5 rounded-lg border transition-colors disabled:opacity-30"
-                style={{ backgroundColor: input.trim() ? "#5b92fe" : "transparent", borderColor: "#3f78e0", color: "#5b92fe" }}
+                style={{ backgroundColor: input.trim() ? "var(--hv-button-bg)" : "transparent", borderColor: "var(--hv-button-bg)", color: input.trim() ? "var(--hv-button-text)" : "var(--hv-text-primary)" }}
                 aria-label="Send message"
               >
-                <Send size={14} color={input.trim() ? "#1A222B" : "#5b92fe"} />
+                <Send size={14} color={input.trim() ? "var(--hv-button-text)" : "var(--hv-text-primary)"} />
               </button>
             </div>
-            <p className="text-[9px] text-[#e3eef7]/80 text-center mt-2 pb-0.5">
+            <p className="text-[9px] text-[var(--hv-text-primary)]/80 text-center mt-2 pb-0.5">
               Public guidance never accesses organization records.
             </p>
           </div>

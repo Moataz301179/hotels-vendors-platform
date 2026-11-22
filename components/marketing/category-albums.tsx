@@ -18,16 +18,16 @@ import { CATEGORY_COVERS } from "@/lib/marketplace/covers";
 
 export function CategoryAlbums() {
   return (
-    <section className="bg-white border-t border-slate-200" id="catalog">
+    <section className="bg-white border-t border-[var(--hv-border)]" id="catalog">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
         <div className="mb-8">
-          <div className="text-[11px] font-semibold uppercase tracking-widest text-[#8a6d3b]">
+          <div className="text-[11px] font-semibold uppercase tracking-widest text-[var(--hv-text-secondary)]">
             Catalog
           </div>
-          <h2 className="text-3xl font-bold text-[#111827] mt-1.5 tracking-tight">
+          <h2 className="text-3xl font-bold text-[var(--hv-button-bg)] mt-1.5 tracking-tight">
             Browse the catalog by category
           </h2>
-          <p className="text-slate-600 text-sm mt-2 max-w-2xl">
+          <p className="text-[var(--hv-text-secondary)] text-sm mt-2 max-w-2xl">
             One catalog for every line your property buys. Pick an album to open the
             marketplace filtered to that category — transparent bulk pricing across suppliers.
           </p>
@@ -38,7 +38,7 @@ export function CategoryAlbums() {
             <Link
               key={cat.code}
               href={`/marketplace?category=${cat.code}`}
-              className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-slate-100 aspect-[4/5] transition-shadow hover:shadow-lg"
+              className="group relative block overflow-hidden rounded-xl border border-[var(--hv-border)] bg-[var(--hv-surface)] aspect-[4/5] transition-shadow hover:shadow-lg"
             >
               {cat.img ? (
                 <Image

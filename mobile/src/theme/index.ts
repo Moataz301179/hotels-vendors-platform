@@ -1,62 +1,73 @@
 import { Platform, type TextStyle, type ViewStyle } from "react-native";
 
 /**
- * Color allocation (owner rules + exact Dribbble receiving reference sample):
- * - Page field `#303030` soft charcoal; near-black `#101010` is reserved for
- *   the chrome/sidebar so every page keeps a permanent contrast boundary
- * - Grey pans/fields with a fine thin outline frame
- * - When a screen has two pans, the other (secondary) pan is white fill
- * - `#5090F0` for CTA fills only — regular (non-bold) black type on the fill
- * - Pale cream `#F0F0D0` is reserved for special notices only (minimal use)
- * - Blue is never used for text on grey, and never as a full content pan fill
- * - Yellow type / yellow backfill rejected
- * - Large widgets stay short — title / facts / action
- *
- * Reference palette: #F0F0F0 off-white · #303030 charcoal · #101010 frame ·
- * #5090F0 action blue · #F0F0D0 pale cream. No new hues are introduced.
- *
- * Typeface (owner rule): Plus Jakarta Sans for the whole app.
- * Titles use medium (500) and bold (700).
+ * HOVIN mobile uses the same owner tokens as the web application's dark theme.
+ * Existing receiving screens keep their semantic aliases during migration.
+ * Geometry is intentionally square to match the website's architectural UI.
  */
-export const colors = {
-  paper: "#303030",
-  paperDeep: "#303030",
-  paperMid: "#3a3a3a",
-  paperRaised: "#454545",
-  card: "#3a3a3a",
-  /** Secondary pan fill when two pans share a screen. */
-  cardWhite: "#ffffff",
-  chrome: "#101010",
-  chromeText: "#f0f0f0",
-  ink: "#f0f0f0",
-  inkOnWhite: "#1a1b1c",
-  muted: "#c4c4c4",
-  mutedOnWhite: "#5c5e60",
-  line: "rgba(255,255,255,0.14)",
-  lineSoft: "rgba(255,255,255,0.08)",
-  lineOnWhite: "rgba(0,0,0,0.1)",
-  /** Fine thin outline frame on pans (reference sample). */
-  frame: "rgba(255,255,255,0.12)",
-  frameOnWhite: "rgba(0,0,0,0.18)",
-  blue: "#5090f0",
-  blueStrong: "#5090f0",
-  blueBright: "#5090f0",
-  onBlue: "#000000",
-  ice: "#5090f0",
-  iceWash: "#3a3a3a",
-  /** Secondary accent — special notifications only (unchanged owner rule). */
-  lime: "#C6F34D",
-  onLime: "#000000",
-  /** Pale cream from the receiving reference — special notices, minimal use. */
-  cream: "#f0f0d0",
-  onCream: "#000000",
-  green: "#4fa87a",
-  danger: "#e0705c",
-  dangerSoft: "#5a2a24",
+export const themeTokens = {
+  bgCanvas: "#716E6A",
+  bgSurface: "#1F1F1F",
+  bgElevated: "#1F1F1F",
+  bgHeader: "#1E1A15",
+  borderSubtle: "#81899C",
+  textPrimary: "#FFFFFF",
+  textSecondary: "#E5E7EB",
+  textMuted: "#94A3B8",
+  buttonBg: "#FFFFFF",
+  buttonText: "#0D0F12",
+  statusVerified: "#22C55E",
+  danger: "#B0432F",
+  badgeBg: "#E8D8A6",
+  badgeText: "#000000",
+  overlay: "rgba(0, 0, 0, 0.64)",
+  accentWash: "rgba(255, 255, 255, 0.08)",
+  verifiedWash: "rgba(34, 197, 94, 0.12)",
+  dangerWash: "rgba(176, 67, 47, 0.16)",
 } as const;
 
-/** Soft charcoal wash only — stays around `#303030`, never into black. */
-export const paperFade = ["#3a3a3a", "#303030", "#2c2c2c", "#303030"] as const;
+export const colors = {
+  paper: themeTokens.bgCanvas,
+  paperDeep: themeTokens.bgCanvas,
+  paperMid: themeTokens.bgSurface,
+  paperRaised: themeTokens.bgElevated,
+  card: themeTokens.bgSurface,
+  cardWhite: themeTokens.bgSurface,
+  chrome: themeTokens.bgHeader,
+  chromeText: themeTokens.textPrimary,
+  ink: themeTokens.textPrimary,
+  inkOnWhite: themeTokens.textPrimary,
+  muted: themeTokens.textSecondary,
+  mutedOnWhite: themeTokens.textSecondary,
+  line: themeTokens.borderSubtle,
+  lineSoft: themeTokens.borderSubtle,
+  lineOnWhite: themeTokens.borderSubtle,
+  frame: themeTokens.borderSubtle,
+  frameOnWhite: themeTokens.borderSubtle,
+  blue: themeTokens.buttonBg,
+  blueStrong: themeTokens.buttonBg,
+  blueBright: themeTokens.buttonBg,
+  onBlue: themeTokens.buttonText,
+  ice: themeTokens.buttonBg,
+  iceWash: themeTokens.accentWash,
+  lime: themeTokens.statusVerified,
+  onLime: themeTokens.buttonText,
+  cream: themeTokens.badgeBg,
+  onCream: themeTokens.badgeText,
+  green: themeTokens.statusVerified,
+  danger: themeTokens.danger,
+  dangerSoft: themeTokens.dangerWash,
+  accentWash: themeTokens.accentWash,
+  verifiedWash: themeTokens.verifiedWash,
+  dangerWash: themeTokens.dangerWash,
+  overlay: themeTokens.overlay,
+  scrimTop: "rgba(31, 31, 31, 0.05)",
+  scrimMid: "rgba(31, 31, 31, 0.88)",
+  scrimBottom: "rgba(31, 31, 31, 0.98)",
+} as const;
+
+/** Layered website surfaces; no unrelated charcoal hue is introduced. */
+export const paperFade = [themeTokens.bgHeader, themeTokens.bgSurface, themeTokens.bgCanvas, themeTokens.bgSurface] as const;
 
 export const space = {
   xs: 4,
@@ -128,13 +139,13 @@ export const type = {
 } as const satisfies Record<string, TextStyle>;
 
 export const radius = {
-  sm: 12,
-  md: 16,
-  lg: 20,
-  pill: 999,
+  sm: 0,
+  md: 0,
+  lg: 0,
+  pill: 0,
 } as const;
 
-/** Primary pan — charcoal fill + fine thin outline frame. */
+/** Primary pan — website surface token + thin outline frame. */
 export const panStyle: ViewStyle = {
   backgroundColor: colors.card,
   borderRadius: radius.lg,
@@ -143,7 +154,7 @@ export const panStyle: ViewStyle = {
   borderColor: colors.frame,
 };
 
-/** Secondary pan — white fill + fine thin outline (when two pans share a screen). */
+/** Secondary panel — the same semantic surface and outline treatment. */
 export const panWhiteStyle: ViewStyle = {
   backgroundColor: colors.cardWhite,
   borderRadius: radius.lg,

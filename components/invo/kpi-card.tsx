@@ -1,9 +1,9 @@
-const BG_CARD = "var(--bg-surface-1)";
-const BORDER = "rgba(255,255,255,0.06)";
-const TEXT_PRIMARY = "#E9ECEF";
-const TEXT_SECONDARY = "#9AA0A6";
-const TEXT_MUTED = "#6C757D";
-const ACCENT_ORANGE = "var(--accent-base)";
+const BG_CARD = "var(--hv-surface)";
+const BORDER = "var(--hv-text-primary)";
+const TEXT_PRIMARY = "var(--hv-text-primary)";
+const TEXT_SECONDARY = "var(--hv-text-secondary)";
+const TEXT_MUTED = "var(--hv-text-secondary)";
+const ACCENT_ORANGE = "var(--hv-button-bg)";
 
 export function KPICard({
   title,
@@ -23,7 +23,7 @@ export function KPICard({
       className="rounded-xl p-5"
       style={{
         backgroundColor: BG_CARD,
-        border: `1px solid ${accent ? "rgba(var(--accent-base-rgb),0.20)" : BORDER}`,
+        border: `1px solid ${accent ? "var(--hv-text-secondary)" : BORDER}`,
       }}
     >
       <div className="flex items-center justify-between mb-3">

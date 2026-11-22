@@ -35,7 +35,7 @@ const TableBody = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <tbody
     ref={ref}
-    className={cn("divide-y divide-[var(--border-subtle)]", className)}
+    className={cn("divide-y divide-[var(--hv-border)]", className)}
     {...props}
   />
 ));
@@ -101,7 +101,7 @@ const TableCaption = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <caption
     ref={ref}
-    className={cn("mt-4 text-sm text-[var(--foreground-muted)]", className)}
+    className={cn("mt-4 text-sm text-[var(--hv-text-secondary)]", className)}
     {...props}
   />
 ));

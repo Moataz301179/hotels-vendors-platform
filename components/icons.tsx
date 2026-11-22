@@ -72,7 +72,7 @@ export function Logo({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
       <rect width="32" height="32" fill="currentColor" />
-      <path d="M8 7v18M8 16l8-9M16 7l8 9M24 7v18" stroke="var(--color-brass-400)" strokeWidth="2.4" strokeLinecap="square" fill="none" />
+      <path d="M8 7v18M8 16l8-9M16 7l8 9M24 7v18" stroke="var(--hv-button-bg)" strokeWidth="2.4" strokeLinecap="square" fill="none" />
     </svg>
   );
 }

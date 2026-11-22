@@ -72,9 +72,9 @@ export function T({
 function ctaFill(tone: "blue" | "chrome" | "quiet") {
   if (tone === "chrome") {
     return {
-      backgroundColor: "#e8e9ea",
+      backgroundColor: colors.card,
       borderWidth: 1,
-      borderColor: "rgba(0,0,0,0.12)",
+      borderColor: colors.frame,
     };
   }
   if (tone === "quiet") {
@@ -228,13 +228,13 @@ export function Status({ label, tone }: { label: string; tone: "blue" | "green" 
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderWidth: 1,
-        borderColor: "rgba(0,0,0,0.14)",
+        borderColor: colors.frame,
       }}>
         <Text allowFontScaling style={[onBlueType, { fontSize: 12, lineHeight: 16, color: colors.onLime }]}>{label}</Text>
       </View>
     );
   }
-  const background = tone === "green" ? "#14301f" : tone === "quiet" ? colors.paperRaised : colors.blue;
+  const background = tone === "green" ? colors.card : tone === "quiet" ? colors.paperRaised : colors.blue;
   const color = tone === "green" ? colors.green : tone === "quiet" ? colors.ink : colors.onBlue;
   const isBlue = tone === "blue";
   return (
@@ -245,7 +245,7 @@ export function Status({ label, tone }: { label: string; tone: "blue" | "green" 
       paddingHorizontal: 12,
       paddingVertical: 6,
       borderWidth: 1,
-      borderColor: isBlue ? "rgba(0,0,0,0.18)" : tone === "green" ? "#1f4a30" : colors.frame,
+      borderColor: isBlue ? colors.frame : tone === "green" ? colors.green : colors.frame,
     }}>
       <Text
         allowFontScaling
@@ -268,7 +268,7 @@ export function Notice({ children, tone = "paper" }: { children: string; tone?: 
         paddingHorizontal: space.md,
         paddingVertical: 12,
         borderWidth: 1,
-        borderColor: "rgba(0,0,0,0.14)",
+        borderColor: colors.frame,
       }}>
         <Text
           allowFontScaling
@@ -286,7 +286,7 @@ export function Notice({ children, tone = "paper" }: { children: string; tone?: 
       paddingHorizontal: space.md,
       paddingVertical: 12,
       borderWidth: 1,
-      borderColor: tone === "danger" ? "#6a342c" : colors.frame,
+      borderColor: tone === "danger" ? colors.danger : colors.frame,
     }}>
       <T kind="body" tone={tone === "danger" ? "danger" : "muted"}>{children}</T>
     </View>

@@ -50,6 +50,34 @@ export const CREDENTIAL_GATE_COUNT = 3;
 
 export type FunderRoute = "PURCHASE_FINANCING" | "SALES_FINANCING";
 
+/**
+ * The ONLY constructor of a browser-visible funder destination. It carries a
+ * single opaque, non-reversible attribution reference and nothing else: no
+ * supplier or hotel identity, no tax identifier, no ETA token, no order or
+ * invoice value, no amount, no payout/settlement parameter and no raw
+ * credential. Every dormant integration funnels through here so no other
+ * module can reintroduce a leaking URL generator.
+ */
+export function referralHandoffUrl(params: {
+  route: FunderRoute;
+  referenceId: string;
+}): string {
+  const destination =
+    params.route === "PURCHASE_FINANCING" ? FUNDER_PUBLIC.purchaseApply : FUNDER_PUBLIC.apply;
+  const url = new URL(destination);
+  url.searchParams.set("ref", createOpaqueToken(params.referenceId, PARTNER_ID));
+  return url.toString();
+}
+
+/**
+ * Server-only credential accessor. Internal attribution records may ask for
+ * the credential through this boundary; the raw value is never written into a
+ * URL, a log line, a client bundle or the source of another module.
+ */
+export function partnerReferralCredential(): string {
+  return REFERRAL_CODE;
+}
+
 export type HandoffPayload = {
   /** Public name. Deliver ONLY in response to an explicit handoff request. */
   name: string;

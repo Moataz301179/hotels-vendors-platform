@@ -15,12 +15,19 @@ import { LocaleProvider, useLocale } from "../src/i18n";
 import { useReduceMotion } from "../src/motion";
 import { PhoneProvider } from "../src/session/usePhone";
 import { ConfigSurface } from "../src/screens/surfaces";
+import { visualReviewEnabled } from "../src/release/visualReview";
 import { colors, fonts } from "../src/theme";
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
-const visualReview = process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW === "1";
+// Hard defense: the no-auth gallery bypass may never compile into a release
+// path. A leaked EXPO_PUBLIC_* flag in production still gets Clerk + tenant
+// session enforcement below.
+const visualReview = visualReviewEnabled({
+  isDev: typeof __DEV__ !== "undefined" && __DEV__,
+  flag: process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW,
+});
 
 function Direction({ children }: { children: ReactNode }) {
   const { isRtl } = useLocale();
@@ -128,9 +135,9 @@ function LaunchLockup() {
           By HOTELSVENDORS
         </Text>
         {reduceMotion ? null : (
-          <View style={{ width: 64, height: 2, borderRadius: 1, overflow: "hidden", backgroundColor: "rgba(255,255,255,0.14)" }}>
+          <View style={{ width: 64, height: 2, borderRadius: 0, overflow: "hidden", backgroundColor: colors.line }}>
             <Animated.View
-              style={{ width: 22, height: 2, borderRadius: 1, backgroundColor: colors.blue, transform: [{ translateX: sweep }] }}
+              style={{ width: 22, height: 2, borderRadius: 0, backgroundColor: colors.blue, transform: [{ translateX: sweep }] }}
             />
           </View>
         )}

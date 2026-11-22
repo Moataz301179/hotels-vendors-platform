@@ -1,9 +1,19 @@
 import { useAuth, useClerk, useUser } from "@clerk/expo";
 import * as SQLite from "expo-sqlite";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { createHovinClient, HovinApiError, isRetryableReceiptFailure, resolveOrigin, type PhoneHome, type ReceiptSubmission } from "../api/hovin";
+import { createHovinClient, HovinApiError, isRetryableReceiptFailure, resolveOrigin, type PhoneHome } from "../api/hovin";
 import { fieldStateAction } from "./accountField";
-import { clearAccountFieldState, flushGrns, getOutboxSummary, initializeOutbox, readDeviceValue, writeDeviceValue } from "../sync/offlineQueue";
+import {
+  clearAccountFieldState,
+  flushGrns,
+  getOutboxSummary,
+  initializeOutbox,
+  readDeviceValue,
+  updateGrnPayload,
+  writeDeviceValue,
+} from "../sync/offlineQueue";
+import { decodeQueuedReceipt, encodeQueuedReceipt, resolveReceiptEvidence } from "../sync/photoReceiptPayload";
+import type { PhonePhase } from "./phonePhase";
 
 const ACCOUNT_KEY = "signed-in-account";
 
@@ -14,7 +24,7 @@ export function usePhone() {
   const origin = useMemo(() => resolveOrigin(), []);
   const [database, setDatabase] = useState<SQLite.SQLiteDatabase | null>(null);
   const [home, setHome] = useState<PhoneHome | null>(null);
-  const [phase, setPhase] = useState<"loading" | "ready" | "offline" | "error" | "config">("loading");
+  const [phase, setPhase] = useState<PhonePhase>("loading");
   const [refreshing, setRefreshing] = useState(false);
   const [queued, setQueued] = useState(0);
   const accountId = user?.id ?? null;
@@ -56,15 +66,30 @@ export function usePhone() {
     }
     setRefreshing(true);
     try {
-      const next = await createHovinClient(getToken).home();
+      const api = createHovinClient(getToken);
+      const next = await api.home();
       setHome(next);
       setPhase("ready");
       if (database) {
-        await flushGrns(database, next.account.tenantId, async (item, key) => {
-          const payload = JSON.parse(item.payload) as ReceiptSubmission;
-          await createHovinClient(getToken).submitReceipt(payload, key);
+        const tenantId = next.account.tenantId;
+        await flushGrns(database, tenantId, async (item, key) => {
+          // Keep the same idempotency key across the upload and every submit
+          // retry. If the upload succeeded but the submit did not, persist the
+          // file id on the row so the next flush never uploads a second photo.
+          const submission = await resolveReceiptEvidence(item.payload, async (uri) => {
+            const uploaded = await api.uploadReceiptPhoto({ uri, name: "receipt.jpg", type: "image/jpeg" });
+            const held = decodeQueuedReceipt(item.payload);
+            await updateGrnPayload(
+              database,
+              tenantId,
+              item.id,
+              encodeQueuedReceipt({ ...held.submission, evidenceFileIds: [uploaded.id] }, null),
+            );
+            return uploaded.id;
+          });
+          await api.submitReceipt(submission, key);
         });
-        const summary = await getOutboxSummary(database, next.account.tenantId);
+        const summary = await getOutboxSummary(database, tenantId);
         setQueued(summary.queued);
       }
     } catch (error) {

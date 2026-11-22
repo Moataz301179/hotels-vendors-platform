@@ -1,0 +1,827 @@
+"use client";
+
+import { EditorialMark, ArrowRight, ArrowUpRight, FileText } from "@/components/ui/editorial-marks";
+import Image from "next/image";
+import Link from "next/link";
+import { HeroCarousel, type HeroSlide } from "./hero-carousel";
+import {
+  Check,
+  CircleDollarSign,
+  FileCheck2,
+  LockKeyhole,
+  PackageCheck,
+  ReceiptText,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "framer-motion";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useLanguage } from "@/lib/i18n/language-context";
+import type { TranslationKey } from "@/lib/i18n/translations";
+
+import {
+  EditorialReveal,
+  StaggerIndex,
+  StaggerIndexItem,
+} from "./motion-primitives";
+import styles from "./homepage-editorial.module.css";
+
+type FeaturedProduct = {
+  id: string;
+  supplierName: string;
+  productTitle: string;
+  productImage: string;
+  categoryLabel: string;
+  unitOfMeasure?: string | null;
+  packSize?: string | null;
+};
+
+type OperatingArea = {
+  code: string;
+  title: string;
+  shortTitle: string;
+  subcategories: readonly string[];
+  image: string;
+  imageAlt: string;
+  supplierCount: number;
+};
+
+type SupplierMark = {
+  name: string;
+  logo: string;
+};
+
+type HomepageEditorialProps = {
+  supplierCount: number;
+  operatingAreas: OperatingArea[];
+  featuredProducts: FeaturedProduct[];
+  supplierMarks: SupplierMark[];
+};
+
+const areaMarks = {
+  "01": "dining", "02": "linen", "03": "room", "04": "engineering",
+  "05": "furniture", "06": "technology", "07": "service",
+} as const;
+
+const heroSlides: readonly HeroSlide[] = [
+  {
+    src: "/catalog/category-furniture.jpg",
+    alt: "Hotel lounge furniture and textiles specified for a hospitality fit-out",
+    label: "FF&E / guest-facing interiors",
+    objectPosition: "center 58%",
+  },
+  {
+    src: "/category-food-beverage-v2.jpg",
+    alt: "Chef preparing ingredients in a professional hotel kitchen",
+    label: "Food & beverage / daily service",
+    objectPosition: "center 50%",
+  },
+  {
+    src: "/category-housekeeping.png",
+    alt: "Housekeeping linen and cleaning supplies staged for room turnover",
+    label: "Housekeeping / linen & chemical supply",
+    objectPosition: "center 52%",
+  },
+  {
+    src: "/category-guest-supplies.png",
+    alt: "Guest amenities arranged for a hotel room replenishment cycle",
+    label: "Guest rooms / replenishment",
+    objectPosition: "center 48%",
+  },
+  {
+    src: "/category-hotel-technology.jpg",
+    alt: "Connected guest-room technology and property controls",
+    label: "Technology / connected property",
+    objectPosition: "center 50%",
+  },
+];
+
+function rotated<T>(items: readonly T[], seed: number) {
+  if (!items.length) return [] as T[];
+  const offset = ((seed % items.length) + items.length) % items.length;
+  return [...items.slice(offset), ...items.slice(0, offset)];
+}
+
+function autonomousSeed(length: number) {
+  if (!length) return 0;
+  try {
+    const bytes = new Uint32Array(1);
+    crypto.getRandomValues(bytes);
+    return bytes[0] % length;
+  } catch {
+    return Math.floor(Math.random() * length);
+  }
+}
+
+
+const procurementStages = [
+  {
+    id: "sealed-demand",
+    label: "01 Sealed Demand",
+    title: "Demand is fixed before supplier identity moves.",
+    summary: "Quantity, delivery context and approval scope lock into one protected requirement.",
+    status: "SEALED DEMAND",
+    stepLabel: "Requirement locked",
+    rows: [
+      ["250 kg Long-Grain Rice", "Quantity, grade and delivery window sealed"],
+      ["400 Egyptian Cotton Bath Towels", "Specification and receiving site attached"],
+      ["Commercial Espresso System", "Installation scope and acceptance terms fixed"],
+    ],
+    meta: "3 line items · 1 authorized buyer · vendor identity withheld",
+    controls: [
+      ["Supplier identity", "Masked"],
+      ["Buyer authorization", "Pending"],
+      ["Sealed brief", "Requirement locked"],
+    ],
+    eta: "ETA STATUS · AWAITING ISSUED INVOICE",
+  },
+  {
+    id: "qualified-quotes",
+    label: "02 Qualified Quotes",
+    title: "Qualified suppliers answer the same sealed brief.",
+    summary: "Eligible vendors respond against one requirement without seeing competing terms.",
+    status: "3 QUALIFIED RESPONSES",
+    stepLabel: "Commercial terms sealed",
+    rows: [
+      ["250 kg Long-Grain Rice", "Vendor A · terms sealed"],
+      ["400 Egyptian Cotton Bath Towels", "Vendor B · terms sealed"],
+      ["Commercial Espresso System", "Vendor C · terms sealed"],
+    ],
+    meta: "3 eligible vendors · 3 sealed response sets · 0 cross-vendor disclosure",
+    controls: [
+      ["Supplier identity", "3 masked response sets"],
+      ["Competing terms", "Not disclosed"],
+      ["Buyer review", "Qualified"],
+    ],
+    eta: "ETA STATUS · INVOICE NOT YET ISSUED",
+  },
+  {
+    id: "hovin-receipt",
+    label: "03 HOVIN Dock Receipt",
+    title: "Receiving evidence closes the delivery loop.",
+    summary:
+      "The property records quantity, condition and dock evidence against the approved order.",
+    status: "RECEIPT EVIDENCE ATTACHED",
+    stepLabel: "Dock receipt recorded",
+    rows: [
+      ["250 kg Long-Grain Rice", "Received · 250 kg · sealed"],
+      ["400 Egyptian Cotton Bath Towels", "Received · 400 units · sealed"],
+      ["Commercial Espresso System", "Received · serials attached"],
+    ],
+    meta: "HOVIN receipt · 3/3 lines checked · condition evidence attached",
+    controls: [
+      ["HOVIN dock receipt", "3 / 3 verified"],
+      ["Condition evidence", "Attached"],
+      ["Buyer authorization", "Confirmed"],
+    ],
+    eta: "ETA STATUS · VERIFICATION READY",
+  },
+  {
+    id: "settlement-eta",
+    label: "04 48h Settlement & ETA",
+    title: "ETA evidence and settlement routing resolve together.",
+    summary:
+      "The sealed trail hands a verified invoice to the settlement path selected for the buyer.",
+    status: "ETA VERIFIED · SETTLEMENT ROUTED",
+    stepLabel: "Proof complete",
+    rows: [
+      ["250 kg Long-Grain Rice", "ETA UUID attached · settlement eligible"],
+      ["400 Egyptian Cotton Bath Towels", "ETA UUID attached · settlement eligible"],
+      ["Commercial Espresso System", "ETA UUID attached · settlement eligible"],
+    ],
+    meta: "ETA evidence complete · 48h route requested · external approval and terms apply",
+    controls: [
+      ["ETA status", "Verified"],
+      ["Settlement route", "48h requested"],
+      ["Record", "UUID sealed"],
+    ],
+    eta: "ETA VERIFIED · UUID SEALED TO RECORD",
+  },
+] as const;
+
+const procurementStagesArabic: Record<string, {
+  label: string;
+  title: string;
+  summary: string;
+  status: string;
+  stepLabel: string;
+  rows: readonly (readonly [string, string])[];
+  meta: string;
+  controls: readonly (readonly [string, string])[];
+  eta: string;
+}> = {
+  "sealed-demand": {
+    label: "01 طلب محكم",
+    title: "يثبت الطلب قبل الكشف عن هوية المورد.",
+    summary: "تُقفل الكمية وسياق التسليم ونطاق الموافقة في متطلب محمي واحد.",
+    status: "طلب محكم",
+    stepLabel: "تم إغلاق المتطلب",
+    rows: [["250 كجم أرز طويل الحبة", "الكمية والدرجة ونافذة التسليم محكمة"], ["400 منشفة حمام قطن مصري", "المواصفة وموقع الاستلام مرتبطان"], ["نظام إسبريسو تجاري", "نطاق التركيب وشروط القبول مثبتة"]],
+    meta: "3 بنود · مشترٍ واحد مصرح · هوية المورد محجوبة",
+    controls: [["هوية المورد", "محجوبة"], ["صلاحية المشتري", "قيد الانتظار"], ["الموجز المحكم", "الطلب مغلق"]],
+    eta: "حالة ETA · في انتظار إصدار الفاتورة",
+  },
+  "qualified-quotes": {
+    label: "02 عروض أسعار مؤهلة",
+    title: "الموردون المؤهلون يستجيبون للموجز المحكم نفسه.",
+    summary: "يقدم الموردون المؤهلون عروضهم على متطلب واحد دون الاطلاع على العروض المنافسة.",
+    status: "3 استجابات مؤهلة",
+    stepLabel: "تم إغلاق الشروط التجارية",
+    rows: [["250 كجم أرز طويل الحبة", "المورد أ · الشروط محكمة"], ["400 منشفة حمام قطن مصري", "المورد ب · الشروط محكمة"], ["نظام إسبريسو تجاري", "المورد ج · الشروط محكمة"]],
+    meta: "3 موردين مؤهلين · 3 مجموعات استجابة محكمة · صفر إفصاح بين الموردين",
+    controls: [["هوية المورد", "3 استجابات محجوبة"], ["الشروط المنافسة", "غير مفصح عنها"], ["مراجعة المشتري", "مؤهلة"]],
+    eta: "حالة ETA · لم تصدر الفاتورة بعد",
+  },
+  "hovin-receipt": {
+    label: "03 استلام HOVIN بالموقع",
+    title: "دليل الاستلام يغلق دورة التسليم.",
+    summary: "يسجل العقار الكمية والحالة ودليل الرصيف مقابل الطلب المعتمد.",
+    status: "تم إرفاق دليل الاستلام",
+    stepLabel: "تم تسجيل استلام الرصيف",
+    rows: [["250 كجم أرز طويل الحبة", "تم الاستلام · 250 كجم · محكم"], ["400 منشفة حمام قطن مصري", "تم الاستلام · 400 وحدة · محكم"], ["نظام إسبريسو تجاري", "تم الاستلام · الأرقام التسلسلية مرفقة"]],
+    meta: "استلام HOVIN · تم فحص 3/3 بنود · دليل الحالة مرفق",
+    controls: [["استلام رصيف HOVIN", "3 / 3 موثق"], ["دليل الحالة", "مرفق"], ["صلاحية المشتري", "مؤكدة"]],
+    eta: "حالة ETA · جاهز للتحقق",
+  },
+  "settlement-eta": {
+    label: "04 تسوية 48 ساعة والفاتورة الإلكترونية",
+    title: "دليل ETA ومسار التسوية يتحققان معاً.",
+    summary: "يسلم المسار المحكم فاتورة موثقة إلى مسار التسوية الذي اختاره المشتري.",
+    status: "ETA موثقة · تم توجيه التسوية",
+    stepLabel: "اكتمل الإثبات",
+    rows: [["250 كجم أرز طويل الحبة", "UUID من ETA مرفق · مؤهل للتسوية"], ["400 منشفة حمام قطن مصري", "UUID من ETA مرفق · مؤهل للتسوية"], ["نظام إسبريسو تجاري", "UUID من ETA مرفق · مؤهل للتسوية"]],
+    meta: "دليل ETA مكتمل · طلب مسار 48 ساعة · تسري الموافقة والشروط الخارجية",
+    controls: [["حالة ETA", "موثقة"], ["مسار التسوية", "48 ساعة مطلوبة"], ["السجل", "UUID محكم"]],
+    eta: "ETA موثقة · UUID محكم بالسجل",
+  },
+};
+
+const operatingAreaCopy: Record<string, { title: TranslationKey; shortTitle: TranslationKey }> = {
+  "01": { title: "areas.restaurants", shortTitle: "areas.restaurantsShort" },
+  "02": { title: "areas.housekeeping", shortTitle: "areas.housekeepingShort" },
+  "03": { title: "areas.guestRooms", shortTitle: "areas.guestRoomsShort" },
+  "04": { title: "areas.engineering", shortTitle: "areas.engineeringShort" },
+  "05": { title: "areas.furniture", shortTitle: "areas.furnitureShort" },
+  "06": { title: "areas.technology", shortTitle: "areas.technologyShort" },
+  "07": { title: "areas.services", shortTitle: "areas.servicesShort" },
+};
+
+function cleanTitle(value: string) {
+  return value.replace(/\s+/g, " ").trim();
+}
+
+export function HomepageEditorial({
+  supplierCount,
+  operatingAreas,
+  featuredProducts,
+  supplierMarks,
+}: HomepageEditorialProps) {
+  const { isArabic, t } = useLanguage();
+  const [gallerySeed, setGallerySeed] = useState(0);
+
+  useEffect(() => {
+    const kickoff = window.setTimeout(() => {
+      setGallerySeed(autonomousSeed(Math.max(featuredProducts.length, supplierMarks.length)));
+    }, 0);
+    const timer = window.setInterval(() => {
+      setGallerySeed((current) => current + 1);
+    }, 18000);
+    return () => {
+      window.clearTimeout(kickoff);
+      window.clearInterval(timer);
+    };
+  }, [featuredProducts.length, supplierMarks.length]);
+
+  const galleryProducts = useMemo(
+    () => rotated(featuredProducts, gallerySeed).slice(0, 8),
+    [featuredProducts, gallerySeed],
+  );
+  const galleryMarks = useMemo(
+    () => rotated(supplierMarks, gallerySeed).slice(0, 24),
+    [supplierMarks, gallerySeed],
+  );
+
+  return (
+    <div className={styles.page}>
+      <section className={styles.hero} aria-labelledby="home-hero-title">
+        <div className={styles.heroTop}>
+          <div className={styles.heroTopInner}>
+            <p className={styles.heroKicker}>{t("home.kicker")}</p>
+
+            <EditorialReveal className={styles.heroCopy}>
+              <h1 id="home-hero-title">{t("home.headline")}</h1>
+              <div className={styles.heroActionRow}>
+                <p className={styles.heroSubhead}>
+                  {isArabic ? `${supplierCount} ${t("home.subhead")}` : `${supplierCount} verified suppliers across 07 operating areas. ETA e-invoicing. 48-hour settlement.`}
+                </p>
+                <div className={styles.heroActions}>
+                  <Link href="/marketplace" className={styles.primaryButton}>
+                    {t("home.explore")} <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                  <Link href="/suppliers/registry" className={styles.secondaryButton}>
+                    {t("home.browseSuppliers")}
+                  </Link>
+                </div>
+              </div>
+            </EditorialReveal>
+          </div>
+        </div>
+
+        <div className={styles.heroShowcase}>
+          <div className={styles.heroShowcaseInner}>
+            <div className={styles.heroFrame}>
+              <HeroCarousel slides={heroSlides} />
+              <div className={styles.heroStatusBar}>
+                <span>
+                  <strong>{t("home.procurementContext")}</strong> {t("home.contextDetail")}
+                </span>
+                <span>
+                  {t("home.networkSummary")}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.heroMetricsShell}>
+          <div className={styles.heroKpis} aria-label={t("home.kpi.suppliers")}>
+            <div className={styles.heroKpi}>
+              <strong>{supplierCount}</strong>
+              <span>{t("home.kpi.suppliers")}</span>
+            </div>
+            <div className={styles.heroKpi}>
+              <strong>48h</strong>
+              <span>{t("home.kpi.settlement")}</span>
+            </div>
+            <div className={styles.heroKpi}>
+              <strong>ETA</strong>
+              <span>{t("home.kpi.eta")}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ProcurementTrail />
+
+      <OperatingAreas areas={operatingAreas} />
+
+      <FeaturedProducts products={galleryProducts} supplierCount={supplierCount} />
+
+      <section className={styles.supplierSection} aria-labelledby="supplier-network-title">
+        <div className={styles.sectionShell}>
+          <EditorialReveal className={styles.sectionHeading}>
+            <div>
+              <p className={styles.kicker}>{t("home.supplierNetworkKicker")}</p>
+              <h2 id="supplier-network-title">{isArabic ? `${supplierCount} ${t("home.supplierNetworkTitle")}` : `${supplierCount} Suppliers. One Registry.`}</h2>
+            </div>
+            <Link href="/suppliers/registry" className={styles.textLink}>
+              {t("home.browseRegistry")} <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </EditorialReveal>
+          <SupplierMarquee marks={galleryMarks} />
+        </div>
+      </section>
+
+      <RoleEntryStrip />
+    </div>
+  );
+}
+
+function ProcurementTrail() {
+  const { isArabic, t } = useLanguage();
+  const [activeStage, setActiveStage] = useState(0);
+  const [scrollDirection, setScrollDirection] = useState<"up" | "down">("down");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const tabPanelId = useId();
+  const reduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const tabsInView = useInView(tabsRef, { amount: 0.15 });
+  const stage = procurementStages[activeStage];
+  const localizedStage = isArabic ? procurementStagesArabic[stage.id] : null;
+  const lastScrollY = useRef(0);
+
+  useMotionValueEvent(scrollY, "change", (current) => {
+    const delta = current - lastScrollY.current;
+    if (Math.abs(delta) > 4) {
+      setScrollDirection(delta > 0 ? "down" : "up");
+      lastScrollY.current = current;
+    }
+  });
+
+  function selectStage(index: number) {
+    setActiveStage(index);
+  }
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let nextIndex = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      nextIndex = (index + 1) % procurementStages.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      nextIndex = (index - 1 + procurementStages.length) % procurementStages.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = procurementStages.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    selectStage(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  }
+
+  return (
+    <section className={styles.trailSection} aria-labelledby="trail-title">
+      <div className={styles.sectionShell}>
+        <div className={styles.trailLayout}>
+          <div className={styles.trailSticky}>
+            <EditorialReveal>
+              <p className={styles.kicker}>{t("trail.kicker")}</p>
+              <h2 id="trail-title">{t("trail.title")}</h2>
+            </EditorialReveal>
+
+            <motion.div
+              ref={tabsRef}
+              className={styles.stageSelector}
+              role="tablist"
+              aria-label={t("trail.tabsLabel")}
+              aria-orientation="vertical"
+              initial={false}
+              animate={{
+                opacity: tabsInView || reduceMotion ? 1 : 0.55,
+                y: reduceMotion || tabsInView ? 0 : scrollDirection === "down" ? 10 : -10,
+              }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {procurementStages.map((item, index) => {
+                const selected = index === activeStage;
+                return (
+                  <motion.button
+                    key={item.id}
+                    ref={(node) => {
+                      tabRefs.current[index] = node;
+                    }}
+                    layout
+                    type="button"
+                    role="tab"
+                    id={`${tabPanelId}-tab-${item.id}`}
+                    aria-selected={selected}
+                    aria-controls={`${tabPanelId}-panel`}
+                    tabIndex={selected ? 0 : -1}
+                    className={`${styles.stageButton} ${selected ? styles.stageButtonActive : ""}`}
+                    onClick={() => selectStage(index)}
+                    onKeyDown={(event) => handleTabKeyDown(event, index)}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    {selected ? (
+                      <motion.span
+                        layoutId="active-stage-marker"
+                        className={styles.stageButtonMarker}
+                        aria-hidden="true"
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      />
+                    ) : null}
+                    <span>{isArabic ? procurementStagesArabic[item.id].label : item.label}</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </motion.button>
+                );
+              })}
+            </motion.div>
+          </div>
+
+          <div
+            className={styles.ledgerPanel}
+            role="tabpanel"
+            id={`${tabPanelId}-panel`}
+            aria-labelledby={`${tabPanelId}-tab-${stage.id}`}
+            tabIndex={0}
+            aria-live="polite"
+          >
+            <div className={styles.ledgerTopline}>
+              <span>{t("trail.live")}</span>
+              <strong>HOVIN / PO-EG-0421</strong>
+            </div>
+
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={stage.id}
+                className={styles.ledgerBody}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className={styles.ledgerHead}>
+                  <div>
+                    <span>{localizedStage?.stepLabel ?? stage.stepLabel}</span>
+                    <h3>{localizedStage?.title ?? stage.title}</h3>
+                    <p>{localizedStage?.summary ?? stage.summary}</p>
+                  </div>
+                  <div className={styles.ledgerStatus}>
+                    <ShieldCheck strokeWidth={1.5} size={16} aria-hidden="true" />
+                    {localizedStage?.status ?? stage.status}
+                  </div>
+                </div>
+
+                <div className={styles.trailControls}>
+                  {(localizedStage?.controls ?? stage.controls).map(([label, value]) => (
+                    <div key={label}>
+                      <span>{label}</span>
+                      <strong>{value}</strong>
+                    </div>
+                  ))}
+                </div>
+
+                <div className={styles.poLines}>
+                  <div className={styles.poLinesHead}>
+                    <span>{t("trail.hotelPoLine")}</span>
+                    <span>{t("trail.trailStatus")}</span>
+                  </div>
+                  {(localizedStage?.rows ?? stage.rows).map(([item, status], index) => (
+                    <div className={styles.poLine} key={item}>
+                      <span className={styles.lineIndex}>{String(index + 1).padStart(2, "0")}</span>
+                      <strong>{item}</strong>
+                      <span>{status}</span>
+                      {stage.id === "hovin-receipt" || stage.id === "settlement-eta" ? (
+                        <Check strokeWidth={1.5} size={15} aria-hidden="true" />
+                      ) : (
+                        <LockKeyhole strokeWidth={1.5} size={14} aria-hidden="true" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                <div className={styles.ledgerFoot}>
+                  <p>{localizedStage?.meta ?? stage.meta}</p>
+                  <span className={styles.etaBadge}>
+                    <FileCheck2 strokeWidth={1.5} size={15} aria-hidden="true" />
+                    {localizedStage?.eta ?? stage.eta}
+                  </span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
+  const { t } = useLanguage();
+  return (
+    <section className={styles.areasSection} aria-labelledby="operating-areas-title">
+      <div className={styles.sectionShell}>
+        <EditorialReveal className={styles.sectionHeading}>
+          <div>
+            <p className={styles.kicker}>{t("areas.kicker")}</p>
+            <h2 id="operating-areas-title">{t("areas.title")}</h2>
+          </div>
+          <p>{t("areas.description")}</p>
+        </EditorialReveal>
+
+        <StaggerIndex className={styles.areaList}>
+          {areas.map((area) => {
+            const areaMark = areaMarks[area.code as keyof typeof areaMarks] ?? "service";
+            const localized = operatingAreaCopy[area.code];
+            const title = localized ? t(localized.title) : area.title;
+            const shortTitle = localized ? t(localized.shortTitle) : area.shortTitle;
+            return (
+              <StaggerIndexItem className={styles.areaItem} key={area.code}>
+                <Link
+                  href={`/marketplace?category=${encodeURIComponent(area.title)}`}
+                  className={styles.areaRow}
+                  aria-label={`${t("areas.open")}: ${title} · ${area.supplierCount} ${area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}`}
+                >
+                  <span className={styles.areaCode}>{area.code}</span>
+                  <span className={styles.areaIcon}>
+                    <EditorialMark kind={areaMark} size={18} />
+                  </span>
+                  <span className={styles.areaThumb}>
+                    <Image
+                      src={area.image}
+                      alt=""
+                      fill
+                      sizes="64px"
+                      className={styles.areaThumbImage}
+                    />
+                  </span>
+                  <span className={styles.areaTitle}>
+                    <strong>{title}</strong>
+                    <small>{shortTitle}</small>
+                  </span>
+                  <span className={styles.areaCount}>
+                    <strong>{area.supplierCount}</strong>
+                    <small>{area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}</small>
+                  </span>
+                  <span className={styles.areaOpenLink}>
+                    {t("areas.open")} <ArrowRight size={15} aria-hidden="true" />
+                  </span>
+                </Link>
+              </StaggerIndexItem>
+            );
+          })}
+        </StaggerIndex>
+      </div>
+    </section>
+  );
+}
+
+function FeaturedProducts({
+  products,
+  supplierCount,
+}: {
+  products: FeaturedProduct[];
+  supplierCount: number;
+}) {
+  const reduceMotion = useReducedMotion();
+  const { t } = useLanguage();
+
+  return (
+    <section className={styles.productsSection} aria-labelledby="featured-products-title">
+      <div className={styles.sectionShell}>
+        <EditorialReveal className={styles.sectionHeading}>
+          <div>
+            <p className={styles.kicker}>{t("products.kicker")}</p>
+            <h2 id="featured-products-title">
+              {t("products.title")}
+            </h2>
+          </div>
+          <p>{t("products.description")}</p>
+        </EditorialReveal>
+
+        <div className={styles.categorySupplierBar}>
+          <p>
+            {t("products.featured")} · {t("products.showing")} <strong>{products.length}</strong> {t("products.of")}{" "}
+            <strong>{supplierCount}</strong> {t("products.verified")}
+          </p>
+          <Link href="/suppliers/registry" className={styles.categorySupplierAction}>
+            {t("products.viewAll")} ({supplierCount}) <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className={styles.productGrid}>
+          {products.map((product, index) => {
+            const unitLabel = [product.unitOfMeasure, product.packSize].filter(Boolean).join(" · ");
+            const productQuery = encodeURIComponent(product.productTitle);
+            return (
+              <motion.article
+                key={product.id}
+                className={styles.productCard}
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.55,
+                  delay: reduceMotion ? 0 : Math.min(index * 0.04, 0.24),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
+                <div className={styles.productFrame}>
+                  <motion.img
+                    src={product.productImage}
+                    alt={cleanTitle(product.productTitle)}
+                    loading="lazy"
+                    decoding="async"
+                    whileHover={reduceMotion ? undefined : { scale: 1.025 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                </div>
+                <div className={`${styles.productCaption} hv-observation-body`}>
+                  <strong title={cleanTitle(product.productTitle)}>{cleanTitle(product.productTitle)}</strong>
+                  <span>
+                    {product.supplierName} · {product.categoryLabel}
+                  </span>
+                  {unitLabel ? (
+                    <span className={styles.productUnit}>
+                      <b>{t("products.unitPack")}</b> {unitLabel}
+                    </span>
+                  ) : null}
+                  <div className={styles.productActions}>
+                    <Link
+                      href={`/workspace/marketplace?product=${productQuery}&intent=spec-sheet`}
+                      className={styles.productPrimaryAction}
+                    >
+                      <FileText size={16} aria-hidden="true" /> {t("products.requestSpec")}
+                    </Link>
+                    <Link
+                      href={`/workspace/marketplace?product=${productQuery}&intent=sample-quote`}
+                      className={styles.productSecondaryAction}
+                    >
+                      {t("products.quoteSample")} <ArrowUpRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SupplierMarquee({ marks }: { marks: SupplierMark[] }) {
+  const { t } = useLanguage();
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const isInView = useInView(marqueeRef, { amount: 0.1 });
+  const visibleMarks = marks.slice(0, 24);
+
+  return (
+    <div ref={marqueeRef} className={styles.marqueeViewport}>
+      <motion.div
+        className={styles.marqueeTrack}
+        animate={isInView && !reduceMotion ? { x: ["0%", "-50%"] } : { x: "0%" }}
+        transition={
+          isInView && !reduceMotion
+            ? { duration: 44, repeat: Infinity, ease: "linear" }
+            : { duration: 0 }
+        }
+      >
+        <div className={styles.marqueeGroup}>
+          {visibleMarks.map((mark) => (
+            <Link
+              key={mark.name}
+              href="/suppliers/registry"
+              className={styles.marqueeMark}
+              aria-label={`${t("registry.browse")}: ${mark.name}`}
+            >
+              <Image
+                src={mark.logo}
+                alt=""
+                width={150}
+                height={36}
+                sizes="150px"
+                className={styles.marqueeLogo}
+              />
+            </Link>
+          ))}
+        </div>
+        <div className={styles.marqueeGroup} aria-hidden="true">
+          {visibleMarks.map((mark) => (
+            <span key={`${mark.name}-duplicate`} className={styles.marqueeMark}>
+              <Image
+                src={mark.logo}
+                alt=""
+                width={150}
+                height={36}
+                sizes="150px"
+                className={styles.marqueeLogo}
+              />
+            </span>
+          ))}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+function RoleEntryStrip() {
+  const { t } = useLanguage();
+  const entries = [
+    {
+      href: "/hotels",
+      label: t("roles.forHotels"),
+      detail: t("roles.hotelsDetail"),
+      icon: ReceiptText,
+    },
+    {
+      href: "/suppliers/join",
+      label: t("roles.forSuppliers"),
+      detail: t("roles.suppliersDetail"),
+      icon: PackageCheck,
+    },
+    {
+      href: "/hovin",
+      label: t("roles.forLogistics"),
+      detail: t("roles.logisticsDetail"),
+      icon: CircleDollarSign,
+    },
+  ] as const;
+
+  return (
+    <section className={styles.roleStrip} aria-label="Join the network">
+      {entries.map(({ href, label, detail, icon: Icon }) => (
+        <Link key={href} href={href} className={styles.roleEntry}>
+          <span className={styles.roleIcon}>
+            <Icon strokeWidth={1.5} size={18} aria-hidden="true" />
+          </span>
+          <span>
+            <strong>{label}</strong>
+            <small>{detail}</small>
+          </span>
+          <ArrowRight size={17} aria-hidden="true" className={styles.roleArrow} />
+        </Link>
+      ))}
+    </section>
+  );
+}

@@ -44,12 +44,12 @@ export function RoleBenefits({ role = "procurement", variant, theme }: { role?: 
           style={{
             padding: 16,
             borderRadius: 8,
-            background: "var(--bg-surface-1)",
-            border: "1px solid var(--border-subtle)",
+            background: "var(--hv-surface)",
+            border: "1px solid var(--hv-border)",
           }}
         >
-          <h4 style={{ margin: "0 0 4px", color: "var(--text-primary)", fontSize: 14 }}>{b.title}</h4>
-          <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: 13 }}>{b.desc}</p>
+          <h4 style={{ margin: "0 0 4px", color: "var(--hv-text-primary)", fontSize: 14 }}>{b.title}</h4>
+          <p style={{ margin: 0, color: "var(--hv-text-secondary)", fontSize: 13 }}>{b.desc}</p>
         </div>
       ))}
     </div>

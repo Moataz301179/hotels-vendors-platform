@@ -128,7 +128,7 @@ export function ToastHost() {
             toast.tone === "ok"
               ? "border-emerald-600/30 bg-emerald-50 text-emerald-900 bg-emerald-50 text-emerald-900"
               : toast.tone === "warn"
-                ? "border-amber-500/30 bg-amber-50 text-amber-900 bg-amber-50 text-amber-900"
+                ? "border-[var(--hv-border)] bg-[var(--hv-surface)] text-[var(--hv-text-secondary)] bg-[var(--hv-surface)] text-[var(--hv-text-secondary)]"
                 : "border-red-600/30 bg-red-50 text-red-900 bg-red-50 text-red-900"
           }`}
         >

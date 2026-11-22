@@ -5,6 +5,7 @@ import { Redirect, useLocalSearchParams } from "expo-router";
 import { ScreenState } from "../src/components/ui";
 import { TabClassificationSurface } from "../src/screens/TabClassificationSurface";
 import { useLocale } from "../src/i18n";
+import { visualReviewEnabled } from "../src/release/visualReview";
 import { colors } from "../src/theme";
 import {
   carrierHome,
@@ -37,7 +38,11 @@ import {
 export default function Review() {
   const { screen = "sign-in" } = useLocalSearchParams<{ screen?: string }>();
   const { setLanguage, t } = useLocale();
-  if (process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW !== "1") return <Redirect href="/" />;
+  const visualReview = visualReviewEnabled({
+    isDev: typeof __DEV__ !== "undefined" && __DEV__,
+    flag: process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW,
+  });
+  if (!visualReview) return <Redirect href="/" />;
   const name = Array.isArray(screen) ? screen[0] : screen;
   useEffect(() => {
     setLanguage(name === "arabic-home" ? "ar" : "en");

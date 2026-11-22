@@ -1,19 +1,34 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getOnboardingActor } from "@/lib/v2-auth";
+import { getActor } from "@/lib/v2-auth";
+import { PermissionDeniedError, requireAnyPermission } from "@/lib/auth/rbac";
 
 /**
  * Tenant-scoped operational signals. These are derived from persisted records
  * on every request; the UI never presents demo or locally fabricated alerts.
  *
- * Alerts are a read-only operational surface. They resolve the actor through
- * the onboarding handoff so a user still completing their profile can see
- * signals for their own tenant, but the returned data is strictly
- * tenant-scoped and never grants access to other organizations.
+ * Alerts are a read-only operational surface. The actor is resolved from the
+ * authenticated session and every query is strictly tenant-scoped, so this
+ * surface never grants access to another organization's records.
  */
+
+const READ_PERMISSIONS = ['order:read', 'product:read', 'invoice:read', 'shipping:read', 'report:read'] as const;
+
 export async function GET() {
-  const actor = await getOnboardingActor();
+  const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+
+  try {
+    await requireAnyPermission(
+      { userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole },
+      [...READ_PERMISSIONS],
+    );
+  } catch (error) {
+    if (error instanceof PermissionDeniedError) {
+      return NextResponse.json({ error: "ALERTS_PERMISSION_REQUIRED" }, { status: 403 });
+    }
+    throw error;
+  }
 
   const now = new Date();
   const [lowStock, pendingOrders, dueInvoices, openOpportunities] = await Promise.all([

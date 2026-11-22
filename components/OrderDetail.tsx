@@ -35,7 +35,7 @@ export default function OrderDetail({ orderId, mode }: OrderDetailProps) {
   if (!order) {
     return (
       <div className="text-center py-12">
-        <AlertCircle size={24} className="mx-auto text-amber-400 mb-2" />
+        <AlertCircle size={24} className="mx-auto text-[var(--hv-text-secondary)] mb-2" />
         <p className="text-foreground-muted text-sm">Order not found or no data available for this tenant.</p>
         <p className="text-xs text-foreground-subtle">This is an honest empty state — not simulated data.</p>
       </div>

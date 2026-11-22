@@ -1,28 +1,237 @@
-.surface{display:grid;gap:22px;margin-top:28px}
-.hero{display:flex;align-items:center;justify-content:space-between;padding:28px;border:1px solid var(--line);background:var(--surface-raised);border-radius:6px}
-.hero h2{font-family:var(--font-display);font-weight:700;color:var(--ink);margin:0 0 8px}
-.hero p{color:var(--muted);font-size:0.95rem;line-height:1.6;margin:0}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;padding:24px}
-.field{display:flex;flex-direction:column;margin-bottom:12px}
-.field label{font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px}
-.field input{min-height:44px;padding:10px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.field input:focus{outline:2px solid var(--cobalt-600);outline-offset:1px;border-color:#9dc3e6}
-.checkboxLabel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
-.btnScan{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#1a222b}
-.btnScan:hover{background:#9dc3e6}
-.btnScan:disabled{opacity:.6;cursor:not-allowed}
-.result{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
-.resultBadge{display:inline-block;padding:4px 12px;border-radius:3px;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
-.resultBadgeGREEN{background:#e4f1e9;color:#25624a}
-.resultBadgeYELLOW{background:#f5ecd9;color:#8a5b11}
-.resultBadgeRED{background:#fff1f0;color:#b0432f}
-.resultVerdict{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;margin-bottom:8px}
-.reasons{margin:0 0 12px;padding-left:20px}
-.attestation{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:8px}
-.actions{display:flex;gap:8px}
-.btnConfirm{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#1a222b}
-.btnConfirm:hover{background:#9dc3e6}
-.btnCancel{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
-@media(max-width:760px){
-  .form{grid-template-columns:1fr}
+.surface {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 16px;
+  background: var(--hv-bg-canvas);
+  color: var(--hv-text-primary);
+}
+
+.hero,
+.form,
+.result {
+  border: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-surface);
+  color: var(--hv-text-primary);
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+}
+
+.hero :global(.eyebrow) {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 8px;
+  padding: 5px 8px;
+  border: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-elevated);
+  color: var(--hv-text-primary);
+}
+
+.hero h2 {
+  margin: 0 0 6px;
+  color: var(--hv-text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.hero p {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--hv-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  color: var(--hv-text-primary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input {
+  min-height: 44px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--hv-border-subtle);
+  border-radius: 0;
+  background: var(--hv-bg-elevated);
+  color: var(--hv-text-primary);
+  font: inherit;
+}
+
+.field input::placeholder {
+  color: var(--hv-text-secondary);
+  opacity: 1;
+}
+
+.field input:focus {
+  border-color: var(--hv-border-subtle);
+  outline: 2px solid var(--hv-text-primary);
+  outline-offset: 1px;
+}
+
+.checkboxLabel {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--hv-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.checkboxLabel input {
+  width: 18px;
+  min-height: 18px;
+  accent-color: var(--hv-button-bg);
+}
+
+.btnScan,
+.btnConfirm,
+.btnCancel {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--hv-border-subtle);
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.btnScan,
+.btnConfirm {
+  background: var(--hv-button-bg);
+  color: var(--hv-button-text);
+}
+
+.btnCancel {
+  background: transparent;
+  color: var(--hv-text-primary);
+}
+
+.btnScan:hover,
+.btnConfirm:hover,
+.btnCancel:hover {
+  border-color: var(--hv-border-subtle);
+  background: var(--hv-bg-elevated);
+  color: var(--hv-text-primary);
+}
+
+.btnScan:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.btnScan:focus-visible,
+.btnConfirm:focus-visible,
+.btnCancel:focus-visible {
+  outline: 2px solid var(--hv-text-primary);
+  outline-offset: 2px;
+}
+
+.result {
+  padding: 16px;
+}
+
+.resultBadge {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 5px 9px;
+  border: 1px solid var(--hv-border-subtle);
+  border-radius: 0;
+  background: var(--hv-bg-elevated);
+  color: var(--hv-text-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.resultBadgeGREEN {
+  border-color: var(--status-verified);
+  color: var(--status-verified);
+}
+
+.resultVerdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--hv-text-primary);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.reasons {
+  margin: 0 0 12px;
+  padding-inline-start: 20px;
+  color: var(--hv-text-secondary);
+}
+
+.attestation {
+  margin-bottom: 10px;
+  color: var(--hv-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .surface {
+    margin-top: 16px;
+    padding: 10px;
+  }
+
+  .hero,
+  .form,
+  .result {
+    padding: 14px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions > button {
+    width: 100%;
+  }
 }

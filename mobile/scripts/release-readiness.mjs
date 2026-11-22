@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const appJson = JSON.parse(readFileSync(resolve(root, "app.json"), "utf8"));
 const easJsonPath = resolve(root, "eas.json");
+const VISUAL_REVIEW_KEY = "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW";
 const failures = [];
 const warnings = [];
 
@@ -18,11 +19,19 @@ function req(cond, message) {
   if (!cond) failures.push(message);
 }
 
+/** Fail closed: anything other than unset/empty/"0" blocks a store build. */
+function visualReviewEnabled(value) {
+  if (value === undefined || value === null) return false;
+  const normalized = String(value).trim();
+  return normalized !== "" && normalized !== "0";
+}
+
 function warn(cond, message) {
   if (!cond) warnings.push(message);
 }
 
 req(existsSync(easJsonPath), "mobile/eas.json is missing");
+const easJson = existsSync(easJsonPath) ? JSON.parse(readFileSync(easJsonPath, "utf8")) : null;
 req(appJson.expo?.ios?.bundleIdentifier === "com.hotelsvendors.hovin", "iOS bundle id must be com.hotelsvendors.hovin");
 req(appJson.expo?.android?.package === "com.hotelsvendors.hovin", "Android package must be com.hotelsvendors.hovin");
 req(appJson.expo?.version, "expo.version is required");
@@ -35,6 +44,22 @@ req(!plugins.includes("react-native-reanimated"), "Do not list react-native-rean
 
 const projectId = appJson.expo?.extra?.eas?.projectId;
 req(projectId && projectId !== "REPLACE_WITH_EAS_PROJECT_ID", "Set expo.extra.eas.projectId after `eas init`");
+
+req(
+  !visualReviewEnabled(process.env[VISUAL_REVIEW_KEY]),
+  `${VISUAL_REVIEW_KEY} must be unset or "0" for a store-bound release (the no-auth gallery is dev-only)`,
+);
+
+// Release-bound EAS profiles must pin the gallery off in the build env, not
+// merely rely on the operator's shell being clean.
+for (const profileName of ["production", "preview"]) {
+  const profile = easJson?.build?.[profileName];
+  if (!profile) continue;
+  req(
+    profile?.env?.[VISUAL_REVIEW_KEY] === "0",
+    `eas.json build.${profileName}.env.${VISUAL_REVIEW_KEY} must be "0"`,
+  );
+}
 
 warn(Boolean(process.env.EXPO_TOKEN), "EXPO_TOKEN not set — EAS cloud builds cannot authenticate");
 warn(Boolean(process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY), "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY not set");

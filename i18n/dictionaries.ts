@@ -161,7 +161,7 @@ export const en = {
 
   market: {
     k: "Marketplace", t: "Buy for the property, supplier-neutral",
-    sub: "Vetted suppliers, listed EGP pricing and lead times. Every line shows who supplies it.",
+    sub: "Browse the hospitality catalog with listed EGP pricing and lead times. Supplier identity stays sealed until the authorized stage.",
     allCat: "All categories",
     searchPh: "Search products, SKU, supplier…",
     sortLabel: "Sort", sortName: "Name A–Z", sortPriceAsc: "Price: low to high", sortPriceDesc: "Price: high to low",
@@ -703,7 +703,7 @@ export const ar: Dict = {
 
   market: {
     k: "السوق", t: "اشترِ لفندقك، بحياد تجاه المورّد",
-    sub: "موردون معتمدون وأسعار معلنة بالجنيه المصري ومدد توريد. كل بند يُظهر من يوفّره.",
+    sub: "تصفّح كتالوج الضيافة بأسعار معلنة بالجنيه المصري ومدد توريد. تظل هوية المورّد مخفية حتى المرحلة المصرّح بها.",
     allCat: "كل الفئات",
     searchPh: "ابحث عن منتج، رمز، مورّد…",
     sortLabel: "ترتيب", sortName: "الاسم أ–ي", sortPriceAsc: "السعر: من الأقل", sortPriceDesc: "السعر: من الأعلى",

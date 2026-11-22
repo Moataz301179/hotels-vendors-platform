@@ -31,7 +31,7 @@ export async function GET(request: Request) {
   if ("error" in auth) return auth.error;
   const tenantId = new URL(request.url).searchParams.get("tenantId");
   if (!tenantId) return NextResponse.json({ departments: [] });
-  const targetTenant = await managedHotelTenant(auth.actor.tenantId, tenantId);
+  const targetTenant = await managedHotelTenant({ userId: auth.actor.id, tenantId: auth.actor.tenantId, platformRole: auth.actor.platformRole }, tenantId);
   if (!targetTenant) return NextResponse.json({ error: "HOTEL_TENANT_NOT_FOUND" }, { status: 404 });
   const departments = await prisma.department.findMany({
     where: { tenantId: targetTenant.id, deletedAt: null },
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   if ("error" in auth) return auth.error;
   const parsed = departmentInput.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "HOTEL_TENANT_NAME_AND_CODE_REQUIRED" }, { status: 400 });
-  const targetTenant = await managedHotelTenant(auth.actor.tenantId, parsed.data.tenantId);
+  const targetTenant = await managedHotelTenant({ userId: auth.actor.id, tenantId: auth.actor.tenantId, platformRole: auth.actor.platformRole }, parsed.data.tenantId);
   if (!targetTenant) return NextResponse.json({ error: "HOTEL_TENANT_NOT_FOUND" }, { status: 404 });
   try {
     const department = await prisma.$transaction(async (tx) => {

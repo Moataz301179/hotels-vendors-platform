@@ -507,7 +507,12 @@ export async function ensureDeliveryCode(actor: PhoneActor, plan: MobilePlan, or
   if (plan.workspace === "carrier-code" && assignment.carrierTenantId !== actor.tenantId) return { available: false as const, reason: "ORDER_NOT_FOUND" };
 
   const existing = await prisma.deliveryConfirmationCode.findFirst({
-    where: { orderId, deletedAt: null },
+    where: {
+      orderId,
+      hotelTenantId: assignment.hotelTenantId,
+      carrierTenantId: assignment.carrierTenantId,
+      deletedAt: null,
+    },
     select: { code: true, confirmedAt: true },
   });
   if (existing) {
@@ -523,7 +528,12 @@ export async function ensureDeliveryCode(actor: PhoneActor, plan: MobilePlan, or
   } catch (error) {
     if (!isUniqueConflict(error)) throw error;
     const raced = await prisma.deliveryConfirmationCode.findFirst({
-      where: { orderId, deletedAt: null },
+      where: {
+        orderId,
+        hotelTenantId: assignment.hotelTenantId,
+        carrierTenantId: assignment.carrierTenantId,
+        deletedAt: null,
+      },
       select: { code: true, confirmedAt: true },
     });
     if (!raced) throw error;

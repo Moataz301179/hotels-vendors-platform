@@ -1,78 +1,107 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import styles from "./homepage-editorial.module.css";
 
-import styles from "./hero-carousel.module.css";
+export type HeroSlide = {
+  src: string;
+  alt: string;
+  label: string;
+  objectPosition?: string;
+};
 
-const slides = [
-  {
-    label: "Restaurants & bars",
-    title: "Browse and source for service that never pauses.",
-    description: "Start with visual product references for food, beverage, table service and commercial kitchen operations.",
-    href: "/marketplace?category=Restaurants%20%26%20bars",
-    action: "Explore the sourcing area",
-    image: "/category-food-beverage.png",
-    alt: "Hotel kitchen and dining operations ready for service",
-  },
-  {
-    label: "Housekeeping & guest rooms",
-    title: "Make daily turnover easier to control.",
-    description: "Find reference products for linen, cleaning consumables, guest amenities and room readiness.",
-    href: "/marketplace?category=Housekeeping%20%26%20laundry",
-    action: "Explore housekeeping",
-    image: "/category-housekeeping.png",
-    alt: "Hotel housekeeping room prepared for guest-room turnover",
-  },
-  {
-    label: "Engineering & furniture",
-    title: "Keep property systems and spaces ready.",
-    description: "Move technical requirements into a controlled sourcing request without turning discovery into a public offer.",
-    href: "/marketplace?category=Engineering%20%26%20maintenance",
-    action: "Explore engineering",
-    image: "/category-engineering-ffe.png",
-    alt: "Hotel engineering bench with property maintenance components",
-  },
-  {
-    label: "HOVIN receiving",
-    title: "Receive, confirm and keep the evidence attached.",
-    description: "HOVIN supports assigned receiving handoffs; people still confirm quantities and condition before a record moves on.",
-    href: "/hovin",
-    action: "Explore HOVIN",
-    image: "/hovin-receiving-field.jpg",
-    alt: "Hotel receiving handoff verification on HOVIN",
-  },
-] as const;
+const ROTATION_MS = 5200;
+const editorialEase = [0.22, 1, 0.36, 1] as const;
 
-export function HeroCarousel() {
-  const [active, setActive] = useState(0);
-  const slide = slides[active];
+export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const frameRef = useRef<HTMLDivElement>(null);
 
-  const previous = () => setActive((current) => (current + slides.length - 1) % slides.length);
-  const next = () => setActive((current) => (current + 1) % slides.length);
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIndex(Math.floor(Math.random() * slides.length));
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [slides.length]);
+
+  useEffect(() => {
+    if (paused || reduceMotion || slides.length < 2) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => {
+        const offset = 1 + Math.floor(Math.random() * (slides.length - 1));
+        return (current + offset) % slides.length;
+      });
+    }, ROTATION_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, reduceMotion, slides.length]);
+
+  const slide = slides[index] ?? slides[0];
+
+  function move(step: number) {
+    setIndex((current) => (current + step + slides.length) % slides.length);
+  }
 
   return (
-    <section className={styles.carousel} aria-roledescription="carousel" aria-label="HotelsVendors sourcing journeys">
-      <div className={styles.imageFrame}>
-        <Image key={slide.image} src={slide.image} alt={slide.alt} fill priority={active === 0} sizes="(max-width: 950px) calc(100vw - 48px), 58vw" />
-        <p className={styles.imageLabel}><span>{slide.label}</span><b>{String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}</b></p>
-      </div>
-      <div className={styles.content}>
-        <h2>{slide.title}</h2>
-        <p>{slide.description}</p>
-        <Link href={slide.href} className={styles.action}>{slide.action} <ArrowRight size={17} aria-hidden="true" /></Link>
-      </div>
-      <div className={styles.controls}>
-        <div className={styles.tabs} aria-label="Choose a sourcing area">
-          {slides.map((item, index) => <button key={item.label} type="button" onClick={() => setActive(index)} aria-label={`Show ${item.label}`} aria-current={index === active ? "true" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}</button>)}
+    <div
+      ref={frameRef}
+      className={styles.heroCarousel}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <AnimatePresence initial={false} mode="sync">
+        <motion.div
+          key={slide.src}
+          className={styles.heroSlide}
+          initial={reduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.08, x: index % 2 === 0 ? -26 : 26 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.03, x: index % 2 === 0 ? 20 : -20 }}
+          transition={{ duration: reduceMotion ? 0 : 1.35, ease: editorialEase }}
+        >
+          <Image
+            src={slide.src}
+            alt={slide.alt}
+            fill
+            priority
+            unoptimized
+            sizes="(max-width: 900px) 100vw, 1320px"
+            className={styles.heroSlideImage}
+            style={{ objectPosition: slide.objectPosition ?? "center" }}
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      <div className={styles.heroFrameVeil} aria-hidden="true" />
+
+      <div className={styles.heroCarouselChrome}>
+        <p className={styles.heroCarouselLabel} aria-live="polite">
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          {slide.label}
+        </p>
+        <div className={styles.heroCarouselControls}>
+          <button type="button" onClick={() => move(-1)} aria-label="Previous hospitality image">
+            ←
+          </button>
+          {slides.map((item, dotIndex) => (
+            <button
+              key={item.src}
+              type="button"
+              className={dotIndex === index ? styles.heroDotActive : styles.heroDot}
+              onClick={() => setIndex(dotIndex)}
+              aria-label={`Show image ${dotIndex + 1}: ${item.label}`}
+              aria-current={dotIndex === index}
+            />
+          ))}
+          <button type="button" onClick={() => move(1)} aria-label="Next hospitality image">
+            →
+          </button>
         </div>
-        <div className={styles.arrows}>
-          <button type="button" onClick={previous} aria-label="Previous sourcing area"><ArrowLeft size={18} /></button>
-          <button type="button" onClick={next} aria-label="Next sourcing area"><ArrowRight size={18} /></button>
-        </div>
       </div>
-    </section>
+    </div>
   );
 }

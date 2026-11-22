@@ -27,7 +27,13 @@ export async function GET(
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   const { correlationId } = await params;
-  const signals = await poJourneyOrchestrator.getRoleNextActions(correlationId, actor.platformRole);
+  // Tenant identity is derived from persisted journey events, not from the
+  // client-supplied correlationId or a request header.
+  const journey = await poJourneyOrchestrator.getJourneyTenant(correlationId);
+  if (!journey || journey.tenantId !== actor.tenantId) {
+    return NextResponse.json({ error: "JOURNEY_NOT_FOUND" }, { status: 404 });
+  }
+  const signals = await poJourneyOrchestrator.getRoleNextActions(correlationId, actor.platformRole, actor.tenantId);
   return NextResponse.json({ role: actor.platformRole, correlationId, signals, disclaimer: "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults." });
 }
 
@@ -38,6 +44,13 @@ export async function POST(
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   const { correlationId } = await params;
+  // A known journey may only be extended by its owning tenant. For a brand-new
+  // journey the actor's own tenant is authoritative; the client cannot inject
+  // another tenant's orderId via the correlationId.
+  const existingJourney = await poJourneyOrchestrator.getJourneyTenant(correlationId);
+  if (existingJourney && existingJourney.tenantId !== actor.tenantId) {
+    return NextResponse.json({ error: "JOURNEY_NOT_FOUND" }, { status: 404 });
+  }
 
   const parsed = transitionSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
@@ -61,8 +74,8 @@ export async function POST(
 
   const event = await poJourneyOrchestrator.recordTransition({
     context: {
-      orderId: correlationId,
-      tenantId: actor.tenantId,
+      orderId: existingJourney?.orderId ?? correlationId,
+      tenantId: existingJourney?.tenantId ?? actor.tenantId,
       actorRole: actor.platformRole,
       actorId: actor.id,
       correlationId,

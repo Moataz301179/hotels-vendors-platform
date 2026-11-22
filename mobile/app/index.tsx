@@ -3,8 +3,12 @@ import { Redirect, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ScreenState } from "../src/components/ui";
 import { useLocale } from "../src/i18n";
+import { visualReviewEnabled } from "../src/release/visualReview";
 
-const visualReview = process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW === "1";
+const visualReview = visualReviewEnabled({
+  isDev: typeof __DEV__ !== "undefined" && __DEV__,
+  flag: process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW,
+});
 const AUTH_STARTUP_TIMEOUT_MS = 8_000;
 
 export default function Index() {

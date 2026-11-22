@@ -44,7 +44,7 @@ export function BrandLogo({
             className="font-semibold uppercase whitespace-nowrap"
             style={{
               fontSize: dims.text,
-              color: "var(--foreground)",
+              color: "var(--hv-text-primary)",
               letterSpacing: "0.05em",
               fontFamily: "var(--font-display), system-ui, sans-serif",
             }}
@@ -56,7 +56,7 @@ export function BrandLogo({
               className="uppercase whitespace-nowrap"
               style={{
                 fontSize: dims.tagline,
-                color: "var(--foreground-muted)",
+                color: "var(--hv-text-secondary)",
                 letterSpacing: "0.05em",
                 fontFamily: "var(--font-display), system-ui, sans-serif",
               }}

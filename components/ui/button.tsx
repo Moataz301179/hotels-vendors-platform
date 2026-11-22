@@ -11,24 +11,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-600)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--hv-button-bg)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--accent-500)] text-white hover:bg-[var(--accent-600)] active:scale-[0.98]",
+          "border border-[var(--hv-border)] bg-[var(--hv-button-bg)] text-[var(--hv-button-text)] hover:bg-[var(--hv-button-bg)] hover:opacity-90 active:scale-[0.98]",
         destructive:
-          "bg-[var(--error)] text-white hover:opacity-90 active:scale-[0.98]",
+          "bg-[var(--hv-text-primary)] text-white hover:opacity-90 active:scale-[0.98]",
         outline:
-          "border border-[var(--border-default)] bg-transparent text-foreground hover:bg-surface-hover hover:border-[var(--border-strong)]",
+          "border border-[var(--border-default)] bg-transparent text-foreground hover:bg-surface-hover hover:border-[var(--hv-border)]",
         secondary:
           "bg-surface-raised text-foreground hover:bg-surface-hover",
         ghost:
           "text-foreground-secondary hover:text-foreground hover:bg-surface-hover",
         glass:
-          "bg-[var(--glass-bg)] backdrop-blur-md border border-[var(--glass-border)] text-foreground hover:bg-white/[0.07] hover:border-white/10",
+          "bg-[var(--hv-surface)] backdrop-blur-md border border-[var(--hv-border)] text-foreground hover:bg-white/[0.07] hover:border-white/10",
         link:
-          "text-[var(--accent-500)] underline-offset-4 hover:underline",
+          "text-[var(--hv-button-bg)] underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2",

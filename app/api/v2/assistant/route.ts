@@ -236,7 +236,7 @@ async function collectProcurementTools(
 
   if (permitted.has("catalog_snapshot")) {
     const [catalog, suppliers] = await Promise.all([
-      prisma.product.count({ where: { deletedAt: null, status: "ACTIVE", supplier: { deletedAt: null, status: "ACTIVE", isVerified: true } } }),
+      prisma.product.count({ where: { tenantId, deletedAt: null, status: "ACTIVE", supplier: { deletedAt: null, status: "ACTIVE", isVerified: true } } }),
       prisma.supplier.count({ where: { tenantId, deletedAt: null, status: "ACTIVE", isVerified: true } }),
     ]);
     results.push(observedTool("catalog_snapshot", { activeVerifiedProducts: catalog, verifiedActiveSuppliers: suppliers, currency: "EGP" }, "verified active supplier catalog"));

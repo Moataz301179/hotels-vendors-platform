@@ -5,7 +5,7 @@ import { HV_THEME } from "@/components/theme/tokens";
 /**
  * HOTELSVENDORS Institutional Header
  * Mirrors ICE.com's dark institutional header:
- * - Solid #0A0A0A background (owner-locked)
+ * - Solid var(--hv-text-secondary) background (owner-locked)
  * - Top utility bar with trust badges (ETA compliant, 48h payout, 1.5% fees)
  * - Main navigation (Products | Suppliers | Insights | Solutions | Support)
  * - Search + mobile menu
@@ -47,7 +47,7 @@ export function InstitutionalHeader({ showTrustBar = true }: InstitutionalHeader
           className="mx-auto flex h-16 items-center justify-between gap-4 px-[--hv-px]"
           style={{ maxWidth: HV_THEME.layout.containerMax }}
         >
-          {/* Logo — charcoal bg + #FF3D00 accent */}
+          {/* Logo — charcoal bg + var(--hv-text-secondary) accent */}
           <Link href="/" className="flex items-center gap-3">
             <div
               className="flex h-8 w-8 items-center justify-center rounded"

@@ -3,17 +3,24 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 export type AccentMode = "orange" | "lime";
+export type ThemeMode = "light" | "dark";
 
 interface ThemeContextType {
   accent: AccentMode;
   setAccent: (mode: AccentMode) => void;
   toggleAccent: () => void;
+  mode: ThemeMode;
+  setMode: (mode: ThemeMode) => void;
+  toggleMode: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
   accent: "orange",
   setAccent: () => {},
   toggleAccent: () => {},
+  mode: "light",
+  setMode: () => {},
+  toggleMode: () => {},
 });
 
 export function useTheme() {
@@ -22,17 +29,27 @@ export function useTheme() {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [accent, setAccentState] = useState<AccentMode>("orange");
-  const [mounted, setMounted] = useState(false);
+  const [mode, setModeState] = useState<ThemeMode>("light");
 
   useEffect(() => {
-    setMounted(true);
+    let active = true;
     const saved = localStorage.getItem("hv-accent-mode") as AccentMode | null;
-    if (saved === "lime" || saved === "orange") {
-      setAccentState(saved);
-      document.documentElement.setAttribute("data-accent", saved);
-    } else {
-      document.documentElement.setAttribute("data-accent", "orange");
-    }
+    const initialAccent: AccentMode = saved === "lime" || saved === "orange" ? saved : "orange";
+    document.documentElement.setAttribute("data-accent", initialAccent);
+
+    const savedMode = localStorage.getItem("hv-theme-mode");
+    const initialMode: ThemeMode = savedMode === "light" || savedMode === "dark"
+      ? savedMode
+      : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", initialMode);
+    document.documentElement.style.colorScheme = initialMode;
+
+    Promise.resolve().then(() => {
+      if (!active) return;
+      setAccentState(initialAccent);
+      setModeState(initialMode);
+    });
+    return () => { active = false; };
   }, []);
 
   const setAccent = (mode: AccentMode) => {
@@ -46,13 +63,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setAccent(next);
   };
 
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return <>{children}</>;
-  }
+  const setMode = (nextMode: ThemeMode) => {
+    setModeState(nextMode);
+    localStorage.setItem("hv-theme-mode", nextMode);
+    document.documentElement.setAttribute("data-theme", nextMode);
+    document.documentElement.style.colorScheme = nextMode;
+  };
+
+  const toggleMode = () => {
+    setMode(mode === "light" ? "dark" : "light");
+  };
 
   return (
-    <ThemeContext.Provider value={{ accent, setAccent, toggleAccent }}>
+    <ThemeContext.Provider value={{ accent, setAccent, toggleAccent, mode, setMode, toggleMode }}>
       {children}
     </ThemeContext.Provider>
   );

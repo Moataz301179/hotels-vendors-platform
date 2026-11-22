@@ -17,18 +17,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useNotifications, type Notification, type NotificationType } from "./notification-context";
 
 const TYPE_ICON: Record<NotificationType, React.ReactNode> = {
-  info: <Info size={14} className="text-blue-400" />,
+  info: <Info size={14} className="text-[var(--hv-button-bg)]" />,
   success: <CheckCircle2 size={14} className="text-emerald-400" />,
-  warning: <AlertTriangle size={14} className="text-amber-400" />,
+  warning: <AlertTriangle size={14} className="text-[var(--hv-text-secondary)]" />,
   error: <AlertCircle size={14} className="text-red-400" />,
   order: <ShoppingCart size={14} className="text-accent-base" />,
   message: <MessageSquare size={14} className="text-cyan-400" />,
 };
 
 const TYPE_BG: Record<NotificationType, string> = {
-  info: "bg-blue-400/10",
+  info: "bg-[var(--hv-button-bg)]",
   success: "bg-emerald-400/10",
-  warning: "bg-amber-400/10",
+  warning: "bg-[var(--hv-surface)]",
   error: "bg-red-400/10",
   order: "bg-accent-base/20",
   message: "bg-cyan-400/10",
@@ -75,7 +75,7 @@ function NotificationItem({
     >
       {/* Unread indicator */}
       {!notification.read && (
-        <span className="absolute top-3.5 left-3 w-1.5 h-1.5 rounded-full bg-accent-base ring-2 ring-[#1a1a1a]" />
+        <span className="absolute top-3.5 left-3 w-1.5 h-1.5 rounded-full bg-accent-base ring-2 ring-[var(--hv-text-secondary)]" />
       )}
 
       <div className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${TYPE_BG[notification.type]}`}>
@@ -151,10 +151,10 @@ export function NotificationBell() {
       >
         <Bell size={18} />
         {/* Demo red dot */}
-        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent-base ring-2 ring-[#121212]" />
+        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent-base ring-2 ring-[var(--hv-text-secondary)]" />
         {/* Unread badge */}
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center ring-2 ring-[#121212]">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center ring-2 ring-[var(--hv-text-secondary)]">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -168,7 +168,7 @@ export function NotificationBell() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-[24rem] rounded-2xl border border-white/[0.06] bg-[#1a1a1a]/95 backdrop-blur-2xl shadow-2xl shadow-black/40 z-50 overflow-hidden"
+            className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-[24rem] rounded-2xl border border-white/[0.06] bg-[var(--hv-text-secondary)]/95 backdrop-blur-2xl shadow-2xl shadow-black/40 z-50 overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">

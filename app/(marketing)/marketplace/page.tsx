@@ -1,10 +1,10 @@
-import Link from 'next/link';
-import { ArrowRight, PackageCheck, RefreshCw } from 'lucide-react';
 import { prisma } from '@/lib/prisma';
 import { publicPageMetadata } from '@/lib/seo';
 import { publicMarketplaceDirectoryProfileWhere } from '@/lib/directory/public-marketplace';
 import { publicDirectoryFields, publicDirectoryText } from '@/lib/directory/public-directory-profile';
+import { firstDirectoryImage } from '@/lib/directory/listing-visual';
 import { MarketplaceDirectory } from '@/components/marketing/marketplace-directory';
+import { getRealSupplierProducts, getRealSupplierProductsByIds } from '@/lib/catalog/real-supplier-catalog';
 
 export const metadata = publicPageMetadata(
   'Hospitality Vendor Sourcing',
@@ -26,16 +26,19 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
   const entries = directoryProfiles?.flatMap((profile) => {
     const category = profile.category ?? null;
     const fields = publicDirectoryFields(profile);
-    // A category photograph is navigation artwork, not product evidence. Do not
-    // attach it to every directory record when no reviewed, first-party product
-    // image has been approved for publication.
-    return fields ? [{ id: profile.id, itemType: profile.itemType, ...fields, category, image: null, description: publicDirectoryText(profile.description) }] : [];
+    const image = firstDirectoryImage(profile.images, profile.attributes);
+    return fields ? [{ id: profile.id, itemType: profile.itemType, ...fields, category, image, description: publicDirectoryText(profile.description) }] : [];
   }) ?? [];
   const unavailable = directoryProfiles === null;
-
+  const refreshedProducts = getRealSupplierProductsByIds([
+    '9b062488ecac2fa415fd8aab222250ee', '34167b5886de2bd5fd18f78218cf56b1',
+    'b894957acf012a5d45bbbfc33c966c96', '04014845e926d7a3e499cba3ebaaca41',
+    '6228b9ff227126d918e3948daad04420', 'c7236d7d95534097e17489fecae45adb',
+    '9048caddf1ee323343ad6573680016e3',
+  ]);
+  const featuredIds = new Set(refreshedProducts.map(product => product.id));
+  const realSupplierProducts = [...refreshedProducts, ...getRealSupplierProducts(36, 3).filter(product => !featuredIds.has(product.id))];
   return <main className="hv-public-page hv-marketplace">
-    {entries.length && !unavailable ? <MarketplaceDirectory entries={entries} initialCategory={selectedCategory} /> : <section className="hv-public-section"><div className="shell">
-      {unavailable ? <div className="hv-market-empty hv-market-error"><span className="hv-market-empty-icon"><RefreshCw size={23}/></span><div><h1>The reviewed directory is unavailable.</h1><p>No product, price or commercial term is being substituted while the data source is unavailable. Try again, or start a controlled requirement from a hotel workspace.</p><Link href="/marketplace" className="hv-public-text-link">Try again <ArrowRight size={15}/></Link></div></div> : <div className="hv-market-empty"><span className="hv-market-empty-icon"><PackageCheck size={25}/></span><div><h1>No reviewed references are published in this area yet.</h1><p>The directory will not invent products, prices or Vendor attribution. Hotels can create a structured requirement for an exact product or service.</p><Link href="/login?redirect_url=%2Fworkspace%2Fmarketplace" className="hv-public-text-link">Start a controlled requirement <ArrowRight size={15}/></Link></div></div>}
-    </div></section>}
+    <MarketplaceDirectory entries={entries} products={realSupplierProducts} initialCategory={selectedCategory} unavailable={unavailable} />
   </main>;
 }

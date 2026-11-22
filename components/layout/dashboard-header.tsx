@@ -43,12 +43,12 @@ export function DashboardHeader({ role, user, onMenuClick, onCmdOpen }: Dashboar
   const { totalItems, toggleCart } = useCart();
 
   return (
-    <header className="h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 sticky top-0 z-30 bg-[#232831]/95 backdrop-blur-xl border-b border-white/10">
+    <header className="h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 sticky top-0 z-30 bg-[var(--hv-button-bg)]/95 backdrop-blur-xl border-b border-white/10">
       {/* Left: Mobile Menu + Logo */}
       <div className="flex items-center gap-3 sm:gap-4 min-w-0">
         <button
           onClick={onMenuClick}
-          className="p-2 rounded-lg text-white/60 hover:text-[#60a5fa] hover:bg-surface-2 transition-colors flex-shrink-0"
+          className="p-2 rounded-lg text-white/60 hover:text-[var(--hv-button-bg)] hover:bg-surface-2 transition-colors flex-shrink-0"
           aria-label="Open menu"
         >
           <Menu size={20} />
@@ -81,7 +81,7 @@ export function DashboardHeader({ role, user, onMenuClick, onCmdOpen }: Dashboar
             if (trial.isExpired) return null;
             return (
               <span className="flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider"
-                style={{ backgroundColor: "var(--accent-muted)", color: "var(--accent-base)" }}>
+                style={{ backgroundColor: "var(--hv-surface)", color: "var(--hv-button-bg)" }}>
                 <Clock size={10} />
                 Trial {trial.daysRemaining}d
               </span>
@@ -116,7 +116,7 @@ export function DashboardHeader({ role, user, onMenuClick, onCmdOpen }: Dashboar
         >
           <ShoppingCart size={18} />
           {totalItems > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent-base text-[11px] font-bold text-surface flex items-center justify-center ring-2 ring-[var(--surface-1)]">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-accent-base text-[11px] font-bold text-surface flex items-center justify-center ring-2 ring-[var(--hv-surface)]">
               {totalItems > 99 ? "99+" : totalItems}
             </span>
           )}

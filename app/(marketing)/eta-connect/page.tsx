@@ -126,7 +126,7 @@ export default function EtaConnectPage() {
         <div className="shell text-center max-w-2xl mx-auto">
           <p className="eyebrow">Privacy</p>
           <h2 className="text-2xl font-semibold mt-2">Your data never leaves your organization.</h2>
-          <p className="mt-3" style={{ color: "var(--muted)" }}>Your organization controls whether an authorized source is submitted for review. Until activation has been verified for that organization, HotelsVendors does not describe it as a live ETA connection.</p>
+          <p className="mt-3" style={{ color: "var(--hv-text-secondary)" }}>Your organization controls whether an authorized source is submitted for review. Until activation has been verified for that organization, HotelsVendors does not describe it as a live ETA connection.</p>
           <Link href="/login?redirect_url=%2Feta-compliance" className="btn btn-blue mt-6 inline-flex items-center gap-2">
             Get started <ArrowRight size={16} />
           </Link>

@@ -70,7 +70,7 @@ export function SearchBar({
         <div
           className={`flex items-center gap-3 rounded-xl border bg-white/[0.03] px-4 py-3 transition-all duration-200 ${
             isFocused
-              ? "border-accent-base/50 shadow-[0_0_20px_rgba(139,10,30,0.15)]"
+              ? "border-accent-base/50 shadow-[0_0_20px_var(--hv-text-secondary)]"
               : "border-white/[0.08] hover:border-white/[0.12]"
           }`}
         >
@@ -97,7 +97,7 @@ export function SearchBar({
             type="button"
             onClick={() => setShowFilters(!showFilters)}
             className={`relative p-1.5 rounded-lg transition-colors ${
-              showFilters ? "bg-accent-base/20 text-[#a68b5a]" : "text-white/30 hover:text-white/60"
+              showFilters ? "bg-accent-base/20 text-[var(--hv-text-secondary)]" : "text-white/30 hover:text-white/60"
             }`}
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -155,7 +155,7 @@ export function SearchBar({
                       <button
                         key={s}
                         onClick={() => handleSuggestionClick(s)}
-                        className="px-2.5 py-1 rounded-lg bg-accent-base/10 border border-accent-base/20 text-xs text-[#a68b5a]/80 hover:text-[#a68b5a] hover:border-accent-base/40 transition-colors"
+                        className="px-2.5 py-1 rounded-lg bg-accent-base/10 border border-accent-base/20 text-xs text-[var(--hv-text-secondary)]/80 hover:text-[var(--hv-text-secondary)] hover:border-accent-base/40 transition-colors"
                       >
                         {s}
                       </button>
@@ -245,7 +245,7 @@ function FilterSelect({
         onChange={(e) => onChange(e.target.value === "" ? undefined : e.target.value)}
         className="px-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white outline-none focus:border-accent-base/50 transition-colors appearance-none"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='var(--hv-text-primary)' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")`,
           backgroundRepeat: "no-repeat",
           backgroundPosition: "right 12px center",
         }}

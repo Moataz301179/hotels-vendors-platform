@@ -17,11 +17,11 @@ interface AuthorityMatrixWidgetProps {
 
 export function AuthorityMatrixWidget({ tiers, currentAmount }: AuthorityMatrixWidgetProps) {
   return (
-    <div className="rounded-2xl border bg-surface-1 p-5" style={{ borderColor: "var(--accent-base)22" }}>
+    <div className="rounded-2xl border bg-surface-1 p-5" style={{ borderColor: "var(--hv-button-bg)22" }}>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--accent-base)15", border: "1px solid var(--accent-base)40" }}>
-            <Shield size={14} style={{ color: "var(--accent-base)" }} />
+          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "var(--hv-button-bg)15", border: "1px solid var(--hv-button-bg)40" }}>
+            <Shield size={14} style={{ color: "var(--hv-button-bg)" }} />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-foreground">Authority Matrix</h3>
@@ -29,7 +29,7 @@ export function AuthorityMatrixWidget({ tiers, currentAmount }: AuthorityMatrixW
           </div>
         </div>
         {currentAmount && (
-          <span className="text-[12px] font-medium px-2.5 py-1 rounded-full" style={{ background: "var(--accent-base)10", color: "var(--accent-base)" }}>
+          <span className="text-[12px] font-medium px-2.5 py-1 rounded-full" style={{ background: "var(--hv-button-bg)10", color: "var(--hv-button-bg)" }}>
             EGP {currentAmount.toLocaleString()}
           </span>
         )}
@@ -52,9 +52,9 @@ export function AuthorityMatrixWidget({ tiers, currentAmount }: AuthorityMatrixW
               <div className="flex items-center gap-3">
                 <div className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold"
                   style={{
-                    background: isLastActive ? "var(--accent-base)" : "transparent",
-                    border: isLastActive ? "none" : "1px solid var(--accent-base)44",
-                    color: isLastActive ? "#fff" : "var(--accent-base)",
+                    background: isLastActive ? "var(--hv-button-bg)" : "transparent",
+                    border: isLastActive ? "none" : "1px solid var(--hv-button-bg)44",
+                    color: isLastActive ? "var(--hv-text-primary)" : "var(--hv-button-bg)",
                   }}
                 >
                   {tier.tier}
@@ -69,13 +69,13 @@ export function AuthorityMatrixWidget({ tiers, currentAmount }: AuthorityMatrixW
 
               <div>
                 {tier.status === "approved" && (
-                  <CheckCircle2 size={14} style={{ color: "var(--success)" }} />
+                  <CheckCircle2 size={14} style={{ color: "var(--status-verified)" }} />
                 )}
                 {tier.status === "pending" && (
                   <Clock size={14} className="text-foreground-muted animate-pulse" />
                 )}
                 {tier.status === "awaiting" && (
-                  <AlertTriangle size={14} style={{ color: "var(--orange-base)" }} />
+                  <AlertTriangle size={14} style={{ color: "var(--hv-button-bg)" }} />
                 )}
               </div>
             </div>

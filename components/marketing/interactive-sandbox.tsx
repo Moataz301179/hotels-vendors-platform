@@ -85,7 +85,7 @@ export function InteractiveSandbox() {
       <button
         onClick={() => setRole(id)}
         className={`flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg border text-sm font-semibold transition-all ${
-          sel ? "bg-[#314B43] text-white border-slate-900" : "bg-white text-slate-600 border-slate-200 hover:border-slate-400"
+          sel ? "bg-[var(--status-verified)] text-white border-[var(--hv-text-primary)]" : "bg-white text-[var(--hv-text-secondary)] border-[var(--hv-border)] hover:border-[var(--hv-border)]"
         }`}
       >
         <Icon size={15} /> {label}
@@ -98,10 +98,10 @@ export function InteractiveSandbox() {
     return (
       <button
         onClick={fn}
-        className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-lg border border-slate-200 bg-white text-slate-800 text-sm font-medium hover:border-slate-400 hover:bg-slate-50 transition-colors text-left"
+        className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-lg border border-[var(--hv-border)] bg-white text-[var(--hv-text-primary)] text-sm font-medium hover:border-[var(--hv-border)] hover:bg-[var(--hv-surface)] transition-colors text-left"
       >
-        <span className="flex items-center gap-2.5"><Icon size={15} className="text-slate-500" /> {label}</span>
-        <ChevronRight size={15} className="text-slate-400" />
+        <span className="flex items-center gap-2.5"><Icon size={15} className="text-[var(--hv-text-secondary)]" /> {label}</span>
+        <ChevronRight size={15} className="text-[var(--hv-text-secondary)]" />
       </button>
     );
   };
@@ -109,9 +109,9 @@ export function InteractiveSandbox() {
   const approvalSteps = ["Draft", "F&B Approved", "Procurement", "Finance Cleared"];
 
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs">
+    <div className="bg-white border border-[var(--hv-border)] rounded-3xl overflow-hidden shadow-xs">
       {/* Tab bar */}
-      <div className="px-5 pt-5 flex gap-2 border-b border-slate-100 pb-4">
+      <div className="px-5 pt-5 flex gap-2 border-b border-[var(--hv-border)] pb-4">
         {tabBtn("hotel", "Hotel View", Hotel)}
         {tabBtn("supplier", "Supplier View", Store)}
         {tabBtn("funder", "Funder View", Landmark)}
@@ -128,14 +128,14 @@ export function InteractiveSandbox() {
               {/* live approval progress */}
               <div className="mt-3">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">PO Approval Flow</span>
-                  <span className="text-[11px] text-slate-400">{approval}/4</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--hv-text-secondary)]">PO Approval Flow</span>
+                  <span className="text-[11px] text-[var(--hv-text-secondary)]">{approval}/4</span>
                 </div>
                 <div className="flex gap-1">
                   {approvalSteps.map((s, i) => (
                     <div key={s} className="flex-1">
-                      <div className={`h-1.5 rounded-full ${approval > i ? "bg-emerald-500" : "bg-slate-200"}`} />
-                      <div className={`text-[9px] mt-1 text-center ${approval > i ? "text-emerald-700" : "text-slate-400"}`}>{s}</div>
+                      <div className={`h-1.5 rounded-full ${approval > i ? "bg-emerald-500" : "bg-[var(--hv-surface)]"}`} />
+                      <div className={`text-[9px] mt-1 text-center ${approval > i ? "text-emerald-700" : "text-[var(--hv-text-secondary)]"}`}>{s}</div>
                     </div>
                   ))}
                 </div>
@@ -161,27 +161,27 @@ export function InteractiveSandbox() {
             </>
           )}
 
-          <div className="pt-3 border-t border-slate-100">
-            <Link href="/register" className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg bg-[#314B43] text-white text-sm font-semibold hover:bg-[#314B43] transition-colors">
+          <div className="pt-3 border-t border-[var(--hv-border)]">
+            <Link href="/register" className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg bg-[var(--status-verified)] text-white text-sm font-semibold hover:bg-[var(--status-verified)] transition-colors">
               Create free account <ChevronRight size={15} />
             </Link>
           </div>
         </div>
 
         {/* Right: trace terminal */}
-        <div className="border-l border-slate-200 bg-[#0B0F17] p-4 min-h-[260px]">
+        <div className="border-l border-[var(--hv-border)] bg-[var(--hv-button-bg)] p-4 min-h-[260px]">
           <div className="flex items-center gap-1.5 mb-3">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[var(--hv-surface)]" />
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
-            <span className="ml-2 text-[10px] font-mono text-slate-400">hotelsvendors-agent — live trace</span>
+            <span className="ml-2 text-[10px] font-mono text-[var(--hv-text-secondary)]">hotelsvendors-agent — live trace</span>
           </div>
           <div className="space-y-1.5 font-mono text-[11px] leading-relaxed">
             {traces.map((tr, i) => (
               <div key={i} className="flex gap-2">
-                <span className="text-slate-500 shrink-0">{tr.t}</span>
+                <span className="text-[var(--hv-text-secondary)] shrink-0">{tr.t}</span>
                 <span className={
-                  tr.ok === undefined ? "text-slate-300" : tr.ok ? "text-emerald-400" : "text-amber-400"
+                  tr.ok === undefined ? "text-[var(--hv-text-secondary)]" : tr.ok ? "text-emerald-400" : "text-[var(--hv-text-secondary)]"
                 }>{tr.txt}</span>
               </div>
             ))}

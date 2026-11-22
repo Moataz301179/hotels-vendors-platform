@@ -63,7 +63,7 @@ function initialsFor(label: string): string {
 function SurfaceHeader({ icon, title, subtitle }: { icon: keyof typeof Ionicons.glyphMap; title: string; subtitle?: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-      <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+      <View style={{ width: 46, height: 46, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash, borderWidth: 1, borderColor: colors.frame }}>
         <Ionicons name={icon} size={22} color={colors.blue} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
@@ -77,7 +77,7 @@ function SurfaceHeader({ icon, title, subtitle }: { icon: keyof typeof Ionicons.
 function EmptyCard({ icon, title, hint }: { icon: keyof typeof Ionicons.glyphMap; title: string; hint?: string }) {
   return (
     <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
-      <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+      <View style={{ width: 56, height: 56, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash, borderWidth: 1, borderColor: colors.frame }}>
         <Ionicons name={icon} size={26} color={colors.blue} />
       </View>
       <T kind="label">{title}</T>
@@ -93,12 +93,12 @@ function ActionCard({ icon, title, detail, onPress, testID, accent = false }: { 
       onPress={onPress}
       style={({ pressed }) => ({
         flexDirection: "row", alignItems: "center", gap: 12,
-        borderRadius: 16, borderWidth: 1,
+        borderRadius: 0, borderWidth: 1,
         borderColor: pressed ? colors.blue : colors.frame,
         backgroundColor: colors.paperRaised, padding: 14,
       })}
     >
-      <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: accent ? colors.blue : "rgba(91,146,254,0.16)" }}>
+      <View style={{ width: 42, height: 42, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: accent ? colors.blue : colors.iceWash }}>
         <Ionicons name={icon} size={20} color={accent ? colors.onBlue : colors.blue} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
@@ -172,11 +172,11 @@ export function HomeSurface({
       {review ? <Notice>{t("state.review")}</Notice> : null}
       {queued ? <Notice tone="special">{`${queued} · ${t("home.queued")}`}</Notice> : null}
       {/* Visual hero: photographic stage from the /hovin product language. */}
-      <View style={{ borderRadius: 20, overflow: "hidden", backgroundColor: colors.paperRaised }}>
+      <View style={{ borderRadius: 0, overflow: "hidden", backgroundColor: colors.paperRaised }}>
         <ImageBackground source={require("../../assets/receiving-field.jpg")} style={{ minHeight: 224, justifyContent: "flex-end" }} imageStyle={{ opacity: 0.9 }}>
-          <LinearGradient colors={["rgba(48,50,52,0.05)", "rgba(48,50,52,0.88)", "rgba(48,50,52,0.98)"]} style={{ paddingHorizontal: 18, paddingTop: 40, paddingBottom: 16, gap: 6 }}>
+          <LinearGradient colors={[colors.scrimTop, colors.scrimMid, colors.scrimBottom]} style={{ paddingHorizontal: 18, paddingTop: 40, paddingBottom: 16, gap: 6 }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.22)" }}>
+              <View style={{ width: 32, height: 32, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash }}>
                 <Ionicons name="scan-outline" size={18} color={colors.blue} />
               </View>
               <T kind="caption" tone="muted">{t("home.hero.eyebrow")}</T>
@@ -194,7 +194,7 @@ export function HomeSurface({
           ["chatbubbles-outline", "home.stat.quotes", home.tasks.filter((task) => task.module === "quotes").length],
           ["checkmark-done-outline", "home.stat.actions", home.tasks.length],
         ] as const).map(([icon, labelKey, value]) => (
-          <View key={labelKey} style={{ flex: 1, gap: 4, paddingVertical: 14, paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.paperRaised, borderWidth: 1, borderColor: colors.frame }}>
+          <View key={labelKey} style={{ flex: 1, gap: 4, paddingVertical: 14, paddingHorizontal: 12, borderRadius: 0, backgroundColor: colors.paperRaised, borderWidth: 1, borderColor: colors.frame }}>
             <Ionicons name={icon} size={18} color={colors.blue} />
             <T kind="title">{String(value)}</T>
             <T kind="caption" tone="muted">{t(labelKey)}</T>
@@ -205,12 +205,12 @@ export function HomeSurface({
         <Pressable
           onPress={onOpenAssistant}
           style={({ pressed }) => ({
-            flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 16,
+            flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 0,
             borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame,
-            backgroundColor: "rgba(91,146,254,0.12)", padding: 14,
+            backgroundColor: colors.iceWash, padding: 14,
           })}
         >
-          <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
+          <View style={{ width: 42, height: 42, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
             <Ionicons name="sparkles" size={20} color={colors.onBlue} />
           </View>
           <View style={{ flex: 1, gap: 2 }}>
@@ -236,12 +236,12 @@ export function HomeSurface({
                 onPress={() => onOpenCatalog?.()}
                 style={({ pressed }) => ({
                   flexDirection: "row", alignItems: "center", gap: 12,
-                  borderRadius: 16, borderWidth: 1,
+                  borderRadius: 0, borderWidth: 1,
                   borderColor: pressed ? colors.blue : colors.frame,
                   backgroundColor: colors.paperRaised, padding: 12,
                 })}
               >
-                <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+                <View style={{ width: 40, height: 40, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash }}>
                   <Ionicons name="repeat-outline" size={19} color={colors.blue} />
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
@@ -267,7 +267,7 @@ export function HomeSurface({
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <T kind="caption" tone="muted">{t("home.queue")}</T>
           {home.tasks.length > 0 ? (
-            <View style={{ minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 8, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
+            <View style={{ minWidth: 24, height: 24, borderRadius: 0, paddingHorizontal: 8, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
               <T kind="caption" tone="chrome">{String(home.tasks.length)}</T>
             </View>
           ) : null}
@@ -275,7 +275,7 @@ export function HomeSurface({
         {home.tasks.length === 0 ? (
           <MotionEnter>
             <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
-              <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+              <View style={{ width: 56, height: 56, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash, borderWidth: 1, borderColor: colors.frame }}>
                 <Ionicons name="file-tray-outline" size={26} color={colors.blue} />
               </View>
               <T kind="label">{t("home.empty.visual")}</T>
@@ -293,7 +293,7 @@ export function HomeSurface({
                     testID={`task-${task.id}`}
                     onPress={() => onOpenTask(task)}
                     style={({ pressed }) => ({
-                      borderRadius: 16,
+                      borderRadius: 0,
                       borderWidth: 1,
                       borderColor: pressed ? colors.blue : colors.frame,
                       backgroundColor: colors.paperRaised,
@@ -302,21 +302,21 @@ export function HomeSurface({
                     })}
                   >
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                      <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+                      <View style={{ width: 42, height: 42, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash }}>
                         <Ionicons name={icon} size={20} color={colors.blue} />
                       </View>
                       <View style={{ flex: 1, gap: 2 }}>
                         <T kind="label">{copy.title}</T>
                         <T kind="caption" tone="muted">{copy.detail}</T>
                       </View>
-                      <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
+                      <View style={{ width: 30, height: 30, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
                         <Ionicons name="arrow-forward" size={16} color={colors.onBlue} />
                       </View>
                     </View>
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                       <View style={{ flexDirection: "row", gap: 4, flex: 1 }}>
                         {[0, 1, 2].map((step) => (
-                          <View key={step} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: step === 0 ? colors.blue : colors.lineSoft }} />
+                          <View key={step} style={{ flex: 1, height: 4, borderRadius: 0, backgroundColor: step === 0 ? colors.blue : colors.lineSoft }} />
                         ))}
                       </View>
                       <T kind="caption" tone="muted">{task.status}</T>
@@ -425,11 +425,11 @@ export function AlertsSurface({
                 onPress={note.readAt ? undefined : () => onMark(note.id)}
                 style={({ pressed }) => ({
                   flexDirection: "row", alignItems: "flex-start", gap: 12,
-                  borderRadius: 16, borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame,
+                  borderRadius: 0, borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame,
                   backgroundColor: colors.paperRaised, padding: 14,
                 })}
               >
-                <View style={{ marginTop: 5, width: 9, height: 9, borderRadius: 5, backgroundColor: note.readAt ? colors.line : colors.blue }} />
+                <View style={{ marginTop: 5, width: 9, height: 9, borderRadius: 0, backgroundColor: note.readAt ? colors.line : colors.blue }} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <T kind="label">{note.subject || note.type}</T>
                   {note.body ? <T kind="caption" tone="muted">{note.body}</T> : null}
@@ -457,7 +457,7 @@ export function AccountSurface({
   return (
     <Page testID={testID}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-        <View style={{ width: 60, height: 60, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
+        <View style={{ width: 60, height: 60, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
           <T kind="headline" style={{ color: colors.onBlue }}>{initialsFor(account.name || account.email || "HV")}</T>
         </View>
         <View style={{ flex: 1, gap: 2 }}>
@@ -465,7 +465,7 @@ export function AccountSurface({
           <T kind="caption" tone="muted">{account.email || ""}</T>
         </View>
       </View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 14, borderWidth: 1, borderColor: colors.frame, backgroundColor: colors.paperRaised, paddingHorizontal: 14, paddingVertical: 12 }}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 0, borderWidth: 1, borderColor: colors.frame, backgroundColor: colors.paperRaised, paddingHorizontal: 14, paddingVertical: 12 }}>
         <Ionicons name="shield-checkmark-outline" size={18} color={colors.blue} />
         <T kind="caption" tone="muted">{`${t("account.role")}: ${account.role}`}</T>
       </View>
@@ -550,7 +550,7 @@ export function CatalogSurface({
                 accessibilityRole="button"
                 accessibilityState={{ selected }}
                 onPress={() => setSelectedCategory(value)}
-                style={{ minHeight: 38, justifyContent: "center", borderRadius: 20, paddingHorizontal: space.md, backgroundColor: selected ? colors.cardWhite : colors.card, borderWidth: 1, borderColor: selected ? colors.cardWhite : colors.frame }}
+                style={{ minHeight: 38, justifyContent: "center", borderRadius: 0, paddingHorizontal: space.md, backgroundColor: selected ? colors.cardWhite : colors.card, borderWidth: 1, borderColor: selected ? colors.cardWhite : colors.frame }}
               >
                 <T kind="caption" style={{ color: selected ? colors.inkOnWhite : colors.ink }}>{value ?? t("catalog.all")}</T>
               </Pressable>
@@ -594,9 +594,9 @@ function CatalogItem({ product, imageOrigin, imageToken, onRequest, onOpen }: {
   const [imageFailed, setImageFailed] = useState(false);
   const source = buyerImageSource(product.images?.[0], imageOrigin, imageToken);
   return (
-    <Pressable testID={`catalog-${product.id}`} onPress={onOpen} disabled={!onOpen} style={({ pressed }) => ({ borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame, borderRadius: 16, backgroundColor: colors.card, padding: space.sm, gap: space.sm })}>
+    <Pressable testID={`catalog-${product.id}`} onPress={onOpen} disabled={!onOpen} style={({ pressed }) => ({ borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame, borderRadius: 0, backgroundColor: colors.card, padding: space.sm, gap: space.sm })}>
       <View style={{ flexDirection: "row", gap: space.md, alignItems: "center" }}>
-        <View style={{ width: 104, height: 104, borderRadius: 10, overflow: "hidden", backgroundColor: colors.paperMid, alignItems: "center", justifyContent: "center" }}>
+        <View style={{ width: 104, height: 104, borderRadius: 0, overflow: "hidden", backgroundColor: colors.paperMid, alignItems: "center", justifyContent: "center" }}>
           {source && !imageFailed ? <Image source={source} resizeMode="cover" onError={() => setImageFailed(true)} style={{ width: 104, height: 104 }} /> : <T kind="caption" tone="muted">{t("catalog.noPhoto")}</T>}
         </View>
         <View style={{ flex: 1, gap: space.xs }}>
@@ -755,6 +755,7 @@ export function ReceiveSurface({
   photoReady,
   onPhoto,
   onSubmit,
+  onRetry,
   note,
   testID = "screen-receive",
 }: {
@@ -764,6 +765,7 @@ export function ReceiveSurface({
   photoReady: boolean;
   onPhoto: () => void;
   onSubmit: () => void;
+  onRetry?: () => void;
   note?: string;
   testID?: string;
 }) {
@@ -787,6 +789,7 @@ export function ReceiveSurface({
       ))}
       <Button label={photoReady ? t("receive.photoHeld") : t("receive.photo")} tone={photoReady ? "quiet" : "chrome"} onPress={onPhoto} testID="receipt-photo" />
       {note ? <Notice tone={note === t("receive.saved") || note === t("receive.queued") ? "paper" : "danger"}>{note}</Notice> : null}
+      {onRetry ? <Button label={t("action.retry")} tone="quiet" onPress={onRetry} testID="receipt-retry" /> : null}
       <Button label={t("receive.record")} onPress={onSubmit} testID="record-receipt" />
     </Page>
   );
@@ -824,7 +827,7 @@ function ReceivingStageRail() {
     <View style={{ gap: space.sm }} accessibilityRole="summary">
       <View style={{ flexDirection: "row", gap: 4 }}>
         {receivingStages.map((key, index) => (
-          <View key={key} style={{ flex: 1, height: 3, borderRadius: 2, backgroundColor: index === receivingStages.length - 1 ? colors.blue : colors.lineSoft }} />
+          <View key={key} style={{ flex: 1, height: 3, borderRadius: 0, backgroundColor: index === receivingStages.length - 1 ? colors.blue : colors.lineSoft }} />
         ))}
       </View>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
@@ -848,7 +851,7 @@ export function HandoffSurface({ queued = 0, onOpenDesk, testID = "screen-handof
   return (
     <Page testID={testID}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(80,144,240,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+        <View style={{ width: 46, height: 46, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash, borderWidth: 1, borderColor: colors.frame }}>
           <Ionicons name="swap-horizontal" size={22} color={colors.blue} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
@@ -871,7 +874,7 @@ export function HandoffSurface({ queued = 0, onOpenDesk, testID = "screen-handof
 
       <View testID="handoff-empty">
         <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
-          <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(80,144,240,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+          <View style={{ width: 56, height: 56, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash, borderWidth: 1, borderColor: colors.frame }}>
             <Ionicons name="swap-horizontal-outline" size={26} color={colors.blue} />
           </View>
           <T kind="label">{t("handoff.empty")}</T>

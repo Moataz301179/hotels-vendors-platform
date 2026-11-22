@@ -17,7 +17,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Jaz Hotel Group",
     shortName: "Jaz",
     initials: "JZ",
-    color: "#1B5E20",
+    color: "var(--status-verified)",
     properties: 75,
     locations: "Cairo, Hurghada, Sharm, Luxor, Marsa Alam",
   },
@@ -25,7 +25,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Sunrise Hotels & Resorts",
     shortName: "Sunrise",
     initials: "SR",
-    color: "#E65100",
+    color: "var(--hv-text-secondary)",
     properties: 28,
     locations: "Hurghada, Sharm, Marsa Alam, Sahl Hasheesh",
   },
@@ -33,7 +33,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Pickalbatros",
     shortName: "Pickalbatros",
     initials: "PB",
-    color: "#00695C",
+    color: "var(--status-verified)",
     properties: 22,
     locations: "Hurghada, Sharm, Makadi Bay, Sahl Hasheesh",
   },
@@ -41,7 +41,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Pyramisa Hotels",
     shortName: "Pyramisa",
     initials: "PY",
-    color: "#6A1B9A",
+    color: "var(--hv-text-secondary)",
     properties: 12,
     locations: "Cairo, Giza, Aswan, Sahl Hasheesh",
   },
@@ -49,7 +49,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Baron Hotels & Resorts",
     shortName: "Baron",
     initials: "BR",
-    color: "#4A148C",
+    color: "var(--hv-text-secondary)",
     properties: 8,
     locations: "Sharm, Sahl Hasheesh, Taba",
   },
@@ -57,7 +57,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Siva Hotels",
     shortName: "Siva",
     initials: "SV",
-    color: "#455A64",
+    color: "var(--hv-button-bg)",
     properties: 6,
     locations: "Hurghada, Sharm, Makadi Bay",
   },
@@ -65,7 +65,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Stella Hotels",
     shortName: "Stella",
     initials: "ST",
-    color: "#1565C0",
+    color: "var(--hv-button-bg)",
     properties: 5,
     locations: "Sharm, Makadi Bay, Ain Sokhna",
   },
@@ -73,7 +73,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Desert Rose Resort",
     shortName: "Desert Rose",
     initials: "DR",
-    color: "#BF360C",
+    color: "var(--hv-text-secondary)",
     properties: 4,
     locations: "Hurghada, El Gouna",
   },
@@ -81,7 +81,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Reef Oasis Hotels",
     shortName: "Reef Oasis",
     initials: "RO",
-    color: "#0277BD",
+    color: "var(--hv-button-bg)",
     properties: 5,
     locations: "Sharm, Dahab",
   },
@@ -89,7 +89,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Tropitel Hotels",
     shortName: "Tropitel",
     initials: "TR",
-    color: "#33691E",
+    color: "var(--status-verified)",
     properties: 6,
     locations: "Sahl Hasheesh, Naama Bay, El Gouna",
   },
@@ -97,7 +97,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Al Nabila Hotels",
     shortName: "Al Nabila",
     initials: "AN",
-    color: "#3E2723",
+    color: "var(--hv-text-secondary)",
     properties: 4,
     locations: "Makadi Bay, Sahl Hasheesh",
   },
@@ -105,7 +105,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Tolip Hotels",
     shortName: "Tolip",
     initials: "TL",
-    color: "#1565C0",
+    color: "var(--hv-button-bg)",
     properties: 7,
     locations: "Cairo, Alexandria, Aswan, El Galaa",
   },
@@ -113,7 +113,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Coral Sea Hotels",
     shortName: "Coral Sea",
     initials: "CS",
-    color: "#006064",
+    color: "var(--hv-button-bg)",
     properties: 4,
     locations: "Sharm, Hurghada",
   },
@@ -121,7 +121,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Charmillion Hotels",
     shortName: "Charmillion",
     initials: "CH",
-    color: "#6D4C41",
+    color: "var(--hv-text-secondary)",
     properties: 3,
     locations: "Sharm",
   },
@@ -129,7 +129,7 @@ const LOCAL_CHAINS: LocalChain[] = [
     name: "Arabella Hotels",
     shortName: "Arabella",
     initials: "AR",
-    color: "#558B2F",
+    color: "var(--status-verified)",
     properties: 3,
     locations: "Hurghada, El Gouna",
   },
@@ -139,7 +139,7 @@ export function TrustedByMarquee() {
   const duplicated = [...LOCAL_CHAINS, ...LOCAL_CHAINS];
 
   return (
-    <section className="py-5 bg-[#050505] border-y border-white/[0.04]">
+    <section className="py-5 bg-[var(--hv-text-secondary)] border-y border-white/[0.04]">
       <div className="max-w-7xl mx-auto px-6 mb-3">
         <div className="flex items-center justify-between">
           <p className="text-[11px] font-medium text-white/25 uppercase tracking-[0.15em]">
@@ -158,8 +158,8 @@ export function TrustedByMarquee() {
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#050505] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#050505] to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[var(--hv-text-secondary)] to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[var(--hv-text-secondary)] to-transparent z-10 pointer-events-none" />
 
         <motion.div
           className="flex gap-4"

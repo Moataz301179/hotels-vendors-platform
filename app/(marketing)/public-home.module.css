@@ -1,6 +1,6 @@
 .home {
-  background: var(--paper-50);
-  color: var(--ink);
+  background: var(--hv-surface);
+  color: var(--hv-text-primary);
 }
 
 .shell {
@@ -10,7 +10,7 @@
 
 .carouselSection {
   padding: clamp(66px, 8vw, 104px) 0 12px;
-  background: var(--paper-100);
+  background: var(--hv-surface);
 }
 
 .sectionHeading {
@@ -39,7 +39,7 @@
 
 .sectionHeading > p {
   margin: 0 0 3px;
-  color: var(--muted);
+  color: var(--hv-text-secondary);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -47,7 +47,7 @@
 .sectionIndex {
   display: block;
   margin-bottom: 18px;
-  color: var(--cobalt-700);
+  color: var(--hv-button-bg);
   font-family: var(--font-mono), monospace;
   font-size: 10px;
   font-weight: 700;
@@ -56,7 +56,7 @@
 
 .requirementEyebrow {
   margin: 0 0 12px;
-  color: var(--cobalt-700);
+  color: var(--hv-button-bg);
   font-family: var(--font-mono), monospace;
   font-size: 9px;
   font-weight: 700;
@@ -69,7 +69,7 @@
 }
 
 .categories {
-  background: var(--paper-100);
+  background: var(--hv-surface);
 }
 
 .categoryGrid {
@@ -85,15 +85,15 @@
   align-items: center;
   min-width: 0;
   padding: 18px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hv-border);
   background: transparent;
-  color: var(--ink);
+  color: var(--hv-text-primary);
   text-decoration: none;
   transition: color .18s ease;
 }
 
 .categoryCard:hover {
-  color: var(--cobalt-700);
+  color: var(--hv-button-bg);
 }
 
 .categoryCard figure {
@@ -101,7 +101,7 @@
   aspect-ratio: 4 / 3;
   margin: 0;
   overflow: hidden;
-  background: var(--paper-200);
+  background: var(--hv-surface);
 }
 
 .categoryCard figure img {
@@ -125,7 +125,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--cobalt-700);
+  color: var(--hv-button-bg);
   font-size: 8px;
   font-weight: 750;
   letter-spacing: .08em;
@@ -134,7 +134,7 @@
 
 .categoryBody > span b {
   margin-inline-end: 5px;
-  color: var(--ink);
+  color: var(--hv-text-primary);
   font-family: var(--font-mono), monospace;
   font-size: 9px;
   font-weight: 600;
@@ -148,7 +148,7 @@
 
 .categoryBody p {
   margin: 7px 0 15px;
-  color: var(--muted);
+  color: var(--hv-text-secondary);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -159,8 +159,8 @@
   gap: 7px;
   width: max-content;
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--cobalt-600);
-  color: var(--cobalt-700);
+  border-bottom: 1px solid var(--hv-button-bg);
+  color: var(--hv-button-bg);
   font-size: 11px;
   font-weight: 750;
 }
@@ -172,7 +172,7 @@
   align-items: center;
   margin-top: 44px;
   padding: 28px 0 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hv-border);
 }
 
 .requirementCopy {
@@ -188,7 +188,7 @@
 .requirement p {
   max-width: 60ch;
   margin: 12px 0 0;
-  color: var(--muted);
+  color: var(--hv-text-secondary);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -200,10 +200,10 @@
   gap: 8px;
   min-height: 50px;
   padding: 0 21px;
-  border: 1px solid var(--cobalt-600);
-  border-radius: var(--radius-control);
-  background: var(--cobalt-600);
-  color: var(--chrome-oled);
+  border: 1px solid var(--hv-border);
+  border-radius:0px;
+  background: var(--hv-button-bg);
+  color: var(--hv-button-text);
   font-size: 13px;
   font-weight: 750;
   text-decoration: none;
@@ -211,13 +211,14 @@
 }
 
 .requirementCta:hover {
-  border-color: var(--cobalt-700);
-  background: var(--cobalt-700);
-  color: var(--paper-0);
+  border-color: var(--hv-border);
+  background: var(--hv-button-bg);
+  color: var(--hv-button-text);
+  opacity: .92;
 }
 
 .home a:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 3px solid var(--hv-button-bg);
   outline-offset: 4px;
 }
 

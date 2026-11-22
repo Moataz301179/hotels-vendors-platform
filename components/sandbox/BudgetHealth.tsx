@@ -29,10 +29,10 @@ export function BudgetHealth() {
   };
 
   const statusColor = overrideConfirmed
-    ? "#ce5112"
+    ? "var(--hv-text-secondary)"
     : isOverLimit
-    ? "#ce5112"
-    : "#ce5112";
+    ? "var(--hv-text-secondary)"
+    : "var(--hv-text-secondary)";
 
   const statusLabel = overrideConfirmed
     ? "OVERRIDDEN — DUAL KEY ACTIVE"
@@ -43,7 +43,7 @@ export function BudgetHealth() {
   return (
     <div>
       <p className="bento-label mb-3">OPERATIONAL BUDGETING</p>
-      <p className="text-[#9a9696] text-xs font-light mb-4">
+      <p className="text-[var(--hv-text-secondary)] text-xs font-light mb-4">
         Budget Health Indicator
       </p>
 
@@ -62,26 +62,26 @@ export function BudgetHealth() {
 
       <div
         className="w-full h-2 rounded-full mb-1 overflow-hidden"
-        style={{ background: "#181916" }}
+        style={{ background: "var(--hv-surface)" }}
       >
         <div
           className="h-full rounded-full transition-all duration-300"
           style={{
             width: `${Math.min(ratio * 100, 100)}%`,
             background: overrideConfirmed
-              ? "#ce5112"
+              ? "var(--hv-text-secondary)"
               : isOverLimit
-              ? "#ce5112"
-              : "#ce5112",
+              ? "var(--hv-text-secondary)"
+              : "var(--hv-text-secondary)",
           }}
         />
       </div>
 
       <div className="flex justify-between text-xs mb-4">
-        <span className="text-[#9a9696] font-light">
+        <span className="text-[var(--hv-text-secondary)] font-light">
           EGP {spending.toLocaleString()} spent
         </span>
-        <span className="text-[#9a9696] font-light">
+        <span className="text-[var(--hv-text-secondary)] font-light">
           EGP {BUDGET_LIMIT.toLocaleString()} limit
         </span>
       </div>
@@ -94,24 +94,24 @@ export function BudgetHealth() {
         value={spending}
         onChange={(e) => handleSlider(Number(e.target.value))}
         className="w-full h-1.5 rounded-full appearance-none cursor-pointer mb-4"
-        style={{ background: "#181916", accentColor: "#8c6c2c" }}
+        style={{ background: "var(--hv-surface)", accentColor: "var(--hv-text-secondary)" }}
       />
 
       {overrideTriggered && !overrideConfirmed && (
         <div
           className="rounded-lg p-3 text-xs space-y-2 animate-fluid-fade"
-          style={{ background: "rgba(200,92,17,0.10)", border: "1px solid rgba(200,92,17,0.25)" }}
+          style={{ background: "var(--hv-surface)", border: "1px solid var(--hv-text-primary)" }}
         >
-          <p className="text-[#ce5112] font-medium">
+          <p className="text-[var(--hv-text-secondary)] font-medium">
             Budget limit exceeded by EGP {(spending - BUDGET_LIMIT).toLocaleString()}
           </p>
-          <p className="text-[#9a9696] font-light">
+          <p className="text-[var(--hv-text-secondary)] font-light">
             Dual-authorization override required. Two admin keys needed.
           </p>
           <button
             onClick={handleConfirmOverride}
             className="w-full py-2 rounded-md text-xs font-medium transition-all"
-            style={{ background: "#ce5112", color: "#ffffff" }}
+            style={{ background: "var(--hv-surface)", color: "var(--hv-text-primary)" }}
           >
             Simulate Dual-Key Override
           </button>
@@ -121,16 +121,16 @@ export function BudgetHealth() {
       {overrideConfirmed && (
         <div
           className="rounded-lg p-3 text-xs"
-          style={{ background: "rgba(200,92,17,0.10)", border: "1px solid rgba(200,92,17,0.25)" }}
+          style={{ background: "var(--hv-surface)", border: "1px solid var(--hv-text-primary)" }}
         >
-          <p className="text-[#ce5112] font-medium">
+          <p className="text-[var(--hv-text-secondary)] font-medium">
             Override approved. {"{authMatrix: 0x" + Math.abs((spending * 9973) % 1000000).toString(16) + "}"}
           </p>
         </div>
       )}
 
       {!isOverLimit && (
-        <p className="text-[#ce5112] text-xs font-light">
+        <p className="text-[var(--hv-text-secondary)] text-xs font-light">
           Remaining budget: EGP {remaining.toLocaleString()}
         </p>
       )}

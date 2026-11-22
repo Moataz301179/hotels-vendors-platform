@@ -1,12 +1,15 @@
 /**
- * Oliv Finance Payment Integration
- * Hotels Vendors
+ * Funder referral handoff (dormant integration shim).
  *
- * Handles checkout URL generation for Oliv-backed financing.
+ * This module used to generate a live "checkout" URL and call the funder API
+ * with a credential. That is a funder-execution / money-movement path and is
+ * prohibited in this phase. It now resolves only a neutral, referral-only
+ * destination through the single server-side boundary. No amount, no order or
+ * hotel identity, no line item and no credential is carried in the URL, and no
+ * request is made to any funder API.
  */
 
-const OLIV_BASE_URL = process.env.OLIV_BASE_URL || "https://sandbox.oliv.finance";
-const OLIV_API_KEY = process.env.OLIV_API_KEY;
+import { referralHandoffUrl } from "@/lib/funding/funder-handoff";
 
 export interface OlivCheckoutParams {
   orderId: string;
@@ -20,48 +23,27 @@ export interface OlivCheckoutParams {
 }
 
 export interface OlivCheckoutResult {
-  checkoutUrl: string;
+  /** Neutral funder referral destination — not a payment or payout endpoint. */
+  referralUrl: string;
   reference: string;
+  moneyMoved: false;
 }
 
 /**
- * Generate an Oliv checkout URL for a factoring-backed order.
- * In sandbox mode, returns a simulated URL.
+ * Produce a referral-only handoff for a financing-backed order. The payload is
+ * accepted for interface compatibility but is deliberately never serialized
+ * into the destination and never sent to an external API.
  */
 export async function generateOlivCheckoutUrl(
   params: OlivCheckoutParams
 ): Promise<OlivCheckoutResult> {
-  const isSandbox = process.env.NEXT_PUBLIC_FINTECH_SANDBOX === "true";
-
-  if (isSandbox || !OLIV_API_KEY) {
-    // Sandbox mode — return simulated checkout URL
-    const reference = `oliv_${crypto.randomUUID()}_${params.orderId.slice(0, 8)}`;
-    return {
-      checkoutUrl: `${OLIV_BASE_URL}/checkout/sandbox?ref=${reference}&amount=${params.amount}`,
-      reference,
-    };
-  }
-
-  // Production — call Oliv API
-  const response = await fetch(`${OLIV_BASE_URL}/api/v1/checkout`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${OLIV_API_KEY}`,
-    },
-    body: JSON.stringify({
-      order_id: params.orderId,
-      amount: params.amount,
-      currency: params.currency,
-      supplier_id: params.supplierId,
-      hotel_id: params.hotelId,
-      return_url: params.returnUrl,
-    }),
+  const referralUrl = referralHandoffUrl({
+    route: "PURCHASE_FINANCING",
+    referenceId: params.orderId,
   });
-
-  if (!response.ok) {
-    throw new Error(`Oliv checkout failed: ${response.statusText}`);
-  }
-
-  return response.json();
+  return {
+    referralUrl,
+    reference: new URL(referralUrl).searchParams.get("ref") ?? "funder-referral",
+    moneyMoved: false,
+  };
 }

@@ -81,7 +81,7 @@ export function MarketingFooter() {
 
         {/* Legal Foundation Block */}
         <div className="border-t border-border-invisible pt-6 pb-4">
-          <div className="rounded-xl p-4 mb-4" style={{ backgroundColor: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.04)" }}>
+          <div className="rounded-xl p-4 mb-4" style={{ backgroundColor: "var(--hv-canvas)", border: "1px solid var(--hv-border)" }}>
             <p className="text-[11px] text-foreground-muted leading-relaxed text-center">
               Platform owned and operated by <strong className="text-foreground-tertiary">Restaurants for E-Marketing</strong><br />
               Tax ID: <span className="text-foreground-muted">704226146</span> · Unified Commercial Registry Number: <span className="text-foreground-muted">105300900196948</span>
@@ -90,7 +90,7 @@ export function MarketingFooter() {
         </div>
 
         {/* Data Privacy & Cookie Clause */}
-        <div className="rounded-xl p-4 mb-6" style={{ backgroundColor: "rgba(255,255,255,0.01)", border: "1px solid rgba(255,255,255,0.03)" }}>
+        <div className="rounded-xl p-4 mb-6" style={{ backgroundColor: "var(--hv-canvas)", border: "1px solid var(--hv-border)" }}>
           <div className="flex items-start gap-3">
             <Lock className="w-4 h-4 flex-shrink-0 mt-0.5 text-success" />
             <div>
@@ -124,15 +124,15 @@ export function MarketingFooter() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-[12px] text-foreground-muted">
             <span className="flex items-center gap-1.5">
-              <Shield className="w-3.5 h-3.5 text-[var(--success)]" />
+              <Shield className="w-3.5 h-3.5 text-[var(--status-verified)]" />
               Bank-grade security
             </span>
             <span className="flex items-center gap-1.5">
-              <FileCheck className="w-3.5 h-3.5 text-[var(--success)]" />
+              <FileCheck className="w-3.5 h-3.5 text-[var(--status-verified)]" />
               ETA compliant
             </span>
             <span className="flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-[var(--success)]" />
+              <Lock className="w-3.5 h-3.5 text-[var(--status-verified)]" />
               Data isolated
             </span>
           </div>

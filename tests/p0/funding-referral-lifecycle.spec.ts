@@ -160,4 +160,16 @@ describe("provider-controlled funding referral lifecycle", () => {
     expect(response.status).toBe(403);
     expect(m.requestFindFirst).not.toHaveBeenCalled();
   });
+
+  it("exposes no ETA token or native money-movement instruction in the funding surface", async () => {
+    const routeSource = (await import("node:fs")).readFileSync("app/api/v2/funding/route.ts", "utf8");
+    expect(routeSource).not.toMatch(/etaToken/i);
+    expect(routeSource).not.toMatch(/POST\s+\/api\/v1\/oliv\/payout/i);
+
+    m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-1", platformRole: "SUPPLIER" });
+    const response = await POST(request("POST", { invoiceId: "invoice-1", factoringCompanyId: "funder-1" }));
+    const json = await response.json();
+    expect(json.moneyMoved).toBe(false);
+    expect(JSON.stringify(json)).not.toMatch(/etaToken|settlementInstruction|payout/i);
+  });
 });

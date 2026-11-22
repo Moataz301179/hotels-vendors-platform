@@ -24,12 +24,12 @@ interface JobQueueProps {
 
 const statusConfig: Record<string, { color: string; label: string }> = {
   PENDING: { color: "text-white/50", label: "Pending" },
-  SCHEDULED: { color: "text-blue-400", label: "Scheduled" },
+  SCHEDULED: { color: "text-[var(--hv-button-bg)]", label: "Scheduled" },
   RUNNING: { color: "text-emerald-400", label: "Running" },
-  WAITING_APPROVAL: { color: "text-amber-400", label: "Needs Approval" },
+  WAITING_APPROVAL: { color: "text-[var(--hv-text-secondary)]", label: "Needs Approval" },
   COMPLETED: { color: "text-emerald-400", label: "Completed" },
   FAILED: { color: "text-red-400", label: "Failed" },
-  RETRYING: { color: "text-amber-400", label: "Retrying" },
+  RETRYING: { color: "text-[var(--hv-text-secondary)]", label: "Retrying" },
 };
 
 export function JobQueue({ jobs, onApprove, onRefresh }: JobQueueProps) {

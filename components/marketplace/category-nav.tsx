@@ -47,7 +47,7 @@ export function CategoryNav({ activeCategory, onSelectCategory, counts = {} }: C
           onClick={() => onSelectCategory("")}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
             !activeCategory
-              ? "bg-accent-base text-white shadow-[0_0_16px_rgba(139,10,30,0.3)]"
+              ? "bg-accent-base text-white shadow-[0_0_16px_var(--hv-text-secondary)]"
               : "text-white/50 hover:text-white/80 hover:bg-white/[0.04]"
           }`}
         >
@@ -70,7 +70,7 @@ export function CategoryNav({ activeCategory, onSelectCategory, counts = {} }: C
                 onClick={() => onSelectCategory(cat.id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
                   isActive
-                    ? "bg-accent-base text-white shadow-[0_0_16px_rgba(139,10,30,0.3)]"
+                    ? "bg-accent-base text-white shadow-[0_0_16px_var(--hv-text-secondary)]"
                     : "text-white/50 hover:text-white/80 hover:bg-white/[0.04]"
                 }`}
               >
@@ -94,11 +94,11 @@ export function CategoryNav({ activeCategory, onSelectCategory, counts = {} }: C
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-full left-0 mt-1 w-64 rounded-xl border border-white/[0.08] bg-[#0a0a0a]/95 backdrop-blur-xl shadow-2xl overflow-hidden z-50"
+                    className="absolute top-full left-0 mt-1 w-64 rounded-xl border border-white/[0.08] bg-[var(--hv-text-secondary)]/95 backdrop-blur-xl shadow-2xl overflow-hidden z-50"
                   >
                     <div className="p-3 border-b border-white/[0.06]">
                       <div className="flex items-center gap-2">
-                        <Icon className="w-4 h-4 text-[#a68b5a]" />
+                        <Icon className="w-4 h-4 text-[var(--hv-text-secondary)]" />
                         <span className="text-sm font-semibold">{cat.label}</span>
                         <span className="text-[10px] text-white/30">{cat.code}</span>
                       </div>

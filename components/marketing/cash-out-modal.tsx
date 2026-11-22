@@ -55,25 +55,25 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
       aria-label="Factoring breakdown"
     >
       {/* backdrop — solid, no blur */}
-      <div className="absolute inset-0 bg-[#314B43]/60" onClick={onClose} />
+      <div className="absolute inset-0 bg-[var(--status-verified)]/60" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-xl shadow-sm">
+      <div className="relative w-full max-w-md bg-white border border-[var(--hv-border)] rounded-xl shadow-sm">
         {/* header */}
-        <div className="flex items-start justify-between px-5 pt-5 pb-4 border-b border-slate-200">
+        <div className="flex items-start justify-between px-5 pt-5 pb-4 border-b border-[var(--hv-border)]">
           <div>
             <div className="flex items-center gap-2">
               <Banknote size={16} className="text-emerald-600" />
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Funding referral</span>
+              <span className="text-[11px] font-semibold text-[var(--hv-text-secondary)] uppercase tracking-wide">Funding referral</span>
             </div>
-            <h3 className="mt-1 text-lg font-bold text-slate-900 tracking-tight">Referral breakdown</h3>
-            <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+            <h3 className="mt-1 text-lg font-bold text-[var(--hv-text-primary)] tracking-tight">Referral breakdown</h3>
+            <p className="text-[11px] text-[var(--hv-text-secondary)] font-mono mt-0.5">
               {poRef} · {property}
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            className="p-1.5 rounded-md text-[var(--hv-text-secondary)] hover:text-[var(--hv-text-primary)] hover:bg-[var(--hv-surface)] transition-colors"
           >
             <X size={16} />
           </button>
@@ -88,21 +88,21 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
             { label: "Single-Instance Lock", val: "Active" },
           ].map((r) => (
             <div key={r.label} className="flex items-center justify-between text-sm">
-              <span className="text-slate-500">{r.label}</span>
-              <span className="font-semibold text-slate-900 tabular-nums">{r.val}</span>
+              <span className="text-[var(--hv-text-secondary)]">{r.label}</span>
+              <span className="font-semibold text-[var(--hv-text-primary)] tabular-nums">{r.val}</span>
             </div>
           ))}
         </div>
 
         {/* indicative net — provider-confirmed, never a platform promise */}
-        <div className="mx-5 py-4 border-t border-slate-200">
+        <div className="mx-5 py-4 border-t border-[var(--hv-border)]">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-600">Indicative Net (provider-confirmed)</span>
+            <span className="text-sm text-[var(--hv-text-secondary)]">Indicative Net (provider-confirmed)</span>
             <span className="text-xl font-bold text-emerald-700 tabular-nums">
               EGP {net.toLocaleString("en-EG")}
             </span>
           </div>
-          <p className="mt-1.5 text-[10px] text-slate-400 leading-relaxed">
+          <p className="mt-1.5 text-[10px] text-[var(--hv-text-secondary)] leading-relaxed">
             Referral only. HOTELSVENDORS does not approve, underwrite, disburse or
             settle funding. The licensed provider makes its own assessment.
           </p>
@@ -137,7 +137,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
             Continue to referral
             <ArrowRight size={14} />
           </button>
-          <p className="mt-2 text-center text-[10px] text-slate-400">
+          <p className="mt-2 text-center text-[10px] text-[var(--hv-text-secondary)]">
             Indicative figures shown before you continue to the provider. No hidden platform fees.
           </p>
         </div>

@@ -39,7 +39,7 @@ export function ProcurementStageRail({
                 style={{
                   flex: 1,
                   height: 3,
-                  borderRadius: 2,
+                  borderRadius: 0,
                   backgroundColor: done || current ? colors.blue : colors.lineSoft,
                   opacity: current ? 1 : done ? 0.7 : 1,
                 }}

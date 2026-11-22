@@ -1,0 +1,1114 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-21T15:07:16.099Z",
+  "sourceManifest": "data/supplier-visuals.json",
+  "sourceDescription": "SupplierResearchCandidate + Supplier + curated supplier registry",
+  "siteTimeoutMs": 5000,
+  "supplierUrlsChecked": 326,
+  "items": [
+    {
+      "supplierName": "Al Firoz",
+      "supplierLogo": "/assets/suppliers/al-firoz.png",
+      "website": "https://al-firoz.com/",
+      "category": "COMMERCIAL_KITCHEN",
+      "productTitle": "Water Boiler for Hospital Egypt",
+      "productImage": "/suppliers/products/reg-al-firoz-commercial-k-863d99479ac3df.webp",
+      "sourcePage": "https://al-firoz.com/",
+      "sourceImageUrl": "https://al-firoz.com/wp-content/uploads/2023/11/%D9%81%D8%B4%D9%86-768x403.webp",
+      "fetchedAt": "2026-11-21T15:06:52.001Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 768,
+        "height": 403
+      }
+    },
+    {
+      "supplierName": "Alpha International",
+      "supplierLogo": "/assets/suppliers/alpha.png",
+      "website": "https://alphainternationalco.com/",
+      "category": "COMMERCIAL_KITCHEN",
+      "productTitle": "cutlery taurus 2018 mood 03",
+      "productImage": "/suppliers/products/reg-alpha-ff015ea8b8cac1.webp",
+      "sourcePage": "https://alphainternationalco.com/",
+      "sourceImageUrl": "https://alphainternationalco.com/wp-content/uploads/elementor/thumbs/cutlery_taurus_2018_mood_03-rj38a6k0l9n365goh4bih13kmkwm6fhr484jtc4e1s.png",
+      "fetchedAt": "2026-11-21T15:06:52.404Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "supplierName": "Eco Kitchen (Ecoffee)",
+      "supplierLogo": "/assets/suppliers/eco-kitchen-ecoffee.webp",
+      "website": "https://ecoffee1.com/",
+      "category": "COMMERCIAL_KITCHEN",
+      "productTitle": "ماكينات قهوة CERA+ المحمولة ومعدات القهوة الاحترافية من إيكو كيتشن الوكيل الحصرى لمنتجات cera+ في مصر",
+      "productImage": "/suppliers/products/reg-eco-kitchen-ecoffee-commercial-k-3a53249a7818ce.webp",
+      "sourcePage": "https://ecoffee1.com/",
+      "sourceImageUrl": "https://ecoffee1.com/wp-content/uploads/2026/08/CERA-Portable-Espresso-Machines-%E2%80%93-ECO-KITCHEN-Egypt.webp",
+      "fetchedAt": "2026-11-21T15:06:55.728Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "supplierName": "El Fath For Trade and Supplies",
+      "supplierLogo": "/assets/suppliers/elfath.png",
+      "website": "https://elfathhotelsupplies.com/",
+      "category": "COMMERCIAL_KITCHEN",
+      "productTitle": "Cutlery",
+      "productImage": "/suppliers/products/reg-elfath-6bd5c333071d2b.webp",
+      "sourcePage": "https://elfathhotelsupplies.com/",
+      "sourceImageUrl": "https://elfathhotelsupplies.com/wp-content/uploads/2023/03/cutel.jpg",
+      "fetchedAt": "2026-11-21T15:06:57.644Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 472,
+        "height": 690
+      }
+    },
+    {
+      "supplierName": "El Nour for Restaurant & Hotel Equipment",
+      "supplierLogo": "/assets/suppliers/el-nour-for-restaurant-hotel-equipment.jpg",
+      "website": "https://el-nouregypt.com/",
+      "category": "COMMERCIAL_KITCHEN",
+      "productTitle": "Refrigerator 2 doors TECNODOM refrigerator",
+      "productImage": "/suppliers/products/reg-el-nour-for-restaurant-hotel-equipment-commercial-k-faf78d68a9d85d.webp",
+      "sourcePage": "https://el-nouregypt.com/",
+      "sourceImageUrl": "https://el-nouregypt.com/wp-content/uploads/2025/07/TECNODOM-refrigerator11.webp",
+      "fetchedAt": "2026-11-21T15:06:57.769Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1000,
+        "height": 1000
+      }
+    },
+    {
+      "supplierName": "General Trade Egypt",
+      "supplierLogo": "/assets/suppliers/general-trade-egypt.png",
+      "website": "https://www.generaltrade-eg.com/",
+      "category": "COMMERCIAL_KITCHEN",
+      "productTitle": "Double Deck Pizza Oven – with Stand   General Trade",
+      "productImage": "/suppliers/products/reg-general-trade-egypt-commercial-k-eb4eb64dc95424.webp",
+      "sourcePage": "https://www.generaltrade-eg.com/en",
+      "sourceImageUrl": "https://www.generaltrade-eg.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F07m4xlzz%2Fproduction%2Fb73c98ab7693e9dd416276f51d1650418a2f03b2-1400x1400.jpg%3Fw%3D640%26fit%3Dmax%26auto%3Dformat&w=3840&q=75",
+      "fetchedAt": "2026-11-21T15:07:01.836Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      }
+    },
+    {
+      "supplierName": "HandSpace",
+      "supplierLogo": "/assets/suppliers/handspace.png",
+      "website": "https://handlspace.com/",
+      "category": "COMMERCIAL_KITCHEN",
+      "productTitle": "Stainless Steel Trolley Table",
+      "productImage": "/suppliers/products/reg-handspace-commercial-k-43788ce2c9d0dd.webp",
+      "sourcePage": "https://handlspace.com/",
+      "sourceImageUrl": "https://handlspace.com/storage/spins/trolley-table/00.webp?v=1793196088",
+      "fetchedAt": "2026-11-21T15:07:02.134Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 700,
+        "height": 700
+      }
+    },
+    {
+      "supplierName": "A2Z for Furniture",
+      "supplierLogo": "/assets/suppliers/a2z-for-furniture.png",
+      "website": "https://www.a2zforfurniture.com/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "Modern sectional sofa",
+      "productImage": "/suppliers/products/reg-a2z-for-furniture-ffe-furnitur-918d492379ee41.webp",
+      "sourcePage": "https://www.a2zforfurniture.com/",
+      "sourceImageUrl": "https://www.a2zforfurniture.com/uploads/products/product_2_69f9563e23b28.png",
+      "fetchedAt": "2026-11-21T15:06:52.930Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "supplierName": "Bed Janssen",
+      "supplierLogo": "/assets/suppliers/bed-janssen.png",
+      "website": "https://bedjanssen.com/en",
+      "category": "FFE_FURNITURE",
+      "productTitle": "Fitted sheets   ملاية استك   Bed Janssen",
+      "productImage": "/suppliers/products/reg-bed-janssen-ffe-furnitur-d08824d7ec4c88.webp",
+      "sourcePage": "https://bedjanssen.com/en",
+      "sourceImageUrl": "https://bedjanssen.com/cdn/shop/products/fitted-sheets-mlay-astk-1615404.png?v=1774815072&width=720",
+      "fetchedAt": "2026-11-21T15:06:53.368Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 720,
+        "height": 720
+      }
+    },
+    {
+      "supplierName": "Chairs & Co",
+      "supplierLogo": "/assets/suppliers/chairs-co.png",
+      "website": "https://www.chairsandcompany.com/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "Dining Chairs",
+      "productImage": "/suppliers/products/reg-chairs-co-ffe-furnitur-0b0b6d6c349558.webp",
+      "sourcePage": "https://www.chairsandcompany.com/",
+      "sourceImageUrl": "https://www.chairsandcompany.com/cdn/shop/collections/PHOTO-2022-08-17-15-55-14_2.jpg?v=1727103370",
+      "fetchedAt": "2026-11-21T15:06:54.035Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1600,
+        "height": 1200
+      }
+    },
+    {
+      "supplierName": "Gloria Furniture",
+      "supplierLogo": "/assets/suppliers/gloria-furniture.png",
+      "website": "https://gloria-furniture.com/en/product-category/hotel-furniture-en/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "hotel furniture   Gloria Furniture",
+      "productImage": "/suppliers/products/reg-gloria-furniture-ffe-furnitur-80f3373c7eacab.webp",
+      "sourcePage": "https://gloria-furniture.com/en/product-category/hotel-furniture-en/",
+      "sourceImageUrl": "https://gloria-furniture.com/wp-content/uploads/2024/02/223_0.jpg",
+      "fetchedAt": "2026-11-21T15:07:05.123Z",
+      "harvestMethod": "og:image",
+      "imageDimensions": {
+        "width": 1000,
+        "height": 671
+      }
+    },
+    {
+      "supplierName": "Hammer",
+      "supplierLogo": "/assets/suppliers/hammer.png",
+      "website": "https://hammereg.com/hotel-furniture/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "Hotel suite living area with TV unit and cladding — Hammer",
+      "productImage": "/suppliers/products/reg-hammer-ffe-furnitur-a434f0b24f5e82.webp",
+      "sourcePage": "https://hammereg.com/hotel-furniture/",
+      "sourceImageUrl": "https://hammereg.com/assets/previous-works/vhotels-suite.jpg",
+      "fetchedAt": "2026-11-21T15:07:02.924Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1448,
+        "height": 965
+      }
+    },
+    {
+      "supplierName": "Kandil Distribution",
+      "supplierLogo": "/assets/suppliers/kandil-distribution.png",
+      "website": "https://kandildistribution.com/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "6.2 inch Circle Plate (6 pieces) — FLW",
+      "productImage": "/suppliers/products/reg-kandil-distribution-ffe-furnitur-28c27b1379f41c.webp",
+      "sourcePage": "https://kandildistribution.com/",
+      "sourceImageUrl": "https://kandildistribution.com/cdn/shop/files/Circle_Plate_6.2_FLW_2.png?v=1794124238&width=900",
+      "fetchedAt": "2026-11-21T15:07:04.204Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 900,
+        "height": 900
+      }
+    },
+    {
+      "supplierName": "La Stanza",
+      "supplierLogo": "/assets/suppliers/la-stanza.png",
+      "website": "https://lastanza.com/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "American kitchen with chairs",
+      "productImage": "/suppliers/products/reg-la-stanza-ffe-furnitur-7fe7e11e5be491.webp",
+      "sourcePage": "https://lastanza.com/",
+      "sourceImageUrl": "https://lastanza.com/wp-content/uploads/2019/07/raggaze.jpg",
+      "fetchedAt": "2026-11-21T15:07:06.217Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1000,
+        "height": 667
+      }
+    },
+    {
+      "supplierName": "Moba",
+      "supplierLogo": "/assets/suppliers/moba.webp",
+      "website": "https://moba.eg/en/product-category/hospitality-furniture/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "Complete Hotel Room Furniture Package",
+      "productImage": "/suppliers/products/reg-moba-ffe-furnitur-96369c0ab70ad8.webp",
+      "sourcePage": "https://moba.eg/en/product-category/hospitality-furniture/",
+      "sourceImageUrl": "https://moba.eg/wp-content/uploads/2026/10/product-image-02-1024x768.png",
+      "fetchedAt": "2026-11-21T15:07:06.487Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1024,
+        "height": 768
+      }
+    },
+    {
+      "supplierName": "Otelia",
+      "supplierLogo": "/assets/suppliers/otelia.jpg",
+      "website": "https://otelia.shop/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "Contemporary Lobby Lounge",
+      "productImage": "/suppliers/products/reg-otelia-ffe-furnitur-3b04deea34892a.webp",
+      "sourcePage": "https://otelia.shop/",
+      "sourceImageUrl": "https://otelia.shop/wp-content/uploads/2026/09/otelia-contemporary-lobby-lounge-700x467.jpg",
+      "fetchedAt": "2026-11-21T15:07:07.474Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 700,
+        "height": 467
+      }
+    },
+    {
+      "supplierName": "Rowad Furniture",
+      "supplierLogo": "/assets/suppliers/rowad-furniture.webp",
+      "website": "https://www.rowadfurniture.com/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "Teak outdoor chaise longues by Rowad Furniture",
+      "productImage": "/suppliers/products/reg-rowad-furniture-ffe-furnitur-79ab0cebbc38b9.webp",
+      "sourcePage": "https://www.rowadfurniture.com/",
+      "sourceImageUrl": "https://www.rowadfurniture.com/img/teak-outdoor-furniture.webp",
+      "fetchedAt": "2026-11-21T15:07:08.599Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1014,
+        "height": 570
+      }
+    },
+    {
+      "supplierName": "Smart Furniture (S.A.I Solutions)",
+      "supplierLogo": "/assets/suppliers/smart-furniture-s-a-i-solutions.png",
+      "website": "https://www.smartfurniture.com.eg/",
+      "category": "FFE_FURNITURE",
+      "productTitle": "DT5   Dining Table",
+      "productImage": "/suppliers/products/reg-smart-furniture-s-a-i-solutions-ffe-furnitur-d583c25f1b38f7.webp",
+      "sourcePage": "https://www.smartfurniture.com.eg/",
+      "sourceImageUrl": "https://www.smartfurniture.com.eg/cdn/shop/files/3_df2b6c07-7b40-4f59-a457-ab520c2cfcb6.webp?v=1793103033&width=1800",
+      "fetchedAt": "2026-11-21T15:07:09.944Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1800,
+        "height": 1798
+      }
+    },
+    {
+      "supplierName": "Arabia Tea",
+      "supplierLogo": "/assets/suppliers/arabia-tea.webp",
+      "website": "https://arabiatea.com/about-us/",
+      "category": "FOOD_BEVERAGE_BEVERAGES",
+      "productTitle": "Classic Tea",
+      "productImage": "/suppliers/products/reg-arabia-tea-food-beverag-ec11a35e9c7cb7.webp",
+      "sourcePage": "https://arabiatea.com/about-us/",
+      "sourceImageUrl": "https://arabiatea.com/wp-content/uploads/2026/02/Classic-tea.png",
+      "fetchedAt": "2026-11-21T15:06:55.155Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 800,
+        "height": 800
+      }
+    },
+    {
+      "supplierName": "Elrabeh Food Industry",
+      "supplierLogo": "/assets/suppliers/elrabeh-food-industry.png",
+      "website": "https://elrabehfood.com/",
+      "category": "FOOD_BEVERAGE_BEVERAGES",
+      "productTitle": "Elrabeh Juice",
+      "productImage": "/suppliers/products/reg-elrabeh-food-industry-food-beverag-00e3f9ee24f578.webp",
+      "sourcePage": "https://elrabehfood.com/",
+      "sourceImageUrl": "https://elrabehfood.com/wp-content/uploads/2026/03/Artboard-3.png",
+      "fetchedAt": "2026-11-21T15:06:58.854Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1542,
+        "height": 1827
+      }
+    },
+    {
+      "supplierName": "Global Beans Cairo",
+      "supplierLogo": "/assets/suppliers/global-beans-cairo.png",
+      "website": "https://globalbeanscairo.com/",
+      "category": "FOOD_BEVERAGE_BEVERAGES",
+      "productTitle": "Turkish coffee Dark   Plain",
+      "productImage": "/suppliers/products/reg-global-beans-cairo-food-beverag-98f848f59a0838.webp",
+      "sourcePage": "https://globalbeanscairo.com/",
+      "sourceImageUrl": "https://globalbeanscairo.com/cdn/shop/files/WhatsAppImage2026-11-14at6.19.48PM_87c52dbe-cd6c-4970-8a92-c12305fff749.jpg?v=1794851838",
+      "fetchedAt": "2026-11-21T15:07:00.660Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 854,
+        "height": 1280
+      }
+    },
+    {
+      "supplierName": "Horeca Star",
+      "supplierLogo": "/assets/suppliers/horeca-star.png",
+      "website": "https://www.horeca-star.com/",
+      "category": "FOOD_BEVERAGE_BEVERAGES",
+      "productTitle": "منتجات معلبه",
+      "productImage": "/suppliers/products/reg-horeca-star-food-beverag-e5b96c63f459af.webp",
+      "sourcePage": "https://www.horeca-star.com/",
+      "sourceImageUrl": "https://www.horeca-star.com/web/image/317665-5fbc41c5/Canned%20Food.png",
+      "fetchedAt": "2026-11-21T15:07:02.942Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 800,
+        "height": 528
+      }
+    },
+    {
+      "supplierName": "Midos for Distribution",
+      "supplierLogo": "/assets/suppliers/midos-for-distribution.png",
+      "website": "https://www.midoseg.shop/",
+      "category": "FOOD_BEVERAGE_BEVERAGES",
+      "productTitle": "Evian natural mineral water bottle",
+      "productImage": "/suppliers/products/reg-midos-for-distribution-food-beverag-371c47e1e7a6dc.webp",
+      "sourcePage": "https://www.midoseg.shop/",
+      "sourceImageUrl": "https://www.midoseg.shop/_next/image?url=%2Flanding%2Ftile-evian.jpg&w=3840&q=75",
+      "fetchedAt": "2026-11-21T15:07:06.608Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1200,
+        "height": 1200
+      }
+    },
+    {
+      "supplierName": "Valley Water for Water & Beverage Bottling",
+      "supplierLogo": "/assets/suppliers/valley-water-for-water-beverage-bottling.png",
+      "website": "https://valleywaterco.com/",
+      "category": "FOOD_BEVERAGE_BEVERAGES",
+      "productTitle": "Elano water bottles lineup",
+      "productImage": "/suppliers/products/reg-valley-water-for-water-beverage-bottling-food-beverag-5bb4d9db151faa.webp",
+      "sourcePage": "https://valleywaterco.com/",
+      "sourceImageUrl": "https://valleywaterco.com/assets/images/products/elano-bottles-lineup.png?v=20260906",
+      "fetchedAt": "2026-11-21T15:07:11.261Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1154,
+        "height": 1158
+      }
+    },
+    {
+      "supplierName": "Foodex",
+      "supplierLogo": "/assets/suppliers/foodex.png",
+      "website": "https://foodexeg.com/",
+      "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+      "productTitle": "خضار مشكل مجمد",
+      "productImage": "/suppliers/products/reg-foodex-food-beverag-52f6ea45a6b9cd.webp",
+      "sourcePage": "https://foodexeg.com/en/",
+      "sourceImageUrl": "https://foodexeg.com/wp-content/uploads/2023/12/mix-vege1-scaled_2_11zon_7_11zon.webp",
+      "fetchedAt": "2026-11-21T15:07:00.466Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "supplierName": "Frozena Foods",
+      "supplierLogo": "/assets/suppliers/frozena-foods.png",
+      "website": "https://www.frozenafoods.com/",
+      "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+      "productTitle": "Frozena Catering Bag",
+      "productImage": "/suppliers/products/reg-frozena-foods-food-beverag-df305c4b4ebd93.webp",
+      "sourcePage": "https://www.frozenafoods.com/",
+      "sourceImageUrl": "https://www.frozenafoods.com/assets/bags/frozena-catering.png",
+      "fetchedAt": "2026-11-21T15:07:01.608Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 768,
+        "height": 829
+      }
+    },
+    {
+      "supplierName": "Frozy Point",
+      "supplierLogo": "/assets/suppliers/frozy-point.png",
+      "website": "https://frozypoint.com/",
+      "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+      "productTitle": "Mixed Vegetables — Frozy Point",
+      "productImage": "/suppliers/products/reg-frozy-point-food-beverag-77c1ed9f897dc5.webp",
+      "sourcePage": "https://frozypoint.com/",
+      "sourceImageUrl": "https://frozypoint.com/images/packs/mixed-vegetables.webp",
+      "fetchedAt": "2026-11-21T15:07:00.598Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 614,
+        "height": 840
+      }
+    },
+    {
+      "supplierName": "Ghezaa",
+      "supplierLogo": "/assets/suppliers/ghezaa.png",
+      "website": "https://ghezaa-me.com/",
+      "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+      "productTitle": "Kraft paper food packaging",
+      "productImage": "/suppliers/products/reg-ghezaa-food-beverag-771d1723aca57f.webp",
+      "sourcePage": "https://ghezaa-me.com/",
+      "sourceImageUrl": "https://ghezaa-me.com/assets/img/cat-protect-pack.png",
+      "fetchedAt": "2026-11-21T15:07:00.356Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 480,
+        "height": 270
+      }
+    },
+    {
+      "supplierName": "Gold Foods Egypt",
+      "supplierLogo": "/assets/suppliers/gold-foods-egypt.png",
+      "website": "https://www.gf-egypt.com/",
+      "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+      "productTitle": "Smoked Fish — Seed El Balad",
+      "productImage": "/suppliers/products/reg-gold-foods-egypt-food-beverag-398d35275c02a0.webp",
+      "sourcePage": "https://www.gf-egypt.com/",
+      "sourceImageUrl": "https://www.gf-egypt.com/assets/products/smoked/smoked-herring.jpg",
+      "fetchedAt": "2026-11-21T15:07:01.338Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 960,
+        "height": 1200
+      }
+    },
+    {
+      "supplierName": "Harlem",
+      "supplierLogo": "/assets/suppliers/harlem.png",
+      "website": "https://harlemtrade.com/",
+      "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+      "productTitle": "Fresh seafood",
+      "productImage": "/suppliers/products/reg-harlem-food-beverag-c24479dcca8fcf.webp",
+      "sourcePage": "https://harlemtrade.com/",
+      "sourceImageUrl": "https://harlemtrade.com/seafood-image.jpg",
+      "fetchedAt": "2026-11-21T15:07:03.967Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 2451,
+        "height": 4346
+      }
+    },
+    {
+      "supplierName": "Sakr Group",
+      "supplierLogo": "/assets/suppliers/sakr-group.webp",
+      "website": "https://sakrgroup.net/",
+      "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+      "productTitle": "Juices",
+      "productImage": "/suppliers/products/reg-sakr-group-food-beverag-2dc2e70e912f09.webp",
+      "sourcePage": "https://sakrgroup.net/",
+      "sourceImageUrl": "https://sakrgroup.net/wp-content/uploads/2026/08/juice.jpg",
+      "fetchedAt": "2026-11-21T15:07:09.835Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1404,
+        "height": 1080
+      }
+    },
+    {
+      "supplierName": "Al Laith Group for Trading & Food Supplies",
+      "supplierLogo": "/assets/suppliers/al-laith-group-for-trading-food-supplies.webp",
+      "website": "https://allaithgroupeg.com/en/about/",
+      "category": "FOOD_BEVERAGE_DRY_GOODS",
+      "productTitle": "توابل شاورما فراخ من الليث   Al Laith Chicken shawarma seasoning",
+      "productImage": "/suppliers/products/reg-al-laith-group-for-trading-food-supplies-food-beverag-e989b62e73c270.webp",
+      "sourcePage": "https://allaithgroupeg.com/en/about/",
+      "sourceImageUrl": "https://allaithgroupeg.com/assets/packs/chicken-shawarma-seasoning.webp?v=0ea1f610",
+      "fetchedAt": "2026-11-21T15:06:50.782Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 640,
+        "height": 800
+      }
+    },
+    {
+      "supplierName": "MIG Food Industries",
+      "supplierLogo": "/assets/suppliers/mig-food-industries.jpg",
+      "website": "https://www.migfood.com/",
+      "category": "FOOD_BEVERAGE_DRY_GOODS",
+      "productTitle": "MIG Food complete range",
+      "productImage": "/suppliers/products/reg-mig-food-industries-food-beverag-5866786eec5f14.webp",
+      "sourcePage": "https://www.migfood.com/",
+      "sourceImageUrl": "https://www.migfood.com/images/promo-all-products.png",
+      "fetchedAt": "2026-11-21T15:07:09.443Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1018,
+        "height": 935
+      }
+    },
+    {
+      "supplierName": "Al Rawda Company for Pest Control, Cleaning & Hotel Supplies",
+      "supplierLogo": "/assets/suppliers/al-rawda-company-for-pest-control-cleaning-hotel-supplies.webp",
+      "website": "https://alrawdaegypt.com/en/category/cleaning-disinfection-sterilization",
+      "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+      "productTitle": "Esteem® DRY ALL | Rinse Aid and Dryer for Ecolab Dishwashers",
+      "productImage": "/suppliers/products/reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping-d36583dc655112.webp",
+      "sourcePage": "https://alrawdaegypt.com/en/category/cleaning-disinfection-sterilization",
+      "sourceImageUrl": "https://alrawdaegypt.com/_next/image?url=https%3A%2F%2Falrawdaegypt.com%2Fmedia%2Falrawda-media%2F2026%2F07%2F2290c668-030b-4ea5-8c1f-2486fed8bfdc-ecolab-esteam-dry-all-3.78--.png&w=1920&q=75",
+      "fetchedAt": "2026-11-21T15:06:51.369Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1000,
+        "height": 1000
+      }
+    },
+    {
+      "supplierName": "Mawred Egypt",
+      "supplierLogo": "/assets/suppliers/mawred-egypt.png",
+      "website": "https://mawredegypt.com/en/",
+      "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+      "productTitle": "Double bucket mop trolley with wringer",
+      "productImage": "/suppliers/products/reg-mawred-egypt-housekeeping-3ffa8fee7c4b9f.webp",
+      "sourcePage": "https://mawredegypt.com/en/",
+      "sourceImageUrl": "https://mawredegypt.com/images/products/TR-202.jpg",
+      "fetchedAt": "2026-11-21T15:07:05.740Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 900,
+        "height": 900
+      }
+    },
+    {
+      "supplierName": "RT Entrepreneurs",
+      "supplierLogo": "/assets/suppliers/rt-entrepreneurs.png",
+      "website": "https://www.rt-entrepreneurs.com/",
+      "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+      "productTitle": "منظف ومطهر ومعطر أرضيات تكنو فائق التركيز",
+      "productImage": "/suppliers/products/reg-rt-entrepreneurs-housekeeping-a7b0969918540f.webp",
+      "sourcePage": "https://www.rt-entrepreneurs.com/",
+      "sourceImageUrl": "https://www.rt-entrepreneurs.com/web/image/product.template/27/image_512",
+      "fetchedAt": "2026-11-21T15:07:09.363Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 512,
+        "height": 384
+      }
+    },
+    {
+      "supplierName": "Uncle Joe for Chemical Supplies",
+      "supplierLogo": "/assets/suppliers/uncle-joe-for-chemical-supplies.png",
+      "website": "https://unclejoeegypt.com/",
+      "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+      "productTitle": "joe shampoo",
+      "productImage": "/suppliers/products/reg-uncle-joe-for-chemical-supplies-housekeeping-1f05ece92c829f.webp",
+      "sourcePage": "https://unclejoeegypt.com/",
+      "sourceImageUrl": "https://unclejoeegypt.com/images/shampoo.jpg",
+      "fetchedAt": "2026-11-21T15:07:11.936Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1944,
+        "height": 2592
+      }
+    },
+    {
+      "supplierName": "Bubbly",
+      "supplierLogo": "/assets/suppliers/bubbly.webp",
+      "website": "https://bubbly.company/",
+      "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+      "productTitle": "مناديل",
+      "productImage": "/suppliers/products/reg-bubbly-housekeeping-d8aa61e73491bb.webp",
+      "sourcePage": "https://bubbly.company/",
+      "sourceImageUrl": "https://bubbly.company/uploads/products/20e5b6dbd35525f5-1200.webp?v=1792999752",
+      "fetchedAt": "2026-11-21T15:06:53.697Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1200,
+        "height": 1200
+      }
+    },
+    {
+      "supplierName": "Soft Rose International",
+      "supplierLogo": "/assets/suppliers/soft-rose-international.png",
+      "website": "https://www.softrose.com.eg/en",
+      "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+      "productTitle": "Easy Soft 150 Tissues",
+      "productImage": "/suppliers/products/reg-soft-rose-international-housekeeping-d472c14f0d6c1a.webp",
+      "sourcePage": "https://www.softrose.com.eg/en",
+      "sourceImageUrl": "https://admin.softrose.com.eg/storage/products/easy-soft-150.png",
+      "fetchedAt": "2026-11-21T15:07:11.794Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 729,
+        "height": 474
+      }
+    },
+    {
+      "supplierName": "Cotton & More",
+      "supplierLogo": "/assets/suppliers/cotton-more.png",
+      "website": "https://www.cottonandmore.com.eg/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "Towels",
+      "productImage": "/suppliers/products/reg-cotton-more-linen-textil-66709e0b391fe3.webp",
+      "sourcePage": "https://cottonandmore.premiumasp.net/",
+      "sourceImageUrl": "https://cottonandmore.premiumasp.net/template/images/towels.jpg",
+      "fetchedAt": "2026-11-21T15:06:54.797Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 801,
+        "height": 1200
+      }
+    },
+    {
+      "supplierName": "Egyptex For Export",
+      "supplierLogo": "/suppliers/reg-egyptex/logo-d7a3b13bfe49.webp",
+      "website": "https://egyptextiles.com/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "Bed linen",
+      "productImage": "/suppliers/products/reg-egyptex-cc4a9d62039cc8.webp",
+      "sourcePage": "https://egyptextiles.com/",
+      "sourceImageUrl": "https://egyptextiles.com/wp-content/uploads/2025/03/pexels-cottonbro-6466492-1.jpg",
+      "fetchedAt": "2026-11-21T15:06:57.203Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 6266,
+        "height": 4178
+      }
+    },
+    {
+      "supplierName": "EgyTex",
+      "supplierLogo": "/assets/suppliers/egytex.jpg",
+      "website": "https://egy-tex.com/en/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "White cotton bed sheets arranged on a bed",
+      "productImage": "/suppliers/products/reg-egytex-linen-textil-86727fbb4089ff.webp",
+      "sourcePage": "https://egy-tex.com/en/",
+      "sourceImageUrl": "https://egy-tex.com/uploads/2026/10/cde7bf60099921851318.jpg",
+      "fetchedAt": "2026-11-21T15:06:56.513Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1400,
+        "height": 900
+      }
+    },
+    {
+      "supplierName": "FABREX (Textile Manufacturing Group)",
+      "supplierLogo": "/assets/suppliers/fabrex-textile-manufacturing-group.png",
+      "website": "https://fabrexeg.com/division-hospitality",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "Egyptian cotton terry bathrobe",
+      "productImage": "/suppliers/products/reg-fabrex-textile-manufacturing-group-linen-textil-bc81abc790dc5a.webp",
+      "sourcePage": "https://fabrexeg.com/division-hospitality",
+      "sourceImageUrl": "https://fabrexeg.com/brand/images/bed-linen.jpg",
+      "fetchedAt": "2026-11-21T15:06:59.699Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "supplierName": "Jacquard Dina Textile",
+      "supplierLogo": "/assets/suppliers/jacquard-dina-textile.png",
+      "website": "https://jacquardina.com/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "Premium Bathrobe",
+      "productImage": "/suppliers/products/reg-jacquard-dina-textile-linen-textil-2669aec461fd75.webp",
+      "sourcePage": "https://jacquardina.com/",
+      "sourceImageUrl": "https://jacquardina.com/cdn/shop/files/Blue_terry_Bathrobe.png?v=1771107481",
+      "fetchedAt": "2026-11-21T15:07:03.291Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "supplierName": "KAMTEX",
+      "supplierLogo": "/assets/suppliers/kamtex.webp",
+      "website": "https://kamtextiles.com/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "Cotton Terry Bathrobe Fabric",
+      "productImage": "/suppliers/products/reg-kamtex-linen-textil-e617983b54f2aa.webp",
+      "sourcePage": "https://kamtextiles.com/",
+      "sourceImageUrl": "https://kamtextiles.com/images/fabrics/cotton-towel.webp",
+      "fetchedAt": "2026-11-21T15:07:03.832Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1440,
+        "height": 960
+      }
+    },
+    {
+      "supplierName": "Pyramids Co. for Export",
+      "supplierLogo": "/assets/suppliers/pyramids-co-for-export.webp",
+      "website": "https://pyramidsco.com/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "Folded cotton cot sheets in grey and white on a woven wooden stool by a sunlit window.",
+      "productImage": "/suppliers/products/reg-pyramids-co-for-export-linen-textil-d089661cc020a8.webp",
+      "sourcePage": "https://pyramidsco.com/",
+      "sourceImageUrl": "https://pyramidsco.com/wp-content/themes/pyramids-tex/assets/images/cat-childcare.webp",
+      "fetchedAt": "2026-11-21T15:07:09.058Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1600,
+        "height": 1200
+      }
+    },
+    {
+      "supplierName": "Royal Cotton EG",
+      "supplierLogo": "/assets/suppliers/royal-cotton-eg.webp",
+      "website": "https://royalcotton-eg.com/home2/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "Royal Cotton Bathrobe Collection",
+      "productImage": "/suppliers/products/reg-royal-cotton-eg-linen-textil-c771c656f9e30e.webp",
+      "sourcePage": "https://royalcotton-eg.com/home2/",
+      "sourceImageUrl": "https://royalcotton-eg.com/wp-content/uploads/2026/06/sperator-2-bathrobe.webp",
+      "fetchedAt": "2026-11-21T15:07:10.165Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1200,
+        "height": 1400
+      }
+    },
+    {
+      "supplierName": "Sakr Group",
+      "supplierLogo": "/assets/suppliers/sakr-group.png",
+      "website": "https://www.sakrg.com/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "فوط قطيفة بحرف مطرز بألوان هادئة",
+      "productImage": "/suppliers/products/reg-sakr-group-linen-textil-effa5b2cd7b817.webp",
+      "sourcePage": "https://www.sakrg.com/",
+      "sourceImageUrl": "https://www.sakrg.com/assets/img/towels-embroidered-border.webp",
+      "fetchedAt": "2026-11-21T15:07:09.629Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 699,
+        "height": 918
+      }
+    },
+    {
+      "supplierName": "Zena Tex",
+      "supplierLogo": "/assets/suppliers/zena-tex.webp",
+      "website": "https://www.zena-tex.com/",
+      "category": "LINEN_TEXTILES",
+      "productTitle": "Zena Tex premium towel collection",
+      "productImage": "/suppliers/products/reg-zena-tex-linen-textil-6f39d77524013e.webp",
+      "sourcePage": "https://www.zena-tex.com/",
+      "sourceImageUrl": "https://www.zena-tex.com/images/product-1.jpeg",
+      "fetchedAt": "2026-11-21T15:07:12.719Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1927,
+        "height": 1770
+      }
+    },
+    {
+      "supplierName": "Ema Creation",
+      "supplierLogo": "/assets/suppliers/ema-creation.png",
+      "website": "https://emacreation.com/",
+      "category": "OUTDOOR_POOL",
+      "productTitle": "outdoor lounge set",
+      "productImage": "/suppliers/products/reg-ema-creation-outdoor-pool-35ef9e97a812c6.webp",
+      "sourcePage": "https://emacreation.com/",
+      "sourceImageUrl": "https://emacreation.com/cdn/shop/files/Sorrento_Lounge_Set_-_Sofa_and_lounge_chairs_2.jpg?v=1703419674&width=3200",
+      "fetchedAt": "2026-11-21T15:06:58.877Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1080,
+        "height": 720
+      }
+    },
+    {
+      "supplierName": "ICO Trade",
+      "supplierLogo": "/assets/suppliers/ico-trade.png",
+      "website": "https://icotrade.com/outdoor/",
+      "category": "OUTDOOR_POOL",
+      "productTitle": "Hotel kettle and tray",
+      "productImage": "/suppliers/products/reg-ico-trade-outdoor-pool-9eb52d17d5c179.webp",
+      "sourcePage": "https://icotrade.com/outdoor/",
+      "sourceImageUrl": "https://icotrade.com/wp-content/uploads/2026/03/magnific_xgh64o8jfW-copy-2.png",
+      "fetchedAt": "2026-11-21T15:07:03.297Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 632,
+        "height": 454
+      }
+    },
+    {
+      "supplierName": "Water Feature Technology",
+      "supplierLogo": "/assets/suppliers/water-feature-technology.png",
+      "website": "https://www.waterfeature-co.com/en",
+      "category": "OUTDOOR_POOL",
+      "productTitle": "Pumps",
+      "productImage": "/suppliers/products/reg-water-feature-technology-outdoor-pool-d4c1f3ed59a00b.webp",
+      "sourcePage": "https://www.waterfeature-co.com/en",
+      "sourceImageUrl": "https://www.waterfeature-co.com/assets/img/category/pump.jpg",
+      "fetchedAt": "2026-11-21T15:07:11.890Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 600,
+        "height": 600
+      }
+    },
+    {
+      "supplierName": "Wood And Metal Egypt",
+      "supplierLogo": "/assets/suppliers/wood-and-metal-egypt.png",
+      "website": "https://woodandmetalegypt.com/product-category/outdoor-furniture/",
+      "category": "OUTDOOR_POOL",
+      "productTitle": "Outdoor furniture",
+      "productImage": "/suppliers/products/reg-wood-and-metal-egypt-outdoor-pool-72025a90f3a417.webp",
+      "sourcePage": "https://woodandmetalegypt.com/product-category/outdoor-furniture/",
+      "sourceImageUrl": "https://woodandmetalegypt.com/wp-content/uploads/2022/03/outdooor-1.jpg",
+      "fetchedAt": "2026-11-21T15:07:12.236Z",
+      "harvestMethod": "og:image",
+      "imageDimensions": {
+        "width": 500,
+        "height": 500
+      }
+    },
+    {
+      "supplierName": "Alhayl",
+      "supplierLogo": "/assets/suppliers/alhayl.png",
+      "website": "https://alhayl.com/",
+      "category": "PACKAGING_DISPOSABLES",
+      "productTitle": "ZIPLOCK BAGS",
+      "productImage": "/suppliers/products/reg-alhayl-packaging-di-a6a81bc710b167.webp",
+      "sourcePage": "https://alhayl.com/",
+      "sourceImageUrl": "https://alhayl.com/wp-content/uploads/2025/08/Craft-ziplock-bag.jpg",
+      "fetchedAt": "2026-11-21T15:06:52.856Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 986,
+        "height": 716
+      }
+    },
+    {
+      "supplierName": "Cuppacks",
+      "supplierLogo": "/assets/suppliers/cuppacks.jpg",
+      "website": "https://www.cuppacks.com/",
+      "category": "PACKAGING_DISPOSABLES",
+      "productTitle": "700 ml PP cup for hot and cold drinks",
+      "productImage": "/suppliers/products/reg-cuppacks-packaging-di-0cbb06054ba4a1.webp",
+      "sourcePage": "https://www.cuppacks.com/",
+      "sourceImageUrl": "https://www.cuppacks.com/assets/images/products/pp-cup-700ml.jpg?v=1",
+      "fetchedAt": "2026-11-21T15:06:54.770Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1100,
+        "height": 977
+      }
+    },
+    {
+      "supplierName": "DEPACK (Depack for Advanced Packages S.A.E.)",
+      "supplierLogo": "/assets/suppliers/depack-depack-for-advanced-packages-s-a-e.webp",
+      "website": "https://www.depack.co/",
+      "category": "PACKAGING_DISPOSABLES",
+      "productTitle": "DEPACK Hybrid cup — plastic core with printed cardboard sleeve",
+      "productImage": "/suppliers/products/reg-depack-depack-for-advanced-packages-s-a-e-packaging-di-17cb4d3dcaa740.webp",
+      "sourcePage": "https://www.depack.co/",
+      "sourceImageUrl": "https://www.depack.co/assets/hybrid-cup.webp",
+      "fetchedAt": "2026-11-21T15:06:55.653Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1200,
+        "height": 1424
+      }
+    },
+    {
+      "supplierName": "Depak Egypt",
+      "supplierLogo": "/assets/suppliers/depak-egypt.png",
+      "website": "https://depakegypt.com/",
+      "category": "PACKAGING_DISPOSABLES",
+      "productTitle": "Foil 002 436 e1753528479103",
+      "productImage": "/suppliers/products/reg-depak-egypt-packaging-di-bb757431d5ed2f.webp",
+      "sourcePage": "https://depakegypt.com/",
+      "sourceImageUrl": "https://depakegypt.com/wp-content/uploads/2025/07/Foil-002-436-e1753528479103.jpg",
+      "fetchedAt": "2026-11-21T15:06:55.129Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 700,
+        "height": 464
+      }
+    },
+    {
+      "supplierName": "El Sobky Pack",
+      "supplierLogo": "/assets/suppliers/el-sobky-pack.png",
+      "website": "https://elsobky.net/",
+      "category": "PACKAGING_DISPOSABLES",
+      "productTitle": "علب ورقيه",
+      "productImage": "/suppliers/products/reg-el-sobky-pack-packaging-di-96e4ef712a5584.webp",
+      "sourcePage": "https://elsobky.net/",
+      "sourceImageUrl": "https://elsobky.net/wp-content/uploads/2025/07/%D8%B9%D9%84%D8%A8_%D9%88%D8%B1%D9%82%D9%8A%D8%A9__4_-removebg-preview.png",
+      "fetchedAt": "2026-11-21T15:07:01.816Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 500,
+        "height": 500
+      }
+    },
+    {
+      "supplierName": "Genius For Engineering and Plastic Industries",
+      "supplierLogo": "/assets/suppliers/genius-for-engineering-and-plastic-industries.jpg",
+      "website": "https://www.geniusgpi.com/en/singleproduct/3",
+      "category": "PACKAGING_DISPOSABLES",
+      "productTitle": "P.V.C cling film",
+      "productImage": "/suppliers/products/reg-genius-for-engineering-and-plastic-industries-packaging-di-63238ef77c6bd6.webp",
+      "sourcePage": "https://www.geniusgpi.com/en/singleproduct/3",
+      "sourceImageUrl": "https://www.geniusgpi.com/public/back/dashboard/img/products/251647718662.jpg",
+      "fetchedAt": "2026-11-21T15:07:00.499Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 640,
+        "height": 640
+      }
+    },
+    {
+      "supplierName": "MoryPack",
+      "supplierLogo": "/assets/suppliers/morypack.png",
+      "website": "https://morypacks.com/",
+      "category": "PACKAGING_DISPOSABLES",
+      "productTitle": "أكواب ورقية",
+      "productImage": "/suppliers/products/reg-morypack-packaging-di-30dc8e4d1f60b2.webp",
+      "sourcePage": "https://morypacks.com/",
+      "sourceImageUrl": "https://morypacks.com/image/cache/catalog/morycat/DALL%C2%B7E%202024-08-02%2015.35.05%20-%20An%20image%20featuring%20paper%20cups%20for%20tea%20and%20coffee.%20On%20the%20left%20side,%20display%20a%20collection%20of%20paper%20cups%20for%20tea%20with%20designs%20in%20soothing%20colors%20like%20li-600x600.jpg",
+      "fetchedAt": "2026-11-21T15:07:07.273Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 600,
+        "height": 600
+      }
+    },
+    {
+      "supplierName": "Mostafa Mahmoud Tableware",
+      "supplierLogo": "/assets/suppliers/mostafa-mahmoud-tableware.webp",
+      "website": "https://tableware.mostafamahmoud-eg.com/",
+      "category": "PACKAGING_DISPOSABLES",
+      "productTitle": "Clear PET cups filled with fresh juices",
+      "productImage": "/suppliers/products/reg-mostafa-mahmoud-tableware-packaging-di-91fbb124341c87.webp",
+      "sourcePage": "https://tableware.mostafamahmoud-eg.com/",
+      "sourceImageUrl": "https://tableware.mostafamahmoud-eg.com/theme_prime/static/src/img/mm/life-cups.webp",
+      "fetchedAt": "2026-11-21T15:07:06.968Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1000,
+        "height": 1000
+      }
+    },
+    {
+      "supplierName": "Arabia Co",
+      "supplierLogo": "/assets/suppliers/arabia-co.webp",
+      "website": "https://arabiaco-eg.com/uniform-for-hotels/",
+      "category": "STAFF_UNIFORMS",
+      "productTitle": "Nurse Uniform",
+      "productImage": "/suppliers/products/reg-arabia-co-staff-unifor-db24d49c119461.webp",
+      "sourcePage": "https://arabiaco-eg.com/uniform-for-hotels/",
+      "sourceImageUrl": "https://arabiaco-eg.com/wp-content/uploads/2026/11/6-1024x512.png",
+      "fetchedAt": "2026-11-21T15:06:52.681Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1024,
+        "height": 512
+      }
+    },
+    {
+      "supplierName": "Hellen's Group",
+      "supplierLogo": "/assets/suppliers/hellens.png",
+      "website": "https://hellensegypt.com/",
+      "category": "STAFF_UNIFORMS",
+      "productTitle": "Rolled white hotel towels displayed elegantly in a dark wicker basket.",
+      "productImage": "/suppliers/products/reg-hellens-0d831da6542ded.webp",
+      "sourcePage": "https://hellensegypt.com/",
+      "sourceImageUrl": "https://hellensegypt.com/wp-content/uploads/2023/03/2.png",
+      "fetchedAt": "2026-11-21T15:07:04.325Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 600,
+        "height": 600
+      }
+    },
+    {
+      "supplierName": "Lord Uniforms",
+      "supplierLogo": "/assets/suppliers/lord-uniforms.webp",
+      "website": "https://lord-uniforms.com/",
+      "category": "STAFF_UNIFORMS",
+      "productTitle": "سكرب طبي نسائي معالج ضد البكتيريا | اليونيفورم الطبي",
+      "productImage": "/suppliers/products/reg-lord-uniforms-staff-unifor-c8f215879697a1.webp",
+      "sourcePage": "https://lord-uniforms.com/",
+      "sourceImageUrl": "https://lord-uniforms.com/wp-content/uploads/2026/11/%D8%B7%D8%A8%D9%8A%D8%A8%D8%A9-%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A8%D8%B2%D9%8A-%D8%B7%D8%A8%D9%8A-%D8%AA%D8%B1%D9%83%D9%88%D8%A7%D8%B2%D9%8A-%D8%A3%D9%86%D9%8A%D9%82-3.webp",
+      "fetchedAt": "2026-11-21T15:07:05.158Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1086,
+        "height": 1448
+      }
+    },
+    {
+      "supplierName": "TN Uniform",
+      "supplierLogo": "/assets/suppliers/tn-uniform.jpg",
+      "website": "https://tnuniform.com/",
+      "category": "STAFF_UNIFORMS",
+      "productTitle": "young cook man showing thumbs up in shirt, apron and looking happy , front view.",
+      "productImage": "/suppliers/products/reg-tn-uniform-staff-unifor-f29f660cb12710.webp",
+      "sourcePage": "https://tnuniform.com/",
+      "sourceImageUrl": "https://tnuniform.com/storage/2021/10/10-scaled-370x400.jpg",
+      "fetchedAt": "2026-11-21T15:07:11.184Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 370,
+        "height": 400
+      }
+    },
+    {
+      "supplierName": "Uniform Egypt",
+      "supplierLogo": "/assets/suppliers/uniform-egypt.png",
+      "website": "https://uniform-egypt.com/",
+      "category": "STAFF_UNIFORMS",
+      "productTitle": "سكرابات طبية",
+      "productImage": "/suppliers/products/reg-uniform-egypt-staff-unifor-74dbb74932cb58.webp",
+      "sourcePage": "https://uniform-egypt.com/",
+      "sourceImageUrl": "https://uniform-egypt.com/wp-content/uploads/2026/03/scrubs-medical.png",
+      "fetchedAt": "2026-11-21T15:07:13.351Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 903,
+        "height": 630
+      }
+    },
+    {
+      "supplierName": "Egypt Glass Hub",
+      "supplierLogo": "/assets/suppliers/egypt-glass-hub.jpg",
+      "website": "https://egyptglasshub.com/",
+      "category": "TABLEWARE_BUFFET",
+      "productTitle": "Custom branded glass tumbler with gold ornament",
+      "productImage": "/suppliers/products/reg-egypt-glass-hub-tableware-bu-f5aad981e0233e.webp",
+      "sourcePage": "https://egyptglasshub.com/",
+      "sourceImageUrl": "https://egyptglasshub.com/assets/private-label-BMV9rJTJ.jpg",
+      "fetchedAt": "2026-11-21T15:06:56.590Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 1400,
+        "height": 900
+      }
+    },
+    {
+      "supplierName": "HomePro Professional (B2B / HoReCa)",
+      "supplierLogo": "/assets/suppliers/homepro-professional-b2b-horeca.png",
+      "website": "https://business.homeproeg.com/",
+      "category": "TABLEWARE_BUFFET",
+      "productTitle": "Porcelain plate with a custom decorative pattern",
+      "productImage": "/suppliers/products/reg-homepro-professional-b2b-horeca-tableware-bu-715475ec76ed24.webp",
+      "sourcePage": "https://business.homeproeg.com/",
+      "sourceImageUrl": "https://business.homeproeg.com/assets/cust-decorated-plate.jpg",
+      "fetchedAt": "2026-11-21T15:07:02.487Z",
+      "harvestMethod": "img-alt",
+      "imageDimensions": {
+        "width": 800,
+        "height": 1000
+      }
+    },
+    {
+      "supplierName": "Newport Egypt",
+      "supplierLogo": "/assets/suppliers/newport-egypt.jpg",
+      "website": "https://www.newport-egypt.com/",
+      "category": "TABLEWARE_BUFFET",
+      "productTitle": "Tableware & Cookware",
+      "productImage": "/suppliers/products/reg-newport-egypt-tableware-bu-1d8194ac03f4b3.webp",
+      "sourcePage": "https://www.newport-egypt.com/",
+      "sourceImageUrl": "https://static.wixstatic.com/media/fb92dc_92a72e292d4b4f94bd214215f7ee726a~mv2.jpg/v1/fill/w_1024,h_407,al_c/fb92dc_92a72e292d4b4f94bd214215f7ee726a~mv2.jpg",
+      "fetchedAt": "2026-11-21T15:07:06.866Z",
+      "harvestMethod": "og:image",
+      "imageDimensions": {
+        "width": 1024,
+        "height": 407
+      }
+    }
+  ]
+}

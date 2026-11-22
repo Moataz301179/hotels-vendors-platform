@@ -7,7 +7,7 @@ export async function GET(req:Request){
  const u=await getActor();if(!u)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401});if(u.platformRole!=='ADMIN')return NextResponse.json({error:'ADMIN_REQUIRED'},{status:403});
  const params=new URL(req.url).searchParams;const cursor=params.get('cursor');const query=(params.get('q')??'').trim();if(query.length>100)return NextResponse.json({error:'Search must be at most 100 characters'},{status:400});
  const requestedTenantId=params.get('tenantId');const includeManaged=params.get('includeManaged')==='true';
- const tenants=(requestedTenantId||includeManaged)?await managedHotelTenants(u.tenantId):[];
+ const tenants=(requestedTenantId||includeManaged)?await managedHotelTenants({ userId: u.id, tenantId: u.tenantId, platformRole: u.platformRole }):[];
  if((requestedTenantId||includeManaged)&&!tenants)return NextResponse.json({error:'PLATFORM_TENANT_REQUIRED'},{status:403});
  const managedTenants=tenants??[];
  const tenantId=requestedTenantId||u.tenantId;

@@ -39,6 +39,18 @@ export async function POST(req: Request) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
+  try {
+    await requirePermission(
+      { userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole },
+      "order:read",
+    );
+  } catch (error) {
+    if (error instanceof PermissionDeniedError) {
+      return NextResponse.json({ error: "Permission denied" }, { status: 403 });
+    }
+    throw error;
+  }
+
   const parsed = markSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Provide a notificationId." }, { status: 400 });
 

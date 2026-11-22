@@ -75,7 +75,7 @@ export function DirectoryCandidateReview() {
     {candidates.length === 0 ? <p className="workspace-empty" role="status">No private directory candidates are waiting for review.</p> : <div style={{ display: 'grid', gap: 20 }}>{candidates.map((candidate) => {
       const draft = draftFor(candidate.id);
       const disabled = busy === candidate.id;
-      return <article key={candidate.id} style={{ borderTop: '1px solid var(--line)', paddingTop: 18 }}>
+      return <article key={candidate.id} style={{ borderTop: '1px solid var(--hv-border)', paddingTop: 18 }}>
         <div><strong>Private source candidate: {candidate.name}</strong><p className="muted">{candidate.itemType.toLowerCase()} · source permission {candidate.source.permissionStatus.replaceAll('_', ' ').toLowerCase()} · {sourceHost(candidate.source.sourceUrl)}</p></div>
         <div className="workspace-form">
           <label>Reviewer-authored public name<input required minLength={2} maxLength={300} value={draft.publicName} onChange={(event) => update(candidate.id, 'publicName', event.target.value)} placeholder="Neutral product or service reference" /></label>

@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 
 const carriers = readFileSync("app/(marketing)/solutions/carriers/page.tsx", "utf8");
 const funders = readFileSync("app/(marketing)/solutions/funders/page.tsx", "utf8");
-const about = readFileSync("app/(marketing)/about/page.tsx", "utf8");
+const aboutPage = readFileSync("app/(marketing)/about/page.tsx", "utf8");
+const about = readFileSync("components/marketing/about-content.tsx", "utf8");
 
 describe("carriers and funders solutions honesty", () => {
   it("states what the carrier portal builds today without claiming live courier booking", () => {
@@ -29,6 +30,7 @@ describe("carriers and funders solutions honesty", () => {
   });
 
   it("recreates About with founder story and LinkedIn-grounded qualifications", () => {
+    expect(aboutPage).toContain("<AboutContent />");
     expect(about).toContain("Moataz Mohamed Abdel Ghani");
     expect(about).toContain("Bachelor of Accounting");
     expect(about).toContain("Alexandria University");

@@ -3,10 +3,10 @@
   grid-template-columns: minmax(0, 1.42fr) minmax(360px, .78fr);
   grid-template-rows: minmax(0, 1fr) auto;
   overflow: hidden;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--hv-border);
+  border-bottom: 1px solid var(--hv-border);
   background: transparent;
-  color: var(--ink);
+  color: var(--hv-text-primary);
 }
 
 .imageFrame {
@@ -14,9 +14,9 @@
   grid-row: 1 / span 2;
   min-height: 590px;
   overflow: hidden;
-  border-right: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  background: var(--paper-200);
+  border-right: 1px solid var(--hv-border);
+  border-left: 1px solid var(--hv-border);
+  background: var(--hv-surface);
 }
 
 .imageFrame :global(img) {
@@ -36,8 +36,8 @@
   gap: 16px;
   margin: 0;
   padding: 15px 20px;
-  background: var(--charcoal);
-  color: #fff;
+  background: var(--hv-header);
+  color: var(--hv-text-primary);
 }
 
 .imageLabel span,
@@ -49,11 +49,11 @@
 }
 
 .imageLabel span {
-  color: var(--ice-300);
+  color: var(--hv-text-secondary);
 }
 
 .imageLabel b {
-  color: rgba(255,255,255,.66);
+  color: var(--hv-text-primary);
 }
 
 .content {
@@ -61,7 +61,7 @@
   flex-direction: column;
   justify-content: center;
   padding: clamp(30px, 4vw, 54px);
-  background: var(--paper-0);
+  background: var(--hv-canvas);
 }
 
 .content h2 {
@@ -72,13 +72,13 @@
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -.045em;
-  color: var(--ink);
+  color: var(--hv-text-primary);
 }
 
 .content > p {
   max-width: 48ch;
   margin: 18px 0 0;
-  color: var(--muted);
+  color: var(--hv-text-secondary);
   font-size: 14px;
   line-height: 1.75;
 }
@@ -90,16 +90,16 @@
   width: max-content;
   margin-top: 24px;
   padding-bottom: 5px;
-  border-bottom: 1px solid var(--cobalt-600);
-  color: var(--cobalt-700);
+  border-bottom: 1px solid var(--hv-button-bg);
+  color: var(--hv-button-bg);
   font-size: 13px;
   font-weight: 750;
   text-decoration: none;
 }
 
 .action:hover {
-  color: var(--ink);
-  border-color: var(--ink);
+  color: var(--hv-text-primary);
+  border-color: var(--hv-text-primary);
 }
 
 .controls {
@@ -108,15 +108,15 @@
   justify-content: space-between;
   gap: 16px;
   padding: 0 clamp(20px, 3vw, 38px) clamp(24px, 3vw, 34px);
-  background: var(--paper-0);
+  background: var(--hv-canvas);
 }
 
 .tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   flex: 1;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--hv-border);
+  border-left: 1px solid var(--hv-border);
 }
 
 .tabs button {
@@ -127,10 +127,10 @@
   min-height: 52px;
   padding: 8px 10px;
   border: 0;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--hv-border);
+  border-bottom: 1px solid var(--hv-border);
   background: transparent;
-  color: var(--muted);
+  color: var(--hv-text-secondary);
   font-size: 10px;
   font-weight: 650;
   line-height: 1.3;
@@ -139,15 +139,15 @@
 }
 
 .tabs button span {
-  color: var(--cobalt-700);
+  color: var(--hv-button-bg);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .08em;
 }
 
 .tabs button[aria-current="true"] {
-  background: var(--ice-100);
-  color: var(--ink);
+  background: var(--hv-surface);
+  color: var(--hv-text-primary);
 }
 
 .arrows {
@@ -159,22 +159,22 @@
   display: grid;
   width: 46px;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--hv-border);
   border-left: 0;
-  background: var(--paper-0);
-  color: var(--ink);
+  background: var(--hv-canvas);
+  color: var(--hv-text-primary);
   cursor: pointer;
 }
 
 .arrows button:first-child {
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--hv-border);
 }
 
 .arrows button:hover,
 .arrows button:focus-visible,
 .tabs button:focus-visible {
-  background: var(--ice-100);
-  border-color: var(--cobalt-600);
+  background: var(--hv-surface);
+  border-color: var(--hv-button-bg);
   outline: none;
 }
 

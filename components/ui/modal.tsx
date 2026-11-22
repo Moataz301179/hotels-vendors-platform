@@ -58,7 +58,7 @@ export function Modal({ isOpen, onClose, title, description, children, size = "m
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`relative w-full ${sizeClasses[size]} rounded-xl border border-white/[0.08] bg-[#121212] shadow-2xl overflow-hidden`}
+            className={`relative w-full ${sizeClasses[size]} rounded-xl border border-white/[0.08] bg-[var(--hv-text-secondary)] shadow-2xl overflow-hidden`}
           >
             {/* Header */}
             {(title || description) && (

@@ -88,11 +88,11 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
     <section aria-labelledby="eligibility-heading" className="mt-16">
       <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
         <div>
-          <p className={`text-[11px] font-semibold uppercase tracking-widest ${dark ? "text-[#ABA294]" : "text-[#8a6d3b]"}`}>Licensed Funder Referral</p>
-          <h2 id="eligibility-heading" className={`text-2xl md:text-3xl font-bold tracking-tight mt-1 ${dark ? "text-white" : "text-[#111827]"}`}>
+          <p className={`text-[11px] font-semibold uppercase tracking-widest ${dark ? "text-[var(--hv-text-secondary)]" : "text-[var(--hv-text-secondary)]"}`}>Licensed Funder Referral</p>
+          <h2 id="eligibility-heading" className={`text-2xl md:text-3xl font-bold tracking-tight mt-1 ${dark ? "text-white" : "text-[var(--hv-button-bg)]"}`}>
             Supplier Eligibility &amp; Referral Pipeline
           </h2>
-          <p className={`text-sm mt-2 max-w-2xl ${dark ? "text-white/50" : "text-slate-600"}`}>
+          <p className={`text-sm mt-2 max-w-2xl ${dark ? "text-white/50" : "text-[var(--hv-text-secondary)]"}`}>
             Real Egyptian suppliers with a TRN and estimated annual revenue ≥ EGP 5M are
             flagged as potentially eligible for a licensed funder's published criteria —
             independent of HOTELSVENDORS signup. HotelsVendors runs the readiness checklist only;
@@ -102,7 +102,7 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
         <button
           onClick={runMilestone}
           disabled={running}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-[#314B43] text-white rounded-lg hover:bg-[#3a544a] disabled:opacity-40 ${dark ? "" : "shadow-sm"}`}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-[var(--status-verified)] text-white rounded-lg hover:bg-[var(--status-verified)] disabled:opacity-40 ${dark ? "" : "shadow-sm"}`}
         >
           {running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Banknote className="w-4 h-4" />}
           {running ? "Referring…" : "Run Readiness Check"}
@@ -117,7 +117,7 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
       {err && <div className={`text-xs mb-4 px-3 py-2 rounded-md ${dark ? "bg-red-500/10 text-red-300" : "bg-red-50 text-red-700"}`}>{err}</div>}
 
       {loading ? (
-        <div className="text-sm text-slate-400">Loading eligibility data…</div>
+        <div className="text-sm text-[var(--hv-text-secondary)]">Loading eligibility data…</div>
       ) : mil ? (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
@@ -127,26 +127,26 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
             <Kpi tone={tone} icon={ShieldCheck} label="Referred to licensed funder" value={String((data?.audits ?? []).filter(a => a.referralStatus).length)} />
           </div>
 
-          <div className={`${dark ? "bg-[#12121a] border-white/10" : "bg-white border-slate-200"} border rounded-xl overflow-hidden`}>
-            <div className={`px-5 py-3 border-b text-xs font-semibold uppercase tracking-wider ${dark ? "text-white/40 border-white/[0.08]" : "text-slate-500 border-slate-100"}`}>
+          <div className={`${dark ? "bg-[var(--hv-button-bg)] border-white/10" : "bg-white border-[var(--hv-border)]"} border rounded-xl overflow-hidden`}>
+            <div className={`px-5 py-3 border-b text-xs font-semibold uppercase tracking-wider ${dark ? "text-white/40 border-white/[0.08]" : "text-[var(--hv-text-secondary)] border-[var(--hv-border)]"}`}>
               Top eligible real suppliers
             </div>
-            <div className={`divide-y ${dark ? "divide-white/[0.06]" : "divide-slate-100"}`}>
+            <div className={`divide-y ${dark ? "divide-white/[0.06]" : "divide-[var(--hv-border)]"}`}>
               {mil.eligibleTop.map((l) => {
                 const referred = (data?.audits ?? []).some(a => a.supplierTaxId === l.taxId);
                 return (
                   <div key={l.taxId + l.name} className="px-5 py-3.5 flex flex-wrap items-center gap-x-6 gap-y-2">
                     <div className="min-w-0 flex-1">
-                      <div className={`text-sm font-semibold ${dark ? "text-white" : "text-slate-900"}`}>{l.name}</div>
-                      <div className={`text-xs ${dark ? "text-white/45" : "text-slate-500"}`}>
+                      <div className={`text-sm font-semibold ${dark ? "text-white" : "text-[var(--hv-text-primary)]"}`}>{l.name}</div>
+                      <div className={`text-xs ${dark ? "text-white/45" : "text-[var(--hv-text-secondary)]"}`}>
                         TRN {l.taxId} · {l.category ?? "—"} · {l.city ?? ""} {l.governorate ?? ""}
                       </div>
                     </div>
-                    <div className={`text-sm font-semibold tabular-nums ${dark ? "text-white" : "text-slate-700"}`}>{fmt(l.annualEgp)}</div>
+                    <div className={`text-sm font-semibold tabular-nums ${dark ? "text-white" : "text-[var(--hv-text-primary)]"}`}>{fmt(l.annualEgp)}</div>
                     <span className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border ${
                       referred
                         ? (dark ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" : "bg-emerald-50 text-emerald-700 border-emerald-200")
-                        : (dark ? "bg-white/5 text-white/50 border-white/10" : "bg-slate-50 text-slate-500 border-slate-200")
+                        : (dark ? "bg-white/5 text-white/50 border-white/10" : "bg-[var(--hv-surface)] text-[var(--hv-text-secondary)] border-[var(--hv-border)]")
                     }`}>
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {referred ? "Referred to licensed funder" : "Eligible · pending"}
@@ -158,7 +158,7 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
           </div>
         </>
       ) : (
-        <div className="text-sm text-slate-400">No eligibility data.</div>
+        <div className="text-sm text-[var(--hv-text-secondary)]">No eligibility data.</div>
       )}
     </section>
   );
@@ -167,12 +167,12 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
 function Kpi({ icon: Icon, label, value, tone }: { icon: React.ElementType; label: string; value: string; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <div className={`${dark ? "bg-[#12121a] border-white/10" : "bg-white border-slate-200"} border rounded-xl p-4`}>
-      <div className="w-8 h-8 rounded-lg bg-[#314B43] flex items-center justify-center mb-2">
+    <div className={`${dark ? "bg-[var(--hv-button-bg)] border-white/10" : "bg-white border-[var(--hv-border)]"} border rounded-xl p-4`}>
+      <div className="w-8 h-8 rounded-lg bg-[var(--status-verified)] flex items-center justify-center mb-2">
         <Icon className="w-4 h-4 text-white" />
       </div>
-      <div className={`text-lg font-bold tabular-nums ${dark ? "text-white" : "text-slate-900"}`}>{value}</div>
-      <div className={`text-xs ${dark ? "text-white/45" : "text-slate-500"}`}>{label}</div>
+      <div className={`text-lg font-bold tabular-nums ${dark ? "text-white" : "text-[var(--hv-text-primary)]"}`}>{value}</div>
+      <div className={`text-xs ${dark ? "text-white/45" : "text-[var(--hv-text-secondary)]"}`}>{label}</div>
     </div>
   );
 }

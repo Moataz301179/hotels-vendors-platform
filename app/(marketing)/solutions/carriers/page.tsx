@@ -169,7 +169,7 @@ export default function CarrierSolutionPage() {
           </div>
           <div className="hv-solutions-note" style={{ marginTop: 36 }}>
             <h2>Not connected yet</h2>
-            <ul style={{ margin: "0 0 24px", paddingLeft: 18, color: "var(--muted)", lineHeight: 1.8 }}>
+            <ul style={{ margin: "0 0 24px", paddingLeft: 18, color: "var(--hv-text-secondary)", lineHeight: 1.8 }}>
               {notConnected.map((item) => (
                 <li key={item}>{item}</li>
               ))}

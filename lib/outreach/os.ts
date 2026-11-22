@@ -2,7 +2,7 @@
  * Oliv Access Operating System (OAOS) — agentic channel map.
  *
  * MISSION (single): onboard as many Egyptian private supply/trading companies
- * into Oliv via referral CHV000 as possible. A company qualifies if it holds a
+ * into a licensed funder via its referral programme as possible. A company qualifies if it holds a
  * TRN and does ~EGP 10M+ annual revenue; the decision-maker is the owner/founder.
  *
  * This module is the SINGLE SOURCE OF TRUTH for the agent fleet: every channel,
@@ -12,7 +12,9 @@
  * fake a result; each entry maps to a real capability or is marked NOT_BUILT.
  */
 
-export const REFERRAL = "CHV000" as const;
+/** Attribution is resolved server-side by the sole funder handoff boundary;
+ *  the raw partner credential is deliberately absent from this module. */
+export const REFERRAL = "SERVER_SIDE_ATTRIBUTION" as const;
 export const OUTBOUND_SENDER = "reem@hotelsvendors.com" as const;
 
 /** Eligibility gate every lead must pass before outreach. */
@@ -46,7 +48,7 @@ export type LeadStage =
   | "replied"
   | "interested"
   | "warm_followup"
-  | "referred_to_oliv"   // CHV000 user created / applied
+  | "referred_to_oliv"   // referral recorded through the funder handoff boundary
   | "onboarded"          // funded invoice in Oliv (final)
   | "not_interested";
 
@@ -76,7 +78,7 @@ export const AGENTS: AgentSpec[] = [
   {
     id: "email-outreach-agent",
     channel: "email",
-    objective: "Send personalized CHV000 outreach from reem@ to verified leads.",
+    objective: "Send personalized licensed-funder referral outreach to verified leads.",
     trigger: "new verified lead / batch",
     tasks: ["MX-check email", "personalize (website-grounded)", "send via SMTP", "log messageId + attribution"],
     status: "LIVE",
@@ -103,7 +105,7 @@ export const AGENTS: AgentSpec[] = [
   {
     id: "whatsapp-agent",
     channel: "whatsapp",
-    objective: "Send CHV000 WhatsApp follow-up to owners who engaged.",
+    objective: "Send licensed-funder referral WhatsApp follow-up to owners who engaged.",
     trigger: "lead reached 24h window / replied",
     tasks: ["use approved template", "send", "log to attribution"],
     status: "BLOCKED",
@@ -112,9 +114,9 @@ export const AGENTS: AgentSpec[] = [
   {
     id: "meta-ads-agent",
     channel: "meta_ads",
-    objective: "Drive CHV000 CTAs to qualified audience at scale (paid).",
+    objective: "Drive licensed-funder referral CTAs to qualified audience at scale (paid).",
     trigger: "on budget approval",
-    tasks: ["build audience (Egypt biz owners)", "run campaign with CHV000 CTA", "track clicks via click route"],
+    tasks: ["build audience (Egypt biz owners)", "run campaign with neutral referral CTA", "track clicks via click route"],
     status: "BLOCKED",
     notes: "Needs Meta Ads account/budget. Paid consumer-flavored; LinkedIn likely stronger for this B2B.",
   },

@@ -102,7 +102,7 @@ async function resolveTargetTenant(
       ),
     };
   }
-  const managed = await managedHotelTenant(actor.tenantId, requestedTenantId);
+  const managed = await managedHotelTenant({ userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole }, requestedTenantId);
   if (!managed) {
     return {
       error: NextResponse.json(

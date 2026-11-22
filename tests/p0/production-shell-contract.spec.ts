@@ -101,9 +101,12 @@ describe("production shell and authorization contracts", () => {
 
   it("keeps /register on the role-selection entry flow rather than a raw Clerk widget", () => {
     const page = readFileSync(join(root, "app/(auth)/register/page.tsx"), "utf8");
-    expect(page).toContain("Choose your operating workspace");
-    expect(page).toContain("/hotels/signup");
-    expect(page).toContain("/suppliers/signup");
+    const experience = readFileSync(join(root, "components/auth/register-experience.tsx"), "utf8");
+    expect(page).toContain("<RegisterExperience");
+    expect(experience).toContain("WorkspaceChoice");
+    expect(experience).toContain("'/hotels/signup'");
+    expect(experience).toContain("'/suppliers/signup'");
+    expect(experience).not.toContain("<SignUp");
     expect(page).not.toContain("<SignUp");
   });
 

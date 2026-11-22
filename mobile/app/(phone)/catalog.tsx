@@ -9,7 +9,7 @@ import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { CatalogSurface } from "../../src/screens/surfaces";
 import { Button, ScreenState, T } from "../../src/components/ui";
-import { colors, space } from "../../src/theme";
+import { colors, themeTokens, space } from "../../src/theme";
 
 export default function Catalog() {
   const phone = usePhoneContext();
@@ -67,10 +67,10 @@ export default function Catalog() {
         onOpenItem={setSelected}
       />
       <Modal visible={Boolean(selected)} transparent animationType="slide" onRequestClose={() => setSelected(null)}>
-        <Pressable style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.55)" }} onPress={() => setSelected(null)} />
-        <View style={{ backgroundColor: colors.paperMid, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: space.lg, gap: space.sm, borderTopWidth: 1, borderColor: colors.frame }}>
+        <Pressable style={{ flex: 1, backgroundColor: colors.overlay }} onPress={() => setSelected(null)} />
+        <View style={{ backgroundColor: colors.paperMid, borderTopLeftRadius: 0, borderTopRightRadius: 0, padding: space.lg, gap: space.sm, borderTopWidth: 1, borderColor: colors.frame }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+            <View style={{ width: 36, height: 36, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.iceWash }}>
               <Ionicons name="cube-outline" size={18} color={colors.blue} />
             </View>
             <View style={{ flex: 1 }}>

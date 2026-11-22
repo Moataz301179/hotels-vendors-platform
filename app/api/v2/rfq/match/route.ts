@@ -28,7 +28,7 @@ async function requireProductIntelligenceOperator() {
 export async function GET(request: Request) {
   const auth = await requireProductIntelligenceOperator();
   if ("error" in auth) return auth.error;
-  const tenants = await managedHotelTenants(auth.actor.tenantId);
+  const tenants = await managedHotelTenants({ userId: auth.actor.id, tenantId: auth.actor.tenantId, platformRole: auth.actor.platformRole });
   if (!tenants) return NextResponse.json({ error: "PLATFORM_TENANT_REQUIRED" }, { status: 403 });
   const tenantId = new URL(request.url).searchParams.get("tenantId");
   if (!tenantId) return NextResponse.json({ requirements: [], tenants });
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
   if ("error" in auth) return auth.error;
   const parsed = matchInput.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "RFQ_PRODUCT_AND_HOTEL_ORGANIZATION_REQUIRED" }, { status: 400 });
-  const targetTenant = await managedHotelTenant(auth.actor.tenantId, parsed.data.tenantId);
+  const targetTenant = await managedHotelTenant({ userId: auth.actor.id, tenantId: auth.actor.tenantId, platformRole: auth.actor.platformRole }, parsed.data.tenantId);
   if (!targetTenant) return NextResponse.json({ error: "HOTEL_TENANT_NOT_FOUND" }, { status: 404 });
   const requirement = await prisma.rfqRequest.findFirst({
     where: { id: parsed.data.rfqId, tenantId: targetTenant.id, matchingStatus: { in: ["QUEUED", "MATCHED"] }, status: "PENDING", deletedAt: null },

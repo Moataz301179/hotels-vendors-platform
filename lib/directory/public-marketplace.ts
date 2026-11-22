@@ -2,9 +2,9 @@ import type { Prisma } from "@prisma/client";
 
 /**
  * Public marketplace discovery is intentionally narrower than the review
- * database. Open-data consumer records may be retained as private research,
- * but only reviewed HoReCa references from an allowed source class may render
- * to buyers.
+ * database. Only reviewed references from an explicitly permitted source
+ * class may render to buyers. Open-data consumer catalogues remain private
+ * research and never enter the public HoReCa marketplace.
  */
 export const PUBLIC_HORECA_DIRECTORY_SOURCE_TYPES = [
   "INTERNAL_HOSPITALITY_SPECIFICATION",

@@ -24,9 +24,9 @@ function PlayIcon() {
 
 export function DownloadHovinApp() {
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-6">
-      <div className="text-sm font-semibold text-[#4D4A46] mb-1">Download the HOVIN App</div>
-      <p className="text-xs text-[#646367] mb-4">
+    <div className="bg-white border border-[var(--hv-border)] rounded-xl p-6">
+      <div className="text-sm font-semibold text-[var(--hv-text-secondary)] mb-1">Download the HOVIN App</div>
+      <p className="text-xs text-[var(--hv-text-secondary)] mb-4">
         Suppliers, carriers &amp; dock teams — run fulfillment from your phone.
       </p>
       <div className="flex flex-col sm:flex-row gap-3">
@@ -35,7 +35,7 @@ export function DownloadHovinApp() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Download HOVIN App on the Apple App Store"
-          className="inline-flex items-center gap-2.5 bg-[#111827] text-white px-4 py-2.5 rounded-lg hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2.5 border border-[var(--hv-border)] bg-[var(--hv-button-bg)] text-[var(--hv-button-text)] px-4 py-2.5 hover:opacity-90 transition-opacity"
         >
           <AppleIcon />
           <span className="text-left leading-tight">
@@ -48,7 +48,7 @@ export function DownloadHovinApp() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Get HOVIN App on Google Play"
-          className="inline-flex items-center gap-2.5 bg-[#111827] text-white px-4 py-2.5 rounded-lg hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2.5 border border-[var(--hv-border)] bg-[var(--hv-button-bg)] text-[var(--hv-button-text)] px-4 py-2.5 hover:opacity-90 transition-opacity"
         >
           <PlayIcon />
           <span className="text-left leading-tight">

@@ -1,52 +1,127 @@
-import { useEffect } from "react";
-import { View } from "react-native";
-import Animated, {
-  FadeIn,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withSequence,
-  withTiming,
-} from "react-native-reanimated";
-import { LinearGradient } from "expo-linear-gradient";
-import { Ionicons } from "@expo/vector-icons";
+import { useMemo } from "react";
+import { StyleSheet, View, type TextStyle, type ViewStyle } from "react-native";
+import Animated, { Keyframe } from "react-native-reanimated";
 import { useLocale } from "../i18n";
+import { bootDistance, bootEasing, bootSequence } from "../motion/BootSequence";
+import { useReduceMotion } from "../motion/useReduceMotion";
 import { colors, space } from "../theme";
 import { T, Wordmark } from "./ui";
 
+type Step = { readonly delay: number; readonly duration: number };
+
+function rise(step: Step, distance: number) {
+  return new Keyframe({
+    0: { opacity: 0, transform: [{ translateY: distance }] },
+    100: { opacity: 1, transform: [{ translateY: 0 }], easing: bootEasing.enter },
+  })
+    .duration(step.duration)
+    .delay(step.delay);
+}
+
+function fade(step: Step) {
+  return new Keyframe({
+    0: { opacity: 0 },
+    100: { opacity: 1, easing: bootEasing.standard },
+  })
+    .duration(step.duration)
+    .delay(step.delay);
+}
+
+function drawRule(step: Step) {
+  return new Keyframe({
+    0: { opacity: 0, transform: [{ scaleX: 0 }] },
+    100: { opacity: 1, transform: [{ scaleX: 1 }], easing: bootEasing.enter },
+  })
+    .duration(step.duration)
+    .delay(step.delay);
+}
+
 /**
- * Brand boot screen: the app names itself while the account loads, instead of
- * a flickering generic "loading" line. Reduced motion is respected by the
- * motion helpers' timing being gentle (600ms pulse, no translation).
+ * HOVIN boot screen: a deliberate architectural reveal — hairline, wordmark,
+ * one editorial line, and a quiet loading status. One-shot, under 1 s, and
+ * transform/opacity only. No pulse, spinner, bouncing mark or decorative loop.
+ * Reduced motion skips straight to the settled state.
  */
 export function BootSplash() {
-  const { t } = useLocale();
-  const pulse = useSharedValue(0.92);
+  const { t, isRtl } = useLocale();
+  const reduceMotion = useReduceMotion();
 
-  useEffect(() => {
-    pulse.value = withRepeat(
-      withSequence(withTiming(1.04, { duration: 700 }), withTiming(0.92, { duration: 700 })),
-      -1,
-      true,
-    );
-  }, [pulse]);
-
-  const markStyle = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
+  const motion = useMemo(() => {
+    if (reduceMotion) return null;
+    return {
+      rule: drawRule(bootSequence.rule),
+      wordmark: rise(bootSequence.wordmark, bootDistance.rise),
+      quote: rise(bootSequence.quote, bootDistance.marker),
+      credit: fade(bootSequence.credit),
+      status: rise(bootSequence.status, bootDistance.marker),
+    };
+  }, [reduceMotion]);
 
   return (
-    <LinearGradient colors={[colors.paperMid, colors.paperDeep, colors.chrome]} style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: space.xl }}>
-      <Animated.View entering={FadeIn.duration(500)} style={{ alignItems: "center", gap: 18 }}>
-        <Animated.View style={[{ width: 92, height: 92, borderRadius: 28, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }, markStyle]}>
-          <Ionicons name="scan-outline" size={42} color={colors.blue} />
+    <View style={styles.root}>
+      <View style={styles.stack}>
+        <Animated.View entering={motion?.rule} style={styles.rule} />
+        <Animated.View entering={motion?.wordmark}>
+          <Wordmark width={156} />
         </Animated.View>
-        <Wordmark width={148} />
-        <T kind="headline" style={{ textAlign: "center" }}>{t("splash.quote")}</T>
-        <T kind="caption" tone="muted" style={{ textAlign: "center" }}>{t("splash.credit")}</T>
-      </Animated.View>
-      <Animated.View entering={FadeIn.delay(400).duration(600)} style={{ position: "absolute", bottom: 48, flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.blue }} />
+        <Animated.View entering={motion?.quote}>
+          <T kind="headline" tone="muted" style={styles.quote}>{t("splash.quote")}</T>
+        </Animated.View>
+        <Animated.View entering={motion?.credit}>
+          <T kind="caption" tone="muted" style={styles.credit}>{t("splash.credit")}</T>
+        </Animated.View>
+      </View>
+
+      <Animated.View
+        entering={motion?.status}
+        style={[styles.status, { flexDirection: isRtl ? "row-reverse" : "row" }]}
+      >
+        <View style={styles.statusRule} />
         <T kind="caption" tone="muted">{t("state.loading")}</T>
       </Animated.View>
-    </LinearGradient>
+    </View>
   );
 }
+
+type BootStyles = {
+  root: ViewStyle;
+  stack: ViewStyle;
+  rule: ViewStyle;
+  quote: TextStyle;
+  credit: TextStyle;
+  status: ViewStyle;
+  statusRule: ViewStyle;
+};
+
+const styles = {
+  root: {
+    flex: 1,
+    backgroundColor: colors.paperMid,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: space.xl,
+  },
+  stack: {
+    alignItems: "center",
+    gap: space.md,
+  },
+  rule: {
+    width: 72,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: colors.line,
+    transformOrigin: "left",
+  },
+  quote: { textAlign: "center", maxWidth: 280 },
+  credit: { textAlign: "center" },
+  status: {
+    position: "absolute",
+    bottom: 48,
+    alignItems: "center",
+    gap: space.sm,
+  },
+  statusRule: {
+    width: 16,
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: colors.line,
+  },
+} satisfies BootStyles;

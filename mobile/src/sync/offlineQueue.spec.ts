@@ -27,6 +27,12 @@ const db = {
       }
       return { changes: 1 };
     }
+    if (sql.startsWith("UPDATE hovin_outbox SET payload = ?")) {
+      const [payload, id, tenantId] = args as [string, string, string];
+      const found = list.find((r) => r.id === id && r.tenant_id === tenantId);
+      if (found) found.payload = payload;
+      return { changes: found ? 1 : 0 };
+    }
     if (sql.startsWith("UPDATE hovin_outbox SET state = 'sending'")) {
       const [id, tenantId] = args as [string, string];
       const found = list.find((r) => r.id === id && r.tenant_id === tenantId && r.state === "pending");
@@ -63,7 +69,7 @@ const db = {
 
 vi.mock("expo-sqlite", () => ({ SQLiteDatabase: db as never }));
 
-const { initializeOutbox, enqueueGrn, flushGrns } = await import("./offlineQueue");
+const { initializeOutbox, enqueueGrn, flushGrns, updateGrnPayload } = await import("./offlineQueue");
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -138,5 +144,17 @@ describe("HOVIN offline GRN outbox", () => {
     const list = rows.get("hovin_outbox") ?? [];
     expect(list.filter((r) => r.id === "grn-a")).toHaveLength(1);
     expect(list.filter((r) => r.id === "grn-b")).toHaveLength(0);
+  });
+
+  it("persists a photo file id back onto the same queued receipt", async () => {
+    await enqueueGrn(db as never, "tenant-a", "grn-photo", { orderId: "o-photo" });
+    await updateGrnPayload(db as never, "tenant-a", "grn-photo", "{\"evidenceFileIds\":[\"file-1\"]}");
+    expect((rows.get("hovin_outbox") ?? [])[0].payload).toBe("{\"evidenceFileIds\":[\"file-1\"]}");
+  });
+
+  it("never rewrites another tenant's queued receipt payload", async () => {
+    await enqueueGrn(db as never, "tenant-a", "shared-id", { orderId: "oa" });
+    await updateGrnPayload(db as never, "tenant-b", "shared-id", "{\"evidenceFileIds\":[\"intruder\"]}");
+    expect((rows.get("hovin_outbox") ?? [])[0].payload).toBe(JSON.stringify({ orderId: "oa" }));
   });
 });

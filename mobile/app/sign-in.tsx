@@ -178,7 +178,7 @@ const inputStyle = {
   minHeight: 52,
   borderWidth: 1,
   borderColor: colors.frame,
-  borderRadius: 12,
+  borderRadius: 0,
   backgroundColor: colors.card,
   color: colors.ink,
   paddingHorizontal: space.md,

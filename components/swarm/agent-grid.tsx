@@ -23,8 +23,8 @@ interface AgentGridProps {
 const squadColors: Record<string, string> = {
   director: "text-purple-400 border-purple-500/30 bg-purple-500/10",
   growth: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-  operations: "text-blue-400 border-blue-500/30 bg-blue-500/10",
-  intelligence: "text-amber-400 border-amber-500/30 bg-amber-500/10",
+  operations: "text-[var(--hv-button-bg)] border-[var(--hv-border)] bg-[var(--hv-button-bg)]",
+  intelligence: "text-[var(--hv-text-secondary)] border-[var(--hv-border)] bg-[var(--hv-surface)]",
   execution: "text-rose-400 border-rose-500/30 bg-rose-500/10",
 };
 
@@ -97,13 +97,13 @@ export function AgentGrid({ agents, onTriggerAgent }: AgentGridProps) {
                 <span className="text-emerald-400">● Running</span>
               )}
               {agent.status === "idle" && (
-                <span className="text-blue-400">● Idle</span>
+                <span className="text-[var(--hv-button-bg)]">● Idle</span>
               )}
               {agent.status === "error" && (
                 <span className="text-red-400">● Error</span>
               )}
               {agent.status === "paused" && (
-                <span className="text-amber-400">● Paused</span>
+                <span className="text-[var(--hv-text-secondary)]">● Paused</span>
               )}
               {!agent.status && (
                 <span className="text-white/30">○ Standby</span>
@@ -147,7 +147,7 @@ export function AgentGrid({ agents, onTriggerAgent }: AgentGridProps) {
                 ▶ Run Now
               </button>
               {agent.requiresApproval && (
-                <span className="text-[10px] px-2 py-1 rounded-full border border-amber-500/30 text-amber-400">
+                <span className="text-[10px] px-2 py-1 rounded-full border border-[var(--hv-border)] text-[var(--hv-text-secondary)]">
                   Needs Approval
                 </span>
               )}

@@ -6,19 +6,19 @@ export type Tone = "ok" | "warn" | "bad" | "info" | "sky" | "mute";
 
 const TONE_CLS: Record<Tone, string> = {
   ok: "bg-emerald-600/10 text-emerald-300 border-emerald-600/25",
-  warn: "bg-amber-500/10 text-amber-300 border-amber-500/30",
+  warn: "bg-[var(--hv-surface)] text-[var(--hv-text-secondary)] border-[var(--hv-border)]",
   bad: "bg-red-600/10 text-red-300 border-red-600/25",
-  info: "bg-blue-700/10 text-blue-300 border-blue-700/25",
-  sky: "bg-sky-600/10 text-sky-300 border-sky-600/25",
+  info: "bg-[var(--hv-button-bg)] text-[var(--hv-button-bg)] border-[var(--hv-border)]",
+  sky: "bg-[var(--hv-button-bg)] text-[var(--hv-button-bg)] border-[var(--hv-border)]",
   mute: "bg-white/5 text-foreground-muted border-white/10",
 };
 
 const TONE_DOT: Record<Tone, string> = {
   ok: "bg-emerald-400",
-  warn: "bg-amber-400",
+  warn: "bg-[var(--hv-surface)]",
   bad: "bg-red-400",
-  info: "bg-blue-400",
-  sky: "bg-sky-400",
+  info: "bg-[var(--hv-button-bg)]",
+  sky: "bg-[var(--hv-button-bg)]",
   mute: "bg-foreground-muted",
 };
 

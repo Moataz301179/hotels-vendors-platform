@@ -52,7 +52,7 @@ export default function BuyerRequests() {
               testID={`rfq-${request.id}`}
               accessibilityRole="button"
               onPress={() => router.push({ pathname: "/quotes", params: { rfqId: request.id, name: request.productName || request.itemName || "" } })}
-              style={{ backgroundColor: colors.card, borderColor: request.id === highlight ? colors.ink : colors.frame, borderWidth: 1, borderRadius: 16, padding: space.md, gap: space.xs }}
+              style={{ backgroundColor: colors.card, borderColor: request.id === highlight ? colors.ink : colors.frame, borderWidth: 1, borderRadius: 0, padding: space.md, gap: space.xs }}
             >
               <T kind="headline">{request.productName || request.itemName || `${arabic ? "طلب" : "Request"} ${request.id.slice(0, 8)}`}</T>
               <T kind="caption" tone="muted">{`${arabic ? "الكمية" : "Quantity"}: ${request.requestedQty}${request.unitOfMeasure ? ` ${request.unitOfMeasure}` : ""}`}</T>

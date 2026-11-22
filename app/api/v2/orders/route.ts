@@ -20,7 +20,7 @@ export async function GET(request:Request){
  // misconfigured identity must never widen this read across organizations.
  if(user.platformRole==='SUPPLIER') where={supplierId:user.supplierId||'__unassigned__',tenantId:user.tenantId,deletedAt:null};
  else if(user.platformRole==='ADMIN'){
-  const manageable=await managedHotelTenants(user.tenantId);
+  const manageable=await managedHotelTenants({ userId: user.id, tenantId: user.tenantId, platformRole: user.platformRole });
   if(!manageable)return NextResponse.json({error:'PLATFORM_TENANT_REQUIRED'},{status:403});
   tenants=manageable;
   const tenantId=new URL(request.url).searchParams.get('tenantId');

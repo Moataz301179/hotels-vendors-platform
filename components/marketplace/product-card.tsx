@@ -56,7 +56,7 @@ export function ProductCard({
         fontFamily: HV_THEME.font.family,
       }}
     >
-      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-lg mb-3 bg-gradient-to-br from-var(--paper-200) to-var(--paper-100)">
+      <div className="relative w-full aspect-[16/10] overflow-hidden rounded-t-lg mb-3 bg-gradient-to-br from-var(--hv-surface) to-var(--hv-surface)">
           {/* Swipe image gallery - supports multiple product images */}
           <div className="w-full h-full relative">
             <img 
@@ -106,7 +106,7 @@ export function ProductCard({
             <button
               onClick={() => onAddToCart(id, minOrderQty)}
               className="text-xs px-3 py-1 rounded bg-brass-600 text-paper-0 font-semibold"
-              style={{ backgroundColor: HV_THEME.dark.accent.base, color: "#fff", fontWeight: 400 }}
+              style={{ backgroundColor: HV_THEME.dark.accent.base, color: "var(--hv-text-primary)", fontWeight: 400 }}
             >
               Add to Cart
             </button>

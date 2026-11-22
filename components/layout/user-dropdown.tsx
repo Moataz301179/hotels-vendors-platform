@@ -35,7 +35,7 @@ export function UserDropdown({ user }: UserDropdownProps) {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 rounded-lg px-3 py-2 min-h-[44px] text-sm text-zinc-300 hover:bg-white/5 transition-colors"
+        className="flex items-center gap-2 rounded-lg px-3 py-2 min-h-[44px] text-sm text-[var(--hv-text-secondary)] hover:bg-white/5 transition-colors"
         aria-label="User menu"
         aria-expanded={open}
       >
@@ -44,7 +44,7 @@ export function UserDropdown({ user }: UserDropdownProps) {
         </div>
         <div className="hidden sm:block text-left">
           <div className="font-medium">{user?.name || "User"}</div>
-          <div className="text-xs text-zinc-500">{user?.role || user?.platformRole || "Member"}</div>
+          <div className="text-xs text-[var(--hv-text-secondary)]">{user?.role || user?.platformRole || "Member"}</div>
         </div>
         <ChevronDown className="h-4 w-4" />
       </button>
@@ -53,18 +53,18 @@ export function UserDropdown({ user }: UserDropdownProps) {
           <div className="absolute right-0 z-50 mt-1 w-56 rounded-lg border border-border-subtle bg-surface-1 shadow-xl">
           <div className="border-b border-border-subtle px-4 py-3">
             <div className="font-medium text-white">{user?.name || "User"}</div>
-            <div className="text-xs text-zinc-400">{user?.email || ""}</div>
+            <div className="text-xs text-[var(--hv-text-secondary)]">{user?.email || ""}</div>
           </div>
           <div className="py-1">
             <button
               onClick={() => { setOpen(false); router.push("/hotel/settings"); }}
-              className="flex w-full items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-white/5"
+              className="flex w-full items-center gap-2 px-4 py-2 text-sm text-[var(--hv-text-secondary)] hover:bg-white/5"
             >
               <User className="h-4 w-4" /> Profile
             </button>
             <button
               onClick={() => { setOpen(false); router.push("/admin/security"); }}
-              className="flex w-full items-center gap-2 px-4 py-2 text-sm text-zinc-300 hover:bg-white/5"
+              className="flex w-full items-center gap-2 px-4 py-2 text-sm text-[var(--hv-text-secondary)] hover:bg-white/5"
             >
               <Shield className="h-4 w-4" /> Security
             </button>

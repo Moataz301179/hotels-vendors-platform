@@ -81,7 +81,7 @@ export function HealthMetrics({ health }: HealthMetricsProps) {
                     model.status === "HEALTHY"
                       ? "bg-emerald-400"
                       : model.status === "DEGRADED"
-                      ? "bg-amber-400"
+                      ? "bg-[var(--hv-surface)]"
                       : "bg-red-400"
                   }`}
                 />
@@ -94,7 +94,7 @@ export function HealthMetrics({ health }: HealthMetricsProps) {
                   model.status === "HEALTHY"
                     ? "text-emerald-400"
                     : model.status === "DEGRADED"
-                    ? "text-amber-400"
+                    ? "text-[var(--hv-text-secondary)]"
                     : "text-red-400"
                 }`}
               >
@@ -117,8 +117,8 @@ export function HealthMetrics({ health }: HealthMetricsProps) {
               const count = eventsBySeverity[sev] || 0;
               const colors: Record<string, string> = {
                 DEBUG: "bg-white/5 text-white/30",
-                INFO: "bg-blue-500/10 text-blue-400",
-                WARNING: "bg-amber-500/10 text-amber-400",
+                INFO: "bg-[var(--hv-button-bg)] text-[var(--hv-button-bg)]",
+                WARNING: "bg-[var(--hv-surface)] text-[var(--hv-text-secondary)]",
                 ERROR: "bg-red-500/10 text-red-400",
                 CRITICAL: "bg-red-500/20 text-red-400 border border-red-500/30",
               };

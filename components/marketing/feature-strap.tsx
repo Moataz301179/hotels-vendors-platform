@@ -24,7 +24,7 @@ export function FeatureStrap() {
 
   return (
     <div className="glass-strap w-full">
-      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-3 flex items-center justify-center text-center overflow-hidden" style={{ color: "#ffffff" }}>
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-3 flex items-center justify-center text-center overflow-hidden" style={{ color: "var(--hv-text-primary)" }}>
         <span key={i} className="glass-strap-text text-[12px] font-semibold tracking-wide">
           {LINES[i]}
         </span>
