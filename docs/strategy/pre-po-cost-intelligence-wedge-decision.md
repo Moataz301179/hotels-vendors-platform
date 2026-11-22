@@ -13,7 +13,7 @@ This is **not** a by-product of ordering, factoring, or system integration. It i
 
 Any single input named in conversation (expiry, occupancy, contracts, recycling, guarantees, etc.) is an **illustrative force**, not the product definition. The product is the **tenant-configurable force mix and decision engine** — the same category pattern SAP IBP/MRP and Oracle Hospitality Materials Control / Inventory Management occupy at enterprise scale.
 
-Exploration of this class must use the specialized panel in `docs/strategy/pre-po-cost-intelligence-exploration-panel.md`, not a single general advisor.
+Exploration of this class must use the six-seat panel (CFO, Budgeting, Hospitality Procurement, Devil’s Advocate, Researcher, Software Engineer) in `docs/strategy/pre-po-cost-intelligence-exploration-panel.md`. Architecture seed of record: `docs/strategy/pre-po-one-truth-solver-architecture-agreement.md` — **one-truth deterministic solver**; LLM never decides.
 
 ---
 

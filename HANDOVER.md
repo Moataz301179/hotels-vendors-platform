@@ -3,15 +3,16 @@
 ## Strategy — Pre-PO Cost Intelligence pilot design — 2026-11-22
 
 - **Source revision:** docs on branch `cursor/pre-po-cost-intelligence-pilot-f8ba` (commit recorded at merge). No production deploy; no runtime/solver authorization.
-- **Changed scope:** Elevated Pre-PO Cost Intelligence to a **primary scalable decision SaaS product class** (Ops/Budget/Finance), not a by-product of ordering/factoring and not defined by any single example force (e.g. expiry). Locked tenant-configurable force mix; published pilot protocol + workbook templates; published specialized **exploration agent panel** with SAP/Oracle category research and missing seats to stand up. Does not change OpenCode web/mobile rails scope.
+- **Changed scope:** Six-seat panel (CFO, Budgeting, Hospitality Procurement, Devil’s Advocate, Researcher, Software Engineer) explored the seed and agreed a **one-truth deterministic Pre-PO solver architecture** (client-tailored via ProfileStore; hospitality-specialized; LLM outside decision hash). Primary product class, not by-product / not single-example force. Does not change OpenCode rails scope.
 - **Artifacts:**
-  - `docs/strategy/pre-po-cost-intelligence-wedge-decision.md` — §0 product-class correction; §1A force-mix law; beachhead ≠ product definition.
-  - `docs/strategy/pre-po-cost-intelligence-exploration-panel.md` — SAP/Oracle pattern; Debate V2 seats to reuse; new seats required; exploration questions.
-  - `docs/strategy/pre-po-cost-intelligence-90-day-pilot-protocol.md` — measurement beachhead protocol (not the full product).
-  - `docs/strategy/pre-po-pilot-workbook-templates.md` — Sheet 0 profile + Sheets A–D.
-- **Verification evidence:** cross-check vs `PRODUCT.md`, ADR-0002, debate protocol seats, `lib/agents/agents.ts` personas; SAP/Oracle public product pages cited in exploration panel. No application code change.
-- **Unresolved risks:** prior framing under-ranked the product class; specialized seats in §3C of the exploration panel are not yet standing prompts; no pilot hotel nominated; ADR-0002 still Proposed.
-- **Exact next action:** owner runs / authorizes the specialized exploration panel (not a single general advisor); keep OpenCode rails parallel; do not collapse the model into an expiry-date feature ticket.
+  - `docs/strategy/pre-po-one-truth-solver-architecture-agreement.md` — **seed of record** (CONDITIONAL GO + Devil gates).
+  - `docs/strategy/pre-po-cost-intelligence-exploration-panel.md` — active six seats (not HV-named bots).
+  - `docs/strategy/pre-po-cost-intelligence-wedge-decision.md` — product-class + force-mix law.
+  - `docs/strategy/pre-po-cost-intelligence-90-day-pilot-protocol.md` — measurement beachhead.
+  - `docs/strategy/pre-po-pilot-workbook-templates.md` — Sheet 0 + A–D.
+- **Verification evidence:** parallel specialist agent session 2026-11-22; consensus on pure solver + hash/replay; SAP/Oracle category cited. No application code change.
+- **Unresolved risks:** Devil gates (data completeness, self-serve config, propose-and-bind liability) still open; no pilot hotel; ADR-0002 Proposed; no build authorization yet.
+- **Exact next action:** owner accepts or amends the architecture agreement; authorize build only against §3+§5 of that doc; keep OpenCode rails parallel.
 
 ## Deployed release — 2026-11-21 (supplier registry + dark toolbar; verified live)
 
