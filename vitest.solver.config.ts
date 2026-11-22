@@ -12,6 +12,7 @@ export default defineConfig({
     environment: 'node',
     include: [
       'tests/unit/solver-*.spec.ts',
+      'tests/unit/pre-po-one-truth-concept.spec.ts',
       'tests/unit/grid-auction.spec.ts',
       'tests/unit/payment-guarantee-gate.spec.ts',
       'tests/unit/procurement-budgetary-module.spec.ts',

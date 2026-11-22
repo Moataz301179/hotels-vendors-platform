@@ -1,6 +1,6 @@
 # Pre-PO One-Truth Solver — Architecture Agreement
 
-**Status:** Panel-agreed architecture for the seed (strategy; no runtime build authorized by this document alone).  
+**Status:** Panel-agreed architecture; **concept verified** in shadow module (see `docs/strategy/pre-po-one-truth-concept-verification.md`). Production wiring still unauthorized.  
 **Date:** 2026-11-22 (Africa/Cairo)  
 **Panel (this session):** Finance CFO · Budgeting · Hospitality Procurement · Devil’s Advocate · Researcher · Software Engineer  
 **Seed:** Client-tailored, hospitality-specialized Pre-PO decision autopilot — **one truth accuracy / one truth decision** (deterministic), not stochastic AI recommendations that change across runs or agents.

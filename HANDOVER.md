@@ -2,17 +2,16 @@
 
 ## Strategy — Pre-PO Cost Intelligence pilot design — 2026-11-22
 
-- **Source revision:** docs on branch `cursor/pre-po-cost-intelligence-pilot-f8ba` (commit recorded at merge). No production deploy; no runtime/solver authorization.
-- **Changed scope:** Six-seat panel (CFO, Budgeting, Hospitality Procurement, Devil’s Advocate, Researcher, Software Engineer) explored the seed and agreed a **one-truth deterministic Pre-PO solver architecture** (client-tailored via ProfileStore; hospitality-specialized; LLM outside decision hash). Primary product class, not by-product / not single-example force. Does not change OpenCode rails scope.
+- **Source revision:** docs + shadow solver on branch `cursor/pre-po-cost-intelligence-pilot-f8ba` (commit recorded at merge). No production deploy; no money/PO writes.
+- **Changed scope:** Six-seat panel agreed one-truth architecture; **concept testified** via pure shadow module `lib/pre-po/one-truth/` + 11 vitest proofs (replay, profile tailoring, budget gate, no LLM on decision path). Primary product class. Does not change OpenCode rails scope.
 - **Artifacts:**
-  - `docs/strategy/pre-po-one-truth-solver-architecture-agreement.md` — **seed of record** (CONDITIONAL GO + Devil gates).
-  - `docs/strategy/pre-po-cost-intelligence-exploration-panel.md` — active six seats (not HV-named bots).
-  - `docs/strategy/pre-po-cost-intelligence-wedge-decision.md` — product-class + force-mix law.
-  - `docs/strategy/pre-po-cost-intelligence-90-day-pilot-protocol.md` — measurement beachhead.
-  - `docs/strategy/pre-po-pilot-workbook-templates.md` — Sheet 0 + A–D.
-- **Verification evidence:** parallel specialist agent session 2026-11-22; consensus on pure solver + hash/replay; SAP/Oracle category cited. No application code change.
-- **Unresolved risks:** Devil gates (data completeness, self-serve config, propose-and-bind liability) still open; no pilot hotel; ADR-0002 Proposed; no build authorization yet.
-- **Exact next action:** owner accepts or amends the architecture agreement; authorize build only against §3+§5 of that doc; keep OpenCode rails parallel.
+  - `docs/strategy/pre-po-one-truth-concept-verification.md` — **concept verification record** (11/11 PASS).
+  - `lib/pre-po/one-truth/*` + `tests/unit/pre-po-one-truth-concept.spec.ts`
+  - `docs/strategy/pre-po-one-truth-solver-architecture-agreement.md` — seed of record.
+  - Exploration panel, wedge, 90-day beachhead, workbook templates.
+- **Verification evidence:** `npm run test:solver -- tests/unit/pre-po-one-truth-concept.spec.ts` → 11/11; sample freeze hashes in agent artifact `pre-po-one-truth-concept-verification.json`.
+- **Unresolved risks:** Devil gates still open for live hotels; synthetic SKUs only; ADR-0002 Proposed; no production wiring.
+- **Exact next action:** owner reviews concept verification; next build step only if authorized — wire shadow recommend-only UI or live beachhead workbook, not auto-PO.
 
 ## Deployed release — 2026-11-21 (supplier registry + dark toolbar; verified live)
 
