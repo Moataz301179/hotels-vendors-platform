@@ -9,6 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { buildClerkContentSecurityPolicy } from "@/lib/security/clerk-csp";
 import { alignLoopbackRewrite } from "@/lib/security/loopback-rewrite";
 import { isProtectedPage } from "@/lib/security/protected-page-routes";
+import { devSignInEnabled, hasValidDevSession } from "@/lib/dev-edge-session";
 
 const PUBLIC_PATHS = new Set([
   "/", "/login", "/register", "/sign-in", "/sign-up", "/auth-complete", "/forgot-password",
@@ -39,6 +40,7 @@ const CLERK_CONTEXT_PUBLIC_PATHS = new Set([
   "/hotels/signup",
   "/suppliers/signup",
   "/auth/continue",
+  "/dev-login",
 ]);
 
 function isPublic(pathname: string) {
@@ -73,6 +75,17 @@ function addSecurityHeaders(response: NextResponse, csp: string) {
 const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, request: NextRequest) => {
   const { pathname, search } = request.nextUrl;
   const host = request.headers.get("host") || "";
+
+  if (devSignInEnabled()) {
+    // The sign-in endpoint must be reachable before any session exists; it is
+    // gated by the shared dev key and is inert outside local development.
+    if (pathname === "/api/dev/sign-in") {
+      return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
+    }
+    if (await hasValidDevSession(request.cookies.get("hv_session")?.value)) {
+      return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
+    }
+  }
 
   if (host.startsWith("invo.")) {
     const url = request.nextUrl.clone();

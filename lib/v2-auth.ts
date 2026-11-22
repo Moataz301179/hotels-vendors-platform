@@ -3,6 +3,9 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import type { PlatformRole, User } from "@prisma/client";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { getSessionToken, verifySession } from "@/lib/session";
+import { isDevSignInEnabled } from "@/lib/dev-auth";
 
 export async function getActor(): Promise<User | null> {
   return getActorInternal(false);
@@ -23,6 +26,25 @@ export async function getOnboardingActor(roleHint?: "HOTEL" | "SUPPLIER"): Promi
 }
 
 async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUPPLIER"): Promise<User | null> {
+  // Local audit session. Inert in production; when enabled it resolves only an
+  // already-provisioned ACTIVE user from the signed local session. No role,
+  // tenant or permission is accepted from the client here.
+  if (isDevSignInEnabled()) {
+    const authHeader = (await headers()).get("authorization") ?? "";
+    const bearer = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
+    const devToken = (await getSessionToken()) ?? bearer;
+    const payload = devToken ? await verifySession(devToken) : null;
+    if (payload) {
+      const devUser = await prisma.user.findUnique({ where: { id: payload.userId } });
+      // Dev identities are always fully provisioned ACTIVE users, so they are
+      // valid for both the operational actor and the onboarding-state reader.
+      // Never create or expose a PENDING user through this local path.
+      if (devUser && !devUser.deletedAt && devUser.status === "ACTIVE") {
+        return devUser;
+      }
+    }
+  }
+
   const { userId } = await auth();
   if (!userId) return null;
   const cu = await currentUser();
