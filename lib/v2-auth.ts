@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import type { PlatformRole, User } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { DEMO_AUTH_COOKIE, DEMO_AUTH_HEADER, getDemoActorFromToken, isDemoAuthEnabled } from "@/lib/demo-auth";
+import { getSessionToken, verifySession } from "@/lib/session";
+import { isDevSignInEnabled } from "@/lib/dev-auth";
 
 export async function getActor(): Promise<User | null> {
   return getActorInternal(false);
@@ -37,6 +39,24 @@ async function getDemoActorFromRequest(): Promise<User | null> {
 }
 
 async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUPPLIER", provision = true): Promise<User | null> {
+  // Local audit session from cherry-picked dev sign-in. Inert in production and
+  // only resolves already-provisioned ACTIVE users from signed local session.
+  if (isDevSignInEnabled()) {
+    const authHeader = (await headers()).get("authorization") ?? "";
+    const bearer = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : null;
+    const devToken = (await getSessionToken()) ?? bearer;
+    const payload = devToken ? await verifySession(devToken) : null;
+    if (payload) {
+      const devUser = await prisma.user.findUnique({ where: { id: payload.userId } });
+      if (devUser && !devUser.deletedAt && devUser.status === "ACTIVE") {
+        return devUser;
+      }
+      if (devUser && !devUser.deletedAt && devUser.status === "PENDING_VERIFICATION" && allowPending) {
+        return devUser;
+      }
+    }
+  }
+
   const demo = await getDemoActorFromRequest();
   if (demo) {
     if (demo.deletedAt) return null;
