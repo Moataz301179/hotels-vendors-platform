@@ -46,9 +46,9 @@ Same inputs with `storageModel: NONE` cut chicken recommended qty to **20** (cad
 
 See `docs/strategy/pre-po-ui-placement.md`.
 
-- `/dashboard` — HOTEL panel “Pre-PO Cost Control”  
-- `/pre-po` — deep page + nav under Plan and control  
-- `GET /api/v2/pre-po/concept` — JSON  
+- `/cost-control` — **Cost Control Plane** primary workspace (not a dashboard feature)  
+- Legacy `/pre-po` redirects to `/cost-control`  
+- `GET /api/v2/cost-control/concept` — JSON (`/api/v2/pre-po/concept` re-exports)  
 
 Still **concept preview** (synthetic SKUs), not live hotel feeds.
 

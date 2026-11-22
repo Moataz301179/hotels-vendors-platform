@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
-import { ArrowRight, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { requestJson } from '@/lib/v2-http';
+import styles from './cost-control.module.css';
 
 type DecisionRow = {
   skuId: string;
@@ -32,15 +32,32 @@ type ConceptPayload = {
   };
   constraints: { budget: string; serviceFloor: string; dataComplete: string };
   decisions: DecisionRow[];
-  placement?: { primary: string; deep: string; nav: string };
 };
 
-type Props = {
-  /** Compact card for /dashboard; full for /pre-po */
-  variant?: 'compact' | 'full';
-};
+function actionClass(action: string) {
+  switch (action) {
+    case 'DEFER':
+      return styles.actionDefer;
+    case 'HOLD':
+      return styles.actionHold;
+    case 'DO_NOT_BUY':
+      return styles.actionDoNotBuy;
+    case 'BUY':
+      return styles.actionBuy;
+    case 'BUY_LESS':
+      return styles.actionBuyLess;
+    case 'PROTECT_BUY':
+      return styles.actionProtectBuy;
+    default:
+      return undefined;
+  }
+}
 
-export function PrePoDecisionPanel({ variant = 'compact' }: Props) {
+/**
+ * Cost Control Plane — primary SaaS decision workspace (concept preview).
+ * Not a dashboard feature chip. OpenCode owns shell/nav redesign integration.
+ */
+export function CostControlPlane() {
   const [storage, setStorage] = useState<'FULL' | 'NONE'>('FULL');
   const [data, setData] = useState<ConceptPayload | null>(null);
   const [error, setError] = useState('');
@@ -51,12 +68,16 @@ export function PrePoDecisionPanel({ variant = 'compact' }: Props) {
     setError('');
     try {
       const payload = await requestJson<ConceptPayload>(
-        `/api/v2/pre-po/concept?storage=${model}`,
+        `/api/v2/cost-control/concept?storage=${model}`,
       );
       setData(payload);
     } catch (cause) {
       setData(null);
-      setError(cause instanceof Error ? cause.message : 'Unable to load Pre-PO concept.');
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : 'Unable to load Cost Control Plane concept.',
+      );
     } finally {
       setLoading(false);
     }
@@ -71,21 +92,22 @@ export function PrePoDecisionPanel({ variant = 'compact' }: Props) {
 
   return (
     <section
-      className={`card pre-po-panel pre-po-panel-${variant}`}
-      aria-label="Pre-PO cost control decisions"
+      className={styles.panel}
+      aria-label="Cost Control Plane decisions"
+      data-product="cost-control-plane"
       data-mode="concept-preview"
     >
-      <div className="pre-po-panel-head">
+      <div className={styles.panelHead}>
         <div>
-          <span className="eyebrow">Pre-PO Cost Control</span>
+          <span className="eyebrow">Primary product class</span>
           <h2>This week’s one-truth decisions</h2>
-          <p className="pre-po-disclaimer">
+          <p className={styles.disclaimer}>
             {data?.disclaimer ??
-              'CONCEPT PREVIEW — synthetic beachhead SKUs, not live hotel data. Recommend-only; humans still authorize and raise the PO.'}
+              'CONCEPT PREVIEW — synthetic beachhead SKUs, not live hotel data. Recommend-only; humans still authorize spend and raise the purchase order.'}
           </p>
         </div>
-        <div className="pre-po-panel-tools">
-          <label className="pre-po-storage">
+        <div className={styles.tools}>
+          <label className={styles.storage}>
             Profile
             <select
               value={storage}
@@ -104,24 +126,19 @@ export function PrePoDecisionPanel({ variant = 'compact' }: Props) {
           >
             <RefreshCw size={14} aria-hidden="true" /> Re-run
           </button>
-          {variant === 'compact' ? (
-            <Link href="/pre-po" className="ops-band-link">
-              Open Pre-PO <ArrowRight size={13} aria-hidden="true" />
-            </Link>
-          ) : null}
         </div>
       </div>
 
       {loading ? <p role="status">Running deterministic solver…</p> : null}
       {error ? (
-        <p role="alert" className="pre-po-error">
+        <p role="alert" className={styles.error}>
           {error}
         </p>
       ) : null}
 
       {data && !loading ? (
         <>
-          <div className="pre-po-meta">
+          <div className={styles.meta}>
             <span>
               Week <strong>{data.weekId}</strong>
             </span>
@@ -138,15 +155,15 @@ export function PrePoDecisionPanel({ variant = 'compact' }: Props) {
               Solver <strong>{data.solverSemVer}</strong>
             </span>
           </div>
-          <p className="pre-po-hash">
+          <p className={styles.hash}>
             artifactHash <code>{data.artifactHash.slice(0, 16)}…</code>
             {' · '}
             signal <code>{data.signalBundleHash.slice(0, 12)}…</code>
             {' · '}
             profile <code>{data.profile.profileVersion}</code>
           </p>
-          <div className="pre-po-table-wrap">
-            <table className="pre-po-table">
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th>SKU</th>
@@ -162,7 +179,7 @@ export function PrePoDecisionPanel({ variant = 'compact' }: Props) {
                   <tr key={row.skuId}>
                     <td>{row.skuId}</td>
                     <td>
-                      <span className={`pre-po-action pre-po-action-${row.action.toLowerCase()}`}>
+                      <span className={`${styles.action} ${actionClass(row.action) ?? ''}`}>
                         {row.action}
                       </span>
                     </td>
@@ -179,9 +196,11 @@ export function PrePoDecisionPanel({ variant = 'compact' }: Props) {
               </tbody>
             </table>
           </div>
-          <p className="pre-po-foot">
+          <p className={styles.foot}>
             Same freeze + same profile always reproduces the same hash. Toggle FULL vs NONE to see
-            client tailoring without forking the engine. Acceptance here is not expenditure approval.
+            client tailoring without forking the engine. Acceptance here is not expenditure
+            approval. This plane collapses Ops / Budget / Finance debates before purchasing
+            executes.
           </p>
         </>
       ) : null}

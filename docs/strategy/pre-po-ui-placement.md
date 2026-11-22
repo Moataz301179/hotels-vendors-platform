@@ -1,43 +1,44 @@
-# Pre-PO Solver — Where it shows in the UI
+# Cost Control Plane — Where it shows in the UI
 
 **Date:** 2026-11-22  
-**Status:** Concept preview wired (synthetic beachhead). Not live hotel data.
+**Status:** Concept preview wired (synthetic beachhead). Not live hotel data.  
+**Product name:** **Cost Control Plane** (primary decision SaaS). “Pre-PO” is **not** an accepted product name.
 
-## Honest answer
+## Product stature
 
-Until this change, the solver existed only as:
+This is a **primary product class** — tenant-configurable decision infrastructure that collapses Ops / Budget / Finance debates before purchasing executes. It is **not** a dashboard feature chip or an ordering accessory.
 
-- architecture docs  
-- `lib/pre-po/one-truth/`  
-- vitest proofs  
-
-…with **no dashboard surface**. That is why you could not see it.
+Category analogue (Egypt Shark Tank pitch for Makook / Dayos-class systems): mathematical representation of the organization on a solver grid so one decision is jointly feasible across conflicting functions — not generative-AI probabilities.
 
 ## Where it shows now
 
 | Surface | Path | What you see |
 |---|---|---|
-| **Hotel Today (primary teaser)** | `/dashboard` | “Pre-PO Cost Control — This week’s one-truth decisions” panel under the ops band (HOTEL role) |
-| **Deep page** | `/pre-po` | Full panel + architecture pointers |
-| **Side nav** | Plan and control → **Pre-PO decisions** | Link to `/pre-po` |
-| **API** | `GET /api/v2/pre-po/concept?storage=FULL\|NONE` | JSON decisions (auth required) |
+| **Primary workspace** | `/cost-control` | Full Cost Control Plane concept workspace |
+| **Legacy alias** | `/pre-po` | Redirects to `/cost-control` |
+| **API** | `GET /api/v2/cost-control/concept?storage=FULL\|NONE` | JSON decisions (auth required); `/api/v2/pre-po/concept` re-exports the same |
+
+## Explicit non-touch (OpenCode rails)
+
+Do **not** embed this into `/dashboard`, `app/globals.css`, or `lib/dashboard/role-navigation.ts` while OpenCode owns shell/dashboard redesign. First-class tab/nav entry belongs to that redesign — as a **product workspace**, not a Today teaser.
 
 ## Labels you must see
 
 - `CONCEPT PREVIEW — synthetic beachhead SKUs, not live hotel data`  
 - Evidence grade `INFERENCE`  
-- Recommend-only (no PO / no money)
+- Recommend-only (no PO / no money)  
+- Eyebrow / title language: **Cost Control Plane** / **Primary product class**
 
 ## How to verify visually
 
 1. Sign in as a hotel workspace user.  
-2. Open `/dashboard` — panel below “Today’s operating picture”.  
-3. Toggle **FULL storage** vs **NONE storage** — chicken qty and hash should change; re-run same profile → same hash.  
-4. Open `/pre-po` from nav or “Open Pre-PO”.
+2. Open `/cost-control`.  
+3. Toggle **FULL storage** vs **NONE storage** — recommended qty and hash should change; same profile → same hash.  
+4. Confirm `/dashboard` (Today) does **not** embed the plane.
 
 ## Still not built
 
-- Live occupancy/stock feeds into the panel  
+- Live occupancy/stock feeds  
 - Accept → RFQ/PO handoff wiring  
-- Virtual Ghost chrome around findings  
+- OpenCode shell first-class tab/nav entry  
 - Production claim of realized savings  

@@ -11,8 +11,8 @@
   - Exploration panel, wedge, 90-day beachhead, workbook templates.
 - **Verification evidence:** `npm run test:solver -- tests/unit/pre-po-one-truth-concept.spec.ts` → 11/11; sample freeze hashes in agent artifact `pre-po-one-truth-concept-verification.json`.
 - **Unresolved risks:** Devil gates still open for live hotels; synthetic SKUs only; ADR-0002 Proposed; no production wiring.
-- **UI placement (2026-11-22 follow-up):** concept preview now visible at `/dashboard` (HOTEL Pre-PO panel) and `/pre-po` (nav: Plan and control → Pre-PO decisions); API `GET /api/v2/pre-po/concept`. Synthetic beachhead only — see `docs/strategy/pre-po-ui-placement.md`.
-- **Exact next action:** owner opens `/dashboard` or `/pre-po` as hotel user to see decisions; next step = live beachhead data or Accept→RFQ handoff only if authorized — not auto-PO.
+- **UI placement (2026-11-22 follow-up):** Product name is **Cost Control Plane** (primary decision SaaS — not a “Pre-PO feature”). Standalone workspace at `/cost-control`. Legacy `/pre-po` redirects. API `GET /api/v2/cost-control/concept`. **Does not touch** OpenCode redesign surfaces (`dashboard`, `globals.css`, role nav). See `docs/strategy/pre-po-ui-placement.md`.
+- **Exact next action:** owner opens `/cost-control` as hotel user; OpenCode later wires first-class shell entry. Next product step = live beachhead data or Accept→RFQ only if authorized — not auto-PO.
 
 ## Deployed release — 2026-11-21 (supplier registry + dark toolbar; verified live)
 
