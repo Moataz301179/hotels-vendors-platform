@@ -6,30 +6,30 @@ import { publicPageMetadata } from "@/lib/seo";
 
 export const metadata = publicPageMetadata(
   "Carrier Logistics Workspace for Hotel Deliveries",
-  "Verified transport partners use HotelsVendors to accept assigned movements, record shipment status, and refer HOVIN delivery codes. Live third-party booking APIs are not connected yet.",
+  "Intended carrier workspace for hotel-authorized movements: accept assignments, record handoffs and refer HOVIN delivery codes. Illustrative product scope; live courier APIs are not connected.",
   "/solutions/carriers",
 );
 
-const builtToday = [
+const intendedCapabilities = [
   {
     icon: ShieldCheck,
     title: "Assigned work only",
-    body: "Hotels allocate verified carrier profiles to orders. Partners accept or decline on the carrier portal—there is no open marketplace of unsolicited jobs.",
+    body: "The intended scope allocates verified carrier profiles to hotel-authorized movements. Partners would accept or decline in a controlled portal; there is no open marketplace of unsolicited jobs.",
   },
   {
     icon: Truck,
     title: "Shipment plans and handoffs",
-    body: "After acceptance, carriers create a controlled route draft and advance HotelsVendors shipment states: planned, picked up, in transit, delivered—with evidence URLs on delivery.",
+    body: "After acceptance, the intended flow creates a controlled route draft and advances shipment states: planned, picked up, in transit, delivered—with evidence links on delivery.",
   },
   {
     icon: ScanLine,
     title: "HOVIN delivery codes",
-    body: "Once a movement is accepted, HOVIN can surface the delivery confirmation code for the dock. Accept and decline stay on the web portal; the phone path does not place orders.",
+    body: "An illustrative handoff shows the delivery confirmation code for the dock. A separate carrier path applies only when separate shipping is needed; the phone view is for the hotel's intended order and receiving work.",
   },
   {
     icon: PackageCheck,
     title: "Receiving stays with the hotel",
-    body: "Goods receipt and payment authority remain hotel responsibilities. Carrier status updates feed the same commercial record without exposing another organization's private terms.",
+    body: "Goods receipt and payment authority remain hotel responsibilities in the intended scope. Carrier status updates would feed the same commercial record without exposing another organization's private terms.",
   },
 ];
 
@@ -46,11 +46,11 @@ export default function CarrierSolutionPage() {
         <div className="shell hv-public-hero-inner hv-public-photo-layout">
           <div>
             <div className="eyebrow">Logistics</div>
-            <h1>Delivery that stays on the same purchase record.</h1>
+            <h1>Delivery intended to stay on the same purchase record.</h1>
             <p>
-              HotelsVendors gives verified carriers a focused workspace for hotel-authorized movements—
-              accept the assignment, record the handoff, and share a delivery code with the receiving team.
-              Live courier booking networks are prepared in the product registry, not yet switched on.
+              HotelsVendors is designing a focused workspace for hotel-authorized movements—accept the assignment,
+              record the handoff, and share a delivery code with the receiving team. This is intended product scope,
+              not established live carrier functionality; live courier booking networks are not switched on.
             </p>
             <div className="hv-public-actions">
               <Link className="btn btn-blue" href="/carriers/portal">
@@ -72,18 +72,18 @@ export default function CarrierSolutionPage() {
           <div className="hv-public-section-head">
             <div>
               <h2>
-                Built today.
+                Intended workflow.
                 <br />
-                <em>Inside HotelsVendors.</em>
+                <em>Inside the product scope.</em>
               </h2>
             </div>
             <p>
-              These capabilities are live in the carrier portal and HOVIN referral path. They are
+              These capabilities are illustrative of the carrier portal and HOVIN referral path. They show intended
               HotelsVendors-controlled workflows—not a substitute for a courier&apos;s own operations console.
             </p>
           </div>
           <div className="hv-solution-ledger">
-            {builtToday.map(({ icon: Icon, title, body }) => (
+            {intendedCapabilities.map(({ icon: Icon, title, body }) => (
               <article className="hv-solution-row" key={title}>
                 <span className="hv-public-actor-icon" aria-hidden="true">
                   <Icon size={18} />
@@ -92,7 +92,7 @@ export default function CarrierSolutionPage() {
                   <h3>{title}</h3>
                   <p>{body}</p>
                 </div>
-                <span className="hv-solution-result">Available now</span>
+                <span className="hv-solution-result">Intended scope</span>
               </article>
             ))}
           </div>
@@ -123,12 +123,12 @@ export default function CarrierSolutionPage() {
             <div>
               <span>02</span>
               <strong>HOVIN code handoff</strong>
-              <p>Delivery confirmation codes appear for movements already accepted on the carrier portal.</p>
+              <p>Illustrative delivery confirmation codes are shown for movements accepted in the portal preview.</p>
             </div>
             <div>
               <span>03</span>
               <strong>Hotel goods receipt</strong>
-              <p>Receiving operators record acceptance against the order; carriers do not close commercial payment.</p>
+              <p>The intended receiving view records acceptance against the order; carriers do not close commercial payment.</p>
             </div>
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function CarrierSolutionPage() {
           </div>
           <div className="hv-solutions-note" style={{ marginTop: 36 }}>
             <h2>Not connected yet</h2>
-            <ul style={{ margin: "0 0 24px", paddingLeft: 18, color: "var(--muted)", lineHeight: 1.8 }}>
+            <ul style={{ margin: "0 0 24px", paddingLeft: 18, color: "var(--hv-text-secondary)", lineHeight: 1.8 }}>
               {notConnected.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -186,8 +186,8 @@ export default function CarrierSolutionPage() {
           <div>
             <h2>Become a verified logistics partner.</h2>
             <p>
-              Carrier organizations are onboarded through HotelsVendors partner review. Once verified, hotels
-              can assign you to movements that belong on their purchase record.
+              Carrier organizations would be onboarded through HotelsVendors partner review. Once verified, the intended
+              workflow can assign you to movements that belong on their purchase record.
             </p>
           </div>
           <Link className="btn btn-blue" href="/contact">

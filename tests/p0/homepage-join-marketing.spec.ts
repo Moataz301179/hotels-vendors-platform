@@ -2,13 +2,22 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const page = readFileSync("app/(marketing)/page.tsx", "utf8");
+const editorial = readFileSync("components/marketing/homepage-editorial.tsx", "utf8");
+const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 const network = readFileSync("components/marketing/network-entry.tsx", "utf8");
 const css = readFileSync("components/marketing/network-entry.module.css", "utf8");
 const homeCss = readFileSync("app/(marketing)/public-home.module.css", "utf8");
 
-describe("homepage network entry", () => {
+// LEGACY: the NetworkEntry component is no longer mounted on the homepage. Tests below that read
+// network-entry.tsx / .module.css cover the unmounted component only, not current homepage coverage.
+// Current coverage: HomepageEditorial role tabs here, plus public-route-continuity.spec.ts.
+describe("homepage network entry (legacy unmounted component)", () => {
   it("renders the connected role switchboard instead of three marketing cards", () => {
-    expect(page).toContain("<NetworkEntry />");
+    // Superseded: the homepage no longer mounts NetworkEntry; the role selector is in HomepageEditorial.
+    expect(page).toContain("HomepageEditorial");
+    expect(editorial).toContain('role="tablist"');
+    expect(editorial).toContain('role="tab"');
+    expect(editorial).toContain("ArrowRight");
     expect(network).toContain("Your role becomes a live connection into the commercial trail.");
     expect(network).toContain("Role switchboard");
     expect(network).toContain("Open entry points / 03");
@@ -23,7 +32,10 @@ describe("homepage network entry", () => {
     expect(network).toContain('href: "/suppliers/signup"');
     expect(network).toContain('href: "/hovin"');
     expect(network).toContain("Carriers and funders enter through controlled partner onboarding.");
-    expect(page).toContain("/login?redirect_url=%2Fworkspace%2Fmarketplace");
+    // Sign-in and account creation stay reachable from the public header on every page.
+    expect(nav).toContain('href="/login"');
+    expect(nav).toContain('href="/register"');
+    expect(nav).toContain('href="/auth/continue"');
   });
 
   it("uses a connected map, a selected-role console, and real keyboard interaction", () => {

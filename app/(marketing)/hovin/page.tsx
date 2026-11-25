@@ -1,16 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HovinStoreBadges } from "@/components/marketing/hovin-store-badges";
+import { HovinAppTabsPreview } from "@/components/marketing/hovin-app-tabs-preview";
+import { HovinHeroPhones } from "@/components/marketing/hovin-hero-phones";
+import { HovinAvailabilityNote } from "@/components/marketing/hovin-availability-note";
+import { DownloadQR } from "@/components/marketing/download-qr";
+import { getRealSupplierProducts } from "@/lib/catalog/real-supplier-catalog";
 
 const androidUrl = process.env.NEXT_PUBLIC_ANDROID_DOWNLOAD_URL;
 const iosUrl = process.env.NEXT_PUBLIC_IOS_DOWNLOAD_URL;
 
 export const metadata = {
   title: "HOVIN mobile companion",
-  description: "HOVIN by HotelsVendors — field receiving for hospitality procurement teams.",
+  description: "HOVIN by HotelsVendors — intended mobile product scope for order placement, authorized sign-off and receiving. Illustrative product preview, not live functionality.",
 };
 
 export default function HovinDownloadPage() {
+  const catalogProducts = getRealSupplierProducts(4, 1).map((product) => ({
+    image: product.productImage,
+    label: product.productTitle,
+    supplier: product.supplierName,
+  }));
+  // Only a configured store link can be an install target. Never fall back to this page.
+  const appDownloadUrl = iosUrl || androidUrl || null;
+
   return (
     <div className="mobile-release-page">
       <section className="hovin-brand-hero" aria-labelledby="hovin-brand-title">
@@ -25,10 +38,10 @@ export default function HovinDownloadPage() {
               priority
             />
             <p className="eyebrow">HOVIN · by HotelsVendors</p>
-            <h1 id="hovin-brand-title">Receiving at the point of delivery.</h1>
+            <h1 id="hovin-brand-title">Intended for order placement, sign-off and receiving.</h1>
             <p className="mobile-release-lead">
-              HOVIN is the field layer for checking delivered quantities, recording discrepancies, and attaching
-              receipt evidence against the order. It checks the delivery. It does not place the order.
+              HOVIN is intended as the mobile companion for order placement, authorized sign-off and receiving. Each step
+              is shown against the same procurement record. This page is an illustrative product preview, not a live transaction.
             </p>
             <div className="mobile-release-actions">
               <Link href="/login?redirect_url=%2Forders%3Fview%3Dreceiving" className="btn btn-blue">
@@ -49,102 +62,57 @@ export default function HovinDownloadPage() {
               <div>
                 <p className="hovin-store-caption">Get the companion app</p>
                 <HovinStoreBadges />
-                <span className="mobile-release-status hovin-store-note">
-                  {androidUrl || iosUrl
-                    ? "Store links open the verified distribution path."
-                    : "App Store and Google Play icons are ready. Signed release links appear here after verification."}
-                </span>
+                <HovinAvailabilityNote available={Boolean(appDownloadUrl)} />
               </div>
+              {appDownloadUrl ? (
+                <div className="hovin-install-qr">
+                  <DownloadQR value={appDownloadUrl} size={78} label="Scan to install" />
+                </div>
+              ) : null}
             </div>
           </div>
           <figure className="hovin-brand-visual">
-            <Image
-              src="/brand/hovin/product-trio.jpg"
-              alt="HOVIN product screens: delivery verification, splash with download QR, and procurement catalogue"
-              width={1408}
-              height={768}
-              className="hovin-product-trio"
-              priority
-            />
+            <HovinHeroPhones catalogProducts={catalogProducts} />
             <figcaption>
-              Scan the QR on the splash phone to open this HOVIN page from another device.
+              Illustrative HOVIN order, catalogue and receiving product views in iPhone Pro device frames.
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section className="mobile-release-options shell" aria-labelledby="mobile-release-options-title">
-        <div className="mobile-release-heading">
-          <p className="eyebrow">Release availability</p>
-          <h2 id="mobile-release-options-title">iOS and Android.</h2>
-          <p>Each installation link is shown only after its signed build and distribution path are verified.</p>
-        </div>
-        <div className="mobile-release-cards">
-          <article className="mobile-release-card">
-            <span className="mobile-release-kicker">iOS</span>
-            <h3>iPhone and iPad</h3>
-            <p>
-              {iosUrl
-                ? "A verified iOS distribution link is available."
-                : "No TestFlight or App Store link has been published yet. The web workspace remains available."}
-            </p>
-            {iosUrl ? (
-              <a className="btn btn-blue" href={iosUrl}>
-                Open iOS release
-              </a>
-            ) : (
-              <span className="mobile-release-status">Not published</span>
-            )}
-          </article>
-          <article className="mobile-release-card">
-            <span className="mobile-release-kicker">Android</span>
-            <h3>Android package</h3>
-            <p>
-              {androidUrl
-                ? "A signed Android package is available for download."
-                : "No signed Android package has been published yet. The web workspace remains available."}
-            </p>
-            {androidUrl ? (
-              <a className="btn btn-blue" href={androidUrl}>
-                Download Android app
-              </a>
-            ) : (
-              <span className="mobile-release-status">Not published</span>
-            )}
-          </article>
-        </div>
-      </section>
+      <HovinAppTabsPreview />
 
       <section className="hv-public-section">
         <div className="shell">
           <div className="hv-public-section-head">
             <div>
               <h2>
-                It checks the delivery.
+                Intended for order placement.
                 <br />
-                <em>It does not place the order.</em>
+                <em>Intended for sign-off and receiving.</em>
               </h2>
             </div>
             <p>
-              The web workspace creates and approves the purchase. HOVIN is the phone companion for the hotel team that
-              meets the delivery.
+              HOVIN is intended to keep the mobile steps of an authorized purchase together: placement, sign-off and
+              receiving evidence against the same record. The exact mobile sign-off sequence is unresolved; these views
+              are illustrative and are not a live transaction flow.
             </p>
           </div>
           <div className="hv-platform-principles">
             <div>
               <span>01</span>
-              <strong>See the delivery</strong>
-              <p>A receivable order appears only after it is in transit and a payment guarantee is recorded.</p>
+              <strong>Order placement · intended</strong>
+              <p>The intended scope records a purchase against the same procurement record. Mobile placement is not verified as live here.</p>
             </div>
             <div>
               <span>02</span>
-              <strong>Count what arrived</strong>
-              <p>The receiver confirms quantities and records a difference against the order lines.</p>
+              <strong>Authorized sign-off · intended</strong>
+              <p>Sign-off is part of the intended scope. The precise mobile sequence is unresolved and is not presented as a live step.</p>
             </div>
             <div>
               <span>03</span>
-              <strong>Leave the commercial decision</strong>
-              <p>Vendor identity, prices and invoices stay in the authorized web workspace.</p>
+              <strong>Receiving check · intended</strong>
+              <p>The intended receiving view records quantities and any differences against the same record. Actual receiving links remain in the workspace.</p>
             </div>
           </div>
         </div>

@@ -6,9 +6,12 @@
 export function Sparkline({
   values,
   label,
+  ariaLabel,
 }: {
   values: number[];
   label: string;
+  /** Localized accessible name. The id below is still derived from `label` only. */
+  ariaLabel?: string;
 }) {
   const safe = values.length > 0 ? values : [0];
   const max = Math.max(...safe, 1);
@@ -28,7 +31,7 @@ export function Sparkline({
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="none"
       role="img"
-      aria-label={`${label} trend over the last ${safe.length} months`}
+      aria-label={ariaLabel ?? `${label} trend over the last ${safe.length} months`}
     >
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">

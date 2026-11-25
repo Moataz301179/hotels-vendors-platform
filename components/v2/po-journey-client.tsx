@@ -71,7 +71,9 @@ export function PoJourneyClient({ initialCorrelationId }: { initialCorrelationId
         requestJson<{ orders: OrderRow[] }>('/api/v2/orders'),
       ]);
       setJourney(j);
-      const match = (o.orders ?? []).find((x) => x.id === j.orderId) ?? (o.orders ?? [])[0] ?? null;
+      // Only show the order this journey actually belongs to. Falling back to
+      // the first available order displays unrelated commercial data.
+      const match = (o.orders ?? []).find((x) => x.id === j.orderId) ?? null;
       setOrder(match);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to load journey.');
@@ -85,17 +87,27 @@ export function PoJourneyClient({ initialCorrelationId }: { initialCorrelationId
   }, [initialCorrelationId, load]);
 
   const currentStep = journey ? phaseToStep(journey.currentPhase ?? '') : -1;
-  const payload = journey?.events?.[0]?.payload ?? {};
-  const etaUuid = (payload.etaUuid as string) ?? (payload.eta_uuid as string) ?? null;
-  const driverCode = (payload.driverCode as string) ?? (payload.deliveryCode as string) ?? null;
-  const tempLog = (payload.tempLog as { pickup?: number; arrival?: number } | null) ?? null;
+  // Evidence can be attached to any event in the chain, not only the first.
+  const findEvidence = (...keys: string[]) => {
+    for (const event of journey?.events ?? []) {
+      for (const key of keys) {
+        const value = event.payload?.[key];
+        if (value != null && value !== '') return value;
+      }
+    }
+    return null;
+  };
+  const etaUuid = findEvidence('etaUuid', 'eta_uuid') as string | null;
+  const driverCode = findEvidence('driverCode', 'deliveryCode') as string | null;
+  const tempLog = findEvidence('tempLog') as { pickup?: number; arrival?: number } | null;
 
   return <div className={styles.surface}>
     <header className={styles.hero}>
       <div>
-        <span className="eyebrow">PO Journey · 8-step timeline</span>
+        <span className="eyebrow">PO Journey · 7-step timeline</span>
+        <h1 className="sr-only">PO Journey</h1>
         <h2>Initiation → Packing → Dispatch → GPS + Temp → Receiving → GRN → Invoice</h2>
-        <p>Enter a correlationId to inspect the hash-chained journey. ETA UUID, driver code, and temp log appear when recorded on the events.</p>
+        <p>Enter a correlationId to inspect the journey activity records. ETA UUID, driver code, and temp log appear when recorded on the events.</p>
       </div>
       <div className={styles.search}>
         <input
@@ -150,7 +162,7 @@ export function PoJourneyClient({ initialCorrelationId }: { initialCorrelationId
     <section className={styles.section} aria-labelledby="journey-events-title">
       <div className={styles.sectionHead}>
         <div>
-          <span className="eyebrow">Hash-chained events</span>
+          <span className="eyebrow">Journey activity records</span>
           <h2 id="journey-events-title">Event log</h2>
           <p>Each event links to the previous via evidenceHash. SLA breach shown when deadline passes.</p>
         </div>
@@ -211,7 +223,7 @@ export function PoJourneyClient({ initialCorrelationId }: { initialCorrelationId
     </section>
 
     <p className={styles.disclaimer}>
-      Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
+      HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.
     </p>
   </div>;
 }

@@ -1,5 +1,12 @@
 export type Locale = "en" | "ar";
 
+export {
+  translateUiKey,
+  uiTranslations,
+  secondaryPhrases,
+  type TranslationKey,
+} from "./translations/ui";
+
 export const defaultLocale: Locale = "en";
 
 export const translations = {

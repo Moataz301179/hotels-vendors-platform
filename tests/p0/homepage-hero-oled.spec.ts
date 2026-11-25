@@ -2,15 +2,19 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const page = readFileSync("app/(marketing)/page.tsx", "utf8");
+const editorial = readFileSync("components/marketing/homepage-editorial.tsx", "utf8");
+const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
+const ui = readFileSync("lib/i18n/translations/ui.ts", "utf8");
 const heroCss = readFileSync("app/(marketing)/public-home-hero.module.css", "utf8");
 const folio = readFileSync("components/marketing/signal-folio.tsx", "utf8");
 const folioCss = readFileSync("components/marketing/signal-folio.module.css", "utf8");
 
 describe("homepage photographic introduction", () => {
-  it("restores the hotel photograph and keeps the network demo outside the introduction", () => {
-    expect(page).toContain('src="/hero-clean.jpeg"');
-    expect(page).toContain('heroStyles.networkPreview');
-    expect(page.indexOf('<SignalFolio />')).toBeGreaterThan(page.indexOf('</section>'));
+  // Superseded: the old hero photograph / SignalFolio ordering pinned the previous homepage.
+  // The Atelier homepage is rendered by HomepageEditorial, and its process trail must stay labelled as illustrative.
+  it("renders the editorial homepage and keeps the process trail labelled as not live proof", () => {
+    expect(page).toContain("HomepageEditorial");
+    expect(editorial).toContain("not proof that every flow is live");
   });
 
   it("shows the connected evidence path and labels the scenario as illustrative", () => {
@@ -44,10 +48,12 @@ describe("homepage photographic introduction", () => {
   });
 
   it("offers the English 48-hour funder pathway without claiming HV lends", () => {
+    // The "faster route to payment" headline was removed on purpose; keep it out.
     expect(page).not.toContain('lang="ar"');
-    expect(page).toContain("A faster route to payment for suppliers");
-    expect(page).toContain("HotelsVendors does not lend");
-    expect(page).toContain("/solutions/funders");
-    expect(page).not.toMatch(/HotelsVendors disburses/i);
+    expect(editorial).not.toContain("A faster route to payment for suppliers");
+    expect(editorial).toContain('t("fee.note")');
+    expect(ui).toContain("It does not lend, and funding is never guaranteed.");
+    expect(nav).toContain('href: "/solutions/funders"');
+    expect(editorial + ui).not.toMatch(/HotelsVendors disburses/i);
   });
 });

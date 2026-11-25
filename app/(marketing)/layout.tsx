@@ -66,7 +66,7 @@ const JSON_LD = {
       "target": {
         "@type": "EntryPoint",
         "urlTemplate":
-          "https://www.hotelsvendors.com/marketplace?q={search_term_string}",
+          "https://www.hotelsvendors.com/suppliers/registry?q={search_term_string}",
       },
       "query-input": "required name=search_term_string",
     },
@@ -134,10 +134,9 @@ export default function MarketingLayout({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <SiteNav />
-      <main id="main-content">{children}</main>
+      <main id="main-content" className="hv-marketing-shell" data-public-chrome>{children}</main>
       <SiteFooter />
       <SupplierOnboardingBot />
     </ThemeProvider>
   );
 }
-

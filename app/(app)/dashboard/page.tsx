@@ -11,6 +11,7 @@ import { Sparkline } from '@/components/v2/sparkline';
 import { HotelSelectionTray } from '@/components/v2/hotel-selection-tray';
 import { roleDisplayName, type WorkspaceRole, workspaceRole } from '@/lib/dashboard/role-navigation';
 import { roleWorkspace } from '@/lib/dashboard/role-workspace';
+import { useLanguage } from '@/lib/i18n/language-context';
 
 type Metrics={potentialSavings:number|string;verifiedSavings:number|string;rfqs:number;opportunities:number;orders:number;activeProducts:number;shipments:number;fundingRequests:number};
 type Data={role:string;organizationRole:string;metrics:Metrics;hotel?:HotelOps|null};
@@ -32,6 +33,7 @@ const models:Record<WorkspaceRole,DashboardModel>={
 const iconFor=(icon:IconName)=>({catalogue:PackageCheck,orders:ClipboardCheck,receipt:FileText,funding:WalletCards,carrier:Truck,controls:ShieldCheck})[icon];
 const fmtCount=(value:number|string)=>Number(value).toLocaleString('en-EG');
 function HotelOpsBand({ ops }: { ops: HotelOps }) {
+ const { t, tx }=useLanguage();
  const stages=[
   {count:ops.stages.awaitingApproval,label:'Awaiting approval',href:'/orders?view=approval',note:'Purchase records at the authority gate.'},
   {count:ops.stages.inMotion,label:'In motion',href:'/orders?view=receiving',note:'Approved, confirmed or arriving.'},
@@ -41,35 +43,35 @@ function HotelOpsBand({ ops }: { ops: HotelOps }) {
  const spendSeries=ops.spend.series.map(point=>Number(point.amount));
  const hasActivity=ops.stages.awaitingApproval+ops.stages.inMotion+ops.stages.delivered30+ops.stages.exceptions>0||spendSeries.some(amount=>amount>0)||ops.urgent.length>0;
  const creditPercent=ops.credit&&Number(ops.credit.limit)>0?Math.min(100,Math.max(0,(Number(ops.credit.used)/Number(ops.credit.limit))*100)):0;
- return <section className="card ops-band" aria-label="Hotel operations today">
+ return <section className="card ops-band" aria-label={tx('Hotel operations today')}>
   <div className="ops-band-head">
-   <div><span className="eyebrow">Today’s operating picture</span><h2>Where the hotel’s work stands</h2></div>
-   <Link href="/orders" className="ops-band-link">All records <ArrowRight size={14} aria-hidden="true"/></Link>
+   <div><span className="eyebrow">{tx('Today’s operating picture')}</span><h2>{tx('Where the hotel’s work stands')}</h2></div>
+   <Link href="/orders" className="ops-band-link">{tx('All records')} <ArrowRight size={14} aria-hidden="true"/></Link>
   </div>
   {hasActivity?<>
-   <div className="ops-stage-rail">{stages.map(stage=><Link key={stage.label} href={stage.href} className={`ops-stage${stage.count?' has-count':''}`}><strong>{fmtCount(stage.count)}</strong><span>{stage.label}</span><small>{stage.note}</small></Link>)}</div>
+   <div className="ops-stage-rail">{stages.map(stage=><Link key={stage.label} href={stage.href} className={`ops-stage${stage.count?' has-count':''}`}><strong>{fmtCount(stage.count)}</strong><span>{tx(stage.label)}</span><small>{tx(stage.note)}</small></Link>)}</div>
    <div className="ops-info-grid ops-info-grid-4">
-    <div className="card ops-info"><span>Recorded spend · this month</span><strong>{spendSeries.some(amount=>amount>0)?`${fmtCount(ops.spend.current)} EGP`:'Not recorded'}</strong>{spendSeries.length>0?<Sparkline values={spendSeries} label="Recorded spend trend"/>:<small>The monthly series appears once spend records begin.</small>}</div>
-    <div className="card ops-info"><span>ETA invoice state</span><strong>{ops.eta.issues?`${ops.eta.issues} need resolution`:(ops.eta.inFlight?`${ops.eta.inFlight} in submission`:'No invoices on record')}</strong><small>{ops.eta.issues?`${ops.eta.inFlight?`${ops.eta.inFlight} still submitting · `:''}${ops.eta.issues} rejected or awaiting manual resolution.`:(ops.eta.inFlight?'In submission to the tax authority.':'Regulated invoices appear as they are issued against orders.')}</small></div>
-    <div className="card ops-info"><span>Requested credit line</span>{ops.credit?<>
+    <div className="card ops-info"><span>{tx('Recorded spend · this month')}</span><strong>{spendSeries.some(amount=>amount>0)?`${fmtCount(ops.spend.current)} EGP`:tx('Not recorded')}</strong>{spendSeries.length>0?<Sparkline values={spendSeries} label="Recorded spend trend" ariaLabel={t('dash.spendTrend',{n:spendSeries.length})}/>:<small>{tx('The monthly series appears once spend records begin.')}</small>}</div>
+    <div className="card ops-info"><span>{tx('ETA invoice state')}</span><strong>{ops.eta.issues?t('dash.etaNeedResolution',{n:ops.eta.issues}):(ops.eta.inFlight?t('dash.etaInSubmission',{n:ops.eta.inFlight}):tx('No invoices on record'))}</strong><small>{ops.eta.issues?`${ops.eta.inFlight?`${t('dash.etaStillSubmitting',{n:ops.eta.inFlight})} · `:''}${t('dash.etaRejected',{n:ops.eta.issues})}`:(ops.eta.inFlight?tx('In submission to the tax authority.'):tx('Regulated invoices appear as they are issued against orders.'))}</small></div>
+    <div className="card ops-info"><span>{tx('Requested credit line')}</span>{ops.credit?<>
      <strong>{fmtCount(ops.credit.used)} / {fmtCount(ops.credit.limit)} EGP</strong>
      <span className="ops-credit-bar" aria-hidden="true"><i style={{width:`${creditPercent}%`}}/></span>
-     <small>{Math.round(creditPercent)}% drawn on the hotel’s negotiated line.</small>
+     <small>{t('dash.creditDrawn',{n:Math.round(creditPercent)})}</small>
     </>:<>
-     <strong>Not recorded</strong>
-     <small>A per-hotel negotiated credit line appears once commercial terms are activated.</small>
+     <strong>{tx('Not recorded')}</strong>
+     <small>{tx('Any credit line is set by an independent funder, not by HotelsVendors. It appears here once recorded.')}</small>
     </>}</div>
-    <div className="card ops-info"><span>Procurement signals</span><strong>{ops.signals.count?`${ops.signals.count} worth review`:'None yet'}</strong>{ops.signals.top?<>
+    <div className="card ops-info"><span>{tx('Procurement signals')}</span><strong>{ops.signals.count?t('dash.signalsWorth',{n:ops.signals.count}):tx('None yet')}</strong>{ops.signals.top?<>
      <small className="ops-signal-headline">{ops.signals.top.headline}</small>
      <small className="ops-signal-basis">{ops.signals.top.basis}</small>
-     <Link href="/intelligence" className="ops-band-link">Open signals <ArrowRight size={13}/></Link>
-    </>:<small>Signals appear with two or more recorded months behind them. Nothing is estimated before that.</small>}</div>
+     <Link href="/intelligence" className="ops-band-link">{tx('Open signals')} <ArrowRight size={13}/></Link>
+    </>:<small>{tx('Signals appear with two or more recorded months behind them. Nothing is estimated before that.')}</small>}</div>
    </div>
    {ops.urgent.length>0?<ul className="action-queue-list ops-urgent">{ops.urgent.map(item=><li key={item.title}><Link href={item.href} className="action-queue-item is-urgent"><ArrowRight aria-hidden="true" style={{transform:'rotate(90deg)'}}/><span className="action-queue-text"><strong>{item.title}</strong><small>{item.detail}</small></span><ArrowRight aria-hidden="true"/></Link></li>)}</ul>:null}
-   <p className="ops-disclaimer">Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.</p>
+   <p className="ops-disclaimer">{tx('HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.')}</p>
   </>:<div className="ops-band-empty">
-   <div><strong>Your operating rail is clear.</strong><p>Approvals, deliveries and disputes appear here only as recorded events—nothing is estimated or invented.</p></div>
-   <div className="ops-band-empty-actions"><Link href="/workspace/marketplace" className="btn btn-blue">Frame a requirement</Link><Link href="/demand-aggregation" className="btn btn-ghost">Plan recurring demand</Link></div>
+   <div><strong>{tx('Your operating rail is clear.')}</strong><p>{tx('Approvals, deliveries and disputes appear here only as recorded events—nothing is estimated or invented.')}</p></div>
+   <div className="ops-band-empty-actions"><Link href="/workspace/marketplace" className="btn btn-blue">{tx('Frame a requirement')}</Link><Link href="/demand-aggregation" className="btn btn-ghost">{tx('Plan recurring demand')}</Link></div>
   </div>}
  </section>;
 }
@@ -91,12 +93,13 @@ function roleMetrics(role:WorkspaceRole,metrics:Metrics):RoleMetric[]{
 }
 export default function Dashboard(){
  const { isSignedIn }=useAuth();
+ const { t, tx }=useLanguage();
  const[data,setData]=useState<Data|null>(null),[error,setError]=useState(''),[profile,setProfile]=useState<{complete:boolean}|null>(null),[trends,setTrends]=useState<{orders:{month:string;count:number}[];rfqs:{month:string;count:number}[]}|null>(null);
  useEffect(()=>{let active=true;Promise.all([requestJson<Data>('/api/v2/dashboard'),requestJson<{complete:boolean;pendingVerification?:boolean}>('/api/v2/onboarding')]).then(([dashboard,onboarding])=>{if(active){setData(dashboard);setProfile(onboarding)}}).catch(async cause=>{if(!active)return;if(cause instanceof Error&&cause.message==='UNAUTHENTICATED'){const onboarding=await requestJson<{pendingVerification?:boolean;complete?:boolean}>('/api/v2/onboarding').catch(()=>null);if(onboarding){window.location.assign('/onboarding');return;}}if(active)setError(cause instanceof Error?cause.message:'Unable to load your workspace.')});return()=>{active=false}},[]);
  useEffect(()=>{let active=true;requestJson<{orders:{month:string;count:number}[];rfqs:{month:string;count:number}[]}>('/api/v2/dashboard/trends').then(series=>{if(active)setTrends(series)}).catch(()=>{if(active)setTrends(null)});return()=>{active=false}},[]);
- if(error==='UNAUTHENTICATED')return <div className="workspace-status" role="alert"><strong>{isSignedIn?'This sign-in is not linked to a workspace yet.':'Sign in to open your workspace.'}</strong><p>{isSignedIn?'Choose the hotel or vendor organization that owns this account. Purchasing stays closed until that organization is verified.':'Your organization records are available after sign in.'}</p>{isSignedIn?<Link className="btn btn-blue" href="/register?choose=1">Choose a workspace</Link>:<Link className="btn btn-blue" href="/login?redirect_url=%2Fauth%2Fcontinue">Sign in</Link>}</div>;
- if(error)return <div className="workspace-status" role="alert">{error} <button className="btn btn-ghost" onClick={()=>window.location.reload()}>Retry</button></div>;
- if(!data)return <p role="status" className="workspace-empty">Loading your role workspace…</p>;
+ if(error==='UNAUTHENTICATED')return <div className="workspace-status" role="alert"><strong>{tx(isSignedIn?'This sign-in is not linked to a workspace yet.':'Sign in to open your workspace.')}</strong><p>{tx(isSignedIn?'Choose the hotel or vendor organization that owns this account. Purchasing stays closed until that organization is verified.':'Your organization records are available after sign in.')}</p>{isSignedIn?<Link className="btn btn-blue" href="/register?choose=1">{tx('Choose a workspace')}</Link>:<Link className="btn btn-blue" href="/login?redirect_url=%2Fauth%2Fcontinue">{tx('Sign in')}</Link>}</div>;
+ if(error)return <div className="workspace-status" role="alert">{tx(error)} <button className="btn btn-ghost" onClick={()=>window.location.reload()}>{tx('Retry')}</button></div>;
+ if(!data)return <p role="status" className="workspace-empty">{tx('Loading your role workspace…')}</p>;
  const role=workspaceRole(data.role)??'HOTEL',model=models[role],metrics=roleMetrics(role,data.metrics),scopedWorkspace=roleWorkspace(data.role,data.organizationRole),scopedActions=scopedWorkspace?.actions.map(action=>({title:action.title,detail:action.description,href:action.href,icon:iconForWorkspaceHref(action.href)})),primary=scopedActions?.[0]??model.primary,actions=scopedActions?.slice(1)??model.actions,journey=scopedActions?.map(action=>action.title)??model.journey;
  const workboard = role === 'HOTEL'
   ? [{ href: '/marketplace?category=Restaurants%20%26%20bars', label: 'Restaurants & bars' }, { href: '/marketplace?category=Housekeeping%20%26%20laundry', label: 'Housekeeping' }, { href: '/marketplace?category=Guest%20rooms%20%26%20amenities', label: 'Guest rooms' }, { href: '/marketplace?category=Engineering%20%26%20maintenance', label: 'Engineering' }, { href: '/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor', label: 'Furniture' }, { href: '/marketplace?category=Hotel%20services', label: 'Services' }, { href: '/workspace/marketplace', label: 'Start a requirement' }]
@@ -108,14 +111,14 @@ export default function Dashboard(){
         ? [{ href: '/carrier', label: 'Delivery tasks' }, { href: '/carrier/handoff', label: 'Handoff records' }]
         : [{ href: '/funding', label: 'Funding records' }, { href: '/funding/evidence', label: 'Evidence' }];
  return <div className="role-dashboard ops-console" data-role={role.toLowerCase()}>
-  {!profile?.complete?<section className="workspace-status role-dashboard-profile"><div><strong>Complete your organization profile.</strong><p>Your role workspace activates after the required organization details are recorded.</p></div><Link href="/onboarding" className="btn btn-blue">Complete profile</Link></section>:null}
-  <header className="role-dashboard-hero"><div><span className="eyebrow">{roleDisplayName(data.role)} workspace</span><h1>{scopedWorkspace?.title ?? model.title}</h1><p>{scopedWorkspace?.description ?? model.detail}</p></div><Link href={primary.href} className="role-dashboard-primary"><RoleGlyph name={primary.icon}/><span><small>Next action</small><strong>{primary.title}</strong><em>{primary.detail}</em></span><ArrowRight aria-hidden="true"/></Link></header>
-  <nav className="ops-workboard" aria-label="Role workboard">{workboard.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
+  {!profile?.complete?<section className="workspace-status role-dashboard-profile"><div><strong>{tx('Complete your organization profile.')}</strong><p>{tx('Your role workspace activates after the required organization details are recorded.')}</p></div><Link href="/onboarding" className="btn btn-blue">{tx('Complete profile')}</Link></section>:null}
+  <header className="role-dashboard-hero"><div><span className="eyebrow">{tx(`${roleDisplayName(data.role)} workspace`)}</span><h1>{tx(scopedWorkspace?.title ?? model.title)}</h1><p>{tx(scopedWorkspace?.description ?? model.detail)}</p></div><Link href={primary.href} className="role-dashboard-primary"><RoleGlyph name={primary.icon}/><span><small>{tx('Next action')}</small><strong>{tx(primary.title)}</strong><em>{tx(primary.detail)}</em></span><ArrowRight aria-hidden="true"/></Link></header>
+  <nav className="ops-workboard" aria-label={tx('Role workboard')}>{workboard.map((item) => <Link key={item.href} href={item.href}>{tx(item.label)}</Link>)}</nav>
   {role === 'HOTEL' ? <HotelSelectionTray /> : null}
   {role === 'HOTEL' && data.hotel ? <HotelOpsBand ops={data.hotel} /> : null}
-  <section className="role-dashboard-metrics" aria-label={`${roleDisplayName(data.role)} workspace status`}>{metrics.map(metric=><Link href={metric.href} className="card role-dashboard-metric" key={metric.label}><span>{metric.label}</span><strong>{metric.value}</strong><small>{metric.detail}</small>{metric.trend&&trends&&<Sparkline values={(trends[metric.trend]??[]).map(point=>point.count)} label={metric.label}/>}<ArrowRight aria-hidden="true"/></Link>)}</section>
+  <section className="role-dashboard-metrics" aria-label={t('dash.workspaceStatus',{role:tx(roleDisplayName(data.role))})}>{metrics.map(metric=><Link href={metric.href} className="card role-dashboard-metric" key={metric.label}><span>{tx(metric.label)}</span><strong>{metric.value}</strong><small>{tx(metric.detail)}</small>{metric.trend&&trends&&<Sparkline values={(trends[metric.trend]??[]).map(point=>point.count)} label={metric.label}/>}<ArrowRight aria-hidden="true"/></Link>)}</section>
   <ActionQueue />
- <section className="role-dashboard-main"><div className="role-dashboard-actions"><div className="workspace-section-heading"><div><span className="eyebrow">Role-owned action queue</span><h2>{model.sectionTitle}</h2></div></div><div className="role-dashboard-action-grid">{actions.map(action=>{const Icon=iconFor(action.icon);return <Link href={action.href} className="card role-dashboard-action" key={action.title}><Icon aria-hidden="true"/><h3>{action.title}</h3><p>{action.detail}</p><span>Open <ArrowRight aria-hidden="true"/></span></Link>})}</div></div><aside className="card role-dashboard-journey" aria-label="How work moves"><span className="eyebrow">Controlled sequence</span><ol>{journey.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,'0')}</span><strong>{step}</strong></li>)}</ol><p><Building2 aria-hidden="true"/> Each stage preserves its own organization-scoped evidence.</p></aside></section>
+ <section className="role-dashboard-main"><div className="role-dashboard-actions"><div className="workspace-section-heading"><div><span className="eyebrow">{tx('Role-owned action queue')}</span><h2>{tx(model.sectionTitle)}</h2></div></div><div className="role-dashboard-action-grid">{actions.map(action=>{const Icon=iconFor(action.icon);return <Link href={action.href} className="card role-dashboard-action" key={action.title}><Icon aria-hidden="true"/><h3>{tx(action.title)}</h3><p>{tx(action.detail)}</p><span>{tx('Open')} <ArrowRight aria-hidden="true"/></span></Link>})}</div></div><aside className="card role-dashboard-journey" aria-label={tx('How work moves')}><span className="eyebrow">{tx('Controlled sequence')}</span><ol>{journey.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,'0')}</span><strong>{tx(step)}</strong></li>)}</ol><p><Building2 aria-hidden="true"/> {tx('Each stage preserves its own organization-scoped evidence.')}</p></aside></section>
   <RoleAuditWidget />
  </div>;
 }

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { requestJson } from '@/lib/v2-http';
+import { useLanguage } from '@/lib/i18n/language-context';
 import { operatingCategory } from '@/lib/directory/operating-category';
 import { BuyingPath } from '@/components/procurement/buying-path';
 import {
@@ -25,6 +26,8 @@ type CatalogueReference = {
 
 type DirectoryResponse = { profiles: CatalogueReference[] };
 type Status = 'loading' | 'ready' | 'submitting' | 'complete' | 'error';
+// Notes are stored as descriptors and localized at render, so the effect keeps its empty dependency list.
+type Note = { kind: 'chooseFirst' | 'unavailable' | 'loadFail' | 'created' | 'partial' | 'createFail' | 'raw'; n?: number; raw?: string } | null;
 
 /**
  * A private B2B requirement basket. It keeps only reviewed reference IDs and
@@ -32,13 +35,21 @@ type Status = 'loading' | 'ready' | 'submitting' | 'complete' | 'error';
  * and creates sealed RFQs rather than consumer payment orders.
  */
 export function RequirementBasket() {
+  const { t, tx } = useLanguage();
   const [items, setItems] = useState<CatalogReferenceBasketItem[]>([]);
   const [references, setReferences] = useState<Record<string, CatalogueReference>>({});
   const [deliveryLocation, setDeliveryLocation] = useState('');
   const [responseWindowHours, setResponseWindowHours] = useState(24);
   const [notes, setNotes] = useState('');
   const [status, setStatus] = useState<Status>('loading');
-  const [message, setMessage] = useState('');
+  const [note, setNote] = useState<Note>(null);
+  const message = !note ? '' : note.kind === 'raw' ? (note.raw ?? '')
+    : note.kind === 'chooseFirst' ? tx('Choose reviewed catalogue references before starting a sourcing request.')
+    : note.kind === 'loadFail' ? tx('Unable to load the selected catalogue references.')
+    : note.kind === 'createFail' ? tx('Unable to create the sourcing requests.')
+    : note.kind === 'unavailable' ? t(note.n === 1 ? 'basket.unavailableOne' : 'basket.unavailableMany', { n: note.n ?? 0 })
+    : note.kind === 'created' ? t(note.n === 1 ? 'basket.createdOne' : 'basket.createdMany', { n: note.n ?? 0 })
+    : t(note.n === 1 ? 'basket.partialOne' : 'basket.partialMany', { n: note.n ?? 0 });
 
   function updateItems(next: CatalogReferenceBasketItem[]) {
     setItems(next);
@@ -58,7 +69,7 @@ export function RequirementBasket() {
       setItems(initialItems);
 
       if (!initialItems.length) {
-        setMessage('Choose reviewed catalogue references before starting a sourcing request.');
+        setNote({ kind: 'chooseFirst' });
         setStatus('ready');
         return;
       }
@@ -74,11 +85,11 @@ export function RequirementBasket() {
         if (unavailable.length) persistCatalogReferenceBasket(retained);
         setItems(retained);
         setReferences(visible);
-        setMessage(unavailable.length ? `${unavailable.length} unavailable reference${unavailable.length === 1 ? ' was' : 's were'} removed from this basket.` : '');
+        setNote(unavailable.length ? { kind: 'unavailable', n: unavailable.length } : null);
         setStatus('ready');
       }).catch((error: unknown) => {
         if (!active) return;
-        setMessage(error instanceof Error ? error.message : 'Unable to load the selected catalogue references.');
+        setNote(error instanceof Error ? { kind: 'raw', raw: error.message } : { kind: 'loadFail' });
         setStatus('error');
       });
     });
@@ -94,7 +105,7 @@ export function RequirementBasket() {
     event.preventDefault();
     if (!resolvedItems.length) return;
     setStatus('submitting');
-    setMessage('');
+    setNote(null);
     const recordedIds: string[] = [];
     const submissionItems=items.map((item)=>item.idempotencyKey?item:{...item,idempotencyKey:crypto.randomUUID()});
     updateItems(submissionItems);
@@ -115,34 +126,34 @@ export function RequirementBasket() {
       }
       updateItems(removeCatalogReferenceBasketItems(items, recordedIds));
       setStatus('complete');
-      setMessage(`${recordedIds.length} sealed sourcing request${recordedIds.length === 1 ? '' : 's'} created. Commercial matching starts only in the authorised workflow.`);
+      setNote({ kind: 'created', n: recordedIds.length });
     } catch (error) {
       if (recordedIds.length) {
         updateItems(removeCatalogReferenceBasketItems(items, recordedIds));
         setStatus('error');
-        setMessage(`${recordedIds.length} request${recordedIds.length === 1 ? '' : 's'} were created. The remaining selections stayed in the basket and were not submitted twice.`);
+        setNote({ kind: 'partial', n: recordedIds.length });
       } else {
         setStatus('error');
-        setMessage(error instanceof Error ? error.message : 'Unable to create the sourcing requests.');
+        setNote(error instanceof Error ? { kind: 'raw', raw: error.message } : { kind: 'createFail' });
       }
     }
   }
 
   return <section className="requirement-basket" aria-labelledby="requirement-basket-title">
-    <header className="workspace-page-header"><div className="workspace-page-header-copy"><div className="eyebrow">Hotel buying list</div><h1 id="requirement-basket-title">Confirm the requirement list.</h1><p className="workspace-page-lead muted">This list records what the hotel needs. It does not place a paid order and it does not draw a credit line. A purchase order exists after an approved response. An external funder may later finance the invoice; HotelsVendors does not lend.</p><BuyingPath /></div></header>
-    {status === 'loading' ? <p role="status">Loading selected references…</p> : null}
-    {status === 'error' && !resolvedItems.length ? <section className="workspace-status" role="alert"><p>{message}</p><Link className="btn btn-dark" href="/marketplace">Return to catalogue</Link></section> : null}
+    <header className="workspace-page-header"><div className="workspace-page-header-copy"><div className="eyebrow">{tx('Hotel buying list')}</div><h1 id="requirement-basket-title">{tx('Confirm the requirement list.')}</h1><p className="workspace-page-lead muted">{tx('This list records what the hotel needs. It does not place a paid order and it does not draw a credit line. A purchase order exists after an approved response. An external funder may later finance the invoice; HotelsVendors does not lend.')}</p><BuyingPath /></div></header>
+    {status === 'loading' ? <p role="status">{tx('Loading selected references…')}</p> : null}
+    {status === 'error' && !resolvedItems.length ? <section className="workspace-status" role="alert"><p>{message}</p><Link className="btn btn-dark" href="/marketplace">{tx('Return to catalogue')}</Link></section> : null}
     {status !== 'loading' && resolvedItems.length ? <form className="card workspace-form" onSubmit={(event) => void createRfqs(event)} style={{ padding: 24 }}>
-      <div style={{ gridColumn: '1 / -1' }}><div className="eyebrow">Selected references</div><h2>{resolvedItems.length} item{resolvedItems.length === 1 ? '' : 's'} ready for sourcing</h2><p className="muted">Each item becomes its own sealed RFQ so specifications, matching and approval stay traceable.</p></div>
+      <div style={{ gridColumn: '1 / -1' }}><div className="eyebrow">{tx('Selected references')}</div><h2>{t(resolvedItems.length === 1 ? 'basket.itemsReadyOne' : 'basket.itemsReadyMany', { n: resolvedItems.length })}</h2><p className="muted">{tx('Each item becomes its own sealed RFQ so specifications, matching and approval stay traceable.')}</p></div>
       <div className="workspace-request-list-items" style={{ gridColumn: '1 / -1' }}>
-        {resolvedItems.map((item) => <div className="workspace-request-list-item" key={item.catalogReferenceId}><div><strong>{item.reference.name}</strong><small>{operatingCategory(item.reference.category, item.reference.name).group}{item.reference.subcategory ? ` · ${item.reference.subcategory}` : ''} · {item.reference.purchaseUnit ?? item.reference.unitOfMeasure ?? 'Unit to be confirmed'}</small></div><div className="workspace-quantity-control" aria-label={`Quantity for ${item.reference.name}`}><button type="button" onClick={() => updateItems(setCatalogReferenceBasketQuantity(items, item.catalogReferenceId, item.quantity - 1))} aria-label={`Decrease ${item.reference.name} quantity`}>−</button><span>{item.quantity}</span><button type="button" onClick={() => updateItems(setCatalogReferenceBasketQuantity(items, item.catalogReferenceId, item.quantity + 1))} aria-label={`Increase ${item.reference.name} quantity`}>+</button></div><button type="button" className="btn btn-ghost" onClick={() => updateItems(setCatalogReferenceBasketQuantity(items, item.catalogReferenceId, 0))}>Remove</button></div>)}
+        {resolvedItems.map((item) => <div className="workspace-request-list-item" key={item.catalogReferenceId}><div><strong>{item.reference.name}</strong><small>{operatingCategory(item.reference.category, item.reference.name).group}{item.reference.subcategory ? ` · ${item.reference.subcategory}` : ''} · {item.reference.purchaseUnit ?? item.reference.unitOfMeasure ?? tx('Unit to be confirmed')}</small></div><div className="workspace-quantity-control" aria-label={t('basket.quantityFor', { name: item.reference.name })}><button type="button" onClick={() => updateItems(setCatalogReferenceBasketQuantity(items, item.catalogReferenceId, item.quantity - 1))} aria-label={t('basket.decrease', { name: item.reference.name })}>−</button><span>{item.quantity}</span><button type="button" onClick={() => updateItems(setCatalogReferenceBasketQuantity(items, item.catalogReferenceId, item.quantity + 1))} aria-label={t('basket.increase', { name: item.reference.name })}>+</button></div><button type="button" className="btn btn-ghost" onClick={() => updateItems(setCatalogReferenceBasketQuantity(items, item.catalogReferenceId, 0))}>{tx('Remove')}</button></div>)}
       </div>
-      <label>Response window<select value={responseWindowHours} onChange={(event) => setResponseWindowHours(Number(event.target.value))}><option value={4}>Same day — 4 hours</option><option value={24}>Planned — 1 business day</option><option value={72}>Technical / complex — 3 days</option></select></label>
-      <label>Delivery location <span className="muted">(optional)</span><input maxLength={240} value={deliveryLocation} onChange={(event) => setDeliveryLocation(event.target.value)} /></label>
-      <label style={{ gridColumn: '1 / -1' }}>Requirement notes <span className="muted">(optional)</span><input maxLength={2000} value={notes} onChange={(event) => setNotes(event.target.value)} /></label>
-      <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 12, flexWrap: 'wrap' }}><button className="btn btn-blue" disabled={status === 'submitting' || status === 'complete'}>{status === 'submitting' ? 'Creating requests…' : status === 'complete' ? 'Requests created' : `Create ${resolvedItems.length} sealed sourcing request${resolvedItems.length === 1 ? '' : 's'}`}</button><Link className="btn btn-ghost" href="/marketplace">Add more references</Link></div>
-      {message ? <p className="workspace-status" role={status === 'error' ? 'alert' : 'status'} style={{ gridColumn: '1 / -1', margin: 0 }}>{message}{status === 'complete' ? <> <Link href="/workspace/marketplace">Open sourcing workspace</Link></> : null}</p> : null}
+      <label>{tx('Response window')}<select value={responseWindowHours} onChange={(event) => setResponseWindowHours(Number(event.target.value))}><option value={4}>{tx('Same day — 4 hours')}</option><option value={24}>{tx('Planned — 1 business day')}</option><option value={72}>{tx('Technical / complex — 3 days')}</option></select></label>
+      <label>{tx('Delivery location')} <span className="muted">({tx('optional')})</span><input maxLength={240} value={deliveryLocation} onChange={(event) => setDeliveryLocation(event.target.value)} /></label>
+      <label style={{ gridColumn: '1 / -1' }}>{tx('Requirement notes')} <span className="muted">({tx('optional')})</span><input maxLength={2000} value={notes} onChange={(event) => setNotes(event.target.value)} /></label>
+      <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 12, flexWrap: 'wrap' }}><button className="btn btn-blue" disabled={status === 'submitting' || status === 'complete'}>{status === 'submitting' ? tx('Creating requests…') : status === 'complete' ? tx('Requests created') : t(resolvedItems.length === 1 ? 'basket.createOne' : 'basket.createMany', { n: resolvedItems.length })}</button><Link className="btn btn-ghost" href="/marketplace">{tx('Add more references')}</Link></div>
+      {message ? <p className="workspace-status" role={status === 'error' ? 'alert' : 'status'} style={{ gridColumn: '1 / -1', margin: 0 }}>{message}{status === 'complete' ? <> <Link href="/workspace/marketplace">{tx('Open sourcing workspace')}</Link></> : null}</p> : null}
     </form> : null}
-    {status === 'ready' && !resolvedItems.length ? <section className="workspace-status"><h2>Your requirement basket is empty.</h2><p>{message || 'Choose reviewed catalogue references first. Unlisted needs can be recorded in the sourcing workspace.'}</p><Link className="btn btn-dark" href="/marketplace">Browse catalogue</Link></section> : null}
+    {status === 'ready' && !resolvedItems.length ? <section className="workspace-status"><h2>{tx('Your requirement basket is empty.')}</h2><p>{message || tx('Choose reviewed catalogue references first. Unlisted needs can be recorded in the sourcing workspace.')}</p><Link className="btn btn-dark" href="/marketplace">{tx('Browse catalogue')}</Link></section> : null}
   </section>;
 }
