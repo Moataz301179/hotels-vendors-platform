@@ -436,6 +436,13 @@ jobs:
               sleep 1
             done
             test -n "${health:-}"
+            if ! node - "$health" <<'VERIFY_PREFLIGHT_MEDIA_GATE'
+            const health = JSON.parse(process.argv[2]);
+            if (health.scrapedMedia !== false) throw new Error("Candidate application does not report the scraped supplier media gate as off");
+          VERIFY_PREFLIGHT_MEDIA_GATE
+            then
+              exit 1
+            fi
             preflight_headers="$(curl -fsSI --max-time 10 http://127.0.0.1:3010/ 2>/dev/null)"
             if ! node - "$preflight_headers" <<'VERIFY_PREFLIGHT_CSP'
             const headers = process.argv[2]
@@ -509,6 +516,7 @@ jobs:
           if (health.authorization !== "configured") throw new Error("Production authorization is not configured");
           if (health.sourceCommit !== expectedSha) throw new Error("Running source commit does not match this release");
           if (health.releaseId !== `github-${expectedSha}`) throw new Error("Running release identity does not match this release");
+          if (health.scrapedMedia !== false) throw new Error("Running release does not report the scraped supplier media gate as off");
           VERIFY_HEALTH
           then
             rollback
