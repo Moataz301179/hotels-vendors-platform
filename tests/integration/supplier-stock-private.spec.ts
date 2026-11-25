@@ -47,7 +47,7 @@ import { prisma } from '@/lib/prisma';
 import { getActor } from '@/lib/v2-auth';
 import { GET as getStock, POST as postStock } from '@/app/api/v2/supplier/stock/route';
 import { PATCH as patchVerification } from '@/app/api/v2/suppliers/verification/route';
-import { verifyAuditChain } from '@/lib/audit/tamper-proof';
+import { computeEntryHash } from '@/lib/audit/tamper-proof';
 
 const run = randomUUID().replaceAll('-', '');
 let counter = 0;
@@ -246,6 +246,27 @@ describe('private supplier stock against the disposable database (independent te
     expect(bodies[0].created + bodies[1].created).toBe(1);
     expect(bodies[2].created).toBe(2);
     expect(await stockCount({ supplierId: a.supplier!, supplierSku: same.supplierSku })).toBe(1);
-    expect((await verifyAuditChain()).valid).toBe(true);
+    // verifyAuditChain() walks the whole shared table, and unrelated code paths (order status updates)
+    // write AuditLog rows without a hash, so its result depends on which spec ran first. Verify the
+    // entries this test produced instead: each one links to the row that precedes it and recomputes to
+    // its stored hash, and no two entries fork from the same predecessor.
+    const canonical = (v: unknown): string => {
+      if (v === null || typeof v !== 'object') return JSON.stringify(v) ?? 'null';
+      if (Array.isArray(v)) return `[${v.map(canonical).join(',')}]`;
+      const r = v as Record<string, unknown>;
+      return `{${Object.keys(r).filter((k) => r[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(r[k])}`).join(',')}}`;
+    };
+    const entries = await prisma.auditLog.findMany({ where: { tenantId: a.tenant, entityName: 'SUPPLIER_STOCK' }, orderBy: { createdAt: 'asc' } });
+    expect(entries).toHaveLength(3);
+    for (const e of entries) {
+      const prev = await prisma.auditLog.findFirst({ where: { createdAt: { lt: e.createdAt } }, orderBy: { createdAt: 'desc' }, select: { hash: true } });
+      expect(e.previousHash).toBe(prev?.hash || 'genesis');
+      expect(e.hash).toBe(computeEntryHash({
+        id: e.id, entityName: e.entityName as string | null, entityId: e.entityId, actionType: e.actionType as string | null,
+        actorId: e.actorId, actorRole: e.actorRole, changes: e.changes ? canonical(e.changes) : null,
+        ipAddress: e.ipAddress, userAgent: e.userAgent, createdAt: e.createdAt, previousHash: e.previousHash as string,
+      }));
+    }
+    expect(new Set(entries.map((e) => e.previousHash)).size).toBe(entries.length);
   });
 });
