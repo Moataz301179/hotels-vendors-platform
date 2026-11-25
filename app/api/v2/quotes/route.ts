@@ -31,7 +31,7 @@ export async function GET(){
   ?await prisma.rfqSupplierAccess.findMany({where:{supplierId:user.supplierId,supplierTenantId:user.tenantId,revokedAt:null},select:{rfqId:true}})
   :null;
  const where=grants?{supplierId:user.supplierId!,rfqId:{in:grants.map(grant=>grant.rfqId)},deletedAt:null}:{tenantId:user.tenantId,deletedAt:null};
- const quotes=await prisma.procurementQuote.findMany({where,include:{rfq:{select:{id:true,productId:true,requestedQty:true,status:true,tenantId:true}}},orderBy:{submittedAt:"desc"},take:100});
+ const quotes=await prisma.procurementQuote.findMany({where,include:{rfq:{select:{id:true,productId:true,requestedQty:true,status:true,tenantId:true,responseDeadline:true}}},orderBy:{submittedAt:"desc"},take:100});
  const productIds=[...new Set(quotes.flatMap(quote=>quote.rfq.productId?[quote.rfq.productId]:[]))];
  const supplierIds=[...new Set(quotes.map(quote=>quote.supplierId))];
  const products=productIds.length?await prisma.product.findMany({where:{id:{in:productIds},supplierId:{in:supplierIds},deletedAt:null},select:{id:true,name:true,sku:true,unitOfMeasure:true}}):[];

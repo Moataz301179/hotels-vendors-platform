@@ -108,11 +108,28 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
   };
 }
 
+/**
+ * Buyers count their own RFQs. A supplier's RFQs are the ones granted to it
+ * through RfqSupplierAccess (RfqRequest.supplierId stays null for sealed RFQs),
+ * so counting by RfqRequest.supplierId always returned 0 for suppliers.
+ */
+async function countOpenRfqs(user: { platformRole: string; supplierId: string | null; tenantId: string }, supplierScope: { supplierId: string } | { tenantId: string }) {
+  const status = { in: ["PENDING", "QUOTED"] as ("PENDING" | "QUOTED")[] };
+  if (user.platformRole !== "SUPPLIER") return prisma.rfqRequest.count({ where: { ...supplierScope, deletedAt: null, status } });
+  if (!user.supplierId) return 0;
+  const grants = await prisma.rfqSupplierAccess.findMany({
+    where: { supplierId: user.supplierId, supplierTenantId: user.tenantId, revokedAt: null },
+    select: { rfqId: true },
+  });
+  if (!grants.length) return 0;
+  return prisma.rfqRequest.count({ where: { id: { in: grants.map((g) => g.rfqId) }, deletedAt: null, status } });
+}
+
 export async function GET() {
   const user = await getActor(); if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   const supplierScope = user.platformRole === 'SUPPLIER' ? { supplierId: user.supplierId || '__unassigned__' } : { tenantId: user.tenantId };
   const [orders, rfqs, opportunities, savings, products, suppliers, shipments, fundingRequests, potential] = await Promise.all([
-    prisma.order.count({ where: { ...supplierScope, deletedAt: null } }), prisma.rfqRequest.count({ where: { ...supplierScope, deletedAt: null, status: { in: ["PENDING", "QUOTED"] } } }),
+    prisma.order.count({ where: { ...supplierScope, deletedAt: null } }), countOpenRfqs(user, supplierScope),
     prisma.opportunity.count({ where: { tenantId: user.tenantId, deletedAt: null, status: { notIn: ["CLOSED", "VERIFIED"] } } }), prisma.savingsLedger.aggregate({ where: { tenantId: user.tenantId, deletedAt: null }, _sum: { realizedAmount: true, verifiedAmount: true, potentialSaving: true } }),
     prisma.product.count({ where: { ...supplierScope, deletedAt: null, status: "ACTIVE" } }), prisma.supplier.count({ where: { tenantId: user.tenantId, deletedAt: null, status: "ACTIVE" } }), prisma.shipment.count({ where: { tenantId: user.tenantId, deletedAt: null } }), prisma.factoringRequest.count({ where: { tenantId: user.tenantId, deletedAt: null } }), prisma.opportunity.aggregate({ where: { tenantId: user.tenantId, deletedAt: null, status: { notIn: ["CLOSED", "VERIFIED"] } }, _sum: { potentialImpact: true } })
   ]);

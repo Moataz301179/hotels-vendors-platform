@@ -1,222 +1,326 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, FileSpreadsheet, ImageIcon, Upload, XCircle } from 'lucide-react';
-import { requestJson } from '@/lib/v2-http';
+import { AlertCircle, CheckCircle2, Download, FileSpreadsheet, RefreshCw, Upload } from 'lucide-react';
 import styles from './supplier-stock.module.css';
 
-type StockRow = {
+/**
+ * Supplier stock upload: choose a file, preview it in the browser, then save.
+ * Columns match POST /api/v2/supplier/stock exactly. Nothing is sent until the
+ * supplier presses "Save stock". This page disables a second save of the same
+ * selection; it does not claim the server rejects repeats of a file.
+ */
+
+export const STOCK_TEMPLATE_HEADERS = [
+  'sku', 'supplierSku', 'quantity', 'unitOfMeasure', 'location', 'barcode', 'gtin', 'unspsc', 'remarks',
+] as const;
+export const STOCK_MAX_ROWS = 1000;
+
+export type StockItem = {
   sku: string;
-  barcode: string;
-  size: string | null;
-  batch: string | null;
-  expiry: string | null;
-  qty: number;
-  creditPrice: number;
-  cashPrice: number;
-  bufferBps: number;
-  bufferPct: string;
-  blocked: boolean;
-  blockReason: string | null;
-  matched: boolean;
+  supplierSku: string;
+  quantity: number;
+  unitOfMeasure: string;
+  location: string;
+  barcode?: string;
+  gtin?: string;
+  unspsc?: string;
+  remarks?: string;
 };
 
-type UploadResult = { rows: StockRow[]; errors: string[] };
+type ParsedRow = { line: number; item: StockItem };
+type SaveFailure = { sku: string; error: string };
+type SaveResult = { created: number; failures: SaveFailure[]; total: number };
+
+const ALIASES: Record<string, string> = {
+  sku: 'sku',
+  suppliersku: 'supplierSku', 'supplier sku': 'supplierSku', 'supplier_sku': 'supplierSku',
+  quantity: 'quantity', qty: 'quantity',
+  unitofmeasure: 'unitOfMeasure', uom: 'unitOfMeasure', unit: 'unitOfMeasure', 'unit of measure': 'unitOfMeasure', 'unit_of_measure': 'unitOfMeasure',
+  location: 'location', warehouse: 'location',
+  barcode: 'barcode', gtin: 'gtin', unspsc: 'unspsc', remarks: 'remarks', notes: 'remarks',
+};
+
+function normaliseRow(raw: Record<string, unknown>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    const canonical = ALIASES[key.trim().toLowerCase()];
+    if (canonical && out[canonical] === undefined) out[canonical] = String(value ?? '').trim();
+  }
+  return out;
+}
+
+/** Pure validation, exported for tests. `rows` are sheet rows keyed by header. */
+export function validateStockRows(rows: Record<string, unknown>[]): { valid: ParsedRow[]; errors: string[]; tooMany: boolean } {
+  const valid: ParsedRow[] = [];
+  const errors: string[] = [];
+  const nonEmpty = rows.map((r, i) => ({ r: normaliseRow(r), line: i + 2 })).filter(({ r }) => Object.values(r).some((v) => v !== ''));
+  if (nonEmpty.length > STOCK_MAX_ROWS) return { valid, errors: [`The file has ${nonEmpty.length} rows. The limit is ${STOCK_MAX_ROWS} per upload. Split it and upload in parts.`], tooMany: true };
+  for (const { r, line } of nonEmpty) {
+    const missing = (['sku', 'supplierSku', 'unitOfMeasure', 'location'] as const).filter((k) => !r[k]);
+    if (missing.length) { errors.push(`Row ${line}: missing ${missing.join(', ')}`); continue; }
+    if (r.sku.length > 100 || r.supplierSku.length > 100) { errors.push(`Row ${line}: sku or supplierSku is longer than 100 characters`); continue; }
+    if (r.unitOfMeasure.length > 50 || r.location.length > 100) { errors.push(`Row ${line}: unitOfMeasure (max 50) or location (max 100) is too long`); continue; }
+    const quantity = Number(r.quantity);
+    if (r.quantity === '' || !Number.isInteger(quantity) || quantity < 0) { errors.push(`Row ${line}: quantity must be a whole number, 0 or more`); continue; }
+    if ((r.barcode ?? '').length > 50) { errors.push(`Row ${line}: barcode is longer than 50 characters`); continue; }
+    if ((r.gtin ?? '').length > 14) { errors.push(`Row ${line}: gtin is longer than 14 characters`); continue; }
+    if ((r.unspsc ?? '').length > 8) { errors.push(`Row ${line}: unspsc is longer than 8 characters`); continue; }
+    if ((r.remarks ?? '').length > 500) { errors.push(`Row ${line}: remarks are longer than 500 characters`); continue; }
+    const item: StockItem = { sku: r.sku, supplierSku: r.supplierSku, quantity, unitOfMeasure: r.unitOfMeasure, location: r.location };
+    if (r.barcode) item.barcode = r.barcode;
+    if (r.gtin) item.gtin = r.gtin;
+    if (r.unspsc) item.unspsc = r.unspsc;
+    if (r.remarks) item.remarks = r.remarks;
+    valid.push({ line, item });
+  }
+  if (valid.length === 0 && errors.length === 0) errors.push('No stock rows found. Check the first sheet has the template headers in row 1.');
+  return { valid, errors, tooMany: false };
+}
+
+function downloadTemplate() {
+  const csv = `${STOCK_TEMPLATE_HEADERS.join(',')}\r\n`;
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hotelsvendors-stock-template.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+export type SavedStockItem = {
+  stockId: string; sku: string; supplierSku: string; quantity: number;
+  unitOfMeasure: string; location: string | null; status: string; capturedAt: string;
+};
+type SavedStockState =
+  | { phase: 'loading' }
+  | { phase: 'error'; message: string }
+  | { phase: 'ready'; items: SavedStockItem[]; priv: boolean };
 
 export function SupplierStockClient() {
-  const [file, setFile] = useState<File | null>(null);
-  const [photoFiles, setPhotoFiles] = useState<File[]>([]);
-  const [results, setResults] = useState<StockRow[]>([]);
-  const [errors, setErrors] = useState<string[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [preview, setPreview] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const photoInputRef = useRef<HTMLInputElement>(null);
+  const [savedStock, setSavedStock] = useState<SavedStockState>({ phase: 'loading' });
+  const loadSeq = useRef(0);
+  /** Reads GET /api/v2/supplier/stock ({ inventory }). A failed read is never shown as empty stock. */
+  const loadSavedStock = useCallback(async () => {
+    const seq = ++loadSeq.current;
+    setSavedStock({ phase: 'loading' });
+    try {
+      const res = await fetch('/api/v2/supplier/stock', { cache: 'no-store' });
+      const data = await res.json().catch(() => null);
+      if (seq !== loadSeq.current) return;
+      if (!res.ok || !data || !Array.isArray(data.inventory)) {
+        setSavedStock({ phase: 'error', message: res.ok
+          ? 'The saved stock list came back in an unexpected form. Try Refresh.'
+          : data?.error === 'SUPPLIER_ROLE_REQUIRED' ? 'Only a supplier account can view saved stock.'
+          : data?.error === 'UNAUTHENTICATED' ? 'Your session has ended. Sign in again to see saved stock.'
+          : `Could not load saved stock (${data?.error ?? res.status}). This does not mean the list is empty.` });
+        return;
+      }
+      setSavedStock({ phase: 'ready', items: data.inventory as SavedStockItem[], priv: data.visibility === 'PRIVATE' });
+    } catch {
+      if (seq !== loadSeq.current) return;
+      setSavedStock({ phase: 'error', message: 'Could not reach the server to load saved stock. This does not mean the list is empty.' });
+    }
+  }, []);
+  useEffect(() => { void loadSavedStock(); }, [loadSavedStock]);
 
-  useEffect(() => {
-    if (preview) URL.revokeObjectURL(preview);
-    return () => { if (preview) URL.revokeObjectURL(preview); };
-  }, [preview]);
+  const [file, setFile] = useState<File | null>(null);
+  const [rows, setRows] = useState<ParsedRow[]>([]);
+  const [errors, setErrors] = useState<string[]>([]);
+  const [checking, setChecking] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState<SaveResult | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const reset = () => { setRows([]); setErrors([]); setSaved(null); setSaveError(null); };
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0] ?? null;
-    setFile(f);
-    setResults([]);
-    setErrors([]);
+    setFile(e.target.files?.[0] ?? null);
+    reset();
   };
 
-  const handlePhotos = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
-    setPhotoFiles(files);
-    if (files.length > 0) {
-      if (preview) URL.revokeObjectURL(preview);
-      setPreview(URL.createObjectURL(files[0]));
-    }
-  };
-
-  const parseExcel = useCallback(async (f: File): Promise<UploadResult> => {
-    const XLSX = await import('xlsx' as any);
-    const data = await f.arrayBuffer();
-    const wb = XLSX.read(data, { type: 'array' });
-    const ws = wb.Sheets[wb.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
-    const stockRows: StockRow[] = [];
-    const errs: string[] = [];
-
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i];
-      const sku = String(r.sku ?? r.SKU ?? '').trim();
-      const barcode = String(r.barcode ?? r.Barcode ?? '').trim();
-      const size = String(r.size ?? r.Size ?? '').trim() || null;
-      const batch = String(r.batch ?? r.Batch ?? '').trim() || null;
-      const expiry = String(r.expiry ?? r.Expiry ?? '').trim() || null;
-      const qty = Number(r.qty ?? r.Qty ?? r.quantity ?? 0);
-      const creditPrice = Number(r.creditPrice ?? r.CreditPrice ?? r['Credit Price'] ?? 0);
-      const cashPrice = Number(r.cashPrice ?? r.CashPrice ?? r['Cash Price'] ?? 0);
-
-      if (!sku || !barcode) { errs.push(`Row ${i + 2}: missing SKU or Barcode`); continue; }
-      if (!Number.isFinite(qty) || qty <= 0) { errs.push(`Row ${i + 2}: invalid qty`); continue; }
-      if (!Number.isFinite(creditPrice) || creditPrice <= 0) { errs.push(`Row ${i + 2}: invalid creditPrice`); continue; }
-      if (!Number.isFinite(cashPrice) || cashPrice < 0) { errs.push(`Row ${i + 2}: invalid cashPrice`); continue; }
-
-      const bufferBps = creditPrice > 0 ? Math.round(((creditPrice - cashPrice) / creditPrice) * 10000) : 0;
-      const bufferPct = `${(bufferBps / 100).toFixed(1)}%`;
-      const blocked = bufferBps < 800;
-      const blockReason = blocked ? `Buffer ${bufferBps} bps < 800 bps minimum` : null;
-
-      stockRows.push({ sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice, bufferBps, bufferPct, blocked, blockReason, matched: false });
-    }
-    return { rows: stockRows, errors: errs };
-  }, []);
-
-  const handleUpload = async () => {
-    if (!file) { setErrors(['No file selected']); return; }
-    setLoading(true);
-    setErrors([]);
+  const handlePreview = async () => {
+    if (!file) { setErrors(['Choose a file first.']); return; }
+    setChecking(true);
+    reset();
     try {
-      const res = await parseExcel(file);
-      setResults(res.rows);
-      setErrors(res.errors);
+      const XLSX = await import('xlsx' as any);
+      const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const raw = XLSX.utils.sheet_to_json(ws, { defval: '', raw: false }) as Record<string, unknown>[];
+      const { valid, errors: errs } = validateStockRows(raw);
+      setRows(valid);
+      setErrors(errs);
     } catch (e) {
-      setErrors([e instanceof Error ? e.message : 'Excel parse failed']);
+      setErrors([e instanceof Error ? `Could not read the file: ${e.message}` : 'Could not read the file.']);
     } finally {
-      setLoading(false);
+      setChecking(false);
     }
   };
 
-  const handlePhotoMapping = async () => {
-    if (photoFiles.length === 0) { setErrors(['No photo selected']); return; }
-    setLoading(true);
-    setErrors([]);
+  const handleSave = async () => {
+    if (rows.length === 0 || saving || saved) return;
+    setSaving(true);
+    setSaveError(null);
     try {
-      const form = new FormData();
-      photoFiles.forEach(f => form.append('photos', f));
-      const res = await fetch('/api/v2/supplier/stock/photo-map', { method: 'POST', body: form });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Photo mapping failed');
-      setResults(data.rows ?? []);
-      setErrors(data.errors ?? []);
-    } catch (e) {
-      setErrors([e instanceof Error ? e.message : 'Photo mapping failed']);
+      const isCsv = file?.name.toLowerCase().endsWith('.csv');
+      const res = await fetch('/api/v2/supplier/stock', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: rows.map((r) => r.item), source: isCsv ? 'CSV' : 'EXCEL' }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const reason = data?.error === 'SUPPLIER_ROLE_REQUIRED'
+          ? 'Only a supplier account can save stock. Sign in with the supplier account, then check your saved stock before uploading again.'
+          : data?.error === 'UNAUTHENTICATED'
+            ? 'Your session has ended. Sign in again, then check your saved stock before uploading the file again.'
+            : `The upload did not complete (${data?.error ?? res.status}). Some rows may have been saved. Check your saved stock before uploading again.`;
+        setSaveError(reason);
+        void loadSavedStock();
+        return;
+      }
+      setSaved({
+        created: Number(data.created ?? 0),
+        failures: Array.isArray(data.errors) ? data.errors : [],
+        total: rows.length,
+      });
+      void loadSavedStock();
+    } catch {
+      setSaveError('The connection failed. We cannot tell whether any stock was saved. Check your saved stock below before uploading again.');
+      void loadSavedStock();
     } finally {
-      setLoading(false);
+      setSaving(false);
     }
   };
 
-  const blockedCount = results.filter(r => r.blocked).length;
+  const failedCount = saved ? saved.failures.length : 0;
 
   return <div className={styles.surface}>
     <header className={styles.hero}>
       <div>
         <span className="eyebrow">Supplier Stock Upload</span>
-        <h2>Upload Excel or photos. Buffer {'<'} 8% = BLOCKED row.</h2>
-        <p>Excel: sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice. Photos: invoice / price list → human confirm before catalog. Buffer = (credit - cash) / credit.</p>
+        <h1 className="sr-only">Supplier stock upload</h1>
+        <h2>Upload your stock file. Check it. Then save.</h2>
+        <p>Use the template (CSV or Excel). Nothing is saved until you press Save stock. If an upload shows an error, check your saved stock before trying again.</p>
       </div>
       <div className={styles.metrics} aria-label="Stock upload summary">
-        <div className={styles.metric}><span>Rows</span><strong>{results.length}</strong></div>
-        <div className={styles.metric}><span>Blocked</span><strong>{blockedCount}</strong></div>
-        <div className={styles.metric}><span>Photos</span><strong>{photoFiles.length}</strong></div>
+        <div className={styles.metric}><span>Rows ready</span><strong>{rows.length}</strong></div>
+        <div className={styles.metric}><span>Rows to fix</span><strong>{errors.length}</strong></div>
+        <div className={styles.metric}><span>Saved</span><strong>{saved ? saved.created : 0}</strong></div>
       </div>
     </header>
-
-    {errors.length > 0 && <div className={`${styles.notice} ${styles.noticeError}`} role="alert"><ul>{errors.map((e, i) => <li key={i}>{e}</li>)}</ul></div>}
 
     <section className={styles.section} aria-labelledby="excel-upload-title">
       <div className={styles.sectionHead}>
         <div>
-          <span className="eyebrow">Excel upload</span>
-          <h2 id="excel-upload-title">Upload stock via Excel</h2>
-          <p>Headers: sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice. Buffer {'<'} 8% → BLOCKED row.</p>
+          <span className="eyebrow">Step 1 and 2</span>
+          <h2 id="excel-upload-title">Choose your file and check it</h2>
+          <p>Required columns: sku, supplierSku, quantity (whole number), unitOfMeasure, location. Optional: barcode, gtin, unspsc, remarks. Up to {STOCK_MAX_ROWS} rows per file. Row 1 holds the headers.</p>
         </div>
         <FileSpreadsheet size={24} aria-hidden="true" />
       </div>
       <div className={styles.uploadArea}>
-        <input type="file" ref={fileInputRef} accept=".xlsx,.xls" onChange={handleFile} hidden id="stock-file" />
+        <button type="button" className={styles.btnUpload} onClick={downloadTemplate}>
+          <Download size={20} aria-hidden="true" /> Download template (CSV)
+        </button>
+        <input type="file" ref={inputRef} accept=".xlsx,.xls,.csv" onChange={handleFile} hidden id="stock-file" />
         <label htmlFor="stock-file" className={styles.btnUpload}>
-          <Upload size={20} aria-hidden="true" /> Choose Excel file
+          <Upload size={20} aria-hidden="true" /> {file ? 'Choose another file' : 'Choose file'}
         </label>
-        <button className="btn btn-blue" onClick={handleUpload} disabled={loading || !file}>
-          {loading ? 'Validating…' : 'Validate & preview'}
+        <button type="button" className="btn btn-blue" onClick={handlePreview} disabled={checking || !file}>
+          {checking ? 'Checking…' : 'Check file'}
         </button>
       </div>
+      {file && <p className={styles.empty}>Selected: {file.name}</p>}
     </section>
 
-    <section className={styles.section} aria-labelledby="photo-mapping-title">
-      <div className={styles.sectionHead}>
-        <div>
-          <span className="eyebrow">Photo / WhatsApp mapping</span>
-          <h2 id="photo-mapping-title">Upload invoice / price list photos</h2>
-          <p>Supplier sends photo. Map to SKU + barcode + expiry. Human CONFIRM before catalog. Never auto-accept AI mapping.</p>
-        </div>
-        <ImageIcon size={24} aria-hidden="true" />
-      </div>
-      <div className={styles.uploadArea}>
-        <input type="file" ref={photoInputRef} accept="image/*" multiple onChange={handlePhotos} hidden id="stock-photos" />
-        <label htmlFor="stock-photos" className={styles.btnUpload}>
-          <ImageIcon size={20} aria-hidden="true" /> Choose photos
-        </label>
-        <button className="btn btn-blue" onClick={handlePhotoMapping} disabled={loading || photoFiles.length === 0}>
-          {loading ? 'Mapping…' : 'Map with human confirm'}
-        </button>
-      </div>
-      {preview && <img src={preview} alt="Photo preview" className={styles.preview} />}
-    </section>
+    {errors.length > 0 && <div className={`${styles.notice} ${styles.noticeError}`} role="alert">
+      <strong><AlertCircle size={16} aria-hidden="true" /> {errors.length} {errors.length === 1 ? 'problem' : 'problems'} found. These rows will not be saved.</strong>
+      <ul>{errors.slice(0, 50).map((e, i) => <li key={i}>{e}</li>)}</ul>
+      {errors.length > 50 && <p>…and {errors.length - 50} more.</p>}
+    </div>}
 
     <section className={styles.section} aria-labelledby="results-title">
       <div className={styles.sectionHead}>
         <div>
-          <span className="eyebrow">Validated rows</span>
-          <h2 id="results-title">Buffer check results</h2>
-          <p>GREEN = buffer ≥ 8%. RED = BLOCKED (buffer {'<'} 8%).</p>
+          <span className="eyebrow">Step 3</span>
+          <h2 id="results-title">Review and save</h2>
+          <p>{rows.length > 0 ? `${rows.length} rows are ready to save.` : 'Rows that pass the check appear here.'}</p>
         </div>
         <CheckCircle2 size={24} aria-hidden="true" />
       </div>
-      {results.length === 0 ? <p className={styles.empty}>No rows. Upload Excel or photos to validate.</p> : (
+      {rows.length === 0 ? <p className={styles.empty}>No rows yet. Choose a file and press Check file.</p> : (
         <div className={styles.table}>
           <table className="table">
             <thead>
-              <tr>
-                <th>SKU</th><th>Barcode</th><th>Size</th><th>Batch</th><th>Expiry</th>
-                <th>Qty</th><th>Credit</th><th>Cash</th><th>Buffer</th><th>Status</th>
-              </tr>
+              <tr><th>SKU</th><th>Supplier SKU</th><th>Quantity</th><th>Unit</th><th>Location</th><th>Barcode</th></tr>
             </thead>
             <tbody>
-              {results.map((r, i) => (
-                <tr key={r.sku + i} className={r.blocked ? styles.rowBlocked : ''}>
-                  <td>{r.sku}</td><td className={styles.uuid}>{r.barcode}</td>
-                  <td>{r.size ?? '—'}</td><td>{r.batch ?? '—'}</td><td>{r.expiry ?? '—'}</td>
-                  <td className={styles.numeric}>{r.qty}</td>
-                  <td className={styles.numeric}>{r.creditPrice.toLocaleString('en-EG')} EGP</td>
-                  <td className={styles.numeric}>{r.cashPrice.toLocaleString('en-EG')} EGP</td>
-                  <td className={styles.numeric}>{r.bufferPct}</td>
-                  <td><span className={`chip ${r.blocked ? styles.chipBlocked : styles.chipOk}`}>{r.blocked ? 'BLOCKED' : 'OK'}</span>
-                    {r.blocked && <span className={styles.blockReason}>{r.blockReason}</span>}</td>
+              {rows.slice(0, 200).map(({ item, line }) => (
+                <tr key={line}>
+                  <td>{item.sku}</td><td>{item.supplierSku}</td>
+                  <td className={styles.numeric}>{item.quantity}</td>
+                  <td>{item.unitOfMeasure}</td><td>{item.location}</td>
+                  <td className={styles.uuid}>{item.barcode ?? '—'}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          {rows.length > 200 && <p className={styles.empty}>Showing the first 200 of {rows.length} rows. All {rows.length} will be saved.</p>}
         </div>
       )}
+      <div className={styles.uploadArea}>
+        <button type="button" className="btn btn-blue" onClick={handleSave} disabled={rows.length === 0 || saving || !!saved}>
+          {saving ? 'Saving…' : saved ? 'Saved' : `Save stock (${rows.length})`}
+        </button>
+      </div>
+      {saveError && <div className={`${styles.notice} ${styles.noticeError}`} role="alert">{saveError}</div>}
+      {saved && <div className={`${styles.notice} ${failedCount > 0 ? styles.noticeError : styles.noticeOk}`} role="status">
+        <strong>{saved.created} of {saved.total} rows saved.</strong>
+        {failedCount > 0 && <>
+          <p>{failedCount} {failedCount === 1 ? 'row was' : 'rows were'} not saved:</p>
+          <ul>{saved.failures.slice(0, 50).map((f, i) => <li key={i}>{f.sku}: {f.error}</li>)}</ul>
+        </>}
+        <p>Before uploading this file again, check your saved stock. Rows that were saved may be rejected as duplicates or recorded again.</p>
+      </div>}
+    </section>
+
+    <section className={styles.section} aria-labelledby="saved-title">
+      <div className={styles.sectionHead}>
+        <div>
+          <span className="eyebrow">Saved stock</span>
+          <h2 id="saved-title">What is saved on your account</h2>
+          <p>{savedStock.phase === 'ready' ? `${savedStock.items.length} saved ${savedStock.items.length === 1 ? 'row' : 'rows'}.` : 'Read from the server, not from this page.'}</p>
+        </div>
+        <button type="button" className={styles.btnUpload} onClick={() => void loadSavedStock()} disabled={savedStock.phase === 'loading'}>
+          <RefreshCw size={16} aria-hidden="true" /> {savedStock.phase === 'loading' ? 'Loading…' : 'Refresh'}
+        </button>
+      </div>
+      {savedStock.phase === 'loading' && <p className={styles.empty} role="status">Loading saved stock…</p>}
+      {savedStock.phase === 'error' && <div className={`${styles.notice} ${styles.noticeError}`} role="alert">{savedStock.message}</div>}
+      {savedStock.phase === 'ready' && savedStock.priv && <p className={`${styles.notice} ${styles.noticeInfo}`} role="note">Private to your account. Saving stock here does not publish it to buyers or to the catalogue.</p>}
+      {savedStock.phase === 'ready' && (savedStock.items.length === 0
+        ? <p className={styles.empty}>No saved stock found on this account.</p>
+        : <div className={styles.table}>
+            <table className="table">
+              <thead><tr><th>SKU</th><th>Supplier SKU</th><th>Quantity</th><th>Unit</th><th>Location</th><th>Saved</th></tr></thead>
+              <tbody>
+                {savedStock.items.slice(0, 100).map((it) => (
+                  <tr key={it.stockId}>
+                    <td>{it.sku}</td><td>{it.supplierSku}</td>
+                    <td className={styles.numeric}>{it.quantity}</td>
+                    <td>{it.unitOfMeasure}</td><td>{it.location ?? '—'}</td>
+                    <td>{String(it.capturedAt).slice(0, 10)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {savedStock.items.length > 100 && <p className={styles.empty}>Showing the newest 100 of {savedStock.items.length} saved rows.</p>}
+          </div>)}
     </section>
 
     <p className={styles.disclaimer}>

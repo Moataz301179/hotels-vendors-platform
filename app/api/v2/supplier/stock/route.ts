@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getActor } from "@/lib/v2-auth";
+import { getSupplierStockActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 
 const stockUploadItemSchema = z.object({
@@ -24,7 +24,7 @@ const stockUploadSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const actor = await getActor();
+  const actor = await getSupplierStockActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   if (actor.platformRole !== "SUPPLIER") return NextResponse.json({ error: "SUPPLIER_ROLE_REQUIRED" }, { status: 403 });
   if (!actor.tenantId) return NextResponse.json({ error: "TENANT_ID_REQUIRED" }, { status: 403 });
@@ -38,8 +38,9 @@ export async function POST(request: Request) {
   }
   const data = parsed.data;
 
-  const supplier = await prisma.supplier.findUnique({ where: { id: actor.id }, select: { id: true, tenantId: true, name: true } });
-  if (!supplier) return NextResponse.json({ error: "SUPPLIER_NOT_FOUND_OR_ACCESS_DENIED" }, { status: 404 });
+  if (!actor.supplierId) return NextResponse.json({ error: "SUPPLIER_PROFILE_REQUIRED" }, { status: 403 });
+  const supplier = await prisma.supplier.findUnique({ where: { id: actor.supplierId }, select: { id: true, tenantId: true, name: true, deletedAt: true } });
+  if (!supplier || supplier.deletedAt) return NextResponse.json({ error: "SUPPLIER_NOT_FOUND_OR_ACCESS_DENIED" }, { status: 404 });
   if (supplier.tenantId !== actor.tenantId) return NextResponse.json({ error: "SUPPLIER_TENANT_MISMATCH" }, { status: 403 });
 
   const results = [];
@@ -47,44 +48,40 @@ export async function POST(request: Request) {
 
   for (const item of data.items) {
     try {
-      const stock = await prisma.supplierStock.create({
-        data: {
-          tenantId: actor.tenantId,
-          supplierId: supplier.id,
-          productId: null,
-          sku: item.sku,
-          barcode: item.barcode ?? null,
-          gtin: item.gtin ?? null,
-          supplierSku: item.supplierSku,
-          unspsc: item.unspsc ?? null,
-          quantity: item.quantity,
-          unitOfMeasure: item.unitOfMeasure,
-          location: item.location,
-          remarks: item.remarks ?? null,
-          source: data.source,
-          status: "VERIFIED",
-          capturedAt: item.capturedAt ? new Date(item.capturedAt) : new Date(),
-        },
+      const stock = await prisma.$transaction(async (tx) => {
+        const created = await tx.supplierStock.create({
+          data: {
+            tenantId: actor.tenantId!,
+            supplierId: supplier.id,
+            productId: null,
+            sku: item.sku,
+            barcode: item.barcode ?? null,
+            gtin: item.gtin ?? null,
+            supplierSku: item.supplierSku,
+            unspsc: item.unspsc ?? null,
+            quantity: item.quantity,
+            unitOfMeasure: item.unitOfMeasure,
+            location: item.location,
+            remarks: item.remarks ?? null,
+            source: data.source,
+            status: "SUBMITTED",
+            capturedAt: item.capturedAt ? new Date(item.capturedAt) : new Date(),
+          },
+        });
+        await appendAuditEntry({
+          entityName: "SUPPLIER_STOCK",
+          entityId: created.id,
+          actionType: "CREATED",
+          tenantId: actor.tenantId!,
+          actorId: actor.id,
+          actorRole: actor.platformRole,
+          changes: { event: "SUPPLIER_STOCK_UPLOADED", sku: item.sku, quantity: item.quantity, location: item.location, source: data.source, notes: data.notes },
+        }, tx);
+        return created;
       });
-      results.push({
-        sku: item.sku,
-        supplierSku: item.supplierSku,
-        quantity: item.quantity,
-        location: item.location,
-        stockId: stock.id,
-      });
-
-      await appendAuditEntry({
-        entityName: "SUPPLIER_STOCK",
-        entityId: stock.id,
-        actionType: "CREATED",
-        tenantId: actor.tenantId,
-        actorId: actor.id,
-        actorRole: actor.platformRole,
-        changes: { event: "SUPPLIER_STOCK_UPLOADED", sku: item.sku, quantity: item.quantity, location: item.location, source: data.source, notes: data.notes },
-      });
+      results.push({ sku: item.sku, supplierSku: item.supplierSku, quantity: item.quantity, location: item.location, stockId: stock.id });
     } catch (err) {
-      errors.push({ sku: item.sku, error: err instanceof Error ? err.message : "UNKNOWN" });
+      errors.push({ sku: item.sku, supplierSku: item.supplierSku, error: (err as { code?: string })?.code === "P2002" ? "DUPLICATE_SUPPLIER_SKU" : "ROW_REJECTED" });
     }
   }
 
@@ -96,19 +93,19 @@ export async function POST(request: Request) {
     source: data.source,
     notes: data.notes,
     items: results,
-    message: `Stock uploaded successfully: ${results.length} records.`,
+    message: errors.length ? `${results.length} saved, ${errors.length} rejected.` : `${results.length} saved.`,
   });
 }
 
 export async function GET(request: Request) {
-  const actor = await getActor();
+  const actor = await getSupplierStockActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   if (actor.platformRole !== "SUPPLIER") return NextResponse.json({ error: "SUPPLIER_ROLE_REQUIRED" }, { status: 403 });
   if (!actor.tenantId) return NextResponse.json({ error: "TENANT_ID_REQUIRED" }, { status: 403 });
 
-  const { searchParams } = new URL(request.url);
+  if (!actor.supplierId) return NextResponse.json({ error: "SUPPLIER_PROFILE_REQUIRED" }, { status: 403 });
   const tenantId = actor.tenantId;
-  const supplierId = actor.id;
+  const supplierId = actor.supplierId;
 
   const inventory = await prisma.supplierStock.findMany({
     where: { tenantId, supplierId, deletedAt: null },
@@ -146,5 +143,7 @@ export async function GET(request: Request) {
     capturedAt: entry.capturedAt.toISOString(),
   }));
 
-  return NextResponse.json({ inventory: formatted, supplierId });
+  // Uploaded stock is private to this tenant. No buyer-facing reader of SupplierStock exists;
+  // buyer-visible listings are Products published only through admin catalog review.
+  return NextResponse.json({ inventory: formatted, supplierId, visibility: "PRIVATE" });
 }

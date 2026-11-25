@@ -37,6 +37,7 @@ type QuoteForBuyer = {
   rfq: {
     id: string;
     requestedQty: number;
+    responseDeadline?: Date | string | null;
     status: string;
     product: { id: string; name: string; sku: string; unitOfMeasure: string } | null;
   };
@@ -58,6 +59,7 @@ export function toAnonymousQuoteComparison(quote: QuoteForBuyer, index: number, 
       id: quote.rfq.id,
       requestedQty: quote.rfq.requestedQty,
       status: quote.rfq.status,
+      responseDeadline: quote.rfq.responseDeadline ?? null,
       product: quote.rfq.product,
     },
     cost,
