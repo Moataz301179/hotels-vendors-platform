@@ -26,10 +26,10 @@ export type MarketplaceDirectoryEntry = {
 };
 
 function HotelListLink({ count }: { count: number }) {
-  const { tx } = useLanguage();
+  const { tx, isArabic } = useLanguage();
   const { isLoaded, isSignedIn } = useAuth();
   const href = '/workspace/marketplace/basket';
-  const label = tx(count ? `Open hotel list (${count})` : 'Open hotel list');
+  const label = isArabic && count ? `${tx('Open hotel list')} (${count})` : tx(count ? `Open hotel list (${count})` : 'Open hotel list');
   if (isLoaded && isSignedIn) return <Link className={styles.listContinue} href={href}>{label}</Link>;
   return <SignInButton mode="modal" forceRedirectUrl={href} signUpForceRedirectUrl={href}><button type="button" className={styles.listContinue}>{label}</button></SignInButton>;
 }
@@ -130,11 +130,11 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
       {selectedCategory !== 'All' && subcategories.length > 2 && <div className={styles.subfilters} aria-label={tx('Filter by subcategory')}>{subcategories.map(subcategory => <button key={subcategory} type="button" aria-pressed={activeSubcategory === subcategory} onClick={() => setActiveSubcategory(subcategory)}>{tx(subcategory)}</button>)}</div>}
     </div>
 
-    <div className={styles.selectionBar}><div><strong>{basket.length ? tx(`${basket.length} reference${basket.length === 1 ? '' : 's'} · ${listedUnits} units`) : tx('Nothing selected yet')}</strong><span>{tx('The hotel list is not checkout. An order is created only after approval. Funding, if used, comes from an external funder.')}</span></div><HotelListLink count={basket.length} /></div>
+    <div className={styles.selectionBar}><div><strong>{basket.length ? (isArabic ? `${basket.length} مرجع · ${listedUnits} وحدة` : tx(`${basket.length} reference${basket.length === 1 ? '' : 's'} · ${listedUnits} units`)) : tx('Nothing selected yet')}</strong><span>{tx('The hotel list is not checkout. An order is created only after approval. Funding, if used, comes from an external funder.')}</span></div><HotelListLink count={basket.length} /></div>
     {grouped.length ? grouped.map((group) => <section key={group.group} aria-labelledby={`album-${group.group}`}>
       <header className={styles.album} id={`album-${group.group}`}>
         {group.cover ? <Image src={group.cover} alt="" width={120} height={80} /> : <span className={styles.albumMark}>{tx('No approved cover')}</span>}
-        <div><h3>{tx(groupLabel(group.group))}</h3><p>{tx(`${group.entries.length} specification${group.entries.length === 1 ? '' : 's'}.`)} {group.group === 'Restaurants & bars' ? tx('Food and beverage items are listed before kitchen equipment.') : ''}</p></div>
+        <div><h3>{tx(groupLabel(group.group))}</h3><p>{(isArabic ? `${group.entries.length} مواصفة.` : tx(`${group.entries.length} specification${group.entries.length === 1 ? '' : 's'}.`))} {group.group === 'Restaurants & bars' ? tx('Food and beverage items are listed before kitchen equipment.') : ''}</p></div>
       </header>
       <div className={styles.list} role="table" aria-label={group.group}>
       <div className={styles.listHead} role="row"><span>{tx('Specification')}</span><span>{tx('Unit')}</span><span>{tx('How it is bought')}</span><span>{tx('Quantity')}</span><span>{tx('List')}</span></div>
