@@ -8392,6 +8392,7 @@ html[dir="rtl"] .role-dashboard-metric small {
 /* mobile: keep the public chat launcher clear of page content */
 @media (max-width: 720px) {
   .hv-public-chat.group { bottom: 5.25rem !important; right: 0.75rem !important; transform: scale(0.8); transform-origin: bottom right; }
+  body:has(.hv-marketplace) .hv-public-chat { display: none !important; }
 }
 
 html:has(.hv-marketplace), body:has(.hv-marketplace) { background:#FFFFFF !important; color:#4C404E; }
