@@ -806,7 +806,7 @@ function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
                       <strong>{title}</strong>
                       <small>{shortTitle}</small>
                     </span>
-                    <span className={styles.areaCount}><strong>{area.supplierCount}</strong><small>{area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}</small></span>
+                    <span className={styles.areaCount}>{area.supplierCount > 0 ? (<><strong>{area.supplierCount}</strong><small>{area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}</small></>) : (<small>{t("areas.none")}</small>)}</span>
                   </span>
                 </Link>
               </StaggerIndexItem>
@@ -841,8 +841,6 @@ function FeaturedProducts({
           <p>{t("products.previewDescription")}</p>
         </EditorialReveal>
 
-        <CatalogueTotalsStrip totals={catalogueTotals} />
-
         <div className={styles.productGrid}>
           {products.map((product) => {
             const unitLabel = [product.unitOfMeasure, product.packSize].filter(Boolean).join(" · ");
@@ -857,6 +855,7 @@ function FeaturedProducts({
                     alt={cleanTitle(product.productTitle)}
                     loading="lazy"
                     decoding="async"
+                    onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
                   />
                 </div>
                 <div className={`${styles.productCaption} hv-observation-body`}>
@@ -884,33 +883,6 @@ function FeaturedProducts({
         </div>
       </div>
     </section>
-  );
-}
-
-function CatalogueTotalsStrip({ totals }: { totals: CatalogueTotals }) {
-  const { t } = useLanguage();
-  const hasTotals = typeof totals.supplierCount === "number" && typeof totals.productCount === "number";
-
-  return (
-    <div className={styles.catalogueTotals} aria-label={t("products.totalsTitle")}>
-      <div className={styles.catalogueTotal}>
-        <strong>{typeof totals.registrySupplierCount === "number" ? totals.registrySupplierCount : t("products.totalUnavailable")}</strong>
-        <span>{t("products.totalRegistrySuppliers")}</span>
-      </div>
-      <div className={styles.catalogueTotal}>
-        <strong>{typeof totals.supplierCount === "number" ? totals.supplierCount : t("products.totalUnavailable")}</strong>
-        <span>{t("products.totalSuppliers")}</span>
-      </div>
-      <div className={styles.catalogueTotal}>
-        <strong>{typeof totals.productCount === "number" ? totals.productCount : t("products.totalUnavailable")}</strong>
-        <span>{t("products.totalProducts")}</span>
-      </div>
-      <p className={styles.catalogueTotalsBasis}>
-        {hasTotals && totals.updatedLabel
-          ? t("products.totalsBasis", { date: totals.updatedLabel })
-          : t("products.totalsUnavailable")}
-      </p>
-    </div>
   );
 }
 

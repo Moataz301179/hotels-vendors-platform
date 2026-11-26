@@ -21,7 +21,8 @@ describe("public marketplace sourcing-area entry points", () => {
     expect(visuals).toContain("/catalog/rice.jpg");
     expect(visuals).toContain("/catalog/bath-towel.jpg");
     expect(visuals).toContain("/catalog/guest-amenities.jpg");
-    expect(directory).toContain("MarketplaceCarousel");
+    expect(directory).not.toContain("APPROVED_COVERS");
+    expect(directory).not.toContain("specificListingImage");
     expect(directory).not.toContain("getProductImage");
     expect(directory).not.toContain("unsplash");
     expect(visuals).not.toContain("unsplash");

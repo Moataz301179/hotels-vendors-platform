@@ -8,7 +8,7 @@ import { useEffect, useMemo, useState, type ComponentType } from 'react';
 import styles from './marketplace-directory.module.css';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { operatingCategory } from '@/lib/directory/operating-category';
-import { APPROVED_COVERS, canonicalOperatingGroup, edibleRank, groupLabel, listingArabicName, specificListingImage, orderedOperatingGroups } from '@/lib/directory/listing-visual';
+import { canonicalOperatingGroup, edibleRank, groupLabel, listingArabicName, orderedOperatingGroups } from '@/lib/directory/listing-visual';
 import { addCatalogReferenceToBasket, persistCatalogReferenceBasket, readCatalogReferenceBasket, setCatalogReferenceBasketQuantity, type CatalogReferenceBasketItem } from '@/lib/procurement/catalog-reference-basket';
 import { BuyingPath } from '@/components/procurement/buying-path';
 
@@ -105,7 +105,7 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
 
   const grouped = categories.filter((category) => category !== 'All').map((group) => ({
     group,
-    cover: APPROVED_COVERS[group]?.image ?? null,
+    cover: null as string | null,
     entries: visibleEntries.filter((entry) => taxonomyFor(entry).group === group).sort((left, right) => {
       const leftSubcategory = left.subcategory || taxonomyFor(left).subcategory;
       const rightSubcategory = right.subcategory || taxonomyFor(right).subcategory;
@@ -133,7 +133,7 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
     <div className={styles.selectionBar}><div><strong>{basket.length ? (isArabic ? `${basket.length} مرجع · ${listedUnits} وحدة` : tx(`${basket.length} reference${basket.length === 1 ? '' : 's'} · ${listedUnits} units`)) : tx('Nothing selected yet')}</strong><span>{tx('The hotel list is not checkout. An order is created only after approval. Funding, if used, comes from an external funder.')}</span></div><HotelListLink count={basket.length} /></div>
     {grouped.length ? grouped.map((group) => <section key={group.group} aria-labelledby={`album-${group.group}`}>
       <header className={styles.album} id={`album-${group.group}`}>
-        {group.cover ? <Image src={group.cover} alt="" width={120} height={80} /> : <span className={styles.albumMark}>{tx('No approved cover')}</span>}
+        {group.cover ? <Image src={group.cover} alt="" width={120} height={80} /> : <span className={styles.albumMark} aria-hidden="true" />}
         <div><h3>{tx(groupLabel(group.group))}</h3><p>{(isArabic ? `${group.entries.length} مواصفة.` : tx(`${group.entries.length} specification${group.entries.length === 1 ? '' : 's'}.`))} {group.group === 'Restaurants & bars' ? tx('Food and beverage items are listed before kitchen equipment.') : ''}</p></div>
       </header>
       <div className={styles.list} role="table" aria-label={group.group}>
@@ -144,11 +144,11 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
         const saved = listedQuantity(entry.id);
         const draft = draftQuantity(entry.id);
         const unchanged = saved > 0 && draft === saved;
-        const image = specificListingImage(entry.name, entry.category);
+        const image = entry.image;
         const arabic = listingArabicName(entry.name, entry.nameAr);
         return <article className={styles.row} role="row" key={entry.id}>
-          <div className={image ? styles.identity : `${styles.identity} ${styles.noThumb}`}>
-            {image ? <span className={styles.thumb}><Image src={image} alt="" width={72} height={72} /></span> : null}
+          <div className={styles.identity}>
+            <span className={styles.thumb}>{image ? <Image src={image} alt="" width={72} height={72} /> : <span className={styles.thumbEmpty} aria-hidden="true"><Icon size={22}/></span>}</span>
             <span>
               {isArabic && arabic
                 ? <><Link href={`/marketplace/${entry.id}`} lang="ar">{arabic}</Link><em lang="en" dir="ltr">{entry.name}</em></>
