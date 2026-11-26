@@ -604,3 +604,8 @@
   .stepper, .add { margin: 0; width: 100%; }
   .row { padding-bottom: 14px; }
 }
+
+/* Mobile: leave a right gutter so the floating chat button never covers the quantity or Add to list controls. */
+@media (max-width: 620px) {
+  .stepper, .add { box-sizing: border-box; width: calc(100% - 64px); margin-left: 0; margin-right: 64px; }
+}
