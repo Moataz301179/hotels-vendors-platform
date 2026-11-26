@@ -6602,27 +6602,21 @@ button:disabled {
   display: grid;
   gap: 3px;
   min-width: 0;
-  padding: 10px;
-  border: 1px solid var(--line);
-  background: var(--paper-50, var(--bg-surface));
+  padding: 12px;
+  border: 1px solid var(--line, rgba(222,203,233,.14));
+  border-radius: 12px;
+  background: var(--paper-50, var(--bg-surface, #251F28));
 }
 .buying-path span {
-  color: var(--accent-primary);
+  color: var(--acc2, var(--accent-primary, #C8B2D6));
   font-size: 11px;
   font-weight: 750;
+  font-variant-numeric: tabular-nums;
 }
-.buying-path strong {
-  font-size: 13px;
-}
-.buying-path a {
-  color: inherit;
-  text-decoration: none;
-}
-.buying-path small {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.4;
-}
+.buying-path strong { font-size: 13px; }
+.buying-path a { color: var(--text, inherit); text-decoration: none; }
+.buying-path a:hover { color: var(--acc, #DECBE9); }
+.buying-path small { color: var(--muted, rgba(242,236,245,.66)); font-size: 12px; line-height: 1.4; }
 .hotel-selection-tray {
   padding: 18px;
 }
@@ -8392,3 +8386,8 @@ html[dir="rtl"] .role-dashboard-metric small {
 /* Register intro: the design port flattened the photo panel to an empty box; hide it and let the copy span the row. */
 .hv-register-photo{display:none}
 .hv-register-intro-inner{grid-template-columns:minmax(0,1fr)}
+
+/* mobile: keep the public chat launcher clear of page content */
+@media (max-width: 720px) {
+  .hv-public-chat.group { bottom: 5.25rem !important; right: 0.75rem !important; transform: scale(0.8); transform-origin: bottom right; }
+}

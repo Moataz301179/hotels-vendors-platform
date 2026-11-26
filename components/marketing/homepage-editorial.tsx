@@ -3,6 +3,7 @@
 import { ArrowRight } from "@/components/ui/editorial-marks";
 import Image from "next/image";
 import Link from "next/link";
+import { SPEC_COPY } from "@/lib/directory/spec-copy";
 import {
   Check,
   FileCheck2,
@@ -772,13 +773,14 @@ function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
                   className={styles.areaRow}
                   aria-label={`${t("areas.open")}: ${title} · ${area.supplierCount} ${area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}`}
                 >
-                  <span className={styles.areaThumb}>
+                  <span className={styles.areaThumb} style={area.code === "07" ? { background: "#e9e9e7" } : undefined}>
                     <Image
                       src={area.image}
                       alt=""
                       fill
                       sizes="(max-width: 720px) 50vw, (max-width: 1100px) 33vw, 33vw"
                       className={styles.areaThumbImage}
+                      style={area.code === "07" ? { objectFit: "contain" } : undefined}
                     />
                   </span>
                   <span className={styles.areaCardContent}>
@@ -806,61 +808,68 @@ function FeaturedProducts({
   products: FeaturedProduct[];
   catalogueTotals: CatalogueTotals;
 }) {
-  const { t } = useLanguage();
-
+  const { isArabic, t } = useLanguage();
+  void products;
+  const SPEC_PICKS: Array<[string, string, string]> = [
+    ['Laundry detergent for hotel linen', 'Housekeeping', 'التدبير الفندقي'],
+    ['White bath towel, 70 × 140 cm', 'Linen', 'الكتان'],
+    ['Roasted coffee beans', 'Food and beverage', 'الأغذية والمشروبات'],
+    ['Stainless gastronorm food pan', 'Kitchen', 'المطبخ'],
+    ['Hotel mattress, king size', 'Furniture', 'الأثاث'],
+    ['Portable fire extinguisher', 'Safety', 'السلامة'],
+    ['Guest-room smoke detector', 'Safety', 'السلامة'],
+    ['Reception shirt', 'Uniforms', 'الأزياء الموحدة'],
+  ];
+  const cards = SPEC_PICKS.filter(([k]) => SPEC_COPY[k]).map(([k, en, ar]) => ({
+    id: k, productTitle: k, titleAr: SPEC_COPY[k].titleAr, descEn: SPEC_COPY[k].descEn, descAr: SPEC_COPY[k].descAr,
+    categoryLabel: isArabic ? ar : en, unitOfMeasure: null as string | null, packSize: null as string | null,
+  }));
   return (
-    <section className={styles.productsSection} aria-labelledby="featured-products-title">
-      <div className={styles.sectionShell}>
-        <EditorialReveal className={styles.sectionHeading}>
+    <section style={{ background: '#161217', color: '#f2ecf5', padding: '72px 0' }} aria-labelledby="featured-products-title">
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 20px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 24, alignItems: 'end', flexWrap: 'wrap', marginBottom: 28 }}>
           <div>
-            <p className={styles.kicker}>{t("products.previewKicker")}</p>
-            <h2 id="featured-products-title">{t("products.previewTitle")}</h2>
-            <Link href="/marketplace" className={`${styles.textLink} ${styles.sectionHeadingLink}`}>
-              {t("products.browseCatalogue")} <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+            <p style={{ margin: 0, color: '#C8B2D6', fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase' }}>{isArabic ? 'كتالوج الموردين' : 'Supplier catalogue'}</p>
+            <h2 id="featured-products-title" style={{ margin: '10px 0 8px', fontSize: 'clamp(28px,3.4vw,42px)', lineHeight: 1.08, letterSpacing: '-.04em', fontFamily: 'var(--font-display, ui-serif, Georgia, serif)' }}>{isArabic ? 'مواصفات جاهزة للطلب' : 'Specifications ready to request'}</h2>
+            <p style={{ margin: 0, color: 'rgba(242,236,245,.66)', maxWidth: 640, fontSize: 15, lineHeight: 1.7 }}>{isArabic ? 'اختر المواصفة، حدد الكمية، ثم أرسلها كطلب عرض سعر. بلا أسماء موردين أو أسعار على الصفحة العامة.' : 'Pick a specification, set quantity, then send it as an RFQ. No supplier names or prices on the public page.'}</p>
           </div>
-          <p>{t("products.previewDescription")}</p>
-        </EditorialReveal>
+          <Link href="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#DECBE9', textDecoration: 'none', fontWeight: 600, fontSize: 14 }}>
+            {isArabic ? 'تصفح الكتالوج الكامل' : 'Browse full catalogue'} <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
 
-        <div className={styles.productGrid}>
-          {products.map((product) => {
-            const unitLabel = [product.unitOfMeasure, product.packSize].filter(Boolean).join(" · ");
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(250px,1fr))', gap: 14 }}>
+          {cards.map((product) => {
+            const unitLabel = [product.unitOfMeasure, product.packSize].filter(Boolean).join(' · ');
             return (
-              <article
+              <Link
                 key={product.id}
-                className={styles.productCard}
+                href={`/marketplace?q=${encodeURIComponent(cleanTitle(product.productTitle).split(' ').slice(0,3).join(' '))}`}
+                style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: 0, border: '1px solid rgba(222,203,233,.14)', borderRadius: 14, background: '#1F1921', overflow: 'hidden', textDecoration: 'none', color: 'inherit', minWidth: 0 }}
               >
-                <div className={styles.productFrame}>
-                  <img
-                    src={product.productImage}
-                    alt={cleanTitle(product.productTitle)}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
-                  />
+                <div aria-hidden="true" style={{ aspectRatio: '4 / 3', background: 'linear-gradient(135deg,#251F28,#2C2430)', display: 'grid', placeItems: 'center', color: 'rgba(222,203,233,.35)', fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase' }}>{isArabic ? 'الصورة قيد المراجعة' : 'Image pending'}</div>
+                <div style={{ padding: 16, display: 'grid', gap: 8 }}>
+                  <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#C8B2D6' }}>{product.categoryLabel}</span>
+                  <strong style={{ fontSize: 15, lineHeight: 1.35, color: '#f2ecf5', letterSpacing: '-.01em' }}>{isArabic ? product.titleAr : cleanTitle(product.productTitle)}</strong>
+                  <span style={{ fontSize: 12.5, lineHeight: 1.55, color: 'rgba(242,236,245,.66)' }}>{isArabic ? product.descAr : product.descEn}</span>
+                  {unitLabel ? <span style={{ fontSize: 12, color: 'rgba(242,236,245,.62)', fontVariantNumeric: 'tabular-nums' }}>{unitLabel}</span> : null}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, fontWeight: 600, color: '#DECBE9' }}>{isArabic ? 'عرض المواصفة' : 'View specification'} <ArrowRight size={14} aria-hidden="true" /></span>
                 </div>
-                <div className={`${styles.productCaption} hv-observation-body`}>
-                  <strong title={cleanTitle(product.productTitle)}>{cleanTitle(product.productTitle)}</strong>
-                  <span>
-                    {product.supplierName} · {product.categoryLabel}
-                  </span>
-                  {unitLabel ? (
-                    <span className={styles.productUnit}>
-                      <b>{t("products.unitPack")}</b> {unitLabel}
-                    </span>
-                  ) : null}
-                  <div className={styles.productActions}>
-                    <Link
-                      href={`/marketplace?productId=${encodeURIComponent(product.id)}`}
-                      className={styles.productPrimaryAction}
-                    >
-                      {t("products.viewInMarketplace")} <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              </article>
+              </Link>
             );
           })}
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 12, marginTop: 20 }}>
+          {[
+            { v: Object.keys(SPEC_COPY).length, l: isArabic ? 'مواصفة' : 'specifications' },
+            { v: 'RFQ', l: isArabic ? 'طلب عرض سعر محكم' : 'sealed quote request' },
+          ].map((s) => (
+            <div key={String(s.l)} style={{ padding: '14px 16px', border: '1px solid rgba(222,203,233,.12)', borderRadius: 12, background: '#1F1921' }}>
+              <strong style={{ display: 'block', fontSize: 22, color: '#f2ecf5', fontVariantNumeric: 'tabular-nums', letterSpacing: '-.03em' }}>{s.v}</strong>
+              <span style={{ fontSize: 12, color: '#C8B2D6' }}>{s.l}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

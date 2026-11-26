@@ -62,14 +62,14 @@ const STAGES = [
   { en: 'Deliver and settle', ar: 'التسليم والتسوية', enText: 'Receiving is checked against the order before payment moves.', arText: 'يُراجع الاستلام مقابل الطلب قبل تحويل أي دفعة.' },
 ];
 
-export function MarketplaceDirectory({ entries, initialCategory }: { entries: MarketplaceDirectoryEntry[]; initialCategory?: string }) {
+export function MarketplaceDirectory({ entries, initialCategory, initialQuery }: { entries: MarketplaceDirectoryEntry[]; initialCategory?: string; initialQuery?: string }) {
   const { tx, isArabic } = useLanguage();
   const reduce = useReducedMotion();
   const t = (en: string, ar: string) => (isArabic ? ar : en);
   const [activeCategory, setActiveCategory] = useState(canonicalOperatingGroup(initialCategory ?? 'All'));
   const [activeSubcategory, setActiveSubcategory] = useState('All');
   const [mode, setMode] = useState<Mode>('all');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery ?? '');
   const [basket, setBasket] = useState<CatalogReferenceBasketItem[]>([]);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   useEffect(() => {
@@ -209,7 +209,7 @@ export function MarketplaceDirectory({ entries, initialCategory }: { entries: Ma
                 <small><Icon size={14} aria-hidden={true} />{tx(entry.subcategory || tax.subcategory)}</small>
               </span>
             </div>
-            <span className={ui.cell} data-label={tx('Unit')}>{tx(entry.unitOfMeasure ?? 'Set later')}</span>
+            <span className={ui.cell} data-label={tx('Unit')}>{entry.unitOfMeasure ? tx(entry.unitOfMeasure) : t('Set later', 'يُحدد لاحقاً')}</span>
             <span className={ui.cell} data-label={tx('How it is bought')}>{tx(entry.purchaseUnit ?? 'Quantity set in the request')}</span>
             <span className={ui.stepper} aria-label={`${t('Quantity for', 'الكمية لـ')} ${c.title}`}>
               <button type="button" onClick={() => setQuantities((q) => ({ ...q, [entry.id]: Math.max(1, draft - 1) }))} aria-label={`${tx('Decrease')} ${c.title}`}>−</button>
