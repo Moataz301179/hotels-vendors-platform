@@ -825,15 +825,15 @@ function FeaturedProducts({
     categoryLabel: isArabic ? ar : en, unitOfMeasure: null as string | null, packSize: null as string | null,
   }));
   return (
-    <section style={{ background: '#161217', color: '#f2ecf5', padding: '72px 0' }} aria-labelledby="featured-products-title">
+    <section style={{ background: 'var(--hv-bg-canvas)', color: 'var(--hv-text-primary)', borderBottom: '1px solid var(--hv-border-subtle)', padding: '72px 0' }} aria-labelledby="featured-products-title">
       <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 24, alignItems: 'end', flexWrap: 'wrap', marginBottom: 28 }}>
           <div>
-            <p style={{ margin: 0, color: '#C8B2D6', fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase' }}>{isArabic ? 'كتالوج الموردين' : 'Supplier catalogue'}</p>
+            <p style={{ margin: 0, color: 'var(--hv-text-secondary)', fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase' }}>{isArabic ? 'كتالوج الموردين' : 'Supplier catalogue'}</p>
             <h2 id="featured-products-title" style={{ margin: '10px 0 8px', fontSize: 'clamp(28px,3.4vw,42px)', lineHeight: 1.08, letterSpacing: '-.04em', fontFamily: 'var(--font-display, ui-serif, Georgia, serif)' }}>{isArabic ? 'مواصفات جاهزة للطلب' : 'Specifications ready to request'}</h2>
-            <p style={{ margin: 0, color: 'rgba(242,236,245,.66)', maxWidth: 640, fontSize: 15, lineHeight: 1.7 }}>{isArabic ? 'اختر المواصفة، حدد الكمية، ثم أرسلها كطلب عرض سعر. بلا أسماء موردين أو أسعار على الصفحة العامة.' : 'Pick a specification, set quantity, then send it as an RFQ. No supplier names or prices on the public page.'}</p>
+            <p style={{ margin: 0, color: 'var(--hv-text-secondary)', maxWidth: 640, fontSize: 15, lineHeight: 1.7 }}>{isArabic ? 'اختر المواصفة، حدد الكمية، ثم أرسلها كطلب عرض سعر. بلا أسماء موردين أو أسعار على الصفحة العامة.' : 'Pick a specification, set quantity, then send it as an RFQ. No supplier names or prices on the public page.'}</p>
           </div>
-          <Link href="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#DECBE9', textDecoration: 'none', fontWeight: 600, fontSize: 14 }}>
+          <Link href="/marketplace" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--hv-text-primary)', textDecoration: 'none', fontWeight: 600, fontSize: 14 }}>
             {isArabic ? 'تصفح الكتالوج الكامل' : 'Browse full catalogue'} <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
@@ -845,15 +845,15 @@ function FeaturedProducts({
               <Link
                 key={product.id}
                 href={`/marketplace?q=${encodeURIComponent(cleanTitle(product.productTitle).split(' ').slice(0,3).join(' '))}`}
-                style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: 0, border: '1px solid rgba(222,203,233,.14)', borderRadius: 14, background: '#1F1921', overflow: 'hidden', textDecoration: 'none', color: 'inherit', minWidth: 0 }}
+                style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: 0, border: '1px solid var(--hv-border-subtle)', borderRadius: 14, background: 'var(--hv-bg-surface)', overflow: 'hidden', textDecoration: 'none', color: 'inherit', minWidth: 0 }}
               >
-                <div aria-hidden="true" style={{ aspectRatio: '4 / 3', background: 'linear-gradient(135deg,#251F28,#2C2430)', display: 'grid', placeItems: 'center', color: 'rgba(222,203,233,.35)', fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase' }}>{isArabic ? 'الصورة قيد المراجعة' : 'Image pending'}</div>
+                <div aria-hidden="true" style={{ aspectRatio: '4 / 3', background: 'var(--hv-bg-canvas)', borderBottom: '1px solid var(--hv-border-subtle)', display: 'grid', placeItems: 'center', color: 'var(--hv-text-secondary)', fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase' }}>{isArabic ? 'الصورة قيد المراجعة' : 'Image pending'}</div>
                 <div style={{ padding: 16, display: 'grid', gap: 8 }}>
-                  <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#C8B2D6' }}>{product.categoryLabel}</span>
-                  <strong style={{ fontSize: 15, lineHeight: 1.35, color: '#f2ecf5', letterSpacing: '-.01em' }}>{isArabic ? product.titleAr : cleanTitle(product.productTitle)}</strong>
-                  <span style={{ fontSize: 12.5, lineHeight: 1.55, color: 'rgba(242,236,245,.66)' }}>{isArabic ? product.descAr : product.descEn}</span>
-                  {unitLabel ? <span style={{ fontSize: 12, color: 'rgba(242,236,245,.62)', fontVariantNumeric: 'tabular-nums' }}>{unitLabel}</span> : null}
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, fontWeight: 600, color: '#DECBE9' }}>{isArabic ? 'عرض المواصفة' : 'View specification'} <ArrowRight size={14} aria-hidden="true" /></span>
+                  <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--hv-text-secondary)' }}>{product.categoryLabel}</span>
+                  <strong style={{ fontSize: 15, lineHeight: 1.35, color: 'var(--hv-text-primary)', letterSpacing: '-.01em' }}>{isArabic ? product.titleAr : cleanTitle(product.productTitle)}</strong>
+                  <span style={{ fontSize: 12.5, lineHeight: 1.55, color: 'var(--hv-text-secondary)' }}>{isArabic ? product.descAr : product.descEn}</span>
+                  {unitLabel ? <span style={{ fontSize: 12, color: 'var(--hv-text-secondary)', fontVariantNumeric: 'tabular-nums' }}>{unitLabel}</span> : null}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: 13, fontWeight: 600, color: 'var(--hv-text-primary)' }}>{isArabic ? 'عرض المواصفة' : 'View specification'} <ArrowRight size={14} aria-hidden="true" /></span>
                 </div>
               </Link>
             );
@@ -865,9 +865,9 @@ function FeaturedProducts({
             { v: Object.keys(SPEC_COPY).length, l: isArabic ? 'مواصفة' : 'specifications' },
             { v: 'RFQ', l: isArabic ? 'طلب عرض سعر محكم' : 'sealed quote request' },
           ].map((s) => (
-            <div key={String(s.l)} style={{ padding: '14px 16px', border: '1px solid rgba(222,203,233,.12)', borderRadius: 12, background: '#1F1921' }}>
-              <strong style={{ display: 'block', fontSize: 22, color: '#f2ecf5', fontVariantNumeric: 'tabular-nums', letterSpacing: '-.03em' }}>{s.v}</strong>
-              <span style={{ fontSize: 12, color: '#C8B2D6' }}>{s.l}</span>
+            <div key={String(s.l)} style={{ padding: '14px 16px', border: '1px solid var(--hv-border-subtle)', borderRadius: 12, background: 'var(--hv-bg-surface)' }}>
+              <strong style={{ display: 'block', fontSize: 22, color: 'var(--hv-text-primary)', fontVariantNumeric: 'tabular-nums', letterSpacing: '-.03em' }}>{s.v}</strong>
+              <span style={{ fontSize: 12, color: 'var(--hv-text-secondary)' }}>{s.l}</span>
             </div>
           ))}
         </div>
