@@ -1340,13 +1340,13 @@ textarea:not(.cl-root *):focus {
 
 /* Shared public-page design system: editorial structure, not a card template. */
 .hv-public-page {
-  background: var(--bg);
-  color: var(--ink);
+  background: #FFFFFF;
+  color: #4C404E;
   font-family: var(--font-body), sans-serif;
 }
 .hv-public-hero {
-  background: var(--paper-100);
-  color: var(--ink);
+  background: #FFFFFF;
+  color: #4C404E;
   padding: 86px 0 78px;
   position: relative;
   overflow: hidden;
@@ -1605,8 +1605,8 @@ textarea:not(.cl-root *):focus {
   margin-bottom: 22px;
 }
 .hv-marketplace-hero {
-  background: var(--paper-100);
-  color: var(--ink);
+  background: #FFFFFF;
+  color: #4C404E;
   padding: 72px 0 65px;
 }
 .hv-marketplace-hero h1 {
@@ -8347,6 +8347,8 @@ html[data-theme="dark"] .hv-brand-lockup > .hv-brand-logo-paper {
 .app-shell .side .side-toggle { display: none; }
 .app-shell .side .side-panel { display: contents; }
 html:has(.app-shell), body:has(.app-shell) { background: #E9E8EC; }
+html:has(.hv-marketplace), body:has(.hv-marketplace) { background: #FFFFFF; }
+.hv-marketplace { background:#FFFFFF; color:#4C404E; }
 @media (max-width: 900px) {
   /* mobile: one sticky menu button; the nav opens as a single-column panel (aria-expanded, Escape closes). */
   .app-shell .side { display: block; position: sticky; top: 64px; z-index: 50; height: auto; overflow: visible; white-space: normal; padding: 8px 12px; }
@@ -8391,3 +8393,5 @@ html[dir="rtl"] .role-dashboard-metric small {
 @media (max-width: 720px) {
   .hv-public-chat.group { bottom: 5.25rem !important; right: 0.75rem !important; transform: scale(0.8); transform-origin: bottom right; }
 }
+
+html:has(.hv-marketplace), body:has(.hv-marketplace) { background:#FFFFFF !important; color:#4C404E; }

@@ -151,7 +151,9 @@ export function MarketplaceDirectory({ entries, initialCategory, initialQuery }:
         <h1 id="directory-title">{selectedCategory === 'All' ? tx('Select specifications. Send them from the hotel list.') : tx(groupLabel(selectedCategory))}</h1>
         <p>{tx('Each row is a supplier-neutral specification. Set a quantity and add it to the hotel list. Prices, stock and vendor names stay out of this directory.')}</p>
       </div>
-      <div className={styles.count} aria-live="polite"><ClipboardCheck size={18}/><strong>{visibleEntries.length}</strong><span>{tx('reviewed specifications')}</span></div>
+    </div>
+    <div className={ui.stats} aria-label={t('Catalogue summary', 'ملخص الكتالوج')}>
+      {[{label:t('Specifications','المواصفات'),value:visibleEntries.length,note:t('reviewed rows','صفوف مراجعة')},{label:t('In hotel list','في قائمة الفندق'),value:basket.length,note:t('references selected','مراجع مختارة')},{label:t('Units','الوحدات'),value:listedUnits,note:t('total quantity','إجمالي الكمية')}].map(s=><div key={s.label} className={ui.statCard}><span>{s.label}</span><strong>{s.value}</strong><small>{s.note}</small></div>)}
     </div>
 
     <ol className={ui.lifecycle} aria-label={t('How a hotel list becomes an order', 'كيف تتحول قائمة الفندق إلى طلب')}>
