@@ -385,49 +385,30 @@ export function HomepageEditorial({
                   className={styles.atelierPhoto}
                 />
               </div>
-              <figcaption>{isArabic ? "العقار" : "THE PROPERTY"}</figcaption>
             </figure>
 
             <div className={styles.atelierNote}>
               {isArabic ? (
                 <>
-                  <strong>عملية شراء<br />واحدة.</strong>
-                  <p>مسؤوليات مختلفة.<br />مسار متصل إلى الأمام.</p>
+                  <p>أمر شراء واحد يربط الفندق والمورد والممول.</p>
                 </>
               ) : (
                 <>
-                  <strong>ONE<br />PURCHASE.</strong>
-                  <p>Different responsibilities.<br />A connected way forward.</p>
+                  <p>One purchase order connects the hotel, the supplier and the funder.</p>
                 </>
               )}
             </div>
 
-            <figure className={`${styles.atelierFigure} ${styles.atelierPeople}`}>
-              <div className={styles.atelierPhotoFrame}>
-                <Image
-                  src="/atelier-people.webp"
-                  alt="Hotel operator and property staff at work"
-                  width={1536}
-                  height={1024}
-                  sizes="(max-width: 650px) 50vw, 420px"
-                  className={styles.atelierPhoto}
-                />
-              </div>
-              <figcaption>{isArabic ? "الفريق" : "THE PEOPLE"}</figcaption>
-            </figure>
           </div>
 
 
           <div className={styles.atelierEngagement}>
-            <p className={styles.atelierScopeNote}>
-              {isArabic
-                ? "هذه نظرة إلى الطريقة المقصودة لترابط الخطوات، وليست دليلاً على أن جميع المسارات مفعّلة."
-                : "How the intended process fits together — not proof that every flow is live."}
-            </p>
+            <p className={styles.atelierScopeNote}>{isArabic ? "عرض توضيحي للعملية" : "Illustrative process"}</p>
+
 
             <div className={styles.atelierRoles}>
               <p className={styles.atelierSectionLabel}>
-                {isArabic ? "الأشخاص حول عملية الشراء" : "THE PEOPLE AROUND THE PURCHASE"}
+                {isArabic ? "من يستخدمه" : "Who uses it"}
               </p>
               <div
                 className={styles.atelierRoleTabs}
@@ -452,7 +433,7 @@ export function HomepageEditorial({
                       moveAtelierTabFocus(event, index, atelierRoles.length, roleTabRefs, setActiveRole)
                     }
                   >
-                    {isArabic ? role.labelAr : role.labelEn} <span aria-hidden="true">↗</span>
+                    {isArabic ? role.labelAr : role.labelEn}
                   </button>
                 ))}
               </div>
@@ -806,7 +787,7 @@ function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
                       <strong>{title}</strong>
                       <small>{shortTitle}</small>
                     </span>
-                    <span className={styles.areaCount}><strong>{area.supplierCount}</strong><small>{area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}</small></span>
+                    <span className={styles.areaCount}>{area.supplierCount > 0 ? (<><strong>{area.supplierCount}</strong><small>{area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}</small></>) : (<small>{t("areas.none")}</small>)}</span>
                   </span>
                 </Link>
               </StaggerIndexItem>
@@ -841,8 +822,6 @@ function FeaturedProducts({
           <p>{t("products.previewDescription")}</p>
         </EditorialReveal>
 
-        <CatalogueTotalsStrip totals={catalogueTotals} />
-
         <div className={styles.productGrid}>
           {products.map((product) => {
             const unitLabel = [product.unitOfMeasure, product.packSize].filter(Boolean).join(" · ");
@@ -857,6 +836,7 @@ function FeaturedProducts({
                     alt={cleanTitle(product.productTitle)}
                     loading="lazy"
                     decoding="async"
+                    onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
                   />
                 </div>
                 <div className={`${styles.productCaption} hv-observation-body`}>
@@ -884,33 +864,6 @@ function FeaturedProducts({
         </div>
       </div>
     </section>
-  );
-}
-
-function CatalogueTotalsStrip({ totals }: { totals: CatalogueTotals }) {
-  const { t } = useLanguage();
-  const hasTotals = typeof totals.supplierCount === "number" && typeof totals.productCount === "number";
-
-  return (
-    <div className={styles.catalogueTotals} aria-label={t("products.totalsTitle")}>
-      <div className={styles.catalogueTotal}>
-        <strong>{typeof totals.registrySupplierCount === "number" ? totals.registrySupplierCount : t("products.totalUnavailable")}</strong>
-        <span>{t("products.totalRegistrySuppliers")}</span>
-      </div>
-      <div className={styles.catalogueTotal}>
-        <strong>{typeof totals.supplierCount === "number" ? totals.supplierCount : t("products.totalUnavailable")}</strong>
-        <span>{t("products.totalSuppliers")}</span>
-      </div>
-      <div className={styles.catalogueTotal}>
-        <strong>{typeof totals.productCount === "number" ? totals.productCount : t("products.totalUnavailable")}</strong>
-        <span>{t("products.totalProducts")}</span>
-      </div>
-      <p className={styles.catalogueTotalsBasis}>
-        {hasTotals && totals.updatedLabel
-          ? t("products.totalsBasis", { date: totals.updatedLabel })
-          : t("products.totalsUnavailable")}
-      </p>
-    </div>
   );
 }
 

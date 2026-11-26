@@ -1,3 +1,4 @@
+import { DIRECTORY_ARABIC_NAMES } from "./listing-arabic";
 import { OPERATING_GROUPS, operatingCategory } from "@/lib/directory/operating-category";
 
 /**
@@ -173,5 +174,46 @@ export function listingImage(name: string, category: string | null | undefined) 
 }
 
 export function listingArabicName(name: string, nameAr?: string | null) {
-  return nameAr?.trim() || FOOD_ARABIC[name] || null;
+  return nameAr?.trim() || FOOD_ARABIC[name] || DIRECTORY_ARABIC_NAMES[name] || null;
+}
+
+/**
+ * Photographs that stand for a whole family of rows (the same file would repeat
+ * dozens of times). They are fine as an area cover but are not an accurate
+ * picture of any single specification, so rows never show them.
+ */
+const FAMILY_IMAGES = new Set([
+  // Reviewed 2026-11-26: these files do not depict the specification they were matched to
+  // (a hotel hall for mattresses and outdoor furniture, an extinguisher for first aid and
+  // smoke detectors, one black screen for TV, network and ICT, and so on). Never show on rows.
+  "/catalog/hotel-mattress.jpg",
+  "/catalog/outdoor-furniture.jpg",
+  "/catalog/first-aid.jpg",
+  "/catalog/smoke-detector.jpg",
+  "/catalog/guest-tv.jpg",
+  "/catalog/pest-control.jpg",
+  "/catalog/laundry-detergent.jpg",
+  "/catalog/food-storage.jpg",
+  "/catalog/water-tumbler.jpg",
+  "/catalog/safety.jpg",
+  "/catalog/housekeeping-uniform.jpg",
+  "/catalog/guest-sewing-kit.jpg",
+  "/catalog/facility-service.jpg",
+  "/catalog/guest-amenities.jpg",
+  "/catalog/electrical-fixture.jpg",
+  "/catalog/cleaning-supplies.jpg",
+  "/catalog/category-furniture.jpg",
+  "/catalog/fire-extinguisher.jpg",
+  "/catalog/chef-uniform.jpg",
+  "/catalog/category-hotel-technology.jpg",
+  "/catalog/uniforms.jpg",
+  "/catalog/network-equipment.jpg",
+  "/catalog/technology.jpg",
+  "/catalog/pantry.jpg",
+]);
+
+/** Item-specific picture for a directory row, or null. Never falls back to an area cover. */
+export function specificListingImage(name: string, category: string | null | undefined) {
+  const match = ITEM_IMAGES.find((visual) => visualMatches(visual, name, category));
+  return match && !FAMILY_IMAGES.has(match.image) ? match.image : null;
 }
