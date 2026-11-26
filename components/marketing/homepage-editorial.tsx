@@ -385,49 +385,30 @@ export function HomepageEditorial({
                   className={styles.atelierPhoto}
                 />
               </div>
-              <figcaption>{isArabic ? "العقار" : "THE PROPERTY"}</figcaption>
             </figure>
 
             <div className={styles.atelierNote}>
               {isArabic ? (
                 <>
-                  <strong>عملية شراء<br />واحدة.</strong>
-                  <p>مسؤوليات مختلفة.<br />مسار متصل إلى الأمام.</p>
+                  <p>أمر شراء واحد يربط الفندق والمورد والممول.</p>
                 </>
               ) : (
                 <>
-                  <strong>ONE<br />PURCHASE.</strong>
-                  <p>Different responsibilities.<br />A connected way forward.</p>
+                  <p>One purchase order connects the hotel, the supplier and the funder.</p>
                 </>
               )}
             </div>
 
-            <figure className={`${styles.atelierFigure} ${styles.atelierPeople}`}>
-              <div className={styles.atelierPhotoFrame}>
-                <Image
-                  src="/atelier-people.webp"
-                  alt="Hotel operator and property staff at work"
-                  width={1536}
-                  height={1024}
-                  sizes="(max-width: 650px) 50vw, 420px"
-                  className={styles.atelierPhoto}
-                />
-              </div>
-              <figcaption>{isArabic ? "الفريق" : "THE PEOPLE"}</figcaption>
-            </figure>
           </div>
 
 
           <div className={styles.atelierEngagement}>
-            <p className={styles.atelierScopeNote}>
-              {isArabic
-                ? "هذه نظرة إلى الطريقة المقصودة لترابط الخطوات، وليست دليلاً على أن جميع المسارات مفعّلة."
-                : "How the intended process fits together — not proof that every flow is live."}
-            </p>
+            <p className={styles.atelierScopeNote}>{isArabic ? "عرض توضيحي للعملية" : "Illustrative process"}</p>
+
 
             <div className={styles.atelierRoles}>
               <p className={styles.atelierSectionLabel}>
-                {isArabic ? "الأشخاص حول عملية الشراء" : "THE PEOPLE AROUND THE PURCHASE"}
+                {isArabic ? "من يستخدمه" : "Who uses it"}
               </p>
               <div
                 className={styles.atelierRoleTabs}
@@ -452,7 +433,7 @@ export function HomepageEditorial({
                       moveAtelierTabFocus(event, index, atelierRoles.length, roleTabRefs, setActiveRole)
                     }
                   >
-                    {isArabic ? role.labelAr : role.labelEn} <span aria-hidden="true">↗</span>
+                    {isArabic ? role.labelAr : role.labelEn}
                   </button>
                 ))}
               </div>

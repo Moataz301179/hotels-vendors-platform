@@ -421,7 +421,7 @@ const ar: Record<TranslationKey, string> = {
   "home.procurementContext": "سياق المشتريات",
   "home.contextDetail": "توريد الأثاث والتجهيزات ومراجعة الموردين",
   "home.supplierNetworkKicker": "سجل الموردين",
-  "home.supplierNetworkTitle": "مورد مدرج",
+  "home.supplierNetworkTitle": "موردًا مدرجًا",
   "home.supplierNetworkBasis": "لقطة من السجل بتاريخ 21 نوفمبر 2026. الإدراج لا يعني التحقق أو الانضمام.",
   "home.supplierMarksNote": "أسماء الموردين وشعاراتهم مرجعية. الإدراج لا يعني أن المورد انضم أو يؤيد HotelsVendors.",
   "home.browseRegistry": "تصفح سجل الموردين",
