@@ -27,7 +27,8 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
-import { HomeScrollStory, HomeHovinSection, HomeCategoryStrip } from "./home-scroll-story";
+import { HomeScrollStory, HomeCategoryStrip } from "./home-scroll-story";
+import { HomeHovinSection } from "./home-hovin";
 
 type FeaturedProduct = {
   id: string;
