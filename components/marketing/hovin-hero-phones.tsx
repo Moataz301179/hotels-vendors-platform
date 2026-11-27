@@ -36,7 +36,7 @@ export function PhoneShell({ children, label }: { children: React.ReactNode; lab
         </div>
         <div className={styles.appHeader}>
           <span className={styles.wordmark}>
-            <Image src="/brand/hovin/wordmark.jpg" alt="HOVIN" width={120} height={42} />
+            <Image src="/brand/hovin/app-icon-purple.png" alt="HOVIN" width={22} height={23} />
           </span>
           <ExampleChip />
         </div>
