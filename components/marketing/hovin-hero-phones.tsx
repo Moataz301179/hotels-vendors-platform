@@ -23,7 +23,7 @@ function ExampleChip() {
   return <span className={styles.verified}>{t("hovin.example.chip")}</span>;
 }
 
-function PhoneShell({ children, label }: { children: React.ReactNode; label: string }) {
+export function PhoneShell({ children, label }: { children: React.ReactNode; label: string }) {
   return (
     <div className={styles.phone} aria-label={label}>
       <span className={styles.volumeButtons} aria-hidden="true" />
@@ -138,3 +138,93 @@ export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogP
     </div>
   );
 }
+
+export function HovinScreenCamera() {
+  return (
+<PhoneShell label="HOVIN receiving camera scanning a delivered item">
+          <div className={styles.cameraBody}>
+            <div className={styles.cameraTopline}>
+              <span>RECEIVING CAMERA</span>
+              <strong>PO-0421</strong>
+            </div>
+            <div className={styles.cameraView}>
+              <div className={styles.liveCameraScene} aria-hidden="true">
+                <span className={styles.loadingBay} />
+                <span className={styles.receivingCarton}><i /></span>
+                <span className={styles.barcode} />
+                <span className={styles.itemBottle} />
+                <span className={styles.itemBox} />
+              </div>
+              <span className={styles.scanShade} aria-hidden="true" />
+              <span className={styles.scanFrame} aria-hidden="true"><i /><i /><i /><i /></span>
+              <span className={styles.scanLine} aria-hidden="true" />
+              <p>Hold barcode inside frame</p>
+            </div>
+            <div className={styles.scanResult}>
+              <span>ITEM IDENTIFIED</span>
+              <strong>Guest-room amenities</strong>
+              <small>Delivery line matched · Confirm quantity next</small>
+            </div>
+            <button type="button" className={styles.shutter} aria-label="Capture receiving evidence"><span /></button>
+          </div>
+          <div className={styles.nav}><span>Receipt</span><span>Camera</span><span>Evidence</span></div>
+        </PhoneShell>
+  );
+}
+
+export function HovinScreenReceiving() {
+  return (
+<PhoneShell label="HOVIN hotel receiving preview">
+          <div className={styles.body}>
+            <p className={styles.kicker}>HOTEL RECEIVING</p>
+            <h3>Receiving is ready.</h3>
+            <div className={styles.statRow}>
+              <div><strong>03</strong><span>Ready</span></div>
+              <div><strong>01</strong><span>Exception</span></div>
+              <div><strong>48h</strong><span>Settlement</span></div>
+            </div>
+            <div className={styles.handoffCard}>
+              <span>NEXT HANDOFF</span>
+              <strong>Food & beverage delivery</strong>
+              <small>Assigned · Payment guaranteed</small>
+              <button type="button">Open receipt →</button>
+            </div>
+            <div className={styles.checkRow}><CheckMark /><span>Quantity confirmation</span></div>
+            <div className={styles.checkRow}><CheckMark /><span>Photo evidence attached</span></div>
+          </div>
+          <div className={styles.nav}><span>Inbound</span><span>Scan</span><span>Handoff</span></div>
+        </PhoneShell>
+  );
+}
+
+export function HovinScreenCatalogue({ catalogProducts = [] }: { catalogProducts?: CatalogProduct[] }) {
+  const { t } = useLanguage();
+  return (
+<PhoneShell label="HOVIN hospitality catalogue preview">
+          <div className={styles.body}>
+            <p className={styles.kicker}>HOSPITALITY CATALOGUE</p>
+            <h3>Product references.</h3>
+            <div className={styles.search}>Search tea, linen, amenities…</div>
+            <div className={styles.productGrid}>
+              {catalogProducts.length
+                ? catalogProducts.map((product) => (
+                    <div key={product.label} className={styles.productTile}>
+                      <span><Image src={product.image} alt="" width={120} height={80} /></span>
+                      <strong>{product.label}</strong>
+                    </div>
+                  ))
+                : EXAMPLE_ITEMS.map((key) => (
+                    <div key={key} className={styles.productTile}>
+                      <span aria-hidden="true" className={styles.productPlaceholder} />
+                      <strong>{t(key)}</strong>
+                      <small>{t("hovin.example.item")}</small>
+                    </div>
+                  ))}
+            </div>
+            <button type="button" className={styles.catalogueAction}>Browse catalogue →</button>
+          </div>
+          <div className={styles.nav}><span>Catalogue</span><span>Search</span><span>Request</span></div>
+        </PhoneShell>
+  );
+}
+
