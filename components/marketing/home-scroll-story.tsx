@@ -143,6 +143,89 @@ const SLIDES: Slide[] = [
   },
 ];
 
+
+function Visual({ id, i }: { id: string; i: number }) {
+  const T = (en: string, ar: string) => (i ? ar : en);
+  if (id === "offers")
+    return (
+      <div className={styles.v}>
+        {[["A", "30", 78], ["B", "0", 54], ["C", "45", 66]].map(([k, d, w], n) => (
+          <div key={k as string} className={styles.offer} data-best={n === 0 ? "1" : "0"} style={{ ["--n" as string]: n }}>
+            <div className={styles.offerTop}><strong>{T("Offer", "عرض")} {k}</strong><span>{n === 0 ? T("Best fit", "الأنسب") : T("Received", "مستلم")}</span></div>
+            <div className={styles.bar}><i style={{ width: `${w}%` }} /></div>
+            <div className={styles.chips}><b>{T("Min. order", "الحد الأدنى")}</b><b>{d === "0" ? T("Prepaid", "مدفوع مسبقًا") : `${d} ${T("days", "يومًا")}`}</b></div>
+          </div>
+        ))}
+        <p className={styles.cap}>{T("Sample data", "بيانات تجريبية")}</p>
+      </div>
+    );
+  if (id === "threads")
+    return (
+      <div className={styles.v}>
+        <div className={styles.trail}>
+          {[T("Request sent", "أُرسل الطلب"), T("Offers arriving", "وصول العروض"), T("Order confirmed", "تأكيد الطلب"), T("Delivered", "تم التسليم")].map((x, n) => (
+            <div key={x} className={styles.node} style={{ ["--n" as string]: n }} data-on={n < 2 ? "1" : "0"}><span /><p>{x}</p></div>
+          ))}
+        </div>
+        <p className={styles.cap}>{T("Sample request", "طلب تجريبي")}</p>
+      </div>
+    );
+  if (id === "suppliers")
+    return (
+      <div className={styles.v}>
+        <div className={styles.sheet} style={{ ["--n" as string]: 0 }}>
+          <small>{T("Request", "طلب")}</small>
+          <p>{T("Bed linen, king", "ملاءات سرير كينج")}<b>120</b></p>
+          <p>{T("Delivery area", "منطقة التسليم")}<b>{T("Hurghada", "الغردقة")}</b></p>
+        </div>
+        <div className={styles.sheet} data-reply="1" style={{ ["--n" as string]: 1 }}>
+          <small>{T("Your reply", "ردك")}</small>
+          <div className={styles.bar}><i style={{ width: "62%" }} /></div>
+          <div className={styles.chips}><b>{T("Your price", "سعرك")}</b><b>{T("Your terms", "شروطك")}</b></div>
+        </div>
+        <p className={styles.cap}>{T("Sample request", "طلب تجريبي")}</p>
+      </div>
+    );
+  if (id === "funders")
+    return (
+      <div className={styles.v}>
+        <div className={styles.sheet} style={{ ["--n" as string]: 0 }}>
+          <small>PO-1042</small>
+          <p>{T("Bed linen, king", "ملاءات سرير كينج")}<b>120</b></p>
+          <p>{T("Bath towels", "مناشف")}<b>300</b></p>
+        </div>
+        <div className={styles.sheet} data-reply="1" style={{ ["--n" as string]: 1 }}>
+          <small>{T("Funder review", "مراجعة الممول")}</small>
+          <div className={styles.chips}><b data-w="1">{T("Reviewing", "قيد المراجعة")}</b><b>{T("Funder decides", "القرار للممول")}</b></div>
+        </div>
+        <p className={styles.cap}>{T("Sample request", "طلب تجريبي")}</p>
+      </div>
+    );
+  if (id === "record")
+    return (
+      <div className={styles.v}>
+        <div className={styles.ring}>
+          <div className={styles.core}><small>PO-1042</small><b>{T("Confirmed", "مؤكد")}</b></div>
+          {[T("Hotel", "الفندق"), T("Supplier", "المورد"), T("Funder", "الممول"), T("Carrier", "الناقل")].map((x, n) => (
+            <span key={x} className={styles.party} data-p={n} style={{ ["--n" as string]: n }}>{x}</span>
+          ))}
+        </div>
+        <p className={styles.cap}>{T("Sample record", "سجل تجريبي")}</p>
+      </div>
+    );
+  return (
+    <div className={styles.v}>
+      {[[T("Linen", "الملاءات"), 60], [T("Towels", "المناشف"), 40], [T("Budget check", "فحص الميزانية"), 85]].map(([k, w], n) => (
+        <div key={k as string} className={styles.split} style={{ ["--n" as string]: n }}>
+          <p><span>{k}</span><em>{n === 2 ? T("Within", "ضمن") : `${w}%`}</em></p>
+          <div className={styles.bar}><i style={{ width: `${w}%` }} /></div>
+        </div>
+      ))}
+      <p className={styles.cap}>{T("Testing, sample data, not live", "قيد الاختبار، بيانات تجريبية، غير مباشر")}</p>
+    </div>
+  );
+}
+
 export function HomeScrollStory() {
   const { isArabic } = useLanguage();
   const i = isArabic ? 1 : 0;
@@ -205,6 +288,7 @@ export function HomeScrollStory() {
         {SLIDES.map((s, n) => (
           <article key={s.id} className={styles.card} data-card data-in="0" style={{ zIndex: n + 1 }}>
             <div className={styles.copy}>
+              <span className={styles.num}>{String(n + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}</span>
               <span className={styles.tag}>{s.tag[i]}</span>
               <h2>{s.title[i]}</h2>
               <p>{s.line[i]}</p>
@@ -214,24 +298,7 @@ export function HomeScrollStory() {
                 ))}
               </ul>
             </div>
-            <div className={styles.stage} aria-hidden="true">
-              <div className={styles.ui}>
-                <div className={styles.uiHead}>
-                  <strong>{s.panelTitle[i]}</strong>
-                  <span className={styles.badge}>{s.badge[i]}</span>
-                </div>
-                <ul className={styles.uiRows}>
-                  {s.rows.map((r, k) => (
-                    <li key={r.a} style={{ transitionDelay: `${180 + k * 140}ms` }} data-tone={r.tone ?? "plain"}>
-                      <span>{r.a}</span>
-                      <span>{r.b ?? ""}</span>
-                      <em>{r.c ?? ""}</em>
-                    </li>
-                  ))}
-                </ul>
-                <div className={styles.uiFoot}>{s.foot[i]}</div>
-              </div>
-            </div>
+            <div className={styles.stage} aria-hidden="true"><Visual id={s.id} i={i} /></div>
           </article>
         ))}
       </div>
