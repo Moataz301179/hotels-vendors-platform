@@ -130,12 +130,12 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
             <div
               className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
               style={{
-                backgroundColor: "var(--hv-surface)",
-                border: "2px solid var(--hv-button-bg)",
+                backgroundColor: "#4C404E",
+                border: "2px solid #D9CFDB",
                 boxShadow: "none",
               }}
             >
-              <Icon size={24} color="var(--hv-text-primary)" strokeWidth={2} />
+              <Icon size={24} color="#FFFFFF" strokeWidth={2} />
             </div>
             <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--hv-button-bg)] border-2 border-[var(--hv-text-secondary)] animate-pulse" />
             <div className="absolute -top-12 right-0 max-w-[calc(100vw-3rem)] px-3 py-1.5 rounded-lg border text-[11px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" style={{ background: "var(--hv-surface)", borderColor: "var(--hv-border)", color: "var(--hv-text-primary)" }}>
