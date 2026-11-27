@@ -60,6 +60,28 @@
   .bar i { transform: scaleX(1); transition: none; }
   .trail::before { transform: scaleY(.5); transition: none; }
 }
+
+button.offer, button.node, button.party { font: inherit; text-align: start; cursor: pointer; width: 100%; }
+button.offer { display: block; }
+.offer[data-sel="1"] { border-color: #262027; box-shadow: 0 18px 40px rgba(38,32,39,.14); }
+.offerTop { display: flex; justify-content: space-between; }
+.detail { background: #fff; border: 1px solid #DAD3DD; border-radius: 4px; padding: 16px 22px; animation: pop .45s cubic-bezier(.2,.7,.2,1); }
+.detail small { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #6B5D6B; margin-bottom: 8px; }
+.detail p { display: flex; justify-content: space-between; margin: 0; padding: 7px 0; font-size: 15px; color: #262027; max-width: none; }
+.detail[data-dark="1"] { background: #262027; border-color: #262027; }
+.detail[data-dark="1"] small { color: #C8BECA; } .detail[data-dark="1"] p { color: #fff; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.gap { margin-top: 18px !important; }
+.chips button { font: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; border: 1px solid #D0CAD3; border-radius: 999px; background: transparent; color: #262027; cursor: pointer; }
+.chips button[data-on="1"] { background: #262027; color: #fff; border-color: #262027; }
+.chips button[data-w="1"] { background: #B7791F; border-color: #B7791F; color: #fff; }
+.node { background: none; border: 0; padding: 0; }
+.trail::before { transform: scaleY(var(--fill, 0)) !important; }
+.core span { font-size: 12px; color: #4C404E; padding: 0 10px; line-height: 1.4; }
+.party { cursor: pointer; font: inherit; font-size: 13px; }
+.party[data-on="1"] { background: #262027; color: #fff; border-color: #262027; }
+.range { width: 100%; margin-top: 16px; accent-color: #262027; }
+@media (max-width: 899px) { .core { inset: 24%; } }
 .hovin { background: var(--hv-canvas, #E9E8EC); padding: 24px 0 96px; }
 .hovinShell { max-width: 1180px; margin: 0 auto; padding: 44px; border-radius: 28px; background: #FFFFFF; border: 1px solid #D8D5DB; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
 .hovinShell h2 { margin: 14px 0 12px; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; font-weight: 500; color: #262027; }
