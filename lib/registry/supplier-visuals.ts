@@ -54,9 +54,9 @@ function normalizeHost(value: string | null | undefined) {
 export function supplierVisualFor(id: string, website?: string | null) {
   const visual = byId.get(id) ?? byHost.get(normalizeHost(website) ?? '') ?? null;
   if (!visual) return visual;
+  // Only the allowlisted (strict) photos ship to the public site; they are release assets. Logos and everything else stay behind the gate.
   if (SCRAPED_SUPPLIER_MEDIA_ENABLED) return curate(visual);
-  // Scraped logos and photos stay off the public site until display rights are confirmed.
-  return { ...visual, logo: null, images: [] };
+  return { ...visual, logo: null, images: curate(visual).images };
 }
 
 export function supplierImageFor(id: string, website?: string | null) {
