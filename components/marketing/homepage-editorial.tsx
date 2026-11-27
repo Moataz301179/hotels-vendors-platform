@@ -27,7 +27,7 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
-import { HomeScrollStory } from "./home-scroll-story";
+import { HomeScrollStory, HomeHovinSection } from "./home-scroll-story";
 
 type FeaturedProduct = {
   id: string;
@@ -403,110 +403,14 @@ export function HomepageEditorial({
           </div>
 
 
-          <HomeScrollStory />
-
-          <div className={styles.atelierEngagement}>
-            <p className={styles.atelierScopeNote}>{isArabic ? "عرض توضيحي للعملية" : "Illustrative process"}</p>
-
-
-            <div className={styles.atelierRoles}>
-              <p className={styles.atelierSectionLabel}>
-                {isArabic ? "من يستخدمه" : "Who uses it"}
-              </p>
-              <div
-                className={styles.atelierRoleTabs}
-                role="tablist"
-                aria-label={isArabic ? "استكشف أدوار المشاركين" : "Explore participant roles"}
-              >
-                {atelierRoles.map((role, index) => (
-                  <button
-                    key={role.id}
-                    ref={(node) => {
-                      roleTabRefs.current[index] = node;
-                    }}
-                    id={`${rolePanelId}-tab-${role.id}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={index === activeRole}
-                    aria-controls={`${rolePanelId}-panel`}
-                    tabIndex={index === activeRole ? 0 : -1}
-                    className={styles.atelierRoleTab}
-                    onClick={() => setActiveRole(index)}
-                    onKeyDown={(event) =>
-                      moveAtelierTabFocus(event, index, atelierRoles.length, roleTabRefs, setActiveRole)
-                    }
-                  >
-                    {isArabic ? role.labelAr : role.labelEn}
-                  </button>
-                ))}
-              </div>
-              <div
-                className={styles.atelierRoleCopy}
-                id={`${rolePanelId}-panel`}
-                role="tabpanel"
-                aria-labelledby={`${rolePanelId}-tab-${atelierRoles[activeRole].id}`}
-                tabIndex={0}
-                aria-live="polite"
-              >
-                <h3>{isArabic ? atelierRoles[activeRole].headingAr : atelierRoles[activeRole].headingEn}</h3>
-                <p>{isArabic ? atelierRoles[activeRole].bodyAr : atelierRoles[activeRole].bodyEn}</p>
-              </div>
-              <p className={styles.atelierDelivery}>
-                {isArabic
-                  ? "يتبع التسليم احتياجات الطلب. قد يقوم المورد بالتسليم مباشرة؛ ويشارك ناقل منفصل عند الحاجة إلى الشحن."
-                  : "Delivery follows the order's needs. The supplier may deliver directly; a separate carrier participates when shipping is needed."}
-              </p>
-            </div>
-
-            <div className={styles.atelierFlow}>
-              <p className={styles.atelierSectionLabel}>
-                {isArabic ? "تتبع عملية شراء واحدة" : "FOLLOW ONE PURCHASE"}
-              </p>
-              <div
-                className={styles.atelierFlowButtons}
-                role="tablist"
-                aria-label={isArabic ? "مراحل الشراء" : "Purchase stages"}
-              >
-                {atelierSteps.map((step, index) => (
-                  <button
-                    key={step.id}
-                    ref={(node) => {
-                      stepTabRefs.current[index] = node;
-                    }}
-                    id={`${stepPanelId}-tab-${step.id}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={index === activeStep}
-                    aria-controls={`${stepPanelId}-panel`}
-                    tabIndex={index === activeStep ? 0 : -1}
-                    className={styles.atelierFlowButton}
-                    onClick={() => setActiveStep(index)}
-                    onKeyDown={(event) =>
-                      moveAtelierTabFocus(event, index, atelierSteps.length, stepTabRefs, setActiveStep)
-                    }
-                  >
-                    <span>{step.number}</span>{isArabic ? step.labelAr : step.labelEn}
-                  </button>
-                ))}
-              </div>
-              <div
-                className={styles.atelierFlowDetail}
-                id={`${stepPanelId}-panel`}
-                role="tabpanel"
-                aria-labelledby={`${stepPanelId}-tab-${atelierSteps[activeStep].id}`}
-                tabIndex={0}
-                aria-live="polite"
-              >
-                <span>{atelierSteps[activeStep].number}</span>
-                <h3>{isArabic ? atelierSteps[activeStep].headingAr : atelierSteps[activeStep].headingEn}</h3>
-                <p>{isArabic ? atelierSteps[activeStep].bodyAr : atelierSteps[activeStep].bodyEn}</p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
+      <HomeScrollStory />
+
       <FeaturedProducts products={featuredProducts} catalogueTotals={catalogueTotals} />
+
+      <HomeHovinSection />
 
     </div>
   );

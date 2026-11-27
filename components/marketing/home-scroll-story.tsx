@@ -238,3 +238,30 @@ export function HomeScrollStory() {
     </section>
   );
 }
+
+export function HomeHovinSection() {
+  const { isArabic } = useLanguage();
+  return (
+    <section className={styles.hovin} aria-labelledby="home-hovin-title">
+      <div className={styles.hovinShell}>
+        <div>
+          <span className={styles.tag}>HOVIN</span>
+          <h2 id="home-hovin-title">{isArabic ? "تطبيق HOVIN للجوال" : "HOVIN, the mobile companion"}</h2>
+          <p>
+            {isArabic
+              ? "مخصص لإرسال الطلبات والموافقة والاستلام من الهاتف. لم يُعرض بعد كخدمة مباشرة."
+              : "Intended for order placement, sign-off and receiving from a phone. It is not presented as live yet."}
+          </p>
+          <a className={styles.hovinLink} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more"}</a>
+        </div>
+        <div className={styles.phone} aria-hidden="true">
+          <div className={styles.phoneBar} />
+          <div className={styles.phoneRow}><span>PO-1042</span><em>{isArabic ? "للاستلام" : "To receive"}</em></div>
+          <div className={styles.phoneRow}><span>{isArabic ? "ملاءات سرير" : "Bed linen"}</span><em>120</em></div>
+          <div className={styles.phoneRow}><span>{isArabic ? "مناشف" : "Bath towels"}</span><em>300</em></div>
+          <div className={styles.phoneBtn}>{isArabic ? "تأكيد الاستلام" : "Confirm receipt"}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
