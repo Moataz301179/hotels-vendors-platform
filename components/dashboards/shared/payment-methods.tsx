@@ -180,8 +180,8 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
         {methodSelector}
         <div className="p-5 rounded-xl bg-surface-raised border border-subtle">
           <div className="flex items-center gap-2 mb-4">
-            <CheckCircle2 size={16} className="text-emerald-400" />
-            <span className="text-sm font-semibold text-emerald-400">Fawry Reference Created</span>
+            <CheckCircle2 size={16} className="text-stone-400" />
+            <span className="text-sm font-semibold text-stone-400">Fawry Reference Created</span>
           </div>
 
           <div className="text-center mb-4">
@@ -194,7 +194,7 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
                 onClick={() => copyToClipboard(fawryData.referenceNumber)}
                 className="p-2 rounded-lg hover:bg-surface-raised text-foreground-muted hover:text-foreground-tertiary transition-colors"
               >
-                {copied ? <CheckCircle2 size={16} className="text-emerald-400" /> : <Copy size={16} />}
+                {copied ? <CheckCircle2 size={16} className="text-stone-400" /> : <Copy size={16} />}
               </button>
             </div>
           </div>
@@ -238,7 +238,7 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
             </button>
             <button
               onClick={() => onPaymentComplete?.()}
-              className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium hover:bg-emerald-500/20 transition-colors flex-1"
+              className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-stone-500/10 border border-stone-500/20 text-stone-400 text-sm font-medium hover:bg-stone-500/20 transition-colors flex-1"
             >
               <CheckCircle2 size={14} />
               I've Paid
@@ -273,7 +273,7 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
             </a>
             <button
               onClick={() => onPaymentComplete?.()}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium hover:bg-emerald-500/20 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-500/10 border border-stone-500/20 text-stone-400 text-sm font-medium hover:bg-stone-500/20 transition-colors"
             >
               <CheckCircle2 size={14} />
               I've Paid

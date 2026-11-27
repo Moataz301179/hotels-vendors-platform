@@ -126,7 +126,7 @@ export function ToastHost() {
           key={toast.id}
           className={`anim-rise pointer-events-auto flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm shadow-lg ${
             toast.tone === "ok"
-              ? "border-emerald-600/30 bg-emerald-50 text-emerald-900 bg-emerald-50 text-emerald-900"
+              ? "border-stone-600/30 bg-stone-50 text-stone-900 bg-stone-50 text-stone-900"
               : toast.tone === "warn"
                 ? "border-amber-500/30 bg-amber-50 text-amber-900 bg-amber-50 text-amber-900"
                 : "border-red-600/30 bg-red-50 text-red-900 bg-red-50 text-red-900"

@@ -134,8 +134,8 @@ export function InteractiveSandbox() {
                 <div className="flex gap-1">
                   {approvalSteps.map((s, i) => (
                     <div key={s} className="flex-1">
-                      <div className={`h-1.5 rounded-full ${approval > i ? "bg-emerald-500" : "bg-slate-200"}`} />
-                      <div className={`text-[9px] mt-1 text-center ${approval > i ? "text-emerald-700" : "text-slate-400"}`}>{s}</div>
+                      <div className={`h-1.5 rounded-full ${approval > i ? "bg-stone-500" : "bg-slate-200"}`} />
+                      <div className={`text-[9px] mt-1 text-center ${approval > i ? "text-stone-700" : "text-slate-400"}`}>{s}</div>
                     </div>
                   ))}
                 </div>
@@ -147,7 +147,7 @@ export function InteractiveSandbox() {
             <>
               {actionBtn("Trigger 48h Cash-Out via Licensed Funder", Landmark, runCashOut)}
               {actionBtn("Simulate HOVIN Dock Scan", ScanLine, runDockScan)}
-              <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs text-emerald-800">
+              <div className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs text-stone-800">
                 <span className="font-bold">Licensed Funder Referral</span> · 0% subscription · 48h target liquidity fixing
               </div>
             </>
@@ -173,7 +173,7 @@ export function InteractiveSandbox() {
           <div className="flex items-center gap-1.5 mb-3">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-stone-500/70" />
             <span className="ml-2 text-[10px] font-mono text-slate-400">hotelsvendors-agent — live trace</span>
           </div>
           <div className="space-y-1.5 font-mono text-[11px] leading-relaxed">
@@ -181,7 +181,7 @@ export function InteractiveSandbox() {
               <div key={i} className="flex gap-2">
                 <span className="text-slate-500 shrink-0">{tr.t}</span>
                 <span className={
-                  tr.ok === undefined ? "text-slate-300" : tr.ok ? "text-emerald-400" : "text-amber-400"
+                  tr.ok === undefined ? "text-slate-300" : tr.ok ? "text-stone-400" : "text-amber-400"
                 }>{tr.txt}</span>
               </div>
             ))}

@@ -205,7 +205,7 @@ export function SuppliersDirectory() {
                   .join("")
                   .toUpperCase()}
               </div>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-100 text-[9px] font-semibold text-emerald-600 uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-stone-50 border border-stone-100 text-[9px] font-semibold text-stone-600 uppercase tracking-wider">
                 <CheckCircle2 className="w-2.5 h-2.5" />
                 Verified
               </span>

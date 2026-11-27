@@ -57,7 +57,7 @@ export function ShippingDashboard() {
   const metricItems = [
     { label: "Total shipment plans", value: fmt(summary.total), icon: Truck, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Route drafts and active plans" },
     { label: "In Transit", value: fmt(summary.inTransit), icon: MapPin, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Currently moving or assigned" },
-    { label: "Delivered", value: fmt(summary.delivered), icon: CheckCircle2, iconBg: "bg-emerald-100 text-emerald-600", description: "Completed with evidence" },
+    { label: "Delivered", value: fmt(summary.delivered), icon: CheckCircle2, iconBg: "bg-stone-100 text-stone-600", description: "Completed with evidence" },
     { label: "Pending", value: fmt(summary.pending), icon: Clock, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Awaiting assignment" },
   ];
 

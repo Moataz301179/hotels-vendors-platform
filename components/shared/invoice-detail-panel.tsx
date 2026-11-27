@@ -33,15 +33,15 @@ interface InvoiceDetailPanelProps {
 }
 
 const paymentConfig: Record<string, { bg: string; text: string; dot: string; label: string }> = {
-  PAID: { bg: "bg-emerald-500/10", text: "text-emerald-400", dot: "bg-emerald-400", label: "Paid" },
+  PAID: { bg: "bg-stone-500/10", text: "text-stone-400", dot: "bg-stone-400", label: "Paid" },
   UNPAID: { bg: "bg-amber-500/10", text: "text-amber-400", dot: "bg-amber-400", label: "Unpaid" },
-  PARTIAL: { bg: "bg-blue-500/10", text: "text-blue-400", dot: "bg-blue-400", label: "Partial" },
+  PARTIAL: { bg: "bg-stone-500/10", text: "text-stone-400", dot: "bg-stone-400", label: "Partial" },
   REFUNDED: { bg: "bg-white/10", text: "text-foreground-muted", dot: "bg-white/40", label: "Refunded" },
 };
 
 const etaConfig: Record<string, { bg: string; text: string; label: string }> = {
-  ACCEPTED: { bg: "bg-emerald-500/10", text: "text-emerald-400", label: "ETA Accepted" },
-  VALIDATED: { bg: "bg-emerald-500/10", text: "text-emerald-400", label: "ETA Validated" },
+  ACCEPTED: { bg: "bg-stone-500/10", text: "text-stone-400", label: "ETA Accepted" },
+  VALIDATED: { bg: "bg-stone-500/10", text: "text-stone-400", label: "ETA Validated" },
   PENDING: { bg: "bg-amber-500/10", text: "text-amber-400", label: "ETA Pending" },
   REJECTED: { bg: "bg-red-500/10", text: "text-red-400", label: "ETA Rejected" },
 };

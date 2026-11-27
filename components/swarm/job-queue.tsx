@@ -24,10 +24,10 @@ interface JobQueueProps {
 
 const statusConfig: Record<string, { color: string; label: string }> = {
   PENDING: { color: "text-white/50", label: "Pending" },
-  SCHEDULED: { color: "text-blue-400", label: "Scheduled" },
-  RUNNING: { color: "text-emerald-400", label: "Running" },
+  SCHEDULED: { color: "text-stone-400", label: "Scheduled" },
+  RUNNING: { color: "text-stone-400", label: "Running" },
   WAITING_APPROVAL: { color: "text-amber-400", label: "Needs Approval" },
-  COMPLETED: { color: "text-emerald-400", label: "Completed" },
+  COMPLETED: { color: "text-stone-400", label: "Completed" },
   FAILED: { color: "text-red-400", label: "Failed" },
   RETRYING: { color: "text-amber-400", label: "Retrying" },
 };
@@ -120,7 +120,7 @@ export function JobQueue({ jobs, onApprove, onRefresh }: JobQueueProps) {
                 {job.status === "WAITING_APPROVAL" && (
                   <button
                     onClick={() => onApprove(job.id)}
-                    className="px-3 py-1 rounded-md bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 text-xs transition-colors ml-2"
+                    className="px-3 py-1 rounded-md bg-stone-500/20 text-stone-400 hover:bg-stone-500/30 text-xs transition-colors ml-2"
                   >
                     Approve
                   </button>

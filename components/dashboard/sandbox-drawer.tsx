@@ -61,7 +61,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
           </div>
           <div className="flex justify-between text-xs">
             <span className="text-slate-500">Status</span>
-            <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-stone-100 text-stone-800 border border-stone-300">
               {order.status}
             </span>
           </div>
@@ -116,8 +116,8 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
               <div className="p-3 rounded-md bg-slate-50 border border-slate-200">
                 <div className="text-xs text-slate-500 mb-1">Digital GRN Status</div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 size={14} className="text-emerald-600" />
-                  <span className="text-xs font-medium text-emerald-700">Goods Received & Verified</span>
+                  <CheckCircle2 size={14} className="text-stone-600" />
+                  <span className="text-xs font-medium text-stone-700">Goods Received & Verified</span>
                 </div>
               </div>
               <div className="text-xs text-slate-500">
@@ -141,7 +141,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
 }`}
                 </pre>
               </div>
-              <div className="flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2">
+              <div className="flex items-center gap-2 text-xs text-stone-700 bg-stone-50 border border-stone-200 rounded-md px-3 py-2">
                 <CheckCircle2 size={12} />
                 ETA e-Invoice generated & submitted
               </div>
@@ -152,8 +152,8 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
             <div className="space-y-3">
               <div className="p-4 rounded-md border border-slate-200 bg-white">
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="w-8 h-8 rounded bg-emerald-100 flex items-center justify-center">
-                    <Landmark size={14} className="text-emerald-700" />
+                  <div className="w-8 h-8 rounded bg-stone-100 flex items-center justify-center">
+                    <Landmark size={14} className="text-stone-700" />
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-slate-900">48-Hour Factoring via Licensed Funder</div>
@@ -176,7 +176,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
                   </div>
                   <div className="flex justify-between pt-2 border-t border-slate-100">
                     <span className="text-slate-900 font-semibold">Net Payout</span>
-                    <span className="text-emerald-700 font-semibold">EGP {(order.total * 0.979).toLocaleString()}</span>
+                    <span className="text-stone-700 font-semibold">EGP {(order.total * 0.979).toLocaleString()}</span>
                   </div>
                 </div>
 

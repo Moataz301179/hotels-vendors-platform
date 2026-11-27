@@ -62,7 +62,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
         <div className="flex items-start justify-between px-5 pt-5 pb-4 border-b border-slate-200">
           <div>
             <div className="flex items-center gap-2">
-              <Banknote size={16} className="text-emerald-600" />
+              <Banknote size={16} className="text-stone-600" />
               <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Funding referral</span>
             </div>
             <h3 className="mt-1 text-lg font-bold text-slate-900 tracking-tight">Referral breakdown</h3>
@@ -98,7 +98,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
         <div className="mx-5 py-4 border-t border-slate-200">
           <div className="flex items-center justify-between">
             <span className="text-sm text-slate-600">Indicative Net (provider-confirmed)</span>
-            <span className="text-xl font-bold text-emerald-700 tabular-nums">
+            <span className="text-xl font-bold text-stone-700 tabular-nums">
               EGP {net.toLocaleString("en-EG")}
             </span>
           </div>
@@ -118,7 +118,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
           ].map((b) => (
             <div
               key={b.label}
-              className="flex items-center gap-1.5 px-2 py-1.5 rounded border border-emerald-200 bg-emerald-50 text-emerald-800 text-[10px] font-semibold"
+              className="flex items-center gap-1.5 px-2 py-1.5 rounded border border-stone-200 bg-stone-50 text-stone-800 text-[10px] font-semibold"
             >
               <b.icon size={12} />
               {b.label}
@@ -131,7 +131,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
           <button
             disabled={!canDisburse}
             onClick={onClose}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-md hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-stone-600 text-white text-sm font-semibold rounded-md hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <Clock size={14} />
             Continue to referral

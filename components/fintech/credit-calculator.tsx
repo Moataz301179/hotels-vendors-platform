@@ -31,8 +31,8 @@ export function CreditCalculator() {
   return (
     <div className="p-6 rounded-2xl bg-[#0f0f0f] border border-white/[0.06]">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-          <Calculator className="w-5 h-5 text-emerald-400" />
+        <div className="w-10 h-10 rounded-xl bg-stone-500/10 border border-stone-500/20 flex items-center justify-center">
+          <Calculator className="w-5 h-5 text-stone-400" />
         </div>
         <div>
           <h3 className="text-[16px] font-semibold text-white">Credit Line Calculator</h3>
@@ -59,7 +59,7 @@ export function CreditCalculator() {
         <div className="space-y-3">
           <FlowRow label="Supplier receives (cash now)" amount={format(results.supplierGets)} color="text-white" icon={<Wallet className="w-4 h-4" />} />
           <FlowRow label="Factoring company earns" amount={format(results.factoringCost)} color="text-amber-400" icon={<TrendingUp className="w-4 h-4" />} />
-          <FlowRow label="HOTELSVENDORS keeps" amount={format(results.netProfit)} color="text-purple-400" icon={<Building2 className="w-4 h-4" />} bold />
+          <FlowRow label="HOTELSVENDORS keeps" amount={format(results.netProfit)} color="text-stone-400" icon={<Building2 className="w-4 h-4" />} bold />
         </div>
       </div>
     </div>
@@ -86,7 +86,7 @@ function Input({ label, value, onChange, step = "1", icon }: { label: string; va
 
 function MetricCard({ label, value, sub, color }: { label: string; value: string; sub: string; color: string }) {
   const colors: Record<string, string> = {
-    emerald: "text-emerald-400", amber: "text-amber-400", blue: "text-blue-400", purple: "text-purple-400",
+    emerald: "text-stone-400", amber: "text-amber-400", blue: "text-stone-400", purple: "text-stone-400",
   };
   return (
     <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
