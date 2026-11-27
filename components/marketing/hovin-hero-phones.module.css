@@ -583,3 +583,7 @@
 .wordmark { width: auto; height: auto; border: 0; background: transparent; display: flex; align-items: center; }
 .wordmark img { width: 22px; height: auto; }
 .dynamicIsland { border-radius: 999px !important; }
+
+/* HOVIN app dark theme: same tokens, dark mauve / OLED ground. */
+.screen[data-hovin-theme="dark"] { --hv-bg-canvas: #0E0C10; --hv-bg-surface: #141116; --hv-bg-elevated: #1B171E; --hv-text-primary: #F4EFF5; --hv-text-secondary: #A99DAC; --hv-border-subtle: #2E2832; background: #0E0C10; color: #F4EFF5; }
+.screen[data-hovin-theme="dark"] .homeIndicator { background: #F4EFF5; }

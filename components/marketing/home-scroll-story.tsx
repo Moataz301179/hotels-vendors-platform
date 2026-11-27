@@ -272,8 +272,8 @@ function Visual({ id, i }: { id: string; i: number }) {
 export function HomeScrollStory() {
   const { isArabic } = useLanguage();
   const i = isArabic ? 1 : 0;
-  const [dark, setDark] = useState(false);
-  useEffect(() => { setDark(new URLSearchParams(window.location.search).get("v") === "dark"); }, []);
+  const [dark, setDark] = useState(true);
+  useEffect(() => { setDark(new URLSearchParams(window.location.search).get("v") !== "light"); }, []);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

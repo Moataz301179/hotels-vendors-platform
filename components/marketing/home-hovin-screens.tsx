@@ -58,7 +58,7 @@ const ROWS = [
   [["Cleaning supplies", "مستلزمات تنظيف"], "ex"],
 ] as const;
 
-export function HovinReceivingDemo({ play }: { play: boolean }) {
+export function HovinReceivingDemo({ play, dark = false }: { play: boolean; dark?: boolean }) {
   const { isArabic } = useLanguage();
   const i = isArabic ? 1 : 0;
   const t = (en: string, ar: string) => (isArabic ? ar : en);
@@ -67,7 +67,7 @@ export function HovinReceivingDemo({ play }: { play: boolean }) {
   const ready = step >= 5 ? 3 : 0;
   const exc = step >= 5 ? 1 : 0;
   return (
-    <PhoneShell label={t("HOVIN hotel receiving, illustrative animation", "استلام الفندق في HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} label={t("HOVIN hotel receiving, illustrative animation", "استلام الفندق في HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body}>
         <Header title={t("Hotel receiving", "استلام الفندق")} />
         <div className={s.stats}>
@@ -108,7 +108,7 @@ const TILES = [
 ] as const;
 const WORD = "linen";
 
-export function HovinCatalogueDemo({ play }: { play: boolean }) {
+export function HovinCatalogueDemo({ play, dark = false }: { play: boolean; dark?: boolean }) {
   const { isArabic } = useLanguage();
   const i = isArabic ? 1 : 0;
   const t = (en: string, ar: string) => (isArabic ? ar : en);
@@ -117,7 +117,7 @@ export function HovinCatalogueDemo({ play }: { play: boolean }) {
   const typed = step >= 5 ? WORD : WORD.slice(0, Math.max(0, step));
   const filtered = step >= 5;
   return (
-    <PhoneShell label={t("HOVIN catalogue, illustrative animation", "كتالوج HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} label={t("HOVIN catalogue, illustrative animation", "كتالوج HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body}>
         <Header title={t("Product references", "مراجع المنتجات")} />
         <div className={s.search}><span>{typed || t("Search tea, linen, amenities", "ابحث عن شاي، مفروشات، مستلزمات")}</span>{step < 5 && step > 0 && <i />}</div>
@@ -143,6 +143,38 @@ export function HovinCatalogueDemo({ play }: { play: boolean }) {
         </div>
       </div>
       <Nav labels={[t("Catalogue", "الكتالوج"), t("Search", "بحث"), t("Request", "طلب")]} on={0} />
+    </PhoneShell>
+  );
+}
+
+export function HovinSettingsDemo({ play, dark = false, onTheme }: { play: boolean; dark?: boolean; onTheme: (v: boolean) => void }) {
+  const { isArabic } = useLanguage();
+  const t = (en: string, ar: string) => (isArabic ? ar : en);
+  // 0 light, 1 pressing, 2 dark, 3 pressing back, 4 light
+  const step = useLoop(play, [1600, 700, 2200, 700, 1400], 0);
+  useEffect(() => { onTheme(play && (step === 2 || step === 3)); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, play]);
+  const isDark = step === 2 || step === 3;
+  return (
+    <PhoneShell dark={dark} label={t("HOVIN settings, illustrative animation", "إعدادات HOVIN، رسم متحرك توضيحي")}>
+      <div className={s.body}>
+        <Header title={t("Settings", "الإعدادات")} />
+        <div className={s.list}>
+          <div className={s.srow}><span>{t("Account", "الحساب")}</span><em>{t("Hotel receiving", "استلام الفندق")}</em></div>
+          <div className={s.srow}><span>{t("Language", "اللغة")}</span><em>{t("English", "العربية")}</em></div>
+        </div>
+        <div className={s.themeBox}>
+          <small>{t("THEME", "المظهر")}</small>
+          <div className={s.seg} data-dark={isDark ? "1" : "0"} data-press={step === 1 || step === 3 ? "1" : "0"}>
+            <i />
+            <span>{t("Light", "فاتح")}</span>
+            <span>{t("Dark", "داكن")}</span>
+          </div>
+          <p>{t("Saved to your account. System default is the starting point.", "يُحفظ في حسابك. مظهر النظام هو نقطة البداية.")}</p>
+        </div>
+        <div className={s.cta}><em>{t("Illustrative sample data", "بيانات توضيحية")}</em></div>
+      </div>
+      <Nav labels={[t("Catalogue", "الكتالوج"), t("Search", "بحث"), t("Settings", "الإعدادات")]} on={2} />
     </PhoneShell>
   );
 }

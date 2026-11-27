@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
-import { HovinReceivingDemo, HovinCatalogueDemo } from "./home-hovin-screens";
+import { HovinReceivingDemo, HovinCatalogueDemo, HovinSettingsDemo } from "./home-hovin-screens";
 import { HovinCameraDemo } from "./home-hovin-camera";
 import styles from "./home-hovin.module.css";
 
@@ -20,11 +20,21 @@ const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
     en: ["Browse product references", "Search the hospitality catalogue and start a request from the same app."],
     ar: ["تصفح مراجع المنتجات", "ابحث في كتالوج الضيافة وابدأ طلبك من التطبيق نفسه."],
   },
+  {
+    en: ["Light or dark, your choice", "Switch the app theme in your account settings."],
+    ar: ["فاتح أو داكن، باختيارك", "بدّل مظهر التطبيق من إعدادات حسابك."],
+  },
 ];
 
 export function HomeHovinSection() {
   const { isArabic } = useLanguage();
   const [active, setActive] = useState(0);
+  const [dark, setDark] = useState(false);
+  const forced = useRef(false);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("hovin") === "dark") { forced.current = true; setDark(true); }
+  }, []);
+  const setTheme = (v: boolean) => { if (!forced.current) setDark(v); };
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -47,7 +57,7 @@ export function HomeHovinSection() {
     };
   }, []);
 
-  const screens = [<HovinCameraDemo key="c" play={active === 0} />, <HovinReceivingDemo key="r" play={active === 1} />, <HovinCatalogueDemo key="p" play={active === 2} />];
+  const screens = [<HovinCameraDemo key="c" play={active === 0} dark={dark} />, <HovinReceivingDemo key="r" play={active === 1} dark={dark} />, <HovinCatalogueDemo key="p" play={active === 2} dark={dark} />, <HovinSettingsDemo key="s" play={active === 3} dark={dark} onTheme={setTheme} />];
 
   return (
     <section className={styles.wrap} ref={ref} aria-labelledby="home-hovin-title">
@@ -55,7 +65,7 @@ export function HomeHovinSection() {
         <div className={styles.shell}>
           <div className={styles.copy}>
             <Image className={styles.logo} src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={900} height={276} priority />
-            <h2 id="home-hovin-title">{isArabic ? "تطبيق HOVIN للجوال" : "The HOVIN mobile app"}</h2>
+            <h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Receiving and ordering, from your phone"}</h2>
             <ul className={styles.list}>
               {ITEMS.map((it, i) => (
                 <li key={i}>

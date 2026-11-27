@@ -8,7 +8,7 @@ import s from "./home-hovin-camera.module.css";
 
 const DUR = [1500, 1500, 2300, 2300, 2100, 2300];
 
-export function HovinCameraDemo({ play }: { play: boolean }) {
+export function HovinCameraDemo({ play, dark = false }: { play: boolean; dark?: boolean }) {
   const { isArabic } = useLanguage();
   const t = (en: string, ar: string) => (isArabic ? ar : en);
   const [step, setStep] = useState(0);
@@ -36,7 +36,7 @@ export function HovinCameraDemo({ play }: { play: boolean }) {
   }, [play]);
 
   return (
-    <PhoneShell label={t("HOVIN receiving, illustrative animation", "استلام HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} label={t("HOVIN receiving, illustrative animation", "استلام HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body} data-step={step}>
         <div className={s.splash} data-on={step === 0 ? "1" : "0"}>
           <Image src="/brand/hovin/app-icon-purple.png" alt="" width={64} height={67} />

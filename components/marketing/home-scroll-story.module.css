@@ -116,14 +116,14 @@ button.offer { display: block; }
 @media (prefers-reduced-motion: reduce) { .catImg img { transition: none; } }
 
 /* dark full-bleed variant, enabled with ?v=dark */
-.dark.story { background: #262027; }
-.dark .card { background: #262027; border-top-color: #4C404E; }
+.dark.story { background: #151215; }
+.dark .card { background: #151215; border-top-color: #4C404E; }
 .dark .num, .dark .tag, .dark .cap { color: #C8BECA; }
 .dark .copy h2 { color: #F7F4F6; }
 .dark .copy p { color: #D9CFDB; }
 .dark .copy li { color: #F7F4F6; }
 .dark .copy li::before { background: #C8BECA; }
-.dark .stage { background: radial-gradient(120% 95% at 72% 28%, #4C404E 0%, #352D37 52%, #262027 100%); border-radius: 28px; padding: 56px; min-height: 520px; }
+.dark .stage { background: radial-gradient(120% 95% at 72% 28%, #3A313C 0%, #241E25 55%, #1A161B 100%); border-radius: 28px; padding: 56px; min-height: 520px; }
 .dark .v { width: min(520px, 100%); }
 .dark .chips b, .dark .chips button { border-color: #6B5D6B; color: #F7F4F6; background: transparent; }
 .dark .chips button[data-on="1"] { background: #F7F4F6; color: #262027; border-color: #F7F4F6; }
