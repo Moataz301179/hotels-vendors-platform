@@ -35,7 +35,7 @@ export default async function SupplierRegistryPage({
       // Supplier-website logos and photos have no recorded display permission:
       // listings stay text-only unless the default-off media gate is enabled.
       logo: SCRAPED_SUPPLIER_MEDIA_ENABLED ? (visual?.logo ?? entry.logo ?? null) : null,
-      heroImage: SCRAPED_SUPPLIER_MEDIA_ENABLED ? (visual?.images[0] ?? entry.heroImage ?? null) : null,
+      heroImage: SCRAPED_SUPPLIER_MEDIA_ENABLED ? (visual ? (visual.images[0] ?? null) : (entry.heroImage ?? null)) : null,
       note: sanitizeSupplierPublicText(entry.note) ?? '',
       verificationNote: null,
     };
