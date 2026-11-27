@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
@@ -100,10 +101,10 @@ export function HovinReceivingDemo({ play }: { play: boolean }) {
 }
 
 const TILES = [
-  [["Bed linen", "مفروشات"], "linen"],
-  [["Bath towels", "مناشف"], "linen"],
-  [["Tea service", "طقم شاي"], "tea"],
-  [["Amenities", "مستلزمات"], "ame"],
+  [["Bed linen", "مفروشات"], "linen", "/category-housekeeping.png", "20% 50%"],
+  [["Bath towels", "مناشف"], "linen", "/category-housekeeping.png", "85% 60%"],
+  [["Tea service", "طقم شاي"], "tea", "/category-food-beverage-v2.jpg", "50% 50%"],
+  [["Amenities", "مستلزمات"], "ame", "/category-guest-supplies.png", "50% 50%"],
 ] as const;
 const WORD = "linen";
 
@@ -125,7 +126,7 @@ export function HovinCatalogueDemo({ play }: { play: boolean }) {
             const hit = x[1] === "linen";
             return (
               <div key={k} className={s.tile} data-hide={filtered && !hit ? "1" : "0"} data-sel={step >= 7 && k === 0 ? "1" : "0"}>
-                <span className={s.frame} aria-hidden="true" />
+                <span className={s.frame} aria-hidden="true"><Image src={x[2]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: x[3] }} /></span>
                 <strong>{x[0][i]}</strong>
                 <small>{t("Example item", "صنف توضيحي")}</small>
               </div>

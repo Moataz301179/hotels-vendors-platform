@@ -48,6 +48,12 @@ export function PhoneShell({ children, label }: { children: React.ReactNode; lab
 }
 
 /** Clearly synthetic placeholders used when no licensed product imagery is available. */
+const EXAMPLE_IMG: Record<string, [string, string]> = {
+  "hovin.example.tea": ["/category-food-beverage-v2.jpg", "50% 50%"],
+  "hovin.example.linen": ["/category-housekeeping.png", "20% 50%"],
+  "hovin.example.amenities": ["/category-guest-supplies.png", "50% 50%"],
+  "hovin.example.cleaning": ["/category-housekeeping.png", "85% 60%"],
+};
 const EXAMPLE_ITEMS = ["hovin.example.tea", "hovin.example.linen", "hovin.example.amenities", "hovin.example.cleaning"] as const;
 
 export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogProduct[] }) {
@@ -124,7 +130,7 @@ export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogP
                   ))
                 : EXAMPLE_ITEMS.map((key) => (
                     <div key={key} className={styles.productTile}>
-                      <span aria-hidden="true" className={styles.productPlaceholder} />
+                      <span aria-hidden="true" style={{ position: "relative" }}><Image src={EXAMPLE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: EXAMPLE_IMG[key][1] }} /></span>
                       <strong>{t(key)}</strong>
                       <small>{t("hovin.example.item")}</small>
                     </div>
@@ -215,7 +221,7 @@ export function HovinScreenCatalogue({ catalogProducts = [] }: { catalogProducts
                   ))
                 : EXAMPLE_ITEMS.map((key) => (
                     <div key={key} className={styles.productTile}>
-                      <span aria-hidden="true" className={styles.productPlaceholder} />
+                      <span aria-hidden="true" style={{ position: "relative" }}><Image src={EXAMPLE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: EXAMPLE_IMG[key][1] }} /></span>
                       <strong>{t(key)}</strong>
                       <small>{t("hovin.example.item")}</small>
                     </div>

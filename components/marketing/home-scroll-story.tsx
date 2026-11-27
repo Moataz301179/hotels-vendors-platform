@@ -379,7 +379,7 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
     <section className={styles.cats} aria-labelledby="home-cats-title">
       <div className={styles.catsShell}>
         <div className={styles.catsHead}>
-          <h2 id="home-cats-title">{isArabic ? "فئات الموردين" : "Supplier categories"}</h2>
+          <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
           <Link href="/marketplace" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse the catalogue"}</Link>
         </div>
         <div className={styles.catsGrid}>

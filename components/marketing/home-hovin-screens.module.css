@@ -32,7 +32,7 @@
 .tile { display: grid; gap: 2px; background: #fff; border: 1px solid #E6E0E8; border-radius: 10px; padding: 6px; transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
 .tile[data-hide="1"] { opacity: .15; transform: scale(.92); }
 .tile[data-sel="1"] { box-shadow: 0 0 0 1.5px #4C404E; }
-.frame { display: block; height: 44px; border-radius: 6px; background: repeating-linear-gradient(135deg, #EDE8EF, #EDE8EF 4px, #F7F4F6 4px, #F7F4F6 8px); }
+.frame { display: block; position: relative; overflow: hidden; height: 44px; border-radius: 6px; background: #EDE8EF; }
 .tile strong { font-size: 7.5px; color: #262027; }
 .tile small { font-size: 5.5px; color: #6B5D6B; }
 .cta { display: grid; gap: 4px; }
