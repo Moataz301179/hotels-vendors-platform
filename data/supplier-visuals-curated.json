@@ -546,7 +546,8 @@
    "decision": "keep",
    "reason": null,
    "index": 67,
-   "strict": true
+   "strict": false,
+   "reason_note": "reviewer: removed from allowlist"
   },
   {
    "id": "reg-cookking-egypt-commercial-k",
@@ -578,7 +579,8 @@
    "decision": "keep",
    "reason": null,
    "index": 71,
-   "strict": true
+   "strict": false,
+   "reason_note": "reviewer: removed from allowlist"
   },
   {
    "id": "reg-cway-group-egypt-food-beverag",
@@ -1556,7 +1558,8 @@
    "decision": "keep",
    "reason": null,
    "index": 193,
-   "strict": true
+   "strict": false,
+   "reason_note": "reviewer: removed from allowlist"
   },
   {
    "id": "reg-kke-chemicals-housekeeping",
@@ -2100,7 +2103,8 @@
    "decision": "keep",
    "reason": null,
    "index": 261,
-   "strict": true
+   "strict": false,
+   "reason_note": "reviewer: removed from allowlist"
   },
   {
    "id": "reg-rampex-hygiene-housekeeping",
@@ -2532,7 +2536,8 @@
    "decision": "keep",
    "reason": null,
    "index": 315,
-   "strict": true
+   "strict": false,
+   "reason_note": "reviewer: removed from allowlist"
   },
   {
    "id": "reg-water-products-egypt-wapco-aqua-delta-food-beverag",
