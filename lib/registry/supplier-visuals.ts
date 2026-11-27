@@ -1,4 +1,5 @@
 import manifestJson from '@/data/supplier-visuals.json';
+import curatedJson from '@/data/supplier-visuals-curated.json';
 import { operatingCategory } from '@/lib/directory/operating-category';
 import type { RegistryCategory } from '@/lib/registry/supplier-registry';
 import { SCRAPED_SUPPLIER_MEDIA_ENABLED } from '@/lib/catalog/scraped-media-gate';
@@ -31,6 +32,13 @@ type SupplierVisualManifest = {
 };
 
 const manifest = manifestJson as SupplierVisualManifest;
+// Reviewed pass: only suppliers whose first image was kept show a photo. Rejected or unreviewed fall back to the category image or a neutral tile.
+const keptIds = new Set(
+  (curatedJson as { suppliers: { id: string; decision: string }[] }).suppliers.filter((c) => c.decision === 'keep').map((c) => c.id),
+);
+function curate(visual: SupplierVisual): SupplierVisual {
+  return keptIds.has(visual.id) ? { ...visual, images: visual.images.slice(0, 1) } : { ...visual, images: [] };
+}
 const byId = new Map(manifest.suppliers.map((supplier) => [supplier.id, supplier]));
 const byHost = new Map(manifest.suppliers.map((supplier) => [supplier.websiteHost, supplier]));
 
@@ -45,7 +53,8 @@ function normalizeHost(value: string | null | undefined) {
 
 export function supplierVisualFor(id: string, website?: string | null) {
   const visual = byId.get(id) ?? byHost.get(normalizeHost(website) ?? '') ?? null;
-  if (!visual || SCRAPED_SUPPLIER_MEDIA_ENABLED) return visual;
+  if (!visual) return visual;
+  if (SCRAPED_SUPPLIER_MEDIA_ENABLED) return curate(visual);
   // Scraped logos and photos stay off the public site until display rights are confirmed.
   return { ...visual, logo: null, images: [] };
 }
@@ -56,7 +65,7 @@ export function supplierImageFor(id: string, website?: string | null) {
 
 export function supplierVisualsWithImages() {
   if (!SCRAPED_SUPPLIER_MEDIA_ENABLED) return [];
-  return manifest.suppliers.filter((supplier) => supplier.images.length > 0);
+  return manifest.suppliers.filter((supplier) => keptIds.has(supplier.id) && supplier.images.length > 0).map(curate);
 }
 
 const REGISTRY_GROUP: Record<RegistryCategory, string> = {
