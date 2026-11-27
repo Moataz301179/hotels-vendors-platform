@@ -90,3 +90,42 @@
   .bars > div { grid-template-columns: 86px minmax(0,1fr) 30px; }
   .docs { grid-template-columns: 1fr; }
 }
+
+/* Mozi's final four sets (phonemsg-01M8F45691A95Q2X27E88XZAR8), card n uses set ((n-1) mod 4)+1. Swap values here only.
+   Only text/mark colours (--mark, --pmark, --fmark, --on-*) are derived for 4.5:1 text and 3:1 marks; his nine picks are kept as-is. */
+.card[data-slide="1"] { --s-ground: #3F3A34; --s-card: #3F3A34; --s-tag: #262027; --s-head: #EFEAE1; --s-body: #EFEAE1; --s-btn: #EFEAE1; --s-panel: #18181B; --s-float: #5A2E36; --s-accent: #A67C1E;
+  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #EFEAE1; --on-tag: #FFFFFF; --on-btn: #18181B; --on-f: #FFFFFF; --on-p: #EFEAE1; --grid: rgba(255,255,255,.06); }
+.card[data-slide="2"] { --s-ground: #3F3A34; --s-card: #3F3A34; --s-tag: #5A2E36; --s-head: #FFFFFF; --s-body: #EFEAE1; --s-btn: #A67C1E; --s-panel: #EFEAE1; --s-float: #C9C0B2; --s-accent: #5A2E36;
+  --mark: #A67C1E; --pmark: #5A2E36; --fmark: #5A2E36; --on-tag: #FFFFFF; --on-btn: #18181B; --on-f: #18181B; --on-p: #18181B; --grid: rgba(0,0,0,.06); }
+.card[data-slide="3"] { --s-ground: #7D7468; --s-card: #7D7468; --s-tag: #262027; --s-head: #EFEAE1; --s-body: #FFFFFF; --s-btn: #A67C1E; --s-panel: #251F28; --s-float: #EFEAE1; --s-accent: #5A2E36;
+  --mark: #FFFFFF; --pmark: #EFEAE1; --fmark: #5A2E36; --on-tag: #FFFFFF; --on-btn: #18181B; --on-f: #18181B; --on-p: #EFEAE1; --grid: rgba(255,255,255,.06); }
+.card[data-slide="4"] { --s-ground: #161217; --s-card: #262027; --s-tag: #C9C0B2; --s-head: #FFFFFF; --s-body: #EFEAE1; --s-btn: #7D7468; --s-panel: #C9C0B2; --s-float: #A67C1E; --s-accent: #5A2E36;
+  --mark: #C9C0B2; --pmark: #5A2E36; --fmark: #18181B; --on-tag: #18181B; --on-btn: #FFFFFF; --on-f: #18181B; --on-p: #18181B; --grid: rgba(0,0,0,.06); }
+
+.card[data-slide] { background: var(--s-card); border-color: transparent; box-shadow: 0 0 0 12px var(--s-ground); }
+.card[data-slide] .audience { background: var(--s-tag); color: var(--on-tag); }
+.card[data-slide] .status { color: var(--s-body); border-color: var(--mark); }
+.card[data-slide] .status[data-status="Live"] { background: var(--s-btn); color: var(--on-btn); border-color: var(--s-btn); }
+.card[data-slide] .left h3 { color: var(--s-head); }
+.card[data-slide] .left p, .card[data-slide] .left li { color: var(--s-body); }
+.card[data-slide] .left li::before { color: var(--mark); }
+.card[data-slide] .btn { background: var(--s-btn); color: var(--on-btn); }
+.card[data-slide] .panel { background-color: var(--s-panel); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 32px 32px, 32px 32px; background-blend-mode: normal; }
+.card[data-slide] .rail::before { background: var(--pmark); }
+.card[data-slide] .rail li, .card[data-slide] .cap { color: var(--on-p); }
+.card[data-slide] .rail i { background: var(--pmark); color: var(--s-panel); }
+.card[data-slide] .ui { background: var(--s-float); color: var(--on-f); box-shadow: 0 18px 40px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.08); }
+.card[data-slide] .uiTitle, .card[data-slide] .uiHead, .card[data-slide] .docs small, .card[data-slide] .route li, .card[data-slide] .bars > div { color: var(--on-f); }
+.card[data-slide] .uiHead i, .card[data-slide] .connect em { color: var(--on-f); opacity: .8; }
+.card[data-slide] .uiRow { background: color-mix(in srgb, var(--on-f) 10%, transparent); color: var(--on-f); }
+.card[data-slide] .uiRow em { color: var(--on-f); }
+.card[data-slide] .uiRow[data-on="1"], .card[data-slide] .uiNote { background: color-mix(in srgb, var(--on-f) 18%, transparent); box-shadow: inset 0 0 0 1px var(--fmark); }
+.card[data-slide] .dot, .card[data-slide] .bar, .card[data-slide] .track b { background: var(--fmark); }
+.card[data-slide] .track { background: color-mix(in srgb, var(--on-f) 15%, transparent); }
+.card[data-slide] .track b[data-alt="1"] { background: color-mix(in srgb, var(--on-f) 45%, transparent); }
+.card[data-slide] .route li::before { background: color-mix(in srgb, var(--on-f) 35%, transparent); }
+.card[data-slide] .route i { border-color: var(--fmark); background: var(--s-float); }
+.card[data-slide] .route li[data-on="1"] i { background: var(--fmark); }
+.card[data-slide] .connect { border-color: var(--fmark); }
+.card[data-slide] .ui[data-alert="1"] { box-shadow: 0 18px 40px rgba(0,0,0,.3), 0 0 0 2px var(--fmark); }
+@media (max-width: 860px) { .card[data-slide] { box-shadow: 0 0 0 6px var(--s-ground); } }

@@ -304,7 +304,7 @@ function Card({ slide, index, ar }: { slide: Slide; index: number; ar: boolean }
     return () => io.disconnect();
   }, []);
   return (
-    <article ref={ref} data-card="1" className={styles.card} data-pal={index % 4} data-in={seen ? "1" : "0"} style={{ ["--n" as string]: index }}>
+    <article ref={ref} data-card="1" className={styles.card} data-pal={index % 4} data-slide={String((index % 4) + 1)} data-in={seen ? "1" : "0"} style={{ ["--n" as string]: index }}>
       <div className={styles.left}>
         <div className={styles.pills}>
           <span className={styles.audience}>{t(slide.audience, ar)}</span>
