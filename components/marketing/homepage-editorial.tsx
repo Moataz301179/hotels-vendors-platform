@@ -413,6 +413,23 @@ export function HomepageEditorial({
 
       <HomeHovinSection />
 
+      <section className={styles.planningSection} aria-labelledby="fee-funding-title">
+        <div className={styles.sectionShell}>
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.kicker}>{t("fee.kicker")}</p>
+              <h2 id="fee-funding-title">{t("fee.title")}</h2>
+            </div>
+            <p>
+              {t("fee.intro")}
+            </p>
+          </div>
+          <p className={styles.planningNote}>
+            {t("fee.note")}
+          </p>
+        </div>
+      </section>
+
     </div>
   );
 }
