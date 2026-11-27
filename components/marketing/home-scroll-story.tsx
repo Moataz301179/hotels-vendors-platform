@@ -271,6 +271,8 @@ function Visual({ id, i }: { id: string; i: number }) {
 export function HomeScrollStory() {
   const { isArabic } = useLanguage();
   const i = isArabic ? 1 : 0;
+  const [dark, setDark] = useState(false);
+  useEffect(() => { setDark(new URLSearchParams(window.location.search).get("v") === "dark"); }, []);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -325,7 +327,7 @@ export function HomeScrollStory() {
   }, []);
 
   return (
-    <section className={styles.story} aria-label={isArabic ? "كيف تعمل المنصة" : "How the platform works"} ref={rootRef}>
+    <section className={`${styles.story}${dark ? " " + styles.dark : ""}`} aria-label={isArabic ? "كيف تعمل المنصة" : "How the platform works"} ref={rootRef}>
       <div className={styles.shell}>
         {SLIDES.map((s, n) => (
           <article key={s.id} className={styles.card} data-card data-in="0" style={{ zIndex: n + 1 }}>
