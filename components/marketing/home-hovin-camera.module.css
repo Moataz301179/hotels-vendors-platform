@@ -42,19 +42,19 @@
 @media (prefers-reduced-motion: reduce) { .splash, .card, .cam, .frame { transition: none; animation: none; } .sweep, .done i { animation: none; } }
 
 /* dark twin */
-:global([data-hovin-theme="dark"]) .body { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0E0C10; }
-:global([data-hovin-theme="dark"]) .splash { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: #0E0C10; opacity: 0; transition: opacity .5s; z-index: 3; }
-:global([data-hovin-theme="dark"]) .splash b { font-size: 10px; letter-spacing: .3em; color: #F4EFF5; }
-:global([data-hovin-theme="dark"]) .code { position: absolute; right: 24%; bottom: 36%; display: flex; gap: 1px; height: 16px; padding: 2px; background: #1B171E; align-items: stretch; }
-:global([data-hovin-theme="dark"]) .card { position: absolute; left: 6px; right: 6px; bottom: 6px; background: #1B171E; border-radius: 12px; padding: 9px 10px; display: grid; gap: 4px; box-shadow: 0 -8px 24px rgba(0,0,0,.35); transform: translateY(110%); transition: transform .7s cubic-bezier(.2,.7,.2,1); z-index: 2; }
-:global([data-hovin-theme="dark"]) .card small { font-size: 5.5px; letter-spacing: .14em; color: #A99DAC; }
-:global([data-hovin-theme="dark"]) .card strong { font-size: 10px; color: #F4EFF5; font-weight: 600; }
-:global([data-hovin-theme="dark"]) .card p { display: flex; justify-content: space-between; margin: 0; padding: 3px 0; border-top: 1px solid #2E2832; font-size: 7.5px; color: #A99DAC; }
-:global([data-hovin-theme="dark"]) .card p b { color: #F4EFF5; font-weight: 600; }
-:global([data-hovin-theme="dark"]) .card button { all: unset; box-sizing: border-box; text-align: center; padding: 6px; border-radius: 8px; background: #7B5C90; color: #fff; font-size: 8px; font-weight: 600; transition: transform .2s, background .2s; }
-:global([data-hovin-theme="dark"]) .card button[data-press="1"] { background: #D9CFDB; color: #151215; transform: scale(.95); }
-:global([data-hovin-theme="dark"]) .card em { font-style: normal; font-size: 5.5px; color: #A99DAC; text-align: center; }
-:global([data-hovin-theme="dark"]) .done i { width: 26px; height: 26px; border-radius: 50%; background: #7B5C90; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 14px; animation: pop .5s cubic-bezier(.2,.7,.2,1); }
-:global([data-hovin-theme="dark"]) .done span { font-size: 7.5px; color: #A99DAC; }
-:global([data-hovin-theme="dark"]) .nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 5px 0; font-size: 6px; color: #A99DAC; background: #1B171E; border-top: 1px solid #2E2832; flex: none; }
-:global([data-hovin-theme="dark"]) .nav span:nth-child(2) { color: #F4EFF5; font-weight: 700; }
+:global([data-hovin-theme="dark"]) .body { background: #0E0C10; }
+:global([data-hovin-theme="dark"]) .splash { background: #0E0C10; }
+:global([data-hovin-theme="dark"]) .splash b { color: #F4EFF5; }
+:global([data-hovin-theme="dark"]) .code { background: #1B171E; }
+:global([data-hovin-theme="dark"]) .card { background: #1B171E; }
+:global([data-hovin-theme="dark"]) .card small { color: #A99DAC; }
+:global([data-hovin-theme="dark"]) .card strong { color: #F4EFF5; }
+:global([data-hovin-theme="dark"]) .card p { border-top: 1px solid #2E2832; color: #A99DAC; }
+:global([data-hovin-theme="dark"]) .card p b { color: #F4EFF5; }
+:global([data-hovin-theme="dark"]) .card button { background: #7B5C90; }
+:global([data-hovin-theme="dark"]) .card button[data-press="1"] { background: #D9CFDB; color: #151215; }
+:global([data-hovin-theme="dark"]) .card em { color: #A99DAC; }
+:global([data-hovin-theme="dark"]) .done i { background: #7B5C90; }
+:global([data-hovin-theme="dark"]) .done span { color: #A99DAC; }
+:global([data-hovin-theme="dark"]) .nav { color: #A99DAC; background: #1B171E; border-top: 1px solid #2E2832; }
+:global([data-hovin-theme="dark"]) .nav span:nth-child(2) { color: #F4EFF5; }
