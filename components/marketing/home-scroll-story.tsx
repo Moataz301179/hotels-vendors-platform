@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { Demo } from "./home-demos";
 import styles from "./home-scroll-story.module.css";
 
 type Row = { a: string; b?: string; c?: string; tone?: "done" | "wait" | "plain" };
@@ -333,16 +334,9 @@ export function HomeScrollStory() {
           <article key={s.id} className={styles.card} data-card data-in="0" style={{ zIndex: n + 1 }}>
             <div className={styles.copy}>
               <span className={styles.num}>{String(n + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}</span>
-              <span className={styles.tag}>{s.tag[i]}</span>
               <h2>{s.title[i]}</h2>
-              <p>{s.line[i]}</p>
-              <ul>
-                {s.points.map((p) => (
-                  <li key={p[0]}>{p[i]}</li>
-                ))}
-              </ul>
             </div>
-            <div className={styles.stage}><Visual id={s.id} i={i} /></div>
+            <div className={styles.stage}><Demo id={s.id} i={i} dark={dark} /></div>
           </article>
         ))}
       </div>

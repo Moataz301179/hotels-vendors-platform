@@ -141,3 +141,7 @@ button.offer { display: block; }
 .dark .party[data-on="1"] { background: #C8BECA; color: #262027; border-color: #C8BECA; }
 .dark .offer[data-sel="1"] { border-color: #C8BECA; box-shadow: 0 0 0 2px #C8BECA, 0 18px 40px rgba(0,0,0,.25); }
 .dark .offer, .dark .sheet, .dark .split { box-shadow: 0 18px 40px rgba(0,0,0,.22); }
+
+.copy h2 { font-size: clamp(44px, 5.6vw, 84px); max-width: 11ch; margin-bottom: 0; }
+.stage { min-height: 600px; padding: 40px; display: grid; place-items: center; }
+@media (max-width: 899px) { .stage { min-height: 0; padding: 24px; } }
