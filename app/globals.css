@@ -6,12 +6,12 @@
 /* Tailwind utilities resolve through the same light/dark tokens as the app. */
 @theme {
   --color-bg-dark: #121417;
-  --color-secondary: #212A3E;
+  --color-secondary: #322C33;
   --color-text-heading: #FFFFFF;
   --color-text-body: #D9D9D9;
-  --color-primary: #4175DF;
-  --color-primary-shade: #1D59C9;
-  --color-accent: #92B8FF;
+  --color-primary: #9B839D;
+  --color-primary-shade: #7F6581;
+  --color-accent: #CEC2CF;
   --color-highlight: #F5A623;
   --color-header: var(--hv-header);
   --color-canvas: var(--hv-canvas);
@@ -38,12 +38,12 @@
 /* Compatibility names for components outside the marketing shell. */
 :root {
   --color-bg-dark: #121417;
-  --color-secondary: #212A3E;
+  --color-secondary: #322C33;
   --color-text-heading: #FFFFFF;
   --color-text-body: #D9D9D9;
-  --color-primary: #4175DF;
-  --color-primary-shade: #1D59C9;
-  --color-accent: #92B8FF;
+  --color-primary: #9B839D;
+  --color-primary-shade: #7F6581;
+  --color-accent: #CEC2CF;
   --color-highlight: #F5A623;
   --foreground: var(--hv-text-primary);
   --foreground-muted: var(--hv-text-secondary);
@@ -85,15 +85,15 @@
   --hv-header: #ffffff;
   --hv-canvas: #a6a9ab;
   --hv-surface: #ffffff;
-  --hv-border: #4b78e2;
-  --hv-accent-focus: #4b78e2;
+  --hv-border: #A18AA3;
+  --hv-accent-focus: #A18AA3;
   --hv-text-primary: #1f2229;
   --hv-text-secondary: #393c41;
   --hv-surface-secondary: var(--hv-text-secondary);
   --hv-surface-muted: var(--hv-text-secondary);
-  --hv-button-bg: #4667af;
+  --hv-button-bg: #846F86;
   --hv-button-text: #ffffff;
-  --hv-action-blue: #4667af;
+  --hv-action-blue: #846F86;
   --hv-action-blue-text: #ffffff;
   --hv-footer-bg: #292219;
   --hv-footer-text: #ffffff;
@@ -102,8 +102,8 @@
   --hv-badge-bg: #e8d8a6;
   --hv-badge-text: #000000;
   --hv-logo-plate: #F0F0F0;
-  --hovin-logo-blue: #42BAEC;
-  --hovin-logo-blue-hover: #67C8EF;
+  --hovin-logo-blue: #A18BA3;
+  --hovin-logo-blue-hover: #B3A1B5;
 
   --hv-bg-canvas: var(--hv-canvas);
   --hv-bg-surface: var(--hv-surface);
@@ -6720,8 +6720,8 @@ html[data-theme="dark"] {
   --hv-badge-bg: #e8d8a6;
   --hv-badge-text: #000000;
   --hv-logo-plate: #f0f0f0;
-  --hovin-logo-blue: #42BAEC;
-  --hovin-logo-blue-hover: #67C8EF;
+  --hovin-logo-blue: #A18BA3;
+  --hovin-logo-blue-hover: #B3A1B5;
 
   --hv-bg-canvas: var(--hv-canvas);
   --hv-bg-surface: var(--hv-surface);
@@ -8392,3 +8392,7 @@ html[dir="rtl"] .role-dashboard-metric small {
 /* Register intro: the design port flattened the photo panel to an empty box; hide it and let the copy span the row. */
 .hv-register-photo{display:none}
 .hv-register-intro-inner{grid-template-columns:minmax(0,1fr)}
+
+/* mauve sweep: no blue, indigo or green */
+html[data-theme]:root{--blue:#4C404E;--blue-strong:#3A2F3C;--cobalt-600:#4C404E;--cobalt-700:#3A2F3C;--ice-100:#EDE7EE;--ice-300:#D9CFDB;--accent-wash:#EDE7EE;--accent-base:#4C404E;--accent-base-rgb:76,64,78;--accent-400:#8E7F91;--accent-500:#4C404E;--accent-600:#4C404E;--accent-700:#3A2F3C;--accent-muted:rgba(76,64,78,.16);--green:#4C404E;--green-600:#4C404E;--success:#6B5B6E;--success-rgb:107,91,110;--blue-title:#1a1a1a}
+:focus-visible{outline-color:#4C404E}

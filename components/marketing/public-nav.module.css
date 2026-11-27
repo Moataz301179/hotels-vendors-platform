@@ -942,3 +942,16 @@
   background: var(--hv-button-bg);
   color: var(--hv-button-text);
 }
+
+/* light header, mauve ink */
+.nav { background:#F7F3F0 !important; color:#4C404E !important; border-bottom:1px solid rgba(76,64,78,.18) !important; }
+.nav .brand, .brand { color:#4C404E !important; }
+.nav :global(.hv-brand-lockup)>img, .brand :global(.hv-brand-lockup)>img { filter:brightness(0) !important; opacity:.82; }
+.desktop a { color:#4C404E !important; } .desktop a:hover { color:#000 !important; text-decoration:underline; }
+.signIn { background:transparent !important; color:#4C404E !important; border:1px solid rgba(76,64,78,.4); }
+.signIn:hover { background:#EDE7EE !important; }
+.dropdownPanel { background:#F7F3F0 !important; border-color:rgba(76,64,78,.2) !important; box-shadow:0 8px 20px rgba(76,64,78,.12) !important; }
+.dropdownPanel a:hover,.mobile a:hover { background:#EDE7EE !important; }
+.toggle { border-color:rgba(76,64,78,.4) !important; color:#4C404E !important; }
+.mobile { border-top-color:rgba(76,64,78,.18) !important; }
+.mobile a { color:#4C404E !important; }

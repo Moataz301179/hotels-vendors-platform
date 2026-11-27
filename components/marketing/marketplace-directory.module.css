@@ -124,7 +124,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   background:var(--surface-raised);
-  box-shadow: 0 6px 18px rgba(23, 36, 46, 0.035);
+  box-shadow: 0 6px 18px rgba(37,32,37, 0.035);
 }
 .media {
   position: relative;
@@ -152,8 +152,8 @@
   z-index: 1;
   padding: 6px 8px;
   border: 1px solid rgba(255, 255, 255, 0.32);
-  background:rgba(20, 30, 38, 0.78);
-  color: #f7fafc;
+  background:rgba(31,27,31, 0.78);
+  color: #FAF9FA;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -169,7 +169,7 @@
   gap: 8px;
   overflow: hidden;
   padding: 22px;
-  background:linear-gradient(135deg, #eaf3f1 0%, #d8e8ec 48%, #b9d4df 100%);
+  background:linear-gradient(135deg, #EFEEEF 0%, #E4E0E4 48%, #D0C8D0 100%);
   color: #4C404E;
 }
 .mediaFallback:before {
@@ -178,7 +178,7 @@
   right: -32px;
   width: 180px;
   height: 180px;
-  border: 1px solid rgba(29, 81, 111, 0.15);
+  border: 1px solid rgba(77,62,78, 0.15);
   border-radius: 50%;
   content: "";
 }
@@ -284,14 +284,14 @@
   align-items: flex-start;
   gap: 6px;
   margin: 0;
-  color: #537084;
+  color: #706671;
   font-size: 10px;
   line-height: 1.5;
 }
 .reference svg {
   flex: none;
   margin-top: 1px;
-  color: #21735d;
+  color: #514153;
 }
 .action {
   display: flex;
@@ -318,7 +318,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--ink, #1d2730);
+  color: var(--ink, #282429);
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -330,7 +330,7 @@
   gap: 8px;
   border: 1px solid var(--line, #c9ccca);
   background:#f7f7f5;
-  color: var(--ink, #1d2730);
+  color: var(--ink, #282429);
   padding: 11px 14px;
   font-weight: 700;
   cursor: pointer;
@@ -493,9 +493,9 @@
   gap: 16px;
   margin-top: 16px;
   padding: 14px 16px;
-  border: 1px solid #1d2730;
-  background: #1d2730;
-  color: #f4f7f8;
+  border: 1px solid #282429;
+  background: #282429;
+  color: #F6F6F6;
 }
 .selectionBar strong,
 .selectionBar span {

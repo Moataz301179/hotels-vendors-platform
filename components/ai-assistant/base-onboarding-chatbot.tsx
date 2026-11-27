@@ -122,13 +122,13 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="hv-public-chat fixed bottom-6 right-6 z-50 group"
+          className="hv-public-chat fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 group"
           title={config.tooltip}
           aria-label="Open HOTELSVENDORS AI Assistant"
         >
           <div className="relative">
             <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
+              className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
               style={{
                 backgroundColor: "var(--hv-surface)",
                 border: "2px solid var(--hv-button-bg)",

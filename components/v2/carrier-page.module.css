@@ -17,7 +17,7 @@
 .chip{display:inline-block;padding:3px 8px;border-radius:3px;font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase}
 .chipGreen{background:#e4f1e9;color:#25624a}
 .chipAmber{background:#f5ecd9;color:#8a5b11}
-.chipBlue{background:var(--ice-100);color:#2c5a82}
+.chipBlue{background:var(--ice-100);color:#5F4E60}
 .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:13px;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:transparent}
 .btn-ghost:hover{border-color:var(--muted)}
 .empty{padding:18px;color:var(--muted);font-size:0.95rem}

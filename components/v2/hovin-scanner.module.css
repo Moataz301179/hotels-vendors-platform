@@ -6,10 +6,10 @@
 .field{display:flex;flex-direction:column;margin-bottom:12px}
 .field label{font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px}
 .field input{min-height:44px;padding:10px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.field input:focus{outline:2px solid var(--cobalt-600);outline-offset:1px;border-color:#9dc3e6}
+.field input:focus{outline:2px solid var(--cobalt-600);outline-offset:1px;border-color:#C8BAC9}
 .checkboxLabel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
-.btnScan{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#1a222b}
-.btnScan:hover{background:#9dc3e6}
+.btnScan{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#242124}
+.btnScan:hover{background:#C8BAC9}
 .btnScan:disabled{opacity:.6;cursor:not-allowed}
 .result{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .resultBadge{display:inline-block;padding:4px 12px;border-radius:3px;font-size:12px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
@@ -20,8 +20,8 @@
 .reasons{margin:0 0 12px;padding-left:20px}
 .attestation{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:8px}
 .actions{display:flex;gap:8px}
-.btnConfirm{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#1a222b}
-.btnConfirm:hover{background:#9dc3e6}
+.btnConfirm{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#242124}
+.btnConfirm:hover{background:#C8BAC9}
 .btnCancel{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
 @media(max-width:760px){
   .form{grid-template-columns:1fr}

@@ -1,13 +1,13 @@
 .footer {
-  --hv-footer-bg: #0F0D1A;
+  --hv-footer-bg: #151215;
   --hv-footer-text: #FFFFFF;
   --hv-footer-muted: #C8BECA;
   --hv-footer-border: #6B5D6B;
-  --footer-social-facebook: #1877F2;
+  --footer-social-facebook: #917694;
   --footer-social-instagram: #EE2A7B;
   --footer-social-instagram-gold: #F9CE34;
-  --footer-social-instagram-purple: #6228D7;
-  --footer-social-linkedin: #0A66C2;
+  --footer-social-instagram-purple: #8C708F;
+  --footer-social-linkedin: #705A72;
 
   padding: 56px 20px 24px;
 

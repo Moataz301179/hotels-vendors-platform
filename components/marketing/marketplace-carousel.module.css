@@ -2,7 +2,7 @@
   position: relative;
   height: clamp(220px, 32vw, 320px);
   overflow: hidden;
-  background: #1d2730;
+  background: #282429;
   color: #f7f4ee;
 }
 .viewport { height: 100%; overflow: hidden; }
@@ -23,7 +23,7 @@
   cursor: pointer;
   color: inherit;
   text-align: left;
-  background: #1d2730;
+  background: #282429;
 }
 .slide img { object-fit: cover; }
 .slide span {
@@ -35,9 +35,9 @@
   gap: 4px;
   max-width: min(520px, calc(100% - 48px));
   padding: 14px 16px;
-  background: rgba(20, 28, 34, 0.78);
+  background: rgba(28,25,29, 0.78);
 }
-.slide small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #d5e4ef; }
+.slide small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #E4DFE5; }
 .slide strong { font-size: clamp(26px, 3vw, 40px); letter-spacing: -.04em; line-height: 1.05; }
 .slide em { font-style: normal; font-size: 14px; color: #e7e1d6; }
 .nav {
@@ -51,7 +51,7 @@
   height: 36px;
   transform: translateY(-50%);
   border: 1px solid rgba(255,255,255,.4);
-  background: rgba(20, 28, 34, 0.55);
+  background: rgba(28,25,29, 0.55);
   color: #fff;
   cursor: pointer;
 }
