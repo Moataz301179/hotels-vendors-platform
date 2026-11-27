@@ -130,7 +130,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
             <div
               className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
               style={{
-                backgroundColor: "#4C404E",
+                backgroundColor: "#262027",
                 border: "2px solid #D9CFDB",
                 boxShadow: "none",
               }}

@@ -8226,16 +8226,16 @@ html[data-theme="dark"] .hv-brand-lockup > .hv-brand-logo-paper {
 .app-shell {
   --color-secondary: #262027;
   --color-accent: #C8BECA;
-  --color-primary: #4C404E;
+  --color-primary: #262027;
   --color-primary-shade: #262027;
   --hv-canvas: #E9E8EC;
   --hv-border: #C4C4C4;
-  --hv-accent-focus: #4C404E;
+  --hv-accent-focus: #262027;
   --hv-text-primary: #262027;
-  --hv-text-secondary: #4C404E;
-  --hv-button-bg: #4C404E;
+  --hv-text-secondary: #262027;
+  --hv-button-bg: #262027;
   --hv-button-text: #FFFFFF;
-  --hv-action-blue: #4C404E;
+  --hv-action-blue: #262027;
   --hv-action-blue-text: #FFFFFF;
   --foreground: var(--hv-text-primary);
   --foreground-muted: var(--hv-text-secondary);
@@ -8330,7 +8330,7 @@ html[data-theme="dark"] .hv-brand-lockup > .hv-brand-logo-paper {
   --warning-bg: #F6ECD6;
   --amber: #7A4F0F;
   --amber-soft: #F6ECD6;
-  --info: #4C404E;
+  --info: #262027;
   --workspace-canvas: #E9E8EC;
   --workspace-panel: #FFFFFF;
   background: #E9E8EC;
@@ -8338,10 +8338,10 @@ html[data-theme="dark"] .hv-brand-lockup > .hv-brand-logo-paper {
 
 .app-shell .app-top { border-bottom: 1px solid #C4C4C4; box-shadow: none; }
 .app-shell .app-top-search { border-color: #C4C4C4; border-radius: 12px; background: #F5F4F7; }
-.app-shell .app-top-search:hover, .app-shell .app-top-search:focus-visible { border-color: #4C404E; background: #FFFFFF; }
+.app-shell .app-top-search:hover, .app-shell .app-top-search:focus-visible { border-color: #262027; background: #FFFFFF; }
 .app-shell .app-top-icon { border-color: #C4C4C4; border-radius: 12px; }
-.app-shell .app-top-primary, .app-shell .app-top-primary:hover { background: #4C404E; border-color: #4C404E; color: #FFFFFF !important; border-radius: 12px; }
-.app-shell .btn-blue, .app-shell .btn-accent, .app-shell .btn-primary, .app-shell .btn-blue:hover, .app-shell .btn-accent:hover { background: #4C404E; border-color: #4C404E; color: #FFFFFF; border-radius: 12px; }
+.app-shell .app-top-primary, .app-shell .app-top-primary:hover { background: #262027; border-color: #262027; color: #FFFFFF !important; border-radius: 12px; }
+.app-shell .btn-blue, .app-shell .btn-accent, .app-shell .btn-primary, .app-shell .btn-blue:hover, .app-shell .btn-accent:hover { background: #262027; border-color: #262027; color: #FFFFFF; border-radius: 12px; }
 .app-shell .card, .app-shell .workspace-panel, .app-shell a.card { background: #FFFFFF; border-color: #C4C4C4; border-radius: 14px; }
 .app-shell .app-body h1 + p { margin-top: 10px; }
 @media (min-width: 901px) {
@@ -8356,14 +8356,14 @@ html:has(.app-shell), body:has(.app-shell) { background: #E9E8EC; }
 @media (max-width: 900px) {
   /* mobile: one sticky menu button; the nav opens as a single-column panel (aria-expanded, Escape closes). */
   .app-shell .side { display: block; position: sticky; top: 64px; z-index: 50; height: auto; overflow: visible; white-space: normal; padding: 8px 12px; }
-  .app-shell .side .side-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid #4C404E; border-radius: 12px; background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+  .app-shell .side .side-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid #262027; border-radius: 12px; background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
   .app-shell .side .side-toggle:focus-visible, .app-shell .side a:focus-visible { outline: 2px solid #C8BECA; outline-offset: 2px; }
   .app-shell .side .side-toggle svg { width: 18px; height: 18px; transition: transform 0.16s; }
   .app-shell .side .side-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
   .app-shell .side .side-panel { display: none; max-height: calc(100dvh - 60px - 64px); overflow-y: auto; padding-top: 8px; overscroll-behavior: contain; }
   .app-shell .side .side-panel[data-open="true"] { display: block; }
   .app-shell .side .side-group { display: block; }
-  .app-shell .side .side-group + .side-group { margin-top: 10px; padding-top: 10px; border-top: 1px solid #4C404E; }
+  .app-shell .side .side-group + .side-group { margin-top: 10px; padding-top: 10px; border-top: 1px solid #262027; }
   .app-shell .side .side-label { display: block; }
   .app-shell .side a { display: flex; flex: none; min-height: 44px; }
   /* the base width min(1320px, 100% - 64px) kept 32px side margins on phones; use the full width with a small gutter. */
@@ -8394,5 +8394,5 @@ html[dir="rtl"] .role-dashboard-metric small {
 .hv-register-intro-inner{grid-template-columns:minmax(0,1fr)}
 
 /* mauve sweep: no blue, indigo or green */
-html[data-theme]:root{--blue:#4C404E;--blue-strong:#3A2F3C;--cobalt-600:#4C404E;--cobalt-700:#3A2F3C;--ice-100:#EDE7EE;--ice-300:#D9CFDB;--accent-wash:#EDE7EE;--accent-base:#4C404E;--accent-base-rgb:76,64,78;--accent-400:#8E7F91;--accent-500:#4C404E;--accent-600:#4C404E;--accent-700:#3A2F3C;--accent-muted:rgba(76,64,78,.16);--green:#4C404E;--green-600:#4C404E;--success:#6B5B6E;--success-rgb:107,91,110;--blue-title:#1a1a1a}
-:focus-visible{outline-color:#4C404E}
+html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;--cobalt-700:#3A2F3C;--ice-100:#EDE7EE;--ice-300:#D9CFDB;--accent-wash:#EDE7EE;--accent-base:#262027;--accent-base-rgb:76,64,78;--accent-400:#8E7F91;--accent-500:#262027;--accent-600:#262027;--accent-700:#3A2F3C;--accent-muted:rgba(76,64,78,.16);--green:#262027;--green-600:#262027;--success:#6B5B6E;--success-rgb:107,91,110;--blue-title:#1a1a1a}
+:focus-visible{outline-color:#262027}

@@ -3,7 +3,7 @@ interface StatusPillProps {
 }
 
 // Atelier palette: deep mauve = done, warm amber = in progress or pending, muted rust = failed, grey = neutral.
-const DONE = { dot: "bg-[#4C404E]", bg: "bg-[#4C404E]/10 text-[#4C404E] border-[#4C404E]/30" };
+const DONE = { dot: "bg-[#262027]", bg: "bg-[#262027]/10 text-[#262027] border-[#262027]/30" };
 const WAIT = { dot: "bg-[#B7791F]", bg: "bg-[#B7791F]/10 text-[#8A5A14] border-[#B7791F]/30" };
 const FAIL = { dot: "bg-[#A4472E]", bg: "bg-[#A4472E]/10 text-[#8A3A25] border-[#A4472E]/30" };
 const NEUTRAL = { dot: "bg-[#8C8590]", bg: "bg-[#8C8590]/10 text-[#625B66] border-[#8C8590]/30" };

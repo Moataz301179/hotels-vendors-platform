@@ -58,8 +58,8 @@
   color: var(--workspace-ink, #252026);
 }
 .rail li[data-state="current"]::before {
-  border-color: #4C404E;
-  background: #4C404E;
+  border-color: #262027;
+  background: #262027;
   color: #fff;
 }
 
@@ -172,7 +172,7 @@
 }
 
 .choice button[aria-pressed="true"] {
-  border-color: #4C404E;
+  border-color: #262027;
   background: #F7F5F8;
   color: #564557;
 }
@@ -266,7 +266,7 @@
   width: 18px;
   height: 18px;
   margin: 2px 0 0;
-  accent-color: #4C404E;
+  accent-color: #262027;
   flex: 0 0 auto;
 }
 
@@ -420,7 +420,7 @@
 }
 
 .storeLinks a:hover {
-  border-color: #4C404E;
+  border-color: #262027;
 }
 
 .storeLinks span {
@@ -451,7 +451,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #4C404E;
+  background: #262027;
   flex: 0 0 auto;
   transform: translateY(-2px);
 }

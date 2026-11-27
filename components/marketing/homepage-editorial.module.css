@@ -1,10 +1,10 @@
 .page {
   --font-editorial: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
   --home-paper: #E9E8EC;
-  --home-ink: #4C404E;
+  --home-ink: #262027;
   --home-stone: #D8D5DB;
   --home-olive: #6B5D6B;
-  --home-brass: #4C404E;
+  --home-brass: #262027;
   background: var(--home-paper);
   color: var(--home-ink);
   overflow: clip;
@@ -15,14 +15,14 @@
   --hv-canvas: #E9E8EC;
   --hv-surface: #FFFFFF;
   --hv-border: #D8D5DB;
-  --hv-text-primary: #4C404E;
+  --hv-text-primary: #262027;
   --hv-text-secondary: #6B5D6B;
   --hv-text-muted: #6B5D6B;
-  --hv-button-bg: #4C404E;
+  --hv-button-bg: #262027;
   --hv-button-text: #FFFFFF;
-  --hv-action-blue: #4C404E;
+  --hv-action-blue: #262027;
   --hv-action-blue-text: #FFFFFF;
-  --hv-footer-bg: #4C404E;
+  --hv-footer-bg: #262027;
   --hv-footer-text: #FFFFFF;
   --hv-footer-muted: #C8BECA;
   --hv-bg-canvas: #E9E8EC;
@@ -32,7 +32,7 @@
   --hv-logo-plate: #FFFFFF;
   --hv-surface-secondary: #6B5D6B;
   --hv-surface-muted: #6B5D6B;
-  --hv-accent-focus: #4C404E;
+  --hv-accent-focus: #262027;
 }
 
 :global(html:has(body [data-homepage])),
@@ -86,20 +86,20 @@
 :global(html[data-theme="dark"]) .page :is(.atelierRoles, .atelierFlow) {
   --hv-bg-surface: #FFFFFF;
   --hv-bg-elevated: #FFFFFF;
-  --hv-text-primary: #4C404E;
-  --hv-text-secondary: #4C404E;
-  --hv-text-muted: #4C404E;
-  --hv-border-subtle: #4C404E;
-  --hv-accent-focus: #4C404E;
-  --hv-button-bg: #4C404E;
+  --hv-text-primary: #262027;
+  --hv-text-secondary: #262027;
+  --hv-text-muted: #262027;
+  --hv-border-subtle: #262027;
+  --hv-accent-focus: #262027;
+  --hv-button-bg: #262027;
   --hv-button-text: #FFFFFF;
   background: #FFFFFF;
-  color: #4C404E;
-  border-color: #4C404E;
+  color: #262027;
+  border-color: #262027;
 }
 
 :global(html[data-theme="dark"]) .page :is(.atelierRoleTabs, .atelierFlowDetail) {
-  border: 1px solid #4C404E;
+  border: 1px solid #262027;
 }
 
 :global(html[data-theme="dark"]) .page :is(
@@ -108,7 +108,7 @@
   .atelierRoleCopy,
   .atelierFlowDetail
 ):focus-visible {
-  outline: 2px solid #4C404E;
+  outline: 2px solid #262027;
   outline-offset: 2px;
 }
 
@@ -1971,7 +1971,7 @@
 .planningList li {
   padding: 16px 0;
   border-bottom: 1px solid #B9AABF;
-  color: #4C404E;
+  color: #262027;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -1979,7 +1979,7 @@
 .planningNote {
   max-width: 62ch;
   margin: 30px 0 0;
-  color: #4C404E;
+  color: #262027;
   font-size: 12px;
   line-height: 1.6;
 }

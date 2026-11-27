@@ -13,7 +13,7 @@ export function MetricTile({
   value,
   trend,
   icon: Icon,
-  iconBg = "bg-[#4C404E]/10 text-[#4C404E]",
+  iconBg = "bg-[#262027]/10 text-[#262027]",
 }: MetricTileProps) {
   return (
     <div className="glass-card rounded-xl p-5">
@@ -22,7 +22,7 @@ export function MetricTile({
           <Icon size={18} />
         </div>
         {trend && (
-          <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${trend.trim().startsWith("-") ? "text-[#8A3A25] bg-[#A4472E]/10" : "text-[#4C404E] bg-[#4C404E]/10"}`}>
+          <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${trend.trim().startsWith("-") ? "text-[#8A3A25] bg-[#A4472E]/10" : "text-[#262027] bg-[#262027]/10"}`}>
             {trend}
           </span>
         )}
