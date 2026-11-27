@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-scroll-story.module.css";
@@ -367,6 +369,32 @@ export function HomeHovinSection() {
           <div className={styles.phoneRow}><span>{isArabic ? "ملاءات سرير" : "Bed linen"}</span><em>120</em></div>
           <div className={styles.phoneRow}><span>{isArabic ? "مناشف" : "Bath towels"}</span><em>300</em></div>
           <div className={styles.phoneBtn}>{isArabic ? "تأكيد الاستلام" : "Confirm receipt"}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+type StripArea = { code: string; shortTitle: string; group: string; image: string; imageAlt: string };
+
+export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
+  const { isArabic } = useLanguage();
+  return (
+    <section className={styles.cats} aria-labelledby="home-cats-title">
+      <div className={styles.catsShell}>
+        <div className={styles.catsHead}>
+          <h2 id="home-cats-title">{isArabic ? "فئات الموردين" : "Supplier categories"}</h2>
+          <Link href="/marketplace" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse the catalogue"}</Link>
+        </div>
+        <div className={styles.catsGrid}>
+          {areas.map((a) => (
+            <Link key={a.code} href={`/marketplace?category=${encodeURIComponent(a.group)}`} className={styles.cat}>
+              <span className={styles.catImg}>
+                <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
+              </span>
+              <span className={styles.catName}>{a.shortTitle}</span>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

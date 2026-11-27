@@ -27,7 +27,7 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
-import { HomeScrollStory, HomeHovinSection } from "./home-scroll-story";
+import { HomeScrollStory, HomeHovinSection, HomeCategoryStrip } from "./home-scroll-story";
 
 type FeaturedProduct = {
   id: string;
@@ -408,7 +408,7 @@ export function HomepageEditorial({
 
       <HomeScrollStory />
 
-      <FeaturedProducts products={featuredProducts} catalogueTotals={catalogueTotals} />
+      <HomeCategoryStrip areas={operatingAreas} />
 
       <HomeHovinSection />
 
