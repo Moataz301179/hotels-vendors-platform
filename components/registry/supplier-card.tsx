@@ -56,8 +56,8 @@ export function SupplierCard({ entries, onOpen, activeId }: Props) {
                 </span>
               ) : (
                 <span className={styles.specification} aria-hidden="true">
-                  <span>{tx(meta.label)}</span>
-                  <strong>{host ?? entry.website}</strong>
+                  <span>{AREA_INDEX[entry.category]}</span>
+                  <strong>{tx(meta.label)}</strong>
                 </span>
               )}
 

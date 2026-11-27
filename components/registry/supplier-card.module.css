@@ -98,13 +98,13 @@
 .specification {
   display: flex;
   width: 100%;
-  aspect-ratio: auto;
+  aspect-ratio: 16 / 10;
   flex-direction: column;
   justify-content: flex-end;
   gap: 8px;
   padding: 12px 14px;
   border-block-end: 1px solid var(--hv-border);
-  background: var(--hv-surface);
+  background: #e9e1eb;
 }
 
 .specification span {

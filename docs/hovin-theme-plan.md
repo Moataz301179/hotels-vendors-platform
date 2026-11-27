@@ -42,3 +42,8 @@ Dark values are the ones used in the website demo (components/marketing/home-hov
 
 ## Out of scope for now
 Per-screen themes, custom colours, scheduled (sunset) switching.
+
+
+## Release note: feat/marketplace-rebuild
+
+This release was fast-forwarded from role-dark-mauve without feat/marketplace-rebuild's 6 newer commits (e33e303e..ed7e2ece). Those touch homepage and marketplace files, so expect conflicts in app/(marketing)/page.tsx and the homepage components when feat is merged later.
