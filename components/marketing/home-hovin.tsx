@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
-import { HovinScreenCamera, HovinScreenReceiving, HovinScreenCatalogue } from "./hovin-hero-phones";
+import { HovinScreenReceiving, HovinScreenCatalogue } from "./hovin-hero-phones";
+import { HovinCameraDemo } from "./home-hovin-camera";
 import styles from "./home-hovin.module.css";
 
 const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
@@ -46,7 +47,7 @@ export function HomeHovinSection() {
     };
   }, []);
 
-  const screens = [<HovinScreenCamera key="c" />, <HovinScreenReceiving key="r" />, <HovinScreenCatalogue key="p" />];
+  const screens = [<HovinCameraDemo key="c" play={active === 0} />, <HovinScreenReceiving key="r" />, <HovinScreenCatalogue key="p" />];
 
   return (
     <section className={styles.wrap} ref={ref} aria-labelledby="home-hovin-title">
