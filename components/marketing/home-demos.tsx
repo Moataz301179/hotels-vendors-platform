@@ -163,11 +163,11 @@ function Terms({ t, i }: { t: T; i: number }) {
         <strong>{t("Quantity", "الكمية")} {qty}</strong>
       </div>
       <input className={styles.range} type="range" min={50} max={400} step={50} value={qty} onChange={(e) => setQty(Number(e.target.value))} aria-label={t("Quantity", "الكمية")} />
-      <div className={styles.field} style={{ height: 300 }}>
+      <div className={styles.field} style={{ height: 304 }}>
         {REPLIES.map((r, k) => {
           const ok = qty >= r.min;
           return (
-            <button key={r.n} type="button" className={styles.reply} data-on={after ? "1" : "0"} data-acc={acc === k ? "1" : "0"} data-ok={ok ? "1" : "0"} style={{ transitionDelay: `${k * 160}ms`, top: k * 92 }} onClick={() => setAcc(acc === k ? null : k)}>
+            <button key={r.n} type="button" className={styles.reply} data-on={after ? "1" : "0"} data-acc={acc === k ? "1" : "0"} data-ok={ok ? "1" : "0"} style={{ transitionDelay: `${k * 160}ms`, top: k * 100 }} onClick={() => setAcc(acc === k ? null : k)}>
               <b>{r.n}</b>
               <span>{t("Minimum", "الحد الأدنى")} {r.min}</span>
               <span className={styles.chip}>{PAY[r.pay][i]}</span>

@@ -23,7 +23,7 @@
 .reqCard small { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6B5D6B; margin-bottom: 10px; }
 .reqCard p { display: flex; justify-content: space-between; margin: 0; padding: 11px 0; border-top: 1px solid #ECE8EE; font-size: 15px; }
 .range { width: 100%; accent-color: var(--accent); }
-.reply { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; text-align: start; font: inherit; color: #262027; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; height: 80px; box-sizing: border-box; cursor: pointer; opacity: .25; transform: translateX(-28px); filter: grayscale(1); transition: opacity .7s, transform .8s cubic-bezier(.2,.7,.2,1), filter .7s, box-shadow .3s; }
+.reply { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; text-align: start; font: inherit; color: #262027; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 18px; height: 88px; align-content: center; box-sizing: border-box; cursor: pointer; opacity: .25; transform: translateX(-28px); filter: grayscale(1); transition: opacity .7s, transform .8s cubic-bezier(.2,.7,.2,1), filter .7s, box-shadow .3s; }
 .reply[data-on="1"] { opacity: 1; transform: none; filter: none; }
 .reply[data-ok="0"][data-on="1"] { opacity: .55; }
 .reply b { font-weight: 600; font-size: 15px; }
