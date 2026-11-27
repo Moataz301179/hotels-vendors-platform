@@ -27,6 +27,7 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
+import { HomeScrollStory } from "./home-scroll-story";
 
 type FeaturedProduct = {
   id: string;
@@ -503,48 +504,7 @@ export function HomepageEditorial({
         </div>
       </section>
 
-      <section className={styles.planningSection} aria-labelledby="purchase-planning-title">
-        <div className={styles.sectionShell}>
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.kicker}>{t("plan.kicker")}</p>
-              <h2 id="purchase-planning-title">{t("plan.title")}</h2>
-            </div>
-            <p>
-              {t("plan.intro")}
-            </p>
-          </div>
-          <ul className={styles.planningList}>
-            <li>{t("plan.b1")}</li>
-            <li>{t("plan.b2")}</li>
-            <li>{t("plan.b3")}</li>
-          </ul>
-          <p className={styles.planningNote}>
-            {t("plan.note")}
-          </p>
-        </div>
-      </section>
-
-      <section className={styles.planningSection} aria-labelledby="fee-funding-title">
-        <div className={styles.sectionShell}>
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.kicker}>{t("fee.kicker")}</p>
-              <h2 id="fee-funding-title">{t("fee.title")}</h2>
-            </div>
-            <p>
-              {t("fee.intro")}
-            </p>
-          </div>
-          <p className={styles.planningNote}>
-            {t("fee.note")}
-          </p>
-        </div>
-      </section>
-
-      <SupplierNetwork marks={supplierMarks} supplierCount={supplierCount} />
-
-      <OperatingAreas areas={operatingAreas} />
+      <HomeScrollStory />
 
       <FeaturedProducts products={featuredProducts} catalogueTotals={catalogueTotals} />
 
