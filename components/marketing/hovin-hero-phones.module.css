@@ -572,13 +572,14 @@
 }
 
 /* iPhone-shaped frame: rounded titanium body, thin even bezel, Dynamic Island, home indicator, side buttons */
-.phone { width: 200px; height: 432px; padding: 6px; border: 0; border-radius: 46px; background: linear-gradient(145deg, #3a3340 0%, #4C404E 42%, #211d23 100%); box-shadow: 0 24px 48px rgba(38, 32, 39, 0.35), inset 0 0 0 1.5px #7b6d7e, inset 0 0 0 3px #16131a; }
-.screen { border: 0; border-radius: 40px; }
+.phone { width: 200px; height: 432px; padding: 6px; border: 0; border-radius: 46px !important; background: linear-gradient(145deg, #3a3340 0%, #4C404E 42%, #211d23 100%); box-shadow: 0 24px 48px rgba(38, 32, 39, 0.35), inset 0 0 0 1.5px #7b6d7e, inset 0 0 0 3px #16131a; }
+.screen { border: 0; border-radius: 40px !important; }
 .dynamicIsland { inset-block-start: 11px; width: 58px; height: 17px; }
 .statusBar { min-height: 36px; padding: 12px 20px 0; }
-.volumeButtons { position: absolute; left: -3px; right: auto; top: 112px; width: 3px; height: 30px; border-radius: 2px 0 0 2px; background: #4C404E; box-shadow: 0 40px 0 0 #4C404E; }
-.volumeButtons::before { content: ""; position: absolute; left: 0; top: -38px; width: 3px; height: 16px; border-radius: 2px 0 0 2px; background: #4C404E; }
-.powerButton { position: absolute; right: -3px; left: auto; top: 140px; width: 3px; height: 52px; border-radius: 0 2px 2px 0; background: #4C404E; }
-.homeIndicator { width: 66px; height: 4px; margin: 6px auto 8px; border-radius: 3px; background: #262027; flex: none; }
+.volumeButtons { position: absolute; left: -3px; right: auto; top: 112px; width: 3px; height: 30px; border-radius: 2px 0 0 2px !important; background: #4C404E; box-shadow: 0 40px 0 0 #4C404E; }
+.volumeButtons::before { content: ""; position: absolute; left: 0; top: -38px; width: 3px; height: 16px; border-radius: 2px 0 0 2px !important; background: #4C404E; }
+.powerButton { position: absolute; right: -3px; left: auto; top: 140px; width: 3px; height: 52px; border-radius: 0 2px 2px 0 !important; background: #4C404E; }
+.homeIndicator { width: 66px; height: 4px; margin: 6px auto 8px; border-radius: 3px !important; background: #262027; flex: none; }
 .wordmark { width: auto; height: auto; border: 0; background: transparent; display: flex; align-items: center; }
 .wordmark img { width: 22px; height: auto; }
+.dynamicIsland { border-radius: 999px !important; }
