@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { PhoneShell } from "./hovin-hero-phones";
@@ -36,7 +35,6 @@ function useLoop(play: boolean, durs: number[], still: number) {
 function Header({ title }: { title: string }) {
   return (
     <div className={s.top}>
-      <Image src="/brand/hovin/app-icon-purple.png" alt="" width={18} height={19} />
       <b>{title}</b>
     </div>
   );
