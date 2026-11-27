@@ -1,0 +1,2253 @@
+{
+ "version": 1,
+ "basis": "manual visual review of first image per supplier (321), contact sheets 2026-11-27; reject = off-sector, screenshot/UI/icon, logo-only, brand or branded banner, low quality, generic people, watermark",
+ "suppliers": [
+  {
+   "id": "reg-3a-uniform-staff-unifor",
+   "name": "3A Uniform",
+   "decision": "reject",
+   "reason": "logo_icon",
+   "index": 0
+  },
+  {
+   "id": "reg-3m-for-furniture-ffe-furnitur",
+   "name": "3M for Furniture",
+   "decision": "keep",
+   "reason": null,
+   "index": 1
+  },
+  {
+   "id": "reg-a2z-for-furniture-ffe-furnitur",
+   "name": "A2Z for Furniture",
+   "decision": "keep",
+   "reason": null,
+   "index": 2
+  },
+  {
+   "id": "reg-abo-aly-sea-food-food-beverag",
+   "name": "Abo Aly Sea Food",
+   "decision": "keep",
+   "reason": null,
+   "index": 3
+  },
+  {
+   "id": "reg-abu-el-ez-food-beverag",
+   "name": "Abu El Ez",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 4
+  },
+  {
+   "id": "reg-advanced-food-industries-afi-fresco-abu-ali-food-beverag",
+   "name": "Advanced Food Industries (AFI) - Fresco / Abu Ali",
+   "decision": "reject",
+   "reason": "off_sector_building",
+   "index": 5
+  },
+  {
+   "id": "reg-advanced-hygienic-housekeeping",
+   "name": "Advanced Hygienic",
+   "decision": "keep",
+   "reason": null,
+   "index": 6
+  },
+  {
+   "id": "reg-afaq-trade-food-beverag",
+   "name": "AFAQ Trade",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 7
+  },
+  {
+   "id": "reg-afnoty-commercial-k",
+   "name": "Afnoty",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 8
+  },
+  {
+   "id": "reg-al-amir-shade-net-and-protection-outdoor-pool",
+   "name": "Al Amir Shade Net and Protection",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 9
+  },
+  {
+   "id": "reg-al-azima-linen-guest-amenit",
+   "name": "Al AZIMA LINEN",
+   "decision": "keep",
+   "reason": null,
+   "index": 10
+  },
+  {
+   "id": "reg-al-borg-for-general-services-housekeeping",
+   "name": "Al Borg For General Services",
+   "decision": "keep",
+   "reason": null,
+   "index": 11
+  },
+  {
+   "id": "reg-al-eman-textile-co-ony-tex-linen-textil",
+   "name": "Al Eman Textile Co. (Ony Tex)",
+   "decision": "reject",
+   "reason": "off_sector_factory",
+   "index": 12
+  },
+  {
+   "id": "reg-al-firoz-commercial-k",
+   "name": "Al Firoz",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 13
+  },
+  {
+   "id": "reg-al-jawhara-group-food-beverag",
+   "name": "Al Jawhara Group",
+   "decision": "keep",
+   "reason": null,
+   "index": 14
+  },
+  {
+   "id": "reg-al-laith-group-for-trading-food-supplies-food-beverag",
+   "name": "Al Laith Group for Trading & Food Supplies",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 15
+  },
+  {
+   "id": "reg-al-maged-plast-housekeeping",
+   "name": "Al Maged Plast",
+   "decision": "reject",
+   "reason": "off_sector_factory",
+   "index": 16
+  },
+  {
+   "id": "reg-al-mostafa-for-trading-supplies-food-beverag",
+   "name": "Al Mostafa for Trading & Supplies",
+   "decision": "reject",
+   "reason": "off_sector_building_brand",
+   "index": 17
+  },
+  {
+   "id": "reg-al-nada-for-food-industries-food-beverag",
+   "name": "Al Nada For Food Industries",
+   "decision": "reject",
+   "reason": "low_quality_distorted",
+   "index": 18
+  },
+  {
+   "id": "reg-al-nada-mills-food-beverag",
+   "name": "Al Nada Mills",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 19
+  },
+  {
+   "id": "reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping",
+   "name": "Al Rawda Company for Pest Control, Cleaning & Hotel Supplies",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 20
+  },
+  {
+   "id": "reg-al-shorief-foods-food-beverag",
+   "name": "Al Shorief Foods",
+   "decision": "keep",
+   "reason": null,
+   "index": 21
+  },
+  {
+   "id": "reg-al-yossr-for-trading-and-chemicals-supplies-outdoor-pool",
+   "name": "Al Yossr For Trading And Chemicals Supplies",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 22
+  },
+  {
+   "id": "reg-al-arabia-co-farm-freez-food-beverag",
+   "name": "Al-Arabia Co. (Farm Freez)",
+   "decision": "keep",
+   "reason": null,
+   "index": 23
+  },
+  {
+   "id": "reg-al-barq-for-trade-and-supplies-tableware-bu",
+   "name": "AL-BARQ for Trade and Supplies",
+   "decision": "reject",
+   "reason": "generic_stock",
+   "index": 24
+  },
+  {
+   "id": "reg-al-qaswa",
+   "name": "Al-Qaswa",
+   "decision": "keep",
+   "reason": null,
+   "index": 25
+  },
+  {
+   "id": "reg-aladawy-shop-packaging-di",
+   "name": "Aladawy Shop",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 26
+  },
+  {
+   "id": "reg-albesfore-food-beverag",
+   "name": "Albesfore",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 27
+  },
+  {
+   "id": "reg-alexandria-metal-works-amw-tableware-bu",
+   "name": "Alexandria Metal Works (AMW)",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 28
+  },
+  {
+   "id": "reg-alhayl-packaging-di",
+   "name": "Alhayl",
+   "decision": "keep",
+   "reason": null,
+   "index": 29
+  },
+  {
+   "id": "reg-alliance-foods-food-beverag",
+   "name": "Alliance Foods",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 30
+  },
+  {
+   "id": "reg-almasa-alzahabia-supply-company-linen-textil",
+   "name": "Almasa Alzahabia Supply Company",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 31
+  },
+  {
+   "id": "reg-alpha",
+   "name": "Alpha International",
+   "decision": "keep",
+   "reason": null,
+   "index": 32
+  },
+  {
+   "id": "reg-alramih-group-food-beverag",
+   "name": "AlRamih Group",
+   "decision": "keep",
+   "reason": null,
+   "index": 33
+  },
+  {
+   "id": "reg-alsahm-fisheries-food-beverag",
+   "name": "Alsahm Fisheries",
+   "decision": "reject",
+   "reason": "abstract_graphic",
+   "index": 34
+  },
+  {
+   "id": "reg-alsheref-import-export-food-beverag",
+   "name": "Alsheref Import & Export",
+   "decision": "keep",
+   "reason": null,
+   "index": 35
+  },
+  {
+   "id": "reg-aluhome-outdoor-furniture-ffe-furnitur",
+   "name": "Aluhome Outdoor Furniture",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 36
+  },
+  {
+   "id": "reg-alutend-outdoor-pool",
+   "name": "Alutend",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 37
+  },
+  {
+   "id": "reg-am-foods-group-food-beverag",
+   "name": "AM Foods Group",
+   "decision": "reject",
+   "reason": "low_quality_broken",
+   "index": 38
+  },
+  {
+   "id": "reg-amer-tex-for-modern-textiles-linen-textil",
+   "name": "Amer Tex for Modern Textiles",
+   "decision": "keep",
+   "reason": null,
+   "index": 39
+  },
+  {
+   "id": "reg-amreya-linens-linen-textil",
+   "name": "Amreya Linens",
+   "decision": "reject",
+   "reason": "pattern_graphic",
+   "index": 40
+  },
+  {
+   "id": "reg-aqua-life-hurghada-outdoor-pool",
+   "name": "Aqua Life Hurghada",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 41
+  },
+  {
+   "id": "reg-arabia-co-staff-unifor",
+   "name": "Arabia Co",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 42
+  },
+  {
+   "id": "reg-arabia-tea-food-beverag",
+   "name": "Arabia Tea",
+   "decision": "keep",
+   "reason": null,
+   "index": 43
+  },
+  {
+   "id": "reg-domty",
+   "name": "Arabian Food Industries (Domty)",
+   "decision": "reject",
+   "reason": "low_quality_distorted",
+   "index": 44
+  },
+  {
+   "id": "reg-arabian-milling-food-industries-food-beverag",
+   "name": "Arabian Milling & Food Industries",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 45
+  },
+  {
+   "id": "reg-art-works-furniture-outdoor-pool",
+   "name": "Art Works Furniture",
+   "decision": "keep",
+   "reason": null,
+   "index": 46
+  },
+  {
+   "id": "reg-asasi-staff-unifor",
+   "name": "Asasi",
+   "decision": "reject",
+   "reason": "screenshot_banner",
+   "index": 47
+  },
+  {
+   "id": "reg-azka-foods-food-beverag",
+   "name": "Azka Foods",
+   "decision": "keep",
+   "reason": null,
+   "index": 48
+  },
+  {
+   "id": "reg-azzam-group-food-beverag",
+   "name": "Azzam Group",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 49
+  },
+  {
+   "id": "reg-balady-tex-linen-textil",
+   "name": "Balady Tex",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 50
+  },
+  {
+   "id": "reg-bed-janssen-ffe-furnitur",
+   "name": "Bed Janssen",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 51
+  },
+  {
+   "id": "reg-best-for-juice-food-beverag",
+   "name": "Best for Juice",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 52
+  },
+  {
+   "id": "reg-bio-chemicals-egypt-housekeeping",
+   "name": "Bio Chemicals Egypt",
+   "decision": "reject",
+   "reason": "branded",
+   "index": 53
+  },
+  {
+   "id": "reg-biokem-group-housekeeping",
+   "name": "Biokem Group",
+   "decision": "keep",
+   "reason": null,
+   "index": 54
+  },
+  {
+   "id": "reg-bloompack-packaging-di",
+   "name": "BloomPack",
+   "decision": "keep",
+   "reason": null,
+   "index": 55
+  },
+  {
+   "id": "reg-brown-nose-coffee-food-beverag",
+   "name": "Brown Nose Coffee",
+   "decision": "keep",
+   "reason": null,
+   "index": 56
+  },
+  {
+   "id": "reg-bubbly-housekeeping",
+   "name": "Bubbly",
+   "decision": "keep",
+   "reason": null,
+   "index": 57
+  },
+  {
+   "id": "reg-cairo-marketing-company-cmc-commercial-k",
+   "name": "Cairo Marketing Company (CMC)",
+   "decision": "reject",
+   "reason": "off_sector_building_brand",
+   "index": 58
+  },
+  {
+   "id": "reg-cartona",
+   "name": "Cartona",
+   "decision": "reject",
+   "reason": "app_screenshot",
+   "index": 59
+  },
+  {
+   "id": "reg-carttee-food-beverag",
+   "name": "Carttee",
+   "decision": "reject",
+   "reason": "branded_text_card",
+   "index": 60
+  },
+  {
+   "id": "reg-caslea-for-cleaning-services-housekeeping",
+   "name": "Caslea For Cleaning Services",
+   "decision": "keep",
+   "reason": null,
+   "index": 61
+  },
+  {
+   "id": "reg-chairs-co-ffe-furnitur",
+   "name": "Chairs & Co",
+   "decision": "keep",
+   "reason": null,
+   "index": 62
+  },
+  {
+   "id": "reg-cimex-misr-housekeeping",
+   "name": "Cimex Misr",
+   "decision": "reject",
+   "reason": "third_party_brand_logo",
+   "index": 63
+  },
+  {
+   "id": "reg-coca-cola-egypt-food-beverag",
+   "name": "Coca-Cola Egypt",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 64
+  },
+  {
+   "id": "reg-comax-egypt-tableware-bu",
+   "name": "Comax Egypt",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 65
+  },
+  {
+   "id": "reg-compac-glass-engineering-industries-s-a-e-tableware-bu",
+   "name": "Compac Glass Engineering Industries S.A.E",
+   "decision": "keep",
+   "reason": null,
+   "index": 66
+  },
+  {
+   "id": "reg-contrade-food-service-equipment-center-commercial-k",
+   "name": "Contrade Food Service Equipment Center",
+   "decision": "keep",
+   "reason": null,
+   "index": 67
+  },
+  {
+   "id": "reg-cookking-egypt-commercial-k",
+   "name": "CookKing Egypt",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 68
+  },
+  {
+   "id": "reg-cool-food-and-beverage-food-beverag",
+   "name": "Cool Food and Beverage",
+   "decision": "keep",
+   "reason": null,
+   "index": 69
+  },
+  {
+   "id": "reg-cotton-more-linen-textil",
+   "name": "Cotton & More",
+   "decision": "keep",
+   "reason": null,
+   "index": 70
+  },
+  {
+   "id": "reg-cuppacks-packaging-di",
+   "name": "Cuppacks",
+   "decision": "keep",
+   "reason": null,
+   "index": 71
+  },
+  {
+   "id": "reg-cway-group-egypt-food-beverag",
+   "name": "CWAY Group Egypt",
+   "decision": "reject",
+   "reason": "off_sector_building",
+   "index": 72
+  },
+  {
+   "id": "reg-dainty-foods-al-tawheed-poultry-products-food-beverag",
+   "name": "Dainty Foods (Al-Tawheed Poultry Products)",
+   "decision": "reject",
+   "reason": "off_sector_brand_trucks",
+   "index": 73
+  },
+  {
+   "id": "reg-dandy-tissue-housekeeping",
+   "name": "Dandy Tissue",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 74
+  },
+  {
+   "id": "reg-dar-el-zey-elite-group-staff-unifor",
+   "name": "Dar El Zey (Elite Group)",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 75
+  },
+  {
+   "id": "reg-dark-solution-coffee-food-beverag",
+   "name": "Dark Solution Coffee",
+   "decision": "keep",
+   "reason": null,
+   "index": 76
+  },
+  {
+   "id": "reg-darwish-cotton-linen-textil",
+   "name": "Darwish Cotton",
+   "decision": "reject",
+   "reason": "off_sector_machinery",
+   "index": 77
+  },
+  {
+   "id": "reg-deemax-tableware-bu",
+   "name": "Deemax",
+   "decision": "keep",
+   "reason": null,
+   "index": 78
+  },
+  {
+   "id": "reg-depack-depack-for-advanced-packages-s-a-e-packaging-di",
+   "name": "DEPACK (Depack for Advanced Packages S.A.E.)",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 79
+  },
+  {
+   "id": "reg-depak-egypt-packaging-di",
+   "name": "Depak Egypt",
+   "decision": "reject",
+   "reason": "off_sector_factory",
+   "index": 80
+  },
+  {
+   "id": "reg-dm-supply-guest-amenit",
+   "name": "DM Supply",
+   "decision": "keep",
+   "reason": null,
+   "index": 81
+  },
+  {
+   "id": "reg-eagle-food-industries-food-beverag",
+   "name": "Eagle Food Industries",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 82
+  },
+  {
+   "id": "reg-eatigo-foods-food-beverag",
+   "name": "Eatigo Foods",
+   "decision": "reject",
+   "reason": "branded_person",
+   "index": 83
+  },
+  {
+   "id": "reg-ecc-egyptian-company-for-cosmetics-guest-amenit",
+   "name": "ECC – Egyptian Company for Cosmetics",
+   "decision": "reject",
+   "reason": "off_sector_building_brand",
+   "index": 84
+  },
+  {
+   "id": "reg-eco-kitchen-ecoffee-commercial-k",
+   "name": "Eco Kitchen (Ecoffee)",
+   "decision": "keep",
+   "reason": null,
+   "index": 85
+  },
+  {
+   "id": "reg-egy-rice-commercial-k",
+   "name": "Egy Rice",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 86
+  },
+  {
+   "id": "reg-egypak-packaging-di",
+   "name": "Egypak",
+   "decision": "reject",
+   "reason": "screenshot_banner",
+   "index": 87
+  },
+  {
+   "id": "reg-egypt-glass-hub-tableware-bu",
+   "name": "Egypt Glass Hub",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 88
+  },
+  {
+   "id": "reg-egypt-water-store-outdoor-pool",
+   "name": "Egypt Water Store",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 89
+  },
+  {
+   "id": "reg-egyptex-comfort-linen-textil",
+   "name": "Egyptex Comfort",
+   "decision": "keep",
+   "reason": null,
+   "index": 90
+  },
+  {
+   "id": "reg-egyptex",
+   "name": "Egyptex For Export",
+   "decision": "keep",
+   "reason": null,
+   "index": 91
+  },
+  {
+   "id": "reg-egyptian-paper-cups-epc-packaging-di",
+   "name": "Egyptian Paper Cups (EPC)",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 92
+  },
+  {
+   "id": "reg-egyptian-swiss-group-food-beverag",
+   "name": "Egyptian Swiss Group",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 93
+  },
+  {
+   "id": "reg-egytex-linen-textil",
+   "name": "EgyTex",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 94
+  },
+  {
+   "id": "reg-egytrade-commercial-k",
+   "name": "Egytrade",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 95
+  },
+  {
+   "id": "reg-eits",
+   "name": "EITS Egypt",
+   "decision": "reject",
+   "reason": "third_party_brand_logo",
+   "index": 96
+  },
+  {
+   "id": "reg-el-basha-food-supply-services-food-beverag",
+   "name": "El Basha Food Supply Services",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 97
+  },
+  {
+   "id": "reg-el-farag-trade-housekeeping",
+   "name": "El Farag Trade",
+   "decision": "keep",
+   "reason": null,
+   "index": 98
+  },
+  {
+   "id": "reg-elfath",
+   "name": "El Fath For Trade and Supplies",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 99
+  },
+  {
+   "id": "reg-el-gamal-textile-co-linen-textil",
+   "name": "El Gamal Textile Co.",
+   "decision": "keep",
+   "reason": null,
+   "index": 100
+  },
+  {
+   "id": "reg-el-hamd-for-general-supplies-commercial-k",
+   "name": "El Hamd For General Supplies",
+   "decision": "reject",
+   "reason": "abstract_graphic",
+   "index": 101
+  },
+  {
+   "id": "reg-el-hayah-for-paper-manufacturing-housekeeping",
+   "name": "El Hayah For Paper Manufacturing",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 102
+  },
+  {
+   "id": "reg-el-hedaya-food-beverag",
+   "name": "El Hedaya",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 103
+  },
+  {
+   "id": "reg-el-hoda-for-shade-net-outdoor-pool",
+   "name": "El Hoda For Shade Net",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 104
+  },
+  {
+   "id": "reg-el-hora-for-soap-industry-housekeeping",
+   "name": "El Hora For Soap Industry",
+   "decision": "keep",
+   "reason": null,
+   "index": 105
+  },
+  {
+   "id": "reg-el-kafoury-group-ffe-furnitur",
+   "name": "El Kafoury Group",
+   "decision": "keep",
+   "reason": null,
+   "index": 106
+  },
+  {
+   "id": "reg-el-laith-for-packaging-and-supplies-ellaithpacking-packaging-di",
+   "name": "El Laith For Packaging and Supplies (Ellaithpacking)",
+   "decision": "keep",
+   "reason": null,
+   "index": 107
+  },
+  {
+   "id": "reg-el-marwa-for-food-industries-food-beverag",
+   "name": "El Marwa for Food Industries",
+   "decision": "reject",
+   "reason": "branded_text_card",
+   "index": 108
+  },
+  {
+   "id": "reg-el-nil-factory-for-cosmetics-housekeeping",
+   "name": "El Nil Factory For Cosmetics",
+   "decision": "reject",
+   "reason": "off_sector_person",
+   "index": 109
+  },
+  {
+   "id": "reg-el-nour-for-restaurant-hotel-equipment-commercial-k",
+   "name": "El Nour for Restaurant & Hotel Equipment",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 110
+  },
+  {
+   "id": "reg-el-rayan-kitchens-commercial-k",
+   "name": "El Rayan Kitchens",
+   "decision": "reject",
+   "reason": "person_group",
+   "index": 111
+  },
+  {
+   "id": "reg-el-safa-for-import-export-al-jana-food-beverag",
+   "name": "El Safa for Import & Export (Al Jana)",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 112
+  },
+  {
+   "id": "reg-el-shahed-group-commercial-k",
+   "name": "El Shahed Group",
+   "decision": "keep",
+   "reason": null,
+   "index": 113
+  },
+  {
+   "id": "reg-el-sherif-supplies-food-beverag",
+   "name": "El Sherif Supplies",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 114
+  },
+  {
+   "id": "reg-el-sobky-pack-packaging-di",
+   "name": "El Sobky Pack",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 115
+  },
+  {
+   "id": "reg-el-tahan-tents-outdoor-pool",
+   "name": "El-Tahan Tents",
+   "decision": "keep",
+   "reason": null,
+   "index": 116
+  },
+  {
+   "id": "reg-elmustaneer-food-beverag",
+   "name": "Elmustaneer",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 117
+  },
+  {
+   "id": "reg-elnour-group-commercial-k",
+   "name": "ElNour Group",
+   "decision": "reject",
+   "reason": "person_event",
+   "index": 118
+  },
+  {
+   "id": "reg-elrabeh-food-industry-food-beverag",
+   "name": "Elrabeh Food Industry",
+   "decision": "keep",
+   "reason": null,
+   "index": 119
+  },
+  {
+   "id": "reg-elsalhaya-garden-commercial-k",
+   "name": "Elsalhaya Garden",
+   "decision": "keep",
+   "reason": null,
+   "index": 120
+  },
+  {
+   "id": "reg-elwelely-for-agriculture-crops-food-beverag",
+   "name": "ElWelely for Agriculture Crops",
+   "decision": "keep",
+   "reason": null,
+   "index": 121
+  },
+  {
+   "id": "reg-ema-creation-outdoor-pool",
+   "name": "Ema Creation",
+   "decision": "reject",
+   "reason": "branded_text_card",
+   "index": 122
+  },
+  {
+   "id": "reg-emaj-for-engineering-trading-commercial-k",
+   "name": "EMAJ for Engineering & Trading",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 123
+  },
+  {
+   "id": "reg-emkay-foods-food-beverag",
+   "name": "Emkay Foods",
+   "decision": "reject",
+   "reason": "branded_storefront",
+   "index": 124
+  },
+  {
+   "id": "reg-etihad-herbs-food-beverag",
+   "name": "Etihad Herbs",
+   "decision": "keep",
+   "reason": null,
+   "index": 125
+  },
+  {
+   "id": "reg-ettc-egyptian-tabletop-trading-company-commercial-k",
+   "name": "ETTC - Egyptian Tabletop Trading Company",
+   "decision": "keep",
+   "reason": null,
+   "index": 126
+  },
+  {
+   "id": "reg-european-paradise-for-import-export-food-beverag",
+   "name": "European Paradise for Import & Export",
+   "decision": "keep",
+   "reason": null,
+   "index": 127
+  },
+  {
+   "id": "reg-exceed-dhs",
+   "name": "Exceed for Distribution and Hotel Supplies",
+   "decision": "reject",
+   "reason": "not_product_scene",
+   "index": 128
+  },
+  {
+   "id": "reg-exerbia-food-beverag",
+   "name": "Exerbia",
+   "decision": "keep",
+   "reason": null,
+   "index": 129
+  },
+  {
+   "id": "reg-fabrex-textile-manufacturing-group-linen-textil",
+   "name": "FABREX (Textile Manufacturing Group)",
+   "decision": "keep",
+   "reason": null,
+   "index": 130
+  },
+  {
+   "id": "reg-fathy-mahmoud-egyptian-german-porcelain-tableware-bu",
+   "name": "Fathy Mahmoud - Egyptian German Porcelain",
+   "decision": "reject",
+   "reason": "text_card",
+   "index": 131
+  },
+  {
+   "id": "reg-fay-egypt-arab-company-for-industries-trading-housekeeping",
+   "name": "Fay Egypt (Arab Company for Industries & Trading)",
+   "decision": "reject",
+   "reason": "branded",
+   "index": 132
+  },
+  {
+   "id": "reg-fayclean-dynachem-egypt-housekeeping",
+   "name": "FayClean (Dynachem Egypt)",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 133
+  },
+  {
+   "id": "reg-finest-hospitality-integrated-solutions-ffe-furnitur",
+   "name": "Finest Hospitality Integrated Solutions",
+   "decision": "reject",
+   "reason": "drawing",
+   "index": 134
+  },
+  {
+   "id": "reg-flora-pyramids-paper-mills-s-a-e-housekeeping",
+   "name": "Flora – Pyramids Paper Mills S.A.E",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 135
+  },
+  {
+   "id": "reg-foodbox-food-beverag",
+   "name": "FoodBox",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 136
+  },
+  {
+   "id": "reg-foodex-food-beverag",
+   "name": "Foodex",
+   "decision": "keep",
+   "reason": null,
+   "index": 137
+  },
+  {
+   "id": "reg-foodina-ismailia-food-industries-co-food-beverag",
+   "name": "Foodina (Ismailia Food Industries Co.)",
+   "decision": "keep",
+   "reason": null,
+   "index": 138
+  },
+  {
+   "id": "reg-fox-pools-company-outdoor-pool",
+   "name": "Fox Pools Company",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 139
+  },
+  {
+   "id": "reg-freddo-egypt-commercial-k",
+   "name": "Freddo Egypt",
+   "decision": "reject",
+   "reason": "off_sector_person",
+   "index": 140
+  },
+  {
+   "id": "reg-fresh-from-farm-food-beverag",
+   "name": "Fresh From Farm",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 141
+  },
+  {
+   "id": "reg-frosty-foods-food-beverag",
+   "name": "Frosty Foods",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 142
+  },
+  {
+   "id": "reg-frozena-foods-food-beverag",
+   "name": "Frozena Foods",
+   "decision": "keep",
+   "reason": null,
+   "index": 143
+  },
+  {
+   "id": "reg-frozy-point-food-beverag",
+   "name": "Frozy Point",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 144
+  },
+  {
+   "id": "reg-fullstock-food-beverag",
+   "name": "Fullstock",
+   "decision": "keep",
+   "reason": null,
+   "index": 145
+  },
+  {
+   "id": "reg-furniture-of-egypt-ffe-furnitur",
+   "name": "Furniture of Egypt",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 146
+  },
+  {
+   "id": "reg-gadolena-egypt-linen-textil",
+   "name": "GADOLENA Egypt",
+   "decision": "keep",
+   "reason": null,
+   "index": 147
+  },
+  {
+   "id": "reg-general-trade-egypt-commercial-k",
+   "name": "General Trade Egypt",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 148
+  },
+  {
+   "id": "reg-genius-for-engineering-and-plastic-industries-packaging-di",
+   "name": "Genius For Engineering and Plastic Industries",
+   "decision": "keep",
+   "reason": null,
+   "index": 149
+  },
+  {
+   "id": "reg-get-global-egypt-trade-for-general-supplies-housekeeping",
+   "name": "GET – Global Egypt Trade for General Supplies",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 150
+  },
+  {
+   "id": "reg-ghezaa-food-beverag",
+   "name": "Ghezaa",
+   "decision": "keep",
+   "reason": null,
+   "index": 151
+  },
+  {
+   "id": "reg-global-beans-cairo-food-beverag",
+   "name": "Global Beans Cairo",
+   "decision": "keep",
+   "reason": null,
+   "index": 152
+  },
+  {
+   "id": "reg-global-eco-for-trade-housekeeping",
+   "name": "Global Eco for Trade",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 153
+  },
+  {
+   "id": "reg-global-for-specialty-chemicals-gsc-housekeeping",
+   "name": "Global For Specialty Chemicals (GSC)",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 154
+  },
+  {
+   "id": "reg-globkim-egypt-for-trading-and-supplies-housekeeping",
+   "name": "Globkim Egypt For Trading And Supplies",
+   "decision": "reject",
+   "reason": "off_sector_industrial_person",
+   "index": 155
+  },
+  {
+   "id": "reg-gloria-furniture-ffe-furnitur",
+   "name": "Gloria Furniture",
+   "decision": "keep",
+   "reason": null,
+   "index": 156
+  },
+  {
+   "id": "reg-glory-for-paper-tissues-housekeeping",
+   "name": "Glory For Paper Tissues",
+   "decision": "keep",
+   "reason": null,
+   "index": 157
+  },
+  {
+   "id": "reg-gold-foods-egypt-food-beverag",
+   "name": "Gold Foods Egypt",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 158
+  },
+  {
+   "id": "reg-golden-cheese-food-beverag",
+   "name": "Golden Cheese",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 159
+  },
+  {
+   "id": "reg-golden-chemicals-housekeeping",
+   "name": "Golden Chemicals",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 160
+  },
+  {
+   "id": "reg-grand-style-linen-textil",
+   "name": "Grand Style",
+   "decision": "reject",
+   "reason": "branded",
+   "index": 161
+  },
+  {
+   "id": "reg-grand-trade-egypt-gtl-packaging-di",
+   "name": "Grand Trade Egypt (GTL)",
+   "decision": "keep",
+   "reason": null,
+   "index": 162
+  },
+  {
+   "id": "reg-grandplast-housekeeping",
+   "name": "GrandPlast",
+   "decision": "keep",
+   "reason": null,
+   "index": 163
+  },
+  {
+   "id": "reg-haas-for-distribution-food-beverag",
+   "name": "HAAS for Distribution",
+   "decision": "keep",
+   "reason": null,
+   "index": 164
+  },
+  {
+   "id": "reg-haboba-family-company-food-beverag",
+   "name": "Haboba Family Company",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 165
+  },
+  {
+   "id": "reg-haddad-group-linen-textil",
+   "name": "Haddad Group",
+   "decision": "keep",
+   "reason": null,
+   "index": 166
+  },
+  {
+   "id": "reg-hammer-ffe-furnitur",
+   "name": "Hammer",
+   "decision": "keep",
+   "reason": null,
+   "index": 167
+  },
+  {
+   "id": "reg-handspace-commercial-k",
+   "name": "HandSpace",
+   "decision": "keep",
+   "reason": null,
+   "index": 168
+  },
+  {
+   "id": "reg-hanimex-commercial-k",
+   "name": "Hanimex",
+   "decision": "keep",
+   "reason": null,
+   "index": 169
+  },
+  {
+   "id": "reg-hany-saeed-company-food-beverag",
+   "name": "Hany Saeed Company",
+   "decision": "keep",
+   "reason": null,
+   "index": 170
+  },
+  {
+   "id": "reg-harlem-food-beverag",
+   "name": "Harlem",
+   "decision": "keep",
+   "reason": null,
+   "index": 171
+  },
+  {
+   "id": "reg-hellens",
+   "name": "Hellen's Group",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 172
+  },
+  {
+   "id": "reg-helwan-plast-housekeeping",
+   "name": "Helwan Plast",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 173
+  },
+  {
+   "id": "reg-homepro-professional-b2b-horeca-tableware-bu",
+   "name": "HomePro Professional (B2B / HoReCa)",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 174
+  },
+  {
+   "id": "reg-horeca-star-food-beverag",
+   "name": "Horeca Star",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 175
+  },
+  {
+   "id": "reg-horeca-stars",
+   "name": "Horeca Stars",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 176
+  },
+  {
+   "id": "reg-hyma-plastic-housekeeping",
+   "name": "HYMA Plastic",
+   "decision": "reject",
+   "reason": "off_sector_factory",
+   "index": 177
+  },
+  {
+   "id": "reg-ico-trade-outdoor-pool",
+   "name": "ICO Trade",
+   "decision": "keep",
+   "reason": null,
+   "index": 178
+  },
+  {
+   "id": "reg-integrated-technical-services-group-its-group-outdoor-pool",
+   "name": "Integrated Technical Services Group - ITS Group",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 179
+  },
+  {
+   "id": "reg-intercare-egypt-housekeeping",
+   "name": "Intercare Egypt",
+   "decision": "reject",
+   "reason": "off_sector_building_brand",
+   "index": 180
+  },
+  {
+   "id": "reg-interchem-housekeeping",
+   "name": "Interchem",
+   "decision": "reject",
+   "reason": "icon",
+   "index": 181
+  },
+  {
+   "id": "reg-intime-supplier-housekeeping",
+   "name": "InTime Supplier",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 182
+  },
+  {
+   "id": "reg-jacquard-dina-textile-linen-textil",
+   "name": "Jacquard Dina Textile",
+   "decision": "keep",
+   "reason": null,
+   "index": 183
+  },
+  {
+   "id": "reg-jefco-for-swimming-pools-outdoor-pool",
+   "name": "Jefco For Swimming Pools",
+   "decision": "reject",
+   "reason": "low_quality_blank",
+   "index": 184
+  },
+  {
+   "id": "reg-jesteel-egypt-commercial-k",
+   "name": "Jesteel Egypt",
+   "decision": "keep",
+   "reason": null,
+   "index": 185
+  },
+  {
+   "id": "reg-jet-trading-and-distribution-food-beverag",
+   "name": "Jet Trading and Distribution",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 186
+  },
+  {
+   "id": "reg-js4supplies-ffe-furnitur",
+   "name": "JS4Supplies",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 187
+  },
+  {
+   "id": "reg-juhayna",
+   "name": "Juhayna Food Industries",
+   "decision": "keep",
+   "reason": null,
+   "index": 188
+  },
+  {
+   "id": "reg-juno-pack-packaging-di",
+   "name": "Juno Pack",
+   "decision": "keep",
+   "reason": null,
+   "index": 189
+  },
+  {
+   "id": "reg-kamtex-linen-textil",
+   "name": "KAMTEX",
+   "decision": "keep",
+   "reason": null,
+   "index": 190
+  },
+  {
+   "id": "reg-kandil-distribution-ffe-furnitur",
+   "name": "Kandil Distribution",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 191
+  },
+  {
+   "id": "reg-kazan-for-detergents-cosmetics-housekeeping",
+   "name": "Kazan for Detergents & Cosmetics",
+   "decision": "keep",
+   "reason": null,
+   "index": 192
+  },
+  {
+   "id": "reg-kef-kitchen-equipment-factory-commercial-k",
+   "name": "KEF - Kitchen Equipment Factory",
+   "decision": "keep",
+   "reason": null,
+   "index": 193
+  },
+  {
+   "id": "reg-kke-chemicals-housekeeping",
+   "name": "KKE Chemicals",
+   "decision": "keep",
+   "reason": null,
+   "index": 194
+  },
+  {
+   "id": "reg-komodo-organic-food-beverag",
+   "name": "Komodo Organic",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 195
+  },
+  {
+   "id": "reg-krnopack-packaging-di",
+   "name": "KrnoPack",
+   "decision": "keep",
+   "reason": null,
+   "index": 196
+  },
+  {
+   "id": "reg-ktc-hospitality-linen-textil",
+   "name": "KTC Hospitality",
+   "decision": "keep",
+   "reason": null,
+   "index": 197
+  },
+  {
+   "id": "reg-la-forma-living-ffe-furnitur",
+   "name": "La Forma Living",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 198
+  },
+  {
+   "id": "reg-la-stanza-ffe-furnitur",
+   "name": "La Stanza",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 199
+  },
+  {
+   "id": "reg-linkup-packaging-di",
+   "name": "LinkUp",
+   "decision": "keep",
+   "reason": null,
+   "index": 200
+  },
+  {
+   "id": "reg-lord-uniforms-staff-unifor",
+   "name": "Lord Uniforms",
+   "decision": "reject",
+   "reason": "generic_uniform_people",
+   "index": 201
+  },
+  {
+   "id": "reg-lychee-egypt-food-beverag",
+   "name": "Lychee Egypt",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 202
+  },
+  {
+   "id": "reg-m-a-uniform-staff-unifor",
+   "name": "M&A Uniform",
+   "decision": "reject",
+   "reason": "generic_uniform",
+   "index": 203
+  },
+  {
+   "id": "reg-majestic-poultry-mason-food-beverag",
+   "name": "Majestic Poultry (Mason)",
+   "decision": "reject",
+   "reason": "off_sector_building",
+   "index": 204
+  },
+  {
+   "id": "reg-mamiba-cosmetics-guest-amenit",
+   "name": "MAMIBA Cosmetics",
+   "decision": "reject",
+   "reason": "graphic_map",
+   "index": 205
+  },
+  {
+   "id": "reg-maps-supplier-tableware-bu",
+   "name": "MAPS Supplier",
+   "decision": "keep",
+   "reason": null,
+   "index": 206
+  },
+  {
+   "id": "reg-masa-company-bpc-holding-food-beverag",
+   "name": "Masa Company (BPC Holding)",
+   "decision": "reject",
+   "reason": "person_group",
+   "index": 207
+  },
+  {
+   "id": "reg-masar-shade-outdoor-pool",
+   "name": "Masar Shade",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 208
+  },
+  {
+   "id": "reg-mass-distribution-ffe-furnitur",
+   "name": "Mass Distribution",
+   "decision": "reject",
+   "reason": "app_mockup",
+   "index": 209
+  },
+  {
+   "id": "reg-master-nile-guest-amenit",
+   "name": "Master Nile",
+   "decision": "reject",
+   "reason": "third_party_brand_logo",
+   "index": 210
+  },
+  {
+   "id": "reg-mastery-general-supplies-food-beverag",
+   "name": "Mastery General Supplies",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 211
+  },
+  {
+   "id": "reg-matera-foods-commercial-k",
+   "name": "Matera Foods",
+   "decision": "reject",
+   "reason": "branded_person",
+   "index": 212
+  },
+  {
+   "id": "reg-mawred-egypt-housekeeping",
+   "name": "Mawred Egypt",
+   "decision": "keep",
+   "reason": null,
+   "index": 213
+  },
+  {
+   "id": "reg-maxi-egypt-food-beverag",
+   "name": "Maxi Egypt",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 214
+  },
+  {
+   "id": "reg-maxim-food-maxim-seafood-food-beverag",
+   "name": "Maxim Food (Maxim Seafood)",
+   "decision": "reject",
+   "reason": "promo_banner",
+   "index": 215
+  },
+  {
+   "id": "reg-mayekawa-egypt-mycom-egypt-commercial-k",
+   "name": "Mayekawa Egypt (Mycom Egypt)",
+   "decision": "reject",
+   "reason": "off_sector_brand",
+   "index": 216
+  },
+  {
+   "id": "reg-me-pack-packaging-di",
+   "name": "ME Pack",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 217
+  },
+  {
+   "id": "reg-mediterraneo-food-beverag",
+   "name": "Mediterraneo",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 218
+  },
+  {
+   "id": "reg-melaminegd-tableware-bu",
+   "name": "MelamineGD",
+   "decision": "keep",
+   "reason": null,
+   "index": 219
+  },
+  {
+   "id": "reg-mido-s-food-beverag",
+   "name": "MIDO's",
+   "decision": "reject",
+   "reason": "branded_product",
+   "index": 220
+  },
+  {
+   "id": "reg-midos-for-distribution-food-beverag",
+   "name": "Midos for Distribution",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 221
+  },
+  {
+   "id": "reg-mig-food-industries-food-beverag",
+   "name": "MIG Food Industries",
+   "decision": "reject",
+   "reason": "off_sector_building",
+   "index": 222
+  },
+  {
+   "id": "reg-mirtarex-housekeeping",
+   "name": "Mirtarex",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 223
+  },
+  {
+   "id": "reg-mirtec-international-guest-amenit",
+   "name": "Mirtec International",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 224
+  },
+  {
+   "id": "reg-misr-elhegaz-packaging-di",
+   "name": "Misr Elhegaz",
+   "decision": "keep",
+   "reason": null,
+   "index": 225
+  },
+  {
+   "id": "reg-mixtender-beverages-mt-group-food-beverag",
+   "name": "MixTender Beverages (MT Group)",
+   "decision": "keep",
+   "reason": null,
+   "index": 226
+  },
+  {
+   "id": "reg-moba-ffe-furnitur",
+   "name": "Moba",
+   "decision": "keep",
+   "reason": null,
+   "index": 227
+  },
+  {
+   "id": "reg-mog-10th-of-ramadan-commercial-k",
+   "name": "MOG 10th of Ramadan",
+   "decision": "keep",
+   "reason": null,
+   "index": 228
+  },
+  {
+   "id": "reg-morypack-packaging-di",
+   "name": "MoryPack",
+   "decision": "keep",
+   "reason": null,
+   "index": 229
+  },
+  {
+   "id": "reg-mostafa-mahmoud-tableware-packaging-di",
+   "name": "Mostafa Mahmoud Tableware",
+   "decision": "keep",
+   "reason": null,
+   "index": 230
+  },
+  {
+   "id": "reg-msa-group-food-beverag",
+   "name": "MSA Group",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 231
+  },
+  {
+   "id": "reg-mts-hotel-supply",
+   "name": "MTS for Hotel Supplies",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 232
+  },
+  {
+   "id": "reg-nabae-el-neel-oudek-food-beverag",
+   "name": "Nabae El Neel (OuDek)",
+   "decision": "keep",
+   "reason": null,
+   "index": 233
+  },
+  {
+   "id": "reg-nahl-water-company-food-beverag",
+   "name": "Nahl Water Company",
+   "decision": "reject",
+   "reason": "off_sector_factory",
+   "index": 234
+  },
+  {
+   "id": "reg-nebula-coffee-roasters-food-beverag",
+   "name": "Nebula Coffee Roasters",
+   "decision": "keep",
+   "reason": null,
+   "index": 235
+  },
+  {
+   "id": "reg-nefertiti-paper-housekeeping",
+   "name": "Nefertiti Paper",
+   "decision": "reject",
+   "reason": "off_sector_factory",
+   "index": 236
+  },
+  {
+   "id": "reg-nerol-manufacturing-and-trading-co-housekeeping",
+   "name": "Nerol Manufacturing And Trading Co.",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 237
+  },
+  {
+   "id": "reg-newport-egypt-tableware-bu",
+   "name": "Newport Egypt",
+   "decision": "keep",
+   "reason": null,
+   "index": 238
+  },
+  {
+   "id": "reg-nice-life-tissue-housekeeping",
+   "name": "Nice Life Tissue",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 239
+  },
+  {
+   "id": "reg-nile-textile-industries-linen-textil",
+   "name": "Nile Textile Industries",
+   "decision": "reject",
+   "reason": "chart_graphic",
+   "index": 240
+  },
+  {
+   "id": "reg-north-sea-food-beverag",
+   "name": "North Sea",
+   "decision": "keep",
+   "reason": null,
+   "index": 241
+  },
+  {
+   "id": "reg-nur-nil-tekstil-linen-textil",
+   "name": "Nur Nil Tekstil",
+   "decision": "reject",
+   "reason": "off_sector_building_brand",
+   "index": 242
+  },
+  {
+   "id": "reg-nutrixia-for-supplements-manufacturing-commercial-k",
+   "name": "Nutrixia For Supplements Manufacturing",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 243
+  },
+  {
+   "id": "reg-o-s-a-group-food-beverag",
+   "name": "O.S.A Group",
+   "decision": "reject",
+   "reason": "graphic",
+   "index": 244
+  },
+  {
+   "id": "reg-olympic-pools-for-contracting-outdoor-pool",
+   "name": "Olympic Pools For Contracting",
+   "decision": "keep",
+   "reason": null,
+   "index": 245
+  },
+  {
+   "id": "reg-oscar-furniture-ffe-furnitur",
+   "name": "Oscar Furniture",
+   "decision": "keep",
+   "reason": null,
+   "index": 246
+  },
+  {
+   "id": "reg-otak",
+   "name": "OTAK",
+   "decision": "keep",
+   "reason": null,
+   "index": 247
+  },
+  {
+   "id": "reg-otelia-ffe-furnitur",
+   "name": "Otelia",
+   "decision": "keep",
+   "reason": null,
+   "index": 248
+  },
+  {
+   "id": "reg-packhouse-packaging-di",
+   "name": "Packhouse",
+   "decision": "keep",
+   "reason": null,
+   "index": 249
+  },
+  {
+   "id": "reg-palm-general-supply-pgs-tableware-bu",
+   "name": "Palm General Supply (PGS)",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 250
+  },
+  {
+   "id": "reg-partners-for-construction-outdoor-pool",
+   "name": "Partners for Construction",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 251
+  },
+  {
+   "id": "reg-pharos-for-importing-and-exporting-home-textiles-linen-textil",
+   "name": "Pharos for Importing and Exporting Home Textiles",
+   "decision": "reject",
+   "reason": "stock_people_generic",
+   "index": 252
+  },
+  {
+   "id": "reg-pluto-tents-outdoor-pool",
+   "name": "Pluto Tents",
+   "decision": "reject",
+   "reason": "icon",
+   "index": 253
+  },
+  {
+   "id": "reg-pmp-furniture-ffe-furnitur",
+   "name": "PMP Furniture",
+   "decision": "keep",
+   "reason": null,
+   "index": 254
+  },
+  {
+   "id": "reg-porcelain-international-tableware-bu",
+   "name": "Porcelain International",
+   "decision": "keep",
+   "reason": null,
+   "index": 255
+  },
+  {
+   "id": "reg-powerful-for-water-treatment-outdoor-pool",
+   "name": "Powerful For Water Treatment",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 256
+  },
+  {
+   "id": "reg-procucina-commercial-k",
+   "name": "Procucina",
+   "decision": "keep",
+   "reason": null,
+   "index": 257
+  },
+  {
+   "id": "reg-pure-tableware-tableware-bu",
+   "name": "Pure Tableware",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 258
+  },
+  {
+   "id": "reg-pyramids-co-for-export-linen-textil",
+   "name": "Pyramids Co. for Export",
+   "decision": "reject",
+   "reason": "branded_text",
+   "index": 259
+  },
+  {
+   "id": "reg-quality-foods-group-for-trading-and-manufacturing-food-beverag",
+   "name": "Quality Foods Group for Trading and Manufacturing",
+   "decision": "reject",
+   "reason": "off_sector_graphic",
+   "index": 260
+  },
+  {
+   "id": "reg-rabboniplast-packaging-di",
+   "name": "RabboniPlast",
+   "decision": "keep",
+   "reason": null,
+   "index": 261
+  },
+  {
+   "id": "reg-rampex-hygiene-housekeeping",
+   "name": "Rampex Hygiene",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 262
+  },
+  {
+   "id": "reg-raya-fmcg-food-beverag",
+   "name": "Raya FMCG",
+   "decision": "reject",
+   "reason": "graphic",
+   "index": 263
+  },
+  {
+   "id": "reg-regina-company-for-pasta-industries-food-beverag",
+   "name": "Regina Company for Pasta Industries",
+   "decision": "reject",
+   "reason": "low_quality_distorted",
+   "index": 264
+  },
+  {
+   "id": "reg-rollpack-packaging-di",
+   "name": "RollPack",
+   "decision": "reject",
+   "reason": "branded_frame",
+   "index": 265
+  },
+  {
+   "id": "reg-rosy-foods-food-beverag",
+   "name": "Rosy Foods",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 266
+  },
+  {
+   "id": "reg-rowad-el-shareq-export-linen-textil",
+   "name": "Rowad El Shareq Export",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 267
+  },
+  {
+   "id": "reg-rowad-furniture-ffe-furnitur",
+   "name": "Rowad Furniture",
+   "decision": "keep",
+   "reason": null,
+   "index": 268
+  },
+  {
+   "id": "reg-royal-co-for-paper-industries-packaging-di",
+   "name": "Royal Co. For Paper Industries",
+   "decision": "keep",
+   "reason": null,
+   "index": 269
+  },
+  {
+   "id": "reg-royal-cotton-eg-linen-textil",
+   "name": "Royal Cotton EG",
+   "decision": "reject",
+   "reason": "branded_text",
+   "index": 270
+  },
+  {
+   "id": "reg-royal-food-industries-food-beverag",
+   "name": "Royal Food Industries",
+   "decision": "reject",
+   "reason": "low_quality_cutout",
+   "index": 271
+  },
+  {
+   "id": "reg-royal-tents-outdoor-pool",
+   "name": "Royal Tents",
+   "decision": "keep",
+   "reason": null,
+   "index": 272
+  },
+  {
+   "id": "reg-rt-entrepreneurs-housekeeping",
+   "name": "RT Entrepreneurs",
+   "decision": "reject",
+   "reason": "low_quality_blank",
+   "index": 273
+  },
+  {
+   "id": "reg-ryhana-foods-food-beverag",
+   "name": "Ryhana Foods",
+   "decision": "reject",
+   "reason": "off_sector_building",
+   "index": 274
+  },
+  {
+   "id": "reg-s-cola-food-beverag",
+   "name": "S Cola",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 275
+  },
+  {
+   "id": "reg-sahara-fruit-processing-food-beverag",
+   "name": "Sahara Fruit Processing",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 276
+  },
+  {
+   "id": "reg-sakr-group-food-beverag",
+   "name": "Sakr Group",
+   "decision": "reject",
+   "reason": "branded",
+   "index": 277
+  },
+  {
+   "id": "reg-sakr-group-linen-textil",
+   "name": "Sakr Group",
+   "decision": "reject",
+   "reason": "watermark",
+   "index": 278
+  },
+  {
+   "id": "reg-seeds-routes-food-beverag",
+   "name": "Seeds & Routes",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 279
+  },
+  {
+   "id": "reg-sefpro-trade-linen-textil",
+   "name": "SEFPRO Trade",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 280
+  },
+  {
+   "id": "reg-shehab-butchery-food-beverag",
+   "name": "Shehab Butchery",
+   "decision": "reject",
+   "reason": "branded",
+   "index": 281
+  },
+  {
+   "id": "reg-sien-group-housekeeping",
+   "name": "SIEN Group",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 282
+  },
+  {
+   "id": "reg-sigma-tex-linen-textil",
+   "name": "Sigma Tex",
+   "decision": "reject",
+   "reason": "low_quality",
+   "index": 283
+  },
+  {
+   "id": "reg-silver-light-food-group-food-beverag",
+   "name": "Silver Light Food Group",
+   "decision": "keep",
+   "reason": null,
+   "index": 284
+  },
+  {
+   "id": "reg-sinacola-soft-drinks-company-food-beverag",
+   "name": "SinaCola Soft Drinks Company",
+   "decision": "keep",
+   "reason": null,
+   "index": 285
+  },
+  {
+   "id": "reg-smart-furniture-s-a-i-solutions-ffe-furnitur",
+   "name": "Smart Furniture (S.A.I Solutions)",
+   "decision": "keep",
+   "reason": null,
+   "index": 286
+  },
+  {
+   "id": "reg-soft-rose-international-housekeeping",
+   "name": "Soft Rose International",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 287
+  },
+  {
+   "id": "reg-sogood-food-beverag",
+   "name": "SoGood",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 288
+  },
+  {
+   "id": "reg-solo-italiano-food-beverag",
+   "name": "Solo Italiano",
+   "decision": "reject",
+   "reason": "branded_text_card",
+   "index": 289
+  },
+  {
+   "id": "reg-sonaria-trade-tableware-bu",
+   "name": "Sonaria Trade",
+   "decision": "keep",
+   "reason": null,
+   "index": 290
+  },
+  {
+   "id": "reg-splash-egypt-outdoor-pool",
+   "name": "Splash Egypt",
+   "decision": "keep",
+   "reason": null,
+   "index": 291
+  },
+  {
+   "id": "reg-taba-housekeeping",
+   "name": "Taba",
+   "decision": "reject",
+   "reason": "stock_people_generic",
+   "index": 292
+  },
+  {
+   "id": "reg-taiba-farms-taiba-chicken-food-beverag",
+   "name": "Taiba Farms / Taiba Chicken",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 293
+  },
+  {
+   "id": "reg-taiba-pack-packaging-di",
+   "name": "Taiba Pack",
+   "decision": "reject",
+   "reason": "off_sector_factory",
+   "index": 294
+  },
+  {
+   "id": "reg-target-for-import-and-export-commercial-k",
+   "name": "Target For Import And Export",
+   "decision": "reject",
+   "reason": "icon",
+   "index": 295
+  },
+  {
+   "id": "reg-tawreed-plus-food-beverag",
+   "name": "Tawreed Plus",
+   "decision": "reject",
+   "reason": "app_banner",
+   "index": 296
+  },
+  {
+   "id": "reg-tayseer-international-for-chemicals-outdoor-pool",
+   "name": "Tayseer International For Chemicals",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 297
+  },
+  {
+   "id": "reg-tcl-overseas-technical-chemical-laboratories-housekeeping",
+   "name": "TCL Overseas (Technical Chemical Laboratories)",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 298
+  },
+  {
+   "id": "reg-teres-group-tableware-bu",
+   "name": "Teres Group",
+   "decision": "keep",
+   "reason": null,
+   "index": 299
+  },
+  {
+   "id": "reg-terry-textile-linen-textil",
+   "name": "Terry Textile",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 300
+  },
+  {
+   "id": "reg-tisoft-tissues-housekeeping",
+   "name": "Tisoft Tissues",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 301
+  },
+  {
+   "id": "reg-tn-uniform-staff-unifor",
+   "name": "TN Uniform",
+   "decision": "reject",
+   "reason": "generic_uniform",
+   "index": 302
+  },
+  {
+   "id": "reg-top-trade-guest-amenit",
+   "name": "Top Trade",
+   "decision": "keep",
+   "reason": null,
+   "index": 303
+  },
+  {
+   "id": "reg-trade-home-egypt-food-beverag",
+   "name": "Trade Home Egypt",
+   "decision": "keep",
+   "reason": null,
+   "index": 304
+  },
+  {
+   "id": "reg-trio-trade-egypt-commercial-k",
+   "name": "Trio Trade Egypt",
+   "decision": "reject",
+   "reason": "branded",
+   "index": 305
+  },
+  {
+   "id": "reg-trust-for-trade-and-industry-commercial-k",
+   "name": "Trust For Trade And Industry",
+   "decision": "reject",
+   "reason": "logo",
+   "index": 306
+  },
+  {
+   "id": "reg-uncle-joe-for-chemical-supplies-housekeeping",
+   "name": "Uncle Joe for Chemical Supplies",
+   "decision": "keep",
+   "reason": null,
+   "index": 307
+  },
+  {
+   "id": "reg-unichem-egypt-housekeeping",
+   "name": "UniChem Egypt",
+   "decision": "keep",
+   "reason": null,
+   "index": 308
+  },
+  {
+   "id": "reg-uniform-egypt-staff-unifor",
+   "name": "Uniform Egypt",
+   "decision": "reject",
+   "reason": "off_sector_school_children",
+   "index": 309
+  },
+  {
+   "id": "reg-unitrade-for-hotel-equipment-commercial-k",
+   "name": "Unitrade for Hotel Equipment",
+   "decision": "reject",
+   "reason": "branded_banner",
+   "index": 310
+  },
+  {
+   "id": "reg-valley-water-for-water-beverage-bottling-food-beverag",
+   "name": "Valley Water for Water & Beverage Bottling",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 311
+  },
+  {
+   "id": "reg-wakalex-for-industry-and-trade-co-food-beverag",
+   "name": "Wakalex for Industry and Trade Co.",
+   "decision": "reject",
+   "reason": "off_sector",
+   "index": 312
+  },
+  {
+   "id": "reg-waleed-pack-packaging-di",
+   "name": "Waleed Pack",
+   "decision": "keep",
+   "reason": null,
+   "index": 313
+  },
+  {
+   "id": "reg-waraq-co-housekeeping",
+   "name": "Waraq Co.",
+   "decision": "reject",
+   "reason": "off_sector_factory",
+   "index": 314
+  },
+  {
+   "id": "reg-water-feature-technology-outdoor-pool",
+   "name": "Water Feature Technology",
+   "decision": "keep",
+   "reason": null,
+   "index": 315
+  },
+  {
+   "id": "reg-water-products-egypt-wapco-aqua-delta-food-beverag",
+   "name": "Water Products Egypt (WAPCO / Aqua Delta)",
+   "decision": "reject",
+   "reason": "off_sector_person",
+   "index": 316
+  },
+  {
+   "id": "reg-watertech-egypt-outdoor-pool",
+   "name": "Watertech Egypt",
+   "decision": "reject",
+   "reason": "screenshot",
+   "index": 317
+  },
+  {
+   "id": "reg-wood-and-metal-egypt-outdoor-pool",
+   "name": "Wood And Metal Egypt",
+   "decision": "keep",
+   "reason": null,
+   "index": 318
+  },
+  {
+   "id": "reg-zee-drink-food-beverag",
+   "name": "Zee Drink",
+   "decision": "reject",
+   "reason": "low_quality_graphic",
+   "index": 319
+  },
+  {
+   "id": "reg-zena-tex-linen-textil",
+   "name": "Zena Tex",
+   "decision": "keep",
+   "reason": null,
+   "index": 320
+  }
+ ]
+}
