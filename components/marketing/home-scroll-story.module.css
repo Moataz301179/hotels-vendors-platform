@@ -61,7 +61,8 @@
   .trail::before { transform: scaleY(.5); transition: none; }
 }
 
-button.offer, button.node, button.party { font: inherit; text-align: start; cursor: pointer; width: 100%; }
+button.offer, button.node { font: inherit; text-align: start; cursor: pointer; width: 100%; }
+button.party { font: inherit; }
 button.offer { display: block; }
 .offer[data-sel="1"] { border-color: #262027; box-shadow: 0 18px 40px rgba(38,32,39,.14); }
 .offerTop { display: flex; justify-content: space-between; }
@@ -93,3 +94,9 @@ button.offer { display: block; }
 .phoneRow em { font-style: normal; font-weight: 600; color: #6B5D6B; }
 .phoneBtn { margin-top: 12px; text-align: center; padding: 12px; border-radius: 12px; background: var(--hv-button-bg, #262027); color: #fff; font-size: 14px; font-weight: 600; }
 @media (max-width: 899px) { .hovinShell { grid-template-columns: 1fr; padding: 24px; margin: 0 16px; gap: 24px; } .hovin { padding-bottom: 56px; } }
+
+.bar { display: block; }
+.node span { display: block; border-radius: 50%; }
+.core { inset: 27%; padding: 8px; }
+.core b { font-size: 16px; }
+.offerTop { margin-bottom: 14px; }
