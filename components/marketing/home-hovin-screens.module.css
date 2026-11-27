@@ -1,0 +1,41 @@
+.body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 7px; padding: 0 8px 8px; background: #F7F4F6; overflow: hidden; }
+.top { display: flex; align-items: center; gap: 6px; margin: 0 -8px; padding: 7px 9px; background: #fff; border-bottom: 1px solid #ECE8EE; font-size: 9px; color: #262027; }
+.top img { width: 15px; height: auto; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.stats div { background: #fff; border: 1px solid #E6E0E8; border-radius: 10px; padding: 7px 9px; display: grid; }
+.stats strong { font-size: 20px; font-weight: 300; color: #262027; line-height: 1.1; }
+.stats span { font-size: 6.5px; letter-spacing: .12em; text-transform: uppercase; color: #6B5D6B; }
+.stats div[data-ex="1"] strong { color: #B7791F; }
+.list { display: grid; gap: 4px; }
+.item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #E6E0E8; border-radius: 8px; padding: 7px 9px; font-size: 8px; color: #262027; opacity: 0; transform: translateX(16px); transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+.item[data-on="1"] { opacity: 1; transform: none; }
+.item em { font-style: normal; font-size: 6.5px; padding: 2px 6px; border-radius: 999px; border: 1px solid #4C404E; color: #4C404E; }
+.item[data-ex="1"] em { border-color: #B7791F; color: #B7791F; }
+.item[data-open="1"] { box-shadow: 0 0 0 1.5px #C8BECA; }
+.sheet { position: absolute; left: 6px; right: 6px; bottom: 6px; background: #fff; border-radius: 12px; padding: 9px 10px; display: grid; gap: 5px; box-shadow: 0 -8px 24px rgba(38,32,39,.22); transform: translateY(115%); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.sheet[data-on="1"] { transform: none; }
+.sheet small { font-size: 5.5px; letter-spacing: .14em; color: #6B5D6B; }
+.sheet strong { font-size: 9.5px; color: #262027; font-weight: 600; }
+.sheet em, .cta em { font-style: normal; font-size: 5.5px; color: #6B5D6B; text-align: center; }
+.sheet button, .cta button { all: unset; box-sizing: border-box; text-align: center; padding: 6px; border-radius: 8px; background: #4C404E; color: #fff; font-size: 8px; font-weight: 600; transition: transform .2s, background .2s; }
+.sheet button[data-press="1"], .cta button[data-press="1"] { background: #C8BECA; color: #262027; transform: scale(.95); }
+.doneRow { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.doneRow i { width: 24px; height: 24px; flex: none; border-radius: 50%; background: #4C404E; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 13px; animation: pop .5s cubic-bezier(.2,.7,.2,1); }
+.doneRow div { display: grid; gap: 1px; }
+.doneRow strong { font-size: 9.5px; color: #262027; }
+.doneRow span { font-size: 7px; color: #6B5D6B; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.search { display: flex; align-items: center; gap: 2px; min-height: 22px; padding: 0 9px; background: #fff; border: 1px solid #E6E0E8; border-radius: 8px; font-size: 8px; color: #262027; }
+.search i { width: 1px; height: 10px; background: #262027; animation: blink .7s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1; align-content: start; }
+.tile { display: grid; gap: 2px; background: #fff; border: 1px solid #E6E0E8; border-radius: 10px; padding: 6px; transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+.tile[data-hide="1"] { opacity: .15; transform: scale(.92); }
+.tile[data-sel="1"] { box-shadow: 0 0 0 1.5px #4C404E; }
+.frame { display: block; height: 44px; border-radius: 6px; background: repeating-linear-gradient(135deg, #EDE8EF, #EDE8EF 4px, #F7F4F6 4px, #F7F4F6 8px); }
+.tile strong { font-size: 7.5px; color: #262027; }
+.tile small { font-size: 5.5px; color: #6B5D6B; }
+.cta { display: grid; gap: 4px; }
+.nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding: 5px 0; font-size: 6px; color: #6B5D6B; background: #fff; border-top: 1px solid #ECE8EE; flex: none; }
+.nav span[data-on="1"] { color: #262027; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .item, .sheet, .tile { transition: none; } .doneRow i, .search i { animation: none; } }

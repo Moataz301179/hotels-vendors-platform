@@ -1,0 +1,149 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useLanguage } from "@/lib/i18n/language-context";
+import { PhoneShell } from "./hovin-hero-phones";
+import s from "./home-hovin-screens.module.css";
+
+function useLoop(play: boolean, durs: number[], still: number) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (!play) {
+      setStep(0);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStep(still);
+      return;
+    }
+    let k = 0;
+    let id: number;
+    const run = () => {
+      setStep(k);
+      id = window.setTimeout(() => {
+        k = (k + 1) % durs.length;
+        run();
+      }, durs[k]);
+    };
+    run();
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [play]);
+  return step;
+}
+
+function Header({ title }: { title: string }) {
+  return (
+    <div className={s.top}>
+      <Image src="/brand/hovin/app-icon-purple.png" alt="" width={18} height={19} />
+      <b>{title}</b>
+    </div>
+  );
+}
+
+function Nav({ labels, on }: { labels: string[]; on: number }) {
+  return (
+    <div className={s.nav}>
+      {labels.map((l, k) => (
+        <span key={l} data-on={k === on ? "1" : "0"}>{l}</span>
+      ))}
+    </div>
+  );
+}
+
+const ROWS = [
+  [["Food & beverage delivery", "توريد أغذية ومشروبات"], "ok"],
+  [["Linen delivery", "توريد مفروشات"], "ok"],
+  [["Guest-room amenities", "مستلزمات الغرف"], "ok"],
+  [["Cleaning supplies", "مستلزمات تنظيف"], "ex"],
+] as const;
+
+export function HovinReceivingDemo({ play }: { play: boolean }) {
+  const { isArabic } = useLanguage();
+  const i = isArabic ? 1 : 0;
+  const t = (en: string, ar: string) => (isArabic ? ar : en);
+  // 0 empty, 1-4 rows in, 5 counts, 6 open row, 7 recorded view
+  const step = useLoop(play, [1200, 700, 700, 700, 700, 1800, 1800, 2000], 5);
+  const ready = step >= 5 ? 3 : 0;
+  const exc = step >= 5 ? 1 : 0;
+  return (
+    <PhoneShell label={t("HOVIN hotel receiving, illustrative animation", "استلام الفندق في HOVIN، رسم متحرك توضيحي")}>
+      <div className={s.body}>
+        <Header title={t("Hotel receiving", "استلام الفندق")} />
+        <div className={s.stats}>
+          <div><strong>{String(ready).padStart(2, "0")}</strong><span>{t("Ready", "جاهز")}</span></div>
+          <div data-ex="1"><strong>{String(exc).padStart(2, "0")}</strong><span>{t("Exception", "استثناء")}</span></div>
+        </div>
+        <div className={s.list}>
+          {ROWS.map((r, k) => (
+            <div key={k} className={s.item} data-on={step > k ? "1" : "0"} data-ex={r[1] === "ex" ? "1" : "0"} data-open={step === 6 && k === 0 ? "1" : "0"}>
+              <span>{r[0][i]}</span>
+              <em>{r[1] === "ex" ? t("Exception", "استثناء") : t("Ready", "جاهز")}</em>
+            </div>
+          ))}
+        </div>
+        <div className={s.sheet} data-on={step >= 6 ? "1" : "0"}>
+          {step >= 7 ? (
+            <div className={s.doneRow}><i>✓</i><div><strong>{t("Receipt recorded", "تم تسجيل الاستلام")}</strong><span>{t("Food & beverage delivery", "توريد أغذية ومشروبات")}</span></div></div>
+          ) : (
+            <>
+              <small>{t("NEXT HANDOFF", "التسليم التالي")}</small>
+              <strong>{t("Food & beverage delivery", "توريد أغذية ومشروبات")}</strong>
+              <button type="button" tabIndex={-1} data-press={step === 6 ? "1" : "0"}>{t("Open receipt", "فتح الإيصال")}</button>
+            </>
+          )}
+          <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
+        </div>
+      </div>
+      <Nav labels={[t("Inbound", "الوارد"), t("Scan", "مسح"), t("Handoff", "تسليم")]} on={0} />
+    </PhoneShell>
+  );
+}
+
+const TILES = [
+  [["Bed linen", "مفروشات"], "linen"],
+  [["Bath towels", "مناشف"], "linen"],
+  [["Tea service", "طقم شاي"], "tea"],
+  [["Amenities", "مستلزمات"], "ame"],
+] as const;
+const WORD = "linen";
+
+export function HovinCatalogueDemo({ play }: { play: boolean }) {
+  const { isArabic } = useLanguage();
+  const i = isArabic ? 1 : 0;
+  const t = (en: string, ar: string) => (isArabic ? ar : en);
+  // 0 idle, 1-5 typing, 6 results, 7 select, 8 request started
+  const step = useLoop(play, [1200, 380, 380, 380, 380, 380, 1500, 1500, 2300], 7);
+  const typed = step >= 5 ? WORD : WORD.slice(0, Math.max(0, step));
+  const filtered = step >= 5;
+  return (
+    <PhoneShell label={t("HOVIN catalogue, illustrative animation", "كتالوج HOVIN، رسم متحرك توضيحي")}>
+      <div className={s.body}>
+        <Header title={t("Product references", "مراجع المنتجات")} />
+        <div className={s.search}><span>{typed || t("Search tea, linen, amenities", "ابحث عن شاي، مفروشات، مستلزمات")}</span>{step < 5 && step > 0 && <i />}</div>
+        <div className={s.grid}>
+          {TILES.map((x, k) => {
+            const hit = x[1] === "linen";
+            return (
+              <div key={k} className={s.tile} data-hide={filtered && !hit ? "1" : "0"} data-sel={step >= 7 && k === 0 ? "1" : "0"}>
+                <span className={s.frame} aria-hidden="true" />
+                <strong>{x[0][i]}</strong>
+                <small>{t("Example item", "صنف توضيحي")}</small>
+              </div>
+            );
+          })}
+        </div>
+        <div className={s.cta}>
+          {step >= 8 ? (
+            <div className={s.doneRow}><i>✓</i><div><strong>{t("Request started", "بدأ الطلب")}</strong><span>{t("Bed linen, sample", "مفروشات، عينة")}</span></div></div>
+          ) : (
+            <button type="button" tabIndex={-1} data-press={step === 7 ? "1" : "0"}>{t("Start a request", "ابدأ طلبًا")}</button>
+          )}
+          <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
+        </div>
+      </div>
+      <Nav labels={[t("Catalogue", "الكتالوج"), t("Search", "بحث"), t("Request", "طلب")]} on={0} />
+    </PhoneShell>
+  );
+}
