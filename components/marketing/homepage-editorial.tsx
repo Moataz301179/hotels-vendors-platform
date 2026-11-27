@@ -403,6 +403,8 @@ export function HomepageEditorial({
           </div>
 
 
+          <HomeScrollStory />
+
           <div className={styles.atelierEngagement}>
             <p className={styles.atelierScopeNote}>{isArabic ? "عرض توضيحي للعملية" : "Illustrative process"}</p>
 
@@ -503,8 +505,6 @@ export function HomepageEditorial({
           </div>
         </div>
       </section>
-
-      <HomeScrollStory />
 
       <FeaturedProducts products={featuredProducts} catalogueTotals={catalogueTotals} />
 
