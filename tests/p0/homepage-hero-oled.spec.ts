@@ -6,6 +6,8 @@ const editorial = readFileSync("components/marketing/homepage-editorial.tsx", "u
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 const ui = readFileSync("lib/i18n/translations/ui.ts", "utf8");
 const heroCss = readFileSync("app/(marketing)/public-home-hero.module.css", "utf8");
+const hovin = readFileSync("components/marketing/home-hovin.tsx", "utf8");
+const homeDemos = readFileSync("components/marketing/home-demos.tsx", "utf8");
 const folio = readFileSync("components/marketing/signal-folio.tsx", "utf8");
 const folioCss = readFileSync("components/marketing/signal-folio.module.css", "utf8");
 
@@ -14,7 +16,7 @@ describe("homepage photographic introduction", () => {
   // The Atelier homepage is rendered by HomepageEditorial, and its process trail must stay labelled as illustrative.
   it("renders the editorial homepage and keeps the process trail labelled as not live proof", () => {
     expect(page).toContain("HomepageEditorial");
-    expect(editorial).toContain("Illustrative process");
+    expect(hovin).toContain("Illustrative screens. Not yet live.");
   });
 
   it("shows the connected evidence path and labels the scenario as illustrative", () => {
@@ -51,7 +53,7 @@ describe("homepage photographic introduction", () => {
     // The "faster route to payment" headline was removed on purpose; keep it out.
     expect(page).not.toContain('lang="ar"');
     expect(editorial).not.toContain("A faster route to payment for suppliers");
-    expect(editorial).toContain('t("fee.note")');
+    expect(homeDemos).toContain("HotelsVendors does not lend, and funding is never guaranteed.");
     expect(ui).toContain("It does not lend, and funding is never guaranteed.");
     expect(nav).toContain('href: "/solutions/funders"');
     expect(editorial + ui).not.toMatch(/HotelsVendors disburses/i);

@@ -19,8 +19,8 @@ describe("homepage network entry (legacy unmounted component)", () => {
     expect(editorial).toContain('role="tab"');
     expect(editorial).toContain("ArrowRight");
     expect(network).toContain("Your role becomes a live connection into the commercial trail.");
-    expect(network).toContain("Role switchboard");
-    expect(network).toContain("Open entry points / 03");
+    expect(network).toContain('aria-label="Choose your network role"');
+    expect(network).toContain("aria-controls");
     expect(network).toContain('id: "hotel"');
     expect(network).toContain('id: "supplier"');
     expect(network).toContain('id: "receiving"');
@@ -43,12 +43,13 @@ describe("homepage network entry (legacy unmounted component)", () => {
     expect(network).toContain('role="tab"');
     expect(network).toContain("ArrowLeft");
     expect(network).toContain("ArrowRight");
-    expect(css).toContain(".lanes");
-    expect(css).toContain(".laneHotel");
-    expect(css).toContain(".laneSupplier");
-    expect(css).toContain(".laneReceiving");
+    // Rewritten component: a tab strip, one selected-role console, facts list and action link.
+    expect(css).toContain(".tabs");
+    expect(css).toContain(".tab");
     expect(css).toContain(".console");
-    expect(css).toContain("@keyframes lane-trace");
+    expect(css).toContain(".facts");
+    expect(css).toContain(".action");
+    expect(network).toContain("styles.action");
   });
 
   it("keeps the sourcing atlas as editorial rows rather than boxed cards", () => {
@@ -60,11 +61,10 @@ describe("homepage network entry (legacy unmounted component)", () => {
     expect(cardRule).not.toContain("background: var(--paper-0)");
   });
 
-  it("uses only approved charcoal, paper, cobalt, and ice tokens", () => {
-    expect(css).toContain("var(--chrome-oled)");
-    expect(css).toContain("var(--cobalt-600)");
-    expect(css).toContain("var(--paper-100)");
-    expect(css).toContain("var(--ice-300)");
+  it("uses the Atelier mauve palette and none of the old cobalt, ice or OLED tokens", () => {
+    // Atelier mauve ground: none of the old cobalt/ice/OLED chrome tokens may come back.
+    expect(css).not.toMatch(/var\(--(chrome-oled|cobalt-\d+|ice-\d+)\)/);
+    expect(css).toMatch(/#F7F4F6|var\(--hv-/i);
     expect(css).not.toMatch(/#d9b85a|#16191c|#22282c|#252b2f|#1c2023/i);
     expect(css).not.toMatch(/linear-gradient/i);
   });

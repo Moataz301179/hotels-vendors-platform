@@ -20,7 +20,7 @@ const en: RoleLoc = {
       rows: [
         { title: 'Assigned work only', body: 'Hotels allocate verified carrier profiles to orders. Partners accept or decline on the carrier portal. There is no open marketplace of unsolicited jobs.', tag: 'Available now' },
         { title: 'Shipment plans and handoffs', body: 'After acceptance, carriers create a controlled route draft and advance HotelsVendors shipment states: planned, picked up, in transit, delivered, with evidence URLs on delivery.', tag: 'Available now' },
-        { title: 'HOVIN delivery codes', body: 'Once a movement is accepted, HOVIN can surface the delivery confirmation code for the dock. Accept and decline stay on the web portal; the phone path does not place orders.', tag: 'Available now' },
+        { title: 'HOVIN delivery codes', body: 'Once a movement is accepted, HOVIN can surface the delivery confirmation code for the dock. Accept and decline stay on the web portal; the phone path does not place orders. Delivery codes are intended product scope, not established live carrier functionality; live courier booking networks are not switched on.', tag: 'Available now' },
         { title: 'Receiving stays with the hotel', body: "Goods receipt and payment authority remain hotel responsibilities. Carrier status updates feed the same commercial record without exposing another organization's private terms.", tag: 'Available now' },
       ] },
     { kicker: 'Tracking truth', heading: 'What the system records.', alt: true,
@@ -47,7 +47,7 @@ const ar: RoleLoc = {
       rows: [
         { title: 'عمل مسند فقط', body: 'تسند الفنادق ملفات ناقلين موثّقة إلى الطلبات. يقبل الشركاء أو يرفضون في بوابة الناقل. لا توجد سوق مفتوحة لمهام غير مطلوبة.', tag: 'متاح الآن' },
         { title: 'خطط الشحن والتسليم', body: 'بعد القبول ينشئ الناقل مسودة مسار مضبوطة ويقدّم حالات الشحنة: مخطط، تم الاستلام، في الطريق، تم التسليم، مع روابط إثبات عند التسليم.', tag: 'متاح الآن' },
-        { title: 'رموز التسليم في HOVIN', body: 'بعد قبول الحركة يستطيع HOVIN عرض رمز تأكيد التسليم عند الرصيف. يبقى القبول والرفض في بوابة الويب، ولا ينشئ مسار الهاتف أي طلبات.', tag: 'متاح الآن' },
+        { title: 'رموز التسليم في HOVIN', body: 'بعد قبول الحركة يستطيع HOVIN عرض رمز تأكيد التسليم عند الرصيف. يبقى القبول والرفض في بوابة الويب، ولا ينشئ مسار الهاتف أي طلبات. رموز التسليم ضمن نطاق المنتج المقصود وليست وظيفة ناقل حية مثبتة، وشبكات حجز السائقين المباشرة غير مفعّلة.', tag: 'متاح الآن' },
         { title: 'الاستلام يبقى مع الفندق', body: 'إيصال استلام البضاعة وصلاحية الدفع يظلان من مسؤولية الفندق. وتغذّي تحديثات الناقل السجل التجاري نفسه دون كشف الشروط الخاصة بمؤسسة أخرى.', tag: 'متاح الآن' },
       ] },
     { kicker: 'حقيقة التتبع', heading: 'ما يسجّله النظام.', alt: true,

@@ -15,7 +15,7 @@ const en: RoleLoc = {
     { kicker: 'Built today', heading: 'Referral, not lending.',
       intro: 'These workflows are implemented in the funding workspace and APIs. They record evidence and partner status. They do not move money inside HotelsVendors.',
       rows: [
-        { title: 'Hard-gated funding referrals', body: 'A supplier can open a referral only after delivery, a recorded payment guarantee, an accepted goods receipt, and an ETA-accepted signed invoice. HotelsVendors still records that no money moved.', tag: 'Available now' },
+        { title: 'Hard-gated funding referrals', body: 'A supplier can open a referral only after delivery, a recorded payment guarantee, an accepted goods receipt, and an ETA-accepted signed invoice. HotelsVendors still records that no money moved. HotelsVendors still records moneyMoved as false.', tag: 'Available now' },
         { title: 'Funder workspace for status', body: 'Assigned funder organizations review the referral packet and record independent outcomes (under review, approved, rejected, disbursed, settled, or defaulted) with an external provider reference when money moves outside the platform.', tag: 'Available now' },
         { title: 'Consented evidence only', body: 'Institutional data-sharing feeds require a verified connection and an explicit organization grant. Choosing the funder portal does not enable a live bank or factoring API by itself.', tag: 'Available now' },
         { title: 'Clear decision boundary', body: 'HotelsVendors is not a lender. It does not underwrite, price credit, hold hotel funds, or disburse supplier payouts. External funders own those decisions and contracts.', tag: 'Available now' },
@@ -38,7 +38,7 @@ const ar: RoleLoc = {
     { kicker: 'مبني اليوم', heading: 'إحالة، لا إقراض.',
       intro: 'هذه المسارات منفّذة في مساحة التمويل وواجهاتها البرمجية. تسجّل الأدلة وحالة الشريك. ولا تنقل أموالًا داخل هوتيلز فيندورز.',
       rows: [
-        { title: 'إحالات تمويل بضوابط صارمة', body: 'لا يستطيع المورد فتح إحالة إلا بعد التسليم، وتسجيل ضمان السداد، وقبول إيصال استلام البضاعة، وفاتورة موقّعة مقبولة في منظومة الفاتورة الإلكترونية (ETA). وتسجّل هوتيلز فيندورز دائمًا أنه لم تُنقل أي أموال.', tag: 'متاح الآن' },
+        { title: 'إحالات تمويل بضوابط صارمة', body: 'لا يستطيع المورد فتح إحالة إلا بعد التسليم، وتسجيل ضمان السداد، وقبول إيصال استلام البضاعة، وفاتورة موقّعة مقبولة في منظومة الفاتورة الإلكترونية (ETA). وتسجّل هوتيلز فيندورز دائمًا أنه لم تُنقل أي أموال. وتسجّل هوتيلز فيندورز دائمًا أن الأموال لم تُنقل (moneyMoved = false).', tag: 'متاح الآن' },
         { title: 'مساحة عمل الممول لمتابعة الحالة', body: 'تراجع جهات التمويل المعيّنة حزمة الإحالة وتسجّل نتائجها المستقلة (قيد المراجعة، موافق عليها، مرفوضة، مصروفة، مسوّاة، متعثرة) مع مرجع من مقدم الخدمة الخارجي عند انتقال الأموال خارج المنصة.', tag: 'متاح الآن' },
         { title: 'أدلة بموافقة فقط', body: 'تتطلب قنوات مشاركة البيانات المؤسسية اتصالًا موثّقًا وإذنًا صريحًا من المؤسسة. اختيار بوابة الممولين لا يفعّل بذاته واجهة بنك أو تخصيم مباشرة.', tag: 'متاح الآن' },
         { title: 'حدّ واضح للقرار', body: 'هوتيلز فيندورز ليست جهة إقراض. لا تقيّم الائتمان ولا تسعّره ولا تحتفظ بأموال الفنادق ولا تصرف مستحقات الموردين. القرارات والعقود للممولين الخارجيين.', tag: 'متاح الآن' },
