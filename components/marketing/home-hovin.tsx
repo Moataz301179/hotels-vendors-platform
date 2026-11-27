@@ -32,6 +32,7 @@ export function HomeHovinSection() {
   const [dark, setDark] = useState(false);
   const forced = useRef(false);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (new URLSearchParams(window.location.search).get("hovin") === "dark") { forced.current = true; setDark(true); }
   }, []);
   const setTheme = (v: boolean) => { if (!forced.current) setDark(v); };

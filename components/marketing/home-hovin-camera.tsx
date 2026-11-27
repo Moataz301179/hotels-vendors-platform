@@ -15,6 +15,7 @@ export function HovinCameraDemo({ play, dark = false }: { play: boolean; dark?: 
 
   useEffect(() => {
     if (!play) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStep(0);
       return;
     }

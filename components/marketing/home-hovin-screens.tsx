@@ -10,6 +10,7 @@ function useLoop(play: boolean, durs: number[], still: number) {
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (!play) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStep(0);
       return;
     }

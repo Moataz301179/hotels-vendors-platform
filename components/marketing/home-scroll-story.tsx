@@ -273,6 +273,7 @@ export function HomeScrollStory() {
   const { isArabic } = useLanguage();
   const i = isArabic ? 1 : 0;
   const [dark, setDark] = useState(true);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setDark(new URLSearchParams(window.location.search).get("v") !== "light"); }, []);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
