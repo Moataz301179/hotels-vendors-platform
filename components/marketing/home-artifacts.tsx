@@ -121,7 +121,7 @@ function OrderCard({ po, who, total, lines }: { po: string; who: string; total: 
 }
 
 const A_LINES: [string, string][] = [["/catalog/bed-linen.jpg", "Bed linen"], ["/catalog/bath-towel.jpg", "Bath towel"]];
-const B_LINES: [string, string][] = [["/catalog/guest-amenities.jpg", "Shampoo 30 ml"], ["/catalog/guest-amenities.jpg", "Soap bar 25 g"]];
+const B_LINES: [string, string][] = [["/catalog/guest-amenities.jpg", "Shampoo 30 ml"], ["/catalog/guest-sewing-kit.jpg", "Soap bar 25 g"]];
 
 function Btns({ hot }: { hot?: boolean }) {
   return (
@@ -188,7 +188,7 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
       <div className={styles.rows}>
         <div className={styles.rowsHead}><Ic n="doc" />Goods received note, PO-2409</div>
         <Qty photo="/catalog/guest-amenities.jpg" name="Shampoo 30 ml" rec={2000} acc={2000} />
-        <Qty photo="/catalog/guest-amenities.jpg" name="Soap bar 25 g" rec={3000} acc={3000} />
+        <Qty photo="/catalog/guest-sewing-kit.jpg" name="Soap bar 25 g" rec={3000} acc={3000} />
       </div>
     </Art>,
     <Art key="b3">
