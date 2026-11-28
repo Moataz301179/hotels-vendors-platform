@@ -3,7 +3,8 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 describe('directory migration safety', () => {
-  const migration = readFileSync(resolve(process.cwd(), 'prisma/migrations/20261017153000_add_directory_catalog_foundation/migration.sql'), 'utf8');
+  const migrationPath = ['prisma/migrations/20261017153000_add_directory_catalog_foundation/migration.sql','prisma/migrations_archive/20261017153000_add_directory_catalog_foundation/migration.sql'].map(p=>resolve(process.cwd(),p)).find(p=>{try{readFileSync(p);return true;}catch{return false;}})!;
+  const migration = readFileSync(migrationPath, 'utf8');
 
   it('is additive and does not rewrite existing procurement records', () => {
     expect(migration).toMatch(/CREATE TABLE "DirectorySource"/);
