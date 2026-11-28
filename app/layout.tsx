@@ -31,5 +31,9 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
-  return <html lang="en" data-theme="light"><body><ClerkProvider dynamic localization={{signIn:{start:{title:"Sign in to HOTELSVENDORS",titleCombined:"Sign in to HOTELSVENDORS"}},signUp:{start:{title:"Join HOTELSVENDORS",titleCombined:"Join HOTELSVENDORS"}}}}><LanguageProvider>{children}</LanguageProvider></ClerkProvider></body></html>
+  const demoAuth = process.env.NODE_ENV !== 'production' && (process.env.HV_DEMO_AUTH === '1' || process.env.HV_DEV_SIGNIN_ENABLED === '1');
+  const clerkKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || '';
+  const useClerk = !demoAuth && !!clerkKey && !clerkKey.includes('demo-oc-local');
+  const body = <LanguageProvider>{children}</LanguageProvider>;
+  return <html lang="en" data-theme="light"><body>{useClerk ? <ClerkProvider dynamic localization={{signIn:{start:{title:"Sign in to HOTELSVENDORS",titleCombined:"Sign in to HOTELSVENDORS"}},signUp:{start:{title:"Join HOTELSVENDORS",titleCombined:"Join HOTELSVENDORS"}}}}>{body}</ClerkProvider> : body}</body></html>
 }
