@@ -354,11 +354,11 @@
   {
    "rank": 38,
    "tier": 1,
-   "group": "Food and beverage",
-   "name": "Herring Roe (Bottarga) Jar",
-   "supplier": "Gold Foods Egypt",
+   "group": "Housekeeping",
+   "name": "Industrial Stretch Film",
+   "supplier": "Genius For Engineering and Plastic Industries",
    "image": "/catalog-approved/p038.webp",
-   "w": 480,
+   "w": 270,
    "h": 480
   },
   {
@@ -384,12 +384,12 @@
   {
    "rank": 41,
    "tier": 2,
-   "group": "Paper and disposables",
-   "name": "Box Pack 50 Tissues",
-   "supplier": "Soft Rose International",
+   "group": "Housekeeping",
+   "name": "Softex",
+   "supplier": "Cimex Misr",
    "image": "/catalog-approved/p041.webp",
-   "w": 480,
-   "h": 286
+   "w": 300,
+   "h": 300
   },
   {
    "rank": 42,
@@ -414,12 +414,12 @@
   {
    "rank": 44,
    "tier": 2,
-   "group": "Paper and disposables",
-   "name": "Box Pack 100 Tissues",
-   "supplier": "Soft Rose International",
+   "group": "Housekeeping",
+   "name": "Dragul",
+   "supplier": "Cimex Misr",
    "image": "/catalog-approved/p044.webp",
-   "w": 480,
-   "h": 292
+   "w": 300,
+   "h": 300
   },
   {
    "rank": 45,
@@ -594,12 +594,12 @@
   {
    "rank": 62,
    "tier": 2,
-   "group": "Paper and disposables",
-   "name": "Box Pack 200 Tissues",
-   "supplier": "Soft Rose International",
+   "group": "Housekeeping",
+   "name": "Degreaser",
+   "supplier": "Cimex Misr",
    "image": "/catalog-approved/p062.webp",
-   "w": 480,
-   "h": 296
+   "w": 300,
+   "h": 300
   },
   {
    "rank": 63,
