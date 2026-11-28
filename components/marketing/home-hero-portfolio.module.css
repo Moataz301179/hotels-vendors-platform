@@ -260,10 +260,3 @@
   .dashMain .chartCard { margin-top: 8px; padding: 6px 10px 2px; }
   .dashMain .chartCard svg { height: 26px; }
 }
-
-.logoViewport { margin-top: 18px; overflow: hidden; border-top: 1px solid var(--line); padding-top: 18px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.logoTrack { display: flex; width: max-content; gap: 14px; animation: heroMarquee 70s linear infinite; }
-.logoCell { flex: none; display: flex; align-items: center; justify-content: center; width: 160px; height: 68px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; }
-.logoCell img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-:global([dir="rtl"]) .logoTrack { animation-name: heroMarqueeRtl; }
-@media (prefers-reduced-motion: reduce) { .logoTrack { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .logoCell[aria-hidden] { display: none; } }
