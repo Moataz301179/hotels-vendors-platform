@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useLanguage } from "@/lib/i18n/language-context";
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
 import { HERO_STATUS as S, type HeroStatus as Status } from "./home-hero-status";
+import { HovinReceivingDemo } from "./home-hovin-screens";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
@@ -13,31 +15,67 @@ function Chip({ status, ar }: { status: Status; ar: boolean }) {
   return <em className={styles.chip} data-status={status}>{label}</em>;
 }
 
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const out = (t: number) => 1 - Math.pow(1 - t, 3);
+
 export function HomeHeroPortfolio({ listedSuppliers }: { listedSuppliers: ListedSupplierPhoto[] }) {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
+  const wrap = useRef<HTMLDivElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
+  const dash = useRef<HTMLDivElement>(null);
+  const phone = useRef<HTMLDivElement>(null);
+  const [phoneOn, setPhoneOn] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPhoneOn(true);
+      return;
+    }
+    const el = wrap.current;
+    if (!el) return;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const span = Math.max(1, r.height - window.innerHeight);
+      const p = clamp(-r.top / span);
+      const f = inOut(clamp(p / 0.45));
+      if (cover.current) {
+        cover.current.style.transform = `rotateX(${(-180 * f).toFixed(2)}deg)`;
+        cover.current.style.pointerEvents = p > 0.02 ? "none" : "auto";
+      }
+      if (dash.current) {
+        dash.current.style.transform = `translateY(${((1 - f) * 3).toFixed(2)}%) scale(${(0.94 + 0.06 * f).toFixed(4)})`;
+      }
+      const e = out(clamp((p - 0.55) / 0.25));
+      if (phone.current) {
+        phone.current.style.transform = `translate(-50%, ${((1 - e) * 115).toFixed(2)}%) scale(${(0.82 + 0.18 * e).toFixed(4)})`;
+        phone.current.style.opacity = String(e);
+      }
+      setPhoneOn(p > 0.55);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    apply();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
+  }, []);
 
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
-      <div className={styles.head}>
-        <p className={styles.eyebrow}>{T("HOTEL PURCHASING, CONSIDERED.", "المشتريات الفندقية، بعناية.")}</p>
-        <h1 id="home-hero-title">
-          {ar ? (<>ضيافة جيدة.<br /><em>توريد مدروس.</em></>) : (<>Good hospitality.<br /><em>Considered purchasing.</em></>)}
-        </h1>
-        <p className={styles.lead}>
-          {T(
-            "One purchase order brings hotel purchasing, supply and funding into the same conversation.",
-            "طلب شراء واحد يجمع توريد الفندق والإمداد والتمويل في حوار واحد.",
-          )}
-        </p>
-        <div className={styles.ctas}>
-          <Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>
-          <Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>
-        </div>
-      </div>
-
-      <div className={styles.stage}>
-        <div className={styles.webCard} role="img" aria-label={T("HotelsVendors web app portfolio, demo data", "لوحة تطبيق الويب HotelsVendors، بيانات تجريبية")}>
+      <div className={styles.book} ref={wrap}>
+        <div className={styles.stage}>
+          <div className={styles.dashLayer}>
+            <div className={styles.dash} ref={dash}>
+              <aside className={styles.appSide} aria-hidden="true">
+                <b>HotelsVendors</b>
+                <span>{T("Orders", "الطلبات")}</span><span data-on="1">{T("Approvals", "الموافقات")}</span><span>{T("Receiving", "الاستلام")}</span><span>{T("Invoices", "الفواتير")}</span><span>{T("Marketplace", "السوق")}</span>
+              </aside>
+              <div className={styles.dashMain}>
+                <div className={styles.webCard} role="img" aria-label={T("HotelsVendors web app portfolio, demo data", "لوحة تطبيق الويب HotelsVendors، بيانات تجريبية")}>
           <div className={styles.webBar}>
             <strong>{T("Portfolio", "المحفظة")}</strong>
             <span className={styles.pill}>{T("All hotels", "كل الفنادق")}</span>
@@ -89,29 +127,39 @@ export function HomeHeroPortfolio({ listedSuppliers }: { listedSuppliers: Listed
           </div>
         </div>
 
-        <div className={styles.phone} role="img" aria-label={T("HOVIN mobile app, invoice matched to a purchase order, demo data", "تطبيق HOVIN، فاتورة مطابقة لأمر شراء، بيانات تجريبية")}>
-          <div className={styles.phoneTop}><span>9:41</span><i className={styles.notch} /><span /></div>
-          <div className={styles.phoneApp}>HOVIN <Chip status={S.phoneMatch} ar={ar} /></div>
-          <div className={styles.paper} aria-hidden="true">
-            <b>{T("INVOICE", "فاتورة")} INV-8830</b>
-            <i /><i /><i /><i className={styles.short} />
+              </div>
+            </div>
+            <div className={styles.phoneSlot} ref={phone}>
+              <HovinReceivingDemo play={phoneOn} dark />
+              <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /> <span>{T("Demo data", "بيانات تجريبية")}</span></p>
+            </div>
+            <p className={styles.legend}>
+              {T("Demo data. Live: in use today. Partial: works with limits. Planned: not built yet.", "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.")}
+            </p>
           </div>
-          <div className={styles.sheet}>
-            <div className={styles.matched}>{T("Matched to PO", "مطابقة لأمر الشراء")}</div>
-            <strong>PO-2411</strong>
-            <span>{T("10 of 10 lines · EGP 48,500", "10 من 10 بنود · 48,500 جنيه")}</span>
-            <span className={styles.eta}>{T("ETA ID", "المعرّف الضريبي")}: 7K2X…N0C</span>
-            <span className={styles.scanNote}>{T("Camera scan", "المسح بالكاميرا")} <Chip status={S.cameraScan} ar={ar} /></span>
+          <div className={styles.cover} ref={cover}>
+            <Image src="/atelier-lobby.jpg" alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")} fill priority sizes="100vw" className={styles.coverPhoto} />
+            <div className={styles.coverScrim} />
+            <div className={styles.coverText}>
+              <p className={styles.eyebrow}>{T("HOTEL PURCHASING, CONSIDERED.", "المشتريات الفندقية، بعناية.")}</p>
+              <h1 id="home-hero-title">
+                {ar ? (<>ضيافة جيدة.<br /><em>توريد مدروس.</em></>) : (<>Good hospitality.<br /><em>Considered purchasing.</em></>)}
+              </h1>
+              <p className={styles.lead}>
+                {T(
+                  "Request, approve and receive hotel supplies in one place, with every invoice linked to its purchase order. Built for Egyptian hotels and their suppliers.",
+                  "اطلب واعتمد واستلم مستلزمات الفندق في مكان واحد، مع ربط كل فاتورة بأمر الشراء الخاص بها. مصمم للفنادق المصرية ومورديها.",
+                )}
+              </p>
+              <div className={styles.ctas}>
+                <Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>
+                <Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>
+              </div>
+              <p className={styles.scrollHint} aria-hidden="true">{T("Scroll", "مرر للأسفل")}</p>
+            </div>
           </div>
         </div>
       </div>
-
-      <p className={styles.legend}>
-        {T(
-          "Demo data. Live: in use today. Partial: works with limits. Planned: not built yet.",
-          "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.",
-        )}
-      </p>
 
       <div className={styles.strip} aria-label={T("Listed suppliers", "موردون مدرجون")}>
         <p className={styles.stripLabel}>{T("Listed suppliers on the HotelsVendors registry. Photos are the suppliers' own product shots.", "موردون مدرجون في سجل HotelsVendors. الصور من منتجات الموردين.")}</p>

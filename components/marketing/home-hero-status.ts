@@ -8,8 +8,8 @@
  *  invoiceLink  Partial  invoice linked to PO with ETA ID status (/invoices); three-way match only in milestone route and integrations engine
  *  invoiceScan  Planned  no invoice upload or OCR is wired; document-intelligence-pipeline.ts is a structural stub
  *  predictive   Partial  order suggestions from recorded delivery cycle (/api/v2/procurement/par-levels); no AI forecast, no auto-ordering
- *  phoneMatch   Partial  HOVIN card: invoice matched to PO and ETA ID shown; not proven end to end on a device
- *  cameraScan   Planned  HOVIN camera scan of a paper invoice is not built
+ *  phoneReceiving Partial HOVIN receiving screen (home-hovin-screens); mobile flow not proven end to end on a device
+ *  cameraScan   Planned  HOVIN camera scan of a paper invoice is not built (not shown in the hero any more)
  */
 export type HeroStatus = "Live" | "Partial" | "Planned";
 
@@ -21,6 +21,6 @@ export const HERO_STATUS = {
   invoiceScan: "Planned",
   costWastage: "Partial",
   predictive: "Partial",
-  phoneMatch: "Partial",
+  phoneReceiving: "Partial",
   cameraScan: "Planned",
 } as const satisfies Record<string, HeroStatus>;
