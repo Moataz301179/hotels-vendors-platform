@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acceptance";
@@ -45,6 +46,7 @@ function publicGrn<T extends { supplierId?: string; order?: unknown }>(grn: T) {
 export async function POST(req: Request) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!["HOTEL", "ADMIN"].includes(actor.platformRole) || (actor.platformRole !== "ADMIN" && !receivingRoles.includes(actor.role))) {
     return NextResponse.json({ error: "RECEIVING_ROLE_REQUIRED" }, { status: 403 });
   }

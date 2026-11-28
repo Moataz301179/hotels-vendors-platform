@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 
 export async function GET() {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!['HOTEL', 'SHIPPING', 'ADMIN'].includes(actor.platformRole)) return NextResponse.json({ error: 'CARRIER_ASSIGNMENT_ROLE_REQUIRED' }, { status: 403 });
   const where = actor.platformRole === 'SHIPPING'
     ? { carrierTenantId: actor.tenantId, deletedAt: null }

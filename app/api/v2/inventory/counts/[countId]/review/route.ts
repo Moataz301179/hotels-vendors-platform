@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 
 const REVIEW_ROLES = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER"];
 
@@ -12,6 +13,7 @@ const REVIEW_ROLES = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER"];
 export async function PATCH(request: Request, context: { params: Promise<{ countId: string }> }) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (actor.platformRole !== "HOTEL" || !REVIEW_ROLES.includes(actor.role)) return NextResponse.json({ error: "PHYSICAL_COUNT_REVIEW_ROLE_REQUIRED" }, { status: 403 });
   const body = await request.json().catch(() => null);
   if (body?.decision !== "ACCEPTED" && body?.decision !== "REJECTED") return NextResponse.json({ error: "COUNT_REVIEW_DECISION_REQUIRED" }, { status: 400 });

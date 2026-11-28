@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { confirmDeliveryCode, ensureDeliveryCode, loadSession, type PhoneActor } from "@/lib/mobile/phone-work";
 
 export async function GET(request: Request) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   const phone = actor as PhoneActor;
   const session = await loadSession(phone);
   if (session.plan.workspace === "desk") return NextResponse.json({ error: "MOBILE_DESK_REQUIRED", deskPath: session.plan.deskPath }, { status: 403 });

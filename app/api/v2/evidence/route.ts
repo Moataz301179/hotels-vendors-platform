@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { prisma } from "@/lib/prisma";
 
 const sourceInput = z.object({
@@ -40,6 +41,7 @@ function evidenceWhere(tenantId: string) {
 export async function GET() {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
 
   const where = evidenceWhere(actor.tenantId);
   const [evidence, total, pending, extracted, resolved] = await Promise.all([

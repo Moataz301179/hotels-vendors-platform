@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import {
   CHECKLIST_VERSION,
@@ -68,6 +69,7 @@ type Actor = NonNullable<Awaited<ReturnType<typeof getActor>>>;
 
 async function requireActor() {
   const actor = await getActor();
+  if (actor && actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!actor) return null;
   if (!(ALLOWED_ROLES as readonly string[]).includes(actor.platformRole)) return null;
   return actor;

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 
 /**
@@ -35,6 +36,7 @@ type MilestoneBody = {
 export async function POST(req: Request, ctx: { params: Promise<{ shipmentId: string }> }) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   // Carriers advance their own shipment records; ADMIN may observe/advance too.
   if (!["SHIPPING", "ADMIN"].includes(actor.platformRole)) {
     return NextResponse.json({ error: "CARRIER_ROLE_REQUIRED" }, { status: 403 });

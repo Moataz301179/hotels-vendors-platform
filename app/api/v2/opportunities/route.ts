@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getActor } from '@/lib/v2-auth';
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from '@/lib/audit/tamper-proof';
 const transitions:Record<string,string[]>={DETECTED:['REVIEWING'],REVIEWING:['RESEARCHING','ACTION_READY'],RESEARCHING:['ACTION_READY'],ACTION_READY:['RFQ_SENT','APPROVED'],RFQ_SENT:['APPROVED','RESEARCHING'],APPROVED:['EXECUTING'],EXECUTING:['RESULT_PENDING'],RESULT_PENDING:['VERIFIED','CLOSED'],VERIFIED:['CLOSED'],CLOSED:[]};
 const reviewer=(u:{platformRole:string;role:string})=>u.platformRole==='ADMIN'||(u.platformRole==='HOTEL'&&['OWNER','GM','REGIONAL_GM','FINANCIAL_CONTROLLER'].includes(u.role));
 export async function GET(){
- const u=await getActor();if(!u)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401});if(!['HOTEL','ADMIN'].includes(u.platformRole))return NextResponse.json({error:'HOTEL_ROLE_REQUIRED'},{status:403});
+ const u=await getActor();if(!u)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401}); if(u.platformRole!=='ADMIN'){try{await requireActiveEligibility(u.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}if(!['HOTEL','ADMIN'].includes(u.platformRole))return NextResponse.json({error:'HOTEL_ROLE_REQUIRED'},{status:403});
  const opportunities=await prisma.opportunity.findMany({where:{tenantId:u.tenantId,deletedAt:null},include:{affectedSupplier:{select:{name:true}},affectedProduct:{select:{name:true,sku:true}},savingsLedgers:{select:{status:true,realizedAmount:true,verifiedAmount:true,potentialSaving:true}}},orderBy:{createdAt:'desc'},take:100});
  return NextResponse.json({opportunities,canVerifyOutcomes:reviewer(u)});
 }

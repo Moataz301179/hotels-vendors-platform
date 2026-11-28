@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
@@ -17,7 +18,7 @@ const rfqInput=z.object({productId:z.string().min(1).optional(),catalogReference
 const idempotencyKeyPattern=/^[A-Za-z0-9][A-Za-z0-9._:-]{15,191}$/;
 
 export async function GET() {
-  const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
+  const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401}); if(user.platformRole!=='ADMIN'){try{await requireActiveEligibility(user.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}
   try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},'order:read');}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'RFQ_READ_PERMISSION_REQUIRED'},{status:403});throw error;}
   if(user.platformRole==="SUPPLIER"){
    if(!user.supplierId)return NextResponse.json({error:"VERIFIED_SUPPLIER_CONTEXT_REQUIRED"},{status:403});

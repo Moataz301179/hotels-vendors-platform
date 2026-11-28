@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { evaluateGhost, isGhostOptedIn, listGhostFindings, setGhostOptIn } from "@/lib/ghost/engine";
 
 const optInSchema = z.object({ enabled: z.boolean() });
@@ -8,6 +9,7 @@ const evaluateSchema = z.object({ evaluate: z.literal(true).optional() });
 
 export async function GET() {
   const actor = await getActor();
+  if (actor && actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!actor) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
   const optedIn = await isGhostOptedIn(actor.tenantId);

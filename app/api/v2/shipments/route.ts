@@ -1,6 +1,7 @@
 import {NextResponse} from "next/server";
 import {prisma} from "@/lib/prisma";
 import {getActor} from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import {appendAuditEntry} from "@/lib/audit/tamper-proof";
 export async function GET(){const u=await getActor();if(!u)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});if(!["SHIPPING", "ADMIN"].includes(u.platformRole))return NextResponse.json({error:"CARRIER_ROLE_REQUIRED"},{status:403});return NextResponse.json({shipments:await prisma.shipment.findMany({where:{tenantId:u.tenantId,deletedAt:null},orderBy:{createdAt:"desc"},take:100})});}
 export async function POST(req:Request){
@@ -24,7 +25,7 @@ export async function POST(req:Request){
 }
 
 export async function PATCH(req:Request){
- const u=await getActor();if(!u)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401});
+ const u=await getActor();if(!u)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401}); if(u.platformRole!=='ADMIN'){try{await requireActiveEligibility(u.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}
  if(u.platformRole!=='SHIPPING')return NextResponse.json({error:'CARRIER_ROLE_REQUIRED'},{status:403});
  const b=await req.json().catch(()=>null);
  const transitions:Record<string,string[]>={PLANNED:['PICKED_UP'],PICKED_UP:['IN_TRANSIT'],IN_TRANSIT:['DELIVERED'],DELIVERED:[]};

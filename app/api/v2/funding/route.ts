@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { evaluateFactoringGate } from "@/lib/fintech/factoring-gate";
 
@@ -28,6 +29,7 @@ function parseProviderEvidence(value: string | null) {
 export async function GET() {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!visibleRoles.includes(actor.platformRole)) return NextResponse.json({ error: "FUNDING_ROLE_REQUIRED" }, { status: 403 });
   if (actor.platformRole === "FACTORING" && !actor.factoringCompanyId) return NextResponse.json({ error: "FUNDER_PROFILE_REQUIRED" }, { status: 403 });
 

@@ -3,12 +3,14 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { validatePhysicalCountSubmission, validateScannedBarcode } from "@/lib/inventory/physical-counts";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 
 const COUNT_ROLES = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
 async function countActor() {
   const actor = await getActor();
   if (!actor) return { error: "UNAUTHENTICATED", status: 401 as const };
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return { error: 'ACTIVE_ELIGIBILITY_REQUIRED', status: 403 as const }; throw e; } }
   if (actor.platformRole !== "HOTEL" || !COUNT_ROLES.includes(actor.role)) return { error: "PHYSICAL_COUNT_ROLE_REQUIRED", status: 403 as const };
   if (!actor.hotelId) return { error: "HOTEL_ASSIGNMENT_REQUIRED", status: 403 as const };
   return { actor };

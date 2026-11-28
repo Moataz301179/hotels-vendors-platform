@@ -26,6 +26,7 @@ const stockUploadSchema = z.object({
 export async function POST(request: Request) {
   const actor = await getSupplierStockActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await (await import('@/lib/auth/eligibility')).requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (actor.platformRole !== "SUPPLIER") return NextResponse.json({ error: "SUPPLIER_ROLE_REQUIRED" }, { status: 403 });
   if (!actor.tenantId) return NextResponse.json({ error: "TENANT_ID_REQUIRED" }, { status: 403 });
 
@@ -100,6 +101,7 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
   const actor = await getSupplierStockActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await (await import('@/lib/auth/eligibility')).requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (actor.platformRole !== "SUPPLIER") return NextResponse.json({ error: "SUPPLIER_ROLE_REQUIRED" }, { status: 403 });
   if (!actor.tenantId) return NextResponse.json({ error: "TENANT_ID_REQUIRED" }, { status: 403 });
 

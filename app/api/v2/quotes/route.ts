@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { costBreakdown } from "@/lib/procurement/pre-spend";
@@ -19,7 +20,7 @@ async function requireProcurementPermission(user:{id:string;tenantId:string;plat
 }
 
 export async function GET(){
- const user=await getActor();if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
+ const user=await getActor();if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401}); if(user.platformRole!=='ADMIN'){try{await requireActiveEligibility(user.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}
  if(user.platformRole!=="SUPPLIER"&&!['HOTEL','ADMIN'].includes(user.platformRole))return NextResponse.json({error:"COMMERCIAL_COMPARISON_ACCESS_REQUIRED"},{status:403});
  const permissionError=await requireProcurementPermission(user,'order:read','ORDER_READ_PERMISSION_REQUIRED');if(permissionError)return permissionError;
  if(user.platformRole==='SUPPLIER'){

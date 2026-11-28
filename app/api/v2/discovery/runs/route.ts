@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { discoverSupplierCatalogWithScrapeGraph } from "@/lib/sourcing/scrapegraph-discovery";
 import { directoryFingerprint, directorySearchText, normalizeDirectoryText, safeDirectoryImages } from "@/lib/directory/catalog-normalization";
@@ -24,6 +25,7 @@ function toJson(value: unknown) {
 export async function GET() {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!adminOnly(actor)) return NextResponse.json({ error: "ADMIN_REQUIRED" }, { status: 403 });
   const candidates = await prisma.supplierResearchCandidate.findMany({
     where: { deletedAt: null },

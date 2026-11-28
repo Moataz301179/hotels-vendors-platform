@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { listProviderConnectionStatuses, resolveProviderConnection } from "@/lib/logistics/adapter";
 import { EGYPT_PROVIDERS } from "@/lib/logistics/providers";
 import { prisma } from "@/lib/prisma";
@@ -13,6 +14,7 @@ import { prisma } from "@/lib/prisma";
 export async function GET() {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!["HOTEL", "SHIPPING", "ADMIN"].includes(actor.platformRole)) {
     return NextResponse.json({ error: "LOGISTICS_ROLE_REQUIRED" }, { status: 403 });
   }

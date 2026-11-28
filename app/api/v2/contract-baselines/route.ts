@@ -13,7 +13,7 @@ const payload = z.object({
 }).refine(value => !value.validUntil || value.validUntil > value.validFrom, { message: "validUntil must be later than validFrom" });
 
 export async function GET() {
-  const user = await getActor(); if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const user = await getActor(); if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 }); if(user.platformRole!=='ADMIN'){try{await (await import('@/lib/auth/eligibility')).requireActiveEligibility(user.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}
   if (!['HOTEL', 'ADMIN'].includes(user.platformRole)) return NextResponse.json({ error: "HOTEL_ROLE_REQUIRED" }, { status: 403 });
   const hotel = await prisma.hotel.findFirst({ where: { tenantId: user.tenantId, status: 'ACTIVE', deletedAt: null }, select: { id: true } });
   if (!hotel) return NextResponse.json({ error: "ACTIVE_HOTEL_REQUIRED" }, { status: 409 });
@@ -22,7 +22,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const user = await getActor(); if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const user = await getActor(); if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 }); if(user.platformRole!=='ADMIN'){try{await (await import('@/lib/auth/eligibility')).requireActiveEligibility(user.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}
   if (!['HOTEL', 'ADMIN'].includes(user.platformRole)) return NextResponse.json({ error: "HOTEL_ROLE_REQUIRED" }, { status: 403 });
   const parsed = payload.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "A verified product, stated fixed terms, source reference, and valid dates are required." }, { status: 400 });

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { notifyOrderTransition } from "@/lib/orders/notify";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { evaluateV2Authority } from "@/lib/auth/v2-authority";
 import { orderActions } from "@/lib/v2-order-actions";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
@@ -12,7 +13,7 @@ import { classifyEtaCompliance } from "@/lib/logistics/eta-compliance";
 import { persistReleaseIntent, dispatchReleaseIntent } from "@/lib/procurement/release-outbox";
 
 export async function GET(request:Request){
- const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
+ const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401}); if(user.platformRole!=='ADMIN'){try{await requireActiveEligibility(user.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}
  try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},'order:read');}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'ORDER_READ_PERMISSION_REQUIRED'},{status:403});throw error;}
  let tenants: {id:string;name:string}[]|undefined;
  let where:{supplierId?:string;tenantId?:string;deletedAt:null};

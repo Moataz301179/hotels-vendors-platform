@@ -3,6 +3,7 @@ import { z } from "zod";
 import { executeLLM, type LLMMessage } from "@/lib/ai/llm";
 import { PUBLIC_ASSISTANT_SYSTEM, resolvePublicActions } from "@/lib/ai/public-assistant";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { prisma } from "@/lib/prisma";
 import { calculateFullFeeBreakdown } from "@/lib/fintech/fee-math";
 import { hasPermission } from "@/lib/auth/rbac";
@@ -319,6 +320,7 @@ export async function POST(req: Request) {
   }
 
   const actor = await getActor();
+  if (actor && actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   // Anonymous visitor: grounded public LLM answers + safe navigation actions.
   // No tenant tools, no private commercial data.
   if (!actor) {

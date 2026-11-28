@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { crawlCatalogPage, IMPORT_MAX_PAGES, IMPORT_MAX_RECORDS } from "@/lib/catalog/firecrawl-pipeline";
 import { importCatalogRecords } from "@/lib/catalog/firecrawl-import";
 
@@ -10,6 +11,7 @@ const importSchema = z.object({
 
 export async function POST(req: Request) {
   const actor = await getActor();
+  if (actor && actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!actor) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
   const parsed = importSchema.safeParse(await req.json().catch(() => null));

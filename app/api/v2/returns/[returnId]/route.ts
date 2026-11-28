@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { approveReturn } from "@/lib/returns/service";
 
 const approveSchema = z.object({
@@ -11,6 +12,7 @@ const approveSchema = z.object({
 export async function POST(req: Request, { params }: { params: Promise<{ returnId: string }> }) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
 
   const { returnId } = await params;
   const parsed = approveSchema.safeParse(await req.json().catch(() => null));

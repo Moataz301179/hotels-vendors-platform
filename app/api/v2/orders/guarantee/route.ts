@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { PaymentGuaranteeTransitionError, setPaymentGuarantee } from "@/lib/auth/authority-matrix";
 import { managedHotelTenant } from "@/lib/admin/managed-hotel-tenants";
@@ -18,6 +19,7 @@ const allowedMethods: readonly GuaranteeMethod[] = ["FACTORING", "DEPOSIT", "SPL
 export async function POST(req: Request) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   // A hotel requester cannot unlock supplier fulfilment by asserting that its
   // own payment is guaranteed. This action is an auditable platform-control
   // step performed after independent verification.

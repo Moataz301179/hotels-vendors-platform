@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { getActor } from '@/lib/v2-auth';
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from '@/lib/audit/tamper-proof';
 import { costBreakdown } from '@/lib/procurement/pre-spend';
 import { checkoutPreviewTotals } from '@/lib/procurement/checkout-preview';
@@ -12,6 +13,7 @@ const payload = z.object({ quoteId: z.string().min(1), acceptCommercialTerms: z.
 
 export async function POST(request: Request) {
   const actor = await getActor();
+  if (actor && actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!actor) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
   if (!['HOTEL', 'ADMIN'].includes(actor.platformRole)) return NextResponse.json({ error: 'HOTEL_ROLE_REQUIRED' }, { status: 403 });
   try { await requirePermission({ userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole }, 'order:create'); }

@@ -12,7 +12,7 @@ import { z } from 'zod';
 const acceptQuoteInput = z.object({ quoteId: z.string().min(1), exceptionReason: z.string().trim().min(10).max(500).optional() });
 
 export async function POST(req:Request){
- const user=await getActor();if(!user)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401});
+ const user=await getActor();if(!user)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401}); if(user.platformRole!=='ADMIN'){try{await (await import('@/lib/auth/eligibility')).requireActiveEligibility(user.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}
  if(!['HOTEL','ADMIN'].includes(user.platformRole))return NextResponse.json({error:'HOTEL_ROLE_REQUIRED'},{status:403});
  try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},'order:create');}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'ORDER_CREATE_PERMISSION_REQUIRED'},{status:403});throw error;}
  try{await requireFinancialAccess(user);}catch(error){if(error instanceof FinancialAccessDeniedError)return NextResponse.json({error:error.code},{status:403});throw error;}

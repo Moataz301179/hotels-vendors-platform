@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getActor } from "@/lib/v2-auth";
+import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { poJourneyOrchestrator } from "@/lib/agents/po-journey-orchestrator";
 import { z } from "zod";
 
@@ -26,6 +27,7 @@ export async function GET(
 ) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   const { correlationId } = await params;
   const signals = await poJourneyOrchestrator.getRoleNextActions(correlationId, actor.platformRole);
   return NextResponse.json({ role: actor.platformRole, correlationId, signals, disclaimer: "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults." });
