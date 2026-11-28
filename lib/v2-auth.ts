@@ -1,8 +1,10 @@
 import { createHash } from "node:crypto";
 import { auth, currentUser } from "@clerk/nextjs/server";
+import { cookies, headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import type { PlatformRole, User } from "@prisma/client";
 import { redirect } from "next/navigation";
+import { DEMO_AUTH_COOKIE, DEMO_AUTH_HEADER, getDemoActorFromToken, isDemoAuthEnabled } from "@/lib/demo-auth";
 
 export async function getActor(): Promise<User | null> {
   return getActorInternal(false);
@@ -22,7 +24,26 @@ export async function getOnboardingActor(roleHint?: "HOTEL" | "SUPPLIER"): Promi
   return getActorInternal(true, roleHint);
 }
 
+async function getDemoActorFromRequest(): Promise<User | null> {
+  if (!isDemoAuthEnabled()) return null;
+  try {
+    const h = await headers();
+    const c = await cookies();
+    const token = h.get(DEMO_AUTH_HEADER) || c.get(DEMO_AUTH_COOKIE)?.value || null;
+    return await getDemoActorFromToken(token);
+  } catch {
+    return null;
+  }
+}
+
 async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUPPLIER", provision = true): Promise<User | null> {
+  const demo = await getDemoActorFromRequest();
+  if (demo) {
+    if (demo.deletedAt) return null;
+    if (demo.status === "PENDING_VERIFICATION") return allowPending ? demo : null;
+    if (demo.status !== "ACTIVE") return null;
+    return demo;
+  }
   const { userId } = await auth();
   if (!userId) return null;
   const cu = await currentUser();

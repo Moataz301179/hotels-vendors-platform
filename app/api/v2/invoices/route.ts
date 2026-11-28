@@ -9,6 +9,33 @@ import { isInvoiceMatchShadowEnabled } from "@/lib/accounting/invoice-match-flag
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
+export async function GET() {
+  const actor = await getActor();
+  if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
+  if (actor.platformRole === 'HOTEL' && actor.role === 'RECEIVING_CLERK') {
+    return NextResponse.json({ error: 'INVOICE_ROLE_REQUIRED' }, { status: 403 });
+  }
+  const where = actor.platformRole === "ADMIN"
+    ? { deletedAt: null }
+    : actor.platformRole === "SUPPLIER"
+      ? { supplierId: actor.supplierId ?? "__unassigned__", supplier: { id: actor.supplierId ?? "__unassigned__", tenantId: actor.tenantId }, deletedAt: null }
+      : { tenantId: actor.tenantId, deletedAt: null };
+  const invoices = await prisma.invoice.findMany({
+    where,
+    orderBy: { createdAt: "desc" },
+    take: 100,
+    select: {
+      id: true, invoiceNumber: true, status: true, etaStatus: true, etaUuid: true,
+      issueDate: true, dueDate: true, currency: true, subtotal: true, vatAmount: true, total: true, netPayable: true,
+      orderId: true, hotelId: true, createdAt: true,
+      hotel: { select: { name: true } },
+      supplier: { select: { name: true } },
+    },
+  });
+  return NextResponse.json({ invoices });
+}
+
 /** Record a supplier invoice only after the governed order has been received. */
 export async function POST(req: Request) {
   const actor = await getActor();

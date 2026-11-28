@@ -31,13 +31,17 @@ export async function GET(request:Request){
   where={tenantId,deletedAt:null};
  }else where={tenantId:user.tenantId,deletedAt:null};
  const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
+ const isReceivingClerk = user.platformRole === 'HOTEL' && user.role === 'RECEIVING_CLERK';
  return NextResponse.json({orders:orders.map(order=>{
   const invoiceIssued=(order.invoices?.length??0)>0;
-  const {supplierId,supplier,invoices=[],...safeOrder}=order;
-  // Keep the private foreign key out of every order DTO. The explicit void
-  // marks the omission as intentional for lint without weakening that boundary.
+  const {supplierId,supplier,invoices=[],...safeOrder}=order as any;
   void supplierId;
-  return {...safeOrder,invoices,invoiceIssued,...(user.platformRole==='HOTEL'&&!invoiceIssued?{}:{supplier}),etaCompliance:classifyEtaCompliance(order),allowedActions:user.platformRole==='ADMIN'?[]:orderActions(user,order),canRecordGuarantee:user.platformRole==='ADMIN'&&!order.paymentGuaranteed&&order.status==='PENDING_APPROVAL'};
+  const base:any = {...safeOrder,invoices,invoiceIssued,...(user.platformRole==='HOTEL'&&!invoiceIssued?{}:{supplier}),etaCompliance:classifyEtaCompliance(order),allowedActions:user.platformRole==='ADMIN'?[]:orderActions(user,order),canRecordGuarantee:user.platformRole==='ADMIN'&&!order.paymentGuaranteed&&order.status==='PENDING_APPROVAL'};
+  if (isReceivingClerk) {
+    delete base.total; delete base.subtotal; delete base.vatAmount; delete base.netPayable; delete base.paymentGuaranteed; delete base.invoices;
+    if (Array.isArray(base.items)) base.items = base.items.map((it:any)=>{ const {unitPrice,total,lineTotal,vatAmount,subtotal,...rest}=it||{}; void unitPrice; void total; void lineTotal; void vatAmount; void subtotal; return rest; });
+  }
+  return base;
  }),tenants});
 }
 

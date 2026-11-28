@@ -106,8 +106,18 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
     return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
   }
 
+  const demoEnabled = process.env.HV_DEMO_AUTH === '1' && process.env.NODE_ENV !== 'production';
+  const demoToken = request.cookies.get('hv_oc_demo')?.value || request.headers.get('x-hv-demo-auth');
+  let demoRole: string | null = null;
+  if (demoEnabled && demoToken) {
+    try {
+      const { verifyDemoAuthToken } = await import('@/lib/demo-auth/session');
+      demoRole = verifyDemoAuthToken(demoToken)?.role ?? null;
+    } catch { demoRole = null; }
+  }
+
   const { isAuthenticated, userId } = await auth();
-  if (!isAuthenticated) {
+  if (!isAuthenticated && !demoRole) {
     if (pathname.startsWith("/api/")) {
       return addSecurityHeaders(NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 }), csp);
     }
@@ -119,9 +129,11 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
   // Role-segment enforcement for dashboard routes. DB is authoritative; no client headers trusted.
   const roleRoute = ROLE_ROUTES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   if (roleRoute) {
-    const dbUser = await prisma.user.findFirst({ where: { clerkUserId: userId ?? undefined, deletedAt: null }, select: { platformRole: true, status: true } });
-    const role = dbUser?.platformRole;
-    if (!role || dbUser?.status !== "ACTIVE" && dbUser?.status !== "PENDING_VERIFICATION") {
+    const role = demoRole ?? (await prisma.user.findFirst({ where: { clerkUserId: userId ?? undefined, deletedAt: null }, select: { platformRole: true, status: true } }).then(dbUser => {
+      if (!dbUser || (dbUser.status !== "ACTIVE" && dbUser.status !== "PENDING_VERIFICATION")) return null;
+      return dbUser.platformRole;
+    }));
+    if (!role) {
       return addSecurityHeaders(NextResponse.redirect(new URL("/login", request.url)), csp);
     }
     if (!roleRoute[1].includes(role)) {
