@@ -112,6 +112,11 @@ model Tenant {
   inventoryReconciliations          InventoryReconciliation[]
   onboardingProgresses              OnboardingProgress[]
   authorityReceipts                 AuthorityReceipt[]
+  erpOutbox                         ErpOutbox[]
+  funderConnectorConfigs            FunderConnectorConfig[]
+  funderOnboardingSessions          FunderOnboardingSession[]
+  financingRequests                 FinancingRequest[]
+  procurementRequisitions           ProcurementRequisition[]
   pushTokens                        PushToken[]
   scheduledOrders                   ScheduledOrder[]
   supportTickets                    SupportTicket[]
@@ -322,6 +327,9 @@ model User {
   carrierProfile                 CarrierProfile?
   onboardingProgress             OnboardingProgress?
   authorityReceipts              AuthorityReceipt[]
+  funderOnboardingSessions       FunderOnboardingSession[]
+  financingRequests              FinancingRequest[]
+  procurementRequisitions        ProcurementRequisition[]
   pushTokens                     PushToken[]
   supportTickets                 SupportTicket[]
   opportunities                  Opportunity[]
@@ -6108,4 +6116,101 @@ model PublisherItem {
   @@unique([tenantId, dnaCategory, productKey])
   @@index([tenantId, publisherSlug])
   @@index([tenantId, dnaCategory])
+}
+
+
+model ErpOutbox {
+  id          String    @id @default(cuid())
+  outboxId    String    @unique
+  tenantId    String
+  entity      String
+  entityId    String
+  payload     Json
+  status      String    @default("PENDING")
+  attempts    Int       @default(0)
+  lastError   String?
+  nextRetryAt DateTime?
+  sentAt      DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@index([entity, entityId])
+}
+
+model FunderConnectorConfig {
+  id          String   @id @default(cuid())
+  tenantId    String
+  funderId    String
+  displayName String
+  apiKeyRef   String?
+  enabled     Boolean  @default(false)
+  sandbox     Boolean  @default(true)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, funderId])
+}
+
+model FunderOnboardingSession {
+  id                String    @id @default(cuid())
+  tenantId          String
+  userId            String
+  funderId          String
+  status            String    @default("NOT_STARTED")
+  kycState          Json?
+  agreementId       String?
+  agreementSignedAt DateTime?
+  eligibility       Json?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  tenant            Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, funderId, status])
+  @@index([userId])
+}
+
+model FinancingRequest {
+  id             String   @id @default(cuid())
+  tenantId       String
+  userId         String
+  funderId       String
+  invoiceId      String?
+  orderId        String?
+  amount         Decimal  @db.Decimal(18, 2)
+  currency       String   @default("EGP")
+  status         String   @default("PENDING")
+  idempotencyKey String?
+  externalRef    String?
+  payload        Json?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, idempotencyKey])
+  @@index([tenantId, funderId, status])
+  @@index([userId])
+}
+
+model ProcurementRequisition {
+  id            String   @id @default(cuid())
+  tenantId      String
+  requestedById String
+  department    String
+  costCenter    String
+  items         Json
+  notes         String?
+  status        String   @default("PENDING_APPROVAL")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  tenant        Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  requestedBy   User     @relation(fields: [requestedById], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@index([requestedById])
 }
