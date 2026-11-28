@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { isSupplierOwnedProductMedia } from "@/lib/catalog/owned-product-media";
-import { publicProductImageUrls } from "@/lib/catalog/public-product-images";
+import { catalogProductImageUrls } from "@/lib/catalog/public-product-images";
 import { hasResolvedProductEvidence } from "@/lib/catalog/resolved-product-evidence";
 import { isGenuineSupplier, isSyntheticProductName } from "@/lib/catalog/synthetic-supplier";
 
@@ -23,8 +23,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ prod
   if (!product || !isGenuineSupplier(product.supplier) || isSyntheticProductName(product.name) || !await hasResolvedProductEvidence(prisma, product)) {
     return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
   }
-  const imageUrl = publicProductImageUrls(product.images)[index];
-  if (!imageUrl || !product.sourceKey || !isSupplierOwnedProductMedia(imageUrl, product.sourceKey, product.supplier.website)) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
+  const imageUrl = catalogProductImageUrls(product.images)[index];
+  if (!imageUrl) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
+  if (imageUrl.startsWith('/')) return Response.redirect(new URL(imageUrl, request.url), 307);
+  if (!product.sourceKey || !isSupplierOwnedProductMedia(imageUrl, product.sourceKey, product.supplier.website)) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
 
   let imageResponse: Response;
   try { imageResponse = await fetch(imageUrl, { redirect: "manual", headers: { accept: "image/*" }, signal: AbortSignal.timeout(5_000) }); }
