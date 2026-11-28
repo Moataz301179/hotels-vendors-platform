@@ -271,3 +271,10 @@
 .card[data-slide] { border-color: rgba(38,32,39,.16); }
 .ui, .uiRow, .rail li, .route li, .bars > div { transition-delay: calc(var(--i) * 0.12s); }
 .sat { transition: opacity .5s ease .45s, transform .5s ease .45s; }
+
+/* Agent override: every card fully rendered (no entrance blanks), no ghost bleed between stacked cards */
+.card { top: 76px !important; transform: none !important; }
+.card > * { opacity: 1 !important; }
+.rail li, .ui, .uiRow, .bars > div, .route li, .chips span, .sat, .call {
+  opacity: 1 !important; transform: none !important; translate: none !important; transition: none !important;
+}

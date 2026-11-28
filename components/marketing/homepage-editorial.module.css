@@ -1991,3 +1991,6 @@
   font-size: 0.8125rem;
   line-height: 1.5;
 }
+
+.trailEtaSeal { margin: 14px 0 0; display: inline-flex; align-items: center; }
+.trailEtaSeal img { width: 44px; height: 44px; display: block; }

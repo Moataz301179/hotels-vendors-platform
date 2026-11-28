@@ -455,7 +455,7 @@ function ProcurementTrail() {
           <div className={styles.trailSticky}>
             <EditorialReveal>
               <p className={styles.kicker}>{t("trail.kicker")}</p>
-              <h2 id="trail-title">{t("trail.title")}</h2>
+              <h2 id="trail-title">{t("trail.title")}</h2><figure className={styles.trailEtaSeal}><img src="/eta-seal.png" width={44} height={44} alt="Built for Egyptian e-invoicing (ETA)" /></figure>
             </EditorialReveal>
 
             <motion.div
