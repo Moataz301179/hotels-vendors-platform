@@ -7,6 +7,7 @@ const m = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
+vi.mock("@/lib/auth/rbac", () => ({ hasPermission: vi.fn().mockResolvedValue(false) }));
 vi.mock("@/lib/prisma", () => ({ prisma: {
   order: { count: m.orderCount, findMany: m.orderFindMany }, rfqRequest: { count: m.rfqCount }, opportunity: { count: m.opportunityCount, aggregate: m.potentialAggregate },
   savingsLedger: { aggregate: m.savingsAggregate }, product: { count: m.productCount }, supplier: { count: m.supplierCount },
