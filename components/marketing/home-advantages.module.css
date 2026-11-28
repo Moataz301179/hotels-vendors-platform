@@ -91,16 +91,16 @@
   .docs { grid-template-columns: 1fr; }
 }
 
-/* Mozi's final four sets (phonemsg-01M8F45691A95Q2X27E88XZAR8), card n uses set ((n-1) mod 4)+1. Swap values here only.
+/* Mozi's single palette (phonemsg-01M8GD7HX6Z4ZV2SXPT3PK8544, 'apply to all slides'), same for all four cards. Swap values here only.
    Only text/mark colours (--mark, --pmark, --fmark, --on-*) are derived for 4.5:1 text and 3:1 marks; his nine picks are kept as-is. */
-.card[data-slide="1"] { --s-ground: #3F3A34; --s-card: #3F3A34; --s-tag: #262027; --s-head: #EFEAE1; --s-body: #EFEAE1; --s-btn: #EFEAE1; --s-panel: #18181B; --s-float: #5A2E36; --s-accent: #A67C1E;
-  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #EFEAE1; --on-tag: #FFFFFF; --on-btn: #18181B; --on-f: #FFFFFF; --on-p: #EFEAE1; --grid: rgba(255,255,255,.06); }
-.card[data-slide="2"] { --s-ground: #3F3A34; --s-card: #3F3A34; --s-tag: #5A2E36; --s-head: #FFFFFF; --s-body: #EFEAE1; --s-btn: #A67C1E; --s-panel: #EFEAE1; --s-float: #C9C0B2; --s-accent: #5A2E36;
-  --mark: #A67C1E; --pmark: #5A2E36; --fmark: #5A2E36; --on-tag: #FFFFFF; --on-btn: #18181B; --on-f: #18181B; --on-p: #18181B; --grid: rgba(0,0,0,.06); }
-.card[data-slide="3"] { --s-ground: #7D7468; --s-card: #7D7468; --s-tag: #262027; --s-head: #EFEAE1; --s-body: #F6F4F7; --s-btn: #A67C1E; --s-panel: #251F28; --s-float: #EFEAE1; --s-accent: #5A2E36;
-  --mark: #FFFFFF; --pmark: #EFEAE1; --fmark: #5A2E36; --on-tag: #FFFFFF; --on-btn: #18181B; --on-f: #18181B; --on-p: #EFEAE1; --grid: rgba(255,255,255,.06); }
-.card[data-slide="4"] { --s-ground: #161217; --s-card: #262027; --s-tag: #C9C0B2; --s-head: #FFFFFF; --s-body: #EFEAE1; --s-btn: #7D7468; --s-panel: #C9C0B2; --s-float: #A67C1E; --s-accent: #5A2E36;
-  --mark: #C9C0B1; --pmark: #5A2E36; --fmark: #18181B; --on-tag: #18181B; --on-btn: #FFFFFF; --on-f: #18181B; --on-p: #18181B; --grid: rgba(0,0,0,.06); }
+.card[data-slide="1"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #262027; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
+  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
+.card[data-slide="2"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #262027; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
+  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
+.card[data-slide="3"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #262027; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
+  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
+.card[data-slide="4"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #262027; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
+  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
 
 .card[data-slide] { background: var(--s-card); border-color: transparent; outline: 12px solid var(--s-ground); }
 .card[data-slide] .audience { background: var(--s-tag); color: var(--on-tag); }
