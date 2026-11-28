@@ -214,7 +214,7 @@ function Record({ t, i }: { t: T; i: number }) {
           </button>
         ))}
       </div>
-      <p className={styles.note}>{t("Funders review each step of the record. Click a step to move the status.", "يراجع الممولون كل خطوة في السجل. اضغط على خطوة لتغيير الحالة.")} {t("HotelsVendors does not lend, and funding is never guaranteed.", "لا تقرض هوتيلز فيندورز، والتمويل غير مضمون أبدًا.")}</p>
+      <p className={styles.note}>{t("Funders review each step of the record. Click a step to move the status.", "يراجع الممولون كل خطوة في السجل. اضغط على خطوة لتغيير الحالة.")} {t("HotelsVendors does not lend, and funding is never guaranteed.", "لا تقرض Hotels Vendors، والتمويل غير مضمون أبدًا.")}</p>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
         <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>

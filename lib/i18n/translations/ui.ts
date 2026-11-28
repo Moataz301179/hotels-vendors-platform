@@ -353,7 +353,7 @@ const ar: Record<TranslationKey, string> = {
   "nav.more": "المزيد",
   "nav.unavailable": "غير متاح",
   "nav.marketInsightsUnavailable": "صفحة مؤشرات السوق غير منشورة بعد",
-  "nav.hovin": "هوفين",
+  "nav.hovin": "HOVIN",
   "nav.funders": "جهات التمويل",
   "nav.forHotels": "للفنادق",
   "nav.forSuppliers": "للموردين",
