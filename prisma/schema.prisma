@@ -3772,6 +3772,7 @@ enum ActionType {
   PRICE_FEED_CONSENT_REVOKED
   PO_BLOCKED
   RECONCILED
+  CARRIER_REASSIGNED
   CREDIT_NOTE
   POSTED
   OPEN
@@ -4500,12 +4501,61 @@ model CarrierOrderAssignment {
   order            Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
   carrierProfile   CarrierProfile @relation(fields: [carrierProfileId], references: [id], onDelete: Restrict)
   shipments        Shipment[]
+  history          CarrierAssignmentHistory[]
 
   @@index([carrierTenantId, status])
   @@index([hotelTenantId, status])
   @@index([carrierProfileId])
   @@index([deletedAt])
 }
+
+// OC-BEGIN: carrier assignment history
+model CarrierAssignmentHistory {
+  id                    String   @id @default(cuid())
+  orderId               String
+  assignmentId          String
+  hotelTenantId         String
+  fromCarrierProfileId  String?
+  toCarrierProfileId    String
+  fromCarrierTenantId   String?
+  toCarrierTenantId     String
+  actorId               String
+  actorRole             String
+  reason                String?
+  previousStatus        String?
+  nextStatus            String?
+  createdAt             DateTime @default(now())
+  assignment            CarrierOrderAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+  @@index([assignmentId, createdAt])
+  @@index([toCarrierTenantId, createdAt])
+  @@map("carrier_assignment_history")
+}
+// OC-END: carrier assignment history
+
+// OC-BEGIN: alert escalations
+model AlertEscalation {
+  id              String   @id @default(cuid())
+  tenantId        String
+  orderId         String
+  eventType       String
+  owner           String
+  nextStep        String
+  deadlineAt      DateTime
+  detectedAt      DateTime
+  overdueMinutes  Int
+  escalationLevel String
+  windowKey       String   @unique
+  status          String   @default("OPEN")
+  metadata        Json?
+  createdAt       DateTime @default(now())
+
+  @@index([tenantId, status, detectedAt])
+  @@index([orderId, detectedAt])
+  @@map("alert_escalations")
+}
+// OC-END: alert escalations
 
 model CorridorRoute {
   id              String    @id @default(cuid())
@@ -6314,3 +6364,26 @@ model ProcurementRequisition {
   @@index([tenantId, status])
   @@index([requestedById])
 }
+
+
+// OC-BEGIN: contract events and read-only contract views backing models
+model ContractEvent {
+  eventId      String   @id @db.Uuid
+  version      Int      @default(1)
+  type         String
+  orderId      String
+  hotelOrgId   String
+  supplierOrgId String
+  carrierOrgId String?
+  actorRole    String
+  occurredAt   DateTime
+  payload      Json
+  createdAt    DateTime @default(now())
+
+  @@index([type, occurredAt])
+  @@index([orderId, occurredAt])
+  @@index([hotelOrgId, occurredAt])
+  @@index([supplierOrgId, occurredAt])
+  @@map("contract_events")
+}
+// OC-END: contract events and read-only contract views backing models

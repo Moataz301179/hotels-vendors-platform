@@ -10,8 +10,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    // Include ONLY the p0 tests
-    include: ['tests/p0/**/*.spec.ts'],
+    // Include p0 tests and OC-owned step tests
+    include: ['tests/p0/**/*.spec.ts', 'tests/oc/**/*.spec.ts'],
     exclude: [
       // Do NOT run the full platform test suite
       'tests/unit/**',
