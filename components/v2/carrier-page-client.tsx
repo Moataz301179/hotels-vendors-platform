@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, FileText, MapPin, Package, Search, ShieldCheck, Truck } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
 import styles from './carrier-page.module.css';
+import { MobileFlowPanel } from '@/components/dashboard/oc/mobile-flow-panel';
 
 type Trip = {
   id: string;

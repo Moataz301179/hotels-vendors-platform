@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { MobileFlowPanel } from '@/components/dashboard/oc/mobile-flow-panel';
 export default function RequisitionsPage() {
   const [items,setItems]=useState<any[]>([]); const [err,setErr]=useState(''); const [form,setForm]=useState({department:'Housekeeping',costCenter:'CC-001',name:'Towels',qty:10,unit:'pcs',notes:''});
   async function load(){ const r=await fetch('/api/v2/hovin/requisitions'); const d=await r.json().catch(()=>null); if(!r.ok){setErr(d?.error||'Failed'); return;} setItems(d.items||[]); }
@@ -8,7 +9,7 @@ export default function RequisitionsPage() {
     const r=await fetch('/api/v2/hovin/requisitions',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({department:form.department,costCenter:form.costCenter,items:[{name:form.name,qty:Number(form.qty),unit:form.unit}],notes:form.notes||undefined})});
     const d=await r.json().catch(()=>null); if(!r.ok){setErr(d?.error||'Failed'); return;} setForm(f=>({...f,notes:''})); load();
   }
-  return <main className="p-6 max-w-4xl mx-auto"><h1 className="text-2xl font-semibold">Requisitions</h1><p className="text-sm text-gray-600 mb-4">Hotel procurement requisitions (HOVIN).</p>
+  return <main className="p-6 max-w-4xl mx-auto"><div className="mb-4"><MobileFlowPanel role="HOTEL" title="Hotel mobile flow" /></div><h1 className="text-2xl font-semibold">Requisitions</h1><p className="text-sm text-gray-600 mb-4">Hotel procurement requisitions (HOVIN).</p>
     <form onSubmit={submit} className="grid gap-3 border rounded p-4 mb-6">
       <label>Department<input className="border p-2 w-full" value={form.department} onChange={e=>setForm({...form,department:e.target.value})}/></label>
       <label>Cost center<input className="border p-2 w-full" value={form.costCenter} onChange={e=>setForm({...form,costCenter:e.target.value})}/></label>

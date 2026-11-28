@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, FileText, Send, X } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
 import styles from './vendor-workbench.module.css';
+import { MobileFlowPanel } from '@/components/dashboard/oc/mobile-flow-panel';
 
 type Rfq = { id: string; productId: string | null; requestedQty: number; status: string; responseDeadline?: string | null; product: { id: string; name: string; sku: string; unitOfMeasure: string } | null };
 type Quote = { id: string; rfqId: string; status: string };
