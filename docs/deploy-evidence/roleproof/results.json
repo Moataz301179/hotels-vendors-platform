@@ -1,0 +1,165 @@
+[
+  {
+    "name": "unauth-redirect",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>\n      <RedirectBoundary>\n        <RedirectErrorBoundary router={{...}}>\n          <InnerLayoutRouter url=\"/login?red...\" tree={[...]} params={{rest:[...]}} cacheNode={{rsc:{...}, ...}} ...>\n            <SegmentViewNode type=\"page\" pagePath=\"(auth)/log...\">\n              <SegmentTrieNode>\n              <Login>\n                <main className=\"hv-auth-page\">\n                  <div className=\"hv-auth-sh...\">\n                    <section>\n                    <section className=\"hv-auth-fo...\" aria-labelledby=\"hv-login-t...\">\n                      <div>\n                      <div className=\"hv-clerk-wrap\">\n                        <ClerkLogin continueUrl=\"/auth/cont...\">\n                          <DevLogin continueUrl=\"/auth/cont...\">\n                            <form className=\"space-y-3\" onSubmit={function onSubmit}>\n                              <label className=\"block text-sm\">\n                                <input\n                                  name=\"email\"\n                                  className=\"mt-1 w-full border p-2\"\n                                  defaultValue=\"hotel.test@local.hv\"\n-                                 style={{caret-color:\"transparent\"}}\n                                >\n                              ...\n                      ...\n            ...\n          ...\n"
+    ],
+    "url": "http://localhost:3212/login?redirect_url=%2Fdashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/unauth-redirect.png"
+  },
+  {
+    "name": "wrong-role-redirect",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider"
+    ],
+    "url": "http://localhost:3212/dashboard?access=denied",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/wrong-role-redirect.png"
+  },
+  {
+    "name": "hotel-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider"
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/hotel-dashboard.png"
+  },
+  {
+    "name": "hotel-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "url": "http://localhost:3212/workspace/marketplace",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/hotel-main.png"
+  },
+  {
+    "name": "supplier-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider"
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/supplier-dashboard.png"
+  },
+  {
+    "name": "supplier-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "url": "http://localhost:3212/suppliers",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/supplier-main.png"
+  },
+  {
+    "name": "shipping-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider"
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/shipping-dashboard.png"
+  },
+  {
+    "name": "shipping-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "url": "http://localhost:3212/carrier",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/shipping-main.png"
+  },
+  {
+    "name": "factoring-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider"
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/factoring-dashboard.png"
+  },
+  {
+    "name": "factoring-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "url": "http://localhost:3212/funding",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/factoring-main.png"
+  },
+  {
+    "name": "admin-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider"
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/admin-dashboard.png"
+  },
+  {
+    "name": "admin-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "error:Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "url": "http://localhost:3212/admin",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/admin-main.png"
+  },
+  {
+    "name": "hotel-catalog-cards",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/hotel-catalog-cards.png"
+  }
+]

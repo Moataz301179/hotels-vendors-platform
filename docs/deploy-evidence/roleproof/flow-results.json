@@ -1,0 +1,32 @@
+[
+  {
+    "name": "buy-now-flow",
+    "ok": false,
+    "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Buy now/i }).first() to be visible\u001b[22m\n\n    at /private/tmp/hv-capture-flows.mjs:27:13\n    at async snap (/private/tmp/hv-capture-flows.mjs:14:8)\n    at async file:///private/tmp/hv-capture-flows.mjs:22:1",
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/buy-now-flow.png",
+    "text": "This page couldn’t load\n\nReload to try again, or go back.\n\nReload\nBack"
+  },
+  {
+    "name": "rfq-flow",
+    "ok": false,
+    "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Add to RFQ|Request quote/i }).first() to be visible\u001b[22m\n\n    at /private/tmp/hv-capture-flows.mjs:37:13\n    at async snap (/private/tmp/hv-capture-flows.mjs:14:8)\n    at async file:///private/tmp/hv-capture-flows.mjs:32:1",
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "error:Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "pageerror:@clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof/rfq-flow.png",
+    "text": "This page couldn’t load\n\nReload to try again, or go back.\n\nReload\nBack"
+  }
+]

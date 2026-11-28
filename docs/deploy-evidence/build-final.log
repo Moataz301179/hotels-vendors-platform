@@ -1,0 +1,438 @@
+
+> hotels-vendors@0.1.0 build
+> prisma generate && next build
+
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 557ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+▲ Next.js 16.3.1 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 252ms
+- Experiments (use with caution):
+  · clientTraceMetadata
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1342ms
+  Running next.config.js provided runAfterProductionCompile ...
+✓ Completed runAfterProductionCompile in 389ms
+  Running TypeScript ...
+  Finished TypeScript in 2.1s ...
+  Collecting page data using 9 workers ...
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+AggregateError: 
+    at ignore-listed frames {
+  code: 'ECONNREFUSED',
+  [errors]: [
+    Error: connect ECONNREFUSED ::1:6379
+        at <unknown> (Error: connect ECONNREFUSED ::1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 6379
+    },
+    Error: connect ECONNREFUSED 127.0.0.1:6379
+        at <unknown> (Error: connect ECONNREFUSED 127.0.0.1:6379) {
+      errno: -61,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 6379
+    }
+  ]
+}
+  Generating static pages using 9 workers (0/171) ...
+  Generating static pages using 9 workers (42/171) 
+  Generating static pages using 9 workers (85/171) 
+  Generating static pages using 9 workers (128/171) 
+✓ Generating static pages using 9 workers (171/171) in 251ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /admin
+├ ƒ /admin/catalog-review
+├ ƒ /ai-wizard
+├ ƒ /api/health
+├ ƒ /api/v1/inventory/publishers/[slug]/items
+├ ƒ /api/v2/action-queue
+├ ƒ /api/v2/admin/authority-rules
+├ ƒ /api/v2/admin/catalog-reviews
+├ ƒ /api/v2/admin/department-category-access
+├ ƒ /api/v2/admin/departments
+├ ƒ /api/v2/admin/directory/candidates
+├ ƒ /api/v2/admin/directory/open-license-publish
+├ ƒ /api/v2/admin/directory/sources
+├ ƒ /api/v2/admin/members
+├ ƒ /api/v2/admin/operations-summary
+├ ƒ /api/v2/admin/pending-users
+├ ƒ /api/v2/admin/procurement-approval-policies
+├ ƒ /api/v2/admin/supplier-register
+├ ƒ /api/v2/admin/tenant-consent-policy
+├ ƒ /api/v2/admin/user-permissions
+├ ƒ /api/v2/alerts
+├ ƒ /api/v2/assistant
+├ ƒ /api/v2/audit
+├ ƒ /api/v2/audit/delegated
+├ ƒ /api/v2/auth/handoff
+├ ƒ /api/v2/auth/workspace
+├ ƒ /api/v2/carrier-assignments
+├ ƒ /api/v2/carrier/trips
+├ ƒ /api/v2/carrier/trips/[tripId]
+├ ƒ /api/v2/catalog
+├ ƒ /api/v2/catalog/coverage
+├ ƒ /api/v2/catalog/import
+├ ƒ /api/v2/catalog/products/[productId]/images/[imageIndex]
+├ ƒ /api/v2/consent
+├ ƒ /api/v2/contract-baselines
+├ ƒ /api/v2/dashboard
+├ ƒ /api/v2/dashboard/trends
+├ ƒ /api/v2/demand
+├ ƒ /api/v2/directory
+├ ƒ /api/v2/disclosures
+├ ƒ /api/v2/discovery/runs
+├ ƒ /api/v2/disputes
+├ ƒ /api/v2/documents
+├ ƒ /api/v2/erp/outbox
+├ ƒ /api/v2/erp/outbox/process
+├ ƒ /api/v2/evidence
+├ ƒ /api/v2/evidence/files
+├ ƒ /api/v2/evidence/files/[fileId]
+├ ƒ /api/v2/finance/commissions
+├ ƒ /api/v2/finance/credit-ledger
+├ ƒ /api/v2/finance/ledger
+├ ƒ /api/v2/funders
+├ ƒ /api/v2/funders/agreements/[id]/sign-off
+├ ƒ /api/v2/funders/agreements/signoff
+├ ƒ /api/v2/funders/connectors
+├ ƒ /api/v2/funders/eligibility-check
+├ ƒ /api/v2/funders/financing-requests
+├ ƒ /api/v2/funders/financing-requests/cancel
+├ ƒ /api/v2/funders/onboarding/sessions
+├ ƒ /api/v2/funders/onboarding/status
+├ ƒ /api/v2/funding
+├ ƒ /api/v2/funding/apply
+├ ƒ /api/v2/funding/check
+├ ƒ /api/v2/funding/readiness
+├ ƒ /api/v2/ghost
+├ ƒ /api/v2/ghost/[findingId]
+├ ƒ /api/v2/grn
+├ ƒ /api/v2/grn/[grnId]/variance
+├ ƒ /api/v2/hotel/connectors
+├ ƒ /api/v2/hotel/connectors/[connectorId]
+├ ƒ /api/v2/hotel/connectors/[connectorId]/sync
+├ ƒ /api/v2/hotel/e-invoices/ingest
+├ ƒ /api/v2/hotel/excel-import
+├ ƒ /api/v2/hotel/manual-entry
+├ ƒ /api/v2/hotel/solver
+├ ƒ /api/v2/hotels
+├ ƒ /api/v2/hovin/requisitions
+├ ƒ /api/v2/hovin/sense
+├ ƒ /api/v2/integrations/einvoice-connectors
+├ ƒ /api/v2/intelligence/procurement-signals
+├ ƒ /api/v2/intelligence/scan
+├ ƒ /api/v2/inventory/counts
+├ ƒ /api/v2/inventory/counts/[countId]/review
+├ ƒ /api/v2/invoices
+├ ƒ /api/v2/logistics/providers
+├ ƒ /api/v2/marketplace
+├ ƒ /api/v2/marketplace/compare
+├ ƒ /api/v2/me
+├ ƒ /api/v2/mobile/context
+├ ƒ /api/v2/mobile/delivery-code
+├ ƒ /api/v2/mobile/home
+├ ƒ /api/v2/mobile/orders
+├ ƒ /api/v2/mobile/orders/[orderId]
+├ ƒ /api/v2/mobile/receipts
+├ ƒ /api/v2/mobile/receipts/[orderId]
+├ ƒ /api/v2/mobile/reorder
+├ ƒ /api/v2/mobile/session
+├ ƒ /api/v2/notifications
+├ ƒ /api/v2/notifications/push-token
+├ ƒ /api/v2/onboarding
+├ ƒ /api/v2/onboarding/authority-signoff
+├ ƒ /api/v2/onboarding/receipt
+├ ƒ /api/v2/opportunities
+├ ƒ /api/v2/orders
+├ ƒ /api/v2/orders/[orderId]
+├ ƒ /api/v2/orders/fixed-price
+├ ƒ /api/v2/orders/guarantee
+├ ƒ /api/v2/po-journey/[correlationId]
+├ ƒ /api/v2/procurement/par-levels
+├ ƒ /api/v2/quotes
+├ ƒ /api/v2/quotes/accept
+├ ƒ /api/v2/quotes/checkout-preview
+├ ƒ /api/v2/returns
+├ ƒ /api/v2/returns/[returnId]
+├ ƒ /api/v2/rfq
+├ ƒ /api/v2/rfq/match
+├ ƒ /api/v2/rfq/match/products
+├ ƒ /api/v2/search
+├ ƒ /api/v2/shipments
+├ ƒ /api/v2/shipments/[shipmentId]/milestone
+├ ƒ /api/v2/supplier/onboarding
+├ ƒ /api/v2/supplier/price-comparison/[productId]
+├ ƒ /api/v2/supplier/price-feed/consent
+├ ƒ /api/v2/supplier/stock
+├ ƒ /api/v2/suppliers/verification
+├ ƒ /api/v2/terms
+├ ƒ /api/v2/wallet
+├ ƒ /api/webhooks/funders/[funderId]
+├ ƒ /audit
+├ ƒ /auth/continue
+├ ƒ /carrier
+├ ƒ /carrier/handoff
+├ ƒ /carriers
+├ ƒ /carriers/portal
+├ ƒ /cashflow
+├ ƒ /connections
+├ ƒ /contact
+├ ƒ /dashboard
+├ ƒ /demand-aggregation
+├ ƒ /eta-compliance
+├ ƒ /eta-connect
+├ ƒ /founder
+├ ƒ /funders
+├ ƒ /funders/portal
+├ ƒ /funding
+├ ƒ /funding/evidence
+├ ƒ /getting-started
+├ ƒ /hotel/integration
+├ ƒ /hotel/requisitions
+├ ƒ /hotel/solver
+├ ƒ /hotels
+├ ƒ /hotels/join
+├ ƒ /hotels/signup/[[...rest]]
+├ ƒ /hovin
+├ ƒ /intelligence
+├ ƒ /investors
+├ ƒ /invoices
+├ ƒ /login/[[...rest]]
+├ ƒ /marketplace
+├ ƒ /marketplace/[id]
+├ ƒ /notifications/documents
+├ ƒ /onboarding
+├ ƒ /onboarding/readiness
+├ ƒ /orders
+├ ƒ /ping
+├ ƒ /platform
+├ ƒ /po-journey
+├ ƒ /pricing
+├ ƒ /privacy
+├ ƒ /register
+├ ƒ /rfq
+├ ○ /robots.txt
+├ ƒ /sandbox
+├ ƒ /security
+├ ƒ /security-overview
+├ ƒ /sign-in/[[...sign-in]]
+├ ƒ /sign-up/[[...sign-up]]
+├ ○ /sitemap.xml
+├ ƒ /solutions
+├ ƒ /solutions/carriers
+├ ƒ /solutions/funders
+├ ƒ /solutions/hotels
+├ ƒ /solutions/suppliers
+├ ƒ /suppliers
+├ ƒ /suppliers/join
+├ ƒ /suppliers/registry
+├ ƒ /suppliers/signup/[[...rest]]
+├ ƒ /suppliers/stock
+├ ƒ /support
+├ ƒ /terms
+├ ƒ /walkthrough
+├ ƒ /workspace/marketplace
+└ ƒ /workspace/marketplace/basket
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
