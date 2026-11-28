@@ -1,22 +1,24 @@
 import { prisma } from "@/lib/prisma";
 import { buildInvoiceMatchResult, type InvoiceMatchComputation } from "@/lib/accounting/invoice-match-service";
 import type { OrderMatchGroup, ToleranceRulesByTenant } from "@/lib/accounting/matching";
+import { emitInvoiceDisputed, emitInvoiceMatched } from "@/lib/events/workflow-hooks";
 
-export async function computeAndStoreInvoiceMatch(input: { invoiceId: string; tenantId: string; orderId: string }) {
+export async function computeAndStoreInvoiceMatch(input: { invoiceId: string; tenantId: string; orderId: string; db?: any }) {
+  const db = input.db ?? prisma;
   const [orderItems, grns, invoiceLines, tolRules] = await Promise.all([
-    prisma.orderItem.findMany({
+    db.orderItem.findMany({
       where: { orderId: input.orderId, deletedAt: null },
       select: { id: true, orderId: true, productId: true, quantity: true, unitPrice: true, product: { select: { category: true } }, order: { select: { deliveryDate: true } } },
     }),
-    prisma.goodsReceiptNote.findMany({
+    db.goodsReceiptNote.findMany({
       where: { orderId: input.orderId, deletedAt: null },
       select: { id: true, receivedAt: true, lineItems: { select: { id: true, grnId: true, orderItemId: true, productId: true, orderedQuantity: true, receivedQuantity: true, acceptedQuantity: true, rejectedQuantity: true, expiryDate: true } } },
     }),
-    prisma.invoiceLine.findMany({
+    db.invoiceLine.findMany({
       where: { invoiceId: input.invoiceId, tenantId: input.tenantId, deletedAt: null },
       select: { id: true, invoiceId: true, orderId: true, productId: true, quantity: true, unitPrice: true, expiryDate: true, etaStatus: true, etaUuid: true },
     }),
-    prisma.toleranceRule.findMany({ where: { tenantId: input.tenantId, status: "ACTIVE" } }),
+    db.toleranceRule.findMany({ where: { tenantId: input.tenantId, status: "ACTIVE" } }),
   ]);
 
   const toleranceRules: ToleranceRulesByTenant = { [input.tenantId]: {} };
@@ -33,7 +35,7 @@ export async function computeAndStoreInvoiceMatch(input: { invoiceId: string; te
   const deliveryDate = grns[0]?.receivedAt?.toISOString() ?? (orderItems[0]?.order?.deliveryDate ? new Date(orderItems[0].order.deliveryDate as any).toISOString() : null);
   const group: OrderMatchGroup = {
     orderId: input.orderId,
-    poLines: orderItems.map((i) => ({
+    poLines: orderItems.map((i: any) => ({
       id: i.id,
       orderId: i.orderId,
       productId: i.productId,
@@ -42,7 +44,7 @@ export async function computeAndStoreInvoiceMatch(input: { invoiceId: string; te
       unitPrice: Number(i.unitPrice ?? 0),
       deliveryDate,
     })),
-    grnLines: grns.flatMap((g) => g.lineItems.map((l) => ({
+    grnLines: grns.flatMap((g: any) => g.lineItems.map((l: any) => ({
       id: l.id,
       grnId: l.grnId,
       orderItemId: l.orderItemId,
@@ -53,7 +55,7 @@ export async function computeAndStoreInvoiceMatch(input: { invoiceId: string; te
       rejectedQuantity: l.rejectedQuantity,
       expiryDate: l.expiryDate?.toISOString() ?? null,
     }))),
-    invoiceLines: invoiceLines.map((l) => ({
+    invoiceLines: invoiceLines.map((l: any) => ({
       id: l.id,
       invoiceId: l.invoiceId,
       orderId: l.orderId,
@@ -73,7 +75,7 @@ export async function computeAndStoreInvoiceMatch(input: { invoiceId: string; te
     toleranceRules,
   });
 
-  const stored = await prisma.$transaction(async (tx) => {
+  const stored = await db.$transaction(async (tx: any) => {
     const match = await tx.invoiceMatch.create({
       data: {
         invoiceId: input.invoiceId,
@@ -104,5 +106,15 @@ export async function computeAndStoreInvoiceMatch(input: { invoiceId: string; te
     return match;
   });
 
+  const actorRole = 'SYSTEM';
+  try {
+    if (computation.passed) {
+      await emitInvoiceMatched(db, { orderId: input.orderId, invoiceId: input.invoiceId, actorRole });
+    } else {
+      await emitInvoiceDisputed(db, { orderId: input.orderId, invoiceId: input.invoiceId, actorRole });
+    }
+  } catch (error) {
+    console.error('[invoice-match] contract event emission failed', error);
+  }
   return { computation, matchId: stored.id };
 }
