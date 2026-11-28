@@ -107,6 +107,9 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
   }
 
   const demoEnabled = process.env.HV_DEMO_AUTH === '1' && process.env.NODE_ENV !== 'production';
+  if (demoEnabled && pathname.startsWith('/api/demo-auth')) {
+    return addSecurityHeaders(NextResponse.next(), csp);
+  }
   const demoToken = request.cookies.get('hv_oc_demo')?.value || request.headers.get('x-hv-demo-auth');
   let demoRole: string | null = null;
   if (demoEnabled && demoToken) {
