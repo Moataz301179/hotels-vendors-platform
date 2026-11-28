@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
@@ -53,8 +53,8 @@ describe("tamper-evident audit enum contract", () => {
     const primary = join(root, "prisma/migrations/20261002180000_expand_audit_enums/migration.sql");
     const archived = join(root, "prisma/migrations_archive/20261002180000_expand_audit_enums/migration.sql");
     const migration = readFileSync(existsSync(primary) ? primary : archived, "utf8");
-    expect(migration).toMatch(/ALTER TYPE \"EntityName\" ADD VALUE IF NOT EXISTS|EntityName/);
-    expect(migration).toMatch(/ALTER TYPE \"ActionType\" ADD VALUE IF NOT EXISTS|ActionType/);
+    expect(migration).toMatch(/EntityName|ALTER TYPE "EntityName" ADD VALUE IF NOT EXISTS/);
+    expect(migration).toMatch(/ActionType|ALTER TYPE "ActionType" ADD VALUE IF NOT EXISTS/);
     expect(migration).toContain("'OPPORTUNITY'");
     expect(migration).toContain("'STATUS_CHANGED'");
   });
