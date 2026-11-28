@@ -3,6 +3,7 @@ import {prisma} from "@/lib/prisma";
 import {getActor} from "@/lib/v2-auth";
 import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import {appendAuditEntry} from "@/lib/audit/tamper-proof";
+import { emitCarrierAssigned, emitDeliveryProofConfirmed } from "@/lib/events/workflow-hooks";
 export async function GET(){const u=await getActor();if(!u)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});if(!["SHIPPING", "ADMIN"].includes(u.platformRole))return NextResponse.json({error:"CARRIER_ROLE_REQUIRED"},{status:403});return NextResponse.json({shipments:await prisma.shipment.findMany({where:{tenantId:u.tenantId,deletedAt:null},orderBy:{createdAt:"desc"},take:100})});}
 export async function POST(req:Request){
  const u=await getActor();
@@ -21,6 +22,7 @@ export async function POST(req:Request){
  if(!assignment)return NextResponse.json({error:"ACCEPTED_CARRIER_ASSIGNMENT_REQUIRED"},{status:403});
  const shipment=await prisma.shipment.create({data:{tenantId:u.tenantId,assignmentId:assignment.id,orderIds,corridor:String(b.corridor),truckType:String(b.truckType||"STANDARD"),vehicleNumber:b.vehicleNumber||undefined,driverName:b.driverName||undefined,driverMobile:b.driverMobile||undefined,originHub:String(b.originHub),destinationHub:String(b.destinationHub),estimatedArrival,totalWeightKg,orderCount:1,status:"PLANNED"}});
  await appendAuditEntry({entityName:"SHIPMENT",entityId:shipment.id,actionType:"PLANNED",tenantId:u.tenantId,actorId:u.id,actorRole:u.platformRole,changes:{orderIds,corridor:b.corridor}});
+ for (const orderId of orderIds) { try { await emitCarrierAssigned(prisma, { orderId, carrierOrgId: u.tenantId, actorRole: u.platformRole }); } catch (e) { console.error('[contract-events] carrier.assigned shipment failed', e); } }
  return NextResponse.json({shipment},{status:201});
 }
 
@@ -44,5 +46,10 @@ export async function PATCH(req:Request){
   if(b.status==='DELIVERED')await tx.carrierOrderAssignment.update({where:{id:shipment.assignment!.id},data:{status:'DELIVERED',deliveredAt:new Date(),deliveryEvidence:evidence}});
   await appendAuditEntry({entityName:'SHIPMENT',entityId:shipment.id,actionType:'STATUS_CHANGED',tenantId:u.tenantId,actorId:u.id,actorRole:u.platformRole,changes:{from:shipment.status,to:b.status,evidenceUrls:evidence}},tx);
  });
+ if (b.status === 'DELIVERED') {
+  for (const orderId of shipment.orderIds ?? []) {
+    try { await emitDeliveryProofConfirmed(prisma, { orderId, carrierOrgId: u.tenantId, actorRole: u.platformRole }); } catch (e) { console.error('[contract-events] delivery.proof_confirmed failed', e); }
+  }
+ }
  return NextResponse.json({updated:true});
 }

@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
+import { emitCarrierAssigned } from "@/lib/events/workflow-hooks";
 
 export async function GET() {
   const actor = await getActor();
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
     create: { orderId: order.id, carrierProfileId: carrier.id, hotelTenantId: order.tenantId, carrierTenantId: carrier.tenantId, assignedById: actor.id },
   });
   await appendAuditEntry({ entityName: 'CARRIER_PROFILE', entityId: assignment.id, actionType: 'CREATED', tenantId: order.tenantId, actorId: actor.id, actorRole: actor.platformRole, changes: { orderId: order.id, carrierProfileId: carrier.id, carrierTenantId: carrier.tenantId } });
+  try { await emitCarrierAssigned(prisma, { orderId: order.id, carrierOrgId: carrier.tenantId, actorRole: actor.platformRole }); } catch (e) { console.error('[contract-events] carrier.assigned failed', e); }
   return NextResponse.json({ assignment }, { status: 201 });
 }
 

@@ -9,6 +9,7 @@ import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { FinancialAccessDeniedError, requireFinancialAccess } from '@/lib/auth/financial-access';
 import { hasResolvedProductEvidence } from '@/lib/catalog/resolved-product-evidence';
 import { evaluateCatalogTransaction } from '@/lib/catalog/transaction-eligibility';
+import { emitOrderCreated } from '@/lib/events/workflow-hooks';
 
 const input = z.object({
   productId: z.string().min(1),
@@ -94,6 +95,7 @@ export async function POST(req: Request) {
       await appendNetworkTransactionEvent(tx, { tenantId: user.tenantId, rootRfqId: rfq.id, orderId: created.id, sourceEntityName: 'ORDER', sourceEntityId: created.id, eventType: 'CREATED', actorId: user.id, actorRole: user.platformRole, verificationMethod: 'FIXED_PRICE_CATALOG', payload: { mode: 'FIXED_PRICE', quoteId: quote.id, orderNumber: created.orderNumber, costs }, auditLogId });
       return { rfq, quote, order: created };
     });
+    try { await emitOrderCreated(prisma, { orderId: result.order.id, actorRole: user.platformRole, eventId: `order:${result.order.id}:order.created` }); } catch (e) { console.error('[contract-events] order.created fixed-price failed', e); }
     const { supplierId, ...buyerOrder } = result.order;
     void supplierId;
     return NextResponse.json({ ...result, order: buyerOrder }, { status: 201 });

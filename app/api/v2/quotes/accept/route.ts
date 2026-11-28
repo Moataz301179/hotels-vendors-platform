@@ -7,6 +7,7 @@ import { costBreakdown } from '@/lib/procurement/pre-spend';
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { FinancialAccessDeniedError, requireFinancialAccess } from '@/lib/auth/financial-access';
 import { hasResolvedProductEvidence } from '@/lib/catalog/resolved-product-evidence';
+import { emitOrderCreated } from '@/lib/events/workflow-hooks';
 import { z } from 'zod';
 
 const acceptQuoteInput = z.object({ quoteId: z.string().min(1), exceptionReason: z.string().trim().min(10).max(500).optional() });
@@ -43,6 +44,7 @@ export async function POST(req:Request){
   await appendNetworkTransactionEvent(tx,{tenantId:user.tenantId,rootRfqId:quote.rfqId,orderId:created.id,sourceEntityName:'ORDER',sourceEntityId:created.id,eventType:'CREATED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_QUOTE_SELECTION',payload:{quoteId:quote.id,orderNumber:created.orderNumber,costs,exceptionReason:parsed.data.exceptionReason??null},auditLogId});
   return created;
  });
+ try { await emitOrderCreated(prisma, { orderId: order.id, actorRole: user.platformRole, eventId: `order:${order.id}:order.created` }); } catch (e) { console.error('[contract-events] order.created quote-accept failed', e); }
  const {supplierId,...buyerOrder}=order;
  return NextResponse.json({order:buyerOrder},{status:201});
  }catch(e){if(e instanceof Error&&e.message==='ALREADY_CONVERTED')return NextResponse.json({error:'This request already has an order'},{status:409});throw e;}

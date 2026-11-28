@@ -7,6 +7,7 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acceptance";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
+import { emitGoodsReceived } from "@/lib/events/workflow-hooks";
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
@@ -252,6 +253,9 @@ export async function POST(req: Request) {
       return { grn, orderStatus: checked.orderStatus };
     });
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.status });
+    if (!("idempotent" in result && result.idempotent)) {
+      try { await emitGoodsReceived(prisma, { orderId: result.grn.orderId, carrierOrgId: null, actorRole: actor.platformRole }); } catch (e) { console.error('[contract-events] goods.received failed', e); }
+    }
     return NextResponse.json({
       grn: publicGrn(result.grn),
       orderStatus: result.orderStatus,

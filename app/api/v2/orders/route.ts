@@ -11,6 +11,7 @@ import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
 import { classifyEtaCompliance } from "@/lib/logistics/eta-compliance";
 import { persistReleaseIntent, dispatchReleaseIntent } from "@/lib/procurement/release-outbox";
+import { emitOrderCreated, emitPoApproved, emitPoSent } from "@/lib/events/workflow-hooks";
 
 export async function GET(request:Request){
  const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401}); if(user.platformRole!=='ADMIN'){try{await requireActiveEligibility(user.id);}catch(e:any){if(e?.message==='ACTIVE_ELIGIBILITY_REQUIRED')return NextResponse.json({error:'ACTIVE_ELIGIBILITY_REQUIRED'},{status:403});throw e;}}
@@ -103,6 +104,11 @@ export async function PATCH(req:Request){
  // Dispatch AFTER the transaction committed. A dispatch failure leaves the
  // intent pending (sentAt still null) and retryable; it never fails the release.
  if(releaseIntentId){try{await dispatchReleaseIntent(prisma,releaseIntentId);}catch{}}
+ // Contract events (append-only, idempotent on eventId). Failures never roll back committed commercial state.
+ try {
+  if (b.status === 'APPROVED' && order.status !== 'APPROVED') await emitPoApproved(prisma, { orderId: order.id, actorRole: user.platformRole, eventId: `order:${order.id}:po.approved` });
+  if (b.status === 'CONFIRMED' && order.status !== 'CONFIRMED') await emitPoSent(prisma, { orderId: order.id, actorRole: user.platformRole, eventId: `order:${order.id}:po.sent` });
+ } catch (e) { console.error('[contract-events] order transition failed', e); }
  // Unified notification: durable, tenant-scoped, preference-aware. Runs AFTER
  // commit so a notification failure cannot roll back the commercial state.
  // Supplier external delivery stays suppressed until final release.
