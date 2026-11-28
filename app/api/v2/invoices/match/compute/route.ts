@@ -7,6 +7,9 @@ import { prisma } from "@/lib/prisma";
 export async function POST(req: Request) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (actor.platformRole === 'HOTEL' && actor.role === 'RECEIVING_CLERK') {
+    return NextResponse.json({ error: 'INVOICE_ROLE_REQUIRED' }, { status: 403 });
+  }
   if (!isInvoiceMatchShadowEnabled()) {
     return NextResponse.json({ error: "INVOICE_MATCH_SHADOW_DISABLED", enabled: false }, { status: 409 });
   }
