@@ -185,3 +185,42 @@
   .phoneSlot { position: static; transform: none !important; opacity: 1 !important; }
   .legend { position: static; margin-top: 8px; }
 }
+
+/* ===== Mozi's dashboard colours (picker, phonemsg-01M8GQ9XSC0G4ECJMSTDRZ531Y via main). Values used as given. ===== */
+.stage { background: #736F76; }
+.dash {
+  --d-page: #736F76; --d-side: #1F1D20; --d-side-text: #FFFFFF; --d-side-active: #4A3455;
+  --d-card: #120808; --d-border: #471532; --d-text: #EDE8EE; --d-muted: #BDC4AB; --d-accent: #489334;
+  --d-chart: #121112; --d-grid: #D7EEF4; --d-s1: #F56224; --d-s2: #8A1AC7; --d-s3: #8CCC3E;
+  --d-ok: #3FB215; --d-warn: #E7AF13; --d-bad: #E62F0F; --d-tab-idle: #D6D5E2; --d-tab-active: #FFFFFF;
+  background: var(--d-page); border-color: var(--d-border); color: var(--d-text);
+}
+.appSide { background: var(--d-side); color: var(--d-side-text); }
+.appSide b { color: var(--d-side-text); }
+.appSide span[data-on="1"] { background: var(--d-side-active); color: var(--d-side-text); }
+.dashMain { background: var(--d-page); }
+.dashMain .webCard { background: var(--d-card); border-color: var(--d-border); color: var(--d-text); }
+.dashMain .kpis, .dashMain .panel { background: var(--d-card); border-color: var(--d-border); }
+.dashMain .kpis > div + div { border-color: var(--d-border); }
+.dashMain .webBar strong, .dashMain .kpis b, .dashMain .panel h3, .dashMain .rows li b { color: var(--d-text); }
+.dashMain .pill { color: var(--d-tab-idle); border-color: var(--d-border); }
+.dashMain .appTag { color: var(--d-tab-active); border-color: var(--d-border); }
+.dashMain .demo { background: var(--d-text); color: var(--d-card); }
+.dashMain .kpis span, .dashMain .kpis small, .dashMain .rows li span, .dashMain .foot, .dashMain .scanZone { color: var(--d-muted); }
+.dashMain .foot { border-top-color: var(--d-border); }
+.dashMain .scanZone { border-color: var(--d-muted); }
+.dashMain .kpiBar { background: linear-gradient(90deg, var(--d-s1) 0 52%, var(--d-s3) 52% 80%, var(--d-s2) 80% 100%); outline: 1px solid var(--d-chart); }
+.dashMain .rows li b[data-ok="1"] { color: var(--d-ok); }
+.dashMain .watch li { color: var(--d-text); }
+.dashMain .watch li::before { background: var(--d-muted); }
+.dashMain .watch li[data-tone="warn"]::before { background: var(--d-bad); }
+.dashMain .watch li[data-tone="mid"]::before { background: var(--d-warn); }
+.dashMain .watch li[data-tone="ok"]::before { background: var(--d-ok); }
+.dashMain .chip[data-status="Live"] { background: #3FB215; color: #000000; }
+.dashMain .chip[data-status="Partial"] { background: #E7AF13; color: #000000; }
+.dashMain .chip[data-status="Planned"] { background: #BDC4AB; color: #000000; }
+.phoneCap { background: #120808; border-color: #471532; color: #EDE8EE; }
+.phoneCap span { color: #BDC4AB; }
+.phoneCap .chip[data-status="Partial"] { background: #E7AF13; color: #000000; }
+.legend { color: #EDE8EE; }
+.legend { text-shadow: 0 1px 2px rgba(0,0,0,.45); }
