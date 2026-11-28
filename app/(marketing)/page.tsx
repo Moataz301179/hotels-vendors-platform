@@ -45,8 +45,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
       "TABLEWARE_BUFFET",
     ],
     subcategories: ["Chilled & frozen", "Beverages", "Commercial kitchen", "Dry goods"],
-    image: "/category-food-beverage-v2.jpg",
-    imageAlt: "Chef preparing fresh produce in a professional hotel kitchen",
+    image: "/catalog/food-storage.jpg",
+    imageAlt: "Dry goods and pantry staples stored in a hotel kitchen",
   },
   {
     code: "02",
@@ -59,8 +59,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
       "HOUSEKEEPING_PAPER_DISPOSABLES",
     ],
     subcategories: ["Linen & textiles", "Cleaning chemicals", "Paper & disposables"],
-    image: "/category-housekeeping.png",
-    imageAlt: "Hotel housekeeping linens, cleaning supplies and service cart",
+    image: "/catalog/cleaning-supplies.jpg",
+    imageAlt: "Hotel housekeeping linens, cleaning cloths and supplies",
   },
   {
     code: "03",
@@ -89,8 +89,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Furniture, fixtures & outdoor",
     categories: ["FFE_FURNITURE", "OUTDOOR_POOL"],
     subcategories: ["Hotel FF&E", "Outdoor & pool"],
-    image: "/category-furniture-fixtures-v2.jpg",
-    imageAlt: "Interior designer reviewing furniture and textiles in a hotel lounge",
+    image: "/catalog/lobby-armchair.jpg",
+    imageAlt: "Lobby armchair and side furniture in a hotel lounge",
   },
   {
     code: "06",
@@ -99,8 +99,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Hotel services",
     categories: [],
     subcategories: ["Staffing", "Specialist services"],
-    image: "/catalog/facility-service.jpg",
-    imageAlt: "Hospitality specialist reviewing service linens and tableware",
+    image: "/catalog/water-tumbler.jpg",
+    imageAlt: "Table glassware and water service for hotel dining",
   },
   {
     code: "07",
