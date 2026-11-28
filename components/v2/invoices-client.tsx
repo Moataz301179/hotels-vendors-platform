@@ -31,6 +31,9 @@ type FactoringRequest = {
   settledAt: string | null;
 };
 
+type MatchRow = { id: string; invoiceId: string; status: string; passed: boolean; computedAt: string };
+type MatchExceptionRow = { id: string; invoiceId: string; orderId: string; productId: string; field: string; poValue: string; grnValue: string; invoiceValue: string; diff: number | string; status: string };
+
 type OrderRow = {
   id: string;
   orderNumber: string | null;
@@ -45,6 +48,10 @@ const factoringTone = (s: string) => (s === 'FACTORABLE' || s === 'OFFERED' ? st
 export function InvoicesClient() {
   const [invoices, setInvoices] = useState<{ invoice: Invoice; orderNumber: string }[]>([]);
   const [requests, setRequests] = useState<FactoringRequest[]>([]);
+  const [matches, setMatches] = useState<MatchRow[]>([]);
+  const [exceptions, setExceptions] = useState<MatchExceptionRow[]>([]);
+  const [scanText, setScanText] = useState('');
+  const [scanDraft, setScanDraft] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -53,8 +60,9 @@ export function InvoicesClient() {
     Promise.all([
       requestJson<{ orders: OrderRow[] }>('/api/v2/orders'),
       requestJson<{ requests: FactoringRequest[] }>('/api/v2/funding'),
+      requestJson<{ matches: MatchRow[]; exceptions: MatchExceptionRow[] }>('/api/v2/invoices/match'),
     ])
-      .then(([o, f]) => {
+      .then(([o, f, m]) => {
         if (!active) return;
         const flat: { invoice: Invoice; orderNumber: string }[] = [];
         for (const order of o.orders ?? []) {
@@ -64,6 +72,8 @@ export function InvoicesClient() {
         }
         setInvoices(flat);
         setRequests(f.requests ?? []);
+        setMatches(m.matches ?? []);
+        setExceptions(m.exceptions ?? []);
       })
       .catch((e) => {
         if (!active) return;
@@ -76,6 +86,14 @@ export function InvoicesClient() {
       active = false;
     };
   }, []);
+
+  async function scanInvoice() {
+    setError('');
+    try {
+      const res = await requestJson<any>('/api/v2/invoices/scan-draft', { method: 'POST', body: JSON.stringify({ text: scanText }) });
+      setScanDraft(res);
+    } catch (e) { setError(e instanceof Error ? e.message : 'Unable to extract invoice draft.'); }
+  }
 
   return <div className={styles.surface}>
     <header className={styles.hero}>
@@ -173,6 +191,27 @@ export function InvoicesClient() {
       ) : (
         <p className={styles.empty}>No factoring requests on record.</p>
       )}
+    </section>
+
+    <section className={styles.section} aria-labelledby="invoice-match-title">
+      <div className={styles.sectionHead}><div><span className="eyebrow">Three-way match</span><h2 id="invoice-match-title">PO vs receipt vs invoice</h2><p>Shadow-computed matches and exceptions. No auto-approval.</p></div></div>
+      {loading ? <p className={styles.empty}>Loading match results…</p> : (
+        <div className={styles.table}><table className="table"><thead><tr><th>Invoice</th><th>Status</th><th>Passed</th><th>Computed</th></tr></thead><tbody>
+          {matches.map(m => <tr key={m.id}><td className={styles.uuid}>{m.invoiceId.slice(0,12)}…</td><td><span className="chip">{m.status}</span></td><td>{m.passed ? 'Yes' : 'No'}</td><td>{new Date(m.computedAt).toLocaleString('en-EG')}</td></tr>)}
+          {!matches.length && <tr><td colSpan={4} className={styles.empty}>No match records yet.</td></tr>}
+        </tbody></table></div>
+      )}
+      <div className={styles.table} style={{marginTop:12}}><table className="table"><thead><tr><th>Invoice</th><th>Order</th><th>Field</th><th>PO</th><th>GRN</th><th>Invoice</th><th>Status</th></tr></thead><tbody>
+        {exceptions.map(e => <tr key={e.id}><td className={styles.uuid}>{e.invoiceId.slice(0,12)}…</td><td className={styles.uuid}>{e.orderId.slice(0,12)}…</td><td>{e.field}</td><td>{e.poValue}</td><td>{e.grnValue}</td><td>{e.invoiceValue}</td><td><span className="chip">{e.status}</span></td></tr>)}
+        {!exceptions.length && <tr><td colSpan={7} className={styles.empty}>No exceptions.</td></tr>}
+      </tbody></table></div>
+    </section>
+
+    <section className={styles.section} aria-labelledby="invoice-scan-title">
+      <div className={styles.sectionHead}><div><span className="eyebrow">Invoice scan draft</span><h2 id="invoice-scan-title">Extract fields for human review</h2><p>Upload text/extracted content. Draft only — never auto-approving.</p></div></div>
+      <textarea value={scanText} onChange={(e)=>setScanText(e.target.value)} rows={6} style={{width:'100%'}} placeholder="Paste invoice text here..." />
+      <div style={{marginTop:8}}><button type="button" className="btn btn-blue" onClick={()=>void scanInvoice()} disabled={!scanText.trim()}>Extract draft</button></div>
+      {scanDraft && <pre style={{marginTop:12,whiteSpace:'pre-wrap'}}>{JSON.stringify(scanDraft, null, 2)}</pre>}
     </section>
 
     <p className={styles.disclaimer}>

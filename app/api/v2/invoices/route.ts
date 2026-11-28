@@ -4,6 +4,7 @@ import { getActor } from "@/lib/v2-auth";
 import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
+import { computeAndStoreInvoiceMatch } from "@/lib/accounting/invoice-match-db";
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
@@ -20,8 +21,16 @@ export async function POST(req: Request) {
   const subtotal = Number(body?.subtotal);
   const vatAmount = Number(body?.vatAmount ?? 0);
   const total = Number(body?.total);
+  const lines = Array.isArray(body?.lines) ? body.lines : [];
   if (!invoiceNumber || !orderId || !Number.isFinite(issueDate.getTime()) || (dueDate && !Number.isFinite(dueDate.getTime())) || !Number.isFinite(subtotal) || subtotal <= 0 || !Number.isFinite(vatAmount) || vatAmount < 0 || !Number.isFinite(total) || total <= 0) {
     return NextResponse.json({ error: "Invoice number, order, subtotal, VAT amount and total are required." }, { status: 400 });
+  }
+  for (const line of lines) {
+    const qty = Number(line?.quantity);
+    const unitPrice = Number(line?.unitPrice);
+    if (typeof line?.productId !== 'string' || !line.productId || !Number.isFinite(qty) || qty <= 0 || !Number.isFinite(unitPrice) || unitPrice < 0) {
+      return NextResponse.json({ error: "Each invoice line requires productId, positive quantity, and non-negative unitPrice." }, { status: 400 });
+    }
   }
   if (dueDate && dueDate < issueDate) {
     return NextResponse.json({ error: "Invoice due date cannot be before its issue date." }, { status: 400 });
@@ -69,6 +78,18 @@ export async function POST(req: Request) {
           hotelId: order.hotelId,
           supplierId: order.supplierId,
           tenantId: order.tenantId,
+          ...(lines.length ? {
+            invoiceLines: {
+              create: lines.map((line: any) => ({
+                tenantId: order.tenantId,
+                orderId: order.id,
+                productId: line.productId,
+                quantity: Number(line.quantity),
+                unitPrice: Number(line.unitPrice),
+                expiryDate: line.expiryDate ? new Date(line.expiryDate) : undefined,
+              })),
+            },
+          } : {}),
         },
       });
       const auditLogId=await appendAuditEntry({
@@ -88,7 +109,15 @@ export async function POST(req: Request) {
       });
       return created;
     });
-    return NextResponse.json({ invoice, outcome: { invoice: "DRAFT", eta: invoice.etaStatus } }, { status: 201 });
+    let match: { matchId: string; computation: { status: string; passed: boolean; exceptions: unknown[] } } | null = null;
+    if (lines.length) {
+      try {
+        match = await computeAndStoreInvoiceMatch({ invoiceId: invoice.id, tenantId: order.tenantId, orderId: order.id });
+      } catch (error) {
+        console.error('[invoice-match] shadow computation failed', error);
+      }
+    }
+    return NextResponse.json({ invoice, match, outcome: { invoice: "DRAFT", eta: invoice.etaStatus } }, { status: 201 });
   } catch (error: unknown) {
     console.error("[invoice] failed to record", error);
     if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
