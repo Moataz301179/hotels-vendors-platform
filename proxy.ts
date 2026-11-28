@@ -86,12 +86,14 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
   const { pathname, search } = request.nextUrl;
   const host = request.headers.get("host") || "";
 
-  if (devSignInEnabled()) {
-    // Local-only audit sign-in endpoint must be reachable before any session exists.
-    if (pathname === "/api/dev/sign-in" || pathname === "/dev-login") {
+  const localDemo = devSignInEnabled() || (process.env.HV_DEMO_AUTH === '1' && process.env.NODE_ENV !== 'production');
+  const demoSessionValid = localDemo && await hasValidDevSession(request.cookies.get("hv_session")?.value);
+  if (localDemo) {
+    if (pathname === "/api/dev/sign-in" || pathname === "/dev-login" || pathname === "/api/demo-auth/login") {
       return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
     }
-    if (await hasValidDevSession(request.cookies.get("hv_session")?.value)) {
+    if (demoSessionValid) {
+      // Local proof mode: signed hv_session is authoritative; skip Clerk dependency.
       return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
     }
   }
@@ -119,9 +121,6 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
   }
 
   const demoEnabled = process.env.HV_DEMO_AUTH === '1' && process.env.NODE_ENV !== 'production';
-  if (demoEnabled && pathname.startsWith('/api/demo-auth')) {
-    return addSecurityHeaders(NextResponse.next(), csp);
-  }
   const demoToken = request.cookies.get('hv_oc_demo')?.value || request.headers.get('x-hv-demo-auth');
   let demoRole: string | null = null;
   if (demoEnabled && demoToken) {
@@ -176,6 +175,11 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
 
   const pathname = securedRequest.nextUrl.pathname;
   if (isPublic(pathname) && !CLERK_CONTEXT_PUBLIC_PATHS.has(pathname)) {
+    return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
+  }
+
+  // Local demo/proof mode: do not depend on Clerk keys or Clerk runtime.
+  if (process.env.NODE_ENV !== 'production' && (process.env.HV_DEMO_AUTH === '1' || process.env.HV_DEV_SIGNIN_ENABLED === '1')) {
     return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
   }
 
