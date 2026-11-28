@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
 import { HERO_STATUS as S, type HeroStatus as Status } from "./home-hero-status";
+import { HOME_SUPPLIER_LOGOS } from "@/lib/registry/home-supplier-logos";
 import { HovinReceivingDemo } from "./home-hovin-screens";
 
 export type ListedSupplierPhoto = { name: string; image: string };
@@ -180,6 +181,16 @@ export function HomeHeroPortfolio({ listedSuppliers }: { listedSuppliers: Listed
                 <Image src={sup.image} alt="" width={72} height={54} sizes="72px" className={styles.tilePhoto} />
                 <figcaption>{sup.name}</figcaption>
               </figure>
+            ))}
+          </div>
+        </div>
+        <div className={styles.logoViewport} aria-label={T("Supplier logos", "شعارات الموردين")}>
+          <div className={styles.logoTrack}>
+            {[...HOME_SUPPLIER_LOGOS, ...HOME_SUPPLIER_LOGOS].map((l, i) => (
+              <span key={`${l.name}-${i}`} className={styles.logoCell} aria-hidden={i >= HOME_SUPPLIER_LOGOS.length ? true : undefined}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={l.src} alt={i < HOME_SUPPLIER_LOGOS.length ? l.name : ""} loading="lazy" width={130} height={48} />
+              </span>
             ))}
           </div>
         </div>
