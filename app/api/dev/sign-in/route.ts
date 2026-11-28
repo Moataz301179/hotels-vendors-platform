@@ -6,7 +6,7 @@ import { isDevSignInEnabled, resolveDevUser, verifyDevKey } from "@/lib/dev-auth
 
 const bodySchema = z.object({
   key: z.string().min(1),
-  role: z.enum(["HOTEL", "SUPPLIER", "SHIPPING", "FACTORING", "ADMIN"]),
+  role: z.enum(["HOTEL", "HOTEL_APPROVER", "RECEIVING_CLERK", "FINANCE", "SUPPLIER", "SHIPPING", "CARRIER", "FACTORING", "ADMIN"]),
 });
 
 export async function POST(request: Request) {

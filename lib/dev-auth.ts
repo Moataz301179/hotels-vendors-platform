@@ -10,8 +10,12 @@ import { isDemoAuthEnabled } from "@/lib/demo-auth/config";
  */
 export const DEV_ROLE_EMAILS = {
   HOTEL: "demo-approver@oc.local",
+  HOTEL_APPROVER: "demo-approver@oc.local",
+  RECEIVING_CLERK: "demo-receiving@oc.local",
+  FINANCE: "demo-finance@oc.local",
   SUPPLIER: "demo-supplier@oc.local",
   SHIPPING: "demo-carrier@oc.local",
+  CARRIER: "demo-carrier@oc.local",
   FACTORING: "demo-finance@oc.local",
   ADMIN: "demo-admin@oc.local",
 } as const;

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const ROLES = ["HOTEL", "SUPPLIER", "SHIPPING", "FACTORING", "ADMIN"] as const;
+const ROLES = ["HOTEL_APPROVER", "RECEIVING_CLERK", "FINANCE", "SUPPLIER", "CARRIER", "ADMIN"] as const;
 
 export default function DevLogin() {
   const [key, setKey] = useState("");
