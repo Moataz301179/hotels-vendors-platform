@@ -15,7 +15,7 @@ import { roleWorkspace } from '@/lib/dashboard/role-workspace';
 import { useLanguage } from '@/lib/i18n/language-context';
 
 type Metrics={potentialSavings:number|string;verifiedSavings:number|string;rfqs:number;opportunities:number;orders:number;activeProducts:number;shipments:number;fundingRequests:number};
-type Data={role:string;organizationRole:string;metrics:Metrics;hotel?:HotelOps|null};
+type Data={role:string;organizationRole:string;canReadAudit?:boolean;metrics:Metrics;hotel?:HotelOps|null};
 type UrgentItem={title:string;detail:string;href:string};
 type SignalTop={kind:string;headline:string;detail:string;confidence:string;basis:string};
 type HotelOps={stages:{awaitingApproval:number;inMotion:number;delivered30:number;exceptions:number};spend:{current:number|string;series:{label:string;amount:number|string}[]};eta:{issues:number;inFlight:number};credit:{limit:number|string;used:number|string}|null;signals:{count:number;top?:SignalTop};urgent:UrgentItem[]};
@@ -120,6 +120,6 @@ export default function Dashboard(){
   <section className="role-dashboard-metrics" aria-label={t('dash.workspaceStatus',{role:tx(roleDisplayName(data.role))})}>{metrics.map(metric=><Link href={metric.href} className="card role-dashboard-metric" key={metric.label}><span>{tx(metric.label)}</span><strong>{metric.value}</strong><small>{tx(metric.detail)}</small>{metric.trend&&trends&&<Sparkline values={(trends[metric.trend]??[]).map(point=>point.count)} label={metric.label}/>}<ArrowRight aria-hidden="true"/></Link>)}</section>
   <ActionQueue />
  <section className="role-dashboard-main"><div className="role-dashboard-actions"><div className="workspace-section-heading"><div><span className="eyebrow">{tx('Role-owned action queue')}</span><h2>{tx(model.sectionTitle)}</h2></div></div><div className="role-dashboard-action-grid">{actions.map(action=>{const Icon=iconFor(action.icon);return <Link href={action.href} className="card role-dashboard-action" key={action.title}><Icon aria-hidden="true"/><h3>{tx(action.title)}</h3><p>{tx(action.detail)}</p><span>{tx('Open')} <ArrowRight aria-hidden="true"/></span></Link>})}</div></div><aside className="card role-dashboard-journey" aria-label={tx('How work moves')}><span className="eyebrow">{tx('Controlled sequence')}</span><ol>{journey.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,'0')}</span><strong>{tx(step)}</strong></li>)}</ol><p><Building2 aria-hidden="true"/> {tx('Each stage preserves its own organization-scoped evidence.')}</p></aside></section>
-  <RoleAuditWidget />
+  <RoleAuditWidget canReadAudit={Boolean(data.canReadAudit)} />
  </div>;
 }

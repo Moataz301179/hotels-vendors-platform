@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { buildProcurementSignals, type SpendRow } from "@/lib/intelligence/procurement-signals";
 import { computeCreditUsedFromLedger, type TxnSum } from "@/lib/finance/credit-ledger";
+import { hasPermission } from "@/lib/auth/rbac";
 
 const DAY_MS = 86_400_000;
 
@@ -134,8 +135,10 @@ export async function GET() {
     prisma.product.count({ where: { ...supplierScope, deletedAt: null, status: "ACTIVE" } }), prisma.supplier.count({ where: { tenantId: user.tenantId, deletedAt: null, status: "ACTIVE" } }), prisma.shipment.count({ where: { tenantId: user.tenantId, deletedAt: null } }), prisma.factoringRequest.count({ where: { tenantId: user.tenantId, deletedAt: null } }), prisma.opportunity.aggregate({ where: { tenantId: user.tenantId, deletedAt: null, status: { notIn: ["CLOSED", "VERIFIED"] } }, _sum: { potentialImpact: true } })
   ]);
   const hotel = user.platformRole === 'HOTEL' ? await hotelOperations(user) : undefined;
+  const canReadAudit = await hasPermission({ userId: user.id, tenantId: user.tenantId, platformRole: user.platformRole }, "audit:read");
   return NextResponse.json({
     role: user.platformRole, organizationRole: user.role,
+    canReadAudit,
     metrics: {
       orders, rfqs, shipments, fundingRequests, opportunities, activeProducts: products, activeSuppliers: suppliers,
       realizedSavings: savings._sum.realizedAmount ?? 0, verifiedSavings: savings._sum.verifiedAmount ?? 0, potentialSavings: potential._sum.potentialImpact ?? 0

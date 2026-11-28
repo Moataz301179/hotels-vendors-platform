@@ -12,7 +12,7 @@ interface AuditSummary {
   verification: { valid: boolean; totalEntries: number } | null;
 }
 
-export function RoleAuditWidget() {
+export function RoleAuditWidget({ canReadAudit = true }: { canReadAudit?: boolean } = {}) {
   const { t, tx } = useLanguage();
   const [data, setData] = useState<AuditSummary | null>(null);
   const [loading, setLoading] = useState(true);
@@ -39,9 +39,14 @@ export function RoleAuditWidget() {
     }
   }
 
-  useEffect(() => { let active = true; load().catch(e => { if (active) setError(e instanceof Error ? e.message : 'Unable to load.'); }); return () => { active = false; }; }, []);
+  useEffect(() => {
+    if (!canReadAudit) { setDenied(true); setLoading(false); return; }
+    let active = true;
+    load().catch(e => { if (active) setError(e instanceof Error ? e.message : 'Unable to load.'); });
+    return () => { active = false; };
+  }, [canReadAudit]);
 
-  if (denied) return null;
+  if (!canReadAudit || denied) return null;
 
   if (loading) return (
     <div className="card role-audit-widget" style={{ padding: 20 }}>
