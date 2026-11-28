@@ -18,9 +18,12 @@ describe("catalog field-level disclosure", () => {
     const shape = disclosure.match(/export function toAnonymousCatalogProduct[\s\S]*?(?=\nexport function|\n$)/);
     expect(shape).not.toBeNull();
     expect(shape?.[0]).not.toContain("supplierId");
-    expect(shape?.[0]).not.toContain("unitPrice");
     expect(shape?.[0]).not.toContain("sourceKey");
-    expect(shape?.[0]).toContain("requestForQuote: true");
+    expect(shape?.[0]).toContain("requestForQuote");
+    // Listed-price mode intentionally exposes controlled unit price/currency
+    // for fixed-price products only; supplier identity remains hidden.
+    expect(shape?.[0]).toContain("canBuyNow");
+    expect(shape?.[0]).toContain("pricingMode");
   });
 
   it("serves buyer images through the first-party safe-media helper", () => {

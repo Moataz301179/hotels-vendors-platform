@@ -73,9 +73,17 @@ export function toAnonymousCatalogProduct(product: {
   name: string;
   description: string | null;
   category: string;
+  subcategory?: string | null;
   unitOfMeasure: string;
   images?: string | null;
+  unitPrice?: unknown;
+  currency?: string | null;
+  pricingMode?: string | null;
+  rfqThresholdQty?: number | null;
+  minOrderQty?: number | null;
 }) {
+  const unitPrice = product.unitPrice === null || product.unitPrice === undefined ? null : Number(product.unitPrice);
+  const hasFixedPrice = (product.pricingMode === 'FIXED' || product.pricingMode === 'HYBRID') && Number.isFinite(unitPrice) && (unitPrice as number) > 0;
   return {
     id: product.id,
     uuid: product.uuid ?? null,
@@ -83,8 +91,15 @@ export function toAnonymousCatalogProduct(product: {
     name: product.name,
     description: product.description,
     category: product.category,
+    subcategory: product.subcategory ?? null,
     unitOfMeasure: product.unitOfMeasure,
-    requestForQuote: true,
+    currency: product.currency ?? 'EGP',
+    unitPrice: hasFixedPrice ? unitPrice : null,
+    pricingMode: hasFixedPrice ? product.pricingMode : 'RFQ',
+    rfqThresholdQty: product.rfqThresholdQty ?? null,
+    minOrderQty: product.minOrderQty ?? 1,
+    requestForQuote: !hasFixedPrice,
+    canBuyNow: hasFixedPrice,
   };
 }
 
