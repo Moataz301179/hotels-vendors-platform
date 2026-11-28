@@ -1,0 +1,2 @@
+{"computation":{"passed":false,"blockedOrders":["oc-demo-order-6"],"exceptions":[{"invoiceId":"oc-demo-inv-1","orderId":"oc-demo-order-6","productId":"oc-demo-prod-1","field":"QUANTITY","poValue":7,"grnValue":0,"invoiceValue":0,"diff":7,"status":"OPEN"},{"invoiceId":"oc-demo-inv-1","orderId":"oc-demo-order-6","productId":"oc-demo-prod-1","field":"PRICE","poValue":100,"grnValue":0,"invoiceValue":0,"diff":100,"status":"OPEN"}],"status":"EXCEPTION"},"matchId":"cmx112r2p00018zew6cr2wtw8","enabled":true,"mode":"SHADOW"}
+HTTP:200
