@@ -593,3 +593,6 @@
 .screen[data-hovin-set="final"][data-hovin-theme="light"] { --f-screen: #DAD8D8; --f-chrome: #F5F5F5; --f-card: #FFFFFF; --f-border: #BFBAC5; --f-frame: #CDCACE; --f-text: #524B53; --f-muted: #57526F; --f-chip: #4F4A4A; --f-cta: #473F50; --f-cta-text: #64F218; --f-ok: #0CC60F; --f-bad: #DD0E0E; --f-notice: #181519; }
 .screen[data-hovin-set="final"] { --hv-bg-canvas: var(--f-screen); --hv-bg-surface: var(--f-chrome); --hv-bg-elevated: var(--f-card); --hv-text-primary: var(--f-text); --hv-text-secondary: var(--f-muted); --hv-border-subtle: var(--f-border); background: var(--f-screen); color: var(--f-text); }
 .screen[data-hovin-set="final"] .homeIndicator { background: var(--f-text); }
+.screen[data-hovin-set="final"] .verified { color: var(--f-chip); border-color: var(--f-chip); background: transparent; }
+.screen[data-hovin-set="final"] .appHeader svg, .screen[data-hovin-set="final"] .statusBar { color: var(--f-ok); }
+.screen[data-hovin-set="final"] .statusBar { color: var(--f-chip); }

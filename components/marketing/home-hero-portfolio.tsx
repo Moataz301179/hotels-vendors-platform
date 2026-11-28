@@ -140,7 +140,7 @@ export function HomeHeroPortfolio({ listedSuppliers }: { listedSuppliers: Listed
               </div>
             </div>
             <div className={styles.phoneSlot} ref={phone}>
-              <HovinReceivingDemo play={phoneOn} dark set="final" />
+              <HovinReceivingDemo play={phoneOn} set="final" />
               <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /> <span>{T("Demo data", "بيانات تجريبية")}</span></p>
             </div>
             <p className={styles.legend}>
