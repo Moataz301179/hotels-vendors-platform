@@ -15,8 +15,9 @@ async function loadState() {
     prisma.factoringCompany.count({ where: { tenantId: u.tenantId, status: 'ACTIVE' } }),
     prisma.onboardingProgress.findUnique({ where: { userId: u.id } }),
   ]);
-  const complete = u.platformRole === 'HOTEL' ? hotel > 0 : u.platformRole === 'SUPPLIER' ? supplier > 0 : u.platformRole === 'SHIPPING' ? carrier > 0 : u.platformRole === 'FACTORING' ? funder > 0 : true;
-  return { complete, platformRole: u.platformRole, tenantId: u.tenantId, status: u.status, pendingVerification: u.status === 'PENDING_VERIFICATION', resources: { hotel, supplier, carrier, funder }, progress };
+  const resourceComplete = u.platformRole === 'HOTEL' ? hotel > 0 : u.platformRole === 'SUPPLIER' ? supplier > 0 : u.platformRole === 'SHIPPING' ? carrier > 0 : u.platformRole === 'FACTORING' ? funder > 0 : true;
+  const complete = resourceComplete && progress?.overallStatus === 'ACTIVE_ELIGIBLE';
+  return { complete, resourceComplete, platformRole: u.platformRole, tenantId: u.tenantId, status: u.status, pendingVerification: u.status === 'PENDING_VERIFICATION', resources: { hotel, supplier, carrier, funder }, progress };
 }
 
 export async function GET() {
@@ -54,8 +55,8 @@ export async function POST(req: Request) {
       resource = await tx.factoringCompany.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, contactEmail: u.email, contactPhone: b.phone || undefined } });
       await tx.user.update({ where: { id: u.id }, data: { factoringCompanyId: resource.id } });
     }
-    const progress = await tx.onboardingProgress.upsert({ where: { userId: u.id }, create: { userId: u.id, tenantId: u.tenantId, platformRole: u.platformRole, overallStatus: 'COMPLETED', completedAt: new Date() }, update: { overallStatus: 'COMPLETED', completedAt: new Date() } });
-    await appendAuditEntry({ entityName: 'ONBOARDING', entityId: resource.id, actionType: 'COMPLETED', tenantId: u.tenantId, actorId: u.id, actorRole: u.platformRole, changes: { actorType: u.platformRole, pendingVerification: u.status === 'PENDING_VERIFICATION' } }, tx);
+    const progress = await tx.onboardingProgress.upsert({ where: { userId: u.id }, create: { userId: u.id, tenantId: u.tenantId, platformRole: u.platformRole, overallStatus: 'DOCS_PENDING_SIGN_OFF', eligibilityStatus: 'PENDING' }, update: { overallStatus: 'DOCS_PENDING_SIGN_OFF', eligibilityStatus: 'PENDING' } });
+    await appendAuditEntry({ entityName: 'ONBOARDING', entityId: resource.id, actionType: 'STATUS_CHANGED', tenantId: u.tenantId, actorId: u.id, actorRole: u.platformRole, changes: { actorType: u.platformRole, pendingVerification: u.status === 'PENDING_VERIFICATION', overallStatus: 'DOCS_PENDING_SIGN_OFF' } }, tx);
     return { resource, progress };
   });
   return NextResponse.json({ ...result, pendingVerification: u.status === 'PENDING_VERIFICATION' }, { status: 201 });

@@ -111,6 +111,7 @@ model Tenant {
   consumptionForecasts              ConsumptionForecast[]
   inventoryReconciliations          InventoryReconciliation[]
   onboardingProgresses              OnboardingProgress[]
+  authorityReceipts                 AuthorityReceipt[]
   pushTokens                        PushToken[]
   scheduledOrders                   ScheduledOrder[]
   supportTickets                    SupportTicket[]
@@ -320,6 +321,7 @@ model User {
   pairingCodes                   PairingCode[]
   carrierProfile                 CarrierProfile?
   onboardingProgress             OnboardingProgress?
+  authorityReceipts              AuthorityReceipt[]
   pushTokens                     PushToken[]
   supportTickets                 SupportTicket[]
   opportunities                  Opportunity[]
@@ -4349,22 +4351,50 @@ model ProcurementQuote {
 }
 
 model OnboardingProgress {
-  id            String           @id @default(cuid())
-  userId        String           @unique
-  tenantId      String
-  platformRole  PlatformRole
-  overallStatus OnboardingStatus @default(IN_PROGRESS)
-  completedAt   DateTime?
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
-  uuid          String?          @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt     DateTime?
-  tenant        Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                 String           @id @default(cuid())
+  userId             String           @unique
+  tenantId           String
+  platformRole       PlatformRole
+  overallStatus      OnboardingStatus @default(IN_PROGRESS)
+  completedAt        DateTime?
+  stepState          Json?
+  eligibilityStatus  String?          @default("PENDING")
+  authoritySignedAt  DateTime?
+  authoritySignedBy  String?
+  authoritySignature String?
+  authorityReceiptId String?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  uuid               String?          @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt          DateTime?
+  tenant             Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user               User             @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([deletedAt])
   @@index([tenantId])
   @@index([userId])
+}
+
+model AuthorityReceipt {
+  id             String   @id @default(cuid())
+  tenantId       String
+  userId         String
+  platformRole   PlatformRole
+  signerName     String
+  signerEmail    String
+  signerTitle    String?
+  statement      String
+  receiptHash    String
+  ipAddress      String?
+  userAgent      String?
+  signedAt       DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, userId])
+  @@index([userId, signedAt])
 }
 
 model CarrierProfile {
@@ -4573,6 +4603,8 @@ enum CarrierStatus {
 enum OnboardingStatus {
   NOT_STARTED
   IN_PROGRESS
+  DOCS_PENDING_SIGN_OFF
+  ACTIVE_ELIGIBLE
   COMPLETED
   BLOCKED
 }
