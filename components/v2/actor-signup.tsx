@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { SignUp, useAuth } from '@clerk/nextjs';
+import { SignUp } from '@clerk/nextjs';
+import { useAuth } from '@/lib/dev/use-auth-safe';
 import { Brand } from './brand';
 
 function OpenExistingWorkspace({ role }: { role: 'HOTEL' | 'SUPPLIER' }) {

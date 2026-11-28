@@ -1,6 +1,6 @@
 'use client';
 
-import { useAuth } from '@clerk/nextjs';
+import { useAuth } from '@/lib/dev/use-auth-safe';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 

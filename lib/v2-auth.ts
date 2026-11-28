@@ -3,6 +3,18 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import type { PlatformRole, User } from "@prisma/client";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
+
+async function devBypassUser(allowPending: boolean): Promise<User | null> {
+  if (process.env.HV_DEV_AUTH_BYPASS !== "true" || process.env.NODE_ENV === "production") return null;
+  const email = (await cookies()).get("hv_dev_user_email")?.value?.toLowerCase();
+  if (!email) return null;
+  const user = await prisma.user.findUnique({ where: { email } });
+  if (!user || user.deletedAt) return null;
+  if (user.status === "PENDING_VERIFICATION") return allowPending ? user : null;
+  if (user.status !== "ACTIVE") return null;
+  return user;
+}
 
 export async function getActor(): Promise<User | null> {
   return getActorInternal(false);
@@ -23,6 +35,8 @@ export async function getOnboardingActor(roleHint?: "HOTEL" | "SUPPLIER"): Promi
 }
 
 async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUPPLIER", provision = true): Promise<User | null> {
+  const devUser = await devBypassUser(allowPending);
+  if (devUser) return devUser;
   const { userId } = await auth();
   if (!userId) return null;
   const cu = await currentUser();

@@ -31,5 +31,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
-  return <html lang="en" data-theme="light"><body><ClerkProvider dynamic localization={{signIn:{start:{title:"Sign in to HOTELSVENDORS",titleCombined:"Sign in to HOTELSVENDORS"}},signUp:{start:{title:"Join HOTELSVENDORS",titleCombined:"Join HOTELSVENDORS"}}}}><LanguageProvider>{children}</LanguageProvider></ClerkProvider></body></html>
+  const devBypass = process.env.HV_DEV_AUTH_BYPASS === 'true' && process.env.NODE_ENV !== 'production';
+  const body = <LanguageProvider>{children}</LanguageProvider>;
+  return <html lang="en" data-theme="light"><body>{devBypass ? body : <ClerkProvider dynamic localization={{signIn:{start:{title:"Sign in to HOTELSVENDORS",titleCombined:"Sign in to HOTELSVENDORS"}},signUp:{start:{title:"Join HOTELSVENDORS",titleCombined:"Join HOTELSVENDORS"}}}}>{body}</ClerkProvider>}</body></html>
 }

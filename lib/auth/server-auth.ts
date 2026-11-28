@@ -6,6 +6,7 @@
 import { cache } from "react";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
+import { cookies } from "next/headers";
 
 export interface ServerUser {
   id: string;
@@ -21,6 +22,13 @@ export interface ServerUser {
 }
 
 export const getCurrentUser = cache(async (): Promise<ServerUser | null> => {
+  if (process.env.HV_DEV_AUTH_BYPASS === "true" && process.env.NODE_ENV !== "production") {
+    const email = (await cookies()).get("hv_dev_user_email")?.value?.toLowerCase();
+    if (email) {
+      const user = await prisma.user.findUnique({ where: { email }, select: { id:true,email:true,name:true,role:true,platformRole:true,tenantId:true,hotelId:true,supplierId:true,factoringCompanyId:true,canOverride:true,clerkUserId:true,status:true,deletedAt:true } });
+      if (user && !user.deletedAt && user.status === "ACTIVE") return user as ServerUser;
+    }
+  }
   const { userId } = await auth();
   if (!userId) return null;
 

@@ -83,6 +83,29 @@ function addSecurityHeaders(response: NextResponse, csp: string) {
 const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, request: NextRequest) => {
   const { pathname, search } = request.nextUrl;
   const host = request.headers.get("host") || "";
+  const devBypass = process.env.HV_DEV_AUTH_BYPASS === "true" && process.env.NODE_ENV !== "production";
+  if (devBypass && (pathname.startsWith("/api/dev-auth") || isPublic(pathname) || pathname === "/api/v2/assistant")) {
+    return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
+  }
+  if (devBypass) {
+    const devEmail = request.cookies.get("hv_dev_user_email")?.value;
+    const isApiPath = pathname.startsWith("/api/") || pathname.startsWith("/trpc/");
+    if (!isApiPath && !isProtectedPage(pathname)) return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
+    if (!devEmail) {
+      if (isApiPath) return addSecurityHeaders(NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 }), csp);
+      const url = new URL("/login", request.url); url.searchParams.set("redirect_url", `${pathname}${search}`);
+      return addSecurityHeaders(NextResponse.redirect(url), csp);
+    }
+    const roleRoute = ROLE_ROUTES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+    if (roleRoute) {
+      const dbUser = await prisma.user.findFirst({ where: { email: devEmail.toLowerCase(), deletedAt: null }, select: { platformRole: true, status: true } });
+      if (!dbUser || !["ACTIVE","PENDING_VERIFICATION"].includes(dbUser.status) || !roleRoute[1].includes(dbUser.platformRole)) {
+        if (isApiPath) return addSecurityHeaders(NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 }), csp);
+        return addSecurityHeaders(NextResponse.redirect(new URL("/dashboard?access=denied", request.url)), csp);
+      }
+    }
+    return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
+  }
 
   if (host.startsWith("invo.")) {
     const url = request.nextUrl.clone();
@@ -102,7 +125,9 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
   }
 
   const isApiPath = pathname.startsWith("/api/") || pathname.startsWith("/trpc/");
-  if (!isApiPath && !isProtectedPage(pathname)) {
+  const roleRoute = ROLE_ROUTES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  const requiresAuth = isApiPath || isProtectedPage(pathname) || Boolean(roleRoute);
+  if (!requiresAuth) {
     return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
   }
 
@@ -117,11 +142,10 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
   }
 
   // Role-segment enforcement for dashboard routes. DB is authoritative; no client headers trusted.
-  const roleRoute = ROLE_ROUTES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
   if (roleRoute) {
     const dbUser = await prisma.user.findFirst({ where: { clerkUserId: userId ?? undefined, deletedAt: null }, select: { platformRole: true, status: true } });
     const role = dbUser?.platformRole;
-    if (!role || dbUser?.status !== "ACTIVE" && dbUser?.status !== "PENDING_VERIFICATION") {
+    if (!role || (dbUser?.status !== "ACTIVE" && dbUser?.status !== "PENDING_VERIFICATION")) {
       return addSecurityHeaders(NextResponse.redirect(new URL("/login", request.url)), csp);
     }
     if (!roleRoute[1].includes(role)) {
@@ -148,6 +172,31 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
   }
 
   const pathname = securedRequest.nextUrl.pathname;
+  const devBypass = process.env.HV_DEV_AUTH_BYPASS === "true" && process.env.NODE_ENV !== "production";
+  if (devBypass) {
+    const { pathname, search } = securedRequest.nextUrl;
+    if (pathname.startsWith("/api/dev-auth") || isPublic(pathname) || pathname === "/api/v2/assistant") {
+      return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
+    }
+    const isApiPath = pathname.startsWith("/api/") || pathname.startsWith("/trpc/");
+    const roleRoute = ROLE_ROUTES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+    const requiresAuth = isApiPath || isProtectedPage(pathname) || Boolean(roleRoute);
+    if (!requiresAuth) return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
+    const devEmail = securedRequest.cookies.get("hv_dev_user_email")?.value;
+    if (!devEmail) {
+      if (isApiPath) return addSecurityHeaders(NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 }), security.csp);
+      const url = new URL("/login", request.url); url.searchParams.set("redirect_url", `${pathname}${search}`);
+      return addSecurityHeaders(NextResponse.redirect(url), security.csp);
+    }
+    if (roleRoute) {
+      const dbUser = await prisma.user.findFirst({ where: { email: devEmail.toLowerCase(), deletedAt: null }, select: { platformRole: true, status: true } });
+      if (!dbUser || !["ACTIVE","PENDING_VERIFICATION"].includes(dbUser.status) || !roleRoute[1].includes(dbUser.platformRole)) {
+        if (isApiPath) return addSecurityHeaders(NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 }), security.csp);
+        return addSecurityHeaders(NextResponse.redirect(new URL("/dashboard?access=denied", request.url)), security.csp);
+      }
+    }
+    return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
+  }
   if (isPublic(pathname) && !CLERK_CONTEXT_PUBLIC_PATHS.has(pathname)) {
     return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
   }

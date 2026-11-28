@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Brand } from "@/components/v2/brand";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { useAuth, UserButton } from "@clerk/nextjs";
+import { UserButton } from "@clerk/nextjs";
+import { useAuth } from "@/lib/dev/use-auth-safe";
 import { ArrowUpRight } from "lucide-react";
 
 export function Nav() {
