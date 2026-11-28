@@ -93,13 +93,13 @@
 
 /* Mozi's single palette (phonemsg-01M8GD7HX6Z4ZV2SXPT3PK8544, 'apply to all slides'), same for all four cards. Swap values here only.
    Only text/mark colours (--mark, --pmark, --fmark, --on-*) are derived for 4.5:1 text and 3:1 marks; his nine picks are kept as-is. */
-.card[data-slide="1"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #262027; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
+.card[data-slide="1"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
   --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
-.card[data-slide="2"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #262027; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
+.card[data-slide="2"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
   --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
-.card[data-slide="3"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #262027; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
+.card[data-slide="3"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
   --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
-.card[data-slide="4"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #262027; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
+.card[data-slide="4"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
   --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
 
 .card[data-slide] { background: var(--s-card); border-color: transparent; outline: 12px solid var(--s-ground); }
