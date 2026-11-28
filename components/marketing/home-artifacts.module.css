@@ -89,8 +89,8 @@
   .search .chip { margin-inline-start: 0; }
   .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35em; }
   .cat { padding: .35em .2em; }
-  .cat span { font-size: .8em; overflow-wrap: anywhere; white-space: normal; text-align: center; line-height: 1.05; }
-  .cat .ic { width: 1.4em; height: 1.4em; }
+  .cat span { font-size: .74em; overflow-wrap: normal; white-space: normal; text-align: center; line-height: 1.05; }
+  .cat .ic { display: none; }
   .cat b { line-height: 1; }
   .cat b { font-size: 1.1em; }
   .split { grid-template-columns: 1fr; gap: 1em; align-content: start; }
