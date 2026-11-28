@@ -197,6 +197,25 @@ function CarrierDemo({ ar }: { ar: boolean }) {
   );
 }
 
+function CameraDemo({ ar }: { ar: boolean }) {
+  const boxes: [string, string][] = ar
+    ? [["مناشف", "a"], ["زيت زيتون", "b"], ["سكر", "c"]]
+    : [["Towels", "a"], ["Olive oil", "b"], ["Sugar", "c"]];
+  return (
+    <div className={styles.stack}>
+      <div className={styles.cam} style={d(0)} aria-hidden="true">
+        <span className={styles.camCorner} data-c="tl" /><span className={styles.camCorner} data-c="tr" />
+        <span className={styles.camCorner} data-c="bl" /><span className={styles.camCorner} data-c="br" />
+        {boxes.map(([n, k]) => <span key={k} className={styles.camBox} data-k={k}><em>{n}</em></span>)}
+      </div>
+      <div className={styles.ui} style={d(2)}>
+        <div className={styles.uiHead}><b>{ar ? "عدّ بالكاميرا" : "Camera count"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiRow} data-on="0" style={d(3)}><span>{ar ? "التعرف على الأصناف" : "Object recognition"}</span><em>{ar ? "مخطط" : "Planned"}</em></div>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- slides, hotel first, ordered by what gets a hotel to start ordering ---------- */
 
 function RegistryDemo({ ar }: { ar: boolean }) {
@@ -478,6 +497,15 @@ const SLIDES: Slide[] = [
     cta: { label: ["For hotels", "للفنادق"], href: "/hotels" },
     rail: [["Order", "الطلب"], ["Receive", "استلم"], ["Accept", "اقبل"]],
     demo: () => <StackedFeatureCarousel label="Receiving walkthrough" slides={[{ src: "f_rec1", visual: VISUALS.receiving[0], alt: "Receiving tab", caption: ["PO-2409 is in transit", "PO-2409 في الطريق"] }, { src: "f_rec2", visual: VISUALS.receiving[1], alt: "Receiving tab", caption: ["Enter received and accepted units", "أدخل الوحدات المستلمة والمقبولة"] }, { src: "f_rec3", visual: VISUALS.receiving[2], alt: "Receiving tab", caption: ["Receipt GRN-1041 is saved", "تم حفظ الاستلام GRN-1041"] }, { src: "f_rec4", visual: VISUALS.receiving[3], alt: "Receiving tab", caption: ["Order status updates, no action left", "تتحدث حالة الطلب ولا يبقى إجراء"] }]} />, caption: ["Live. Demo data.", "فعال. بيانات تجريبية."],
+  },
+  {
+    id: "camera", audience: HOTELS, status: "Planned",
+    title: ["Count a delivery with the camera", "عدّ التسليم بالكاميرا"],
+    line: ["Point the phone at a delivery and HOVIN would count the items and recognise what they are. Planned, not built yet.", "وجّه الهاتف نحو التسليم فيعدّ HOVIN الأصناف ويتعرف عليها. مخطط ولم يُبنَ بعد."],
+    points: [["Camera count of delivered items", "عدّ الأصناف المستلمة بالكاميرا"], ["Object recognition against the order lines", "التعرف على الأصناف مقابل بنود الطلب"], ["Planned, not built yet", "مخطط ولم يُبنَ بعد"]],
+    cta: { label: ["About HOVIN", "عن HOVIN"], href: "/hovin" },
+    rail: [["Point", "وجّه"], ["Count", "عدّ"], ["Confirm", "أكّد"]],
+    demo: (ar) => <CameraDemo ar={ar} />, caption: ["Planned. Not built yet. Illustration.", "مخطط. لم يُبنَ بعد. توضيحي."],
   },
   {
     id: "invoices", audience: HOTELS, status: "Partial",

@@ -231,3 +231,15 @@
 
 .fr { height: auto; justify-content: flex-start; }
 .fr .proofImg { flex: none; width: 100%; height: auto; }
+
+.cam { position: relative; width: min(100%, 250px); aspect-ratio: 4 / 3; margin: 0 auto 10px; border-radius: 14px; border: 1px solid currentColor; background: rgba(127,127,127,.12); opacity: .95; }
+.camCorner { position: absolute; width: 18px; height: 18px; border: 0 solid currentColor; }
+.camCorner[data-c="tl"] { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
+.camCorner[data-c="tr"] { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
+.camCorner[data-c="bl"] { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+.camCorner[data-c="br"] { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
+.camBox { position: absolute; border: 1.5px dashed currentColor; border-radius: 6px; }
+.camBox em { position: absolute; top: 5px; left: 6px; right: 4px; font-family: inherit; font-size: 10px; font-weight: 600; line-height: 1.15; font-style: normal; background: none; }
+.camBox[data-k="a"] { left: 8%; top: 22%; width: 26%; height: 52%; }
+.camBox[data-k="b"] { left: 38%; top: 22%; width: 26%; height: 52%; }
+.camBox[data-k="c"] { left: 68%; top: 22%; width: 24%; height: 52%; }
