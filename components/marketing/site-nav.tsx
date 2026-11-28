@@ -29,7 +29,7 @@ const drawerSections = [
   {
     label: "nav.platform",
     links: [
-      { href: "/marketplace", label: "nav.catalogue" },
+      { href: "/catalog", label: "nav.catalogue" },
       { href: "/platform", label: "nav.howItWorks" },
       { href: "/hovin", label: "nav.hovin" },
       { href: "/eta-connect", label: "nav.eInvoicing" },
@@ -225,7 +225,7 @@ export function SiteNav() {
         </Link>
 
         <div className={styles.desktop}>
-          <Link href="/marketplace">{t("nav.catalogue")}</Link>
+          <Link href="/catalog">{t("nav.catalogue")}</Link>
           <details ref={solutionsRef} className={styles.dropdown}>
             <summary>{t("nav.solutions")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>

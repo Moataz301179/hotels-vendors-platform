@@ -650,7 +650,7 @@ function FeaturedProducts({
           <div>
             <p className={styles.kicker}>{t("products.previewKicker")}</p>
             <h2 id="featured-products-title">{t("products.previewTitle")}</h2>
-            <Link href="/marketplace" className={`${styles.textLink} ${styles.sectionHeadingLink}`}>
+            <Link href="/catalog" className={`${styles.textLink} ${styles.sectionHeadingLink}`}>
               {t("products.browseCatalogue")} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
