@@ -145,5 +145,3 @@ button.offer { display: block; }
 .copy h2 { font-size: clamp(44px, 5.6vw, 84px); max-width: 11ch; margin-bottom: 0; }
 .stage { min-height: 600px; padding: 40px; display: grid; place-items: center; }
 @media (max-width: 899px) { .stage { min-height: 0; padding: 24px; } }
-
-.catTileLabel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: #4C404E; }

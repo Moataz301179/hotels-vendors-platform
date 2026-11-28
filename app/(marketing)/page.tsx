@@ -132,16 +132,6 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     image: "/catalog/uniforms.jpg",
     imageAlt: "Hotel staff uniforms and workwear",
   },
-  {
-    code: "10",
-    title: "Pest control",
-    shortTitle: "Pest control",
-    group: "Pest control",
-    categories: [],
-    subcategories: ["Pest control"],
-    image: "",
-    imageAlt: "",
-  },
 ];
 
 // Stable, balanced homepage preview. Only existing curated product IDs are

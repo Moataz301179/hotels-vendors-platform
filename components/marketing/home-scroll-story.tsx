@@ -374,7 +374,7 @@ export function HomeHovinSection() {
 
 type StripArea = { code: string; shortTitle: string; group: string; image: string; imageAlt: string };
 
-const AREA_KEYS: Record<string, string> = { "01": "areas.restaurantsShort", "02": "areas.housekeepingShort", "03": "areas.guestRoomsShort", "04": "areas.engineeringShort", "05": "areas.furnitureShort", "06": "areas.servicesShort", "07": "areas.safetyShort", "08": "areas.technologyShort", "09": "areas.uniformsShort", "10": "areas.pestShort" };
+const AREA_KEYS: Record<string, string> = { "01": "areas.restaurantsShort", "02": "areas.housekeepingShort", "03": "areas.guestRoomsShort", "04": "areas.engineeringShort", "05": "areas.furnitureShort", "06": "areas.servicesShort", "07": "areas.safetyShort", "08": "areas.technologyShort", "09": "areas.uniformsShort" };
 
 export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
   const { isArabic, t } = useLanguage();
@@ -389,11 +389,7 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
           {areas.map((a) => (
             <Link key={a.code} href={`/marketplace?category=${encodeURIComponent(a.group)}`} className={styles.cat}>
               <span className={styles.catImg}>
-                {a.image ? (
-                  <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
-                ) : (
-                  <span className={styles.catTileLabel}>{AREA_KEYS[a.code] ? t(AREA_KEYS[a.code]) : a.shortTitle}</span>
-                )}
+                <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
               </span>
               <span className={styles.catName}>{AREA_KEYS[a.code] ? t(AREA_KEYS[a.code]) : a.shortTitle}</span>
             </Link>
