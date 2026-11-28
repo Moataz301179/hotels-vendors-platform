@@ -17,6 +17,8 @@
 .cat.sel { background: #3F3A34; color: #EFEAE1; border-color: #A67C1E; box-shadow: 0 0 0 .18em #A67C1E; }
 .cat.sel .ic { color: #EFEAE1; }
 .cat.off { opacity: .35; }
+.compact .cat { align-content: center; padding: .2em .3em; }
+.compact .cat .ic { display: none; }
 .strip { display: flex; align-items: center; gap: .8em; height: 4.4em; flex: none; }
 .strip .photo { width: 7em; height: 100%; flex: none; }
 .split { align-content: center; display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6em; flex: 1; min-height: 0; align-items: center; }

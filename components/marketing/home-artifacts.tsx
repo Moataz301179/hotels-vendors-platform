@@ -101,10 +101,10 @@ function Search({ text, hint }: { text?: string; hint?: boolean }) {
   );
 }
 
-function Grid({ on, dim }: { on?: string; dim?: boolean }) {
+function Grid({ on, dim, compact }: { on?: string; dim?: boolean; compact?: boolean }) {
   const t = useT();
   return (
-    <div className={styles.cats}>
+    <div className={`${styles.cats} ${compact ? styles.compact : ""}`}>
       {CATS.map(([ic, l, c]) => {
         const sel = on === l;
         const off = dim && !sel;
@@ -195,7 +195,7 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
     <Art key="r2"><Search text="linen" /><Grid on="Linen" dim /></Art>,
     <Art key="r3">
       <Search text="linen" />
-      <Grid on="Linen" dim />
+      <Grid on="Linen" dim compact />
       <div className={styles.strip}>
         <Photo src="/catalog/bed-linen.jpg" alt="Bed linen" /><Photo src="/catalog/bath-towel.jpg" alt="Bath towel" />
         <span className={styles.chip}><Ic n="linen" /><T k="Linen and textiles, 30 listed" /></span>
