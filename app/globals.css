@@ -3657,7 +3657,7 @@ button:disabled {
 }
 .app-shell .table th {
   background: var(--workspace-panel-muted);
-  color: var(--text-secondary);
+  color: #EFEAE1;
 }
 .app-shell .table th,
 .app-shell .table td {
