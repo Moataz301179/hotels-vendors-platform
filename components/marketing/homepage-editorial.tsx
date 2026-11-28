@@ -28,6 +28,7 @@ import {
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
 import { HomeCategoryStrip } from "./home-scroll-story";
+import { HomeHeroPortfolio, type ListedSupplierPhoto } from "./home-hero-portfolio";
 import { HomeHovinSection } from "./home-hovin";
 import { HomeAdvantages } from "./home-advantages";
 
@@ -69,6 +70,7 @@ type HomepageEditorialProps = {
   operatingAreas: OperatingArea[];
   featuredProducts: FeaturedProduct[];
   supplierMarks: SupplierMark[];
+  listedSuppliers: ListedSupplierPhoto[];
   catalogueTotals: CatalogueTotals;
 };
 
@@ -343,6 +345,7 @@ export function HomepageEditorial({
   operatingAreas,
   featuredProducts,
   supplierMarks,
+  listedSuppliers,
   catalogueTotals,
 }: HomepageEditorialProps) {
   const { isArabic, t } = useLanguage();
@@ -355,58 +358,7 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <section className={styles.hero} aria-labelledby="home-hero-title">
-        <div className={styles.atelierOpening}>
-          <div className={styles.atelierTitle}>
-            <p className={styles.atelierEyebrow}>
-              {isArabic ? "المشتريات الفندقية، بعناية." : "HOTEL PURCHASING, CONSIDERED."}
-            </p>
-            <h1 id="home-hero-title">
-              {isArabic ? (
-                <>ضيافة جيدة.<br /><em>توريد مدروس.</em></>
-              ) : (
-                <>Good hospitality.<br /><em>Considered purchasing.</em></>
-              )}
-            </h1>
-            <p className={styles.atelierLead}>
-              {isArabic
-                ? "طلب شراء واحد يجمع توريد الفندق والإمداد والتمويل في حوار واحد."
-                : "One purchase order brings hotel purchasing, supply and funding into the same conversation."}
-            </p>
-          </div>
-
-          <div className={styles.atelierGallery}>
-            <figure className={`${styles.atelierFigure} ${styles.atelierProperty}`}>
-              <div className={styles.atelierPhotoFrame}>
-                <Image
-                  src="/atelier-lobby.jpg"
-                  alt="Lounge seating and chandeliers inside a hotel"
-                  width={1920}
-                  height={1080}
-                  priority
-                  sizes="100vw"
-                  className={styles.atelierPhoto}
-                />
-              </div>
-            </figure>
-
-            <div className={styles.atelierNote}>
-              {isArabic ? (
-                <>
-                  <p>أمر شراء واحد يربط الفندق والمورد والممول.</p>
-                </>
-              ) : (
-                <>
-                  <p>One purchase order connects the hotel, the supplier and the funder.</p>
-                </>
-              )}
-            </div>
-
-          </div>
-
-
-        </div>
-      </section>
+      <HomeHeroPortfolio listedSuppliers={listedSuppliers} />
 
       <HomeAdvantages />
 

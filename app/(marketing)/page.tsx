@@ -1,5 +1,6 @@
 import supplierVisualsJson from "@/data/supplier-visuals.json";
 
+import { getListedSupplierPhotos } from "@/lib/registry/listed-supplier-photos";
 import { HomepageEditorial } from "@/components/marketing/homepage-editorial";
 import {
   getPublicCatalogueTotals,
@@ -171,6 +172,7 @@ export default function MarketingPage() {
       operatingAreas={buildOperatingAreas()}
       featuredProducts={getRealSupplierProductsByIds(HOMEPAGE_PREVIEW_PRODUCT_IDS)}
       supplierMarks={getVerifiedSupplierMarks(24)}
+      listedSuppliers={getListedSupplierPhotos()}
       catalogueTotals={{ ...getPublicCatalogueTotals(), registrySupplierCount: supplierVisuals.supplierCount }}
     />
   );
