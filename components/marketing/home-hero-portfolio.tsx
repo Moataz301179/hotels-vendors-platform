@@ -91,13 +91,23 @@ export function HomeHeroPortfolio({ listedSuppliers }: { listedSuppliers: Listed
             <div><span>{T("Wastage", "الهدر")} <Chip status={S.wastage} ar={ar} /></span><b>2.1% <small>{T("from counts", "من الجرد")}</small></b></div>
           </div>
 
+
+          <div className={styles.chartCard} aria-hidden="true">
+            <span>{T("Monthly spend by hotel", "الإنفاق الشهري حسب الفندق")}</span>
+            <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+              <line className={styles.g} x1="0" x2="300" y1="10" y2="10" /><line className={styles.g} x1="0" x2="300" y1="20" y2="20" /><line className={styles.g} x1="0" x2="300" y1="30" y2="30" />
+              <polyline className={`${styles.l} ${styles.l1}`} points="5,30 65,20 125,24 185,10 245,14 295,3" />
+              <polyline className={`${styles.l} ${styles.l2}`} points="5,34 65,31 125,20 185,25 245,17 295,15" />
+              <polyline className={`${styles.l} ${styles.l3}`} points="5,38 65,35 125,36 185,31 245,32 295,26" />
+            </svg>
+          </div>
           <div className={styles.panels}>
             <div className={styles.panel}>
               <h3>{T("Invoice scan", "مسح الفاتورة")} <Chip status={S.invoiceLink} ar={ar} /></h3>
               <ul className={styles.rows}>
-                <li><span>INV-8830 · PO-2411</span><b>{T("ETA ID pending", "المعرّف الضريبي معلق")}</b></li>
-                <li><span>INV-8821 · PO-2398</span><b data-ok="1">{T("Matched · ETA ID accepted", "مطابقة · المعرّف مقبول")}</b></li>
-                <li><span>INV-8826 · PO-2407</span><b>{T("Short received: 48 of 60", "استلام ناقص: 48 من 60")}</b></li>
+                <li><span>INV-8830 · PO-2411</span><b data-tone="warn">{T("ETA ID pending", "المعرّف الضريبي معلق")}</b></li>
+                <li><span>INV-8821 · PO-2398</span><b data-ok="1" data-tone="ok">{T("Matched · ETA ID accepted", "مطابقة · المعرّف مقبول")}</b></li>
+                <li><span>INV-8826 · PO-2407</span><b data-tone="bad">{T("Short received: 48 of 60", "استلام ناقص: 48 من 60")}</b></li>
               </ul>
               <div className={styles.scanZone}>
                 <span>{T("Scan a paper invoice", "مسح فاتورة ورقية")}</span>
@@ -130,7 +140,7 @@ export function HomeHeroPortfolio({ listedSuppliers }: { listedSuppliers: Listed
               </div>
             </div>
             <div className={styles.phoneSlot} ref={phone}>
-              <HovinReceivingDemo play={phoneOn} dark />
+              <HovinReceivingDemo play={phoneOn} dark set="final" />
               <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /> <span>{T("Demo data", "بيانات تجريبية")}</span></p>
             </div>
             <p className={styles.legend}>

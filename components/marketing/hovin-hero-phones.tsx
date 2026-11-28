@@ -23,12 +23,12 @@ function ExampleChip() {
   return <span className={styles.verified}>{t("hovin.example.chip")}</span>;
 }
 
-export function PhoneShell({ children, label, dark = false }: { children: React.ReactNode; label: string; dark?: boolean }) {
+export function PhoneShell({ children, label, dark = false, set }: { children: React.ReactNode; label: string; dark?: boolean; set?: string }) {
   return (
     <div className={styles.phone} aria-label={label}>
       <span className={styles.volumeButtons} aria-hidden="true" />
       <span className={styles.powerButton} aria-hidden="true" />
-      <div className={styles.screen} data-hovin-theme={dark ? "dark" : "light"}>
+      <div className={styles.screen} data-hovin-theme={dark ? "dark" : "light"} data-hovin-set={set}>
         <div className={styles.dynamicIsland} aria-hidden="true" />
         <div className={styles.statusBar}>
           <span>9:41</span>

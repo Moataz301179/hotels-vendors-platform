@@ -59,7 +59,7 @@ const ROWS = [
   [["Cleaning supplies", "مستلزمات تنظيف"], "ex"],
 ] as const;
 
-export function HovinReceivingDemo({ play, dark = false }: { play: boolean; dark?: boolean }) {
+export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean; dark?: boolean; set?: string }) {
   const { isArabic } = useLanguage();
   const i = isArabic ? 1 : 0;
   const t = (en: string, ar: string) => (isArabic ? ar : en);
@@ -68,7 +68,7 @@ export function HovinReceivingDemo({ play, dark = false }: { play: boolean; dark
   const ready = step >= 5 ? 3 : 0;
   const exc = step >= 5 ? 1 : 0;
   return (
-    <PhoneShell dark={dark} label={t("HOVIN hotel receiving, illustrative animation", "استلام الفندق في HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} set={set} label={t("HOVIN hotel receiving, illustrative animation", "استلام الفندق في HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body}>
         <Header title={t("Hotel receiving", "استلام الفندق")} />
         <div className={s.stats}>
