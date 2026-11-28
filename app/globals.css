@@ -8396,3 +8396,46 @@ html[dir="rtl"] .role-dashboard-metric small {
 /* mauve sweep: no blue, indigo or green */
 html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;--cobalt-700:#3A2F3C;--ice-100:#EDE7EE;--ice-300:#D9CFDB;--accent-wash:#EDE7EE;--accent-base:#262027;--accent-base-rgb:76,64,78;--accent-400:#8E7F91;--accent-500:#262027;--accent-600:#262027;--accent-700:#3A2F3C;--accent-muted:rgba(76,64,78,.16);--green:#262027;--green-600:#262027;--success:#6B5B6E;--success-rgb:107,91,110;--blue-title:#1a1a1a}
 :focus-visible{outline-color:#262027}
+
+/* Hotel catalog start */
+.hv-catalog-shell { width: 100%; }
+.hv-catalog-layout { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 20px; align-items: start; }
+.hv-catalog-sidebar { padding: 20px; position: sticky; top: 16px; }
+.hv-catalog-sidebar h2 { margin: 4px 0 14px; font-size: 1.2rem; }
+.hv-cat-group { border-top: 1px solid rgba(255,255,255,.08); }
+.hv-cat-btn, .hv-subcat-btn { width: 100%; text-align: left; background: transparent; color: inherit; border: 0; padding: 10px 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-radius: 10px; }
+.hv-cat-btn:hover, .hv-subcat-btn:hover { background: rgba(255,255,255,.05); }
+.hv-cat-btn.is-active, .hv-subcat-btn.is-active { background: rgba(66,133,244,.14); color: #fff; }
+.hv-subcats { padding: 0 0 8px 10px; display: grid; gap: 2px; }
+.hv-subcat-btn { font-size: .92rem; color: rgba(255,255,255,.78); padding: 8px 10px; }
+.hv-catalog-main { display: grid; gap: 18px; }
+.hv-catalog-search { padding: 24px; display: grid; gap: 16px; }
+.hv-catalog-search h1 { margin: 4px 0 8px; font-size: clamp(1.6rem, 3vw, 2.5rem); }
+.hv-search-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto auto; gap: 10px; align-items: center; }
+.hv-search-input { display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 0 12px; background: rgba(255,255,255,.03); }
+.hv-search-input input { width: 100%; background: transparent; border: 0; color: inherit; padding: 12px 0; outline: none; }
+.hv-search-filters { display: grid; grid-template-columns: repeat(2,minmax(0,220px)) 1fr; gap: 12px; align-items: end; }
+.hv-search-filters label { display: grid; gap: 6px; font-size: .9rem; }
+.hv-search-filters select { background: rgba(255,255,255,.04); color: inherit; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 10px 12px; }
+.hv-filter-note { font-size: .85rem; padding-bottom: 10px; }
+.hv-rfq-list { padding: 20px; display: grid; gap: 12px; }
+.hv-rfq-items { display: grid; gap: 10px; }
+.hv-rfq-item { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.08); }
+.hv-rfq-item small { display:block; color: rgba(255,255,255,.62); }
+.hv-catalog-grid { align-items: stretch; }
+.hv-catalog-card { padding: 0; overflow: hidden; display: grid; grid-template-rows: 220px 1fr; }
+.hv-catalog-card-image { background: #f3f5f7; display: grid; place-items: center; border-bottom: 1px solid rgba(255,255,255,.08); }
+.hv-catalog-card-image img { width: 100%; height: 100%; object-fit: contain; padding: 12px; display: block; }
+.hv-catalog-card-image-fallback { color: #5f6b73; font-size: .9rem; padding: 16px; text-align: center; }
+.hv-catalog-card-body { padding: 18px; display: grid; gap: 10px; align-content: start; }
+.hv-catalog-card-body h3 { margin: 0; font-size: 1.05rem; }
+.hv-catalog-card-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: auto; }
+.hv-catalog-skeleton { min-height: 320px; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.08), rgba(255,255,255,.04)); background-size: 200% 100%; animation: hv-shimmer 1.4s infinite; }
+@keyframes hv-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (max-width: 1100px) { .hv-catalog-layout { grid-template-columns: 1fr; } .hv-catalog-sidebar { position: static; } }
+@media (max-width: 720px) { .hv-search-row, .hv-search-filters, .hv-rfq-item { grid-template-columns: 1fr; } }
+
+.hv-hero-chips { display:flex; gap:8px; flex-wrap:wrap; }
+.hv-price { display:flex; gap:6px; align-items:baseline; margin: 2px 0 4px; }
+.hv-price strong { font-size: 1rem; }
+.hv-inline-note { font-size: .82rem; margin: 0; }

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@clerk/nextjs';
 import { requestJson } from '@/lib/v2-http';
 import { RoleAuditWidget } from '@/components/v2/role-audit-widget';
+import { HotelCatalogStart } from '@/components/v2/hotel-catalog-start';
 import { ActionQueue } from '@/components/v2/action-queue';
 import { Sparkline } from '@/components/v2/sparkline';
 import { HotelSelectionTray } from '@/components/v2/hotel-selection-tray';
@@ -101,21 +102,21 @@ export default function Dashboard(){
  if(error)return <div className="workspace-status" role="alert">{tx(error)} <button className="btn btn-ghost" onClick={()=>window.location.reload()}>{tx('Retry')}</button></div>;
  if(!data)return <p role="status" className="workspace-empty">{tx('Loading your role workspace…')}</p>;
  const role=workspaceRole(data.role)??'HOTEL',model=models[role],metrics=roleMetrics(role,data.metrics),scopedWorkspace=roleWorkspace(data.role,data.organizationRole),scopedActions=scopedWorkspace?.actions.map(action=>({title:action.title,detail:action.description,href:action.href,icon:iconForWorkspaceHref(action.href)})),primary=scopedActions?.[0]??model.primary,actions=scopedActions?.slice(1)??model.actions,journey=scopedActions?.map(action=>action.title)??model.journey;
- const workboard = role === 'HOTEL'
-  ? [{ href: '/marketplace?category=Restaurants%20%26%20bars', label: 'Restaurants & bars' }, { href: '/marketplace?category=Housekeeping%20%26%20laundry', label: 'Housekeeping' }, { href: '/marketplace?category=Guest%20rooms%20%26%20amenities', label: 'Guest rooms' }, { href: '/marketplace?category=Engineering%20%26%20maintenance', label: 'Engineering' }, { href: '/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor', label: 'Furniture' }, { href: '/marketplace?category=Hotel%20services', label: 'Services' }, { href: '/workspace/marketplace', label: 'Start a requirement' }]
-  : role === 'ADMIN'
+ const workboard = role === 'ADMIN'
     ? [{ href: '/admin?mode=register', label: 'Contracting register' }, { href: '/admin?mode=catalogue', label: 'Catalogue review' }, { href: '/marketplace', label: 'Public directory' }, { href: '/audit', label: 'Audit trail' }]
     : role === 'SUPPLIER'
       ? [{ href: '/suppliers', label: 'Catalogue readiness' }, { href: '/orders', label: 'Fulfilment' }, { href: '/eta-compliance', label: 'ETA records' }]
       : role === 'SHIPPING'
         ? [{ href: '/carrier', label: 'Delivery tasks' }, { href: '/carrier/handoff', label: 'Handoff records' }]
         : [{ href: '/funding', label: 'Funding records' }, { href: '/funding/evidence', label: 'Evidence' }];
+ if (role === 'HOTEL') {
+  return <div className="role-dashboard ops-console" data-role="hotel">
+    <HotelCatalogStart />
+  </div>;
+ }
  return <div className="role-dashboard ops-console" data-role={role.toLowerCase()}>
-  {!profile?.complete?<section className="workspace-status role-dashboard-profile"><div><strong>{tx('Complete your organization profile.')}</strong><p>{tx('Your role workspace activates after the required organization details are recorded.')}</p></div><Link href="/onboarding" className="btn btn-blue">{tx('Complete profile')}</Link></section>:null}
   <header className="role-dashboard-hero"><div><span className="eyebrow">{tx(`${roleDisplayName(data.role)} workspace`)}</span><h1>{tx(scopedWorkspace?.title ?? model.title)}</h1><p>{tx(scopedWorkspace?.description ?? model.detail)}</p></div><Link href={primary.href} className="role-dashboard-primary"><RoleGlyph name={primary.icon}/><span><small>{tx('Next action')}</small><strong>{tx(primary.title)}</strong><em>{tx(primary.detail)}</em></span><ArrowRight aria-hidden="true"/></Link></header>
   <nav className="ops-workboard" aria-label={tx('Role workboard')}>{workboard.map((item) => <Link key={item.href} href={item.href}>{tx(item.label)}</Link>)}</nav>
-  {role === 'HOTEL' ? <HotelSelectionTray /> : null}
-  {role === 'HOTEL' && data.hotel ? <HotelOpsBand ops={data.hotel} /> : null}
   <section className="role-dashboard-metrics" aria-label={t('dash.workspaceStatus',{role:tx(roleDisplayName(data.role))})}>{metrics.map(metric=><Link href={metric.href} className="card role-dashboard-metric" key={metric.label}><span>{tx(metric.label)}</span><strong>{metric.value}</strong><small>{tx(metric.detail)}</small>{metric.trend&&trends&&<Sparkline values={(trends[metric.trend]??[]).map(point=>point.count)} label={metric.label}/>}<ArrowRight aria-hidden="true"/></Link>)}</section>
   <ActionQueue />
  <section className="role-dashboard-main"><div className="role-dashboard-actions"><div className="workspace-section-heading"><div><span className="eyebrow">{tx('Role-owned action queue')}</span><h2>{tx(model.sectionTitle)}</h2></div></div><div className="role-dashboard-action-grid">{actions.map(action=>{const Icon=iconFor(action.icon);return <Link href={action.href} className="card role-dashboard-action" key={action.title}><Icon aria-hidden="true"/><h3>{tx(action.title)}</h3><p>{tx(action.detail)}</p><span>{tx('Open')} <ArrowRight aria-hidden="true"/></span></Link>})}</div></div><aside className="card role-dashboard-journey" aria-label={tx('How work moves')}><span className="eyebrow">{tx('Controlled sequence')}</span><ol>{journey.map((step,index)=><li key={step}><span>{String(index+1).padStart(2,'0')}</span><strong>{tx(step)}</strong></li>)}</ol><p><Building2 aria-hidden="true"/> {tx('Each stage preserves its own organization-scoped evidence.')}</p></aside></section>
