@@ -1,4 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { createContext, useContext } from "react";
+import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-artifacts.module.css";
 
 const P: Record<string, string> = {
@@ -28,23 +32,53 @@ const P: Record<string, string> = {
   seal: "M12 3l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9L3.2 14.8l1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2L12 3ZM8.5 12l2.5 2.5 4.5-5",
 };
 
+
+const AR: Record<string, string> = {
+  "Search brand, product, city or category": "ابحث بالعلامة أو المنتج أو المدينة أو الفئة",
+  "326 listed suppliers": "326 موردًا مدرجًا",
+  "Dry goods": "مواد جافة", "Beverages": "مشروبات", "Chilled": "مبردات", "Cleaning": "تنظيف", "Paper": "ورقيات",
+  "Amenities": "مستلزمات النزلاء", "Linen": "مفروشات", "Packaging": "تغليف", "Kitchens": "مطابخ", "Tableware": "أدوات مائدة",
+  "Furniture": "أثاث", "Uniforms": "زي موحد", "Outdoor": "خارجي", "In-room": "داخل الغرفة",
+  "Sent": "أُرسل", "Approve": "وافق", "Confirm": "تأكيد", "Deliver": "توريد", "Receive": "استلام", "Reject": "رفض",
+  "Received": "المستلم", "Accepted": "المقبول", "Rejected": "المرفوض",
+  "Waits for approval": "بانتظار الموافقة", "Manager taps Approve": "المدير يضغط وافق", "Approved": "تمت الموافقة",
+  "In transit": "في الطريق", "Record receipt": "تسجيل الاستلام", "Goods received note, PO-2409": "إذن استلام بضاعة، PO-2409",
+  "Receipt GRN-1041 saved": "تم حفظ الاستلام GRN-1041", "Order delivered": "تم تسليم الطلب",
+  "Received, 5000 accepted units": "تم الاستلام، 5000 وحدة مقبولة",
+  "Invoice": "فاتورة", "linked": "مرتبطة", "ETA pending": "المعرّف الضريبي معلق", "ETA ID: not assigned": "المعرّف الضريبي: غير مُعيَّن",
+  "ETA accepted": "مقبولة ضريبيًا", "ETA ID": "المعرّف الضريبي",
+  "Bed linen": "مفروشات السرير", "Bath towel": "منشفة حمام", "Shampoo 30 ml": "شامبو 30 مل", "Soap bar 25 g": "صابون 25 جم",
+  "Nile Linen Co.": "شركة النيل للكتان", "Cairo Amenities": "القاهرة للمستلزمات", "Linen and textiles, 30 listed": "الكتان والمنسوجات، 30 مدرجًا",
+  "linen": "كتان", "48,500 EGP": "48,500 جنيه", "15,200 EGP": "15,200 جنيه",
+};
+const ArCtx = createContext(false);
+function useT() {
+  const ar = useContext(ArCtx);
+  return (en: string) => (ar ? AR[en] ?? en : en);
+}
+
 export function Ic({ n, className }: { n: string; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className ?? styles.ic} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className={`${className ?? styles.ic} ${n === "send" || n === "truck" ? styles.flip : ""}`} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={P[n]} />
     </svg>
   );
 }
 
 function Art({ children }: { children: ReactNode }) {
+  const { isArabic } = useLanguage();
   return (
-    <div className={styles.visual} role="img">
-      <div className={styles.stage}>{children}</div>
-    </div>
+    <ArCtx.Provider value={isArabic}>
+      <div className={styles.visual} role="img" dir={isArabic ? "rtl" : "ltr"}>
+        <div className={styles.stage}>{children}</div>
+      </div>
+    </ArCtx.Provider>
   );
 }
 
 function Photo({ src, alt }: { src: string; alt: string }) {
+  const t = useT();
+  alt = t(alt);
   // eslint-disable-next-line @next/next/no-img-element
   return <img className={styles.photo} src={src} alt={alt} loading="lazy" draggable={false} />;
 }
@@ -57,16 +91,18 @@ const CATS: [string, string, number][] = [
 ];
 
 function Search({ text, hint }: { text?: string; hint?: boolean }) {
+  const t = useT();
   return (
     <div className={`${styles.search} ${hint ? styles.ring : ""}`}>
       <Ic n="search" />
-      <span className={text ? styles.typed : styles.dim}>{text ?? "Search brand, product, city or category"}</span>
-      <em className={styles.chip}>326 listed suppliers</em>
+      <span className={text ? styles.typed : styles.dim}>{text ? t(text) : t("Search brand, product, city or category")}</span>
+      <em className={styles.chip}>{t("326 listed suppliers")}</em>
     </div>
   );
 }
 
 function Grid({ on, dim }: { on?: string; dim?: boolean }) {
+  const t = useT();
   return (
     <div className={styles.cats}>
       {CATS.map(([ic, l, c]) => {
@@ -76,7 +112,7 @@ function Grid({ on, dim }: { on?: string; dim?: boolean }) {
           <div key={l} className={`${styles.cat} ${sel ? styles.sel : ""} ${off ? styles.off : ""}`}>
             <Ic n={ic} />
             <b>{c}</b>
-            <span>{l}</span>
+            <span>{t(l)}</span>
           </div>
         );
       })}
@@ -87,6 +123,7 @@ function Grid({ on, dim }: { on?: string; dim?: boolean }) {
 const STEPS: [string, string][] = [["send", "Sent"], ["check", "Approve"], ["doc", "Confirm"], ["truck", "Deliver"], ["box", "Receive"]];
 
 function Stepper({ at, done }: { at: number; done?: boolean }) {
+  const t = useT();
   return (
     <div className={styles.steps}>
       {STEPS.map(([ic, l], i) => {
@@ -95,7 +132,7 @@ function Stepper({ at, done }: { at: number; done?: boolean }) {
         return (
           <div key={l} className={`${styles.node} ${past ? styles.past : ""} ${now ? styles.now : ""}`}>
             <i><Ic n={past ? "check" : ic} /></i>
-            <span>{l}</span>
+            <span>{t(l)}</span>
           </div>
         );
       })}
@@ -104,16 +141,17 @@ function Stepper({ at, done }: { at: number; done?: boolean }) {
 }
 
 function OrderCard({ po, who, total, lines }: { po: string; who: string; total: string; lines: [string, string][] }) {
+  const t = useT();
   return (
     <div className={styles.order}>
       <div className={styles.orderHead}>
         <Ic n="doc" />
-        <div><b>{po}</b><span>{who}</span></div>
-        <strong>{total}</strong>
+        <div><b dir="ltr">{po}</b><span>{t(who)}</span></div>
+        <strong>{t(total)}</strong>
       </div>
       <div className={styles.thumbs}>
         {lines.map(([s, a]) => (
-          <div key={a} className={styles.thumb}><Photo src={s} alt={a} /><span>{a}</span></div>
+          <div key={a} className={styles.thumb}><Photo src={s} alt={a} /><span>{t(a)}</span></div>
         ))}
       </div>
     </div>
@@ -123,23 +161,30 @@ function OrderCard({ po, who, total, lines }: { po: string; who: string; total: 
 const A_LINES: [string, string][] = [["/catalog/bed-linen.jpg", "Bed linen"], ["/catalog/bath-towel.jpg", "Bath towel"]];
 const B_LINES: [string, string][] = [["/catalog/guest-amenities.jpg", "Shampoo 30 ml"], ["/catalog/guest-sewing-kit.jpg", "Soap bar 25 g"]];
 
+function T({ k }: { k: string }) {
+  const t = useT();
+  return <>{t(k)}</>;
+}
+
 function Btns({ hot }: { hot?: boolean }) {
+  const t = useT();
   return (
     <div className={styles.btns}>
-      <span className={`${styles.ok} ${hot ? styles.hot : ""}`}><Ic n="check" />Approve{hot && <Ic n="hand" className={styles.hand} />}</span>
-      <span className={styles.no}><Ic n="cross" />Reject</span>
+      <span className={`${styles.ok} ${hot ? styles.hot : ""}`}><Ic n="check" />{t("Approve")}{hot && <Ic n="hand" className={styles.hand} />}</span>
+      <span className={styles.no}><Ic n="cross" />{t("Reject")}</span>
     </div>
   );
 }
 
 function Qty({ photo, name, rec, acc }: { photo: string; name: string; rec: number; acc: number }) {
+  const t = useT();
   return (
     <div className={styles.qrow}>
       <Photo src={photo} alt={name} />
-      <b>{name}</b>
-      <span className={styles.q}>Received <em>{rec}</em></span>
-      <span className={`${styles.q} ${styles.good}`}><Ic n="check" />Accepted <em>{acc}</em></span>
-      <span className={`${styles.q} ${styles.muted}`}><Ic n="cross" />Rejected <em>{rec - acc}</em></span>
+      <b>{t(name)}</b>
+      <span className={styles.q}>{t("Received")} <em>{rec}</em></span>
+      <span className={`${styles.q} ${styles.good}`}><Ic n="check" />{t("Accepted")} <em>{acc}</em></span>
+      <span className={`${styles.q} ${styles.muted}`}><Ic n="cross" />{t("Rejected")} <em>{rec - acc}</em></span>
     </div>
   );
 }
@@ -153,7 +198,7 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
       <Grid on="Linen" dim />
       <div className={styles.strip}>
         <Photo src="/catalog/bed-linen.jpg" alt="Bed linen" /><Photo src="/catalog/bath-towel.jpg" alt="Bath towel" />
-        <span className={styles.chip}><Ic n="linen" />Linen and textiles, 30 listed</span>
+        <span className={styles.chip}><Ic n="linen" /><T k="Linen and textiles, 30 listed" /></span>
       </div>
     </Art>,
   ],
@@ -161,19 +206,19 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
     <Art key="a1">
       <div className={styles.split}>
         <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" lines={A_LINES} />
-        <div className={styles.side}><span className={styles.pill}><Ic n="clock" />Waits for approval</span><Stepper at={1} /><Btns /></div>
+        <div className={styles.side}><span className={styles.pill}><Ic n="clock" /><T k="Waits for approval" /></span><Stepper at={1} /><Btns /></div>
       </div>
     </Art>,
     <Art key="a2">
       <div className={styles.split}>
         <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" lines={A_LINES} />
-        <div className={styles.side}><span className={styles.pill}><Ic n="clock" />Manager taps Approve</span><Stepper at={1} /><Btns hot /></div>
+        <div className={styles.side}><span className={styles.pill}><Ic n="clock" /><T k="Manager taps Approve" /></span><Stepper at={1} /><Btns hot /></div>
       </div>
     </Art>,
     <Art key="a3">
       <div className={styles.split}>
         <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" lines={A_LINES} />
-        <div className={styles.side}><span className={`${styles.pill} ${styles.done}`}><Ic n="check" />Approved</span><Stepper at={2} /></div>
+        <div className={styles.side}><span className={`${styles.pill} ${styles.done}`}><Ic n="check" /><T k="Approved" /></span><Stepper at={2} /></div>
       </div>
     </Art>,
   ],
@@ -181,12 +226,12 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
     <Art key="b1">
       <div className={styles.split}>
         <OrderCard po="PO-2409" who="Cairo Amenities" total="15,200 EGP" lines={B_LINES} />
-        <div className={styles.side}><span className={styles.pill}><Ic n="truck" />In transit</span><Stepper at={3} /><span className={`${styles.ok} ${styles.hot}`}><Ic n="box" />Record receipt<Ic n="hand" className={styles.hand} /></span></div>
+        <div className={styles.side}><span className={styles.pill}><Ic n="truck" /><T k="In transit" /></span><Stepper at={3} /><span className={`${styles.ok} ${styles.hot}`}><Ic n="box" /><T k="Record receipt" /><Ic n="hand" className={styles.hand} /></span></div>
       </div>
     </Art>,
     <Art key="b2">
       <div className={styles.rows}>
-        <div className={styles.rowsHead}><Ic n="doc" />Goods received note, PO-2409</div>
+        <div className={styles.rowsHead}><Ic n="doc" /><T k="Goods received note, PO-2409" /></div>
         <Qty photo="/catalog/guest-amenities.jpg" name="Shampoo 30 ml" rec={2000} acc={2000} />
         <Qty photo="/catalog/guest-sewing-kit.jpg" name="Soap bar 25 g" rec={3000} acc={3000} />
       </div>
@@ -194,33 +239,33 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
     <Art key="b3">
       <div className={styles.big}>
         <i><Ic n="check" /></i>
-        <b>Receipt GRN-1041 saved</b>
-        <span className={styles.chip}><Ic n="truck" />Order delivered</span>
+        <b><T k="Receipt GRN-1041 saved" /></b>
+        <span className={styles.chip}><Ic n="truck" /><T k="Order delivered" /></span>
       </div>
     </Art>,
     <Art key="b4">
       <div className={styles.split}>
         <OrderCard po="PO-2409" who="Cairo Amenities" total="15,200 EGP" lines={B_LINES} />
-        <div className={styles.side}><span className={`${styles.pill} ${styles.done}`}><Ic n="box" />Received, 5000 accepted units</span><Stepper at={5} done /></div>
+        <div className={styles.side}><span className={`${styles.pill} ${styles.done}`}><Ic n="box" /><T k="Received, 5000 accepted units" /></span><Stepper at={5} done /></div>
       </div>
     </Art>,
   ],
   invoice: [
     <Art key="c1">
       <div className={styles.diagram}>
-        <div className={styles.docBox}><Ic n="doc" /><b>INV-8830</b><span>Invoice</span></div>
-        <div className={styles.joint}><Ic n="link" /><span>linked</span></div>
-        <div className={styles.docBox}><Ic n="doc" /><b>PO-2411</b><span>48,500 EGP</span></div>
+        <div className={styles.docBox}><Ic n="doc" /><b dir="ltr">INV-8830</b><span><T k="Invoice" /></span></div>
+        <div className={styles.joint}><Ic n="link" /><span><T k="linked" /></span></div>
+        <div className={styles.docBox}><Ic n="doc" /><b dir="ltr">PO-2411</b><span><T k="48,500 EGP" /></span></div>
       </div>
-      <div className={styles.eta}><span className={styles.pill}><Ic n="clock" />ETA pending</span><em className={styles.chip}>ETA ID: not assigned</em></div>
+      <div className={styles.eta}><span className={styles.pill}><Ic n="clock" /><T k="ETA pending" /></span><em className={styles.chip}><T k="ETA ID: not assigned" /></em></div>
     </Art>,
     <Art key="c2">
       <div className={styles.diagram}>
-        <div className={styles.docBox}><Ic n="doc" /><b>INV-8830</b><span>Invoice</span></div>
-        <div className={styles.joint}><Ic n="link" /><span>linked</span></div>
-        <div className={styles.docBox}><Ic n="doc" /><b>PO-2411</b><span>48,500 EGP</span></div>
+        <div className={styles.docBox}><Ic n="doc" /><b dir="ltr">INV-8830</b><span><T k="Invoice" /></span></div>
+        <div className={styles.joint}><Ic n="link" /><span><T k="linked" /></span></div>
+        <div className={styles.docBox}><Ic n="doc" /><b dir="ltr">PO-2411</b><span><T k="48,500 EGP" /></span></div>
       </div>
-      <div className={styles.eta}><span className={`${styles.pill} ${styles.done}`}><Ic n="seal" />ETA accepted</span><em className={styles.chip}>ETA ID 4MBQ…C0P</em></div>
+      <div className={styles.eta}><span className={`${styles.pill} ${styles.done}`}><Ic n="seal" /><T k="ETA accepted" /></span><em className={styles.chip}><T k="ETA ID" /> <bdi>4MBQ…C0P</bdi></em></div>
     </Art>,
   ],
 };

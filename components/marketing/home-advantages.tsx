@@ -459,7 +459,7 @@ const SLIDES: Slide[] = [
     points: [["Listed suppliers by category", "موردون مدرجون حسب الفئة"], ["Search in one place", "ابحث في مكان واحد"], ["Request quotes from the list", "اطلب عروضًا من القائمة"]],
     cta: { label: ["For hotels", "للفنادق"], href: "/hotels" },
     rail: [["Search", "ابحث"], ["Pick", "اختر"], ["Request", "اطلب"]],
-    demo: () => <StackedFeatureCarousel label="Supplier registry walkthrough" slides={[{ src: "f_reg1", visual: VISUALS.registry[0], alt: "Supplier registry", caption: ["Supplier registry: 326 listed suppliers", "سجل الموردين: 326 موردًا مدرجًا"] }, { src: "f_reg2", visual: VISUALS.registry[1], alt: "Supplier registry", caption: ["Type in search: linen", "اكتب في البحث: linen"] }, { src: "f_reg3", visual: VISUALS.registry[2], alt: "Supplier registry", caption: ["Pick a category: Linen & textiles", "اختر فئة: Linen & textiles"] }]} />, caption: ["Live. The public registry page.", "فعال. صفحة السجل العامة."],
+    demo: () => <StackedFeatureCarousel label="Supplier registry walkthrough" slides={[{ src: "f_reg1", visual: VISUALS.registry[0], alt: "Supplier registry", caption: ["Supplier registry: 326 listed suppliers", "سجل الموردين: 326 موردًا مدرجًا"] }, { src: "f_reg2", visual: VISUALS.registry[1], alt: "Supplier registry", caption: ["Type in search: linen", "اكتب في البحث: كتان"] }, { src: "f_reg3", visual: VISUALS.registry[2], alt: "Supplier registry", caption: ["Pick a category: Linen & textiles", "اختر فئة: الكتان والمنسوجات"] }]} />, caption: ["Live. The public registry page.", "فعال. صفحة السجل العامة."],
   },
   {
     id: "approval", audience: HOTELS, status: "Live",
@@ -468,7 +468,7 @@ const SLIDES: Slide[] = [
     points: [["Approval limit per role", "حد الموافقة لكل دور"], ["Approval trail on the order", "مسار الموافقة على الطلب"], ["Web workspace only", "مساحة العمل على الويب فقط"]],
     cta: { label: ["For hotels", "للفنادق"], href: "/hotels" },
     rail: [["Request", "اطلب"], ["Approve", "وافق"], ["Order", "أمر"]],
-    demo: () => <StackedFeatureCarousel label="Approvals walkthrough" slides={[{ src: "f_app1", visual: VISUALS.approval[0], alt: "Approvals tab", caption: ["PO-2411 waits for approval: 48,500 EGP", "PO-2411 بانتظار الموافقة: 48,500 EGP"] }, { src: "f_app2", visual: VISUALS.approval[1], alt: "Approvals tab", caption: ["Manager taps Approve", "المدير يضغط وافق"] }, { src: "f_app3", visual: VISUALS.approval[2], alt: "Approvals tab", caption: ["Approval is recorded, order moves to the next step", "تُسجَّل الموافقة وينتقل الطلب للخطوة التالية"] }]} />, caption: ["Live. Web only. Demo data.", "فعال. على الويب فقط. بيانات تجريبية."],
+    demo: () => <StackedFeatureCarousel label="Approvals walkthrough" slides={[{ src: "f_app1", visual: VISUALS.approval[0], alt: "Approvals tab", caption: ["PO-2411 waits for approval: 48,500 EGP", "PO-2411 بانتظار الموافقة: 48,500 جنيه"] }, { src: "f_app2", visual: VISUALS.approval[1], alt: "Approvals tab", caption: ["Manager taps Approve", "المدير يضغط وافق"] }, { src: "f_app3", visual: VISUALS.approval[2], alt: "Approvals tab", caption: ["Approval is recorded, order moves to the next step", "تُسجَّل الموافقة وينتقل الطلب للخطوة التالية"] }]} />, caption: ["Live. Web only. Demo data.", "فعال. على الويب فقط. بيانات تجريبية."],
   },
   {
     id: "sheets", audience: HOTELS, status: "Live",
@@ -486,7 +486,7 @@ const SLIDES: Slide[] = [
     points: [["Invoice next to its order", "الفاتورة بجانب طلبها"], ["ETA invoice ID and status", "معرّف الفاتورة الإلكترونية وحالتها"], ["Wider handling in progress", "المعالجة الأوسع قيد الإنجاز"]],
     cta: { label: ["For hotels", "للفنادق"], href: "/hotels" },
     rail: [["Order", "الطلب"], ["Invoice", "الفاتورة"], ["ETA ID", "معرّف الضرائب"]],
-    demo: () => <StackedFeatureCarousel label="Invoices walkthrough" slides={[{ src: "f_inv1", visual: VISUALS.invoice[0], alt: "Invoice records", caption: ["INV-8830 is linked to PO-2411, ETA pending", "INV-8830 مرتبطة بـ PO-2411، الضريبية معلقة"] }, { src: "f_inv2", visual: VISUALS.invoice[1], alt: "Invoice records", caption: ["ETA ID arrives and status turns Accepted", "يصل المعرّف الضريبي وتصبح الحالة مقبولة"] }]} />, caption: ["Partial. Demo data.", "جزئي. بيانات تجريبية."],
+    demo: () => <StackedFeatureCarousel label="Invoices walkthrough" slides={[{ src: "f_inv1", visual: VISUALS.invoice[0], alt: "Invoice records", caption: ["INV-8830 is linked to PO-2411, ETA pending", "INV-8830 مرتبطة بـ PO-2411، المعرّف الضريبي معلق"] }, { src: "f_inv2", visual: VISUALS.invoice[1], alt: "Invoice records", caption: ["ETA ID arrives and status turns Accepted", "يصل المعرّف الضريبي وتصبح الحالة مقبولة"] }]} />, caption: ["Partial. Demo data.", "جزئي. بيانات تجريبية."],
   },
 ];
 
@@ -516,7 +516,7 @@ function Card({ slide, index, ar }: { slide: Slide; index: number; ar: boolean }
     return () => io.disconnect();
   }, []);
   return (
-    <article ref={ref} data-card="1" className={styles.card} data-pal={index % 4} data-slide={String((index % 2) + 2)} data-in={seen ? "1" : "0"} style={{ ["--n" as string]: index }}>
+    <article ref={ref} data-card="1" className={styles.card} data-pal={index % 4} data-slide={String((index % 4) + 1)} data-in={seen ? "1" : "0"} style={{ ["--n" as string]: index }}>
       <div className={styles.left}>
         <div className={styles.pills}>
           <span className={styles.audience}>{t(slide.audience, ar)}</span>
