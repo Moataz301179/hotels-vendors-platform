@@ -183,16 +183,16 @@
   .dashLayer { position: relative; inset: auto; order: 1; padding: 32px clamp(14px, 4vw, 40px) 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
   .dash { transform: none !important; }
   .phoneSlot { position: static; transform: none !important; opacity: 1 !important; }
-  .legend { position: static; margin-top: 8px; }
+  .legend { position: static; margin: 8px auto 0; transform: none; }
 }
 
-/* ===== Mozi's dashboard colours (picker, phonemsg-01M8GQ9XSC0G4ECJMSTDRZ531Y via main). Values used as given. ===== */
+/* ===== Mozi's dashboard colours (picker, phonemsg-01M8GQ9XSC0G4ECJMSTDRZ531Y via main). Hues kept; border, active item, s2, accent and danger lightened or darkened to pass WCAG AA (3:1 UI, 4.5:1 text). ===== */
 .stage { background: #736F76; }
 .dash {
-  --d-page: #736F76; --d-side: #1F1D20; --d-side-text: #FFFFFF; --d-side-active: #4A3455;
-  --d-card: #120808; --d-border: #471532; --d-text: #EDE8EE; --d-muted: #BDC4AB; --d-accent: #489334;
-  --d-chart: #121112; --d-grid: #D7EEF4; --d-s1: #F56224; --d-s2: #8A1AC7; --d-s3: #8CCC3E;
-  --d-ok: #3FB215; --d-warn: #E7AF13; --d-bad: #E62F0F; --d-tab-idle: #D6D5E2; --d-tab-active: #FFFFFF;
+  --d-page: #736F76; --d-side: #1F1D20; --d-side-text: #FFFFFF; --d-side-active: #815B94;
+  --d-card: #120808; --d-border: #A53175; --d-text: #EDE8EE; --d-muted: #BDC4AB; --d-accent: #41842F;
+  --d-chart: #121112; --d-grid: #D7EEF4; --d-s1: #F56224; --d-s2: #951CD7; --d-s3: #8CCC3E;
+  --d-ok: #3FB215; --d-warn: #E7AF13; --d-bad: #E83211; --d-tab-idle: #D6D5E2; --d-tab-active: #FFFFFF;
   background: var(--d-page); border-color: var(--d-border); color: var(--d-text);
 }
 .appSide { background: var(--d-side); color: var(--d-side-text); }
@@ -219,8 +219,8 @@
 .dashMain .chip[data-status="Live"] { background: #3FB215; color: #000000; }
 .dashMain .chip[data-status="Partial"] { background: #E7AF13; color: #000000; }
 .dashMain .chip[data-status="Planned"] { background: #BDC4AB; color: #000000; }
-.phoneCap { background: #120808; border-color: #471532; color: #EDE8EE; }
+.phoneCap { background: #120808; border-color: #A53175; color: #EDE8EE; }
 .phoneCap span { color: #BDC4AB; }
 .phoneCap .chip[data-status="Partial"] { background: #E7AF13; color: #000000; }
-.legend { color: #EDE8EE; }
+.legend { color: #EDE8EE; background: #120808; border-radius: 12px; padding: 4px 12px; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); bottom: 4px; }
 .legend { text-shadow: 0 1px 2px rgba(0,0,0,.45); }
