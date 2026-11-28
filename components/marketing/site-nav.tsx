@@ -14,6 +14,7 @@ const solutionLinks = [
   { href: "/solutions/hotels", label: "nav.forHotels" },
   { href: "/solutions/suppliers", label: "nav.forSuppliers" },
   { href: "/solutions/funders", label: "nav.funders" },
+  { href: "/carriers", label: "nav.logisticsCarriers" },
 ] as const;
 
 const moreLinks = [
@@ -21,26 +22,28 @@ const moreLinks = [
   { href: "/contact", label: "nav.contact" },
 ] as const;
 
-const unavailableMoreLinks = [
-  { label: "nav.marketInsights", reason: "nav.marketInsightsUnavailable" },
-] as const;
-
 const drawerSections = [
   {
     label: "nav.platform",
     links: [
-      { href: "/catalog", label: "nav.catalogue" },
       { href: "/platform", label: "nav.howItWorks" },
-      { href: "/hovin", label: "nav.hovin" },
       { href: "/eta-connect", label: "nav.eInvoicing" },
     ],
   },
   {
-    label: "nav.networkRoles",
+    label: "nav.solutions",
+    links: solutionLinks,
+  },
+  {
+    label: "nav.catalogue",
     links: [
-      ...solutionLinks,
-      { href: "/carriers", label: "nav.logisticsCarriers" },
+      { href: "/catalog", label: "nav.catalogue" },
+      { href: "/suppliers/registry", label: "nav.suppliers" },
     ],
+  },
+  {
+    label: "nav.hovin",
+    links: [{ href: "/hovin", label: "nav.hovin" }],
   },
   {
     label: "nav.company",
@@ -128,6 +131,7 @@ export function SiteNav() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const platformRef = useRef<HTMLDetailsElement>(null);
   const solutionsRef = useRef<HTMLDetailsElement>(null);
   const moreRef = useRef<HTMLDetailsElement>(null);
   const { isLoaded, isSignedIn } = useAuth();
@@ -135,6 +139,7 @@ export function SiteNav() {
   const pathname = usePathname();
   const signedIn = isLoaded && isSignedIn;
   useEffect(() => {
+    if (platformRef.current) platformRef.current.open = false;
     if (solutionsRef.current) solutionsRef.current.open = false;
     if (moreRef.current) moreRef.current.open = false;
   }, [pathname]);
@@ -206,7 +211,7 @@ export function SiteNav() {
   useEffect(() => {
     function closeOpenDropdownOnEscape(event: globalThis.KeyboardEvent) {
       if (event.key !== "Escape") return;
-      for (const dropdown of [solutionsRef.current, moreRef.current]) {
+      for (const dropdown of [platformRef.current, solutionsRef.current, moreRef.current]) {
         if (!dropdown?.open) continue;
         dropdown.open = false;
         dropdown.querySelector("summary")?.focus();
@@ -225,7 +230,13 @@ export function SiteNav() {
         </Link>
 
         <div className={styles.desktop}>
-          <Link href="/catalog">{t("nav.catalogue")}</Link>
+          <details ref={platformRef} className={styles.dropdown}>
+            <summary>{t("nav.platform")} <span aria-hidden="true">▾</span></summary>
+            <div className={styles.dropdownPanel}>
+              <Link href="/platform">{t("nav.howItWorks")}</Link>
+              <Link href="/eta-connect">{t("nav.eInvoicing")}</Link>
+            </div>
+          </details>
           <details ref={solutionsRef} className={styles.dropdown}>
             <summary>{t("nav.solutions")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
@@ -234,26 +245,16 @@ export function SiteNav() {
               ))}
             </div>
           </details>
-          <Link href="/platform">{t("nav.howItWorks")}</Link>
+          <Link href="/catalog">{t("nav.catalogue")}</Link>
           <Link href="/hovin">{t("nav.hovin")}</Link>
           <details ref={moreRef} className={styles.dropdown}>
-            <summary>{t("nav.more")} <span aria-hidden="true">▾</span></summary>
+            <summary>{t("nav.company")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
-              {unavailableMoreLinks.map((item) => (
-                <span
-                  key={item.label}
-                  className={styles.unavailableMoreItem}
-                  role="note"
-                  aria-label={`${t(item.label)}: ${t(item.reason)}`}
-                  title={t(item.reason)}
-                  data-nav-item="market-insights-unavailable"
-                >
-                  {t(item.label)} <small>{t("nav.unavailable")}</small>
-                </span>
-              ))}
               {moreLinks.map((link) => (
                 <Link key={link.href} href={link.href}>{t(link.label)}</Link>
               ))}
+              <Link href="/investors">{t("nav.investors")}</Link>
+              <Link href="/support">{t("nav.support")}</Link>
             </div>
           </details>
         </div>
@@ -366,20 +367,6 @@ export function SiteNav() {
                 <section className={styles.drawerSection} key={section.label}>
                   <h2>{t(section.label)}</h2>
                   <div className={styles.drawerLinks}>
-                    {section.label === "nav.company"
-                      ? unavailableMoreLinks.map((item) => (
-                          <span
-                            key={item.label}
-                            className={styles.unavailableMoreItem}
-                            role="note"
-                            aria-label={`${t(item.label)}: ${t(item.reason)}`}
-                            title={t(item.reason)}
-                            data-nav-item="market-insights-unavailable"
-                          >
-                            {t(item.label)} <small>{t("nav.unavailable")}</small>
-                          </span>
-                        ))
-                      : null}
                     {section.links.map((link) => (
                       <Link key={link.href} href={link.href} onClick={closeMenu}>
                         {t(link.label)}

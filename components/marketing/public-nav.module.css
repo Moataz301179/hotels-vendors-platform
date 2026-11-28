@@ -1,14 +1,14 @@
-:global(html:has([data-public-chrome])) {
+:global(html):has(.nav) {
   background: #E9E8EC !important;
   color-scheme: light !important;
 }
 
-:global(html[data-theme="dark"]:has([data-public-chrome])) {
+:global(html[data-theme="dark"]):has(.nav) {
   background: #202027 !important;
   color-scheme: dark !important;
 }
 
-:global(body:has([data-public-chrome])) {
+:global(body):has(.nav) {
   --hv-header: #E9E8EC;
   --hv-canvas: #E9E8EC;
   --hv-surface: #FFFFFF;
@@ -60,7 +60,7 @@
   color: #262027;
 }
 
-:global(html[data-theme="dark"] body:has([data-public-chrome])) {
+:global(html[data-theme="dark"] body):has(.nav) {
   --hv-header: #202027;
   --hv-canvas: #202027;
   --hv-surface: #262027;
@@ -114,7 +114,7 @@
 }
 
 /* HOVIN keeps its approved light identity and phone previews in both themes. */
-:global(html[data-theme="dark"] body:has(.mobile-release-page) .mobile-release-page) {
+:global(html[data-theme="dark"] body):has(.nav) :global(.mobile-release-page) {
   --hv-header: #E9E8EC;
   --hv-canvas: #E9E8EC;
   --hv-surface: #FFFFFF;
@@ -164,7 +164,7 @@
   color: #262027;
 }
 
-:global(html:has([data-public-chrome]) .hv-public-chat) {
+:global(html):has(.nav) :global(.hv-public-chat) {
   --hv-surface: #202027;
   --hv-canvas: #262027;
   --hv-text-primary: #F2F2F2;
@@ -205,7 +205,7 @@
   --color-accent-base: var(--hv-button-bg);
 }
 
-:global(html[data-theme="dark"]:has([data-public-chrome]) .hv-public-chat) {
+:global(html[data-theme="dark"]):has(.nav) :global(.hv-public-chat) {
   --hv-surface: #FFFFFF;
   --hv-canvas: #E9E8EC;
   --hv-text-primary: #262027;
@@ -247,7 +247,7 @@
 }
 
 /* HOVIN's page stays light, so its chat stays dark even under a dark preference. */
-:global(html[data-theme="dark"] body:has(.mobile-release-page) .hv-public-chat) {
+:global(html[data-theme="dark"] body):has(.nav) :global(.mobile-release-page) :global(.hv-public-chat) {
   --hv-surface: #202027;
   --hv-canvas: #262027;
   --hv-text-primary: #F2F2F2;
@@ -288,7 +288,7 @@
   --color-accent-base: var(--hv-button-bg);
 }
 
-:global(html:has([data-public-chrome]) .hv-public-chat :is(button, a, input):focus-visible) {
+:global(html):has(.nav) :global(.hv-public-chat :is(button, a, input):focus-visible) {
   outline: 2px solid var(--hv-accent-focus);
   outline-offset: 2px;
 }
@@ -869,6 +869,10 @@
 
   .actions {
     gap: 8px;
+  }
+
+  .actions > .language {
+    display: none;
   }
 
   .utilityButton {

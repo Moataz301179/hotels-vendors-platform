@@ -28,8 +28,11 @@ import {
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
 import { HomeCategoryStrip } from "./home-scroll-story";
-import { HomeHeroPortfolio, type ListedSupplierPhoto } from "./home-hero-portfolio";
-import { HomeHovinSection } from "./home-hovin";
+import {
+  HomeHeroPortfolio,
+  HomeSupplierStrip,
+  type ListedSupplierPhoto,
+} from "./home-hero-portfolio";
 import { HomeAdvantages } from "./home-advantages";
 
 type FeaturedProduct = {
@@ -358,13 +361,13 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <HomeHeroPortfolio listedSuppliers={listedSuppliers} />
+      <HomeHeroPortfolio />
 
       <HomeAdvantages />
 
-      <HomeCategoryStrip areas={operatingAreas} />
+      <HomeSupplierStrip listedSuppliers={listedSuppliers} />
 
-      <HomeHovinSection />
+      <HomeCategoryStrip areas={operatingAreas} />
 
       <section className={styles.planningSection} aria-labelledby="fee-funding-title">
         <div className={styles.sectionShell}>

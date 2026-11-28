@@ -4,8 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-advantages.module.css";
-import { StackedFeatureCarousel } from "./stacked-feature-carousel";
-import { VISUALS } from "./home-artifacts";
 
 type Copy = [string, string];
 type Status = "Live" | "Planned" | "Partial" | "Testing";
@@ -142,6 +140,63 @@ function RecordDemo({ ar }: { ar: boolean }) {
         {steps.map((s, k) => (
           <div key={s} className={styles.uiRow} data-on="1" style={d(1 + k)}><span>{s}</span><em>✓</em></div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function MultiPropertyDemo({ ar }: { ar: boolean }) {
+  const properties: [string, string][] = ar
+    ? [["القاهرة", "مناشف · 240"], ["الغردقة", "مناشف · 180"], ["شرم الشيخ", "مناشف · 220"]]
+    : [["Cairo", "Towels · 240"], ["Hurghada", "Towels · 180"], ["Sharm El Sheikh", "Towels · 220"]];
+  return (
+    <div className={styles.stack}>
+      <div className={styles.ui} style={d(0)}>
+        <div className={styles.uiHead}><b>{ar ? "طلب المجموعة" : "Group order"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        {properties.map(([property, quantity], index) => (
+          <div key={property} className={styles.uiRow} data-on="1" style={d(index + 1)}><span>{property}</span><em>{quantity}</em></div>
+        ))}
+      </div>
+      <div className={`${styles.ui} ${styles.uiNote}`} style={d(5)}>
+        <span className={styles.dot} />{ar ? "ثلاثة عقارات، نافذة شراء واحدة" : "Three properties, one buying window"}
+      </div>
+    </div>
+  );
+}
+
+function SolverBudgetDemo({ ar }: { ar: boolean }) {
+  const rows: [string, string, boolean][] = ar
+    ? [["الميزانية", "420 ألف جنيه", true], ["الاقتراح", "398 ألف جنيه", true], ["هامش المخاطر", "22 ألف جنيه", false]]
+    : [["Budget", "EGP 420k", true], ["Suggested plan", "EGP 398k", true], ["Risk buffer", "EGP 22k", false]];
+  return (
+    <div className={styles.stack}>
+      <div className={styles.ui} style={d(0)}>
+        <div className={styles.uiHead}><b>{ar ? "مراجعة Solver" : "Solver review"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        {rows.map(([label, value, on], index) => (
+          <div key={label} className={styles.uiRow} data-on={on ? "1" : "0"} style={d(index + 1)}><span>{label}</span><em>{value}</em></div>
+        ))}
+      </div>
+      <div className={`${styles.ui} ${styles.uiNote}`} style={d(5)}>
+        <span className={styles.dot} />{ar ? "توصية فقط. يعتمدها صاحب الصلاحية." : "Recommendation only. An authorized person decides."}
+      </div>
+    </div>
+  );
+}
+
+function InventoryDemo({ ar }: { ar: boolean }) {
+  const rows: [string, string, boolean][] = ar
+    ? [["زيت زيتون", "ناقص 3 لتر", false], ["مناشف حمام", "ضمن المستوى", true], ["شامبو 30 مل", "إعادة طلب خلال 4 أيام", true]]
+    : [["Olive oil", "3 L variance", false], ["Bath towels", "Within par", true], ["Shampoo 30 ml", "Reorder in 4 days", true]];
+  return (
+    <div className={styles.stack}>
+      <div className={styles.ui} style={d(0)}>
+        <div className={styles.uiHead}><b>{ar ? "العد مقابل المستوى" : "Count against par"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        {rows.map(([label, value, on], index) => (
+          <div key={label} className={styles.uiRow} data-on={on ? "1" : "0"} style={d(index + 1)}><span>{label}</span><em>{value}</em></div>
+        ))}
+      </div>
+      <div className={`${styles.ui} ${styles.uiNote}`} style={d(5)}>
+        <span className={styles.dot} />{ar ? "الفريق يراجع الفروق قبل أي تعديل" : "The team reviews variances before any adjustment"}
       </div>
     </div>
   );
@@ -472,49 +527,76 @@ function Film({ frames, alt }: { frames: Fr[]; alt: string }) {
 
 const SLIDES: Slide[] = [
   {
-    id: "registry", audience: HOTELS, status: "Live",
-    title: ["One registry, every supplier by category", "سجل واحد، كل مورد حسب الفئة"],
-    line: ["326 listed suppliers in 14 categories, searchable in one place.", "326 موردًا مدرجًا في 14 فئة، والبحث في مكان واحد."],
-    points: [["Listed suppliers by category", "موردون مدرجون حسب الفئة"], ["Search in one place", "ابحث في مكان واحد"], ["Request quotes from the list", "اطلب عروضًا من القائمة"]],
-    cta: { label: ["For hotels", "للفنادق"], href: "/hotels" },
-    rail: [["Search", "ابحث"], ["Pick", "اختر"], ["Request", "اطلب"]],
-    demo: () => <StackedFeatureCarousel label="Supplier registry walkthrough" slides={[{ src: "f_reg1", visual: VISUALS.registry[0], alt: "Supplier registry", caption: ["Supplier registry: 326 listed suppliers", "سجل الموردين: 326 موردًا مدرجًا"] }, { src: "f_reg2", visual: VISUALS.registry[1], alt: "Supplier registry", caption: ["Type in search: linen", "اكتب في البحث: كتان"] }, { src: "f_reg3", visual: VISUALS.registry[2], alt: "Supplier registry", caption: ["Pick a category: Linen & textiles", "اختر فئة: الكتان والمنسوجات"] }]} />, caption: ["Live. The public registry page.", "فعال. صفحة السجل العامة."],
+    id: "autopilot", audience: HOTELS, status: "Partial",
+    title: ["Put repeat procurement on a controlled autopilot", "ضع المشتريات المتكررة على مسار تلقائي منضبط"],
+    line: ["Suggested quantities become a draft request; an authorized manager still approves every order.", "تتحول الكميات المقترحة إلى طلب مسودة؛ ويظل المدير المخول معتمد كل طلب."],
+    points: [["Draft repeat orders from recorded history", "صياغة الطلبات المتكررة من السجل"], ["Approval limits remain in force", "تظل حدود الاعتماد سارية"], ["No automatic award or purchase", "لا ترسية أو شراء تلقائي"]],
+    cta: { label: ["See the platform", "شاهد المنصة"], href: "/platform" },
+    rail: [["Suggest", "اقترح"], ["Review", "راجع"], ["Approve", "اعتمد"]],
+    demo: (ar) => <ApprovalDemo ar={ar} />, caption: ["Illustrative scenario. Partial capability. Demo data.", "سيناريو توضيحي. قدرة جزئية. بيانات تجريبية."],
   },
   {
-    id: "approval", audience: HOTELS, status: "Live",
-    title: ["Nothing is ordered until a manager approves", "لا يُطلب شيء قبل موافقة المدير"],
-    line: ["Pending orders wait for Approve or Reject. Web workspace only.", "الطلبات المعلقة تنتظر الموافقة أو الرفض. على الويب فقط."],
-    points: [["Approval limit per role", "حد الموافقة لكل دور"], ["Approval trail on the order", "مسار الموافقة على الطلب"], ["Web workspace only", "مساحة العمل على الويب فقط"]],
-    cta: { label: ["For hotels", "للفنادق"], href: "/hotels" },
-    rail: [["Request", "اطلب"], ["Approve", "وافق"], ["Order", "أمر"]],
-    demo: () => <StackedFeatureCarousel label="Approvals walkthrough" slides={[{ src: "f_app1", visual: VISUALS.approval[0], alt: "Approvals tab", caption: ["PO-2411 waits for approval: 48,500 EGP", "PO-2411 بانتظار الموافقة: 48,500 جنيه"] }, { src: "f_app2", visual: VISUALS.approval[1], alt: "Approvals tab", caption: ["Manager taps Approve", "المدير يضغط وافق"] }, { src: "f_app3", visual: VISUALS.approval[2], alt: "Approvals tab", caption: ["Approval is recorded, order moves to the next step", "تُسجَّل الموافقة وينتقل الطلب للخطوة التالية"] }]} />, caption: ["Live. Web only. Demo data.", "فعال. على الويب فقط. بيانات تجريبية."],
+    id: "multi-property", audience: HOTELS, status: "Testing",
+    title: ["Order for every property without losing local control", "اطلب لكل عقار دون فقدان التحكم المحلي"],
+    line: ["Consolidate a buying window across Cairo, Hurghada and Sharm while each property keeps its quantities and approvals.", "وحّد نافذة الشراء عبر القاهرة والغردقة وشرم مع احتفاظ كل عقار بكمياته واعتماداته."],
+    points: [["One group view", "عرض واحد للمجموعة"], ["Property-level quantities", "كميات على مستوى العقار"], ["Local approval ownership", "ملكية اعتماد محلية"]],
+    cta: { label: ["For hotel groups", "لمجموعات الفنادق"], href: "/solutions/hotels" },
+    rail: [["Combine", "اجمع"], ["Allocate", "وزع"], ["Approve", "اعتمد"]],
+    demo: (ar) => <MultiPropertyDemo ar={ar} />, caption: ["Illustrative scenario. In testing. Demo data.", "سيناريو توضيحي. قيد الاختبار. بيانات تجريبية."],
   },
   {
-    id: "sheets", audience: HOTELS, status: "Live",
-    title: ["See what arrived, order by order", "شاهد ما وصل، طلبًا بطلب"],
-    line: ["Accepted units are recorded against each order.", "تُسجَّل الوحدات المقبولة مقابل كل طلب."],
-    points: [["Orders in transit and partly delivered", "طلبات في الطريق ومستلمة جزئيًا"], ["Accepted units per order", "الوحدات المقبولة لكل طلب"], ["Receipt recorded by your team", "الاستلام يسجله فريقكم"]],
-    cta: { label: ["For hotels", "للفنادق"], href: "/hotels" },
-    rail: [["Order", "الطلب"], ["Receive", "استلم"], ["Accept", "اقبل"]],
-    demo: () => <StackedFeatureCarousel label="Receiving walkthrough" slides={[{ src: "f_rec1", visual: VISUALS.receiving[0], alt: "Receiving tab", caption: ["PO-2409 is in transit", "PO-2409 في الطريق"] }, { src: "f_rec2", visual: VISUALS.receiving[1], alt: "Receiving tab", caption: ["Enter received and accepted units", "أدخل الوحدات المستلمة والمقبولة"] }, { src: "f_rec3", visual: VISUALS.receiving[2], alt: "Receiving tab", caption: ["Receipt GRN-1041 is saved", "تم حفظ الاستلام GRN-1041"] }, { src: "f_rec4", visual: VISUALS.receiving[3], alt: "Receiving tab", caption: ["Order status updates, no action left", "تتحدث حالة الطلب ولا يبقى إجراء"] }]} />, caption: ["Live. Demo data.", "فعال. بيانات تجريبية."],
+    id: "solver", audience: HOTELS, status: "Testing",
+    title: ["Let Solver frame the decision—not make it for you", "دع Solver يصوغ القرار دون أن يتخذه نيابة عنك"],
+    line: ["Compare a supplier-neutral plan with the department budget, constraints and risk buffer before an authorized person decides.", "قارن خطة محايدة للموردين بميزانية القسم والقيود وهامش المخاطر قبل قرار صاحب الصلاحية."],
+    points: [["Budget and capacity constraints", "قيود الميزانية والطاقة"], ["Supplier-neutral recommendation", "توصية محايدة للمورد"], ["Human approval is required", "الاعتماد البشري مطلوب"]],
+    cta: { label: ["How decisions work", "كيف تعمل القرارات"], href: "/platform" },
+    rail: [["Frame", "حدد"], ["Compare", "قارن"], ["Decide", "قرر"]],
+    demo: (ar) => <SolverBudgetDemo ar={ar} />, caption: ["Illustrative scenario. Solver is recommend-only. Demo data.", "سيناريو توضيحي. Solver للتوصية فقط. بيانات تجريبية."],
   },
   {
-    id: "camera", audience: HOTELS, status: "Planned",
-    title: ["Count a delivery with the camera", "عدّ التسليم بالكاميرا"],
-    line: ["Point the phone at a delivery and HOVIN would count the items and recognise what they are. Planned, not built yet.", "وجّه الهاتف نحو التسليم فيعدّ HOVIN الأصناف ويتعرف عليها. مخطط ولم يُبنَ بعد."],
-    points: [["Camera count of delivered items", "عدّ الأصناف المستلمة بالكاميرا"], ["Object recognition against the order lines", "التعرف على الأصناف مقابل بنود الطلب"], ["Planned, not built yet", "مخطط ولم يُبنَ بعد"]],
+    id: "pre-spend", audience: HOTELS, status: "Partial",
+    title: ["Find avoidable cost before the purchase is committed", "اكتشف التكلفة القابلة للتجنب قبل الالتزام بالشراء"],
+    line: ["Place the proposed line beside the recorded contract and last-paid references before approval.", "ضع البند المقترح بجوار العقد المسجل ومرجع آخر سعر مدفوع قبل الاعتماد."],
+    points: [["Contract-rate reference", "مرجع سعر العقد"], ["Last-paid comparison", "مقارنة آخر سعر مدفوع"], ["Evidence before approval", "دليل قبل الاعتماد"]],
+    cta: { label: ["Explore hotel workflows", "استكشف مسارات الفنادق"], href: "/solutions/hotels" },
+    rail: [["Check", "افحص"], ["Explain", "فسر"], ["Approve", "اعتمد"]],
+    demo: (ar) => <SavingsDemo ar={ar} />, caption: ["Illustrative scenario. Index values only; no savings promise.", "سيناريو توضيحي. قيم مؤشرية فقط؛ دون وعد بالتوفير."],
+  },
+  {
+    id: "inventory", audience: HOTELS, status: "Partial",
+    title: ["Turn counts into inventory and waste control", "حوّل الجرد إلى ضبط للمخزون والهدر"],
+    line: ["Compare observed quantities with the operating level, surface a variance and review it before any stock adjustment.", "قارن الكميات المرصودة بمستوى التشغيل، وأظهر الفرق وراجعه قبل أي تعديل للمخزون."],
+    points: [["Physical count evidence", "دليل الجرد الفعلي"], ["Par-level and reorder visibility", "رؤية مستوى التشغيل وإعادة الطلب"], ["Human-reviewed variances", "فروق يراجعها الفريق"]],
+    cta: { label: ["See the platform", "شاهد المنصة"], href: "/platform" },
+    rail: [["Count", "عد"], ["Compare", "قارن"], ["Review", "راجع"]],
+    demo: (ar) => <InventoryDemo ar={ar} />, caption: ["Illustrative scenario. Partial capability. Demo data.", "سيناريو توضيحي. قدرة جزئية. بيانات تجريبية."],
+  },
+  {
+    id: "hovin", audience: HOTELS, status: "Partial",
+    title: ["Receive at the dock with HOVIN", "استلم عند الرصيف باستخدام HOVIN"],
+    line: ["The receiving team records accepted units and discrepancies against the approved order from the mobile companion.", "يسجل فريق الاستلام الوحدات المقبولة والفروق مقابل الطلب المعتمد من رفيق الهاتف."],
+    points: [["Order-linked receiving", "استلام مرتبط بالطلب"], ["Accepted quantity and discrepancy", "الكمية المقبولة والفرق"], ["Evidence stays on the record", "يبقى الدليل في السجل"]],
     cta: { label: ["About HOVIN", "عن HOVIN"], href: "/hovin" },
-    rail: [["Point", "وجّه"], ["Count", "عدّ"], ["Confirm", "أكّد"]],
-    demo: (ar) => <CameraDemo ar={ar} />, caption: ["Planned. Not built yet. Illustration.", "مخطط. لم يُبنَ بعد. توضيحي."],
+    rail: [["Receive", "استلم"], ["Compare", "قارن"], ["Record", "سجل"]],
+    demo: (ar) => <SheetsDemo ar={ar} />, caption: ["Illustrative scenario. HOVIN is partial. Demo data.", "سيناريو توضيحي. HOVIN بقدرة جزئية. بيانات تجريبية."],
   },
   {
-    id: "invoices", audience: HOTELS, status: "Partial",
-    title: ["Every invoice carries its ETA ID", "كل فاتورة تحمل معرّفها الضريبي"],
-    line: ["The ETA invoice ID and status sit next to the order. Wider e-invoice handling is in progress.", "معرّف الفاتورة الإلكترونية وحالتها بجانب الطلب. المعالجة الأوسع قيد الإنجاز."],
-    points: [["Invoice next to its order", "الفاتورة بجانب طلبها"], ["ETA invoice ID and status", "معرّف الفاتورة الإلكترونية وحالتها"], ["Wider handling in progress", "المعالجة الأوسع قيد الإنجاز"]],
-    cta: { label: ["For hotels", "للفنادق"], href: "/hotels" },
-    rail: [["Order", "الطلب"], ["Invoice", "الفاتورة"], ["ETA ID", "معرّف الضرائب"]],
-    demo: () => <StackedFeatureCarousel label="Invoices walkthrough" slides={[{ src: "f_inv1", visual: VISUALS.invoice[0], alt: "Invoice records", caption: ["INV-8830 is linked to PO-2411, ETA pending", "INV-8830 مرتبطة بـ PO-2411، المعرّف الضريبي معلق"] }, { src: "f_inv2", visual: VISUALS.invoice[1], alt: "Invoice records", caption: ["ETA ID arrives and status turns Accepted", "يصل المعرّف الضريبي وتصبح الحالة مقبولة"] }]} />, caption: ["Partial. Demo data.", "جزئي. بيانات تجريبية."],
+    id: "accounting", audience: HOTELS, status: "Planned",
+    title: ["Hand accounting and audit one traceable record", "سلّم المحاسبة والتدقيق سجلًا واحدًا قابلًا للتتبع"],
+    line: ["Carry the order, receiving evidence, cost code and invoice reference into an export now and connected systems later.", "انقل الطلب ودليل الاستلام ورمز التكلفة ومرجع الفاتورة إلى تصدير الآن وأنظمة مترابطة لاحقًا."],
+    points: [["Accounting-ready export", "تصدير جاهز للمحاسبة"], ["Order-to-receipt audit trail", "مسار تدقيق من الطلب إلى الاستلام"], ["Connected accounting is planned", "الربط المحاسبي مخطط"]],
+    cta: { label: ["See the platform", "شاهد المنصة"], href: "/platform" },
+    rail: [["Record", "سجل"], ["Reconcile", "طابق"], ["Export", "صدر"]],
+    demo: (ar) => <AccountingDemo ar={ar} />, caption: ["Illustrative scenario. Direct accounting connection is planned.", "سيناريو توضيحي. الربط المباشر بالمحاسبة مخطط."],
+  },
+  {
+    id: "cash-flow", audience: HOTELS, status: "Partial",
+    title: ["Manage cash-flow choices without hiding who decides", "أدر خيارات التدفق النقدي دون إخفاء صاحب القرار"],
+    line: ["Keep payment terms beside the purchase record and route an eligible funding request to an external funder when needed.", "احتفظ بشروط الدفع بجوار سجل الشراء ووجّه طلب تمويل مؤهل إلى ممول خارجي عند الحاجة."],
+    points: [["Terms visible at decision time", "الشروط ظاهرة وقت القرار"], ["External funder controls approval", "الممول الخارجي يتحكم في الاعتماد"], ["Funding is never guaranteed", "التمويل غير مضمون"]],
+    cta: { label: ["Funding pathway", "مسار التمويل"], href: "/solutions/funders" },
+    rail: [["Terms", "شروط"], ["Request", "اطلب"], ["Decision", "قرار"]],
+    demo: (ar) => <FunderDemo ar={ar} />, caption: ["Illustrative scenario. External terms and approval apply.", "سيناريو توضيحي. تسري شروط وموافقة الجهة الخارجية."],
   },
 ];
 
@@ -544,9 +626,10 @@ function Card({ slide, index, ar }: { slide: Slide; index: number; ar: boolean }
     return () => io.disconnect();
   }, []);
   return (
-    <article ref={ref} data-card="1" className={styles.card} data-pal={index % 4} data-slide={String((index % 4) + 1)} data-in={seen ? "1" : "0"} style={{ ["--n" as string]: index }}>
+    <article ref={ref} data-card="1" className={styles.card} data-slide="1" data-in={seen ? "1" : "0"} style={{ ["--n" as string]: index }}>
       <div className={styles.left}>
         <div className={styles.pills}>
+          <span className={styles.chapter}>{String(index + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}</span>
           <span className={styles.audience}>{t(slide.audience, ar)}</span>
           <span className={styles.status} data-status={slide.status}>{ar ? (slide.status === "Live" ? "فعال" : slide.status === "Partial" ? "جزئي" : slide.status === "Testing" ? "قيد الاختبار" : "مخطط") : slide.status}</span>
         </div>
@@ -598,9 +681,9 @@ export function HomeAdvantages() {
   return (
     <section className={styles.section} aria-labelledby="home-advantages-title">
       <div className={styles.intro}>
-        <p className={styles.kicker}>{ar ? "الفنادق أولًا" : "HOTELS FIRST"}</p>
-        <h2 id="home-advantages-title">{ar ? "ما يجعل الفندق يبدأ الطلب" : "What gets a hotel ordering"}</h2>
-        <p>{ar ? "كل بطاقة مشكلة واحدة، وموسومة بحالتها." : "Each card is one problem, marked with its status."}</p>
+        <p className={styles.kicker}>{ar ? "قصة منتج واحدة" : "ONE PRODUCT STORY"}</p>
+        <h2 id="home-advantages-title">{ar ? "من أول احتياج إلى صورة التدفق النقدي" : "From first need to cash-flow view"}</h2>
+        <p>{ar ? "ثمانية فصول في مسار شراء فندقي واحد. كل مثال توضيحي وموسوم بحالته." : "Eight chapters in one hotel purchasing path. Every example is illustrative and marked with its status."}</p>
       </div>
       <div className={styles.stackWrap} ref={wrap}>
         {SLIDES.map((slide, index) => <Card key={slide.id} slide={slide} index={index} ar={ar} />)}

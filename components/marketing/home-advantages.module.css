@@ -1,26 +1,24 @@
-/* One place to swap the palette: four families, rotating per card. */
-.card[data-pal="0"] { --c0: #262027; --c1: #4C404E; --c2: #C8BECA; --c3: #E9E8EC; }
-.card[data-pal="1"] { --c0: #5A2E36; --c1: #9A5560; --c2: #D9A9AE; --c3: #F3E4E4; }
-.card[data-pal="2"] { --c0: #5C4310; --c1: #A67C1E; --c2: #E0C078; --c3: #F5ECD2; }
-.card[data-pal="3"] { --c0: #3F3A34; --c1: #7D7468; --c2: #C9C0B1; --c3: #EFEAE1; }
+/* The product story uses one existing HotelsVendors mauve/charcoal treatment. */
+.card { --c0: #262027; --c1: #4C404E; --c2: #C8BECA; --c3: #E9E8EC; }
 
-.section { background: #FFFFFF; padding: 96px 24px 140px; }
-.intro { max-width: 760px; margin: 0 auto 64px; text-align: center; display: grid; gap: 16px; }
-.kicker { margin: 0; font-size: 12px; letter-spacing: .22em; color: #6B5D6B; }
-.intro h2 { margin: 0; font-family: var(--font-display, Georgia, "Times New Roman", serif); font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.05; color: #262027; }
-.intro p:last-child { margin: 0; font-size: 18px; line-height: 1.6; color: #4C404E; }
+.section { background: #251F28; padding: 112px 24px 156px; overflow: clip; }
+.intro { max-width: 820px; margin: 0 auto 72px; text-align: center; display: grid; gap: 18px; }
+.kicker { margin: 0; font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 700; letter-spacing: .22em; color: #C9C0B2; }
+.intro h2 { margin: 0; font-family: var(--font-editorial, Georgia, "Times New Roman", serif); font-weight: 400; font-size: clamp(38px, 4.8vw, 62px); line-height: 1.02; letter-spacing: -.04em; color: #EFEAE1; }
+.intro p:last-child { max-width: 680px; margin: 0 auto; font-size: 17px; line-height: 1.65; color: #C9C0B2; }
 
-.stackWrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+.stackWrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
 .card {
-  position: sticky; top: calc(84px + var(--n) * 12px);
+  box-sizing: border-box; position: sticky; top: calc(76px + var(--n) * 8px);
   display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center;
-  min-height: 520px; padding: 44px; border-radius: 32px; background: #F4F2F5; border: 1px solid #E4DFE7;
-  box-shadow: 0 -12px 40px rgba(38,32,39,.06);
-  transform-origin: 50% 0; transform: scale(calc(1 - var(--p, 0) * 0.035));
+  width: 100%; min-width: 0; min-height: 540px; padding: 44px; border-radius: 28px; background: #18181B; border: 1px solid rgba(239,234,225,.12);
+  box-shadow: 0 -18px 54px rgba(0,0,0,.22);
+  transform-origin: 50% 0; transform: scale(calc(1 - var(--p, 0) * 0.024));
 }
 .card > * { opacity: calc(1 - var(--p, 0) * 1.1); }
 .left { display: grid; gap: 20px; justify-items: start; }
-.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chapter { color: #A67C1E; font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
 .audience { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; background: var(--c3); color: var(--c0); }
 .status { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--c1); color: var(--c1); }
 .status[data-status="Live"] { background: var(--c1); color: #FFFFFF; }
@@ -91,18 +89,11 @@
   .docs { grid-template-columns: 1fr; }
 }
 
-/* Mozi's single palette (phonemsg-01M8GD7HX6Z4ZV2SXPT3PK8544, 'apply to all slides'), same for all four cards. Swap values here only.
-   Only text/mark colours (--mark, --pmark, --fmark, --on-*) are derived for 4.5:1 text and 3:1 marks; his nine picks are kept as-is. */
-.card[data-slide="1"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
-  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
-.card[data-slide="2"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
-  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
-.card[data-slide="3"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
-  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
-.card[data-slide="4"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #251F28; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #7D7468; --s-accent: #A67C1E;
-  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #FFFFFF; --on-tag: #FFFFFF; --on-btn: #FFFFFF; --on-f: #FFFFFF; --on-p: #18181B; --grid: rgba(255,255,255,.06); }
+/* Approved single palette, shared by every chapter. */
+.card[data-slide="1"] { --s-ground: #251F28; --s-card: #18181B; --s-tag: #302934; --s-head: #EFEAE1; --s-body: #C9C0B2; --s-btn: #4C404E; --s-panel: #EFEAE1; --s-float: #FFFFFF; --s-accent: #A67C1E;
+  --mark: #A67C1E; --pmark: #A67C1E; --fmark: #A67C1E; --on-tag: #EFEAE1; --on-btn: #FFFFFF; --on-f: #18181B; --on-p: #18181B; --grid: rgba(37,31,40,.065); }
 
-.card[data-slide] { background: var(--s-card); border-color: transparent; outline: 12px solid var(--s-ground); }
+.card[data-slide] { background: var(--s-card); border-color: rgba(239,234,225,.12); outline: 8px solid var(--s-ground); }
 .card[data-slide] .audience { background: var(--s-tag); color: var(--on-tag); }
 .card[data-slide] .status { color: var(--s-body); border-color: var(--mark); }
 .card[data-slide] .status[data-status="Live"] { background: var(--s-btn); color: var(--on-btn); border-color: var(--s-btn); }
@@ -116,19 +107,19 @@
 .card[data-slide] .rail i { background: var(--pmark); color: var(--s-panel); }
 .card[data-slide] .ui { background: var(--s-float); color: var(--on-f); box-shadow: 0 18px 40px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.08); }
 .card[data-slide] .uiTitle, .card[data-slide] .uiHead, .card[data-slide] .docs small, .card[data-slide] .route li, .card[data-slide] .bars > div { color: var(--on-f); }
-.card[data-slide] .uiHead i, .card[data-slide] .connect em { color: var(--on-f); opacity: .8; }
+.card[data-slide] .uiHead i, .card[data-slide] .connect em { color: #4C404E; opacity: 1; }
 .card[data-slide] .uiRow { background: color-mix(in srgb, var(--on-f) 10%, transparent); color: var(--on-f); }
 .card[data-slide] .uiRow em { color: var(--on-f); }
-.card[data-slide] .uiRow[data-on="1"], .card[data-slide] .uiNote { background: color-mix(in srgb, var(--on-f) 18%, transparent); box-shadow: inset 0 0 0 1px var(--fmark); }
+.card[data-slide] .uiRow[data-on="1"], .card[data-slide] .uiNote { background: #EFEAE1; box-shadow: inset 0 0 0 1px #C9C0B2; }
 .card[data-slide] .dot, .card[data-slide] .bar, .card[data-slide] .track b { background: var(--fmark); }
-.card[data-slide] .track { background: color-mix(in srgb, var(--on-f) 15%, transparent); }
-.card[data-slide] .track b[data-alt="1"] { background: color-mix(in srgb, var(--on-f) 45%, transparent); }
+.card[data-slide] .track { background: #E9E8EC; }
+.card[data-slide] .track b[data-alt="1"] { background: #4C404E; }
 .card[data-slide] .route li::before { background: color-mix(in srgb, var(--on-f) 35%, transparent); }
 .card[data-slide] .route i { border-color: var(--fmark); background: var(--s-float); }
 .card[data-slide] .route li[data-on="1"] i { background: var(--fmark); }
 .card[data-slide] .connect { border-color: var(--fmark); }
 .card[data-slide] .ui[data-alert="1"] { box-shadow: 0 18px 40px rgba(0,0,0,.3), 0 0 0 2px var(--fmark); }
-@media (max-width: 860px) { .card[data-slide] { outline: 6px solid var(--s-ground); } }
+@media (max-width: 860px) { .card[data-slide] { outline: 4px solid var(--s-ground); } }
 
 /* v3: Supy-style visual, about 60% width, full card height, one focus card over a diagram */
 .card { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 36px; align-items: stretch; min-height: 560px; padding: 36px; }
@@ -145,12 +136,13 @@
 .card[data-in="1"] .sat { opacity: 1; transform: none; }
 .card[data-slide] .sat { background: var(--s-float); color: var(--on-f); }
 @media (max-width: 860px) {
-  .card { grid-template-columns: 1fr; min-height: 0; padding: 22px; }
+  .card { grid-template-columns: 1fr; min-height: 0; padding: 24px; }
   .panel { min-height: 440px; }
   .demo > .stack { zoom: 1; }
   .sat[data-p="1"] { top: 12px; inset-inline-end: 12px; }
   .sat[data-p="2"] { bottom: 40px; inset-inline-end: 12px; }
 }
+
 @media (prefers-reduced-motion: reduce) { .sat { opacity: 1 !important; transform: none !important; transition: none !important; } }
 
 .search { margin-top: 6px; padding: 10px 12px; border-radius: 8px; font-size: 14px; border: 1px solid currentColor; opacity: .75; }
@@ -243,3 +235,39 @@
 .camBox[data-k="a"] { left: 8%; top: 22%; width: 26%; height: 52%; }
 .camBox[data-k="b"] { left: 38%; top: 22%; width: 26%; height: 52%; }
 .camBox[data-k="c"] { left: 68%; top: 22%; width: 24%; height: 52%; }
+
+@media (max-width: 560px) {
+  .section { padding: 72px 10px 92px; }
+  .intro { margin-bottom: 48px; padding-inline: 12px; }
+  .intro h2 { font-size: clamp(36px, 11vw, 48px); }
+  .intro p:last-child { font-size: 15px; }
+  .stackWrap { gap: 14px; }
+  .card,
+  .card:has([data-testid="stack"]) { padding: 22px 16px 16px; border-radius: 20px; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .left { gap: 16px; }
+  .left h3,
+  .card:has([data-testid="stack"]) .left h3 { font-size: clamp(28px, 8vw, 36px); }
+  .left p { font-size: 15px; }
+  .panel,
+  .card[data-slide] .panel { min-height: 390px; border-radius: 16px; padding: 14px 12px 42px; }
+  .demo > .stack { width: 100%; min-width: 0; }
+  .ui { padding: 14px 12px; }
+  .uiRow { gap: 8px; padding: 9px 8px; font-size: 12px; }
+  .cap { inset-inline: 12px; font-size: 10px; }
+  .docs { grid-template-columns: 1fr; }
+}
+
+/* --- light-only conversion + snappier entrances (home-fix 29 Nov) --- */
+.section { background: #E9E8EC; }
+.kicker { color: #6B5D6B; }
+.intro h2 { color: #262027; }
+.intro p:last-child { color: #4C404E; }
+.card { background: #FFFFFF; border: 1px solid rgba(38,32,39,.16); box-shadow: 0 -14px 44px rgba(38,32,39,.12); }
+.card[data-slide="1"] {
+  --s-ground: #E9E8EC; --s-card: #FFFFFF; --s-tag: #F1EDF2; --s-head: #262027; --s-body: #4C404E;
+  --s-btn: #262027; --s-panel: #F6F3EE; --s-float: #FFFFFF; --s-accent: #A67C1E;
+  --on-tag: #262027; --on-btn: #FFFFFF; --on-f: #262027; --on-p: #262027; --grid: rgba(38,32,39,.07);
+}
+.card[data-slide] { border-color: rgba(38,32,39,.16); }
+.ui, .uiRow, .rail li, .route li, .bars > div { transition-delay: calc(var(--i) * 0.12s); }
+.sat { transition: opacity .5s ease .45s, transform .5s ease .45s; }

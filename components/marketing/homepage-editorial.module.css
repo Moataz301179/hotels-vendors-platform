@@ -10,7 +10,7 @@
   overflow: clip;
 }
 
-:global(body:has([data-homepage])) {
+:global(body):has(.page) {
   --hv-header: #E9E8EC;
   --hv-canvas: #E9E8EC;
   --hv-surface: #FFFFFF;
@@ -35,13 +35,13 @@
   --hv-accent-focus: #262027;
 }
 
-:global(html:has(body [data-homepage])),
-:global(body:has([data-homepage])) {
+:global(html):has(.page),
+:global(body):has(.page) {
   background: #E9E8EC;
 }
 
-:global(html[data-theme="dark"]:has(body [data-homepage])),
-:global(html[data-theme="dark"] body:has([data-homepage])) {
+:global(html[data-theme="dark"]):has(.page),
+:global(html[data-theme="dark"] body):has(.page) {
   background: #202027;
 }
 

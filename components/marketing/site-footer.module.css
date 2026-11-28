@@ -36,15 +36,15 @@
   filter: brightness(0) invert(1);
 }
 
-:global(html body:has([data-public-chrome]) footer .hv-brand-lockup > .hv-brand-logo-ink) {
+.footer :global(.hv-brand-lockup > .hv-brand-logo-ink) {
   display: block !important;
 }
 
-:global(html body:has([data-public-chrome]) footer .hv-brand-lockup > .hv-brand-logo-paper) {
+.footer :global(.hv-brand-lockup > .hv-brand-logo-paper) {
   display: none !important;
 }
 
-:global(html body:has([data-public-chrome]) footer .hv-brand-lockup > img) {
+.footer :global(.hv-brand-lockup > img) {
   filter: brightness(0) invert(1) !important;
 }
 

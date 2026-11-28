@@ -107,3 +107,6 @@ docs/backups/**/*.tar.gz
 
 # Accidental local release tarball (142MB) — never commit
 hv-release.tgz
+
+# clerk configuration (can include secrets)
+/.clerk/
