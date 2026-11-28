@@ -256,3 +256,7 @@
 .phoneCap { background: #1F1A23; border-color: #3D93A4; color: #FFFFFF; }
 .phoneCap span { color: #CBD4D7; }
 .legend { color: #1F1A23; }
+@media (max-width: 560px) {
+  .dashMain .chartCard { margin-top: 8px; padding: 6px 10px 2px; }
+  .dashMain .chartCard svg { height: 26px; }
+}
