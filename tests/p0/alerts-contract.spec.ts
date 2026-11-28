@@ -54,3 +54,17 @@ describe("tenant operational alerts contract", () => {
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");
   });
 });
+
+// OC-BEGIN: Step 3 deadline sweeper contract extension
+import { isAlertSweeperEnabled } from "@/lib/alerts/deadline-sweeper";
+
+describe("OC alert deadline sweeper flag contract", () => {
+  it("is off by default", () => {
+    const prev = process.env.HV_ALERT_SWEEPER_ENABLED;
+    delete process.env.HV_ALERT_SWEEPER_ENABLED;
+    expect(isAlertSweeperEnabled()).toBe(false);
+    if (prev === undefined) delete process.env.HV_ALERT_SWEEPER_ENABLED;
+    else process.env.HV_ALERT_SWEEPER_ENABLED = prev;
+  });
+});
+// OC-END: Step 3 deadline sweeper contract extension
