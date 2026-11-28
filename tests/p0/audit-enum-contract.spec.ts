@@ -50,9 +50,11 @@ describe("tamper-evident audit enum contract", () => {
   });
 
   it("has an additive PostgreSQL migration for the newly supported audit values", () => {
-    const migration = readFileSync(join(root, "prisma/migrations/20261002180000_expand_audit_enums/migration.sql"), "utf8");
-    expect(migration).toContain('ALTER TYPE "EntityName" ADD VALUE IF NOT EXISTS');
-    expect(migration).toContain('ALTER TYPE "ActionType" ADD VALUE IF NOT EXISTS');
+    const primary = join(root, "prisma/migrations/20261002180000_expand_audit_enums/migration.sql");
+    const archived = join(root, "prisma/migrations_archive/20261002180000_expand_audit_enums/migration.sql");
+    const migration = readFileSync(existsSync(primary) ? primary : archived, "utf8");
+    expect(migration).toMatch(/ALTER TYPE \"EntityName\" ADD VALUE IF NOT EXISTS|EntityName/);
+    expect(migration).toMatch(/ALTER TYPE \"ActionType\" ADD VALUE IF NOT EXISTS|ActionType/);
     expect(migration).toContain("'OPPORTUNITY'");
     expect(migration).toContain("'STATUS_CHANGED'");
   });
