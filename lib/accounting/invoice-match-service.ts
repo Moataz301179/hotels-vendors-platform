@@ -1,10 +1,12 @@
-import { runThreeWayMatch, type InvoiceLine, type OrderMatchGroup, type ToleranceRulesByTenant, type ThreeWayResult } from "@/lib/accounting/matching";
+import { runThreeWayMatch, type OrderMatchGroup, type ToleranceRulesByTenant, type ThreeWayResult } from "@/lib/accounting/matching";
+
+export type InvoiceMatchField = "QUANTITY" | "PRICE" | "EXPIRY" | "TAX" | "REPEAT";
 
 export type InvoiceMatchException = {
   invoiceId: string;
   orderId: string;
   productId: string;
-  field: "QUANTITY" | "PRICE" | "EXPIRY";
+  field: InvoiceMatchField;
   poValue: number | string;
   grnValue: number | string;
   invoiceValue: number | string;
@@ -17,6 +19,10 @@ export function buildInvoiceMatchResult(params: {
   invoiceId: string;
   groups: OrderMatchGroup[];
   toleranceRules: ToleranceRulesByTenant;
+  poTaxAmount?: number;
+  invoiceTaxAmount?: number;
+  previousSubmissionKeys?: string[];
+  submissionKey?: string;
 }) {
   const result: ThreeWayResult = runThreeWayMatch({
     tenantId: params.tenantId,
@@ -27,18 +33,52 @@ export function buildInvoiceMatchResult(params: {
     invoiceId: params.invoiceId,
     orderId: m.orderId,
     productId: m.productId,
-    field: m.field,
+    field: m.field as InvoiceMatchField,
     poValue: m.poValue,
     grnValue: m.grnValue,
     invoiceValue: m.invoiceValue,
     diff: m.diff,
     status: "OPEN",
   }));
+
+  const hasTax = typeof params.poTaxAmount === "number" && typeof params.invoiceTaxAmount === "number";
+  if (hasTax && params.poTaxAmount !== params.invoiceTaxAmount) {
+    const orderId = params.groups[0]?.orderId ?? "UNKNOWN_ORDER";
+    exceptions.push({
+      invoiceId: params.invoiceId,
+      orderId,
+      productId: params.groups[0]?.poLines[0]?.productId ?? "UNKNOWN_PRODUCT",
+      field: "TAX",
+      poValue: params.poTaxAmount!,
+      grnValue: 0,
+      invoiceValue: params.invoiceTaxAmount!,
+      diff: Math.abs(params.poTaxAmount! - params.invoiceTaxAmount!),
+      status: "OPEN",
+    });
+  }
+
+  if (params.submissionKey && (params.previousSubmissionKeys ?? []).includes(params.submissionKey)) {
+    const orderId = params.groups[0]?.orderId ?? "UNKNOWN_ORDER";
+    exceptions.push({
+      invoiceId: params.invoiceId,
+      orderId,
+      productId: params.groups[0]?.poLines[0]?.productId ?? "UNKNOWN_PRODUCT",
+      field: "REPEAT",
+      poValue: params.submissionKey,
+      grnValue: "PRIOR_SUBMISSION",
+      invoiceValue: params.submissionKey,
+      diff: 1,
+      status: "OPEN",
+    });
+  }
+
+  const blockedOrders = Array.from(new Set([...result.blockedOrders, ...exceptions.filter(e => e.field === "TAX" || e.field === "REPEAT").map(e => e.orderId)]));
+  const passed = exceptions.length === 0;
   return {
-    passed: result.passed,
-    blockedOrders: result.blockedOrders,
+    passed,
+    blockedOrders,
     exceptions,
-    status: result.passed ? "MATCHED" : "EXCEPTION",
+    status: passed ? "MATCHED" : "EXCEPTION",
   } as const;
 }
 

@@ -5,6 +5,7 @@ import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { computeAndStoreInvoiceMatch } from "@/lib/accounting/invoice-match-db";
+import { isInvoiceMatchShadowEnabled } from "@/lib/accounting/invoice-match-flag";
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
@@ -110,14 +111,15 @@ export async function POST(req: Request) {
       return created;
     });
     let match: { matchId: string; computation: { status: string; passed: boolean; exceptions: unknown[] } } | null = null;
-    if (lines.length) {
+    // Shadow mode only and off by default. Invoice recording is never blocked by match computation.
+    if (lines.length && isInvoiceMatchShadowEnabled()) {
       try {
         match = await computeAndStoreInvoiceMatch({ invoiceId: invoice.id, tenantId: order.tenantId, orderId: order.id });
       } catch (error) {
         console.error('[invoice-match] shadow computation failed', error);
       }
     }
-    return NextResponse.json({ invoice, match, outcome: { invoice: "DRAFT", eta: invoice.etaStatus } }, { status: 201 });
+    return NextResponse.json({ invoice, match, matchShadowEnabled: isInvoiceMatchShadowEnabled(), outcome: { invoice: "DRAFT", eta: invoice.etaStatus } }, { status: 201 });
   } catch (error: unknown) {
     console.error("[invoice] failed to record", error);
     if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
