@@ -21,7 +21,7 @@ export async function GET() {
   if (!actor) return NextResponse.json({ error: 'ADMIN_REQUIRED' }, { status: 403 });
 
   const products = await prisma.product.findMany({
-    where: { source: 'MANUAL', sourceProvider: 'SUPPLIER_SUBMISSION', status: 'INACTIVE', deletedAt: null },
+    where: { source: 'MANUAL', sourceProvider: 'SUPPLIER_SUBMISSION', status: { in: ['INACTIVE','PENDING_REVIEW'] }, deletedAt: null },
     select: { id: true, tenantId: true, name: true, sku: true, images: true, sourceKey: true, createdAt: true, supplier: { select: { id: true, name: true, website: true, isVerified: true, status: true } } },
     orderBy: { createdAt: 'asc' },
     take: 100,
@@ -39,7 +39,7 @@ export async function PATCH(request: Request) {
   const parsed = decision.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'PRODUCT_ID_DECISION_AND_REVIEW_NOTE_REQUIRED' }, { status: 400 });
   const product = await prisma.product.findFirst({
-    where: { id: parsed.data.productId, source: 'MANUAL', sourceProvider: 'SUPPLIER_SUBMISSION', status: 'INACTIVE', deletedAt: null },
+    where: { id: parsed.data.productId, source: 'MANUAL', sourceProvider: 'SUPPLIER_SUBMISSION', status: { in: ['INACTIVE','PENDING_REVIEW'] }, deletedAt: null },
     select: { id: true, tenantId: true, status: true, sourceKey: true, images: true, supplier: { select: { isVerified: true, status: true, website: true } } },
   });
   if (!product) return NextResponse.json({ error: 'PENDING_CATALOG_ITEM_NOT_FOUND' }, { status: 404 });
@@ -48,15 +48,17 @@ export async function PATCH(request: Request) {
   const imageUrl = productImage(product.images);
   if (!evidence || !product.sourceKey || evidence.sourceUrl !== product.sourceKey || !imageUrl || !isSupplierOwnedProductMedia(imageUrl, product.sourceKey, product.supplier.website)) return NextResponse.json({ error: 'PRODUCT_EVIDENCE_NOT_REVIEWABLE' }, { status: 409 });
 
-  const status = parsed.data.decision === 'APPROVE' ? 'ACTIVE' : 'INACTIVE';
-  const evidenceStatus = parsed.data.decision === 'APPROVE' ? 'RESOLVED' : 'REJECTED';
+  const approved = parsed.data.decision === 'APPROVE';
+  const status = approved ? 'ACTIVE' : 'INACTIVE';
+  const publicationStatus = approved ? 'PUBLISHED' : 'REJECTED';
+  const evidenceStatus = approved ? 'RESOLVED' : 'REJECTED';
   const updated = await prisma.$transaction(async tx => {
-    const published = await tx.product.update({ where: { id: product.id }, data: { status } });
+    const published = await tx.product.update({ where: { id: product.id }, data: { status, publicationStatus, isPublicReady: approved, publishedAt: approved ? new Date() : null } });
     await tx.evidenceRecord.update({ where: { id: evidence.id }, data: { status: evidenceStatus } });
     await appendAuditEntry({
       entityName: 'PRODUCT', entityId: product.id, actionType: 'STATUS_CHANGED', tenantId: product.tenantId,
       actorId: actor.id, actorRole: actor.platformRole,
-      changes: { from: product.status, to: status, reviewDecision: parsed.data.decision, reviewNote: parsed.data.reviewNote, evidenceId: evidence.id, sourceUrl: evidence.sourceUrl },
+      changes: { from: product.status, to: status, publicationStatus, isPublicReady: approved, reviewDecision: parsed.data.decision, reviewNote: parsed.data.reviewNote, evidenceId: evidence.id, sourceUrl: evidence.sourceUrl },
     }, tx);
     return published;
   });

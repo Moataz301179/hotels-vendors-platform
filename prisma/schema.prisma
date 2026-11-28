@@ -583,7 +583,10 @@ model Product {
   temperatureReq                    String?
   images                            String?
   specs                             String?
-  status                            ProductStatus                      @default(ACTIVE)
+  status                            ProductStatus                      @default(DRAFT)
+  publicationStatus                 String                             @default("DRAFT")
+  isPublicReady                     Boolean                            @default(false)
+  publishedAt                       DateTime?
   supplierId                        String
   tenantId                          String
   createdAt                         DateTime                           @default(now())
@@ -3202,6 +3205,8 @@ enum ProductCategory {
 }
 
 enum ProductStatus {
+  DRAFT
+  PENDING_REVIEW
   ACTIVE
   INACTIVE
   OUT_OF_STOCK

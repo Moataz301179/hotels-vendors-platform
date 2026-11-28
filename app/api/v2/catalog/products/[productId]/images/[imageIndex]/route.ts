@@ -17,7 +17,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ prod
   if (!Number.isSafeInteger(index) || index < 0) return Response.json({ error: "CATALOG_IMAGE_NOT_FOUND" }, { status: 404 });
 
   const product = await prisma.product.findFirst({
-    where: { id: productId, status: "ACTIVE", deletedAt: null, source: { not: "FIXTURE" }, supplier: { status: "ACTIVE", isVerified: true, deletedAt: null } },
+    where: { id: productId, status: "ACTIVE", isPublicReady: true, publicationStatus: "PUBLISHED", deletedAt: null, source: { not: "FIXTURE" }, supplier: { status: "ACTIVE", isVerified: true, deletedAt: null } },
     select: { id: true, name: true, images: true, sourceKey: true, supplier: { select: { name: true, website: true } } },
   });
   if (!product || !isGenuineSupplier(product.supplier) || isSyntheticProductName(product.name) || !await hasResolvedProductEvidence(prisma, product)) {
