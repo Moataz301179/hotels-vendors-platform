@@ -69,9 +69,16 @@ type Actor = NonNullable<Awaited<ReturnType<typeof getActor>>>;
 
 async function requireActor() {
   const actor = await getActor();
-  if (actor && actor.platformRole !== 'ADMIN') { try { await requireActiveEligibility(actor.id); } catch (e: any) { if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 }); throw e; } }
   if (!actor) return null;
   if (!(ALLOWED_ROLES as readonly string[]).includes(actor.platformRole)) return null;
+  if (actor.platformRole !== 'ADMIN') {
+    try {
+      await requireActiveEligibility(actor.id);
+    } catch (e: any) {
+      if (e?.message === 'ACTIVE_ELIGIBILITY_REQUIRED') return NextResponse.json({ error: 'ACTIVE_ELIGIBILITY_REQUIRED' }, { status: 403 });
+      throw e;
+    }
+  }
   return actor;
 }
 
@@ -138,7 +145,9 @@ async function countVerifiedOnboardings(actor: Actor): Promise<number> {
 /* ─────────────────────────────── GET ─────────────────────────────── */
 
 export async function GET() {
-  const actor = await requireActor();
+  const actorOrRes = await requireActor();
+  if (actorOrRes instanceof NextResponse) return actorOrRes;
+  const actor = actorOrRes;
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
 
   const checks = await prisma.funderReadinessCheck.findMany({
@@ -188,7 +197,9 @@ export async function GET() {
 /* ─────────────────────────────── POST ────────────────────────────── */
 
 export async function POST(req: Request) {
-  const actor = await requireActor();
+  const actorOrRes = await requireActor();
+  if (actorOrRes instanceof NextResponse) return actorOrRes;
+  const actor = actorOrRes;
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
 
   const parsed = createSchema.safeParse(await req.json().catch(() => null));
@@ -289,7 +300,9 @@ export async function POST(req: Request) {
 /* ────────────────────────────── PATCH ────────────────────────────── */
 
 export async function PATCH(req: Request) {
-  const actor = await requireActor();
+  const actorOrRes = await requireActor();
+  if (actorOrRes instanceof NextResponse) return actorOrRes;
+  const actor = actorOrRes;
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
 
   const parsed = transitionSchema.safeParse(await req.json().catch(() => null));
