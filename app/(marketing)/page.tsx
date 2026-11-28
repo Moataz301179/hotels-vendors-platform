@@ -59,8 +59,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
       "HOUSEKEEPING_PAPER_DISPOSABLES",
     ],
     subcategories: ["Linen & textiles", "Cleaning chemicals", "Paper & disposables"],
-    image: "/catalog/cleaning-supplies.jpg",
-    imageAlt: "Hotel housekeeping linens, cleaning cloths and supplies",
+    image: "/catalog/bath-towel.jpg",
+    imageAlt: "Folded hotel bath towels and housekeeping linen",
   },
   {
     code: "03",
@@ -119,8 +119,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Hotel technology",
     categories: ["ICT_AV", "AV_SYSTEMS", "ICT_NETWORKS"],
     subcategories: ["In-room equipment", "Property systems"],
-    image: "/category-hotel-technology.jpg",
-    imageAlt: "Connected guest room technology and smart hotel controls",
+    image: "/catalog/led-lamp.jpg",
+    imageAlt: "Bedside lighting and in-room controls",
   },
   {
     code: "09",

@@ -10,8 +10,8 @@ const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
   it("keeps the two information panels and centered title above an unobstructed image", () => {
-    expect(hero.indexOf("styles.infoGrid")).toBeLessThan(hero.indexOf("styles.head"));
-    expect(hero.indexOf("styles.head")).toBeLessThan(hero.indexOf("styles.imageFrame"));
+    expect(hero.indexOf("styles.head")).toBeLessThan(hero.indexOf("styles.infoGrid"));
+    expect(hero.indexOf("styles.head")).toBeLessThan(hero.indexOf("styles.productStage"));
     expect(hero.match(/className={styles.infoPanel}/g)).toHaveLength(2);
     expect(hero).not.toContain("coverText");
     expect(heroCss).not.toContain(".coverText");

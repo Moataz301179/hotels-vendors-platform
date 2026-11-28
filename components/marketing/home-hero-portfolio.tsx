@@ -53,6 +53,11 @@ export function HomeHeroPortfolio() {
         </article>
       </div>
 
+      <div className={styles.etaTrust}>
+        <img src="/eta-seal.png" width={26} height={26} alt={T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")} />
+        <span aria-hidden="true">{T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")}</span>
+      </div>
+
       <div className={styles.productStage} aria-label={T("HotelsVendors web dashboard and HOVIN mobile app. Sample data.", "لوحة تحكم HotelsVendors على الويب وتطبيق HOVIN للهاتف. بيانات توضيحية.")}>
         <span className={styles.sampleTag}>{T("Sample data", "بيانات توضيحية")}</span>
 

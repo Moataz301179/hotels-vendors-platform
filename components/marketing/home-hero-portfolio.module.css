@@ -251,3 +251,6 @@
   .spendLine { stroke-dashoffset: 0; }
   .dashFrame, .phoneFrame { animation: none; }
 }
+
+.etaTrust { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 20px auto 0; color: #5b5560; font-size: 0.8125rem; letter-spacing: 0.01em; }
+.etaTrust img { display: block; width: 26px; height: 26px; }
