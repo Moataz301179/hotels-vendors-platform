@@ -43,9 +43,9 @@ describe('catalog publication review', () => {
   it('publishes only a reviewable pending product and resolves its evidence atomically', async () => {
     const response = await PATCH(request({ productId: 'product-1', decision: 'APPROVE', reviewNote: 'Verified supplier product and source page.' }));
     expect(response.status).toBe(200);
-    expect(m.productUpdate).toHaveBeenCalledWith({ where: { id: 'product-1' }, data: { status: 'ACTIVE' } });
+    expect(m.productUpdate).toHaveBeenCalledWith({ where: { id: 'product-1' }, data: { status: 'ACTIVE', publicationStatus: 'PUBLISHED', isPublicReady: true, publishedAt: expect.any(Date) } });
     expect(m.evidenceUpdate).toHaveBeenCalledWith({ where: { id: 'evidence-1' }, data: { status: 'RESOLVED' } });
-    expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({ entityName: 'PRODUCT', entityId: 'product-1', tenantId: 'supplier-tenant', changes: expect.objectContaining({ reviewDecision: 'APPROVE', sourceUrl: pendingProduct.sourceKey }) }), expect.anything());
+    expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({ entityName: 'PRODUCT', entityId: 'product-1', tenantId: 'supplier-tenant', changes: expect.objectContaining({ reviewDecision: 'APPROVE', sourceUrl: pendingProduct.sourceKey, publicationStatus: 'PUBLISHED', isPublicReady: true }) }), expect.anything());
   });
 
   it('refuses publication if the evidence source is no longer tied to the submitted product', async () => {

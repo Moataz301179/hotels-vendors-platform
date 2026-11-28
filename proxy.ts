@@ -9,6 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { buildClerkContentSecurityPolicy } from "@/lib/security/clerk-csp";
 import { alignLoopbackRewrite } from "@/lib/security/loopback-rewrite";
 import { isProtectedPage } from "@/lib/security/protected-page-routes";
+import { prisma } from "@/lib/prisma";
 
 const PUBLIC_PATHS = new Set([
   "/", "/login", "/register", "/sign-in", "/sign-up", "/auth-complete", "/forgot-password",
@@ -23,6 +24,15 @@ const PUBLIC_PATHS = new Set([
   "/api/v1/contact", "/api/v1/cms/content", "/api/v1/leads/capture",
 ]);
 const PUBLIC_PREFIXES = ["/_next", "/static", "/favicon", "/logo", "/videos", "/manifest.json", "/sw.js", "/robots.txt", "/sitemap", "/api/webhooks"];
+
+const ROLE_ROUTES: Array<[string, string[]]> = [
+  ["/hotel", ["HOTEL", "ADMIN"]],
+  ["/supplier", ["SUPPLIER", "ADMIN"]],
+  ["/shipping", ["SHIPPING", "ADMIN"]],
+  ["/carrier", ["SHIPPING", "ADMIN"]],
+  ["/factoring", ["FACTORING", "ADMIN"]],
+  ["/admin", ["ADMIN"]],
+];
 const CLERK_CONTEXT_PUBLIC_PATHS = new Set([
   "/",
   "/login",
@@ -96,7 +106,7 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
     return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
   }
 
-  const { isAuthenticated } = await auth();
+  const { isAuthenticated, userId } = await auth();
   if (!isAuthenticated) {
     if (pathname.startsWith("/api/")) {
       return addSecurityHeaders(NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 }), csp);
@@ -104,6 +114,19 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
     const url = new URL("/login", request.url);
     url.searchParams.set("redirect_url", `${pathname}${search}`);
     return addSecurityHeaders(NextResponse.redirect(url), csp);
+  }
+
+  // Role-segment enforcement for dashboard routes. DB is authoritative; no client headers trusted.
+  const roleRoute = ROLE_ROUTES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+  if (roleRoute) {
+    const dbUser = await prisma.user.findFirst({ where: { clerkUserId: userId ?? undefined, deletedAt: null }, select: { platformRole: true, status: true } });
+    const role = dbUser?.platformRole;
+    if (!role || dbUser?.status !== "ACTIVE" && dbUser?.status !== "PENDING_VERIFICATION") {
+      return addSecurityHeaders(NextResponse.redirect(new URL("/login", request.url)), csp);
+    }
+    if (!roleRoute[1].includes(role)) {
+      return addSecurityHeaders(NextResponse.redirect(new URL("/dashboard?access=denied", request.url)), csp);
+    }
   }
   return addSecurityHeaders(NextResponse.next({ request: { headers: request.headers } }), csp);
 });
