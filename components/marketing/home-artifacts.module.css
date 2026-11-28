@@ -81,15 +81,17 @@
 [dir="rtl"] .hand { transform: scaleX(-1); }
 .stage { font-size: max(2.25cqw, 10.5px); }
 @media (max-width: 640px) {
-  .visual { aspect-ratio: 1 / 1.22; }
+  .visual { aspect-ratio: 1 / 1.45; }
   .stage { padding: 12px; gap: 12px; font-size: 12.5px; }
 }
 @container (max-width: 520px) {
   .search { padding: .6em .8em; flex-wrap: wrap; }
   .search .chip { margin-inline-start: 0; }
-  .cats { grid-template-columns: repeat(4, 1fr); gap: .45em; }
+  .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35em; }
   .cat { padding: .35em .2em; }
-  .cat span { font-size: .85em; white-space: normal; text-align: center; line-height: 1.1; }
+  .cat span { font-size: .8em; overflow-wrap: anywhere; white-space: normal; text-align: center; line-height: 1.05; }
+  .cat .ic { width: 1.4em; height: 1.4em; }
+  .cat b { line-height: 1; }
   .cat b { font-size: 1.1em; }
   .split { grid-template-columns: 1fr; gap: 1em; align-content: start; }
   .thumb { height: 6.4em; }
