@@ -1,0 +1,47 @@
+url=http://localhost:3118/invoices
+
+Search or jump to…
+Menu
+Invoices · ETA compliance
+Every invoice, its ETA identity, its factoring status.
+
+1 ETA UUID = 1 factoring. No double-financing. Hotel pays 100 in 90 @ 0% / 180 = 107.5. Supplier gets 88 in 48h via licensed funder.
+
+TOTAL INVOICES
+1
+ETA VERIFIED
+0
+FACTORING
+0
+Invoice records
+ETA UUID and factoring status
+
+Invoice 100 in 90 @ 0% · Extend 180 = 107.5 · Supplier 88 in 48h via funder.
+
+INVOICE	ORDER	ETA UUID	ETA STATUS	FACTORING	TOTAL	DUE
+OC-DEMO-INV-1	OC-DEMO-ORD-106	Not assigned			— EGP	90 days
+Factoring status
+Factoring requests
+
+One ETA UUID = one factoring. Cash 88 in 48h via licensed funder.
+
+No factoring requests on record.
+
+Three-way match
+PO vs receipt vs invoice
+
+Shadow-computed matches and exceptions. No auto-approval.
+
+INVOICE	STATUS	PASSED	COMPUTED
+oc-demo-inv-…	SHADOW_EXCEPTION	No	11/29/2026, 1:15:01 AM
+INVOICE	ORDER	FIELD	PO	GRN	INVOICE	STATUS
+oc-demo-inv-…	oc-demo-orde…	QUANTITY	7	0	0	OPEN
+oc-demo-inv-…	oc-demo-orde…	PRICE	100	0	0	OPEN
+Invoice scan draft
+Extract fields for human review
+
+Upload text/extracted content. Draft only — never auto-approving.
+
+Extract draft
+
+Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
