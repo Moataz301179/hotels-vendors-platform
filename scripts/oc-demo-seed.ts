@@ -28,12 +28,12 @@ async function main() {
 
     const hash = createHash('sha256').update('oc-demo').digest('hex');
     const users = [
-      { id: 'oc-demo-admin', tenantId: hotelTenant.id, roleId: roleAdmin.id, email: 'demo-admin@oc.local', name: 'OC Demo Admin', platformRole: 'ADMIN', role: 'ADMIN', passwordHash: hash },
+      { id: 'oc-demo-admin', tenantId: hotelTenant.id, roleId: roleAdmin.id, email: 'demo-admin@oc.local', name: 'OC Demo Admin', platformRole: 'ADMIN', role: 'OWNER', passwordHash: hash },
       { id: 'oc-demo-approver', tenantId: hotelTenant.id, roleId: roleHotel.id, email: 'demo-approver@oc.local', name: 'OC Demo Approver', platformRole: 'HOTEL', role: 'GM', passwordHash: hash },
       { id: 'oc-demo-receiving', tenantId: hotelTenant.id, roleId: roleHotel.id, email: 'demo-receiving@oc.local', name: 'OC Demo Receiving', platformRole: 'HOTEL', role: 'RECEIVING_CLERK', passwordHash: hash },
       { id: 'oc-demo-finance', tenantId: hotelTenant.id, roleId: roleHotel.id, email: 'demo-finance@oc.local', name: 'OC Demo Finance', platformRole: 'HOTEL', role: 'FINANCIAL_CONTROLLER', passwordHash: hash },
       { id: 'oc-demo-supplier', tenantId: supplierTenant.id, roleId: roleSupplier.id, email: 'demo-supplier@oc.local', name: 'OC Demo Supplier', platformRole: 'SUPPLIER', role: 'OWNER', passwordHash: hash },
-      { id: 'oc-demo-carrier', tenantId: carrierTenant.id, roleId: roleCarrier.id, email: 'demo-carrier@oc.local', name: 'OC Demo Carrier', platformRole: 'SHIPPING', role: 'CLERK', passwordHash: hash },
+      { id: 'oc-demo-carrier', tenantId: carrierTenant.id, roleId: roleCarrier.id, email: 'demo-carrier@oc.local', name: 'OC Demo Carrier', platformRole: 'SHIPPING', role: 'LOGISTICS_COORDINATOR', passwordHash: hash },
     ] as const;
     for (const u of users) {
       await prisma.user.upsert({ where: { email: u.email }, update: { ...u, status: 'ACTIVE', deletedAt: null }, create: { ...u, status: 'ACTIVE' } });
