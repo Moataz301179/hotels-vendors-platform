@@ -74,7 +74,10 @@ export default async function LocalCataloguePreview({
   const photos: Record<string, string> = {};
   for (const department of selected) {
     for (const product of department.products) {
-      photos[product.id] = await localPhotoDataUrl(product.photoFile);
+      // A photo that fails the gate at render time is skipped; the buyer
+      // payload builder drops the card, and an emptied department stays hidden.
+      const photo = await localPhotoDataUrl(product.photoFile);
+      if (photo) photos[product.id] = photo;
     }
   }
 

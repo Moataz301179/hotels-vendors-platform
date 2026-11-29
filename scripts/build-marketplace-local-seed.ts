@@ -1,12 +1,12 @@
 /**
  * Local-only seed builder for slice 1. Reads the external stage manifest and
  * local image folder, writes a self-contained seed + quarantine list and copies
- * only the images that are actually listed. No network, no publish, no deploy.
+ * only the images that pass the quality gate. No network, no publish, no deploy.
  *
  *   npx tsx scripts/build-marketplace-local-seed.ts
  */
 
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Papa from "papaparse";
@@ -14,7 +14,12 @@ import {
   buildRegistryLabelIndex,
   loadCategoryTree,
 } from "../lib/marketplace-local/category-tree";
-import { classifySeedRows, type SeedRow } from "../lib/marketplace-local/seed";
+import {
+  MIN_IMAGE_DIMENSION,
+  evaluateProductImage,
+  type EvaluatedImage,
+} from "../lib/marketplace-local/image-quality";
+import { classifySeedRows, crawlScore, type SeedRow } from "../lib/marketplace-local/seed";
 import {
   REGISTRY_CATEGORIES,
   REGISTRY_CATEGORY_META,
@@ -29,6 +34,7 @@ const IMAGES =
   "/Users/Moatazi/hv-work/stage-catalog/images";
 const OUT = path.join(ROOT, "data", "marketplace-local");
 const PHOTOS = path.join(OUT, "photos-pending-rights");
+const GENERATED_PHOTO = /^\d{5}_[a-f0-9]{10}\.jpg$/i;
 
 async function main() {
   const [treeRaw, mappingRaw, csv] = await Promise.all([
@@ -60,6 +66,7 @@ async function main() {
     const supplier = (raw.supplier ?? "").trim();
     // Only the 200 rows that actually carry a product name and supplier.
     if (!name || !supplier) return;
+    const crawlQuality = crawlScore(Number(raw.quality_score ?? raw.crawl_quality_score));
     rows.push({
       sourceRow: index + 2, // manifest line number, header is line 1
       name,
@@ -67,8 +74,35 @@ async function main() {
       registryCategory: (raw.category ?? "").trim(),
       imageUrl: (raw.image_url ?? "").trim(),
       localFile: (raw.local_file ?? "").trim(),
+      crawlQualityScore: crawlQuality,
     });
   });
+
+  // Gate every referenced local image once. The gate resizes nothing: it reads
+  // metadata, samples the border/alpha and composites cut-outs on white.
+  const evaluations = new Map<string, EvaluatedImage>();
+  for (const row of rows) {
+    if (!row.localFile || evaluations.has(row.localFile)) continue;
+    const source = path.join(IMAGES, row.localFile);
+    evaluations.set(
+      row.localFile,
+      existsSync(source)
+        ? await evaluateProductImage(await readFile(source))
+        : { report: {
+            ok: false,
+            reason: "IMAGE_UNREADABLE",
+            width: 0,
+            height: 0,
+            aspectRatio: null,
+            background: "unresolved",
+            checks: { minResolution: false, aspectRatio: false, background: false },
+            localScore: 0,
+            borderDarkFraction: null,
+            transparentFraction: null,
+            composited: false,
+          }, bytes: Buffer.alloc(0) },
+    );
+  }
 
   const { listed, quarantine } = classifySeedRows({
     rows,
@@ -76,11 +110,22 @@ async function main() {
     registryLabelIndex,
     registryLabels,
     photoExists: (localFile) => existsSync(path.join(IMAGES, localFile)),
+    imageQuality: (localFile) => evaluations.get(localFile),
   });
 
   await mkdir(PHOTOS, { recursive: true });
+  const keptPhotos = new Set<string>();
   for (const product of listed) {
-    await copyFile(path.join(IMAGES, product.photoFile), path.join(PHOTOS, product.photoFile));
+    const evaluation = evaluations.get(product.photoFile);
+    if (!evaluation?.report.ok) continue;
+    await writeFile(path.join(PHOTOS, product.photoFile), evaluation.bytes);
+    keptPhotos.add(product.photoFile);
+  }
+  // Remove only previously generated seed photos that are no longer listed.
+  for (const existing of await readdir(PHOTOS)) {
+    if (GENERATED_PHOTO.test(existing) && !keptPhotos.has(existing)) {
+      await unlink(path.join(PHOTOS, existing));
+    }
   }
 
   await writeFile(
@@ -92,6 +137,11 @@ async function main() {
         published: false,
         rightsStatus: "PENDING_RIGHTS",
         localOnly: true,
+        qualityGate: {
+          minDimension: MIN_IMAGE_DIMENSION,
+          basis: "local-image-checks",
+          note: "crawl v4 quality_score (1-3) wins when present; localScore is kept for reconciliation",
+        },
         products: listed,
       },
       null,
@@ -103,7 +153,7 @@ async function main() {
     `${JSON.stringify(
       {
         version: tree.version,
-        note: "Rows the mapping file cannot place, or rows without a real local photo. Never guessed.",
+        note: "Rows the mapping file cannot place, rows without a real local photo, and rows whose image fails the quality gate. Never guessed.",
         entries: quarantine,
       },
       null,
@@ -115,7 +165,20 @@ async function main() {
     acc[product.departmentKey] = (acc[product.departmentKey] ?? 0) + 1;
     return acc;
   }, {});
-  console.log(JSON.stringify({ namedRows: rows.length, listed: listed.length, quarantine: quarantine.length, byDepartment }, null, 2));
+  const droppedByDepartmentReason: Record<string, Record<string, number>> = {};
+  for (const entry of quarantine) {
+    const department = entry.departmentKey ?? "unmapped";
+    droppedByDepartmentReason[department] ??= {};
+    droppedByDepartmentReason[department][entry.reason] =
+      (droppedByDepartmentReason[department][entry.reason] ?? 0) + 1;
+  }
+  console.log(JSON.stringify({
+    namedRows: rows.length,
+    listed: listed.length,
+    quarantine: quarantine.length,
+    byDepartment,
+    droppedByDepartmentReason,
+  }, null, 2));
 }
 
 void main();

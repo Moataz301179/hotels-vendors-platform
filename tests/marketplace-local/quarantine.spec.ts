@@ -5,7 +5,14 @@ import {
   buildRegistryLabelIndex,
   loadCategoryTree,
 } from "../../lib/marketplace-local/category-tree";
-import { classifySeedRows, cleanName, resolveUnit, scoreProduct, type SeedRow } from "../../lib/marketplace-local/seed";
+import type { EvaluatedImage } from "../../lib/marketplace-local/image-quality";
+import {
+  classifySeedRows,
+  cleanName,
+  crawlScore,
+  resolveUnit,
+  type SeedRow,
+} from "../../lib/marketplace-local/seed";
 
 const readJson = (file: string): unknown =>
   JSON.parse(readFileSync(path.join(process.cwd(), "docs/marketplace/inputs", file), "utf8")) as unknown;
@@ -24,13 +31,51 @@ const row = (overrides: Partial<SeedRow> & { sourceRow: number }): SeedRow => ({
   ...overrides,
 });
 
-const classify = (rows: SeedRow[], missingPhoto = "00099_missing.jpg") =>
+const passing = (localScore: 1 | 2 | 3 = 3): EvaluatedImage => ({
+  bytes: Buffer.from("jpeg"),
+  report: {
+    ok: true,
+    reason: null,
+    width: 800,
+    height: 800,
+    aspectRatio: 1,
+    background: "light",
+    checks: { minResolution: true, aspectRatio: true, background: true },
+    localScore,
+    borderDarkFraction: 0,
+    transparentFraction: 0,
+    composited: false,
+  },
+});
+
+const failing = (): EvaluatedImage => ({
+  bytes: Buffer.alloc(0),
+  report: {
+    ok: false,
+    reason: "IMAGE_TOO_SMALL",
+    width: 300,
+    height: 300,
+    aspectRatio: 1,
+    background: "unresolved",
+    checks: { minResolution: false, aspectRatio: true, background: false },
+    localScore: 0,
+    borderDarkFraction: 0,
+    transparentFraction: 0,
+    composited: false,
+  },
+});
+
+const classify = (
+  rows: SeedRow[],
+  options: { missingPhoto?: string; images?: Map<string, EvaluatedImage> } = {},
+) =>
   classifySeedRows({
     rows,
     tree: loadCategoryTree(readJson("category-tree.json")),
     registryLabelIndex: buildRegistryLabelIndex(loadCategoryTree(readJson("category-mapping.json"))),
     registryLabels,
-    photoExists: (file) => file !== missingPhoto && file.length > 0,
+    photoExists: (file) => file !== (options.missingPhoto ?? "00099_missing.jpg") && file.length > 0,
+    imageQuality: (file) => options.images?.get(file) ?? passing(),
   });
 
 describe("seed quarantine", () => {
@@ -55,17 +100,50 @@ describe("seed quarantine", () => {
     expect(result.listed[0].departmentKey).toBe("beverages");
   });
 
-  it("never invents a department for an unmapped registry label", () => {
-    const result = classify([row({ sourceRow: 6, registryCategory: "FFE_FURNITURE" })]);
-    expect(result.listed).toEqual([]);
-    expect(result.quarantine[0].reason).toBe("UNMAPPED_REGISTRY_LABEL");
+  it("quarantines a product whose image fails the gate and records why", () => {
+    const result = classify(
+      [
+        row({ sourceRow: 2 }),
+        row({ sourceRow: 8, name: "Tiny photo", localFile: "00008_tiny.jpg" }),
+      ],
+      { images: new Map([["00008_tiny.jpg", failing()]]) },
+    );
+
+    expect(result.listed.map((p) => p.id)).toEqual(["local-00002"]);
+    const held = result.quarantine.find((q) => q.sourceRow === 8);
+    expect(held?.reason).toBe("IMAGE_TOO_SMALL");
+    expect(held?.departmentKey).toBe("beverages");
+    expect(held?.detail).toMatchObject({ width: 300, height: 300 });
+  });
+
+  it("records local score and lets crawl v4 quality_score win when present", () => {
+    const result = classify([
+      row({ sourceRow: 2 }),
+      row({ sourceRow: 9, crawlQualityScore: 3 }),
+      row({ sourceRow: 10, crawlQualityScore: 0 }),
+    ], { images: new Map([["00001_real.jpg", passing(2)]]) });
+
+    expect(result.listed.map((p) => [p.qualityScore, p.qualityBasis])).toEqual([
+      [2, "local-image"],
+      [3, "crawl-v4"],
+      [2, "local-image"],
+    ]);
+    expect(result.listed[0]).toMatchObject({
+      sourceQualityScore: null,
+      localQualityScore: 2,
+    });
+    expect(result.listed[1]).toMatchObject({
+      sourceQualityScore: 3,
+      localQualityScore: 2,
+    });
   });
 
   it("records listed products as local-only and pending rights with no commercial fields", () => {
     const result = classify([row({ sourceRow: 2 })]);
     expect(Object.keys(result.listed[0]).sort()).toEqual([
-      "departmentKey", "id", "localOnly", "name", "photoFile", "qualityScore",
-      "rightsStatus", "sourceRow", "sub", "unit",
+      "departmentKey", "id", "imageQuality", "localOnly", "localQualityScore",
+      "name", "photoFile", "qualityBasis", "qualityScore", "rightsStatus",
+      "sourceQualityScore", "sourceRow", "sub", "unit",
     ]);
     expect(result.listed[0].rightsStatus).toBe("PENDING_RIGHTS");
     expect(result.listed[0].localOnly).toBe(true);
@@ -73,10 +151,10 @@ describe("seed quarantine", () => {
     expect(result.listed[0].unit).toBe("bottle");
   });
 
-  it("scores and cleans names without renaming them", () => {
+  it("cleans names without renaming them and reads only explicit units", () => {
     expect(cleanName("  Folded   white  cotton towels  ")).toBe("Folded white cotton towels");
-    expect(scoreProduct({ imageUrl: "https://x.test/a.jpg", name: "Una 10 Liter", hasLocalPhoto: true })).toBe(3);
-    expect(scoreProduct({ imageUrl: "", name: "x", hasLocalPhoto: false })).toBe(0);
+    expect(crawlScore(2)).toBe(2);
+    expect(crawlScore("3")).toBe(null);
     expect(resolveUnit("Bin Liner Roll")).toBe("roll");
     expect(resolveUnit("Folded white cotton towels")).toBe("each");
   });

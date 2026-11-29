@@ -12,6 +12,11 @@ import {
   type CategoryTree,
   type Department,
 } from "./category-tree";
+import type {
+  EvaluatedImage,
+  ImageQualityReport,
+  ImageRejectReason,
+} from "./image-quality";
 
 export type SeedRow = {
   sourceRow: number;
@@ -20,6 +25,8 @@ export type SeedRow = {
   registryCategory: string;
   imageUrl: string;
   localFile: string;
+  /** Optional crawl v4 hint, 1-3. Absent from the current stage manifest. */
+  crawlQualityScore?: number | null;
 };
 
 export type ListedProduct = {
@@ -29,7 +36,13 @@ export type ListedProduct = {
   unit: string;
   departmentKey: string;
   sub: string | null;
-  qualityScore: 0 | 1 | 2 | 3;
+  /** Effective score used by rotation: crawl hint when present, else local. */
+  qualityScore: 1 | 2 | 3;
+  /** Recorded separately so crawl v4 and local checks can be reconciled. */
+  sourceQualityScore: 1 | 2 | 3 | null;
+  localQualityScore: 1 | 2 | 3;
+  qualityBasis: "crawl-v4" | "local-image";
+  imageQuality: ImageQualityReport;
   photoFile: string;
   rightsStatus: "PENDING_RIGHTS";
   localOnly: true;
@@ -40,12 +53,21 @@ export type QuarantineReason =
   | "MISSING_REGISTRY_CATEGORY"
   | "UNKNOWN_REGISTRY_CATEGORY"
   | "UNMAPPED_REGISTRY_LABEL"
-  | "MISSING_LOCAL_PHOTO";
+  | "MISSING_LOCAL_PHOTO"
+  | ImageRejectReason;
 
 export type QuarantineEntry = {
   sourceRow: number;
   name: string;
   reason: QuarantineReason;
+  departmentKey?: string;
+  detail?: {
+    width: number;
+    height: number;
+    aspectRatio: number | null;
+    borderDarkFraction: number | null;
+    transparentFraction: number | null;
+  };
 };
 
 export type Classification = {
@@ -58,23 +80,11 @@ export function cleanName(value: string): string {
   return value.trim().replace(/\s+/g, " ");
 }
 
-/** Scoring implements the three points defined by tree.quality_score.points. */
-export function scoreProduct(input: {
-  imageUrl: string;
-  name: string;
-  hasLocalPhoto: boolean;
-}): 0 | 1 | 2 | 3 {
-  let score = 0;
-  if (input.hasLocalPhoto && /^https?:\/\//i.test(input.imageUrl.trim())) score += 1;
-  const name = cleanName(input.name);
-  if (/[\p{L}]/u.test(name) && name.length >= 4) score += 1;
-  if (
-    name.length >= 8 &&
-    (/\s/.test(name) || /[\u0600-\u06FF]/.test(name))
-  ) {
-    score += 1;
-  }
-  return score as 0 | 1 | 2 | 3;
+/** Crawl v4 scores are 1-3; anything else (including today's empty column) is absent. */
+export function crawlScore(value: unknown): 1 | 2 | 3 | null {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 3
+    ? (value as 1 | 2 | 3)
+    : null;
 }
 
 const CONTAINER_UNITS: { pattern: RegExp; unit: string }[] = [
@@ -129,6 +139,8 @@ export function classifySeedRows(input: {
   /** Registry code -> human label, from the repo's REGISTRY_CATEGORY_META. */
   registryLabels: Record<string, string>;
   photoExists: (localFile: string) => boolean;
+  /** Gate result for each local file, precomputed by the seed builder. */
+  imageQuality: (localFile: string) => EvaluatedImage | undefined;
 }): Classification {
   const listed: ListedProduct[] = [];
   const quarantine: QuarantineEntry[] = [];
@@ -136,8 +148,18 @@ export function classifySeedRows(input: {
 
   for (const row of input.rows) {
     const name = cleanName(row.name);
-    const hold = (reason: QuarantineReason) => {
-      quarantine.push({ sourceRow: row.sourceRow, name, reason });
+    const hold = (
+      reason: QuarantineReason,
+      detail?: QuarantineEntry["detail"],
+      departmentKey?: string,
+    ) => {
+      quarantine.push({
+        sourceRow: row.sourceRow,
+        name,
+        reason,
+        ...(departmentKey ? { departmentKey } : {}),
+        ...(detail ? { detail } : {}),
+      });
     };
 
     if (!name) {
@@ -153,21 +175,39 @@ export function classifySeedRows(input: {
       hold("UNKNOWN_REGISTRY_CATEGORY");
       continue;
     }
-    const departmentKey = resolveDepartmentKey(registryLabel, input.registryLabelIndex);
+    const departmentKey = resolveDepartmentKey(registryLabel, input.registryLabelIndex) ?? undefined;
     if (!departmentKey) {
       hold("UNMAPPED_REGISTRY_LABEL");
       continue;
     }
     const department = departments.get(departmentKey);
     if (!department) {
-      hold("UNMAPPED_REGISTRY_LABEL");
+      hold("UNMAPPED_REGISTRY_LABEL", undefined, departmentKey);
       continue;
     }
     if (!row.localFile || !input.photoExists(row.localFile)) {
-      hold("MISSING_LOCAL_PHOTO");
+      hold("MISSING_LOCAL_PHOTO", undefined, departmentKey);
       continue;
     }
 
+    const evaluation = input.imageQuality(row.localFile);
+    if (!evaluation || !evaluation.report.ok) {
+      const report = evaluation?.report;
+      hold(report?.reason ?? "IMAGE_UNREADABLE", report
+        ? {
+            width: report.width,
+            height: report.height,
+            aspectRatio: report.aspectRatio,
+            borderDarkFraction: report.borderDarkFraction,
+            transparentFraction: report.transparentFraction,
+          }
+        : undefined, departmentKey);
+      continue;
+    }
+
+    const sourceQualityScore = crawlScore(row.crawlQualityScore);
+    // A passing image always has a 1-3 local score; 0 is reserved for rejects.
+    const localQualityScore = evaluation.report.localScore as 1 | 2 | 3;
     listed.push({
       id: `local-${String(row.sourceRow).padStart(5, "0")}`,
       sourceRow: row.sourceRow,
@@ -175,11 +215,11 @@ export function classifySeedRows(input: {
       unit: resolveUnit(name),
       departmentKey,
       sub: subForProduct(name, department),
-      qualityScore: scoreProduct({
-        imageUrl: row.imageUrl,
-        name,
-        hasLocalPhoto: true,
-      }),
+      qualityScore: sourceQualityScore ?? localQualityScore,
+      sourceQualityScore,
+      localQualityScore,
+      qualityBasis: sourceQualityScore ? "crawl-v4" : "local-image",
+      imageQuality: evaluation.report,
       photoFile: row.localFile,
       rightsStatus: "PENDING_RIGHTS",
       localOnly: true,

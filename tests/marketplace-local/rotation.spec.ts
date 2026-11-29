@@ -41,6 +41,19 @@ describe("rotation", () => {
     expect(selected.every((p) => p.qualityScore === 3)).toBe(true);
   });
 
+  it("puts a crawl v4 score 3 ahead of local scores below 3", () => {
+    const products = [
+      { ...item("crawl-three", "beverages", 3), qualityBasis: "crawl-v4" as const },
+      { ...item("local-two-a", "beverages", 2), qualityBasis: "local-image" as const },
+      { ...item("local-two-b", "beverages", 2), qualityBasis: "local-image" as const },
+    ];
+    expect(rotateSelection(products, "beverages", "crawl-first", 3).map((p) => p.id)).toEqual([
+      "crawl-three",
+      "local-two-a",
+      "local-two-b",
+    ]);
+  });
+
   it("fills the remainder with score 2 when score 3 is insufficient", () => {
     const products = [
       item("three", "beverages", 3),

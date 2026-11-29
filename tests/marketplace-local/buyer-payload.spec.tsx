@@ -22,6 +22,22 @@ const product = (overrides: Partial<ListedProduct> & { id: string }): ListedProd
   departmentKey: "food-dry-goods",
   sub: "Rice, pasta & grains",
   qualityScore: 3,
+  sourceQualityScore: null,
+  localQualityScore: 3,
+  qualityBasis: "local-image",
+  imageQuality: {
+    ok: true,
+    reason: null,
+    width: 800,
+    height: 800,
+    aspectRatio: 1,
+    background: "light",
+    checks: { minResolution: true, aspectRatio: true, background: true },
+    localScore: 3,
+    borderDarkFraction: 0,
+    transparentFraction: 0,
+    composited: false,
+  },
   photoFile: "00001_local.jpg",
   rightsStatus: "PENDING_RIGHTS",
   localOnly: true,
@@ -103,5 +119,17 @@ describe("buyer payload", () => {
     expect(catalogue.sidebar[0].sub.map((s) => s.label)).toEqual(["Rice, pasta & grains"]);
     expect(catalogue.sidebar[1].sub).toEqual([]);
     expect(catalogue.departments.map((d) => d.key)).toEqual(["food-dry-goods", "beverages"]);
+  });
+
+  it("renders card photos contained on white, never cropped or stretched", () => {
+    const css = readFileSync(
+      path.join(process.cwd(), "components/marketplace-local/catalogue.module.css"),
+      "utf8",
+    );
+    const photoRule = css.match(/\.photo\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(photoRule).toContain("object-fit: contain");
+    expect(photoRule).toContain("background: #fff");
+    expect(photoRule).not.toContain("object-fit: cover");
+    expect(renderToStaticMarkup(<LocalCatalogue catalogue={build()} />)).toContain("<img");
   });
 });

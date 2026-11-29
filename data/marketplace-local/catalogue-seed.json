@@ -4,6 +4,11 @@
   "published": false,
   "rightsStatus": "PENDING_RIGHTS",
   "localOnly": true,
+  "qualityGate": {
+    "minDimension": 400,
+    "basis": "local-image-checks",
+    "note": "crawl v4 quality_score (1-3) wins when present; localScore is kept for reconciliation"
+  },
   "products": [
     {
       "id": "local-00013",
@@ -12,7 +17,27 @@
       "unit": "bottle",
       "departmentKey": "beverages",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 1,
+      "sourceQualityScore": null,
+      "localQualityScore": 1,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 571,
+        "height": 800,
+        "aspectRatio": 0.71375,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "00011_061bec903f.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -24,7 +49,27 @@
       "unit": "bottle",
       "departmentKey": "beverages",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 1,
+      "sourceQualityScore": null,
+      "localQualityScore": 1,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 571,
+        "height": 800,
+        "aspectRatio": 0.71375,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "00014_8095547d1e.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -36,7 +81,27 @@
       "unit": "bottle",
       "departmentKey": "beverages",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 1,
+      "sourceQualityScore": null,
+      "localQualityScore": 1,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 571,
+        "height": 800,
+        "aspectRatio": 0.71375,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "00015_1c9daefbb3.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -48,7 +113,27 @@
       "unit": "jar",
       "departmentKey": "beverages",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 1,
+      "sourceQualityScore": null,
+      "localQualityScore": 1,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 571,
+        "height": 800,
+        "aspectRatio": 0.71375,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "00023_9e7edca4ea.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -60,7 +145,27 @@
       "unit": "each",
       "departmentKey": "food-dry-goods",
       "sub": null,
-      "qualityScore": 2,
+      "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 696,
+        "height": 800,
+        "aspectRatio": 0.87,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00043_4cb355421b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -72,7 +177,27 @@
       "unit": "each",
       "departmentKey": "food-dry-goods",
       "sub": null,
-      "qualityScore": 2,
+      "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 696,
+        "height": 800,
+        "aspectRatio": 0.87,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00044_482286ab85.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -85,6 +210,26 @@
       "departmentKey": "food-dry-goods",
       "sub": "Rice, pasta & grains",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00045_3356799213.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -97,6 +242,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00047_6724a23413.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -109,6 +274,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00049_927449feaf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -121,6 +306,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00051_287ef7d5c1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -133,6 +338,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00067_29441e1483.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -145,6 +370,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00070_b23afcb59d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -157,6 +402,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00071_e43f4d435e.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -169,6 +434,26 @@
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00072_b109d049cb.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -181,6 +466,26 @@
       "departmentKey": "beverages",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00079_78ea3e4973.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -193,6 +498,26 @@
       "departmentKey": "fresh-chilled-frozen",
       "sub": "Frozen vegetables & ready items",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00224_7f880c7ec1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -205,19 +530,27 @@
       "departmentKey": "fresh-chilled-frozen",
       "sub": "Fruits & vegetables",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.006147540983606557,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00226_bd173d2caa.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00318",
-      "sourceRow": 318,
-      "name": "Yamy 200g Pasta Spaghetti",
-      "unit": "each",
-      "departmentKey": "food-dry-goods",
-      "sub": "Rice, pasta & grains",
-      "qualityScore": 3,
-      "photoFile": "00320_4b8b290f7f.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -228,7 +561,27 @@
       "unit": "each",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "00335_6b26ca815b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -240,7 +593,27 @@
       "unit": "each",
       "departmentKey": "linen-textiles",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 514,
+        "aspectRatio": 1.556420233463035,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.041325136612021855,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00370_409d403609.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -252,7 +625,27 @@
       "unit": "each",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 514,
+        "aspectRatio": 1.556420233463035,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00371_653953fbdf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -265,6 +658,26 @@
       "departmentKey": "beverages",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 603,
+        "height": 800,
+        "aspectRatio": 0.75375,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00457_04c053c785.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -277,6 +690,26 @@
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00541_29b8193022.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -289,6 +722,26 @@
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00542_959e8d3f4f.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -301,6 +754,26 @@
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00544_85af932b91.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -313,6 +786,26 @@
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0020491803278688526,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00562_4469f781a7.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -325,6 +818,26 @@
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0020491803278688526,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00572_74eee904cf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -337,6 +850,26 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 512,
+        "aspectRatio": 1.5625,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00620_d3cd2a6d24.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -349,6 +882,26 @@
       "departmentKey": "linen-textiles",
       "sub": "Pillows, duvets & protectors",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.02971311475409836,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00621_c9e03887ed.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -361,6 +914,26 @@
       "departmentKey": "linen-textiles",
       "sub": "Bed linen",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 800,
+        "aspectRatio": 0.75,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00623_33486e6625.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -373,6 +946,26 @@
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 800,
+        "aspectRatio": 0.75,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00626_335afe2460.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -385,6 +978,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00628_36ecffeb85.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -397,6 +1010,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.045423497267759565,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00630_7f3aec919e.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -409,6 +1042,26 @@
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00639_cc225b4cc7.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -421,6 +1074,26 @@
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00651_a9a048bf89.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -433,6 +1106,26 @@
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00664_63f6c8d74a.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -445,6 +1138,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00667_2d0777db83.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -456,7 +1169,27 @@
       "unit": "each",
       "departmentKey": "beverages",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 450,
+        "aspectRatio": 1.7777777777777777,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00680_467a02f49c.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -468,7 +1201,27 @@
       "unit": "each",
       "departmentKey": "beverages",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 450,
+        "aspectRatio": 1.7777777777777777,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.010245901639344262,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00682_8a63c8240d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -481,6 +1234,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": "Laundry & fabric care",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00696_b6c0d51e29.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -492,7 +1265,27 @@
       "unit": "each",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.001366120218579235,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "00699_02cd19c83c.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -505,6 +1298,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00705_c07c5e63bd.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -517,6 +1330,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00708_9249a82c4b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -529,6 +1362,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00831_fe98d53fea.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -541,6 +1394,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00832_7b792adb18.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -553,6 +1426,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00841_81848529df.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -565,31 +1458,27 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00842_639626032e.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00859",
-      "sourceRow": 859,
-      "name": "window-clean",
-      "unit": "each",
-      "departmentKey": "housekeeping-cleaning",
-      "sub": null,
-      "qualityScore": 2,
-      "photoFile": "00873_ceed0da032.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00863",
-      "sourceRow": 863,
-      "name": "Degrease Plus",
-      "unit": "each",
-      "departmentKey": "housekeeping-cleaning",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "00877_8d6cc0317a.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -600,7 +1489,27 @@
       "unit": "each",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
-      "qualityScore": 2,
+      "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.11748633879781421,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00959_b7539cd7a1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -612,20 +1521,28 @@
       "unit": "each",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 400,
+        "aspectRatio": 1.5,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00967_c0033da535.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00919",
-      "sourceRow": 919,
-      "name": "أرز وحبوب",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "00969_6cb388cc02.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -636,7 +1553,27 @@
       "unit": "each",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
-      "qualityScore": 2,
+      "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00987_df43c951dd.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -648,7 +1585,27 @@
       "unit": "each",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
-      "qualityScore": 2,
+      "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "00990_4eb7ca54a5.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -661,6 +1618,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01033_a5468e12c7.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -673,6 +1650,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 602,
+        "aspectRatio": 0.9966777408637874,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01034_286e3f1265.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -685,6 +1682,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 602,
+        "aspectRatio": 0.9966777408637874,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01035_aa9a387876.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -697,43 +1714,27 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 602,
+        "aspectRatio": 0.9966777408637874,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01040_77b6a161e0.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01005",
-      "sourceRow": 1005,
-      "name": "Guest Towel 100% Cotton (40 × 60 cm)",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "01058_7e7f03ff56.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01006",
-      "sourceRow": 1006,
-      "name": "Beach Towel 100% Cotton (180x80 cm)",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": "Pool & beach towels",
-      "qualityScore": 3,
-      "photoFile": "01059_8caad47d28.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01008",
-      "sourceRow": 1008,
-      "name": "Printed Honeycomb Coverlet 100% Cotton (180 × 240 cm)",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "01061_8438a6011f.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -745,6 +1746,26 @@
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 529,
+        "aspectRatio": 1.1342155009451795,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0006830601092896175,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01090_98d6b0fc0d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -757,6 +1778,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 529,
+        "aspectRatio": 1.1342155009451795,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.009221311475409836,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01092_4f99cda3ea.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -769,6 +1810,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 529,
+        "aspectRatio": 1.1342155009451795,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01093_e83571c77f.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -781,6 +1842,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 529,
+        "aspectRatio": 1.1342155009451795,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.005122950819672131,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01094_8046a89611.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -793,6 +1874,26 @@
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 529,
+        "aspectRatio": 1.1342155009451795,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01097_0ec174d642.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -805,19 +1906,27 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 757,
+        "aspectRatio": 1.0568031704095113,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.005122950819672131,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01141_1bf4bb319a.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01119",
-      "sourceRow": 1119,
-      "name": "Frozen Vegetables for Stuffing",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": "Frozen vegetables & ready items",
-      "qualityScore": 3,
-      "photoFile": "01173_3fefa5b796.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -828,7 +1937,27 @@
       "unit": "roll",
       "departmentKey": "paper-disposables",
       "sub": "Garbage bags & bin liners",
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 460,
+        "aspectRatio": 1.7391304347826086,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01226_838867c859.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -841,6 +1970,26 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.1092896174863388,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01267_18686979a2.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -853,19 +2002,27 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.05703551912568306,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01281_c35a2c0ac4.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01269",
-      "sourceRow": 1269,
-      "name": "Lace Trim Cotton Sheet Set",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "01323_3c8d6b446c.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -877,6 +2034,26 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.01092896174863388,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01347_13ce3ebd2d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -889,6 +2066,26 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.10075136612021858,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01353_c3362562b4.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -901,6 +2098,26 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01359_40c302196d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -912,7 +2129,27 @@
       "unit": "each",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.004439890710382513,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "01392_3800c87abc.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -924,7 +2161,27 @@
       "unit": "each",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.0006830601092896175,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "01401_6587cea023.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -937,6 +2194,26 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 533,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.01639344262295082,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01442_e0f2b5c8fc.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -949,6 +2226,26 @@
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 666,
+        "aspectRatio": 0.8003003003003003,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01462_0220470e60.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -960,20 +2257,28 @@
       "unit": "each",
       "departmentKey": "linen-textiles",
       "sub": null,
-      "qualityScore": 2,
-      "photoFile": "01464_5264310e10.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01409",
-      "sourceRow": 1409,
-      "name": "Bath Mat Versace",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": "Bath towels & robes",
       "qualityScore": 3,
-      "photoFile": "01466_b701670516.jpg",
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 627,
+        "aspectRatio": 0.8500797448165869,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
+      "photoFile": "01464_5264310e10.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -985,6 +2290,26 @@
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 777,
+        "aspectRatio": 1.0296010296010296,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01595_45a141309c.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -997,31 +2322,27 @@
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01600_6d16e6d5f0.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01543",
-      "sourceRow": 1543,
-      "name": "La Maison Du Café American Coffee",
-      "unit": "each",
-      "departmentKey": "beverages",
-      "sub": "Coffee",
-      "qualityScore": 3,
-      "photoFile": "01602_f61a100e8b.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01563",
-      "sourceRow": 1563,
-      "name": "Frozen cauliflower",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "01624_b3fcfef226.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1032,7 +2353,27 @@
       "unit": "each",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.08025956284153006,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "01630_267998cafe.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1044,7 +2385,27 @@
       "unit": "each",
       "departmentKey": "food-dry-goods",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "01692_42fef0d7eb.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1057,6 +2418,26 @@
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01703_296225936b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1069,6 +2450,26 @@
       "departmentKey": "beverages",
       "sub": "Water",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.00034153005464480874,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01709_62eb8caa58.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1081,6 +2482,26 @@
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 533,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01744_7c3e9055f4.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1093,6 +2514,26 @@
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 533,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01745_8f44308655.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1105,43 +2546,27 @@
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 533,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "01746_7713672ccc.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01854",
-      "sourceRow": 1854,
-      "name": "Scented tissues refreshing fragrance Glory Tissues",
-      "unit": "each",
-      "departmentKey": "paper-disposables",
-      "sub": "Tissues & napkins",
-      "qualityScore": 3,
-      "photoFile": "01925_637aa6816f.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01855",
-      "sourceRow": 1855,
-      "name": "Designer tissue box stylish and soft Glory Tissues",
-      "unit": "box",
-      "departmentKey": "paper-disposables",
-      "sub": "Tissues & napkins",
-      "qualityScore": 3,
-      "photoFile": "01926_c901a351ac.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01861",
-      "sourceRow": 1861,
-      "name": "Butter",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": null,
-      "qualityScore": 2,
-      "photoFile": "01932_b71ba33c69.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1153,6 +2578,26 @@
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 700,
+        "height": 700,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02170_46b754f940.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1165,6 +2610,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0010245901639344263,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02176_8e9b11d5f0.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1176,20 +2641,28 @@
       "unit": "pack",
       "departmentKey": "paper-disposables",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 519,
+        "height": 481,
+        "aspectRatio": 1.079002079002079,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "02179_9b81f871d9.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02091",
-      "sourceRow": 2091,
-      "name": "Stretch Wrap",
-      "unit": "each",
-      "departmentKey": "paper-disposables",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "02180_cd78310fd0.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1201,6 +2674,26 @@
       "departmentKey": "beverages",
       "sub": null,
       "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 500,
+        "height": 750,
+        "aspectRatio": 0.6666666666666666,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02226_fcc7ec0c37.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1212,20 +2705,28 @@
       "unit": "kilogram",
       "departmentKey": "beverages",
       "sub": null,
-      "qualityScore": 3,
-      "photoFile": "02243_3918d388fe.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02241",
-      "sourceRow": 2241,
-      "name": "Olieny",
-      "unit": "each",
-      "departmentKey": "food-dry-goods",
-      "sub": null,
       "qualityScore": 2,
-      "photoFile": "02344_a91b75eaf4.jpg",
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 450,
+        "height": 800,
+        "aspectRatio": 0.5625,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.01092896174863388,
+        "transparentFraction": 0,
+        "composited": false
+      },
+      "photoFile": "02243_3918d388fe.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1237,6 +2738,26 @@
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 640,
+        "height": 800,
+        "aspectRatio": 0.8,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.003756830601092896,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02356_c14dc86a5a.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1249,6 +2770,26 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 640,
+        "height": 800,
+        "aspectRatio": 0.8,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02357_a1423980df.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1261,6 +2802,26 @@
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 640,
+        "height": 800,
+        "aspectRatio": 0.8,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0034153005464480873,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02359_94e0d041ca.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1273,6 +2834,26 @@
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 640,
+        "height": 800,
+        "aspectRatio": 0.8,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0017076502732240437,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02362_f471112441.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1285,6 +2866,26 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 640,
+        "height": 800,
+        "aspectRatio": 0.8,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.020150273224043717,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02363_eb244e7275.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1297,19 +2898,27 @@
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 640,
+        "height": 800,
+        "aspectRatio": 0.8,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0030737704918032786,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02367_f3ff6c48ff.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02354",
-      "sourceRow": 2354,
-      "name": "Elano Still Water 18.9L Gallon",
-      "unit": "each",
-      "departmentKey": "beverages",
-      "sub": "Water",
-      "qualityScore": 3,
-      "photoFile": "02532_9017f7123e.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1320,32 +2929,28 @@
       "unit": "bottle",
       "departmentKey": "beverages",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 1,
+      "sourceQualityScore": null,
+      "localQualityScore": 1,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 436,
+        "aspectRatio": 1.834862385321101,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "02533_212b4d4729.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02356",
-      "sourceRow": 2356,
-      "name": "Elano 600ml Shrink — 12 bottles",
-      "unit": "bottle",
-      "departmentKey": "beverages",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "02534_9551b2b9ba.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02357",
-      "sourceRow": 2357,
-      "name": "Elano 1.5L Shrink — 6 bottles",
-      "unit": "bottle",
-      "departmentKey": "beverages",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "02535_b0b8f00e20.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1357,6 +2962,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Tissues & napkins",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 500,
+        "height": 500,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02537_ffe7f612ce.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1369,6 +2994,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Tissues & napkins",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 662,
+        "height": 504,
+        "aspectRatio": 1.3134920634920635,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0030737704918032786,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02541_fc46dff0e1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1380,7 +3025,27 @@
       "unit": "each",
       "departmentKey": "paper-disposables",
       "sub": "Tissues & napkins",
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 706,
+        "height": 516,
+        "aspectRatio": 1.3682170542635659,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.011612021857923498,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02544_bad38acfcf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1393,6 +3058,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 438,
+        "height": 420,
+        "aspectRatio": 1.042857142857143,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02551_3d2aadc332.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1404,7 +3089,27 @@
       "unit": "roll",
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 566,
+        "height": 414,
+        "aspectRatio": 1.3671497584541064,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02552_876c9fec54.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1417,6 +3122,26 @@
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 481,
+        "height": 494,
+        "aspectRatio": 0.9736842105263158,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.014685792349726777,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02556_56429ab5a5.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1429,6 +3154,26 @@
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 519,
+        "height": 483,
+        "aspectRatio": 1.0745341614906831,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.01912568306010929,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02557_5e53f16713.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1440,7 +3185,27 @@
       "unit": "each",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 800,
+        "aspectRatio": 0.66625,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.004439890710382513,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02558_8df32f0ce4.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1453,6 +3218,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.011953551912568305,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02559_ebdacfe765.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1464,7 +3249,27 @@
       "unit": "each",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 800,
+        "aspectRatio": 0.66625,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.01058743169398907,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02560_7816dacd70.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1477,6 +3282,26 @@
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0194672131147541,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02564_aa6df93352.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1488,7 +3313,27 @@
       "unit": "each",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 800,
+        "aspectRatio": 0.66625,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.0020491803278688526,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02566_0d33af1573.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1500,7 +3345,27 @@
       "unit": "each",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 800,
+        "aspectRatio": 0.66625,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.007172131147540984,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02570_c12b4c2950.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1512,7 +3377,27 @@
       "unit": "each",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 533,
+        "height": 800,
+        "aspectRatio": 0.66625,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.005806010928961749,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02573_a4c23a6745.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1525,91 +3410,27 @@
       "departmentKey": "food-dry-goods",
       "sub": "Rice, pasta & grains",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 600,
+        "height": 800,
+        "aspectRatio": 0.75,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.03551912568306011,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "02843_d41523e5cf.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02664",
-      "sourceRow": 2664,
-      "name": "Creamy Spinach and Mushroom Lasagna",
-      "unit": "each",
-      "departmentKey": "food-dry-goods",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "02844_9c87003359.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02742",
-      "sourceRow": 2742,
-      "name": "Towels Aurum Royal Cotton",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": "Bath towels & robes",
-      "qualityScore": 3,
-      "photoFile": "02922_3e435b0f05.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02759",
-      "sourceRow": 2759,
-      "name": "Bathrobe Sterling",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "02939_a3aa9ea6c2.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02796",
-      "sourceRow": 2796,
-      "name": "Pillows",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": "Pillows, duvets & protectors",
-      "qualityScore": 2,
-      "photoFile": "02979_ac3e5bc0fd.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02797",
-      "sourceRow": 2797,
-      "name": "Beach towel",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": "Pool & beach towels",
-      "qualityScore": 3,
-      "photoFile": "02980_2d41cc9525.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02799",
-      "sourceRow": 2799,
-      "name": "Towels",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": "Bath towels & robes",
-      "qualityScore": 2,
-      "photoFile": "02982_a0ee69c1e2.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02813",
-      "sourceRow": 2813,
-      "name": "Raw poultry with fresh vegetables",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": "Frozen vegetables & ready items",
-      "qualityScore": 3,
-      "photoFile": "02996_04dcc23502.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1621,19 +3442,27 @@
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 602,
+        "height": 800,
+        "aspectRatio": 0.7525,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "03003_e4badb8ebc.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02847",
-      "sourceRow": 2847,
-      "name": "Throws & Blankets",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "03050_c5c9836cc6.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1645,6 +3474,26 @@
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 600,
+        "aspectRatio": 1.3333333333333333,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.0020491803278688526,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "03060_f1ada67799.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1657,19 +3506,27 @@
       "departmentKey": "paper-disposables",
       "sub": "Disposable cups, plates & cutlery",
       "qualityScore": 3,
+      "sourceQualityScore": null,
+      "localQualityScore": 3,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 600,
+        "aspectRatio": 1.3333333333333333,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 3,
+        "borderDarkFraction": 0.10792349726775956,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "03063_f711abc637.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02891",
-      "sourceRow": 2891,
-      "name": "SASKIA Spa skincare",
-      "unit": "each",
-      "departmentKey": "room-supplies-amenities",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "03095_3f29bbfc6a.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1680,7 +3537,27 @@
       "unit": "each",
       "departmentKey": "room-supplies-amenities",
       "sub": "Bathroom accessories",
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 768,
+        "height": 800,
+        "aspectRatio": 0.96,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.03825136612021858,
+        "transparentFraction": 0,
+        "composited": true
+      },
       "photoFile": "03096_31a7c472de.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1692,7 +3569,27 @@
       "unit": "each",
       "departmentKey": "room-supplies-amenities",
       "sub": null,
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 575,
+        "height": 800,
+        "aspectRatio": 0.71875,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.015027322404371584,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "03102_26d90549ad.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1704,7 +3601,27 @@
       "unit": "each",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 450,
+        "aspectRatio": 1.7777777777777777,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.0023907103825136613,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "03228_25a64f8db3.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
@@ -1716,68 +3633,28 @@
       "unit": "each",
       "departmentKey": "linen-textiles",
       "sub": "Bed linen",
-      "qualityScore": 3,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 450,
+        "aspectRatio": 1.7777777777777777,
+        "background": "light",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0,
+        "composited": false
+      },
       "photoFile": "03230_6dd4f69d0d.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-03030",
-      "sourceRow": 3030,
-      "name": "Egyptian Mango",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "03239_c2ebf34f70.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-03032",
-      "sourceRow": 3032,
-      "name": "Facial Tissue Boxes",
-      "unit": "box",
-      "departmentKey": "linen-textiles",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "03241_da44b509c1.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-03037",
-      "sourceRow": 3037,
-      "name": "Frozen Meat",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": "Frozen meat products",
-      "qualityScore": 3,
-      "photoFile": "03246_ea62d9e8f9.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-03038",
-      "sourceRow": 3038,
-      "name": "Cold Cuts",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": null,
-      "qualityScore": 3,
-      "photoFile": "03247_4103a32ca0.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-03040",
-      "sourceRow": 3040,
-      "name": "Frozen Chicken",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": "Frozen chicken products",
-      "qualityScore": 3,
-      "photoFile": "03249_d52ff5ad3b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     }

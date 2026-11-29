@@ -1,6 +1,6 @@
 {
   "version": "2026-11-29",
-  "note": "Rows the mapping file cannot place, or rows without a real local photo. Never guessed.",
+  "note": "Rows the mapping file cannot place, rows without a real local photo, and rows whose image fails the quality gate. Never guessed.",
   "entries": [
     {
       "sourceRow": 43,
@@ -41,6 +41,19 @@
       "sourceRow": 246,
       "name": "Spinach",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 318,
+      "name": "Yamy 200g Pasta Spaghetti",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "food-dry-goods",
+      "detail": {
+        "width": 300,
+        "height": 300,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 489,
@@ -103,6 +116,32 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 859,
+      "name": "window-clean",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "housekeeping-cleaning",
+      "detail": {
+        "width": 300,
+        "height": 300,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 863,
+      "name": "Degrease Plus",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "housekeeping-cleaning",
+      "detail": {
+        "width": 300,
+        "height": 300,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0
+      }
+    },
+    {
       "sourceRow": 864,
       "name": "Degreaser",
       "reason": "MISSING_REGISTRY_CATEGORY"
@@ -111,6 +150,19 @@
       "sourceRow": 871,
       "name": "Softex",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 919,
+      "name": "أرز وحبوب",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 600,
+        "height": 400,
+        "aspectRatio": 1.5,
+        "borderDarkFraction": 0.5799180327868853,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 932,
@@ -125,7 +177,60 @@
     {
       "sourceRow": 985,
       "name": "Fay Multi-Purpose Cleaner Fay",
-      "reason": "MISSING_LOCAL_PHOTO"
+      "reason": "MISSING_LOCAL_PHOTO",
+      "departmentKey": "housekeeping-cleaning"
+    },
+    {
+      "sourceRow": 1005,
+      "name": "Guest Towel 100% Cotton (40 × 60 cm)",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 370,
+        "height": 444,
+        "aspectRatio": 0.8333333333333334,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 1006,
+      "name": "Beach Towel 100% Cotton (180x80 cm)",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 370,
+        "height": 444,
+        "aspectRatio": 0.8333333333333334,
+        "borderDarkFraction": 0.06796448087431695,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 1008,
+      "name": "Printed Honeycomb Coverlet 100% Cotton (180 × 240 cm)",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 370,
+        "height": 444,
+        "aspectRatio": 0.8333333333333334,
+        "borderDarkFraction": 0.03415300546448088,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 1119,
+      "name": "Frozen Vegetables for Stuffing",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.12431693989071038,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 1135,
@@ -136,6 +241,19 @@
       "sourceRow": 1174,
       "name": "Industrial Stretch Film",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1269,
+      "name": "Lace Trim Cotton Sheet Set",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.20594262295081966,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 1279,
@@ -173,9 +291,87 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 1409,
+      "name": "Bath Mat Versace",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 533,
+        "height": 354,
+        "aspectRatio": 1.5056497175141244,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 1543,
+      "name": "La Maison Du Café American Coffee",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "beverages",
+      "detail": {
+        "width": 300,
+        "height": 300,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.08094262295081968,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 1563,
+      "name": "Frozen cauliflower",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 600,
+        "height": 600,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.4573087431693989,
+        "transparentFraction": 0
+      }
+    },
+    {
       "sourceRow": 1677,
       "name": "1/2 Trans/Black Plate",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1854,
+      "name": "Scented tissues refreshing fragrance Glory Tissues",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "paper-disposables",
+      "detail": {
+        "width": 300,
+        "height": 300,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.5187841530054644,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 1855,
+      "name": "Designer tissue box stylish and soft Glory Tissues",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "paper-disposables",
+      "detail": {
+        "width": 300,
+        "height": 300,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.01058743169398907,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 1861,
+      "name": "Butter",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 506,
+        "height": 284,
+        "aspectRatio": 1.7816901408450705,
+        "borderDarkFraction": 0.07616120218579235,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 2084,
@@ -193,6 +389,19 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 2091,
+      "name": "Stretch Wrap",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "paper-disposables",
+      "detail": {
+        "width": 700,
+        "height": 371,
+        "aspectRatio": 1.8867924528301887,
+        "borderDarkFraction": 0.00273224043715847,
+        "transparentFraction": 0
+      }
+    },
+    {
       "sourceRow": 2162,
       "name": "Peach Tea",
       "reason": "MISSING_REGISTRY_CATEGORY"
@@ -201,6 +410,19 @@
       "sourceRow": 2166,
       "name": "Strawberry",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2241,
+      "name": "Olieny",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "food-dry-goods",
+      "detail": {
+        "width": 273,
+        "height": 386,
+        "aspectRatio": 0.7072538860103627,
+        "borderDarkFraction": 0.3941256830601093,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 2249,
@@ -223,6 +445,45 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 2354,
+      "name": "Elano Still Water 18.9L Gallon",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "beverages",
+      "detail": {
+        "width": 398,
+        "height": 800,
+        "aspectRatio": 0.4975,
+        "borderDarkFraction": 0.5020491803278688,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 2356,
+      "name": "Elano 600ml Shrink — 12 bottles",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "beverages",
+      "detail": {
+        "width": 800,
+        "height": 697,
+        "aspectRatio": 1.1477761836441893,
+        "borderDarkFraction": 0.5956284153005464,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 2357,
+      "name": "Elano 1.5L Shrink — 6 bottles",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "beverages",
+      "detail": {
+        "width": 799,
+        "height": 800,
+        "aspectRatio": 0.99875,
+        "borderDarkFraction": 0.5741120218579235,
+        "transparentFraction": 0
+      }
+    },
+    {
       "sourceRow": 2364,
       "name": "Classic 450 Tissues",
       "reason": "MISSING_REGISTRY_CATEGORY"
@@ -233,9 +494,35 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 2664,
+      "name": "Creamy Spinach and Mushroom Lasagna",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "food-dry-goods",
+      "detail": {
+        "width": 600,
+        "height": 800,
+        "aspectRatio": 0.75,
+        "borderDarkFraction": 0.3015710382513661,
+        "transparentFraction": 0
+      }
+    },
+    {
       "sourceRow": 2738,
       "name": "Bath Mat Aura",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2742,
+      "name": "Towels Aurum Royal Cotton",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 300,
+        "height": 375,
+        "aspectRatio": 0.8,
+        "borderDarkFraction": 0.02117486338797814,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 2744,
@@ -253,14 +540,170 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 2759,
+      "name": "Bathrobe Sterling",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 300,
+        "height": 450,
+        "aspectRatio": 0.6666666666666666,
+        "borderDarkFraction": 0.16086065573770492,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 2796,
+      "name": "Pillows",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 270,
+        "height": 270,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 2797,
+      "name": "Beach towel",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 270,
+        "height": 270,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.007513661202185792,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 2799,
+      "name": "Towels",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 270,
+        "height": 270,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.22131147540983606,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 2813,
+      "name": "Raw poultry with fresh vegetables",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 500,
+        "height": 334,
+        "aspectRatio": 1.4970059880239521,
+        "borderDarkFraction": 0.7786885245901639,
+        "transparentFraction": 0
+      }
+    },
+    {
       "sourceRow": 2816,
       "name": "Poultry",
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 2847,
+      "name": "Throws & Blankets",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.16325136612021857,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 2891,
+      "name": "SASKIA Spa skincare",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "room-supplies-amenities",
+      "detail": {
+        "width": 651,
+        "height": 530,
+        "aspectRatio": 1.228301886792453,
+        "borderDarkFraction": 0.1290983606557377,
+        "transparentFraction": 0
+      }
+    },
+    {
       "sourceRow": 3018,
       "name": "Egyptian cotton luxury towels for hotel export",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 3030,
+      "name": "Egyptian Mango",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 672,
+        "height": 512,
+        "aspectRatio": 1.3125,
+        "borderDarkFraction": 0.476775956284153,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 3032,
+      "name": "Facial Tissue Boxes",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 672,
+        "height": 512,
+        "aspectRatio": 1.3125,
+        "borderDarkFraction": 0.36168032786885246,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 3037,
+      "name": "Frozen Meat",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 312,
+        "height": 311,
+        "aspectRatio": 1.0032154340836013,
+        "borderDarkFraction": 0.9952185792349727,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 3038,
+      "name": "Cold Cuts",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 312,
+        "height": 311,
+        "aspectRatio": 1.0032154340836013,
+        "borderDarkFraction": 0.9952185792349727,
+        "transparentFraction": 0
+      }
+    },
+    {
+      "sourceRow": 3040,
+      "name": "Frozen Chicken",
+      "reason": "IMAGE_TOO_SMALL",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 312,
+        "height": 311,
+        "aspectRatio": 1.0032154340836013,
+        "borderDarkFraction": 0.9795081967213115,
+        "transparentFraction": 0
+      }
     }
   ]
 }
