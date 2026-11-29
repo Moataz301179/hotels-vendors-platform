@@ -34,7 +34,7 @@ import {
   HomeSupplierStrip,
   type ListedSupplierPhoto,
 } from "./home-hero-portfolio";
-import { HomeAdvantages } from "./home-advantages";
+import { HomeSlideCarousel } from "./home-slide-carousel";
 
 type FeaturedProduct = {
   id: string;
@@ -366,9 +366,10 @@ export function HomepageEditorial({
 
       <HomeProductTour />
 
+      <HomeSlideCarousel />
+
       <SupplierNetwork marks={supplierMarks} supplierCount={supplierCount} />
 
-      <HomeAdvantages />
 
       <HomeSupplierStrip listedSuppliers={listedSuppliers} />
 

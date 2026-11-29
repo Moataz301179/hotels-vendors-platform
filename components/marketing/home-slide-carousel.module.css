@@ -1,0 +1,66 @@
+.section{background:var(--paper);padding:clamp(32px,5vw,64px) 0}
+.shell{max-width:1120px;margin:0 auto;padding:0 24px}
+.head{display:grid;gap:6px;margin-bottom:18px}
+.kicker{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.head h2{margin:0;font-size:clamp(22px,2.6vw,32px);color:var(--ink)}
+.navRow{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.arrow:hover{background:#FBFAFC}
+.dots{display:flex;gap:8px;flex:1;justify-content:center}
+.dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;cursor:pointer;padding:0}
+.dotOn{background:var(--ink);border-color:var(--ink)}
+.frame{border:1px solid var(--line);border-radius:16px;background:#FFFFFF;overflow:hidden;box-shadow:0 18px 44px rgba(38,32,39,.10)}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#F4F2F5}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bar span{margin-inline-start:10px;color:var(--muted);font-family:var(--font-mono),monospace;font-size:11px}
+.body{padding:20px;display:grid;gap:14px}
+.slideHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.slideHead h3{margin:0;font-size:clamp(18px,2vw,24px);color:var(--ink)}
+.caption{margin:0;color:var(--muted);line-height:1.55;max-width:640px}
+.devBadge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ink);background:#F4F2F5;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.offers{display:grid;gap:12px}
+.requestLine{margin:0;font-size:13px;color:var(--muted);font-weight:600}
+.offerRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.offerCard{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;background:#FFFFFF}
+.offerBest{border-color:var(--ink);box-shadow:0 8px 22px rgba(38,32,39,.10)}
+.bestTag{position:absolute;top:-9px;inset-inline-start:10px;font-size:10px;font-weight:700;letter-spacing:.05em;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:3px 9px}
+.offerCard img{width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.offerCard b{font-size:14px;color:var(--ink)}
+.offerMeta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.offerTotal{font-weight:700;color:var(--ink);border-top:1px solid var(--line);padding-top:6px}
+.phoneWrap{display:flex;justify-content:center;padding:6px 0}
+.phone{width:300px;border:3px solid #262027;border-radius:38px;background:#262027;padding:8px;box-shadow:0 18px 40px rgba(38,32,39,.25)}
+.phoneNotch{width:80px;height:6px;border-radius:3px;background:#3a3340;margin:2px auto 8px}
+.phoneScreen{background:#1b181d;border-radius:28px;padding:16px 14px 18px;display:grid;gap:7px;text-align:center;color:#EDE9EF}
+.phoneHead{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;letter-spacing:.14em;color:#C8BECA}
+.phoneLogo{display:inline-flex;width:18px;height:18px;border-radius:5px;background:#4C404E;align-items:center;justify-content:center;font-weight:700;color:#FFFFFF;font-size:11px}
+.phoneKicker{margin:4px 0 0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9a8fa0}
+.phonePo{margin:0;font-size:22px;color:#FFFFFF}
+.phoneSub{margin:0;font-size:11px;color:#9a8fa0}
+.phoneValue{margin:2px 0 0;font-size:17px;font-weight:700;color:#FFFFFF}
+.phoneLines{margin:0;font-size:11px;color:#9a8fa0}
+.phoneApprove{margin-top:8px;border:none;border-radius:10px;background:#C8BECA;color:#262027;font-weight:700;font-size:13px;padding:10px;cursor:default}
+.phoneBack{border:1px solid #4a4250;border-radius:10px;background:transparent;color:#9a8fa0;font-size:12px;padding:8px;cursor:default}
+.invoiceWrap{display:grid;gap:12px;max-width:860px}
+.invoice{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;background:#FFFFFF}
+.invoiceHead{display:flex;align-items:center;justify-content:space-between}
+.invoiceHead b{font-size:15px;color:var(--ink)}
+.etaPill{font-size:10px;font-weight:800;letter-spacing:.08em;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--ink);background:#F4F2F5}
+.invoiceMeta{margin:0;font-size:12px;color:var(--muted)}
+.invoiceRow{display:flex;justify-content:space-between;font-size:13px;color:var(--ink);border-top:1px dashed var(--line);padding-top:7px}
+.invoiceTotal{font-weight:700}
+.okMark{color:var(--ink);font-weight:600}
+.exportStep{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink)}
+.exportStep::before{content:"→";color:var(--muted)}
+[dir="rtl"] .exportStep::before{content:"←"}
+.cardsCol{display:grid;gap:10px;max-width:860px}
+.optionCard{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FFFFFF;font-size:13px;color:var(--ink)}
+.optionCard small{display:block}
+.smallNote{font-weight:400;color:var(--muted);font-size:11px}
+.draftPill{font-size:11px;font-weight:700;background:#F4F2F5;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tinyNote{margin:0;font-size:12px;color:var(--muted)}
+.statGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:860px}
+.statCard{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;background:#FFFFFF}
+.statCard small{font-size:12px;color:var(--muted)}
+.statCard b{font-size:22px;color:var(--ink)}
+@media(max-width:720px){.offerRow{grid-template-columns:1fr}.statGrid{grid-template-columns:1fr}.shell{padding:0 12px}.offerCard img{height:150px}}
