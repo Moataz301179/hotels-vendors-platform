@@ -23,6 +23,7 @@ import {
 import {
   buildRegistryLabelIndex,
   loadCategoryTree,
+  resolveDepartmentKey,
 } from "../lib/marketplace-local/category-tree";
 import {
   MIN_IMAGE_DIMENSION,
@@ -218,14 +219,24 @@ async function main() {
     )}\n`,
   );
 
+  const registryLabelByCode = registryLabels;
   const auditReport = buildImageAuditReport({
     version: tree.version,
     tree,
-    rows: rows.map((row) => ({
-      sourceRow: row.sourceRow,
-      name: cleanName(row.name),
-      localFile: row.localFile,
-    })),
+    rows: rows.map((row) => {
+      const registryLabel = registryLabelByCode[row.registryCategory] ?? null;
+      const departmentKey = registryLabel
+        ? resolveDepartmentKey(registryLabel, registryLabelIndex)
+        : null;
+      return {
+        sourceRow: row.sourceRow,
+        name: cleanName(row.name),
+        localFile: row.localFile,
+        departmentKey,
+        registryCategory: row.registryCategory,
+        registryLabel,
+      };
+    }),
     evaluations,
     reviewHolds: REVIEW_HOLDS,
     duplicateDrops,

@@ -35,6 +35,23 @@ export type DepartmentCardCount = {
   cardsRemaining: number;
 };
 
+export type EmptyDepartmentProductRow = {
+  sourceRow: number;
+  name: string;
+  registryCategory: string;
+  registryLabel: string | null;
+  localFile: string;
+  reason: "NO_CARD_IN_DEPARTMENT";
+};
+
+export type EmptyDepartment = {
+  key: string;
+  label: string;
+  displayOrder: number;
+  subcategories: string[];
+  productRows: EmptyDepartmentProductRow[];
+};
+
 export type ImageAuditReport = {
   version: string;
   basis: "Full-resolution pixel audit of every listed card image";
@@ -43,12 +60,21 @@ export type ImageAuditReport = {
   droppedCount: number;
   droppedImages: DroppedImage[];
   cardsRemainingByDepartment: DepartmentCardCount[];
+  /** Departments present in the tree but rendering no buyer cards. */
+  emptyDepartments: EmptyDepartment[];
 };
 
 export function buildImageAuditReport(input: {
   version: string;
   tree: CategoryTree;
-  rows: { sourceRow: number; name: string; localFile: string }[];
+  rows: {
+    sourceRow: number;
+    name: string;
+    localFile: string;
+    departmentKey?: string | null;
+    registryCategory?: string;
+    registryLabel?: string | null;
+  }[];
   evaluations: Map<string, EvaluatedImage>;
   reviewHolds: Map<string, AuditDropReason>;
   /** Dropped file -> the earlier card's file it collided with. */
@@ -81,6 +107,37 @@ export function buildImageAuditReport(input: {
   }
   droppedImages.sort((a, b) => (a.sourceRows[0] ?? 0) - (b.sourceRows[0] ?? 0));
 
+  const cardsRemainingByDepartment = input.tree.categories.map((dept) => ({
+    key: dept.key,
+    label: dept.en,
+    displayOrder: dept.display_order,
+    cardsRemaining: input.listed.filter((product) => product.departmentKey === dept.key).length,
+  }));
+
+  const emptyDepartments = cardsRemainingByDepartment
+    .filter((dept) => dept.cardsRemaining === 0)
+    .map((dept) => {
+      const category = input.tree.categories.find((item) => item.key === dept.key);
+      const productRows = input.rows
+        .filter((row) => row.departmentKey === dept.key)
+        .map((row) => ({
+          sourceRow: row.sourceRow,
+          name: row.name,
+          registryCategory: row.registryCategory ?? "",
+          registryLabel: row.registryLabel ?? null,
+          localFile: row.localFile,
+          reason: "NO_CARD_IN_DEPARTMENT" as const,
+        }))
+        .sort((a, b) => a.sourceRow - b.sourceRow);
+      return {
+        key: dept.key,
+        label: dept.label,
+        displayOrder: dept.displayOrder,
+        subcategories: category?.sub ?? [],
+        productRows,
+      };
+    });
+
   return {
     version: input.version,
     basis: "Full-resolution pixel audit of every listed card image",
@@ -88,11 +145,7 @@ export function buildImageAuditReport(input: {
     remainingImages: input.listed.length,
     droppedCount: droppedImages.length,
     droppedImages,
-    cardsRemainingByDepartment: input.tree.categories.map((dept) => ({
-      key: dept.key,
-      label: dept.en,
-      displayOrder: dept.display_order,
-      cardsRemaining: input.listed.filter((product) => product.departmentKey === dept.key).length,
-    })),
+    cardsRemainingByDepartment,
+    emptyDepartments,
   };
 }

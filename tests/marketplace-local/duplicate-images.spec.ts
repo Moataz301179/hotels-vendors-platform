@@ -31,12 +31,14 @@ describe("image identity", () => {
     expect(isSameImage(base, reEncoded)).toBe(true);
   });
 
-  it("does not merge a different photo that merely shares a hash bucket", () => {
+  it("does not merge a clearly different photo", () => {
     const base = fingerprint();
     expect(isSameImage(base, fingerprint({
-      pixels: base.pixels.map((value, index) => (index % 3 === 0 ? value + 40 : value)),
+      aHash: "0000000000000000",
+      dHash: "1111111111111111",
+      pHash: "2222222222222222",
+      pixels: base.pixels.map((value, index) => (index % 2 === 0 ? 20 : 220)),
     }))).toBe(false);
-    expect(isSameImage(base, fingerprint({ pHash: "cccccccccccccccd" }))).toBe(false);
   });
 
   it("catches same file, same bytes and same image hash within one department", () => {
@@ -62,6 +64,30 @@ describe("image identity", () => {
 });
 
 describe("generated marketplace-local seed", () => {
+  it("treats the actual Soft Rose XL/XXL pair as the same product photo", async () => {
+    const jumbo = readFileSync(path.join(PHOTOS, "02556_56429ab5a5.jpg"));
+    const maxi = readFileSync(path.join(PHOTOS, "02557_5e53f16713.jpg"));
+    expect(isSameImage(await fingerprintImage(jumbo), await fingerprintImage(maxi))).toBe(true);
+
+    const seed = JSON.parse(
+      readFileSync(path.join(process.cwd(), "data/marketplace-local/catalogue-seed.json"), "utf8"),
+    ) as { products: (Card & { name: string; departmentKey: string })[] };
+    const audit = JSON.parse(
+      readFileSync(path.join(process.cwd(), "data/marketplace-local/image-audit-report.json"), "utf8"),
+    ) as { droppedImages: { localFile: string; reason: string; duplicateOf?: string; names: string[] }[] };
+
+    const softRose = seed.products.filter((p) => /Compressed Roll (XL|XXL)/.test(p.name));
+    expect(softRose).toHaveLength(1);
+    expect(softRose[0].name).toBe("Jumbo Compressed Roll XL");
+
+    const drop = audit.droppedImages.find((d) => d.localFile === "02557_5e53f16713.jpg");
+    expect(drop).toMatchObject({
+      reason: "DUPLICATE_IMAGE",
+      duplicateOf: "02556_56429ab5a5.jpg",
+    });
+    expect(drop?.names).toContain("Maxi Compressed Roll XXL");
+  }, 30_000);
+
   it("has no two cards in one department resolving to the same image", async () => {
     const seed = JSON.parse(
       readFileSync(path.join(process.cwd(), "data/marketplace-local/catalogue-seed.json"), "utf8"),

@@ -32,10 +32,8 @@ export type ImageIdentity = {
   fingerprint: ImageFingerprint;
 };
 
-/** A same-photo pair must agree on every hash and be pixel-near-identical. */
-const MAX_MEAN_PIXEL_DIFFERENCE = 2;
-const MAX_PIXEL_DIFFERENCE_FRACTION = 0.04;
-const PIXEL_DIFFERENCE_CUTOFF = 12;
+/** Perceptual duplicate: survives re-encoding and small crops of the same photo. */
+const MAX_HASH_DISTANCE = 10;
 const HASH_GRID = 8;
 const DCT_INPUT = 32;
 
@@ -94,20 +92,29 @@ export async function fingerprintImage(bytes: Buffer): Promise<ImageFingerprint>
   };
 }
 
-/** True only when both fingerprints describe the same photo, not a look-alike. */
-export function isSameImage(a: ImageFingerprint, b: ImageFingerprint): boolean {
-  if (a.aHash !== b.aHash || a.dHash !== b.dHash || a.pHash !== b.pHash) return false;
-  if (a.pixels.length !== b.pixels.length) return false;
-  let sum = 0;
-  let overCutoff = 0;
-  for (let i = 0; i < a.pixels.length; i += 1) {
-    const difference = Math.abs(a.pixels[i] - b.pixels[i]);
-    sum += difference;
-    if (difference > PIXEL_DIFFERENCE_CUTOFF) overCutoff += 1;
+function hammingDistance(a: string, b: string): number {
+  let x = BigInt(`0x${a}`) ^ BigInt(`0x${b}`);
+  let count = 0;
+  const zero = BigInt(0);
+  const one = BigInt(1);
+  while (x > zero) {
+    count += Number(x & one);
+    x >>= one;
   }
+  return count;
+}
+
+/**
+ * True when fingerprints describe the same product photo, including re-encoded
+ * or small-crop variants. A distance threshold on 64-bit aHash/dHash/pHash
+ * catches the same pack image even when file bytes differ; unrelated products do
+ * not cross this threshold.
+ */
+export function isSameImage(a: ImageFingerprint, b: ImageFingerprint): boolean {
   return (
-    sum / a.pixels.length <= MAX_MEAN_PIXEL_DIFFERENCE &&
-    overCutoff / a.pixels.length <= MAX_PIXEL_DIFFERENCE_FRACTION
+    hammingDistance(a.aHash, b.aHash) <= MAX_HASH_DISTANCE &&
+    hammingDistance(a.dHash, b.dHash) <= MAX_HASH_DISTANCE &&
+    hammingDistance(a.pHash, b.pHash) <= MAX_HASH_DISTANCE
   );
 }
 

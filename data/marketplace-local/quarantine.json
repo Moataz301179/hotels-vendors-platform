@@ -3,9 +3,23 @@
   "note": "Rows the mapping file cannot place, rows without a real local photo, rows whose image fails the quality gate, and later cards whose image duplicates an earlier card in the same department. Never guessed.",
   "entries": [
     {
+      "sourceRow": 17,
+      "name": "RONA Guava Nectar 1L Bottle",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "beverages",
+      "duplicateOf": "00011_061bec903f.jpg"
+    },
+    {
       "sourceRow": 43,
       "name": "Um Ali",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 52,
+      "name": "Una 4 Liter",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "housekeeping-cleaning",
+      "duplicateOf": "00049_927449feaf.jpg"
     },
     {
       "sourceRow": 67,
@@ -114,6 +128,20 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 818,
+      "name": "MORGAN VIRODEX General Disinfectant and Sanitizer 20 Liters",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "housekeeping-cleaning",
+      "duplicateOf": "00831_fe98d53fea.jpg"
+    },
+    {
+      "sourceRow": 827,
+      "name": "MIRAGE Heavy-Duty Floor Cleaner and Wax Remover 5 Liters",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "housekeeping-cleaning",
+      "duplicateOf": "00708_9249a82c4b.jpg"
+    },
+    {
       "sourceRow": 830,
       "name": "Liquid Chlorine (LIQUID CHLORE) 20 Liters",
       "reason": "MISSING_REGISTRY_CATEGORY"
@@ -205,6 +233,13 @@
       "sourceRow": 979,
       "name": "Fay Air Freshener & Malodor Neutralizer -Arabian Bokhour Fay",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 982,
+      "name": "Fay All Purpose Cleaner Lavender 5in1 Fay",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "housekeeping-cleaning",
+      "duplicateOf": "01034_286e3f1265.jpg"
     },
     {
       "sourceRow": 985,
@@ -533,6 +568,27 @@
       "sourceRow": 2364,
       "name": "Classic 450 Tissues",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2379,
+      "name": "Maxi Compressed Roll XXL",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "paper-disposables",
+      "duplicateOf": "02556_56429ab5a5.jpg"
+    },
+    {
+      "sourceRow": 2388,
+      "name": "Uni Hand",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "housekeeping-cleaning",
+      "duplicateOf": "02558_8df32f0ce4.jpg"
+    },
+    {
+      "sourceRow": 2395,
+      "name": "Uni Degreaser",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "housekeeping-cleaning",
+      "duplicateOf": "02560_7816dacd70.jpg"
     },
     {
       "sourceRow": 2397,

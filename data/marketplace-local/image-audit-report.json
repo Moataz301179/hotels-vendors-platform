@@ -2,9 +2,57 @@
   "version": "2026-11-29",
   "basis": "Full-resolution pixel audit of every listed card image",
   "auditedImages": 200,
-  "remainingImages": 109,
-  "droppedCount": 58,
+  "remainingImages": 101,
+  "droppedCount": 66,
   "droppedImages": [
+    {
+      "localFile": "00015_1c9daefbb3.jpg",
+      "sourceRows": [
+        17
+      ],
+      "names": [
+        "RONA Guava Nectar 1L Bottle"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 456800,
+        "whiteFraction": 0.7073642732049037,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 3350,
+        "flatBlockFraction": 0.7238028169014085
+      },
+      "duplicateOf": "00011_061bec903f.jpg"
+    },
+    {
+      "localFile": "00051_287ef7d5c1.jpg",
+      "sourceRows": [
+        52
+      ],
+      "names": [
+        "Una 4 Liter"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.673809375,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 4452,
+        "flatBlockFraction": 0.6985
+      },
+      "duplicateOf": "00049_927449feaf.jpg"
+    },
     {
       "localFile": "00320_4b8b290f7f.jpg",
       "sourceRows": [
@@ -96,6 +144,54 @@
         "distinctColourBins": 762,
         "flatBlockFraction": 0.8206222222222223
       }
+    },
+    {
+      "localFile": "00832_7b792adb18.jpg",
+      "sourceRows": [
+        818
+      ],
+      "names": [
+        "MORGAN VIRODEX General Disinfectant and Sanitizer 20 Liters"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.426853125,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 1933,
+        "flatBlockFraction": 0.6425
+      },
+      "duplicateOf": "00831_fe98d53fea.jpg"
+    },
+    {
+      "localFile": "00841_81848529df.jpg",
+      "sourceRows": [
+        827
+      ],
+      "names": [
+        "MIRAGE Heavy-Duty Floor Cleaner and Wax Remover 5 Liters"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.5483203125,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 1406,
+        "flatBlockFraction": 0.745
+      },
+      "duplicateOf": "00708_9249a82c4b.jpg"
     },
     {
       "localFile": "00864_75bee3c965.jpg",
@@ -303,6 +399,30 @@
         "distinctColourBins": 1953,
         "flatBlockFraction": 0.5566
       }
+    },
+    {
+      "localFile": "01035_aa9a387876.jpg",
+      "sourceRows": [
+        982
+      ],
+      "names": [
+        "Fay All Purpose Cleaner Lavender 5in1 Fay"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 361200,
+        "whiteFraction": 0.7891057585825028,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 2175,
+        "flatBlockFraction": 0.7461333333333333
+      },
+      "duplicateOf": "01034_286e3f1265.jpg"
     },
     {
       "localFile": "01038_b3ba6b51b8.jpg",
@@ -916,6 +1036,78 @@
       }
     },
     {
+      "localFile": "02557_5e53f16713.jpg",
+      "sourceRows": [
+        2379
+      ],
+      "names": [
+        "Maxi Compressed Roll XXL"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 250677,
+        "whiteFraction": 0.36851805311217223,
+        "borderDarkFraction": 0.03391422082459818,
+        "borderChromaticFraction": 0.17839360587002095,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.6558285163776493,
+        "edgeDominance": 0.15313991920675726,
+        "edgeColourBins": 150,
+        "edgeLineConsistency": 0.6570327552986512,
+        "distinctColourBins": 1957,
+        "flatBlockFraction": 0.42109375
+      },
+      "duplicateOf": "02556_56429ab5a5.jpg"
+    },
+    {
+      "localFile": "02566_0d33af1573.jpg",
+      "sourceRows": [
+        2388
+      ],
+      "names": [
+        "Uni Hand"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 426400,
+        "whiteFraction": 0.2464235459662289,
+        "borderDarkFraction": 0.003547331537949208,
+        "borderChromaticFraction": 0.043610459560420464,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.2092974775901605,
+        "edgeDominance": 0.27689243027888444,
+        "edgeColourBins": 135,
+        "edgeLineConsistency": 0.25140712945590993,
+        "distinctColourBins": 5157,
+        "flatBlockFraction": 0.2087878787878788
+      },
+      "duplicateOf": "02558_8df32f0ce4.jpg"
+    },
+    {
+      "localFile": "02573_a4c23a6745.jpg",
+      "sourceRows": [
+        2395
+      ],
+      "names": [
+        "Uni Degreaser"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 426400,
+        "whiteFraction": 0.1865454971857411,
+        "borderDarkFraction": 0.004589812642979179,
+        "borderChromaticFraction": 0.044623982856977384,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.21416162879577513,
+        "edgeDominance": 0.24140168721609345,
+        "edgeColourBins": 135,
+        "edgeLineConsistency": 0.2551594746716698,
+        "distinctColourBins": 5758,
+        "flatBlockFraction": 0.17727272727272728
+      },
+      "duplicateOf": "02560_7816dacd70.jpg"
+    },
+    {
       "localFile": "02844_9c87003359.jpg",
       "sourceRows": [
         2664
@@ -1347,7 +1539,7 @@
       "key": "beverages",
       "label": "Beverages",
       "displayOrder": 3,
-      "cardsRemaining": 16
+      "cardsRemaining": 15
     },
     {
       "key": "kitchen-equipment",
@@ -1371,13 +1563,13 @@
       "key": "paper-disposables",
       "label": "Paper & disposables",
       "displayOrder": 7,
-      "cardsRemaining": 24
+      "cardsRemaining": 23
     },
     {
       "key": "housekeeping-cleaning",
       "label": "Housekeeping & cleaning",
       "displayOrder": 8,
-      "cardsRemaining": 25
+      "cardsRemaining": 19
     },
     {
       "key": "linen-textiles",
@@ -1408,6 +1600,87 @@
       "label": "Outdoor & leisure",
       "displayOrder": 13,
       "cardsRemaining": 0
+    }
+  ],
+  "emptyDepartments": [
+    {
+      "key": "kitchen-equipment",
+      "label": "Kitchen equipment & tools",
+      "displayOrder": 4,
+      "subcategories": [
+        "Cooking equipment",
+        "Refrigeration & cold storage",
+        "Food prep machines",
+        "Knives & utensils",
+        "Pots, pans & bakeware",
+        "Storage, shelving & trolleys"
+      ],
+      "productRows": []
+    },
+    {
+      "key": "restaurant-bar-service",
+      "label": "Restaurant & bar service",
+      "displayOrder": 5,
+      "subcategories": [
+        "Chinaware & dinnerware",
+        "Glassware",
+        "Cutlery & flatware",
+        "Table cloths & dining napkins",
+        "Bar tools & supplies",
+        "Buffet & serving"
+      ],
+      "productRows": []
+    },
+    {
+      "key": "furniture-fixtures",
+      "label": "Furniture & fixtures",
+      "displayOrder": 6,
+      "subcategories": [
+        "Beds, mattresses & headboards",
+        "Bedroom furniture",
+        "Lobby & lounge",
+        "Restaurant & banquet furniture",
+        "Outdoor furniture"
+      ],
+      "productRows": []
+    },
+    {
+      "key": "electronics-appliances",
+      "label": "Electronics & appliances",
+      "displayOrder": 11,
+      "subcategories": [
+        "TVs & displays",
+        "LED bulbs & lighting",
+        "Kettles & beverage stations",
+        "Irons & ironing boards",
+        "Hair dryers",
+        "Minibars & in-room fridges",
+        "Safes & electronic locks"
+      ],
+      "productRows": []
+    },
+    {
+      "key": "uniforms-workwear",
+      "label": "Uniforms & workwear",
+      "displayOrder": 12,
+      "subcategories": [
+        "Chef & kitchen wear",
+        "Front office & service uniforms",
+        "Housekeeping & maintenance wear",
+        "Protective & safety wear"
+      ],
+      "productRows": []
+    },
+    {
+      "key": "outdoor-leisure",
+      "label": "Outdoor & leisure",
+      "displayOrder": 13,
+      "subcategories": [
+        "Pool & beach",
+        "Garden & landscaping",
+        "Outdoor lighting"
+      ],
+      "productRows": []
     }
   ]
 }

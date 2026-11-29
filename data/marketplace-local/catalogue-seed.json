@@ -101,51 +101,6 @@
       "localOnly": true
     },
     {
-      "id": "local-00017",
-      "sourceRow": 17,
-      "name": "RONA Guava Nectar 1L Bottle",
-      "unit": "bottle",
-      "departmentKey": "beverages",
-      "sub": null,
-      "qualityScore": 1,
-      "sourceQualityScore": null,
-      "localQualityScore": 1,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 571,
-        "height": 800,
-        "aspectRatio": 0.71375,
-        "background": "black-composited",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 1,
-        "borderDarkFraction": 0,
-        "transparentFraction": 0,
-        "composited": true,
-        "fullResolution": {
-          "auditedPixels": 456800,
-          "whiteFraction": 0.7073642732049037,
-          "borderDarkFraction": 0,
-          "borderChromaticFraction": 0,
-          "transparentFraction": 0,
-          "edgeChromaticCoverage": 0,
-          "edgeDominance": 0,
-          "edgeColourBins": 0,
-          "edgeLineConsistency": 0,
-          "distinctColourBins": 3350,
-          "flatBlockFraction": 0.7238028169014085
-        }
-      },
-      "photoFile": "00015_1c9daefbb3.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
       "id": "local-00025",
       "sourceRow": 25,
       "name": "LOUMI Strawberry Jam Single Jar",
@@ -412,51 +367,6 @@
         }
       },
       "photoFile": "00049_927449feaf.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00052",
-      "sourceRow": 52,
-      "name": "Una 4 Liter",
-      "unit": "litre",
-      "departmentKey": "housekeeping-cleaning",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 800,
-        "height": 800,
-        "aspectRatio": 1,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0,
-        "transparentFraction": 0,
-        "composited": false,
-        "fullResolution": {
-          "auditedPixels": 640000,
-          "whiteFraction": 0.673809375,
-          "borderDarkFraction": 0,
-          "borderChromaticFraction": 0,
-          "transparentFraction": 0,
-          "edgeChromaticCoverage": 0,
-          "edgeDominance": 0,
-          "edgeColourBins": 0,
-          "edgeLineConsistency": 0,
-          "distinctColourBins": 4452,
-          "flatBlockFraction": 0.6985
-        }
-      },
-      "photoFile": "00051_287ef7d5c1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1901,96 +1811,6 @@
       "localOnly": true
     },
     {
-      "id": "local-00818",
-      "sourceRow": 818,
-      "name": "MORGAN VIRODEX General Disinfectant and Sanitizer 20 Liters",
-      "unit": "litre",
-      "departmentKey": "housekeeping-cleaning",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 800,
-        "height": 800,
-        "aspectRatio": 1,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0,
-        "transparentFraction": 0,
-        "composited": false,
-        "fullResolution": {
-          "auditedPixels": 640000,
-          "whiteFraction": 0.426853125,
-          "borderDarkFraction": 0,
-          "borderChromaticFraction": 0,
-          "transparentFraction": 0,
-          "edgeChromaticCoverage": 0,
-          "edgeDominance": 0,
-          "edgeColourBins": 0,
-          "edgeLineConsistency": 0,
-          "distinctColourBins": 1933,
-          "flatBlockFraction": 0.6425
-        }
-      },
-      "photoFile": "00832_7b792adb18.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00827",
-      "sourceRow": 827,
-      "name": "MIRAGE Heavy-Duty Floor Cleaner and Wax Remover 5 Liters",
-      "unit": "litre",
-      "departmentKey": "housekeeping-cleaning",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 800,
-        "height": 800,
-        "aspectRatio": 1,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0,
-        "transparentFraction": 0,
-        "composited": false,
-        "fullResolution": {
-          "auditedPixels": 640000,
-          "whiteFraction": 0.5483203125,
-          "borderDarkFraction": 0,
-          "borderChromaticFraction": 0,
-          "transparentFraction": 0,
-          "edgeChromaticCoverage": 0,
-          "edgeDominance": 0,
-          "edgeColourBins": 0,
-          "edgeLineConsistency": 0,
-          "distinctColourBins": 1406,
-          "flatBlockFraction": 0.745
-        }
-      },
-      "photoFile": "00841_81848529df.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
       "id": "local-00828",
       "sourceRow": 828,
       "name": "DRY AGENT Dishwasher Rinse Aid 20 Liters",
@@ -2212,51 +2032,6 @@
         }
       },
       "photoFile": "01034_286e3f1265.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00982",
-      "sourceRow": 982,
-      "name": "Fay All Purpose Cleaner Lavender 5in1 Fay",
-      "unit": "",
-      "departmentKey": "housekeeping-cleaning",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 600,
-        "height": 602,
-        "aspectRatio": 0.9966777408637874,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0,
-        "transparentFraction": 0,
-        "composited": false,
-        "fullResolution": {
-          "auditedPixels": 361200,
-          "whiteFraction": 0.7891057585825028,
-          "borderDarkFraction": 0,
-          "borderChromaticFraction": 0,
-          "transparentFraction": 0,
-          "edgeChromaticCoverage": 0,
-          "edgeDominance": 0,
-          "edgeColourBins": 0,
-          "edgeLineConsistency": 0,
-          "distinctColourBins": 2175,
-          "flatBlockFraction": 0.7461333333333333
-        }
-      },
-      "photoFile": "01035_aa9a387876.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -4196,51 +3971,6 @@
       "localOnly": true
     },
     {
-      "id": "local-02379",
-      "sourceRow": 2379,
-      "name": "Maxi Compressed Roll XXL",
-      "unit": "roll",
-      "departmentKey": "paper-disposables",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 519,
-        "height": 483,
-        "aspectRatio": 1.0745341614906831,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0.03391422082459818,
-        "transparentFraction": 0,
-        "composited": false,
-        "fullResolution": {
-          "auditedPixels": 250677,
-          "whiteFraction": 0.36851805311217223,
-          "borderDarkFraction": 0.03391422082459818,
-          "borderChromaticFraction": 0.17839360587002095,
-          "transparentFraction": 0,
-          "edgeChromaticCoverage": 0.6558285163776493,
-          "edgeDominance": 0.15313991920675726,
-          "edgeColourBins": 150,
-          "edgeLineConsistency": 0.6570327552986512,
-          "distinctColourBins": 1957,
-          "flatBlockFraction": 0.42109375
-        }
-      },
-      "photoFile": "02557_5e53f16713.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
       "id": "local-02380",
       "sourceRow": 2380,
       "name": "Uni Floor",
@@ -4421,51 +4151,6 @@
       "localOnly": true
     },
     {
-      "id": "local-02388",
-      "sourceRow": 2388,
-      "name": "Uni Hand",
-      "unit": "",
-      "departmentKey": "housekeeping-cleaning",
-      "sub": null,
-      "qualityScore": 2,
-      "sourceQualityScore": null,
-      "localQualityScore": 2,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 533,
-        "height": 800,
-        "aspectRatio": 0.66625,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 2,
-        "borderDarkFraction": 0.003547331537949208,
-        "transparentFraction": 0,
-        "composited": false,
-        "fullResolution": {
-          "auditedPixels": 426400,
-          "whiteFraction": 0.2464235459662289,
-          "borderDarkFraction": 0.003547331537949208,
-          "borderChromaticFraction": 0.043610459560420464,
-          "transparentFraction": 0,
-          "edgeChromaticCoverage": 0.2092974775901605,
-          "edgeDominance": 0.27689243027888444,
-          "edgeColourBins": 135,
-          "edgeLineConsistency": 0.25140712945590993,
-          "distinctColourBins": 5157,
-          "flatBlockFraction": 0.2087878787878788
-        }
-      },
-      "photoFile": "02566_0d33af1573.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
       "id": "local-02392",
       "sourceRow": 2392,
       "name": "Uni Quat",
@@ -4507,51 +4192,6 @@
         }
       },
       "photoFile": "02570_c12b4c2950.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-02395",
-      "sourceRow": 2395,
-      "name": "Uni Degreaser",
-      "unit": "",
-      "departmentKey": "housekeeping-cleaning",
-      "sub": null,
-      "qualityScore": 2,
-      "sourceQualityScore": null,
-      "localQualityScore": 2,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 533,
-        "height": 800,
-        "aspectRatio": 0.66625,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 2,
-        "borderDarkFraction": 0.004589812642979179,
-        "transparentFraction": 0,
-        "composited": false,
-        "fullResolution": {
-          "auditedPixels": 426400,
-          "whiteFraction": 0.1865454971857411,
-          "borderDarkFraction": 0.004589812642979179,
-          "borderChromaticFraction": 0.044623982856977384,
-          "transparentFraction": 0,
-          "edgeChromaticCoverage": 0.21416162879577513,
-          "edgeDominance": 0.24140168721609345,
-          "edgeColourBins": 135,
-          "edgeLineConsistency": 0.2551594746716698,
-          "distinctColourBins": 5758,
-          "flatBlockFraction": 0.17727272727272728
-        }
-      },
-      "photoFile": "02573_a4c23a6745.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
