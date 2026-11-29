@@ -1,0 +1,60 @@
+url=http://localhost:3118/dashboard
+err=false
+
+Search or jump to…
+Catalog
+Categories
+Browse by department
+All categories
+Restaurants & bars
+Housekeeping & laundry
+Guest rooms & amenities
+Engineering & maintenance
+Furniture, fixtures & outdoor
+Hotel services
+Safety & compliance
+Hotel technology
+Uniforms & workwear
+Controlled sourcing
+Search supplies. Buy listed items or request quotes.
+
+Find verified hotel supplies by name, SKU, photo, or barcode. Buy vendor-listed prices immediately through the controlled order flow, or add items to an RFQ list for sealed quotes.
+
+Search
+Photo
+Scan code
+Restaurants & bars
+Housekeeping & laundry
+Guest rooms & amenities
+Engineering & maintenance
+Furniture, fixtures & outdoor
+Hotel services
+Category
+All categories
+Restaurants & bars
+Housekeeping & laundry
+Guest rooms & amenities
+Engineering & maintenance
+Furniture, fixtures & outdoor
+Hotel services
+Safety & compliance
+Hotel technology
+Uniforms & workwear
+Subcategory
+Select category first
+Listed price = controlled direct purchase. RFQ = sealed vendor quotes. Photo/barcode upload supported; live HOVIN mobile scanning can add items directly.
+RFQ list
+Items ready for controlled request
+
+Listed-price items can be bought now directly. RFQ items, or listed items you want negotiated at volume, can be collected here.
+
+No RFQ items yet. Use “Buy now” for listed prices, or add items to RFQ for sealed quotes.
+
+Catalog
+All operating areas
+0 items
+No catalog items match
+
+Try another search, clear filters, or use photo/scan search. You can also record a sourcing need from the full marketplace workspace.
+
+Open full sourcing workspace

@@ -1,0 +1,51 @@
+url=http://localhost:3118/dashboard
+err=false
+
+Search or jump to…
+Today
+Vendor workspace
+Catalog and fulfillment
+
+Keep product evidence ready, respond only to assigned RFQs, and follow confirmed operational work.
+
+NEXT ACTION
+Complete catalog readiness
+Submit structured product records and supplier-owned media for review.
+Catalogue readiness
+Fulfilment
+ETA records
+Open assigned RFQs
+0
+Allocated to your organization and still open. Includes ones you have already answered.
+Active catalogue records
+0
+Vendor-owned records with their own publication status.
+Orders to fulfil
+0
+Confirmed work requiring a controlled handoff.
+Needs your action
+Decisions waiting on you
+
+Nothing is waiting on you. New requirements, responses and delivery milestones appear here.
+
+Role-owned action queue
+Today’s commercial work
+Respond to assigned RFQs
+
+Prepare fixed commercial terms only for requests assigned to your organization.
+
+Open
+Follow fulfillment work
+
+Review confirmed order work and recorded exceptions.
+
+Open
+Controlled sequence
+01
+Complete catalog readiness
+02
+Respond to assigned RFQs
+03
+Follow fulfillment work
+
+Each stage preserves its own organization-scoped evidence.
