@@ -10,13 +10,26 @@ const ui = readFileSync(resolve(root, 'lib/i18n/translations/ui.ts'), 'utf8');
 
 describe('public header contract', () => {
   it('uses the reference header labels and customer-facing partner labels in the footer', () => {
-    // Labels now come from keyed copy (EN and AR); assert the keys and the English values.
-    for (const key of ['nav.howItWorks', 'nav.catalogue', 'nav.marketInsights', 'nav.eInvoicing', 'nav.signIn', 'nav.join']) {
+    // Labels now come from keyed copy (EN and AR); assert the keys and their exact EN/AR values.
+    for (const key of ['nav.howItWorks', 'nav.catalogue', 'nav.platform', 'nav.solutions', 'nav.company', 'nav.suppliers', 'nav.eInvoicing', 'nav.signIn', 'nav.join']) {
       expect(nav).toContain(key);
     }
+    expect(nav).not.toContain('nav.marketInsights');
+    expect(nav).toContain('<summary>{t("nav.platform")}');
+    expect(nav).toContain('<summary>{t("nav.solutions")}');
+    expect(nav).toContain('<summary>{t("nav.company")}');
+    expect(nav).toContain('{ href: "/suppliers/registry", label: "nav.suppliers" }');
     expect(ui).toContain('"nav.howItWorks": "How It Works"');
     expect(ui).toContain('"nav.catalogue": "Catalogue"');
     expect(ui).toContain('"nav.signIn": "Sign in"');
+    expect(ui).toContain('"nav.platform": "Platform"');
+    expect(ui).toContain('"nav.platform": "المنصة"');
+    expect(ui).toContain('"nav.solutions": "Solutions"');
+    expect(ui).toContain('"nav.solutions": "الحلول"');
+    expect(ui).toContain('"nav.company": "Company"');
+    expect(ui).toContain('"nav.company": "الشركة"');
+    expect(ui).toContain('"nav.suppliers": "Suppliers"');
+    expect(ui).toContain('"nav.suppliers": "الموردون"');
     expect(footer).toContain('["/solutions/suppliers",t("footer.vendors")]');
     expect(footer).toContain('["/solutions/carriers",t("footer.logistics")]');
     expect(footer).toContain('["/solutions/funders",t("footer.finance")]');

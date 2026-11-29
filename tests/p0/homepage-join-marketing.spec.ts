@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 const page = readFileSync("app/(marketing)/page.tsx", "utf8");
 const editorial = readFileSync("components/marketing/homepage-editorial.tsx", "utf8");
+const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8");
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 const network = readFileSync("components/marketing/network-entry.tsx", "utf8");
 const css = readFileSync("components/marketing/network-entry.module.css", "utf8");
@@ -10,21 +11,29 @@ const homeCss = readFileSync("app/(marketing)/public-home.module.css", "utf8");
 
 // LEGACY: the NetworkEntry component is no longer mounted on the homepage. Tests below that read
 // network-entry.tsx / .module.css cover the unmounted component only, not current homepage coverage.
-// Current coverage: HomepageEditorial role tabs here, plus public-route-continuity.spec.ts.
+// Current coverage: HomepageEditorial mounts HomeHeroPortfolio role entry and the registry CTA here;
+// the purchase-step and platform-slide tablists belong to their own mounted components.
 describe("homepage network entry (legacy unmounted component)", () => {
   it("renders the connected role switchboard instead of three marketing cards", () => {
-    // Superseded: the homepage no longer mounts NetworkEntry; the role selector is in HomepageEditorial.
     expect(page).toContain("HomepageEditorial");
-    expect(editorial).toContain('role="tablist"');
-    expect(editorial).toContain('role="tab"');
-    expect(editorial).toContain("ArrowRight");
-    expect(network).toContain("Your role becomes a live connection into the commercial trail.");
-    expect(network).toContain('aria-label="Choose your network role"');
-    expect(network).toContain("aria-controls");
-    expect(network).toContain('id: "hotel"');
-    expect(network).toContain('id: "supplier"');
-    expect(network).toContain('id: "receiving"');
-    expect(network).not.toContain("joinPath");
+    expect(editorial).toContain("<HomeHeroPortfolio />");
+    expect(editorial).toContain("<HomeSlideCarousel />");
+    expect(editorial).toContain('aria-labelledby="supplier-network-title"');
+    expect(editorial).toContain('href="/suppliers/registry"');
+    expect(editorial).toContain('t("home.browseRegistry")');
+    expect(editorial).not.toContain('role="tablist"');
+    expect(editorial).not.toContain("Choose your network role");
+    expect(hero).toContain("data-hero-portfolio");
+    expect(hero).toContain('aria-labelledby="home-hero-title"');
+    expect(hero).toContain('aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}');
+    expect(hero).toContain('<p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>');
+    expect(hero).toContain('<Link href="/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>');
+    expect(hero).toContain('<p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>');
+    expect(hero).toContain('<Link href="/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>');
+    expect(hero).toContain('<Link href="/platform" className={styles.ctaPrimary}>{T("See the platform", "شاهد المنصة")}</Link>');
+    expect(hero).toContain('<Link href="/catalog" className={styles.ctaSecondary}>{T("Browse catalogue", "تصفح الكتالوج")}</Link>');
+    expect(hero).toContain('aria-label={T("HOVIN mobile receiving screen. Sample data.", "شاشة الاستلام في تطبيق HOVIN. بيانات توضيحية.")}');
+    expect(hero).not.toContain("joinPath");
   });
 
   it("keeps self-serve destinations and controlled partner language", () => {
