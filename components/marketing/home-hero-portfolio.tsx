@@ -24,7 +24,7 @@ export function HomeHeroPortfolio() {
       <div className={styles.head}>
         <p className={styles.eyebrow}>{T("HOTEL PURCHASING, CONSIDERED.", "المشتريات الفندقية، بعناية.")}</p>
         <h1 id="home-hero-title">
-          {ar ? (<>ضيافة جيدة. <em>توريد مدروس.</em></>) : (<>Good hospitality. <em>Considered purchasing.</em></>)}
+          {ar ? (<>كل مشتريات الفندق في <em>سجل واحد.</em></>) : (<>Every hotel purchase on <em>one record.</em></>)}
         </h1>
         <p className={styles.lead}>
           {T(
