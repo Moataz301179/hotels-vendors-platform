@@ -68,6 +68,9 @@ model Tenant {
   invoPartners                      InvoPartner[]
   invoSubscriptions                 InvoSubscription[]
   invoices                          Invoice[]
+  supplierInvoiceLines              SupplierInvoiceLine[]
+  invoiceMatchRecords               InvoiceMatchRecord[]
+  invoiceDiscrepancies              InvoiceDiscrepancy[]
   journalEntries                    JournalEntry[]
   leads                             Lead[]
   ledgerEntries                     LedgerEntry[]
@@ -781,6 +784,7 @@ model Order {
   creditTransactions          CreditTransaction[]
   disputes                    Dispute[]
   invoices                    Invoice[]
+  invoiceMatchRecords         InvoiceMatchRecord[]
   hotel                       Hotel                      @relation(fields: [hotelId], references: [id])
   outlet                      Outlet?                    @relation(fields: [outletId], references: [id])
   property                    Property?                  @relation(fields: [propertyId], references: [id])
@@ -1061,6 +1065,8 @@ model Invoice {
   supplier              Supplier             @relation(fields: [supplierId], references: [id])
   tenant                Tenant               @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   payments              Payment[]
+  supplierInvoiceLines  SupplierInvoiceLine[]
+  invoiceMatchRecords   InvoiceMatchRecord[]
 
   @@index([tenantId])
   @@index([hotelId])
@@ -1070,6 +1076,90 @@ model Invoice {
   @@index([factoringStatus])
   @@index([createdAt])
   @@index([deletedAt], map: "Invoice_deleted_idx")
+}
+
+// Stream A — invoice matching. Declared on this branch only; no migration is
+// applied and no shared/live database is contacted by this change.
+enum InvoiceMatchStatus {
+  MATCHED
+  PRICE_VARIANCE
+  QUANTITY_VARIANCE
+  MISSING_RECEIPT
+  UNMATCHED_LINE
+}
+
+enum InvoiceDiscrepancyReason {
+  UNMATCHED_INVOICE_LINE
+  UNMATCHED_PO_LINE
+  MISSING_RECEIPT
+  QUANTITY_VARIANCE
+  PRICE_VARIANCE
+}
+
+model SupplierInvoiceLine {
+  id              String    @id @default(cuid())
+  tenantId        String
+  invoiceId       String
+  poLineId        String?
+  sku             String
+  description     String?
+  quantity        Int
+  unitPriceMinor  Int
+  lineTotalMinor  Int
+  createdAt       DateTime  @default(now())
+  invoice         Invoice   @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  tenant          Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, invoiceId])
+  @@index([tenantId, sku])
+}
+
+model InvoiceMatchRecord {
+  id                  String                 @id @default(cuid())
+  tenantId            String
+  invoiceId           String
+  orderId             String
+  goodsReceiptId      String?
+  status              InvoiceMatchStatus
+  fingerprint         String
+  tolerances          Json
+  lineResults         Json
+  summary             Json
+  approvedForPayables Boolean                @default(false)
+  approvedAt          DateTime?
+  approvedById        String?
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+  tenant              Tenant                 @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  invoice             Invoice                @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  order               Order                  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  goodsReceipt        GoodsReceiptNote?      @relation(fields: [goodsReceiptId], references: [id], onDelete: SetNull)
+  discrepancies       InvoiceDiscrepancy[]
+
+  @@unique([tenantId, invoiceId])
+  @@index([tenantId, status])
+  @@index([tenantId, approvedForPayables])
+  @@index([fingerprint])
+}
+
+model InvoiceDiscrepancy {
+  id            String                    @id @default(cuid())
+  tenantId      String
+  matchRecordId String
+  reason        InvoiceDiscrepancyReason
+  lineRef       String
+  field         String
+  expectedValue String
+  actualValue   String
+  delta         String
+  tolerance     String
+  message       String
+  createdAt     DateTime                  @default(now())
+  tenant        Tenant                    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  matchRecord   InvoiceMatchRecord        @relation(fields: [matchRecordId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, matchRecordId])
+  @@index([tenantId, reason])
 }
 
 model EtaCredential {
@@ -3005,8 +3095,9 @@ model GoodsReceiptNote {
   hotel     Hotel         @relation(fields: [hotelId], references: [id])
   supplier  Supplier      @relation(fields: [supplierId], references: [id])
   tenant    Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  lineItems GrnLineItem[]
-  shipment  Shipment?     @relation(fields: [shipmentId], references: [id], onDelete: SetNull)
+  lineItems           GrnLineItem[]
+  invoiceMatchRecords InvoiceMatchRecord[]
+  shipment            Shipment?     @relation(fields: [shipmentId], references: [id], onDelete: SetNull)
 
   @@unique([tenantId, idempotencyKey], map: "GoodsReceiptNote_tenantId_idempotencyKey_key")
   @@index([tenantId])

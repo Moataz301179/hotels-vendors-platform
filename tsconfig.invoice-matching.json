@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "include": [
+    "next-env.d.ts",
+    "lib/invoice-matching/**/*.ts",
+    "app/api/v1/invoice-matching/**/*.ts",
+    "app/(dashboard)/finance/invoice-matching/**/*.tsx"
+  ],
+  "exclude": ["node_modules"]
+}
