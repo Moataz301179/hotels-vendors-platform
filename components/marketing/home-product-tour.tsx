@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-product-tour.module.css";
@@ -17,6 +17,8 @@ type Step = {
   img: string;
   altEn: string;
   altAr: string;
+  /** Mobile: render at this width inside a horizontally scrollable frame so baked text stays readable. */
+  mw?: number;
 };
 
 /** Copy carried over verbatim from the purchase-record steps already in the homepage. */
@@ -44,6 +46,7 @@ const STEPS: readonly Step[] = [
     bodyEn: "The accountable authorized reviewer reviews the proposed purchase.",
     bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
     img: "/home-visuals/walkthrough.img7.tight.jpg",
+    mw: 1980,
     altEn: "Approval screen for order PO-2481",
     altAr: "شاشة اعتماد الطلب PO-2481",
   },
@@ -57,6 +60,7 @@ const STEPS: readonly Step[] = [
     bodyEn: "Record the authorized purchase against the same purchase record.",
     bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
     img: "/home-visuals/walkthrough.hero1.crop.jpg",
+    mw: 1400,
     altEn: "Orders across all properties",
     altAr: "الطلبات عبر كل العقارات",
   },
@@ -70,6 +74,7 @@ const STEPS: readonly Step[] = [
     bodyEn: "Record quantities received and any differences against that record.",
     bodyAr: "تسجيل الكميات المستلمة وأي فروق مقابل السجل نفسه.",
     img: "/home-visuals/walkthrough.img8.png",
+    mw: 1280,
     altEn: "Goods received note GRN-0412",
     altAr: "إذن استلام البضائع GRN-0412",
   },
@@ -83,6 +88,7 @@ const STEPS: readonly Step[] = [
     bodyEn: "Compare purchase, receiving and invoice records and identify differences.",
     bodyAr: "مقارنة سجلات الشراء والاستلام والفاتورة وتحديد الفروق.",
     img: "/home-visuals/walkthrough.img9.png",
+    mw: 1280,
     altEn: "Audit trail for order PO-2481",
     altAr: "سجل التدقيق للطلب PO-2481",
   },
@@ -147,8 +153,18 @@ export function HomeProductTour() {
             <span>app.hotelsvendors.com / purchase-record</span>
           </div>
           <div className={styles.body}>
-            <div className={styles.visual}>
-              <img src={step.img} alt={ar ? step.altAr : step.altEn} loading="lazy" />
+            <div className={`${styles.visual} ${step.mw ? styles.visualWide : ""}`}>
+              <img
+                src={step.img}
+                alt={ar ? step.altAr : step.altEn}
+                loading="lazy"
+                style={step.mw ? ({ "--mw": `${step.mw}px` } as CSSProperties) : undefined}
+              />
+              {step.mw ? (
+                <span className={styles.swipeHint} aria-hidden="true">
+                  {T("Swipe to see the full screen →", "→ اسحب لرؤية الشاشة كاملة")}
+                </span>
+              ) : null}
             </div>
             <div className={styles.side}>
             <div className={styles.copy}>
