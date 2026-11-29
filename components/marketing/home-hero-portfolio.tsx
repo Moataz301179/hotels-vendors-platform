@@ -24,8 +24,9 @@ export function HomeHeroPortfolio() {
       <div className={styles.head}>
         <p className={styles.eyebrow}>{T("HOTEL PURCHASING, CONSIDERED.", "المشتريات الفندقية، بعناية.")}</p>
         <h1 id="home-hero-title">
-          {ar ? (<>منظومة المشتريات الكاملة <em>المصممة للفنادق المصرية.</em></>) : (<>The full procurement system <em>built for Egyptian hotels.</em></>)}
+          {ar ? (<>اعتمد طلباتك بلمسة واحدة <em>من تطبيق الموبايل.</em></>) : (<>Approve your orders in one tap <em>from your mobile app.</em></>)}
         </h1>
+        <p className={styles.tagline}>{T("Integrated with your ERP.", "متكامل مع نظام الـ ERP لديك.")}</p>
         <p className={styles.lead}>
           {T(
             "A procurement operating layer for Egyptian hotel groups—connecting planning, ordering, receiving and the financial record without taking control away from the team.",

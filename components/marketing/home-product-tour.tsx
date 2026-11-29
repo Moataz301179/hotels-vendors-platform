@@ -14,6 +14,9 @@ type Step = {
   headingAr: string;
   bodyEn: string;
   bodyAr: string;
+  img: string;
+  altEn: string;
+  altAr: string;
 };
 
 /** Copy carried over verbatim from the purchase-record steps already in the homepage. */
@@ -27,6 +30,9 @@ const STEPS: readonly Step[] = [
     headingAr: "طلب",
     bodyEn: "Describe the hotel's requirement and quantities.",
     bodyAr: "وصف متطلب الفندق والكميات.",
+    img: "/home-visuals/platform.hero1.crop.jpg",
+    altEn: "One shared purchase record with its order thread",
+    altAr: "سجل شراء واحد مشترك مع محادثة الطلب",
   },
   {
     id: "approve",
@@ -37,6 +43,9 @@ const STEPS: readonly Step[] = [
     headingAr: "موافقة",
     bodyEn: "The accountable authorized reviewer reviews the proposed purchase.",
     bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
+    img: "/home-visuals/walkthrough.img7.png",
+    altEn: "Approval screen for order PO-2481",
+    altAr: "شاشة اعتماد الطلب PO-2481",
   },
   {
     id: "order",
@@ -47,6 +56,9 @@ const STEPS: readonly Step[] = [
     headingAr: "طلبية",
     bodyEn: "Record the authorized purchase against the same purchase record.",
     bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
+    img: "/home-visuals/walkthrough.hero1.crop.jpg",
+    altEn: "Orders across all properties",
+    altAr: "الطلبات عبر كل العقارات",
   },
   {
     id: "receive",
@@ -57,6 +69,9 @@ const STEPS: readonly Step[] = [
     headingAr: "استلام",
     bodyEn: "Record quantities received and any differences against that record.",
     bodyAr: "تسجيل الكميات المستلمة وأي فروق مقابل السجل نفسه.",
+    img: "/home-visuals/walkthrough.img8.png",
+    altEn: "Goods received note GRN-0412",
+    altAr: "إذن استلام البضائع GRN-0412",
   },
   {
     id: "reconcile",
@@ -67,6 +82,9 @@ const STEPS: readonly Step[] = [
     headingAr: "تسوية",
     bodyEn: "Compare purchase, receiving and invoice records and identify differences.",
     bodyAr: "مقارنة سجلات الشراء والاستلام والفاتورة وتحديد الفروق.",
+    img: "/home-visuals/walkthrough.img9.png",
+    altEn: "Audit trail for order PO-2481",
+    altAr: "سجل التدقيق للطلب PO-2481",
   },
 ];
 
@@ -129,6 +147,10 @@ export function HomeProductTour() {
             <span>app.hotelsvendors.com / purchase-record</span>
           </div>
           <div className={styles.body}>
+            <div className={styles.visual}>
+              <img src={step.img} alt={ar ? step.altAr : step.altEn} loading="lazy" />
+            </div>
+            <div className={styles.side}>
             <div className={styles.copy}>
               <p className={styles.stepNum}>{step.number}</p>
               <h3>{ar ? step.headingAr : step.headingEn}</h3>
@@ -146,6 +168,7 @@ export function HomeProductTour() {
                 </li>
               ))}
             </ol>
+            </div>
           </div>
         </div>
       </div>
