@@ -7,6 +7,7 @@ import {
   getRealSupplierProductsByIds,
   getVerifiedSupplierMarks,
 } from "@/lib/catalog/real-supplier-catalog";
+import { getHomepageSupplierMarks } from "@/lib/registry/registry-supplier-logos";
 
 type SupplierVisualRecord = {
   category: string;
@@ -171,7 +172,7 @@ export default function MarketingPage() {
       supplierCount={supplierVisuals.supplierCount}
       operatingAreas={buildOperatingAreas()}
       featuredProducts={getRealSupplierProductsByIds(HOMEPAGE_PREVIEW_PRODUCT_IDS)}
-      supplierMarks={getVerifiedSupplierMarks(24)}
+      supplierMarks={getHomepageSupplierMarks(24)}
       listedSuppliers={getListedSupplierPhotos()}
       catalogueTotals={{ ...getPublicCatalogueTotals(), registrySupplierCount: supplierVisuals.supplierCount }}
     />

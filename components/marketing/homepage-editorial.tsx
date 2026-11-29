@@ -363,6 +363,8 @@ export function HomepageEditorial({
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio />
 
+      <SupplierNetwork marks={supplierMarks} supplierCount={supplierCount} />
+
       <HomeAdvantages />
 
       <HomeSupplierStrip listedSuppliers={listedSuppliers} />
