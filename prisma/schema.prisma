@@ -6071,3 +6071,53 @@ model PublisherItem {
   @@index([tenantId, publisherSlug])
   @@index([tenantId, dnaCategory])
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Stream B — local wastage and drafts-only autopilot (schema additive only)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// A physical wastage observation. Keys are scalar here on purpose: this
+/// branch adds no relation fields to existing models and applies no migration.
+/// Validation lives in lib/procurement/wastage.ts.
+model WastageEvent {
+  id            String   @id @default(cuid())
+  tenantId      String
+  productId     String
+  quantity      Float
+  reason        String
+  occurredAt    DateTime
+  recordedById  String?
+  note          String?
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId, productId, occurredAt])
+  @@index([tenantId, reason])
+}
+
+/// A human-reviewable draft. It is not a PurchaseOrder and has no order-state
+/// transition; approval is a separate, future, authorized action.
+model PurchaseOrderDraft {
+  id             String                   @id @default(cuid())
+  tenantId       String
+  hotelId        String?
+  status         String                   @default("DRAFT")
+  createdById    String?
+  createdAt      DateTime                 @default(now())
+  lines          PurchaseOrderDraftLine[]
+
+  @@index([tenantId, status])
+}
+
+/// One proposed line with the evidence that proposed it.
+model PurchaseOrderDraftLine {
+  id                  String             @id @default(cuid())
+  draftId             String
+  productId           String
+  quantity            Float
+  basis               String
+  forecastConfidence  String?
+  wastageQuantity     Float              @default(0)
+  draft               PurchaseOrderDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@index([draftId, productId])
+}
