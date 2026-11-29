@@ -217,3 +217,5 @@
     position: static;
   }
 }
+
+:global(nextjs-portal) { display: none !important; }
