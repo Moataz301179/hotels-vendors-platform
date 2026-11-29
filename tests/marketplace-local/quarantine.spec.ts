@@ -112,9 +112,13 @@ describe("seed quarantine", () => {
   it("records local score and lets crawl v4 quality_score win when present", () => {
     const result = classify([
       row({ sourceRow: 2 }),
-      row({ sourceRow: 9, crawlQualityScore: 3 }),
-      row({ sourceRow: 10, crawlQualityScore: 0 }),
-    ], { images: new Map([["00001_real.jpg", passing(2)]]) });
+      row({ sourceRow: 9, localFile: "00009_real.jpg", crawlQualityScore: 3 }),
+      row({ sourceRow: 10, localFile: "00010_real.jpg", crawlQualityScore: 0 }),
+    ], { images: new Map([
+      ["00001_real.jpg", passing(2)],
+      ["00009_real.jpg", passing(2)],
+      ["00010_real.jpg", passing(2)],
+    ]) });
 
     expect(result.listed.map((p) => [p.qualityScore, p.qualityBasis])).toEqual([
       [2, "local-image"],

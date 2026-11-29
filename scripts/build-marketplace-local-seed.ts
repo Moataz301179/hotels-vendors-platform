@@ -6,6 +6,7 @@
  *   npx tsx scripts/build-marketplace-local-seed.ts
  */
 
+import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -16,6 +17,10 @@ import {
   type AuditDropReason,
 } from "../lib/marketplace-local/audit-report";
 import {
+  fingerprintImage,
+  type ImageIdentity,
+} from "../lib/marketplace-local/image-fingerprint";
+import {
   buildRegistryLabelIndex,
   loadCategoryTree,
 } from "../lib/marketplace-local/category-tree";
@@ -25,6 +30,7 @@ import {
   type EvaluatedImage,
 } from "../lib/marketplace-local/image-quality";
 import {
+  DUPLICATE_IMAGE,
   cleanName,
   classifySeedRows,
   crawlScore,
@@ -131,6 +137,18 @@ async function main() {
     );
   }
 
+  // One identity per accepted image: byte hash plus perceptual fingerprint.
+  // Computed from the same white-backed bytes that reach the card, so a
+  // re-encoded copy still collides with its original.
+  const imageIdentities = new Map<string, ImageIdentity>();
+  for (const [localFile, evaluation] of evaluations) {
+    if (!evaluation.report.ok || evaluation.bytes.length === 0) continue;
+    imageIdentities.set(localFile, {
+      byteHash: createHash("sha256").update(evaluation.bytes).digest("hex"),
+      fingerprint: await fingerprintImage(evaluation.bytes),
+    });
+  }
+
   const { listed, quarantine } = classifySeedRows({
     rows,
     tree,
@@ -139,10 +157,21 @@ async function main() {
     photoExists: (localFile) => existsSync(path.join(IMAGES, localFile)),
     imageQuality: (localFile) => evaluations.get(localFile),
     reviewHold: (row) => REVIEW_HOLDS.get(row.localFile) ?? null,
+    imageIdentities,
   });
+
+  const duplicateDrops = new Map<string, string>();
+  for (const entry of quarantine) {
+    if (entry.reason !== DUPLICATE_IMAGE || !entry.duplicateOf) continue;
+    const row = rows.find((candidate) => candidate.sourceRow === entry.sourceRow);
+    if (row) duplicateDrops.set(row.localFile, entry.duplicateOf);
+  }
 
   await mkdir(PHOTOS, { recursive: true });
   const keptPhotos = new Set<string>();
+  // Duplicate-dropped files stay on disk as audit evidence even though they
+  // are no longer cards; the audit report names them and their collision.
+  for (const localFile of duplicateDrops.keys()) keptPhotos.add(localFile);
   for (const product of listed) {
     const evaluation = evaluations.get(product.photoFile);
     if (!evaluation?.report.ok) continue;
@@ -181,7 +210,7 @@ async function main() {
     `${JSON.stringify(
       {
         version: tree.version,
-        note: "Rows the mapping file cannot place, rows without a real local photo, and rows whose image fails the quality gate. Never guessed.",
+        note: "Rows the mapping file cannot place, rows without a real local photo, rows whose image fails the quality gate, and later cards whose image duplicates an earlier card in the same department. Never guessed.",
         entries: quarantine,
       },
       null,
@@ -199,6 +228,7 @@ async function main() {
     })),
     evaluations,
     reviewHolds: REVIEW_HOLDS,
+    duplicateDrops,
     listed,
   });
   await writeFile(IMAGE_AUDIT_REPORT, `${JSON.stringify(auditReport, null, 2)}\n`);
@@ -219,6 +249,7 @@ async function main() {
     listed: listed.length,
     quarantine: quarantine.length,
     auditDroppedImages: auditReport.droppedCount,
+    duplicateDrops: Object.fromEntries(duplicateDrops),
     byDepartment,
     droppedByDepartmentReason,
   }, null, 2));

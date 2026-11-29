@@ -78,4 +78,31 @@ describe("full-resolution image audit report", () => {
     expect(report.cardsRemainingByDepartment.find((d) => d.key === "fresh-chilled-frozen"))
       .toMatchObject({ cardsRemaining: 0 });
   });
+
+  it("records a duplicate drop with the file it collided with", () => {
+    const report = buildImageAuditReport({
+      version: "2026-11-29",
+      tree: tree(),
+      rows: [
+        { sourceRow: 1, name: "Good product", localFile: "good.jpg" },
+        { sourceRow: 2, name: "Same photo", localFile: "same-photo.jpg" },
+      ],
+      evaluations: new Map([
+        ["good.jpg", { bytes: Buffer.from("jpeg"), report: passingImageReport() }],
+        ["same-photo.jpg", { bytes: Buffer.from("jpeg"), report: passingImageReport() }],
+      ]),
+      reviewHolds: new Map(),
+      duplicateDrops: new Map([["same-photo.jpg", "good.jpg"]]),
+      listed,
+    });
+
+    expect(report.droppedImages).toHaveLength(1);
+    expect(report.droppedImages[0]).toMatchObject({
+      localFile: "same-photo.jpg",
+      names: ["Same photo"],
+      reason: "DUPLICATE_IMAGE",
+      duplicateOf: "good.jpg",
+    });
+    expect(report.remainingImages).toBe(1);
+  });
 });

@@ -12,11 +12,15 @@ import {
   type CategoryTree,
   type Department,
 } from "./category-tree";
+import type { ImageIdentity } from "./image-fingerprint";
+import { isDuplicateImage } from "./image-fingerprint";
 import type {
   EvaluatedImage,
   ImageQualityReport,
   ImageRejectReason,
 } from "./image-quality";
+
+export const DUPLICATE_IMAGE = "DUPLICATE_IMAGE" as const;
 
 export type SeedRow = {
   sourceRow: number;
@@ -55,6 +59,7 @@ export type QuarantineReason =
   | "UNMAPPED_REGISTRY_LABEL"
   | "MISSING_LOCAL_PHOTO"
   | "REVIEW_NAME_PHOTO_MISMATCH"
+  | typeof DUPLICATE_IMAGE
   | ImageRejectReason;
 
 export type QuarantineEntry = {
@@ -62,6 +67,8 @@ export type QuarantineEntry = {
   name: string;
   reason: QuarantineReason;
   departmentKey?: string;
+  /** For DUPLICATE_IMAGE: the earlier card's file that this row collided with. */
+  duplicateOf?: string;
   detail?: {
     width: number;
     height: number;
@@ -145,6 +152,8 @@ export function classifySeedRows(input: {
   imageQuality: (localFile: string) => EvaluatedImage | undefined;
   /** Explicit human review holds: a named row whose photo or copy is wrong. */
   reviewHold?: (row: SeedRow) => QuarantineReason | null;
+  /** Byte hash + perceptual fingerprint of each candidate image, keyed by file. */
+  imageIdentities?: Map<string, ImageIdentity>;
 }): Classification {
   const listed: ListedProduct[] = [];
   const quarantine: QuarantineEntry[] = [];
@@ -156,12 +165,14 @@ export function classifySeedRows(input: {
       reason: QuarantineReason,
       detail?: QuarantineEntry["detail"],
       departmentKey?: string,
+      duplicateOf?: string,
     ) => {
       quarantine.push({
         sourceRow: row.sourceRow,
         name,
         reason,
         ...(departmentKey ? { departmentKey } : {}),
+        ...(duplicateOf ? { duplicateOf } : {}),
         ...(detail ? { detail } : {}),
       });
     };
@@ -211,6 +222,17 @@ export function classifySeedRows(input: {
             transparentFraction: report.transparentFraction,
           }
         : undefined, departmentKey);
+      continue;
+    }
+
+    // Only one card per department may resolve to any given image. The first
+    // row in manifest/display order wins; every later collision is recorded
+    // with the file it collided with instead of being silently replaced.
+    const candidate = { photoFile: row.localFile, departmentKey };
+    const identities = input.imageIdentities ?? new Map<string, ImageIdentity>();
+    const collision = listed.find((product) => isDuplicateImage(product, candidate, identities));
+    if (collision) {
+      hold(DUPLICATE_IMAGE, undefined, departmentKey, collision.photoFile);
       continue;
     }
 

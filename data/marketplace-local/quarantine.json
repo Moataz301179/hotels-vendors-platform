@@ -1,6 +1,6 @@
 {
   "version": "2026-11-29",
-  "note": "Rows the mapping file cannot place, rows without a real local photo, and rows whose image fails the quality gate. Never guessed.",
+  "note": "Rows the mapping file cannot place, rows without a real local photo, rows whose image fails the quality gate, and later cards whose image duplicates an earlier card in the same department. Never guessed.",
   "entries": [
     {
       "sourceRow": 43,
@@ -373,6 +373,20 @@
         "borderDarkFraction": 0.4624269005847953,
         "transparentFraction": 0
       }
+    },
+    {
+      "sourceRow": 1674,
+      "name": "FLAVORED COFFEE HAZELNUT",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "beverages",
+      "duplicateOf": "01744_7c3e9055f4.jpg"
+    },
+    {
+      "sourceRow": 1675,
+      "name": "FLAVORED COFFEE VANILLA",
+      "reason": "DUPLICATE_IMAGE",
+      "departmentKey": "beverages",
+      "duplicateOf": "01744_7c3e9055f4.jpg"
     },
     {
       "sourceRow": 1677,

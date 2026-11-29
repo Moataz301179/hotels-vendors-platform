@@ -2,8 +2,8 @@
   "version": "2026-11-29",
   "basis": "Full-resolution pixel audit of every listed card image",
   "auditedImages": 200,
-  "remainingImages": 111,
-  "droppedCount": 56,
+  "remainingImages": 109,
+  "droppedCount": 58,
   "droppedImages": [
     {
       "localFile": "00320_4b8b290f7f.jpg",
@@ -661,6 +661,54 @@
       }
     },
     {
+      "localFile": "01745_8f44308655.jpg",
+      "sourceRows": [
+        1674
+      ],
+      "names": [
+        "FLAVORED COFFEE HAZELNUT"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 284089,
+        "whiteFraction": 0.11271467744263242,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 552,
+        "flatBlockFraction": 0.7665289256198347
+      },
+      "duplicateOf": "01744_7c3e9055f4.jpg"
+    },
+    {
+      "localFile": "01746_7713672ccc.jpg",
+      "sourceRows": [
+        1675
+      ],
+      "names": [
+        "FLAVORED COFFEE VANILLA"
+      ],
+      "reason": "DUPLICATE_IMAGE",
+      "detail": {
+        "auditedPixels": 284089,
+        "whiteFraction": 0.11246123573950417,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 602,
+        "flatBlockFraction": 0.7640036730945822
+      },
+      "duplicateOf": "01744_7c3e9055f4.jpg"
+    },
+    {
       "localFile": "01748_a6e11821a4.jpg",
       "sourceRows": [
         1677
@@ -1299,7 +1347,7 @@
       "key": "beverages",
       "label": "Beverages",
       "displayOrder": 3,
-      "cardsRemaining": 18
+      "cardsRemaining": 16
     },
     {
       "key": "kitchen-equipment",
