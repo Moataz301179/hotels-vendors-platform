@@ -39,3 +39,46 @@ export function getHomepageSupplierMarks(limit = 24): VerifiedSupplierMark[] {
   const verified = getVerifiedSupplierMarks(limit);
   return verified.length ? verified : getRegistrySupplierLogos(limit);
 }
+
+/** Curated homepage strip: 25 well-known Egyptian hotel suppliers. Registry rows only; no new assets. */
+const CURATED_HOME_SUPPLIER_NAMES = [
+  "Coca-Cola Egypt",
+  "Al Ahram Beverages Company (Fayrouz)",
+  "Lychee Egypt",
+  "SinaCola Soft Drinks Company",
+  "Taiba Farms / Taiba Chicken",
+  "Dainty Foods (Al-Tawheed Poultry Products)",
+  "Al-Arabia Co. (Farm Freez)",
+  "Foodina (Ismailia Food Industries Co.)",
+  "Regina Company for Pasta Industries",
+  "Egyptian Swiss Group",
+  "Wakalex for Industry and Trade Co.",
+  "Kazan for Detergents & Cosmetics",
+  "TCL Overseas (Technical Chemical Laboratories)",
+  "Intercare Egypt",
+  "Flora – Pyramids Paper Mills S.A.E",
+  "Dandy Tissue",
+  "Nile Textile Industries",
+  "Haddad Group",
+  "Fathy Mahmoud - Egyptian German Porcelain",
+  "Alexandria Metal Works (AMW)",
+  "Compac Glass Engineering Industries S.A.E",
+  "Cairo Marketing Company (CMC)",
+  "KEF - Kitchen Equipment Factory",
+  "Mayekawa Egypt (Mycom Egypt)",
+  "Hellen's Group",
+] as const;
+
+export function getHomepageCuratedSupplierMarks(): VerifiedSupplierMark[] {
+  const byName = new Map(
+    (registryLogosJson as Row[])
+      .filter((row) => !!row.logo)
+      .map((row) => [row.name, row.logo as string]),
+  );
+  const marks: VerifiedSupplierMark[] = [];
+  for (const name of CURATED_HOME_SUPPLIER_NAMES) {
+    const logo = byName.get(name);
+    if (logo) marks.push({ name, logo });
+  }
+  return marks;
+}
