@@ -1,0 +1,1796 @@
+[
+ {
+  "name": "3A Uniform",
+  "category": "STAFF_UNIFORMS",
+  "logo": "/assets/suppliers/3a-uniform.jpg",
+  "ink": 0.981
+ },
+ {
+  "name": "3M for Furniture",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/3m-for-furniture.png",
+  "ink": 0.149
+ },
+ {
+  "name": "A2Z for Furniture",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/a2z-for-furniture.png",
+  "ink": 0.044
+ },
+ {
+  "name": "Abo Aly Sea Food",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/abo-aly-sea-food.png",
+  "ink": 0.069
+ },
+ {
+  "name": "Abu El Ez",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/abu-el-ez.jpg",
+  "ink": 0.412
+ },
+ {
+  "name": "Advanced Food Industries (AFI) - Fresco / Abu Ali",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/advanced-food-industries-afi-fresco-abu-ali.png",
+  "ink": 0.357
+ },
+ {
+  "name": "Advanced Hygienic",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/advanced-hygienic.png",
+  "ink": 0.398
+ },
+ {
+  "name": "Afnoty",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/afnoty.png",
+  "ink": 0.877
+ },
+ {
+  "name": "Al Ahram Beverages Company (Fayrouz)",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/al-ahram-beverages-company-fayrouz.png",
+  "ink": 0.125
+ },
+ {
+  "name": "Al Amir Shade Net and Protection",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/al-amir-shade-net-and-protection.png",
+  "ink": 0.389
+ },
+ {
+  "name": "Al AZIMA LINEN",
+  "category": "GUEST_AMENITIES",
+  "logo": "/assets/suppliers/al-azima-linen.png",
+  "ink": 0.381
+ },
+ {
+  "name": "Al Borg For General Services",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/al-borg-for-general-services.png",
+  "ink": 0.291
+ },
+ {
+  "name": "Al Eman Textile Co. (Ony Tex)",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/al-eman-textile-co-ony-tex.png",
+  "ink": 0.279
+ },
+ {
+  "name": "Al Firoz",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/al-firoz.png",
+  "ink": 0.36
+ },
+ {
+  "name": "Al Jawhara Group",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/al-jawhara-group.png",
+  "ink": 0.063
+ },
+ {
+  "name": "Al Laith Group for Trading & Food Supplies",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/al-laith-group-for-trading-food-supplies.webp",
+  "ink": 0.264
+ },
+ {
+  "name": "Al Maged Plast",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/al-maged-plast.png",
+  "ink": 0.229
+ },
+ {
+  "name": "Al Mostafa for Trading & Supplies",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/al-mostafa-for-trading-supplies.webp",
+  "ink": 0.19
+ },
+ {
+  "name": "Al Nada For Food Industries",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/al-nada-for-food-industries.png",
+  "ink": 0.165
+ },
+ {
+  "name": "Al Nada Mills",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/al-nada-mills.png",
+  "ink": 0.355
+ },
+ {
+  "name": "Al Rawda Company for Pest Control, Cleaning & Hotel Supplies",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/al-rawda-company-for-pest-control-cleaning-hotel-supplies.webp",
+  "ink": 0.158
+ },
+ {
+  "name": "Al Shorief Foods",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/al-shorief-foods.png",
+  "ink": 0.127
+ },
+ {
+  "name": "Al Yossr For Trading And Chemicals Supplies",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/al-yossr-for-trading-and-chemicals-supplies.png",
+  "ink": 0.303
+ },
+ {
+  "name": "Al-Arabia Co. (Farm Freez)",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/al-arabia-co-farm-freez.webp",
+  "ink": 0.174
+ },
+ {
+  "name": "AL-BARQ for Trade and Supplies",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/al-barq-for-trade-and-supplies.png",
+  "ink": 0.212
+ },
+ {
+  "name": "Aladawy Shop",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/aladawy-shop.webp",
+  "ink": 0.515
+ },
+ {
+  "name": "Albesfore",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/albesfore.png",
+  "ink": 0.068
+ },
+ {
+  "name": "Alexandria Metal Works (AMW)",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/alexandria-metal-works-amw.png",
+  "ink": 0.129
+ },
+ {
+  "name": "Alhayl",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/alhayl.png",
+  "ink": 0.151
+ },
+ {
+  "name": "Alliance Foods",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/alliance-foods.png",
+  "ink": 0.229
+ },
+ {
+  "name": "Almasa Alzahabia Supply Company",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/almasa-alzahabia-supply-company.png",
+  "ink": 0.1
+ },
+ {
+  "name": "Alpha International",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/alpha.png",
+  "ink": 0.32
+ },
+ {
+  "name": "AlRamih Group",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/alramih-group.png",
+  "ink": 0.101
+ },
+ {
+  "name": "Alsahm Fisheries",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/alsahm-fisheries.png",
+  "ink": 0.237
+ },
+ {
+  "name": "Alsheref Import & Export",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/alsheref-import-export.png",
+  "ink": 0.069
+ },
+ {
+  "name": "Alutend",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/alutend.png",
+  "ink": 0.759
+ },
+ {
+  "name": "AM Foods Group",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/am-foods-group.png",
+  "ink": 0.4
+ },
+ {
+  "name": "Amer Tex for Modern Textiles",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/amer-tex-for-modern-textiles.png",
+  "ink": 0.362
+ },
+ {
+  "name": "Amreya Linens",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/amreya-linens.png",
+  "ink": 0.085
+ },
+ {
+  "name": "Aqua Life Hurghada",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/aqua-life-hurghada.webp",
+  "ink": 0.734
+ },
+ {
+  "name": "Arabia Tea",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/arabia-tea.webp",
+  "ink": 0.218
+ },
+ {
+  "name": "Arabian Milling & Food Industries",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/arabian-milling-food-industries.png",
+  "ink": 0.316
+ },
+ {
+  "name": "Art Works Furniture",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/art-works-furniture.png",
+  "ink": 0.334
+ },
+ {
+  "name": "Asasi",
+  "category": "STAFF_UNIFORMS",
+  "logo": "/assets/suppliers/asasi.png",
+  "ink": 0.976
+ },
+ {
+  "name": "Azka Foods",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/azka-foods.png",
+  "ink": 0.236
+ },
+ {
+  "name": "Azzam Group",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/azzam-group.png",
+  "ink": 0.082
+ },
+ {
+  "name": "Balady Tex",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/balady-tex.webp",
+  "ink": 0.208
+ },
+ {
+  "name": "Bed Janssen",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/bed-janssen.png",
+  "ink": 0.206
+ },
+ {
+  "name": "Best for Juice",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/best-for-juice.png",
+  "ink": 0.584
+ },
+ {
+  "name": "Bio Chemicals Egypt",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/bio-chemicals-egypt.png",
+  "ink": 0.234
+ },
+ {
+  "name": "Biokem Group",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/biokem-group.png",
+  "ink": 0.243
+ },
+ {
+  "name": "BloomPack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/bloompack.png",
+  "ink": 0.165
+ },
+ {
+  "name": "Boom Plus for Manufacturing and Commerce",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/boom-plus-for-manufacturing-and-commerce.png",
+  "ink": 0.264
+ },
+ {
+  "name": "Brown Nose Coffee",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/brown-nose-coffee.png",
+  "ink": 0.313
+ },
+ {
+  "name": "Bubbly",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/bubbly.webp",
+  "ink": 0.985
+ },
+ {
+  "name": "Cairo Marketing Company (CMC)",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/cairo-marketing-company-cmc.png",
+  "ink": 0.172
+ },
+ {
+  "name": "Carttee",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/carttee.png",
+  "ink": 0.163
+ },
+ {
+  "name": "Caslea For Cleaning Services",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/caslea-for-cleaning-services.png",
+  "ink": 0.243
+ },
+ {
+  "name": "Chairs & Co",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/chairs-co.png",
+  "ink": 0.225
+ },
+ {
+  "name": "Cimex Misr",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/cimex-misr.png",
+  "ink": 0.025
+ },
+ {
+  "name": "Coca-Cola Egypt",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/coca-cola-egypt.jpg",
+  "ink": 0.952
+ },
+ {
+  "name": "Comax Egypt",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/comax-egypt.png",
+  "ink": 0.117
+ },
+ {
+  "name": "Compac Glass Engineering Industries S.A.E",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/compac-glass-engineering-industries-s-a-e.png",
+  "ink": 0.442
+ },
+ {
+  "name": "Contrade Food Service Equipment Center",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/contrade-food-service-equipment-center.jpg",
+  "ink": 0.168
+ },
+ {
+  "name": "CookKing Egypt",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/cookking-egypt.png",
+  "ink": 0.182
+ },
+ {
+  "name": "Cool Food and Beverage",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/cool-food-and-beverage.jpg",
+  "ink": 0.203
+ },
+ {
+  "name": "Cotton & More",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/cotton-more.png",
+  "ink": 0.255
+ },
+ {
+  "name": "Cuppacks",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/cuppacks.jpg",
+  "ink": 0.976
+ },
+ {
+  "name": "CWAY Group Egypt",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/cway-group-egypt.png",
+  "ink": 0.371
+ },
+ {
+  "name": "Dainty Foods (Al-Tawheed Poultry Products)",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/dainty-foods-al-tawheed-poultry-products.png",
+  "ink": 0.485
+ },
+ {
+  "name": "Dandy Tissue",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/dandy-tissue.png",
+  "ink": 0.167
+ },
+ {
+  "name": "Dar El Zey (Elite Group)",
+  "category": "STAFF_UNIFORMS",
+  "logo": "/assets/suppliers/dar-el-zey-elite-group.png",
+  "ink": 0.236
+ },
+ {
+  "name": "Dark Solution Coffee",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/dark-solution-coffee.png",
+  "ink": 0.058
+ },
+ {
+  "name": "Darwish Cotton",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/darwish-cotton.png",
+  "ink": 0.288
+ },
+ {
+  "name": "Deemax",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/deemax.png",
+  "ink": 0.378
+ },
+ {
+  "name": "DEPACK (Depack for Advanced Packages S.A.E.)",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/depack-depack-for-advanced-packages-s-a-e.webp",
+  "ink": 0.157
+ },
+ {
+  "name": "Depak Egypt",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/depak-egypt.png",
+  "ink": 0.266
+ },
+ {
+  "name": "DM Supply",
+  "category": "GUEST_AMENITIES",
+  "logo": "/assets/suppliers/dm-supply.png",
+  "ink": 0.138
+ },
+ {
+  "name": "Eagle Food Industries",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/eagle-food-industries.jpg",
+  "ink": 0.961
+ },
+ {
+  "name": "Eatigo Foods",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/eatigo-foods.jpg",
+  "ink": 0.404
+ },
+ {
+  "name": "ECC – Egyptian Company for Cosmetics",
+  "category": "GUEST_AMENITIES",
+  "logo": "/assets/suppliers/ecc-egyptian-company-for-cosmetics.png",
+  "ink": 0.156
+ },
+ {
+  "name": "Eco Kitchen (Ecoffee)",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/eco-kitchen-ecoffee.webp",
+  "ink": 0.091
+ },
+ {
+  "name": "Egy Rice",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/egy-rice.png",
+  "ink": 0.195
+ },
+ {
+  "name": "Egypak",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/egypak.png",
+  "ink": 0.436
+ },
+ {
+  "name": "Egypt Glass Hub",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/egypt-glass-hub.jpg",
+  "ink": 1
+ },
+ {
+  "name": "Egypt Water Store",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/egypt-water-store.png",
+  "ink": 0.091
+ },
+ {
+  "name": "Egyptex Comfort",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/egyptex-comfort.png",
+  "ink": 0.282
+ },
+ {
+  "name": "Egyptian Paper Cups (EPC)",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/egyptian-paper-cups-epc.png",
+  "ink": 0.186
+ },
+ {
+  "name": "Egyptian Swiss Group",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/egyptian-swiss-group.png",
+  "ink": 0.298
+ },
+ {
+  "name": "EgyTex",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/egytex.jpg",
+  "ink": 0.919
+ },
+ {
+  "name": "EITS Egypt",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/eits.webp",
+  "ink": 0.432
+ },
+ {
+  "name": "El Basha Food Supply Services",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/el-basha-food-supply-services.png",
+  "ink": 0.641
+ },
+ {
+  "name": "El Dawlya For Manufacturing, Cutting And Packaging Paper Products",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/el-dawlya-for-manufacturing-cutting-and-packaging-paper-prod.png",
+  "ink": 0.187
+ },
+ {
+  "name": "El Farag Trade",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/el-farag-trade.jpg",
+  "ink": 0.314
+ },
+ {
+  "name": "El Fath For Trade and Supplies",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/elfath.png",
+  "ink": 0.148
+ },
+ {
+  "name": "El Gamal Textile Co.",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/el-gamal-textile-co.jpg",
+  "ink": 0.18
+ },
+ {
+  "name": "El Hamd For General Supplies",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/el-hamd-for-general-supplies.png",
+  "ink": 0.76
+ },
+ {
+  "name": "El Hayah For Paper Manufacturing",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/el-hayah-for-paper-manufacturing.jpg",
+  "ink": 0.278
+ },
+ {
+  "name": "El Hedaya",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/el-hedaya.png",
+  "ink": 0.215
+ },
+ {
+  "name": "El Hoda For Shade Net",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/el-hoda-for-shade-net.png",
+  "ink": 0.052
+ },
+ {
+  "name": "El Hora For Soap Industry",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/el-hora-for-soap-industry.png",
+  "ink": 0.382
+ },
+ {
+  "name": "El Kafoury Group",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/el-kafoury-group.png",
+  "ink": 0.121
+ },
+ {
+  "name": "El Laith For Packaging and Supplies (Ellaithpacking)",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/el-laith-for-packaging-and-supplies-ellaithpacking.png",
+  "ink": 0.201
+ },
+ {
+  "name": "El Marwa for Food Industries",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/el-marwa-for-food-industries.png",
+  "ink": 0.287
+ },
+ {
+  "name": "El Nil Factory For Cosmetics",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/el-nil-factory-for-cosmetics.png",
+  "ink": 0.128
+ },
+ {
+  "name": "El Nour for Restaurant & Hotel Equipment",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/el-nour-for-restaurant-hotel-equipment.jpg",
+  "ink": 0.088
+ },
+ {
+  "name": "El Rayan Kitchens",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/el-rayan-kitchens.png",
+  "ink": 0.361
+ },
+ {
+  "name": "El Safa for Import & Export (Al Jana)",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/el-safa-for-import-export-al-jana.png",
+  "ink": 0.08
+ },
+ {
+  "name": "El Shahed Group",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/el-shahed-group.png",
+  "ink": 0.278
+ },
+ {
+  "name": "El Sherif Supplies",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/el-sherif-supplies.webp",
+  "ink": 0.654
+ },
+ {
+  "name": "El Sobky Pack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/el-sobky-pack.png",
+  "ink": 0.433
+ },
+ {
+  "name": "El-Tahan Tents",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/el-tahan-tents.png",
+  "ink": 0.258
+ },
+ {
+  "name": "ElNour Group",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/elnour-group.png",
+  "ink": 0.168
+ },
+ {
+  "name": "Elrabeh Food Industry",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/elrabeh-food-industry.png",
+  "ink": 0.156
+ },
+ {
+  "name": "Elsalhaya Garden",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/elsalhaya-garden.png",
+  "ink": 0.214
+ },
+ {
+  "name": "ElWelely for Agriculture Crops",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/elwelely-for-agriculture-crops.webp",
+  "ink": 0.232
+ },
+ {
+  "name": "Ema Creation",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/ema-creation.png",
+  "ink": 0.036
+ },
+ {
+  "name": "EMAJ for Engineering & Trading",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/emaj-for-engineering-trading.png",
+  "ink": 0.415
+ },
+ {
+  "name": "Emkay Foods",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/emkay-foods.png",
+  "ink": 0.32
+ },
+ {
+  "name": "ETTC - Egyptian Tabletop Trading Company",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/ettc-egyptian-tabletop-trading-company.png",
+  "ink": 0.133
+ },
+ {
+  "name": "European Paradise for Import & Export",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/european-paradise-for-import-export.jpg",
+  "ink": 0.138
+ },
+ {
+  "name": "FABREX (Textile Manufacturing Group)",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/fabrex-textile-manufacturing-group.png",
+  "ink": 0.56
+ },
+ {
+  "name": "Fathy Mahmoud - Egyptian German Porcelain",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/fathy-mahmoud-egyptian-german-porcelain.png",
+  "ink": 0.147
+ },
+ {
+  "name": "Fay Egypt (Arab Company for Industries & Trading)",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/fay-egypt-arab-company-for-industries-trading.png",
+  "ink": 0.837
+ },
+ {
+  "name": "FayClean (Dynachem Egypt)",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/fayclean-dynachem-egypt.png",
+  "ink": 0.464
+ },
+ {
+  "name": "Finest Hospitality Integrated Solutions",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/finest-hospitality-integrated-solutions.png",
+  "ink": 0.087
+ },
+ {
+  "name": "Flora – Pyramids Paper Mills S.A.E",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/flora-pyramids-paper-mills-s-a-e.png",
+  "ink": 0.601
+ },
+ {
+  "name": "Foodex",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/foodex.png",
+  "ink": 0.457
+ },
+ {
+  "name": "Foodina (Ismailia Food Industries Co.)",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/foodina-ismailia-food-industries-co.png",
+  "ink": 0.05
+ },
+ {
+  "name": "Fox Pools Company",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/fox-pools-company.png",
+  "ink": 0.076
+ },
+ {
+  "name": "Freddo Egypt",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/freddo-egypt.png",
+  "ink": 0.156
+ },
+ {
+  "name": "Fresh From Farm",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/fresh-from-farm.png",
+  "ink": 0.054
+ },
+ {
+  "name": "Frosty Foods",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/frosty-foods.png",
+  "ink": 0.447
+ },
+ {
+  "name": "Frozena Foods",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/frozena-foods.png",
+  "ink": 0.203
+ },
+ {
+  "name": "Frozy Point",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/frozy-point.png",
+  "ink": 0.401
+ },
+ {
+  "name": "Fullstock",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/fullstock.png",
+  "ink": 0.426
+ },
+ {
+  "name": "Furniture of Egypt",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/furniture-of-egypt.png",
+  "ink": 0.36
+ },
+ {
+  "name": "GADOLENA Egypt",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/gadolena-egypt.png",
+  "ink": 0.969
+ },
+ {
+  "name": "General Trade Egypt",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/general-trade-egypt.png",
+  "ink": 0.481
+ },
+ {
+  "name": "Genius For Engineering and Plastic Industries",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/genius-for-engineering-and-plastic-industries.jpg",
+  "ink": 0.229
+ },
+ {
+  "name": "GET – Global Egypt Trade for General Supplies",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/get-global-egypt-trade-for-general-supplies.png",
+  "ink": 0.242
+ },
+ {
+  "name": "Ghezaa",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/ghezaa.png",
+  "ink": 0.407
+ },
+ {
+  "name": "Global Beans Cairo",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/global-beans-cairo.png",
+  "ink": 0.185
+ },
+ {
+  "name": "Global Eco for Trade",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/global-eco-for-trade.png",
+  "ink": 0.15
+ },
+ {
+  "name": "Global For Specialty Chemicals (GSC)",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/global-for-specialty-chemicals-gsc.png",
+  "ink": 0.199
+ },
+ {
+  "name": "Globkim Egypt For Trading And Supplies",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/globkim-egypt-for-trading-and-supplies.png",
+  "ink": 0.298
+ },
+ {
+  "name": "Gloria Furniture",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/gloria-furniture.png",
+  "ink": 0.158
+ },
+ {
+  "name": "Glory For Paper Tissues",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/glory-for-paper-tissues.png",
+  "ink": 0.112
+ },
+ {
+  "name": "Gold Foods Egypt",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/gold-foods-egypt.png",
+  "ink": 0.087
+ },
+ {
+  "name": "Golden Cheese",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/golden-cheese.png",
+  "ink": 0.45
+ },
+ {
+  "name": "Golden Chemicals",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/golden-chemicals.png",
+  "ink": 0.296
+ },
+ {
+  "name": "Grand Style",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/grand-style.png",
+  "ink": 0.787
+ },
+ {
+  "name": "Grand Trade Egypt (GTL)",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/grand-trade-egypt-gtl.png",
+  "ink": 0.11
+ },
+ {
+  "name": "GrandPlast",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/grandplast.png",
+  "ink": 0.23
+ },
+ {
+  "name": "HAAS for Distribution",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/haas-for-distribution.png",
+  "ink": 0.152
+ },
+ {
+  "name": "Haboba Family Company",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/haboba-family-company.png",
+  "ink": 0.271
+ },
+ {
+  "name": "Haddad Group",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/haddad-group.webp",
+  "ink": 0.564
+ },
+ {
+  "name": "Hammer",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/hammer.png",
+  "ink": 0.159
+ },
+ {
+  "name": "HandSpace",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/handspace.png",
+  "ink": 0.997
+ },
+ {
+  "name": "Handy (Handy Paper)",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/handy-handy-paper.png",
+  "ink": 0.188
+ },
+ {
+  "name": "Hanimex",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/hanimex.png",
+  "ink": 0.433
+ },
+ {
+  "name": "Hany Saeed Company",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/hany-saeed-company.jpg",
+  "ink": 0.114
+ },
+ {
+  "name": "Harlem",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/harlem.png",
+  "ink": 0.138
+ },
+ {
+  "name": "Hellen's Group",
+  "category": "STAFF_UNIFORMS",
+  "logo": "/assets/suppliers/hellens.png",
+  "ink": 0.14
+ },
+ {
+  "name": "Helwan Plast",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/helwan-plast.webp",
+  "ink": 0.205
+ },
+ {
+  "name": "HomePro Professional (B2B / HoReCa)",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/homepro-professional-b2b-horeca.png",
+  "ink": 0.287
+ },
+ {
+  "name": "Horeca Star",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/horeca-star.png",
+  "ink": 0.62
+ },
+ {
+  "name": "HYMA Plastic",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/hyma-plastic.png",
+  "ink": 0.364
+ },
+ {
+  "name": "ICO Trade",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/ico-trade.png",
+  "ink": 0.112
+ },
+ {
+  "name": "Integrated Technical Services Group - ITS Group",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/integrated-technical-services-group-its-group.png",
+  "ink": 0.572
+ },
+ {
+  "name": "Intercare Egypt",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/intercare-egypt.jpg",
+  "ink": 0.212
+ },
+ {
+  "name": "Interchem",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/interchem.png",
+  "ink": 0.198
+ },
+ {
+  "name": "InTime Supplier",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/intime-supplier.png",
+  "ink": 0.078
+ },
+ {
+  "name": "Jefco For Swimming Pools",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/jefco-for-swimming-pools.png",
+  "ink": 0.072
+ },
+ {
+  "name": "Jesteel Egypt",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/jesteel-egypt.png",
+  "ink": 0.508
+ },
+ {
+  "name": "Jet Trading and Distribution",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/jet-trading-and-distribution.png",
+  "ink": 0.534
+ },
+ {
+  "name": "JS4Supplies",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/js4supplies.png",
+  "ink": 0.166
+ },
+ {
+  "name": "Juno Pack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/juno-pack.jpg",
+  "ink": 0.9
+ },
+ {
+  "name": "KAMTEX",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/kamtex.webp",
+  "ink": 0.968
+ },
+ {
+  "name": "Kandil Distribution",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/kandil-distribution.png",
+  "ink": 0.159
+ },
+ {
+  "name": "Kazan for Detergents & Cosmetics",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/kazan-for-detergents-cosmetics.png",
+  "ink": 0.415
+ },
+ {
+  "name": "KEF - Kitchen Equipment Factory",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/kef-kitchen-equipment-factory.png",
+  "ink": 0.268
+ },
+ {
+  "name": "KKE Chemicals",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/kke-chemicals.png",
+  "ink": 0.352
+ },
+ {
+  "name": "KrnoPack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/krnopack.png",
+  "ink": 0.336
+ },
+ {
+  "name": "KTC Hospitality",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/ktc-hospitality.png",
+  "ink": 0.121
+ },
+ {
+  "name": "La Forma Living",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/la-forma-living.jpg",
+  "ink": 0.501
+ },
+ {
+  "name": "La Stanza",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/la-stanza.png",
+  "ink": 0.392
+ },
+ {
+  "name": "LinkUp",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/linkup.jpg",
+  "ink": 0.612
+ },
+ {
+  "name": "Lord Uniforms",
+  "category": "STAFF_UNIFORMS",
+  "logo": "/assets/suppliers/lord-uniforms.webp",
+  "ink": 0.079
+ },
+ {
+  "name": "Lychee Egypt",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/lychee-egypt.png",
+  "ink": 0.78
+ },
+ {
+  "name": "M&A Uniform",
+  "category": "STAFF_UNIFORMS",
+  "logo": "/assets/suppliers/m-a-uniform.webp",
+  "ink": 0.183
+ },
+ {
+  "name": "Majestic Poultry (Mason)",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/majestic-poultry-mason.png",
+  "ink": 0.268
+ },
+ {
+  "name": "MAMIBA Cosmetics",
+  "category": "GUEST_AMENITIES",
+  "logo": "/assets/suppliers/mamiba-cosmetics.png",
+  "ink": 0.185
+ },
+ {
+  "name": "MAPS Supplier",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/maps-supplier.png",
+  "ink": 0.805
+ },
+ {
+  "name": "Masa Company (BPC Holding)",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/masa-company-bpc-holding.png",
+  "ink": 0.597
+ },
+ {
+  "name": "Masar Shade",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/masar-shade.png",
+  "ink": 0.114
+ },
+ {
+  "name": "Mass Distribution",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/mass-distribution.png",
+  "ink": 0.077
+ },
+ {
+  "name": "Master Nile",
+  "category": "GUEST_AMENITIES",
+  "logo": "/assets/suppliers/master-nile.png",
+  "ink": 0.204
+ },
+ {
+  "name": "Mastery General Supplies",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/mastery-general-supplies.png",
+  "ink": 0.099
+ },
+ {
+  "name": "Matera Foods",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/matera-foods.png",
+  "ink": 0.481
+ },
+ {
+  "name": "Mawred Egypt",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/mawred-egypt.png",
+  "ink": 0.277
+ },
+ {
+  "name": "Maxi Egypt",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/maxi-egypt.webp",
+  "ink": 0.542
+ },
+ {
+  "name": "Maxim Food (Maxim Seafood)",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/maxim-food-maxim-seafood.png",
+  "ink": 0.302
+ },
+ {
+  "name": "Mayekawa Egypt (Mycom Egypt)",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/mayekawa-egypt-mycom-egypt.png",
+  "ink": 0.485
+ },
+ {
+  "name": "ME Pack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/me-pack.png",
+  "ink": 0.242
+ },
+ {
+  "name": "Mediterraneo",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/mediterraneo.png",
+  "ink": 0.186
+ },
+ {
+  "name": "MelamineGD",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/melaminegd.png",
+  "ink": 0.132
+ },
+ {
+  "name": "MIDO's",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/mido-s.jpg",
+  "ink": 0.205
+ },
+ {
+  "name": "Midos for Distribution",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/midos-for-distribution.png",
+  "ink": 0.615
+ },
+ {
+  "name": "MIG Food Industries",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/mig-food-industries.jpg",
+  "ink": 0.344
+ },
+ {
+  "name": "Mirtarex",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/mirtarex.png",
+  "ink": 0.068
+ },
+ {
+  "name": "Mirtec International",
+  "category": "GUEST_AMENITIES",
+  "logo": "/assets/suppliers/mirtec-international.jpg",
+  "ink": 0.584
+ },
+ {
+  "name": "MixTender Beverages (MT Group)",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/mixtender-beverages-mt-group.png",
+  "ink": 0.281
+ },
+ {
+  "name": "Moba",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/moba.webp",
+  "ink": 0.965
+ },
+ {
+  "name": "MOG 10th of Ramadan",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/mog-10th-of-ramadan.webp",
+  "ink": 0.429
+ },
+ {
+  "name": "MoryPack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/morypack.png",
+  "ink": 0.319
+ },
+ {
+  "name": "Mostafa Mahmoud Tableware",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/mostafa-mahmoud-tableware.webp",
+  "ink": 0.744
+ },
+ {
+  "name": "MSA Group",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/msa-group.jpg",
+  "ink": 0.285
+ },
+ {
+  "name": "Nabae El Neel (OuDek)",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/nabae-el-neel-oudek.png",
+  "ink": 0.355
+ },
+ {
+  "name": "Nahl Water Company",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/nahl-water-company.png",
+  "ink": 0.396
+ },
+ {
+  "name": "Nebula Coffee Roasters",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/nebula-coffee-roasters.png",
+  "ink": 0.203
+ },
+ {
+  "name": "Nefertiti Paper",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/nefertiti-paper.png",
+  "ink": 0.144
+ },
+ {
+  "name": "Nerol Manufacturing And Trading Co.",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/nerol-manufacturing-and-trading-co.jpg",
+  "ink": 0.147
+ },
+ {
+  "name": "Newport Egypt",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/newport-egypt.jpg",
+  "ink": 0.116
+ },
+ {
+  "name": "Nice Life Tissue",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/nice-life-tissue.png",
+  "ink": 0.15
+ },
+ {
+  "name": "Nile Textile Industries",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/nile-textile-industries.jpg",
+  "ink": 0.308
+ },
+ {
+  "name": "North Sea",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/north-sea.png",
+  "ink": 0.199
+ },
+ {
+  "name": "Nutrixia For Supplements Manufacturing",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/nutrixia-for-supplements-manufacturing.jpg",
+  "ink": 0.209
+ },
+ {
+  "name": "O.S.A Group",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/o-s-a-group.png",
+  "ink": 0.104
+ },
+ {
+  "name": "Olympic Pools For Contracting",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/olympic-pools-for-contracting.png",
+  "ink": 0.414
+ },
+ {
+  "name": "Oscar Furniture",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/oscar-furniture.png",
+  "ink": 0.05
+ },
+ {
+  "name": "OTAK",
+  "category": "IN_ROOM_EQUIPMENT",
+  "logo": "/assets/suppliers/otak.png",
+  "ink": 0.357
+ },
+ {
+  "name": "Otelia",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/otelia.jpg",
+  "ink": 0.795
+ },
+ {
+  "name": "Palm General Supply (PGS)",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/palm-general-supply-pgs.png",
+  "ink": 0.44
+ },
+ {
+  "name": "Partners for Construction",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/partners-for-construction.png",
+  "ink": 0.241
+ },
+ {
+  "name": "Pharos for Importing and Exporting Home Textiles",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/pharos-for-importing-and-exporting-home-textiles.png",
+  "ink": 0.166
+ },
+ {
+  "name": "Pluto Tents",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/pluto-tents.png",
+  "ink": 0.243
+ },
+ {
+  "name": "PMP Furniture",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/pmp-furniture.png",
+  "ink": 0.028
+ },
+ {
+  "name": "Porcelain International",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/porcelain-international.png",
+  "ink": 0.078
+ },
+ {
+  "name": "Powerful For Water Treatment",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/powerful-for-water-treatment.png",
+  "ink": 0.472
+ },
+ {
+  "name": "Procucina",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/procucina.png",
+  "ink": 0.221
+ },
+ {
+  "name": "Pure Tableware",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/pure-tableware.png",
+  "ink": 0.231
+ },
+ {
+  "name": "Pyramids Co. for Export",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/pyramids-co-for-export.webp",
+  "ink": 0.37
+ },
+ {
+  "name": "Quality Foods Group for Trading and Manufacturing",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/quality-foods-group-for-trading-and-manufacturing.png",
+  "ink": 0.373
+ },
+ {
+  "name": "RabboniPlast",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/rabboniplast.png",
+  "ink": 0.51
+ },
+ {
+  "name": "Rampex Hygiene",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/rampex-hygiene.png",
+  "ink": 0.099
+ },
+ {
+  "name": "Raya FMCG",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/raya-fmcg.png",
+  "ink": 0.325
+ },
+ {
+  "name": "Regina Company for Pasta Industries",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/regina-company-for-pasta-industries.png",
+  "ink": 0.584
+ },
+ {
+  "name": "RollPack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/rollpack.webp",
+  "ink": 0.348
+ },
+ {
+  "name": "Rosy Foods",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/rosy-foods.png",
+  "ink": 0.248
+ },
+ {
+  "name": "Rowad El Shareq Export",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/rowad-el-shareq-export.png",
+  "ink": 0.339
+ },
+ {
+  "name": "Rowad Furniture",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/rowad-furniture.webp",
+  "ink": 0.086
+ },
+ {
+  "name": "Royal Cotton EG",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/royal-cotton-eg.webp",
+  "ink": 0.173
+ },
+ {
+  "name": "Royal Food Industries",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/royal-food-industries.webp",
+  "ink": 0.244
+ },
+ {
+  "name": "RT Entrepreneurs",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/rt-entrepreneurs.png",
+  "ink": 0.137
+ },
+ {
+  "name": "Ryhana Foods",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/ryhana-foods.png",
+  "ink": 0.09
+ },
+ {
+  "name": "S Cola",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/s-cola.jpg",
+  "ink": 0.654
+ },
+ {
+  "name": "Sahara Fruit Processing",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/sahara-fruit-processing.webp",
+  "ink": 0.612
+ },
+ {
+  "name": "Sakr Group",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/sakr-group.webp",
+  "ink": 0.327
+ },
+ {
+  "name": "Sakr Group",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/sakr-group.png",
+  "ink": 0.998
+ },
+ {
+  "name": "SEFPRO Trade",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/sefpro-trade.png",
+  "ink": 0.209
+ },
+ {
+  "name": "Shehab Butchery",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/shehab-butchery.png",
+  "ink": 0.124
+ },
+ {
+  "name": "SIEN Group",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/sien-group.png",
+  "ink": 0.106
+ },
+ {
+  "name": "Sigma Tex",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/sigma-tex.png",
+  "ink": 0.366
+ },
+ {
+  "name": "Silver Light Food Group",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/silver-light-food-group.png",
+  "ink": 0.176
+ },
+ {
+  "name": "SinaCola Soft Drinks Company",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/sinacola-soft-drinks-company.png",
+  "ink": 0.561
+ },
+ {
+  "name": "Smart Furniture (S.A.I Solutions)",
+  "category": "FFE_FURNITURE",
+  "logo": "/assets/suppliers/smart-furniture-s-a-i-solutions.png",
+  "ink": 0.198
+ },
+ {
+  "name": "Soft Rose International",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/soft-rose-international.png",
+  "ink": 0.266
+ },
+ {
+  "name": "SoGood",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/sogood.png",
+  "ink": 0.056
+ },
+ {
+  "name": "Solo Italiano",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/solo-italiano.png",
+  "ink": 0.158
+ },
+ {
+  "name": "Sonaria Trade",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/sonaria-trade.webp",
+  "ink": 0.164
+ },
+ {
+  "name": "Splash Egypt",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/splash-egypt.png",
+  "ink": 0.023
+ },
+ {
+  "name": "Taba",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/taba.png",
+  "ink": 0.27
+ },
+ {
+  "name": "Taiba Farms / Taiba Chicken",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/taiba-farms-taiba-chicken.png",
+  "ink": 0.315
+ },
+ {
+  "name": "Taiba Pack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/taiba-pack.png",
+  "ink": 0.18
+ },
+ {
+  "name": "Target For Import And Export",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/target-for-import-and-export.png",
+  "ink": 0.203
+ },
+ {
+  "name": "Tawreed Plus",
+  "category": "FOOD_BEVERAGE_CHILLED_FROZEN",
+  "logo": "/assets/suppliers/tawreed-plus.png",
+  "ink": 0.302
+ },
+ {
+  "name": "Tayseer International For Chemicals",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/tayseer-international-for-chemicals.png",
+  "ink": 0.313
+ },
+ {
+  "name": "TCL Overseas (Technical Chemical Laboratories)",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/tcl-overseas-technical-chemical-laboratories.png",
+  "ink": 0.303
+ },
+ {
+  "name": "Teres Group",
+  "category": "TABLEWARE_BUFFET",
+  "logo": "/assets/suppliers/teres-group.png",
+  "ink": 0.199
+ },
+ {
+  "name": "Terry Textile",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/terry-textile.png",
+  "ink": 0.178
+ },
+ {
+  "name": "Tisoft Tissues",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/tisoft-tissues.png",
+  "ink": 0.48
+ },
+ {
+  "name": "TN Uniform",
+  "category": "STAFF_UNIFORMS",
+  "logo": "/assets/suppliers/tn-uniform.jpg",
+  "ink": 0.246
+ },
+ {
+  "name": "Trade Home Egypt",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/trade-home-egypt.webp",
+  "ink": 0.604
+ },
+ {
+  "name": "Trio Trade Egypt",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/trio-trade-egypt.png",
+  "ink": 0.516
+ },
+ {
+  "name": "Trust For Trade And Industry",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/trust-for-trade-and-industry.png",
+  "ink": 0.27
+ },
+ {
+  "name": "Uncle Joe for Chemical Supplies",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/uncle-joe-for-chemical-supplies.png",
+  "ink": 0.2
+ },
+ {
+  "name": "UniChem Egypt",
+  "category": "HOUSEKEEPING_CLEANING_CHEMICALS",
+  "logo": "/assets/suppliers/unichem-egypt.png",
+  "ink": 0.108
+ },
+ {
+  "name": "Uniform Egypt",
+  "category": "STAFF_UNIFORMS",
+  "logo": "/assets/suppliers/uniform-egypt.png",
+  "ink": 0.466
+ },
+ {
+  "name": "Unitrade for Hotel Equipment",
+  "category": "COMMERCIAL_KITCHEN",
+  "logo": "/assets/suppliers/unitrade-for-hotel-equipment.png",
+  "ink": 0.271
+ },
+ {
+  "name": "Valley Water for Water & Beverage Bottling",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/valley-water-for-water-beverage-bottling.png",
+  "ink": 0.246
+ },
+ {
+  "name": "Wakalex for Industry and Trade Co.",
+  "category": "FOOD_BEVERAGE_DRY_GOODS",
+  "logo": "/assets/suppliers/wakalex-for-industry-and-trade-co.png",
+  "ink": 0.301
+ },
+ {
+  "name": "Waleed Pack",
+  "category": "PACKAGING_DISPOSABLES",
+  "logo": "/assets/suppliers/waleed-pack.png",
+  "ink": 0.236
+ },
+ {
+  "name": "Waraq Co.",
+  "category": "HOUSEKEEPING_PAPER_DISPOSABLES",
+  "logo": "/assets/suppliers/waraq-co.webp",
+  "ink": 0.257
+ },
+ {
+  "name": "Water Feature Technology",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/water-feature-technology.png",
+  "ink": 0.251
+ },
+ {
+  "name": "Watertech Egypt",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/watertech-egypt.png",
+  "ink": 0.32
+ },
+ {
+  "name": "Wood And Metal Egypt",
+  "category": "OUTDOOR_POOL",
+  "logo": "/assets/suppliers/wood-and-metal-egypt.png",
+  "ink": 0.222
+ },
+ {
+  "name": "Zee Drink",
+  "category": "FOOD_BEVERAGE_BEVERAGES",
+  "logo": "/assets/suppliers/zee-drink.png",
+  "ink": 0.112
+ },
+ {
+  "name": "Zena Tex",
+  "category": "LINEN_TEXTILES",
+  "logo": "/assets/suppliers/zena-tex.webp",
+  "ink": 0.328
+ }
+]

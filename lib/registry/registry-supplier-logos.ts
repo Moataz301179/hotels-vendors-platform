@@ -1,8 +1,8 @@
-import supplierVisualsJson from "@/data/supplier-visuals.json";
+import registryLogosJson from "@/data/registry-supplier-logos.json";
 
 import { getVerifiedSupplierMarks, type VerifiedSupplierMark } from "@/lib/catalog/real-supplier-catalog";
 
-type Row = { id: string; name: string; category: string; logo?: string | null };
+type Row = { name: string; category: string; logo: string; ink?: number };
 
 /**
  * Real supplier wordmarks shipped with the registry (data/supplier-visuals.json),
@@ -10,7 +10,7 @@ type Row = { id: string; name: string; category: string; logo?: string | null };
  * Only suppliers that actually ship a logo file are used; nothing generic.
  */
 export function getRegistrySupplierLogos(limit = 24): VerifiedSupplierMark[] {
-  const rows = ((supplierVisualsJson as { suppliers?: Row[] }).suppliers ?? []).filter((r) => !!r.logo);
+  const rows = (registryLogosJson as Row[]).filter((r) => !!r.logo);
   const buckets = new Map<string, VerifiedSupplierMark[]>();
   for (const row of rows) {
     const bucket = buckets.get(row.category) ?? [];
