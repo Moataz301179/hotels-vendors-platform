@@ -57,7 +57,7 @@ function PhoneVisual(ar: boolean) {
           <div className={styles.phoneHead}><span className={styles.phoneLogo}>V</span><span>HOVIN</span></div>
           <p className={styles.phoneKicker}>{ar ? "بانتظار اعتمادك" : "Waiting for your approval"}</p>
           <b className={styles.phonePo}>PO-2481</b>
-          <p className={styles.phoneSub}>Hurghada Resort · Nile Linen Co.</p>
+          <p className={styles.phoneSub} dir="ltr">Hurghada Resort · Nile Linen Co.</p>
           <p className={styles.phoneValue}>EGP 84,320</p>
           <p className={styles.phoneLines}>{ar ? "صنفان · التسليم الخميس" : "2 lines · delivery Thursday"}</p>
           <button type="button" className={styles.phoneApprove} tabIndex={-1}>{ar ? "اعتماد الطلب" : "Approve order"}</button>
@@ -161,6 +161,7 @@ function IntegrationsVisual(ar: boolean) {
 const SLIDES: readonly Slide[] = [
   {
     id: "compare",
+    sample: true,
     titleEn: "Compare offers, pick the best",
     titleAr: "قارن العروض واختر الأفضل",
     captionEn: "Suppliers answer the same request, and you see every offer side by side and choose.",

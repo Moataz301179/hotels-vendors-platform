@@ -27,6 +27,6 @@
 .railOn .dot{background:var(--ink);border-color:var(--ink)}
 @media(max-width:720px){.body{grid-template-columns:1fr;gap:16px}.shell{padding:0 12px}}
 
-@media(max-width:720px){.visual img{object-fit:cover;object-position:left top;height:230px}}
+@media(max-width:720px){.visual img{height:auto}}
 
 @media(max-width:720px){.side{grid-template-columns:1fr}.rail{display:flex;flex-wrap:wrap;gap:8px 14px}.frame{max-width:100%}}
