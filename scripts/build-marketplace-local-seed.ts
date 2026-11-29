@@ -11,6 +11,11 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import Papa from "papaparse";
 import {
+  REVIEW_NAME_PHOTO_MISMATCH,
+  buildImageAuditReport,
+  type AuditDropReason,
+} from "../lib/marketplace-local/audit-report";
+import {
   buildRegistryLabelIndex,
   loadCategoryTree,
 } from "../lib/marketplace-local/category-tree";
@@ -19,7 +24,12 @@ import {
   evaluateProductImage,
   type EvaluatedImage,
 } from "../lib/marketplace-local/image-quality";
-import { classifySeedRows, crawlScore, type SeedRow } from "../lib/marketplace-local/seed";
+import {
+  cleanName,
+  classifySeedRows,
+  crawlScore,
+  type SeedRow,
+} from "../lib/marketplace-local/seed";
 import {
   REGISTRY_CATEGORIES,
   REGISTRY_CATEGORY_META,
@@ -34,7 +44,18 @@ const IMAGES =
   "/Users/Moatazi/hv-work/stage-catalog/images";
 const OUT = path.join(ROOT, "data", "marketplace-local");
 const PHOTOS = path.join(OUT, "photos-pending-rights");
+const IMAGE_AUDIT_REPORT = path.join(OUT, "image-audit-report.json");
 const GENERATED_PHOTO = /^\d{5}_[a-f0-9]{10}\.jpg$/i;
+
+/**
+ * Human review holds. These are neither taxonomy guesses nor image-gate
+ * failures: the named row's photo does not depict its recorded product.
+ */
+const REVIEW_HOLDS = new Map<string, AuditDropReason>([
+  // "مجمدات" is an Arabic heading paired with a penne photo. It is held from
+  // this English catalogue; no name is translated or rewritten.
+  ["00959_b7539cd7a1.jpg", REVIEW_NAME_PHOTO_MISMATCH],
+]);
 
 async function main() {
   const [treeRaw, mappingRaw, csv] = await Promise.all([
@@ -78,8 +99,14 @@ async function main() {
     });
   });
 
-  // Gate every referenced local image once. The gate resizes nothing: it reads
-  // metadata, samples the border/alpha and composites cut-outs on white.
+  for (const [localFile] of REVIEW_HOLDS) {
+    if (!rows.some((row) => row.localFile === localFile)) {
+      throw new Error(`REVIEW_HOLD_NOT_FOUND: ${localFile}`);
+    }
+  }
+
+  // Gate every referenced local image once. The gate audits every pixel at
+  // full resolution and composites cut-outs on white before re-checking.
   const evaluations = new Map<string, EvaluatedImage>();
   for (const row of rows) {
     if (!row.localFile || evaluations.has(row.localFile)) continue;
@@ -111,6 +138,7 @@ async function main() {
     registryLabels,
     photoExists: (localFile) => existsSync(path.join(IMAGES, localFile)),
     imageQuality: (localFile) => evaluations.get(localFile),
+    reviewHold: (row) => REVIEW_HOLDS.get(row.localFile) ?? null,
   });
 
   await mkdir(PHOTOS, { recursive: true });
@@ -161,6 +189,20 @@ async function main() {
     )}\n`,
   );
 
+  const auditReport = buildImageAuditReport({
+    version: tree.version,
+    tree,
+    rows: rows.map((row) => ({
+      sourceRow: row.sourceRow,
+      name: cleanName(row.name),
+      localFile: row.localFile,
+    })),
+    evaluations,
+    reviewHolds: REVIEW_HOLDS,
+    listed,
+  });
+  await writeFile(IMAGE_AUDIT_REPORT, `${JSON.stringify(auditReport, null, 2)}\n`);
+
   const byDepartment = listed.reduce<Record<string, number>>((acc, product) => {
     acc[product.departmentKey] = (acc[product.departmentKey] ?? 0) + 1;
     return acc;
@@ -176,6 +218,7 @@ async function main() {
     namedRows: rows.length,
     listed: listed.length,
     quarantine: quarantine.length,
+    auditDroppedImages: auditReport.droppedCount,
     byDepartment,
     droppedByDepartmentReason,
   }, null, 2));

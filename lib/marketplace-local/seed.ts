@@ -54,6 +54,7 @@ export type QuarantineReason =
   | "UNKNOWN_REGISTRY_CATEGORY"
   | "UNMAPPED_REGISTRY_LABEL"
   | "MISSING_LOCAL_PHOTO"
+  | "REVIEW_NAME_PHOTO_MISMATCH"
   | ImageRejectReason;
 
 export type QuarantineEntry = {
@@ -99,14 +100,15 @@ const CONTAINER_UNITS: { pattern: RegExp; unit: string }[] = [
 ];
 
 /**
- * Unit comes only from an explicit token in the recorded name. "each" is a
- * real unit of measure, not a placeholder, and no quantity is invented.
+ * Unit comes only from the recorded registry name. Where the registry has no
+ * explicit unit, no unit is shown: "each" is not a placeholder and no quantity
+ * is invented.
  */
 export function resolveUnit(name: string): string {
   for (const entry of CONTAINER_UNITS) {
     if (entry.pattern.test(name)) return entry.unit;
   }
-  return "each";
+  return "";
 }
 
 const SUB_STOP_WORDS = new Set([
@@ -141,6 +143,8 @@ export function classifySeedRows(input: {
   photoExists: (localFile: string) => boolean;
   /** Gate result for each local file, precomputed by the seed builder. */
   imageQuality: (localFile: string) => EvaluatedImage | undefined;
+  /** Explicit human review holds: a named row whose photo or copy is wrong. */
+  reviewHold?: (row: SeedRow) => QuarantineReason | null;
 }): Classification {
   const listed: ListedProduct[] = [];
   const quarantine: QuarantineEntry[] = [];
@@ -183,6 +187,11 @@ export function classifySeedRows(input: {
     const department = departments.get(departmentKey);
     if (!department) {
       hold("UNMAPPED_REGISTRY_LABEL", undefined, departmentKey);
+      continue;
+    }
+    const reviewReason = input.reviewHold?.(row);
+    if (reviewReason) {
+      hold(reviewReason, undefined, departmentKey);
       continue;
     }
     if (!row.localFile || !input.photoExists(row.localFile)) {

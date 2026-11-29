@@ -1,0 +1,1365 @@
+{
+  "version": "2026-11-29",
+  "basis": "Full-resolution pixel audit of every listed card image",
+  "auditedImages": 200,
+  "remainingImages": 111,
+  "droppedCount": 56,
+  "droppedImages": [
+    {
+      "localFile": "00320_4b8b290f7f.jpg",
+      "sourceRows": [
+        318
+      ],
+      "names": [
+        "Yamy 200g Pasta Spaghetti"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.8612444444444445,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 2701,
+        "flatBlockFraction": 0.8130021913805697
+      }
+    },
+    {
+      "localFile": "00572_74eee904cf.jpg",
+      "sourceRows": [
+        565
+      ],
+      "names": [
+        "White Cheese with Jalapeno"
+      ],
+      "reason": "COLOR_STREAK_OR_SMEAR",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.53661875,
+        "borderDarkFraction": 0.0016611842105263158,
+        "borderChromaticFraction": 0.17507401315789473,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.66528125,
+        "edgeDominance": 0.23801024003006246,
+        "edgeColourBins": 46,
+        "edgeLineConsistency": 0.665,
+        "distinctColourBins": 5621,
+        "flatBlockFraction": 0.7082
+      }
+    },
+    {
+      "localFile": "00593_4ff66a0a53.jpg",
+      "sourceRows": [
+        586
+      ],
+      "names": [
+        "Luxury"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.000033333333333333335,
+        "borderDarkFraction": 0.03245614035087719,
+        "borderChromaticFraction": 0.00046783625730994154,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.0017777777777777779,
+        "edgeDominance": 0.375,
+        "edgeColourBins": 5,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 338,
+        "flatBlockFraction": 0.4382761139517896
+      }
+    },
+    {
+      "localFile": "00646_6de511478c.jpg",
+      "sourceRows": [
+        638
+      ],
+      "names": [
+        "Bin Liner Roll"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 360000,
+        "whiteFraction": 0.025058333333333332,
+        "borderDarkFraction": 0.17039473684210527,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 762,
+        "flatBlockFraction": 0.8206222222222223
+      }
+    },
+    {
+      "localFile": "00864_75bee3c965.jpg",
+      "sourceRows": [
+        850
+      ],
+      "names": [
+        "Deosil"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.6366222222222222,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 1142,
+        "flatBlockFraction": 0.5887509130752374
+      }
+    },
+    {
+      "localFile": "00871_0c79772449.jpg",
+      "sourceRows": [
+        857
+      ],
+      "names": [
+        "Dragul"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.6463555555555556,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 750,
+        "flatBlockFraction": 0.6953981008035062
+      }
+    },
+    {
+      "localFile": "00873_ceed0da032.jpg",
+      "sourceRows": [
+        859
+      ],
+      "names": [
+        "window-clean"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.9073888888888889,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 1063,
+        "flatBlockFraction": 0.8692476260043828
+      }
+    },
+    {
+      "localFile": "00877_8d6cc0317a.jpg",
+      "sourceRows": [
+        863
+      ],
+      "names": [
+        "Degrease Plus"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.6423777777777778,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 643,
+        "flatBlockFraction": 0.7282688093498905
+      }
+    },
+    {
+      "localFile": "00878_8b5525b8da.jpg",
+      "sourceRows": [
+        864
+      ],
+      "names": [
+        "Degreaser"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.6377222222222222,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 1338,
+        "flatBlockFraction": 0.6238130021913806
+      }
+    },
+    {
+      "localFile": "00885_8ecd2c1f0d.jpg",
+      "sourceRows": [
+        871
+      ],
+      "names": [
+        "Softex"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.6388666666666667,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 1478,
+        "flatBlockFraction": 0.5997078159240321
+      }
+    },
+    {
+      "localFile": "00959_b7539cd7a1.jpg",
+      "sourceRows": [
+        909
+      ],
+      "names": [
+        "مجمدات"
+      ],
+      "reason": "REVIEW_NAME_PHOTO_MISMATCH",
+      "detail": {
+        "auditedPixels": 360000,
+        "whiteFraction": 0.0003222222222222222,
+        "borderDarkFraction": 0.11824561403508772,
+        "borderChromaticFraction": 0.21730994152046784,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.37422222222222223,
+        "edgeDominance": 0.5195961995249406,
+        "edgeColourBins": 180,
+        "edgeLineConsistency": 0.3566666666666667,
+        "distinctColourBins": 3383,
+        "flatBlockFraction": 0.27111111111111114
+      }
+    },
+    {
+      "localFile": "00969_6cb388cc02.jpg",
+      "sourceRows": [
+        919
+      ],
+      "names": [
+        "أرز وحبوب"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 240000,
+        "whiteFraction": 0.250175,
+        "borderDarkFraction": 0.14708333333333334,
+        "borderChromaticFraction": 0.28046875,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.54525,
+        "edgeDominance": 0.32080085587650925,
+        "edgeColourBins": 175,
+        "edgeLineConsistency": 0.54,
+        "distinctColourBins": 4485,
+        "flatBlockFraction": 0.2792
+      }
+    },
+    {
+      "localFile": "00990_4eb7ca54a5.jpg",
+      "sourceRows": [
+        940
+      ],
+      "names": [
+        "Scallops"
+      ],
+      "reason": "HARD_COLOR_BLOCK",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.0000015625,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 1,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 1,
+        "edgeDominance": 1,
+        "edgeColourBins": 1,
+        "edgeLineConsistency": 1,
+        "distinctColourBins": 1953,
+        "flatBlockFraction": 0.5566
+      }
+    },
+    {
+      "localFile": "01038_b3ba6b51b8.jpg",
+      "sourceRows": [
+        985
+      ],
+      "names": [
+        "Fay Multi-Purpose Cleaner Fay"
+      ],
+      "reason": "IMAGE_UNREADABLE",
+      "detail": null
+    },
+    {
+      "localFile": "01058_7e7f03ff56.jpg",
+      "sourceRows": [
+        1005
+      ],
+      "names": [
+        "Guest Towel 100% Cotton (40 × 60 cm)"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 164280,
+        "whiteFraction": 0.738172632091551,
+        "borderDarkFraction": 0.0001695604991861096,
+        "borderChromaticFraction": 0.041915355398806295,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.10763394973921289,
+        "edgeDominance": 0.1696035242290749,
+        "edgeColourBins": 102,
+        "edgeLineConsistency": 0.1036036036036036,
+        "distinctColourBins": 1083,
+        "flatBlockFraction": 0.7146245059288537
+      }
+    },
+    {
+      "localFile": "01059_8caad47d28.jpg",
+      "sourceRows": [
+        1006
+      ],
+      "names": [
+        "Beach Towel 100% Cotton (180x80 cm)"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 164280,
+        "whiteFraction": 0.49912953494034573,
+        "borderDarkFraction": 0.07633613673358654,
+        "borderChromaticFraction": 0.08406809549647314,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.1939307728781413,
+        "edgeDominance": 0.2041564792176039,
+        "edgeColourBins": 66,
+        "edgeLineConsistency": 0.16441441441441443,
+        "distinctColourBins": 687,
+        "flatBlockFraction": 0.5019762845849802
+      }
+    },
+    {
+      "localFile": "01061_8438a6011f.jpg",
+      "sourceRows": [
+        1008
+      ],
+      "names": [
+        "Printed Honeycomb Coverlet 100% Cotton (180 × 240 cm)"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 164280,
+        "whiteFraction": 0,
+        "borderDarkFraction": 0.04008410200759631,
+        "borderChromaticFraction": 0.4917593597395551,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.9953058321479374,
+        "edgeDominance": 0.24453337144490495,
+        "edgeColourBins": 102,
+        "edgeLineConsistency": 1,
+        "distinctColourBins": 2688,
+        "flatBlockFraction": 0.25296442687747034
+      }
+    },
+    {
+      "localFile": "01173_3fefa5b796.jpg",
+      "sourceRows": [
+        1119
+      ],
+      "names": [
+        "Frozen Vegetables for Stuffing"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.0192953125,
+        "borderDarkFraction": 0.14671875,
+        "borderChromaticFraction": 0.9437993421052632,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.8920625,
+        "edgeDominance": 0.22563581587612974,
+        "edgeColourBins": 327,
+        "edgeLineConsistency": 1,
+        "distinctColourBins": 9554,
+        "flatBlockFraction": 0.0676
+      }
+    },
+    {
+      "localFile": "01189_5da12c3b82.jpg",
+      "sourceRows": [
+        1135
+      ],
+      "names": [
+        "Frozen Beef"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 436000,
+        "whiteFraction": 0.12405045871559633,
+        "borderDarkFraction": 0.4768052328083312,
+        "borderChromaticFraction": 0.49315775884327395,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.6582870370370371,
+        "edgeDominance": 0.3588156691750475,
+        "edgeColourBins": 35,
+        "edgeLineConsistency": 0.76,
+        "distinctColourBins": 2183,
+        "flatBlockFraction": 0.17088235294117646
+      }
+    },
+    {
+      "localFile": "01323_3c8d6b446c.jpg",
+      "sourceRows": [
+        1269
+      ],
+      "names": [
+        "Lace Trim Cotton Sheet Set"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.011646875,
+        "borderDarkFraction": 0.21182565789473684,
+        "borderChromaticFraction": 0.3621217105263158,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.54825,
+        "edgeDominance": 0.2664158686730506,
+        "edgeColourBins": 66,
+        "edgeLineConsistency": 0.5325,
+        "distinctColourBins": 1453,
+        "flatBlockFraction": 0.1792
+      }
+    },
+    {
+      "localFile": "01333_ded6879139.jpg",
+      "sourceRows": [
+        1279
+      ],
+      "names": [
+        "Blossom Cotton Sheet Set"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0,
+        "borderDarkFraction": 0.1680345394736842,
+        "borderChromaticFraction": 0.6762828947368421,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.6081875,
+        "edgeDominance": 0.5710101736717706,
+        "edgeColourBins": 63,
+        "edgeLineConsistency": 0.6075,
+        "distinctColourBins": 1194,
+        "flatBlockFraction": 0.1017
+      }
+    },
+    {
+      "localFile": "01353_c3362562b4.jpg",
+      "sourceRows": [
+        1299
+      ],
+      "names": [
+        "Herringbone Quilted Cotton Coverlet"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.08300625,
+        "borderDarkFraction": 0.13415296052631578,
+        "borderChromaticFraction": 0.7363980263157894,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.758625,
+        "edgeDominance": 0.17577030812324929,
+        "edgeColourBins": 46,
+        "edgeLineConsistency": 0.82,
+        "distinctColourBins": 1791,
+        "flatBlockFraction": 0.0337
+      }
+    },
+    {
+      "localFile": "01357_4f04277a95.jpg",
+      "sourceRows": [
+        1303
+      ],
+      "names": [
+        "Bubbly Faux Fur Comforter"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.06975625,
+        "borderDarkFraction": 0.24260690789473685,
+        "borderChromaticFraction": 0.33770559210526313,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.546125,
+        "edgeDominance": 0.42309452964065003,
+        "edgeColourBins": 29,
+        "edgeLineConsistency": 0.54375,
+        "distinctColourBins": 2329,
+        "flatBlockFraction": 0.0913
+      }
+    },
+    {
+      "localFile": "01362_bde3e3f731.jpg",
+      "sourceRows": [
+        1308
+      ],
+      "names": [
+        "Molokhia"
+      ],
+      "reason": "NON_WHITE_BACKGROUND",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.4176796875,
+        "borderDarkFraction": 0.03647203947368421,
+        "borderChromaticFraction": 0.1358141447368421,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.3016875,
+        "edgeDominance": 0.22726331054485188,
+        "edgeColourBins": 88,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 1423,
+        "flatBlockFraction": 0.4272
+      }
+    },
+    {
+      "localFile": "01369_3432ab62b3.jpg",
+      "sourceRows": [
+        1315
+      ],
+      "names": [
+        "Broccoli"
+      ],
+      "reason": "NON_WHITE_BACKGROUND",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.4166125,
+        "borderDarkFraction": 0.036324013157894734,
+        "borderChromaticFraction": 0.13752467105263158,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.305125,
+        "edgeDominance": 0.2409873002867677,
+        "edgeColourBins": 89,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 1609,
+        "flatBlockFraction": 0.3968
+      }
+    },
+    {
+      "localFile": "01465_a2e78ba8fa.jpg",
+      "sourceRows": [
+        1408
+      ],
+      "names": [
+        "Bath Mat"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 187083,
+        "whiteFraction": 0.06867540075795235,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0.03036556603773585,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.085887012716281,
+        "edgeDominance": 0.22815533980582525,
+        "edgeColourBins": 54,
+        "edgeLineConsistency": 0.07879924953095685,
+        "distinctColourBins": 744,
+        "flatBlockFraction": 0.32804792107117686
+      }
+    },
+    {
+      "localFile": "01466_b701670516.jpg",
+      "sourceRows": [
+        1409
+      ],
+      "names": [
+        "Bath Mat Versace"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 188682,
+        "whiteFraction": 0,
+        "borderDarkFraction": 0.0002937720329024677,
+        "borderChromaticFraction": 0.3584998041519781,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.7131540546174693,
+        "edgeDominance": 0.2361882490499854,
+        "edgeColourBins": 119,
+        "edgeLineConsistency": 0.7054409005628518,
+        "distinctColourBins": 962,
+        "flatBlockFraction": 0.2196969696969697
+      }
+    },
+    {
+      "localFile": "01602_f61a100e8b.jpg",
+      "sourceRows": [
+        1543
+      ],
+      "names": [
+        "La Maison Du Café American Coffee"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.5321555555555556,
+        "borderDarkFraction": 0.08333333333333333,
+        "borderChromaticFraction": 0.08450292397660819,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.2371111111111111,
+        "edgeDominance": 0.22305529522024367,
+        "edgeColourBins": 24,
+        "edgeLineConsistency": 0.33,
+        "distinctColourBins": 1133,
+        "flatBlockFraction": 0.49086924762600437
+      }
+    },
+    {
+      "localFile": "01624_b3fcfef226.jpg",
+      "sourceRows": [
+        1563
+      ],
+      "names": [
+        "Frozen cauliflower"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 360000,
+        "whiteFraction": 0.0029694444444444443,
+        "borderDarkFraction": 0.4624269005847953,
+        "borderChromaticFraction": 0.2704239766081871,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.37016666666666664,
+        "edgeDominance": 0.12066636650157586,
+        "edgeColourBins": 177,
+        "edgeLineConsistency": 0.37833333333333335,
+        "distinctColourBins": 4379,
+        "flatBlockFraction": 0.0743111111111111
+      }
+    },
+    {
+      "localFile": "01748_a6e11821a4.jpg",
+      "sourceRows": [
+        1677
+      ],
+      "names": [
+        "1/2 Trans/Black Plate"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.5065,
+        "borderDarkFraction": 0.09666666666666666,
+        "borderChromaticFraction": 0.05742690058479532,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.1282222222222222,
+        "edgeDominance": 0.20103986135181975,
+        "edgeColourBins": 38,
+        "edgeLineConsistency": 0.12,
+        "distinctColourBins": 340,
+        "flatBlockFraction": 0.4390065741417093
+      }
+    },
+    {
+      "localFile": "01925_637aa6816f.jpg",
+      "sourceRows": [
+        1854
+      ],
+      "names": [
+        "Scented tissues refreshing fragrance Glory Tissues"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.00047777777777777776,
+        "borderDarkFraction": 0.5170760233918129,
+        "borderChromaticFraction": 0.7055555555555556,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 1,
+        "edgeDominance": 0.1731111111111111,
+        "edgeColourBins": 55,
+        "edgeLineConsistency": 1,
+        "distinctColourBins": 4598,
+        "flatBlockFraction": 0.010226442658875092
+      }
+    },
+    {
+      "localFile": "01926_c901a351ac.jpg",
+      "sourceRows": [
+        1855
+      ],
+      "names": [
+        "Designer tissue box stylish and soft Glory Tissues"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 90000,
+        "whiteFraction": 0.37951111111111113,
+        "borderDarkFraction": 0.011578947368421053,
+        "borderChromaticFraction": 0.097953216374269,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.26155555555555554,
+        "edgeDominance": 0.13678844519966016,
+        "edgeColourBins": 236,
+        "edgeLineConsistency": 0.2833333333333333,
+        "distinctColourBins": 3377,
+        "flatBlockFraction": 0.36742147552958365
+      }
+    },
+    {
+      "localFile": "01932_b71ba33c69.jpg",
+      "sourceRows": [
+        1861
+      ],
+      "names": [
+        "Butter"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 143704,
+        "whiteFraction": 0,
+        "borderDarkFraction": 0.09786276715410573,
+        "borderChromaticFraction": 0.989220097487814,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 1,
+        "edgeDominance": 0.6073943661971831,
+        "edgeColourBins": 4,
+        "edgeLineConsistency": 1,
+        "distinctColourBins": 552,
+        "flatBlockFraction": 0.41541950113378684
+      }
+    },
+    {
+      "localFile": "02180_cd78310fd0.jpg",
+      "sourceRows": [
+        2091
+      ],
+      "names": [
+        "Stretch Wrap"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 259700,
+        "whiteFraction": 0.4012321909896034,
+        "borderDarkFraction": 0.003413664849442095,
+        "borderChromaticFraction": 0.13188464869822183,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.2549297772733721,
+        "edgeDominance": 0.14357262103505844,
+        "edgeColourBins": 117,
+        "edgeLineConsistency": 0.2722371967654987,
+        "distinctColourBins": 3748,
+        "flatBlockFraction": 0.372063968015992
+      }
+    },
+    {
+      "localFile": "02260_3aeb806a93.jpg",
+      "sourceRows": [
+        2162
+      ],
+      "names": [
+        "Peach Tea"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 230400,
+        "whiteFraction": 0.007591145833333333,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 2985,
+        "flatBlockFraction": 0.7469444444444444
+      }
+    },
+    {
+      "localFile": "02344_a91b75eaf4.jpg",
+      "sourceRows": [
+        2241
+      ],
+      "names": [
+        "Olieny"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 105378,
+        "whiteFraction": 0.001916908652659948,
+        "borderDarkFraction": 0.4231944758886122,
+        "borderChromaticFraction": 0.46541770432420193,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.6384159881569208,
+        "edgeDominance": 0.05449275362318841,
+        "edgeColourBins": 230,
+        "edgeLineConsistency": 0.6709844559585493,
+        "distinctColourBins": 2257,
+        "flatBlockFraction": 0.09681372549019608
+      }
+    },
+    {
+      "localFile": "02532_9017f7123e.jpg",
+      "sourceRows": [
+        2354
+      ],
+      "names": [
+        "Elano Still Water 18.9L Gallon"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 318400,
+        "whiteFraction": 0.09349246231155779,
+        "borderDarkFraction": 0.5546632124352332,
+        "borderChromaticFraction": 0.36122625215889465,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.47600502512562815,
+        "edgeDominance": 0.17603589337556083,
+        "edgeColourBins": 48,
+        "edgeLineConsistency": 0.550251256281407,
+        "distinctColourBins": 1697,
+        "flatBlockFraction": 0.28959183673469385
+      }
+    },
+    {
+      "localFile": "02535_b0b8f00e20.jpg",
+      "sourceRows": [
+        2357
+      ],
+      "names": [
+        "Elano 1.5L Shrink — 6 bottles"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 639200,
+        "whiteFraction": 0.01686639549436796,
+        "borderDarkFraction": 0.5965684660961159,
+        "borderChromaticFraction": 0.11790651744568795,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.11671875,
+        "edgeDominance": 0.26104417670682734,
+        "edgeColourBins": 102,
+        "edgeLineConsistency": 0.03375,
+        "distinctColourBins": 1529,
+        "flatBlockFraction": 0.2691919191919192
+      }
+    },
+    {
+      "localFile": "02844_9c87003359.jpg",
+      "sourceRows": [
+        2664
+      ],
+      "names": [
+        "Creamy Spinach and Mushroom Lasagna"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 480000,
+        "whiteFraction": 0.0006604166666666667,
+        "borderDarkFraction": 0.29577114427860696,
+        "borderChromaticFraction": 0.6180348258706467,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.6317777777777778,
+        "edgeDominance": 0.15221596904678156,
+        "edgeColourBins": 80,
+        "edgeLineConsistency": 0.7116666666666667,
+        "distinctColourBins": 6606,
+        "flatBlockFraction": 0.16013333333333332
+      }
+    },
+    {
+      "localFile": "02922_3e435b0f05.jpg",
+      "sourceRows": [
+        2742
+      ],
+      "names": [
+        "Towels Aurum Royal Cotton"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 112500,
+        "whiteFraction": 0.0009955555555555555,
+        "borderDarkFraction": 0.0262015503875969,
+        "borderChromaticFraction": 0.9921447028423772,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.9866666666666667,
+        "edgeDominance": 0.5141891891891892,
+        "edgeColourBins": 62,
+        "edgeLineConsistency": 0.9866666666666667,
+        "distinctColourBins": 1325,
+        "flatBlockFraction": 0.06286721504112809
+      }
+    },
+    {
+      "localFile": "02924_34debefdc1.jpg",
+      "sourceRows": [
+        2744
+      ],
+      "names": [
+        "Towels Elite"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 112500,
+        "whiteFraction": 0.43065777777777775,
+        "borderDarkFraction": 0.00454780361757106,
+        "borderChromaticFraction": 0.09416020671834625,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.1784888888888889,
+        "edgeDominance": 0.08864541832669323,
+        "edgeColourBins": 82,
+        "edgeLineConsistency": 0.22133333333333333,
+        "distinctColourBins": 597,
+        "flatBlockFraction": 0.3695652173913043
+      }
+    },
+    {
+      "localFile": "02928_e59e6f67aa.jpg",
+      "sourceRows": [
+        2748
+      ],
+      "names": [
+        "Towels Opal"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 112500,
+        "whiteFraction": 0.000044444444444444447,
+        "borderDarkFraction": 0.025633074935400516,
+        "borderChromaticFraction": 0.9977260981912145,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 1,
+        "edgeDominance": 0.23955555555555555,
+        "edgeColourBins": 71,
+        "edgeLineConsistency": 1,
+        "distinctColourBins": 1484,
+        "flatBlockFraction": 0.04465334900117509
+      }
+    },
+    {
+      "localFile": "02935_cfaf4268ca.jpg",
+      "sourceRows": [
+        2755
+      ],
+      "names": [
+        "Bathrobe Luna"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 112500,
+        "whiteFraction": 0.6216355555555556,
+        "borderDarkFraction": 0.00124031007751938,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 96,
+        "flatBlockFraction": 0.6034077555816686
+      }
+    },
+    {
+      "localFile": "02939_a3aa9ea6c2.jpg",
+      "sourceRows": [
+        2759
+      ],
+      "names": [
+        "Bathrobe Sterling"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 135000,
+        "whiteFraction": 0.0013925925925925926,
+        "borderDarkFraction": 0.1676388888888889,
+        "borderChromaticFraction": 0.9732407407407407,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.9151111111111111,
+        "edgeDominance": 0.27812854136312126,
+        "edgeColourBins": 98,
+        "edgeLineConsistency": 0.9177777777777778,
+        "distinctColourBins": 1188,
+        "flatBlockFraction": 0.019305019305019305
+      }
+    },
+    {
+      "localFile": "02979_ac3e5bc0fd.jpg",
+      "sourceRows": [
+        2796
+      ],
+      "names": [
+        "Pillows"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 72900,
+        "whiteFraction": 0.03259259259259259,
+        "borderDarkFraction": 0,
+        "borderChromaticFraction": 0,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0,
+        "edgeDominance": 0,
+        "edgeColourBins": 0,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 144,
+        "flatBlockFraction": 0.465564738292011
+      }
+    },
+    {
+      "localFile": "02980_2d41cc9525.jpg",
+      "sourceRows": [
+        2797
+      ],
+      "names": [
+        "Beach towel"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 72900,
+        "whiteFraction": 0.22849108367626886,
+        "borderDarkFraction": 0.011788504464285714,
+        "borderChromaticFraction": 0.09409877232142858,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.2722222222222222,
+        "edgeDominance": 0.17687074829931973,
+        "edgeColourBins": 81,
+        "edgeLineConsistency": 0.25925925925925924,
+        "distinctColourBins": 2584,
+        "flatBlockFraction": 0.13314967860422405
+      }
+    },
+    {
+      "localFile": "02982_a0ee69c1e2.jpg",
+      "sourceRows": [
+        2799
+      ],
+      "names": [
+        "Towels"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 72900,
+        "whiteFraction": 0.02492455418381344,
+        "borderDarkFraction": 0.22370256696428573,
+        "borderChromaticFraction": 0.0107421875,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.040740740740740744,
+        "edgeDominance": 0.2012987012987013,
+        "edgeColourBins": 23,
+        "edgeLineConsistency": 0.04814814814814815,
+        "distinctColourBins": 565,
+        "flatBlockFraction": 0.3755739210284665
+      }
+    },
+    {
+      "localFile": "02996_04dcc23502.jpg",
+      "sourceRows": [
+        2813
+      ],
+      "names": [
+        "Raw poultry with fresh vegetables"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 167000,
+        "whiteFraction": 0,
+        "borderDarkFraction": 0.7360661764705883,
+        "borderChromaticFraction": 0.012463235294117646,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.039274392391687216,
+        "edgeDominance": 0.06278026905829596,
+        "edgeColourBins": 71,
+        "edgeLineConsistency": 0.0029940119760479044,
+        "distinctColourBins": 3130,
+        "flatBlockFraction": 0.007474429583005508
+      }
+    },
+    {
+      "localFile": "03050_c5c9836cc6.jpg",
+      "sourceRows": [
+        2847
+      ],
+      "names": [
+        "Throws & Blankets"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 640000,
+        "whiteFraction": 0.058121875,
+        "borderDarkFraction": 0.1643996710526316,
+        "borderChromaticFraction": 0.5774588815789473,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.956875,
+        "edgeDominance": 0.29307642064010453,
+        "edgeColourBins": 110,
+        "edgeLineConsistency": 1,
+        "distinctColourBins": 2970,
+        "flatBlockFraction": 0.233
+      }
+    },
+    {
+      "localFile": "03095_3f29bbfc6a.jpg",
+      "sourceRows": [
+        2891
+      ],
+      "names": [
+        "SASKIA Spa skincare"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 345030,
+        "whiteFraction": 0.4786395385908472,
+        "borderDarkFraction": 0.14729370008873113,
+        "borderChromaticFraction": 0.3707318676262776,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.5015373864430468,
+        "edgeDominance": 0.3515396405183224,
+        "edgeColourBins": 34,
+        "edgeLineConsistency": 0.48867924528301887,
+        "distinctColourBins": 664,
+        "flatBlockFraction": 0.35203890759446316
+      }
+    },
+    {
+      "localFile": "03227_2637121758.jpg",
+      "sourceRows": [
+        3018
+      ],
+      "names": [
+        "Egyptian cotton luxury towels for hotel export"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 120000,
+        "whiteFraction": 0.026241666666666667,
+        "borderDarkFraction": 0.018606965174129353,
+        "borderChromaticFraction": 0.3017412935323383,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.39511111111111114,
+        "edgeDominance": 0.18503937007874016,
+        "edgeColourBins": 90,
+        "edgeLineConsistency": 0.4,
+        "distinctColourBins": 928,
+        "flatBlockFraction": 0.08216216216216216
+      }
+    },
+    {
+      "localFile": "03239_c2ebf34f70.jpg",
+      "sourceRows": [
+        3030
+      ],
+      "names": [
+        "Egyptian Mango"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 344064,
+        "whiteFraction": 0,
+        "borderDarkFraction": 0.4868340581679804,
+        "borderChromaticFraction": 0.8223871976080457,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.6354739010989011,
+        "edgeDominance": 0.1725659731604071,
+        "edgeColourBins": 79,
+        "edgeLineConsistency": 0.625,
+        "distinctColourBins": 2579,
+        "flatBlockFraction": 0.03236607142857143
+      }
+    },
+    {
+      "localFile": "03241_da44b509c1.jpg",
+      "sourceRows": [
+        3032
+      ],
+      "names": [
+        "Facial Tissue Boxes"
+      ],
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "detail": {
+        "auditedPixels": 344064,
+        "whiteFraction": 0.007222493489583333,
+        "borderDarkFraction": 0.3556673008969829,
+        "borderChromaticFraction": 0.5329573253601522,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.4450871394230769,
+        "edgeDominance": 0.7984810126582278,
+        "edgeColourBins": 6,
+        "edgeLineConsistency": 0.4375,
+        "distinctColourBins": 581,
+        "flatBlockFraction": 0.7537202380952381
+      }
+    },
+    {
+      "localFile": "03246_ea62d9e8f9.jpg",
+      "sourceRows": [
+        3037
+      ],
+      "names": [
+        "Frozen Meat"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 97032,
+        "whiteFraction": 0.000010305878473081046,
+        "borderDarkFraction": 0.9914868866328257,
+        "borderChromaticFraction": 0.010469543147208122,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.039790996784565914,
+        "edgeDominance": 0.18686868686868688,
+        "edgeColourBins": 36,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 4122,
+        "flatBlockFraction": 0.3798920377867746
+      }
+    },
+    {
+      "localFile": "03247_4103a32ca0.jpg",
+      "sourceRows": [
+        3038
+      ],
+      "names": [
+        "Cold Cuts"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 97032,
+        "whiteFraction": 0.000010305878473081046,
+        "borderDarkFraction": 0.9913282571912013,
+        "borderChromaticFraction": 0.010733925549915398,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.04079581993569132,
+        "edgeDominance": 0.16748768472906403,
+        "edgeColourBins": 39,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 5799,
+        "flatBlockFraction": 0.3603238866396761
+      }
+    },
+    {
+      "localFile": "03249_d52ff5ad3b.jpg",
+      "sourceRows": [
+        3040
+      ],
+      "names": [
+        "Frozen Chicken"
+      ],
+      "reason": "IMAGE_TOO_SMALL",
+      "detail": {
+        "auditedPixels": 97032,
+        "whiteFraction": 0.04906628741033886,
+        "borderDarkFraction": 0.9750951776649747,
+        "borderChromaticFraction": 0.010469543147208122,
+        "transparentFraction": 0,
+        "edgeChromaticCoverage": 0.039790996784565914,
+        "edgeDominance": 0.19696969696969696,
+        "edgeColourBins": 35,
+        "edgeLineConsistency": 0,
+        "distinctColourBins": 3859,
+        "flatBlockFraction": 0.4149797570850202
+      }
+    }
+  ],
+  "cardsRemainingByDepartment": [
+    {
+      "key": "food-dry-goods",
+      "label": "Food & dry goods",
+      "displayOrder": 1,
+      "cardsRemaining": 11
+    },
+    {
+      "key": "fresh-chilled-frozen",
+      "label": "Fresh, chilled & frozen",
+      "displayOrder": 2,
+      "cardsRemaining": 9
+    },
+    {
+      "key": "beverages",
+      "label": "Beverages",
+      "displayOrder": 3,
+      "cardsRemaining": 18
+    },
+    {
+      "key": "kitchen-equipment",
+      "label": "Kitchen equipment & tools",
+      "displayOrder": 4,
+      "cardsRemaining": 0
+    },
+    {
+      "key": "restaurant-bar-service",
+      "label": "Restaurant & bar service",
+      "displayOrder": 5,
+      "cardsRemaining": 0
+    },
+    {
+      "key": "furniture-fixtures",
+      "label": "Furniture & fixtures",
+      "displayOrder": 6,
+      "cardsRemaining": 0
+    },
+    {
+      "key": "paper-disposables",
+      "label": "Paper & disposables",
+      "displayOrder": 7,
+      "cardsRemaining": 24
+    },
+    {
+      "key": "housekeeping-cleaning",
+      "label": "Housekeeping & cleaning",
+      "displayOrder": 8,
+      "cardsRemaining": 25
+    },
+    {
+      "key": "linen-textiles",
+      "label": "Linen & textiles",
+      "displayOrder": 9,
+      "cardsRemaining": 22
+    },
+    {
+      "key": "room-supplies-amenities",
+      "label": "Room supplies & guest amenities",
+      "displayOrder": 10,
+      "cardsRemaining": 2
+    },
+    {
+      "key": "electronics-appliances",
+      "label": "Electronics & appliances",
+      "displayOrder": 11,
+      "cardsRemaining": 0
+    },
+    {
+      "key": "uniforms-workwear",
+      "label": "Uniforms & workwear",
+      "displayOrder": 12,
+      "cardsRemaining": 0
+    },
+    {
+      "key": "outdoor-leisure",
+      "label": "Outdoor & leisure",
+      "displayOrder": 13,
+      "cardsRemaining": 0
+    }
+  ]
+}

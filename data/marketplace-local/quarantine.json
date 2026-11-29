@@ -66,6 +66,19 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 565,
+      "name": "White Cheese with Jalapeno",
+      "reason": "COLOR_STREAK_OR_SMEAR",
+      "departmentKey": "food-dry-goods",
+      "detail": {
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.0016611842105263158,
+        "transparentFraction": 0
+      }
+    },
+    {
       "sourceRow": 586,
       "name": "Luxury",
       "reason": "MISSING_REGISTRY_CATEGORY"
@@ -152,6 +165,12 @@
       "reason": "MISSING_REGISTRY_CATEGORY"
     },
     {
+      "sourceRow": 909,
+      "name": "مجمدات",
+      "reason": "REVIEW_NAME_PHOTO_MISMATCH",
+      "departmentKey": "fresh-chilled-frozen"
+    },
+    {
       "sourceRow": 919,
       "name": "أرز وحبوب",
       "reason": "BLACK_BACKGROUND_UNRESOLVED",
@@ -160,7 +179,7 @@
         "width": 600,
         "height": 400,
         "aspectRatio": 1.5,
-        "borderDarkFraction": 0.5799180327868853,
+        "borderDarkFraction": 0.14708333333333334,
         "transparentFraction": 0
       }
     },
@@ -168,6 +187,19 @@
       "sourceRow": 932,
       "name": "TULIP COFFEE",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 940,
+      "name": "Scallops",
+      "reason": "HARD_COLOR_BLOCK",
+      "departmentKey": "fresh-chilled-frozen",
+      "detail": {
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 979,
@@ -189,7 +221,7 @@
         "width": 370,
         "height": 444,
         "aspectRatio": 0.8333333333333334,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.0001695604991861096,
         "transparentFraction": 0
       }
     },
@@ -202,7 +234,7 @@
         "width": 370,
         "height": 444,
         "aspectRatio": 0.8333333333333334,
-        "borderDarkFraction": 0.06796448087431695,
+        "borderDarkFraction": 0.07633613673358654,
         "transparentFraction": 0
       }
     },
@@ -215,7 +247,7 @@
         "width": 370,
         "height": 444,
         "aspectRatio": 0.8333333333333334,
-        "borderDarkFraction": 0.03415300546448088,
+        "borderDarkFraction": 0.04008410200759631,
         "transparentFraction": 0
       }
     },
@@ -228,7 +260,7 @@
         "width": 800,
         "height": 800,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.12431693989071038,
+        "borderDarkFraction": 0.14671875,
         "transparentFraction": 0
       }
     },
@@ -251,7 +283,7 @@
         "width": 800,
         "height": 800,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.20594262295081966,
+        "borderDarkFraction": 0.21182565789473684,
         "transparentFraction": 0
       }
     },
@@ -259,6 +291,19 @@
       "sourceRow": 1279,
       "name": "Blossom Cotton Sheet Set",
       "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1299,
+      "name": "Herringbone Quilted Cotton Coverlet",
+      "reason": "BLACK_BACKGROUND_UNRESOLVED",
+      "departmentKey": "linen-textiles",
+      "detail": {
+        "width": 800,
+        "height": 800,
+        "aspectRatio": 1,
+        "borderDarkFraction": 0.13415296052631578,
+        "transparentFraction": 0
+      }
     },
     {
       "sourceRow": 1303,
@@ -299,7 +344,7 @@
         "width": 533,
         "height": 354,
         "aspectRatio": 1.5056497175141244,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.0002937720329024677,
         "transparentFraction": 0
       }
     },
@@ -312,7 +357,7 @@
         "width": 300,
         "height": 300,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.08094262295081968,
+        "borderDarkFraction": 0.08333333333333333,
         "transparentFraction": 0
       }
     },
@@ -325,7 +370,7 @@
         "width": 600,
         "height": 600,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.4573087431693989,
+        "borderDarkFraction": 0.4624269005847953,
         "transparentFraction": 0
       }
     },
@@ -343,7 +388,7 @@
         "width": 300,
         "height": 300,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.5187841530054644,
+        "borderDarkFraction": 0.5170760233918129,
         "transparentFraction": 0
       }
     },
@@ -356,7 +401,7 @@
         "width": 300,
         "height": 300,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.01058743169398907,
+        "borderDarkFraction": 0.011578947368421053,
         "transparentFraction": 0
       }
     },
@@ -369,7 +414,7 @@
         "width": 506,
         "height": 284,
         "aspectRatio": 1.7816901408450705,
-        "borderDarkFraction": 0.07616120218579235,
+        "borderDarkFraction": 0.09786276715410573,
         "transparentFraction": 0
       }
     },
@@ -397,7 +442,7 @@
         "width": 700,
         "height": 371,
         "aspectRatio": 1.8867924528301887,
-        "borderDarkFraction": 0.00273224043715847,
+        "borderDarkFraction": 0.003413664849442095,
         "transparentFraction": 0
       }
     },
@@ -420,7 +465,7 @@
         "width": 273,
         "height": 386,
         "aspectRatio": 0.7072538860103627,
-        "borderDarkFraction": 0.3941256830601093,
+        "borderDarkFraction": 0.4231944758886122,
         "transparentFraction": 0
       }
     },
@@ -453,20 +498,7 @@
         "width": 398,
         "height": 800,
         "aspectRatio": 0.4975,
-        "borderDarkFraction": 0.5020491803278688,
-        "transparentFraction": 0
-      }
-    },
-    {
-      "sourceRow": 2356,
-      "name": "Elano 600ml Shrink — 12 bottles",
-      "reason": "BLACK_BACKGROUND_UNRESOLVED",
-      "departmentKey": "beverages",
-      "detail": {
-        "width": 800,
-        "height": 697,
-        "aspectRatio": 1.1477761836441893,
-        "borderDarkFraction": 0.5956284153005464,
+        "borderDarkFraction": 0.5546632124352332,
         "transparentFraction": 0
       }
     },
@@ -479,7 +511,7 @@
         "width": 799,
         "height": 800,
         "aspectRatio": 0.99875,
-        "borderDarkFraction": 0.5741120218579235,
+        "borderDarkFraction": 0.5965684660961159,
         "transparentFraction": 0
       }
     },
@@ -502,7 +534,7 @@
         "width": 600,
         "height": 800,
         "aspectRatio": 0.75,
-        "borderDarkFraction": 0.3015710382513661,
+        "borderDarkFraction": 0.29577114427860696,
         "transparentFraction": 0
       }
     },
@@ -520,7 +552,7 @@
         "width": 300,
         "height": 375,
         "aspectRatio": 0.8,
-        "borderDarkFraction": 0.02117486338797814,
+        "borderDarkFraction": 0.0262015503875969,
         "transparentFraction": 0
       }
     },
@@ -548,7 +580,7 @@
         "width": 300,
         "height": 450,
         "aspectRatio": 0.6666666666666666,
-        "borderDarkFraction": 0.16086065573770492,
+        "borderDarkFraction": 0.1676388888888889,
         "transparentFraction": 0
       }
     },
@@ -574,7 +606,7 @@
         "width": 270,
         "height": 270,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.007513661202185792,
+        "borderDarkFraction": 0.011788504464285714,
         "transparentFraction": 0
       }
     },
@@ -587,7 +619,7 @@
         "width": 270,
         "height": 270,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.22131147540983606,
+        "borderDarkFraction": 0.22370256696428573,
         "transparentFraction": 0
       }
     },
@@ -600,7 +632,7 @@
         "width": 500,
         "height": 334,
         "aspectRatio": 1.4970059880239521,
-        "borderDarkFraction": 0.7786885245901639,
+        "borderDarkFraction": 0.7360661764705883,
         "transparentFraction": 0
       }
     },
@@ -618,7 +650,7 @@
         "width": 800,
         "height": 800,
         "aspectRatio": 1,
-        "borderDarkFraction": 0.16325136612021857,
+        "borderDarkFraction": 0.1643996710526316,
         "transparentFraction": 0
       }
     },
@@ -631,7 +663,7 @@
         "width": 651,
         "height": 530,
         "aspectRatio": 1.228301886792453,
-        "borderDarkFraction": 0.1290983606557377,
+        "borderDarkFraction": 0.14729370008873113,
         "transparentFraction": 0
       }
     },
@@ -649,7 +681,7 @@
         "width": 672,
         "height": 512,
         "aspectRatio": 1.3125,
-        "borderDarkFraction": 0.476775956284153,
+        "borderDarkFraction": 0.4868340581679804,
         "transparentFraction": 0
       }
     },
@@ -662,7 +694,7 @@
         "width": 672,
         "height": 512,
         "aspectRatio": 1.3125,
-        "borderDarkFraction": 0.36168032786885246,
+        "borderDarkFraction": 0.3556673008969829,
         "transparentFraction": 0
       }
     },
@@ -675,7 +707,7 @@
         "width": 312,
         "height": 311,
         "aspectRatio": 1.0032154340836013,
-        "borderDarkFraction": 0.9952185792349727,
+        "borderDarkFraction": 0.9914868866328257,
         "transparentFraction": 0
       }
     },
@@ -688,7 +720,7 @@
         "width": 312,
         "height": 311,
         "aspectRatio": 1.0032154340836013,
-        "borderDarkFraction": 0.9952185792349727,
+        "borderDarkFraction": 0.9913282571912013,
         "transparentFraction": 0
       }
     },
@@ -701,7 +733,7 @@
         "width": 312,
         "height": 311,
         "aspectRatio": 1.0032154340836013,
-        "borderDarkFraction": 0.9795081967213115,
+        "borderDarkFraction": 0.9750951776649747,
         "transparentFraction": 0
       }
     }

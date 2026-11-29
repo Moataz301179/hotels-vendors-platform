@@ -36,7 +36,20 @@
         "localScore": 1,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 456800,
+          "whiteFraction": 0.7068717162872155,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3708,
+          "flatBlockFraction": 0.7069014084507043
+        }
       },
       "photoFile": "00011_061bec903f.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -68,7 +81,20 @@
         "localScore": 1,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 456800,
+          "whiteFraction": 0.7075941330998249,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 4711,
+          "flatBlockFraction": 0.7078873239436619
+        }
       },
       "photoFile": "00014_8095547d1e.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -100,7 +126,20 @@
         "localScore": 1,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 456800,
+          "whiteFraction": 0.7073642732049037,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3350,
+          "flatBlockFraction": 0.7238028169014085
+        }
       },
       "photoFile": "00015_1c9daefbb3.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -132,7 +171,20 @@
         "localScore": 1,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 456800,
+          "whiteFraction": 0.4899255691768827,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 6072,
+          "flatBlockFraction": 0.4984507042253521
+        }
       },
       "photoFile": "00023_9e7edca4ea.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -142,7 +194,7 @@
       "id": "local-00044",
       "sourceRow": 44,
       "name": "Ma'moul",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
@@ -164,7 +216,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 556800,
+          "whiteFraction": 0.7638326149425287,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3156,
+          "flatBlockFraction": 0.744367816091954
+        }
       },
       "photoFile": "00043_4cb355421b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -174,7 +239,7 @@
       "id": "local-00045",
       "sourceRow": 45,
       "name": "Pastry",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
@@ -194,9 +259,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.000060108194750550994,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 556800,
+          "whiteFraction": 0.6266020114942529,
+          "borderDarkFraction": 0.000060108194750550994,
+          "borderChromaticFraction": 0.00905630134241635,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.032285714285714286,
+          "edgeDominance": 0.059734513274336286,
+          "edgeColourBins": 165,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 4449,
+          "flatBlockFraction": 0.6736781609195402
+        }
       },
       "photoFile": "00044_482286ab85.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -206,7 +284,7 @@
       "id": "local-00046",
       "sourceRow": 46,
       "name": "Kernel rice",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": "Rice, pasta & grains",
       "qualityScore": 3,
@@ -228,7 +306,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.5217640625,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3606,
+          "flatBlockFraction": 0.7112
+        }
       },
       "photoFile": "00045_3356799213.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -238,7 +329,7 @@
       "id": "local-00048",
       "sourceRow": 48,
       "name": "Una 600ml",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -260,7 +351,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.792709375,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 4539,
+          "flatBlockFraction": 0.7946
+        }
       },
       "photoFile": "00047_6724a23413.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -292,7 +396,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.6746140625,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 4418,
+          "flatBlockFraction": 0.699
+        }
       },
       "photoFile": "00049_927449feaf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -324,7 +441,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.673809375,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 4452,
+          "flatBlockFraction": 0.6985
+        }
       },
       "photoFile": "00051_287ef7d5c1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -334,7 +464,7 @@
       "id": "local-00068",
       "sourceRow": 68,
       "name": "Clorofast White",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -356,7 +486,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.8600578125,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3759,
+          "flatBlockFraction": 0.8632
+        }
       },
       "photoFile": "00067_29441e1483.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -366,7 +509,7 @@
       "id": "local-00071",
       "sourceRow": 71,
       "name": "Al-Amin Dish Soap 10L",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -388,7 +531,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.689553125,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3804,
+          "flatBlockFraction": 0.7082
+        }
       },
       "photoFile": "00070_b23afcb59d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -398,7 +554,7 @@
       "id": "local-00072",
       "sourceRow": 72,
       "name": "Al-Amin White Chlorine 10L",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -420,7 +576,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.68354375,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2846,
+          "flatBlockFraction": 0.7003
+        }
       },
       "photoFile": "00071_e43f4d435e.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -452,7 +621,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.5635125,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3921,
+          "flatBlockFraction": 0.7316
+        }
       },
       "photoFile": "00072_b109d049cb.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -462,7 +644,7 @@
       "id": "local-00080",
       "sourceRow": 80,
       "name": "Rwanda Nyakizu",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": null,
       "qualityScore": 3,
@@ -484,7 +666,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.5167703125,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2654,
+          "flatBlockFraction": 0.7102
+        }
       },
       "photoFile": "00079_78ea3e4973.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -494,7 +689,7 @@
       "id": "local-00225",
       "sourceRow": 225,
       "name": "Frozen Vegetables",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": "Frozen vegetables & ready items",
       "qualityScore": 3,
@@ -514,9 +709,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.00019736842105263157,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.1035046875,
+          "borderDarkFraction": 0.00019736842105263157,
+          "borderChromaticFraction": 0.022072368421052632,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.03753125,
+          "edgeDominance": 0.061615320566194835,
+          "edgeColourBins": 78,
+          "edgeLineConsistency": 0.01375,
+          "distinctColourBins": 6929,
+          "flatBlockFraction": 0.2698
+        }
       },
       "photoFile": "00224_7f880c7ec1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -526,7 +734,7 @@
       "id": "local-00227",
       "sourceRow": 227,
       "name": "Freeze Dried Fruits",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": "Fruits & vegetables",
       "qualityScore": 3,
@@ -546,9 +754,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.006147540983606557,
+        "borderDarkFraction": 0.009432565789473685,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.1400578125,
+          "borderDarkFraction": 0.009432565789473685,
+          "borderChromaticFraction": 0.33067434210526314,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.66675,
+          "edgeDominance": 0.052446569178852646,
+          "edgeColourBins": 347,
+          "edgeLineConsistency": 0.69625,
+          "distinctColourBins": 5663,
+          "flatBlockFraction": 0.3483
+        }
       },
       "photoFile": "00226_bd173d2caa.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -558,7 +779,7 @@
       "id": "local-00330",
       "sourceRow": 330,
       "name": "Wensleydale with Cranberries Cheese",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
       "qualityScore": 2,
@@ -580,7 +801,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.41741875,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 5362,
+          "flatBlockFraction": 0.5006
+        }
       },
       "photoFile": "00335_6b26ca815b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -590,7 +824,7 @@
       "id": "local-00363",
       "sourceRow": 363,
       "name": "White cotton bed sheets arranged on a bed",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 2,
@@ -610,9 +844,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.041325136612021855,
+        "borderDarkFraction": 0.050408387175423626,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 411200,
+          "whiteFraction": 0.0010749027237354086,
+          "borderDarkFraction": 0.050408387175423626,
+          "borderChromaticFraction": 0.06813056198951603,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.16065549236755464,
+          "edgeDominance": 0.1630181648812296,
+          "edgeColourBins": 53,
+          "edgeLineConsistency": 0.14785992217898833,
+          "distinctColourBins": 759,
+          "flatBlockFraction": 0.12078125
+        }
       },
       "photoFile": "00370_409d403609.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -622,7 +869,7 @@
       "id": "local-00364",
       "sourceRow": 364,
       "name": "Folded white cotton towels",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 2,
@@ -644,7 +891,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 411200,
+          "whiteFraction": 0.009197470817120622,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.01674692185785688,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.050134690212511226,
+          "edgeDominance": 0.2,
+          "edgeColourBins": 22,
+          "edgeLineConsistency": 0.054474708171206226,
+          "distinctColourBins": 458,
+          "flatBlockFraction": 0.11390625
+        }
       },
       "photoFile": "00371_653953fbdf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -654,7 +914,7 @@
       "id": "local-00450",
       "sourceRow": 450,
       "name": "Carmo de Minas",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": null,
       "qualityScore": 3,
@@ -676,7 +936,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 482400,
+          "whiteFraction": 0.6472305140961857,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 1456,
+          "flatBlockFraction": 0.7724
+        }
       },
       "photoFile": "00457_04c053c785.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -686,7 +959,7 @@
       "id": "local-00534",
       "sourceRow": 534,
       "name": "Pineapple Premium Drink",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
@@ -708,7 +981,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.76456875,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.01912828947368421,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.0726875,
+          "edgeDominance": 0.10275150472914875,
+          "edgeColourBins": 35,
+          "edgeLineConsistency": 0.0725,
+          "distinctColourBins": 3629,
+          "flatBlockFraction": 0.7783
+        }
       },
       "photoFile": "00541_29b8193022.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -718,7 +1004,7 @@
       "id": "local-00535",
       "sourceRow": 535,
       "name": "Orange Premium Drink",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
@@ -740,7 +1026,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.764709375,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.01966282894736842,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.07471875,
+          "edgeDominance": 0.18402342116269343,
+          "edgeColourBins": 26,
+          "edgeLineConsistency": 0.075,
+          "distinctColourBins": 3471,
+          "flatBlockFraction": 0.7829
+        }
       },
       "photoFile": "00542_959e8d3f4f.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -750,7 +1049,7 @@
       "id": "local-00537",
       "sourceRow": 537,
       "name": "Apple Premium Drink",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
@@ -770,9 +1069,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.002294407894736842,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.766265625,
+          "borderDarkFraction": 0.002294407894736842,
+          "borderChromaticFraction": 0.01611842105263158,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.06125,
+          "edgeDominance": 0.12244897959183673,
+          "edgeColourBins": 22,
+          "edgeLineConsistency": 0.06125,
+          "distinctColourBins": 3560,
+          "flatBlockFraction": 0.7765
+        }
       },
       "photoFile": "00544_85af932b91.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -782,7 +1094,7 @@
       "id": "local-00555",
       "sourceRow": 555,
       "name": "Croissant Jalapeno & Choco",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
@@ -802,43 +1114,24 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0020491803278688526,
+        "borderDarkFraction": 0.005263157894736842,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.5585453125,
+          "borderDarkFraction": 0.005263157894736842,
+          "borderChromaticFraction": 0.11151315789473684,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.42375,
+          "edgeDominance": 0.11445427728613569,
+          "edgeColourBins": 40,
+          "edgeLineConsistency": 0.4225,
+          "distinctColourBins": 5851,
+          "flatBlockFraction": 0.6778
+        }
       },
       "photoFile": "00562_4469f781a7.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00565",
-      "sourceRow": 565,
-      "name": "White Cheese with Jalapeno",
-      "unit": "each",
-      "departmentKey": "food-dry-goods",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 800,
-        "height": 800,
-        "aspectRatio": 1,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0.0020491803278688526,
-        "transparentFraction": 0,
-        "composited": false
-      },
-      "photoFile": "00572_74eee904cf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -846,7 +1139,7 @@
       "id": "local-00613",
       "sourceRow": 613,
       "name": "Bathrobes",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 2,
@@ -866,9 +1159,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.0014652014652014652,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 409600,
+          "whiteFraction": 0.00128662109375,
+          "borderDarkFraction": 0.0014652014652014652,
+          "borderChromaticFraction": 0.9270604395604396,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.8991135817307693,
+          "edgeDominance": 0.7343971927479321,
+          "edgeColourBins": 40,
+          "edgeLineConsistency": 0.900390625,
+          "distinctColourBins": 806,
+          "flatBlockFraction": 0.31890625
+        }
       },
       "photoFile": "00620_d3cd2a6d24.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -878,7 +1184,7 @@
       "id": "local-00614",
       "sourceRow": 614,
       "name": "Mattress protectors",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Pillows, duvets & protectors",
       "qualityScore": 3,
@@ -898,9 +1204,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.02971311475409836,
+        "borderDarkFraction": 0.027376644736842107,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0,
+          "borderDarkFraction": 0.027376644736842107,
+          "borderChromaticFraction": 0.2026891447368421,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.34371875,
+          "edgeDominance": 0.14519501772888443,
+          "edgeColourBins": 97,
+          "edgeLineConsistency": 0.32,
+          "distinctColourBins": 1511,
+          "flatBlockFraction": 0.4535
+        }
       },
       "photoFile": "00621_c9e03887ed.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -910,7 +1229,7 @@
       "id": "local-00616",
       "sourceRow": 616,
       "name": "White cotton bed linen",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bed linen",
       "qualityScore": 3,
@@ -932,7 +1251,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 480000,
+          "whiteFraction": 0.030054166666666667,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 789,
+          "flatBlockFraction": 0.724
+        }
       },
       "photoFile": "00623_33486e6625.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -942,7 +1274,7 @@
       "id": "local-00619",
       "sourceRow": 619,
       "name": "White cotton towels",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
@@ -964,7 +1296,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 480000,
+          "whiteFraction": 0.000033333333333333335,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.3517537313432836,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.4905,
+          "edgeDominance": 0.3129459734964322,
+          "edgeColourBins": 21,
+          "edgeLineConsistency": 0.5,
+          "distinctColourBins": 531,
+          "flatBlockFraction": 0.15906666666666666
+        }
       },
       "photoFile": "00626_335afe2460.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -974,7 +1319,7 @@
       "id": "local-00620",
       "sourceRow": 620,
       "name": "Paper Tea Cup, 7 oz",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
@@ -996,7 +1341,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.12809444444444446,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 1942,
+          "flatBlockFraction": 0.7242666666666666
+        }
       },
       "photoFile": "00628_36ecffeb85.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1026,9 +1384,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.045423497267759565,
+        "borderDarkFraction": 0.04529239766081871,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.039322222222222224,
+          "borderDarkFraction": 0.04529239766081871,
+          "borderChromaticFraction": 0.007412280701754386,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.028166666666666666,
+          "edgeDominance": 0.15581854043392504,
+          "edgeColourBins": 46,
+          "edgeLineConsistency": 0.02666666666666667,
+          "distinctColourBins": 1111,
+          "flatBlockFraction": 0.7272888888888889
+        }
       },
       "photoFile": "00630_7f3aec919e.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1038,7 +1409,7 @@
       "id": "local-00631",
       "sourceRow": 631,
       "name": "Turkish Spoon, White",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
@@ -1060,7 +1431,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.0014944444444444445,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 109,
+          "flatBlockFraction": 0.6846222222222222
+        }
       },
       "photoFile": "00639_cc225b4cc7.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1070,7 +1454,7 @@
       "id": "local-00643",
       "sourceRow": 643,
       "name": "Pocket Tissues, White",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
@@ -1092,7 +1476,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.000005555555555555556,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.07767543859649123,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.2951666666666667,
+          "edgeDominance": 0.1767363071710898,
+          "edgeColourBins": 179,
+          "edgeLineConsistency": 0.32,
+          "distinctColourBins": 3319,
+          "flatBlockFraction": 0.5904
+        }
       },
       "photoFile": "00651_a9a048bf89.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1102,7 +1499,7 @@
       "id": "local-00656",
       "sourceRow": 656,
       "name": "Wooden Spoon Set, 3-in-1",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
@@ -1124,7 +1521,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 964,
+          "flatBlockFraction": 0.7658666666666667
+        }
       },
       "photoFile": "00664_63f6c8d74a.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1134,7 +1544,7 @@
       "id": "local-00659",
       "sourceRow": 659,
       "name": "Kitchen Gloves",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
@@ -1156,7 +1566,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.000002777777777777778,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.006929824561403509,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.025111111111111112,
+          "edgeDominance": 0.13274336283185842,
+          "edgeColourBins": 53,
+          "edgeLineConsistency": 0.0033333333333333335,
+          "distinctColourBins": 1463,
+          "flatBlockFraction": 0.5454222222222223
+        }
       },
       "photoFile": "00667_2d0777db83.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1166,7 +1589,7 @@
       "id": "local-00672",
       "sourceRow": 672,
       "name": "Tea Section",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": null,
       "qualityScore": 2,
@@ -1186,9 +1609,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.002130579228658096,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.008183333333333334,
+          "borderDarkFraction": 0.002130579228658096,
+          "borderChromaticFraction": 0.7348873320814676,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.9995652173913043,
+          "edgeDominance": 0.1965528490648108,
+          "edgeColourBins": 53,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 7580,
+          "flatBlockFraction": 0.18232142857142858
+        }
       },
       "photoFile": "00680_467a02f49c.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1198,7 +1634,7 @@
       "id": "local-00674",
       "sourceRow": 674,
       "name": "Rice Section",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": null,
       "qualityScore": 2,
@@ -1218,9 +1654,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.010245901639344262,
+        "borderDarkFraction": 0.015509894554383938,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.005227777777777777,
+          "borderDarkFraction": 0.015509894554383938,
+          "borderChromaticFraction": 0.961559295103279,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 1,
+          "edgeDominance": 0.1066304347826087,
+          "edgeColourBins": 104,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 4320,
+          "flatBlockFraction": 0.0032142857142857142
+        }
       },
       "photoFile": "00682_8a63c8240d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1252,7 +1701,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.4712046875,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 590,
+          "flatBlockFraction": 0.7517
+        }
       },
       "photoFile": "00696_b6c0d51e29.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1262,7 +1724,7 @@
       "id": "local-00691",
       "sourceRow": 691,
       "name": "OXYGEN BLEACH",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 2,
@@ -1282,9 +1744,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.001366120218579235,
+        "borderDarkFraction": 0.0011101973684210526,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.4196578125,
+          "borderDarkFraction": 0.0011101973684210526,
+          "borderChromaticFraction": 0.023026315789473683,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.0875,
+          "edgeDominance": 0.24392857142857144,
+          "edgeColourBins": 104,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3674,
+          "flatBlockFraction": 0.5625
+        }
       },
       "photoFile": "00699_02cd19c83c.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1316,7 +1791,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.539165625,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 832,
+          "flatBlockFraction": 0.7275
+        }
       },
       "photoFile": "00705_c07c5e63bd.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1348,7 +1836,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.56589375,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.009259868421052631,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.0351875,
+          "edgeDominance": 0.9076376554174067,
+          "edgeColourBins": 11,
+          "edgeLineConsistency": 0.0325,
+          "distinctColourBins": 1181,
+          "flatBlockFraction": 0.7179
+        }
       },
       "photoFile": "00708_9249a82c4b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1380,7 +1881,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.425896875,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 1382,
+          "flatBlockFraction": 0.6619
+        }
       },
       "photoFile": "00831_fe98d53fea.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1412,7 +1926,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.426853125,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 1933,
+          "flatBlockFraction": 0.6425
+        }
       },
       "photoFile": "00832_7b792adb18.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1444,7 +1971,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.5483203125,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 1406,
+          "flatBlockFraction": 0.745
+        }
       },
       "photoFile": "00841_81848529df.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1476,41 +2016,22 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.437546875,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2108,
+          "flatBlockFraction": 0.6161
+        }
       },
       "photoFile": "00842_639626032e.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00909",
-      "sourceRow": 909,
-      "name": "مجمدات",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 600,
-        "height": 600,
-        "aspectRatio": 1,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0.11748633879781421,
-        "transparentFraction": 0,
-        "composited": false
-      },
-      "photoFile": "00959_b7539cd7a1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1518,7 +2039,7 @@
       "id": "local-00917",
       "sourceRow": 917,
       "name": "قهوة وشاي",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
       "qualityScore": 2,
@@ -1540,7 +2061,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 240000,
+          "whiteFraction": 0,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 746,
+          "flatBlockFraction": 0.7576
+        }
       },
       "photoFile": "00967_c0033da535.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1550,7 +2084,7 @@
       "id": "local-00937",
       "sourceRow": 937,
       "name": "Lobster",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
       "qualityScore": 3,
@@ -1572,41 +2106,22 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.6914609375,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.0037088815789473686,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.01409375,
+          "edgeDominance": 0.082039911308204,
+          "edgeColourBins": 86,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3503,
+          "flatBlockFraction": 0.6574
+        }
       },
       "photoFile": "00987_df43c951dd.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-00940",
-      "sourceRow": 940,
-      "name": "Scallops",
-      "unit": "each",
-      "departmentKey": "fresh-chilled-frozen",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 800,
-        "height": 800,
-        "aspectRatio": 1,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0,
-        "transparentFraction": 0,
-        "composited": false
-      },
-      "photoFile": "00990_4eb7ca54a5.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -1614,7 +2129,7 @@
       "id": "local-00980",
       "sourceRow": 980,
       "name": "Fay Air Freshener Fay",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -1636,7 +2151,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.7572472222222222,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.022251461988304095,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.08455555555555555,
+          "edgeDominance": 0.09198423127463863,
+          "edgeColourBins": 127,
+          "edgeLineConsistency": 0.08833333333333333,
+          "distinctColourBins": 1666,
+          "flatBlockFraction": 0.7016888888888889
+        }
       },
       "photoFile": "01033_a5468e12c7.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1646,7 +2174,7 @@
       "id": "local-00981",
       "sourceRow": 981,
       "name": "Fay All Purpose Cleaner Fresh Waves 5in1 Fay",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -1668,7 +2196,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 361200,
+          "whiteFraction": 0.7894213732004429,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2338,
+          "flatBlockFraction": 0.7445333333333334
+        }
       },
       "photoFile": "01034_286e3f1265.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1678,7 +2219,7 @@
       "id": "local-00982",
       "sourceRow": 982,
       "name": "Fay All Purpose Cleaner Lavender 5in1 Fay",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -1700,7 +2241,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 361200,
+          "whiteFraction": 0.7891057585825028,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2175,
+          "flatBlockFraction": 0.7461333333333333
+        }
       },
       "photoFile": "01035_aa9a387876.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1710,7 +2264,7 @@
       "id": "local-00987",
       "sourceRow": 987,
       "name": "Fay All Surface Cleaner Lavender 5in1 Fay",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -1732,7 +2286,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 361200,
+          "whiteFraction": 0.825296234772979,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2424,
+          "flatBlockFraction": 0.7715555555555556
+        }
       },
       "photoFile": "01040_77b6a161e0.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1742,7 +2309,7 @@
       "id": "local-01037",
       "sourceRow": 1037,
       "name": "Food Storage",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
@@ -1762,9 +2329,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0006830601092896175,
+        "borderDarkFraction": 0.0004999642882651239,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 317400,
+          "whiteFraction": 0.23101449275362318,
+          "borderDarkFraction": 0.0004999642882651239,
+          "borderChromaticFraction": 0.05367473751874866,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.16758761087683582,
+          "edgeDominance": 0.19219088937093276,
+          "edgeColourBins": 146,
+          "edgeLineConsistency": 0.17013232514177692,
+          "distinctColourBins": 7512,
+          "flatBlockFraction": 0.3624242424242424
+        }
       },
       "photoFile": "01090_98d6b0fc0d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1774,7 +2354,7 @@
       "id": "local-01039",
       "sourceRow": 1039,
       "name": "Aluminum Foil",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
@@ -1794,9 +2374,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.009221311475409836,
+        "borderDarkFraction": 0.018873651882008426,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 317400,
+          "whiteFraction": 0.2942753623188406,
+          "borderDarkFraction": 0.018873651882008426,
+          "borderChromaticFraction": 0.07829797871580602,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.1308974358974359,
+          "edgeDominance": 0.2938295788442703,
+          "edgeColourBins": 67,
+          "edgeLineConsistency": 0.12666666666666668,
+          "distinctColourBins": 6245,
+          "flatBlockFraction": 0.42767676767676766
+        }
       },
       "photoFile": "01092_4f99cda3ea.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1806,7 +2399,7 @@
       "id": "local-01040",
       "sourceRow": 1040,
       "name": "Cling Film",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
@@ -1828,7 +2421,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 317400,
+          "whiteFraction": 0.41286389413988656,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.02005213913291908,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.07757743201977607,
+          "edgeDominance": 0.11433926897844424,
+          "edgeColourBins": 221,
+          "edgeLineConsistency": 0.0888468809073724,
+          "distinctColourBins": 5222,
+          "flatBlockFraction": 0.6078787878787879
+        }
       },
       "photoFile": "01093_e83571c77f.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1838,7 +2444,7 @@
       "id": "local-01041",
       "sourceRow": 1041,
       "name": "Food Paper",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
@@ -1858,9 +2464,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.005122950819672131,
+        "borderDarkFraction": 0.0066066709520748515,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 317400,
+          "whiteFraction": 0.34943604284814117,
+          "borderDarkFraction": 0.0066066709520748515,
+          "borderChromaticFraction": 0.03797943004071138,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.1546459211865639,
+          "edgeDominance": 0.0380818053596615,
+          "edgeColourBins": 169,
+          "edgeLineConsistency": 0.11531190926275993,
+          "distinctColourBins": 4073,
+          "flatBlockFraction": 0.5614141414141414
+        }
       },
       "photoFile": "01094_8046a89611.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1870,7 +2489,7 @@
       "id": "local-01044",
       "sourceRow": 1044,
       "name": "Degra (Eco-Friendly)",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
@@ -1892,7 +2511,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 317400,
+          "whiteFraction": 0.30373030875866414,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.02917648739375759,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.11880180311182202,
+          "edgeDominance": 0.06915544675642595,
+          "edgeColourBins": 87,
+          "edgeLineConsistency": 0.11153119092627599,
+          "distinctColourBins": 3746,
+          "flatBlockFraction": 0.48444444444444446
+        }
       },
       "photoFile": "01097_0ec174d642.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1902,7 +2534,7 @@
       "id": "local-01087",
       "sourceRow": 1087,
       "name": "200*200*30 cm, Mattres Encasement with zip Copy",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -1922,9 +2554,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.005122950819672131,
+        "borderDarkFraction": 0.006148050748072071,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 605600,
+          "whiteFraction": 0.015351717305151915,
+          "borderDarkFraction": 0.006148050748072071,
+          "borderChromaticFraction": 0.10901240271509294,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.23792763157894736,
+          "edgeDominance": 0.4234757362090419,
+          "edgeColourBins": 54,
+          "edgeLineConsistency": 0.23625,
+          "distinctColourBins": 467,
+          "flatBlockFraction": 0.3577659574468085
+        }
       },
       "photoFile": "01141_1bf4bb319a.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1956,7 +2601,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 368000,
+          "whiteFraction": 0.1307961956521739,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 109,
+          "flatBlockFraction": 0.7891228070175439
+        }
       },
       "photoFile": "01226_838867c859.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1966,7 +2624,7 @@
       "id": "local-01213",
       "sourceRow": 1213,
       "name": "Rose Bedding Set",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -1986,9 +2644,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.1092896174863388,
+        "borderDarkFraction": 0.11733552631578947,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.0238125,
+          "borderDarkFraction": 0.11733552631578947,
+          "borderChromaticFraction": 0.7235444078947368,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.996,
+          "edgeDominance": 0.16340361445783133,
+          "edgeColourBins": 72,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 1033,
+          "flatBlockFraction": 0.0722
+        }
       },
       "photoFile": "01267_18686979a2.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -1998,7 +2669,7 @@
       "id": "local-01227",
       "sourceRow": 1227,
       "name": "Fern Bedding Set",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -2018,9 +2689,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.05703551912568306,
+        "borderDarkFraction": 0.06458059210526315,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.01253125,
+          "borderDarkFraction": 0.06458059210526315,
+          "borderChromaticFraction": 0.4422779605263158,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.7140625,
+          "edgeDominance": 0.2012691466083151,
+          "edgeColourBins": 54,
+          "edgeLineConsistency": 0.73625,
+          "distinctColourBins": 1198,
+          "flatBlockFraction": 0.1418
+        }
       },
       "photoFile": "01281_c35a2c0ac4.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2030,7 +2714,7 @@
       "id": "local-01293",
       "sourceRow": 1293,
       "name": "Windowpane Cotton Coverlet",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -2050,43 +2734,24 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.01092896174863388,
+        "borderDarkFraction": 0.011003289473684211,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.0615453125,
+          "borderDarkFraction": 0.011003289473684211,
+          "borderChromaticFraction": 0.8253947368421053,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.9910625,
+          "edgeDominance": 0.27454751844611214,
+          "edgeColourBins": 59,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 1336,
+          "flatBlockFraction": 0.0413
+        }
       },
       "photoFile": "01347_13ce3ebd2d.jpg",
-      "rightsStatus": "PENDING_RIGHTS",
-      "localOnly": true
-    },
-    {
-      "id": "local-01299",
-      "sourceRow": 1299,
-      "name": "Herringbone Quilted Cotton Coverlet",
-      "unit": "each",
-      "departmentKey": "linen-textiles",
-      "sub": null,
-      "qualityScore": 3,
-      "sourceQualityScore": null,
-      "localQualityScore": 3,
-      "qualityBasis": "local-image",
-      "imageQuality": {
-        "ok": true,
-        "reason": null,
-        "width": 800,
-        "height": 800,
-        "aspectRatio": 1,
-        "background": "light",
-        "checks": {
-          "minResolution": true,
-          "aspectRatio": true,
-          "background": true
-        },
-        "localScore": 3,
-        "borderDarkFraction": 0.10075136612021858,
-        "transparentFraction": 0,
-        "composited": false
-      },
-      "photoFile": "01353_c3362562b4.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -2094,7 +2759,7 @@
       "id": "local-01305",
       "sourceRow": 1305,
       "name": "Gold bed runner and matching cushion across a white bed",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -2114,9 +2779,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.0014226973684210527,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0,
+          "borderDarkFraction": 0.0014226973684210527,
+          "borderChromaticFraction": 0.5945394736842106,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.9995625,
+          "edgeDominance": 0.6005127243168886,
+          "edgeColourBins": 52,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 1133,
+          "flatBlockFraction": 0.3822
+        }
       },
       "photoFile": "01359_40c302196d.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2126,7 +2804,7 @@
       "id": "local-01338",
       "sourceRow": 1338,
       "name": "Fresh Pomegranates",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
       "qualityScore": 2,
@@ -2146,9 +2824,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.004439890710382513,
+        "borderDarkFraction": 0.010049342105263159,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.6099625,
+          "borderDarkFraction": 0.010049342105263159,
+          "borderChromaticFraction": 0.016546052631578947,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.0403125,
+          "edgeDominance": 0.2961240310077519,
+          "edgeColourBins": 66,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3090,
+          "flatBlockFraction": 0.5846
+        }
       },
       "photoFile": "01392_3800c87abc.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2158,7 +2849,7 @@
       "id": "local-01347",
       "sourceRow": 1347,
       "name": "Fresh Sweet Potatoes",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
       "qualityScore": 2,
@@ -2178,9 +2869,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.0006830601092896175,
+        "borderDarkFraction": 0.0007154605263157895,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.516128125,
+          "borderDarkFraction": 0.0007154605263157895,
+          "borderChromaticFraction": 0.006529605263157895,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.0248125,
+          "edgeDominance": 0.07934508816120907,
+          "edgeColourBins": 68,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 1467,
+          "flatBlockFraction": 0.4953
+        }
       },
       "photoFile": "01401_6587cea023.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2190,7 +2894,7 @@
       "id": "local-01386",
       "sourceRow": 1386,
       "name": "Premium Velvet Bathrobe",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -2210,9 +2914,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.01639344262295082,
+        "borderDarkFraction": 0.016450739276826234,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 284089,
+          "whiteFraction": 0,
+          "borderDarkFraction": 0.016450739276826234,
+          "borderChromaticFraction": 0.9869162640901772,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 1,
+          "edgeDominance": 0.6445695226183031,
+          "edgeColourBins": 6,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 914,
+          "flatBlockFraction": 0.6333792470156107
+        }
       },
       "photoFile": "01442_e0f2b5c8fc.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2222,7 +2939,7 @@
       "id": "local-01405",
       "sourceRow": 1405,
       "name": "kitchen towels",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
@@ -2244,7 +2961,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 354978,
+          "whiteFraction": 0.000036621987841500034,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.07235969594048197,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.18829941052163274,
+          "edgeDominance": 0.17188422917897223,
+          "edgeColourBins": 130,
+          "edgeLineConsistency": 0.1891891891891892,
+          "distinctColourBins": 5713,
+          "flatBlockFraction": 0.42424242424242425
+        }
       },
       "photoFile": "01462_0220470e60.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2254,7 +2984,7 @@
       "id": "local-01407",
       "sourceRow": 1407,
       "name": "Slippers",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -2274,9 +3004,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.002863170584689572,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 334191,
+          "whiteFraction": 0.0002543455688513455,
+          "borderDarkFraction": 0.002863170584689572,
+          "borderChromaticFraction": 0.12686692117071863,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.5265096240705996,
+          "edgeDominance": 0.06295367559720205,
+          "edgeColourBins": 152,
+          "edgeLineConsistency": 0.5422138836772983,
+          "distinctColourBins": 1357,
+          "flatBlockFraction": 0.25194250194250195
+        }
       },
       "photoFile": "01464_5264310e10.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2286,7 +3029,7 @@
       "id": "local-01536",
       "sourceRow": 1536,
       "name": "Golden Drop Sunflower Oil",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
@@ -2306,9 +3049,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.0018388327260908982,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 621600,
+          "whiteFraction": 0.42937580437580436,
+          "borderDarkFraction": 0.0018388327260908982,
+          "borderChromaticFraction": 0.1132549905064915,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.16647435897435897,
+          "edgeDominance": 0.11725067385444744,
+          "edgeColourBins": 106,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 6464,
+          "flatBlockFraction": 0.4471134020618557
+        }
       },
       "photoFile": "01595_45a141309c.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2318,7 +3074,7 @@
       "id": "local-01541",
       "sourceRow": 1541,
       "name": "Alnada Turkish Coffee",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
@@ -2340,7 +3096,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.5877328125,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3600,
+          "flatBlockFraction": 0.6094
+        }
       },
       "photoFile": "01600_6d16e6d5f0.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2350,7 +3119,7 @@
       "id": "local-01569",
       "sourceRow": 1569,
       "name": "Frozen Okra",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
       "qualityScore": 2,
@@ -2370,9 +3139,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.08025956284153006,
+        "borderDarkFraction": 0.10096491228070176,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.43046944444444446,
+          "borderDarkFraction": 0.10096491228070176,
+          "borderChromaticFraction": 0.18083333333333335,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.1322222222222222,
+          "edgeDominance": 0.19957983193277312,
+          "edgeColourBins": 188,
+          "edgeLineConsistency": 0.135,
+          "distinctColourBins": 9592,
+          "flatBlockFraction": 0.2890666666666667
+        }
       },
       "photoFile": "01630_267998cafe.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2382,7 +3164,7 @@
       "id": "local-01626",
       "sourceRow": 1626,
       "name": "BUY4U Soy Sauce Premium Natural No Preservatives",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 2,
@@ -2404,7 +3186,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.4957083333333333,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 1619,
+          "flatBlockFraction": 0.5816888888888889
+        }
       },
       "photoFile": "01692_42fef0d7eb.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2414,7 +3209,7 @@
       "id": "local-01636",
       "sourceRow": 1636,
       "name": "DEPATO Coconut Milk 400g",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": null,
       "qualityScore": 3,
@@ -2436,7 +3231,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.5797166666666667,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2465,
+          "flatBlockFraction": 0.6151111111111112
+        }
       },
       "photoFile": "01703_296225936b.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2466,9 +3274,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.00034153005464480874,
+        "borderDarkFraction": 0.0003289473684210526,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.744103125,
+          "borderDarkFraction": 0.0003289473684210526,
+          "borderChromaticFraction": 0.014070723684210527,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.05346875,
+          "edgeDominance": 0.08649912331969609,
+          "edgeColourBins": 113,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3349,
+          "flatBlockFraction": 0.6852
+        }
       },
       "photoFile": "01709_62eb8caa58.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2478,7 +3299,7 @@
       "id": "local-01673",
       "sourceRow": 1673,
       "name": "FLAVORED COFFEE CARAMEL",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
@@ -2500,7 +3321,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 284089,
+          "whiteFraction": 0.11229227460408533,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 598,
+          "flatBlockFraction": 0.7646923783287419
+        }
       },
       "photoFile": "01744_7c3e9055f4.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2510,7 +3344,7 @@
       "id": "local-01674",
       "sourceRow": 1674,
       "name": "FLAVORED COFFEE HAZELNUT",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
@@ -2532,7 +3366,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 284089,
+          "whiteFraction": 0.11271467744263242,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 552,
+          "flatBlockFraction": 0.7665289256198347
+        }
       },
       "photoFile": "01745_8f44308655.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2542,7 +3389,7 @@
       "id": "local-01675",
       "sourceRow": 1675,
       "name": "FLAVORED COFFEE VANILLA",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": "Coffee",
       "qualityScore": 3,
@@ -2564,7 +3411,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 284089,
+          "whiteFraction": 0.11246123573950417,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 602,
+          "flatBlockFraction": 0.7640036730945822
+        }
       },
       "photoFile": "01746_7713672ccc.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2574,7 +3434,7 @@
       "id": "local-02082",
       "sourceRow": 2082,
       "name": "Round Sauce Container",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": null,
       "qualityScore": 3,
@@ -2594,9 +3454,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.0000644468313641246,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 490000,
+          "whiteFraction": 0.6340775510204082,
+          "borderDarkFraction": 0.0000644468313641246,
+          "borderChromaticFraction": 0.0006552094522019334,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.002489795918367347,
+          "edgeDominance": 0.04918032786885246,
+          "edgeColourBins": 42,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3341,
+          "flatBlockFraction": 0.5827718324745673
+        }
       },
       "photoFile": "02170_46b754f940.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2606,7 +3479,7 @@
       "id": "local-02088",
       "sourceRow": 2088,
       "name": "Paper Cups",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
@@ -2626,9 +3499,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0010245901639344263,
+        "borderDarkFraction": 0.00008771929824561403,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.493675,
+          "borderDarkFraction": 0.00008771929824561403,
+          "borderChromaticFraction": 0.04926900584795322,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.18722222222222223,
+          "edgeDominance": 0.24896142433234422,
+          "edgeColourBins": 96,
+          "edgeLineConsistency": 0.20833333333333334,
+          "distinctColourBins": 929,
+          "flatBlockFraction": 0.5886222222222223
+        }
       },
       "photoFile": "02176_8e9b11d5f0.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2660,7 +3546,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 249639,
+          "whiteFraction": 0.7087914949186626,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 629,
+          "flatBlockFraction": 0.6546875
+        }
       },
       "photoFile": "02179_9b81f871d9.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2670,7 +3569,7 @@
       "id": "local-02128",
       "sourceRow": 2128,
       "name": "Kiwi-crush",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "beverages",
       "sub": null,
       "qualityScore": 2,
@@ -2692,7 +3591,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 375000,
+          "whiteFraction": 0.845064,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 1617,
+          "flatBlockFraction": 0.8527575442247659
+        }
       },
       "photoFile": "02226_fcc7ec0c37.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2722,9 +3634,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.01092896174863388,
+        "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.011288888888888888,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 903,
+          "flatBlockFraction": 0.68125
+        }
       },
       "photoFile": "02243_3918d388fe.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2734,7 +3659,7 @@
       "id": "local-02253",
       "sourceRow": 2253,
       "name": "Cotton Bath Towels",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
@@ -2754,9 +3679,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.003756830601092896,
+        "borderDarkFraction": 0.005064498546511628,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 512000,
+          "whiteFraction": 0.000033203125,
+          "borderDarkFraction": 0.005064498546511628,
+          "borderChromaticFraction": 0.9962640806686046,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 1,
+          "edgeDominance": 0.470458984375,
+          "edgeColourBins": 31,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 448,
+          "flatBlockFraction": 0.435375
+        }
       },
       "photoFile": "02356_c14dc86a5a.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2766,7 +3704,7 @@
       "id": "local-02254",
       "sourceRow": 2254,
       "name": "Cotton Bathrobes",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -2788,7 +3726,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 512000,
+          "whiteFraction": 0.00001953125,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.999977289244186,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 1,
+          "edgeDominance": 0.665859375,
+          "edgeColourBins": 13,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 367,
+          "flatBlockFraction": 0.31675
+        }
       },
       "photoFile": "02357_a1423980df.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2798,7 +3749,7 @@
       "id": "local-02256",
       "sourceRow": 2256,
       "name": "Cotton Face Towels & Washcloths",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
@@ -2818,9 +3769,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0034153005464480873,
+        "borderDarkFraction": 0.004258266715116279,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 512000,
+          "whiteFraction": 0,
+          "borderDarkFraction": 0.004258266715116279,
+          "borderChromaticFraction": 1,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 1,
+          "edgeDominance": 0.639697265625,
+          "edgeColourBins": 13,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 410,
+          "flatBlockFraction": 0.5225
+        }
       },
       "photoFile": "02359_94e0d041ca.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2830,7 +3794,7 @@
       "id": "local-02259",
       "sourceRow": 2259,
       "name": "Peshtemal / Hammam Towels",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 3,
@@ -2850,9 +3814,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0017076502732240437,
+        "borderDarkFraction": 0.0022370094476744187,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 512000,
+          "whiteFraction": 0,
+          "borderDarkFraction": 0.0022370094476744187,
+          "borderChromaticFraction": 1,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 1,
+          "edgeDominance": 0.734423828125,
+          "edgeColourBins": 17,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 419,
+          "flatBlockFraction": 0.384375
+        }
       },
       "photoFile": "02362_f471112441.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2862,7 +3839,7 @@
       "id": "local-02260",
       "sourceRow": 2260,
       "name": "Cotton Bed Sheet Sets",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -2882,9 +3859,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.020150273224043717,
+        "borderDarkFraction": 0.020689498546511628,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 512000,
+          "whiteFraction": 0.000125,
+          "borderDarkFraction": 0.020689498546511628,
+          "borderChromaticFraction": 0.9650254360465116,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.999072265625,
+          "edgeDominance": 0.5734323835589659,
+          "edgeColourBins": 40,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 335,
+          "flatBlockFraction": 0.344125
+        }
       },
       "photoFile": "02363_eb244e7275.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2894,7 +3884,7 @@
       "id": "local-02264",
       "sourceRow": 2264,
       "name": "Cotton Pillowcases",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": null,
       "qualityScore": 3,
@@ -2914,9 +3904,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0030737704918032786,
+        "borderDarkFraction": 0.008948037790697675,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 512000,
+          "whiteFraction": 0.0000859375,
+          "borderDarkFraction": 0.008948037790697675,
+          "borderChromaticFraction": 0.997581304505814,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 1,
+          "edgeDominance": 0.385498046875,
+          "edgeColourBins": 31,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 398,
+          "flatBlockFraction": 0.176625
+        }
       },
       "photoFile": "02367_f3ff6c48ff.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2946,11 +3949,69 @@
           "background": true
         },
         "localScore": 1,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.0003050640634533252,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 348800,
+          "whiteFraction": 0.21276662844036698,
+          "borderDarkFraction": 0.0003050640634533252,
+          "borderChromaticFraction": 0.0734823062843197,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.11228106755629691,
+          "edgeDominance": 0.23026926648096566,
+          "edgeColourBins": 17,
+          "edgeLineConsistency": 0.034403669724770644,
+          "distinctColourBins": 1213,
+          "flatBlockFraction": 0.21425925925925926
+        }
       },
       "photoFile": "02533_212b4d4729.jpg",
+      "rightsStatus": "PENDING_RIGHTS",
+      "localOnly": true
+    },
+    {
+      "id": "local-02356",
+      "sourceRow": 2356,
+      "name": "Elano 600ml Shrink — 12 bottles",
+      "unit": "bottle",
+      "departmentKey": "beverages",
+      "sub": null,
+      "qualityScore": 2,
+      "sourceQualityScore": null,
+      "localQualityScore": 2,
+      "qualityBasis": "local-image",
+      "imageQuality": {
+        "ok": true,
+        "reason": null,
+        "width": 800,
+        "height": 697,
+        "aspectRatio": 1.1477761836441893,
+        "background": "black-composited",
+        "checks": {
+          "minResolution": true,
+          "aspectRatio": true,
+          "background": true
+        },
+        "localScore": 2,
+        "borderDarkFraction": 0.00041045149664631093,
+        "transparentFraction": 0,
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 557600,
+          "whiteFraction": 0.15117467718794836,
+          "borderDarkFraction": 0.00041045149664631093,
+          "borderChromaticFraction": 0.15304835318850735,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.19110473457675753,
+          "edgeDominance": 0.46074646074646075,
+          "edgeColourBins": 44,
+          "edgeLineConsistency": 0.09182209469153516,
+          "distinctColourBins": 1319,
+          "flatBlockFraction": 0.2245977011494253
+        }
+      },
+      "photoFile": "02534_9551b2b9ba.jpg",
       "rightsStatus": "PENDING_RIGHTS",
       "localOnly": true
     },
@@ -2958,7 +4019,7 @@
       "id": "local-02359",
       "sourceRow": 2359,
       "name": "Soft Rose Flower Tissues",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Tissues & napkins",
       "qualityScore": 3,
@@ -2980,7 +4041,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 250000,
+          "whiteFraction": 0.817216,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0,
+          "edgeDominance": 0,
+          "edgeColourBins": 0,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2520,
+          "flatBlockFraction": 0.7434963579604579
+        }
       },
       "photoFile": "02537_ffe7f612ce.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -2990,7 +4064,7 @@
       "id": "local-02363",
       "sourceRow": 2363,
       "name": "Elegant Rose 450 Tissues",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Tissues & napkins",
       "qualityScore": 3,
@@ -3010,9 +4084,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0030737704918032786,
+        "borderDarkFraction": 0.007473118279569892,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 333648,
+          "whiteFraction": 0.23107586438402147,
+          "borderDarkFraction": 0.007473118279569892,
+          "borderChromaticFraction": 0.05189964157706093,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.15939577039274924,
+          "edgeDominance": 0.09363153904473086,
+          "edgeColourBins": 263,
+          "edgeLineConsistency": 0.1540785498489426,
+          "distinctColourBins": 1673,
+          "flatBlockFraction": 0.7289972899728997
+        }
       },
       "photoFile": "02541_fc46dff0e1.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3022,7 +4109,7 @@
       "id": "local-02366",
       "sourceRow": 2366,
       "name": "Cotton Care 500 Tissues",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Tissues & napkins",
       "qualityScore": 2,
@@ -3042,9 +4129,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.011612021857923498,
+        "borderDarkFraction": 0.028484549638395792,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 364296,
+          "whiteFraction": 0.24048301381294332,
+          "borderDarkFraction": 0.028484549638395792,
+          "borderChromaticFraction": 0.08430309007232084,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.2533776421878405,
+          "edgeDominance": 0.1636207267254354,
+          "edgeColourBins": 294,
+          "edgeLineConsistency": 0.26912181303116145,
+          "distinctColourBins": 2559,
+          "flatBlockFraction": 0.6390269886363636
+        }
       },
       "photoFile": "02544_bad38acfcf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3074,9 +4174,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0,
+        "borderDarkFraction": 0.0002042483660130719,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 183960,
+          "whiteFraction": 0.34381930854533593,
+          "borderDarkFraction": 0.0002042483660130719,
+          "borderChromaticFraction": 0.0700280112044818,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.2609262883235486,
+          "edgeDominance": 0.11291666666666667,
+          "edgeColourBins": 138,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3281,
+          "flatBlockFraction": 0.4027777777777778
+        }
       },
       "photoFile": "02551_3d2aadc332.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3108,7 +4221,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 234324,
+          "whiteFraction": 0.36069715436745703,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.03203370900599046,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.10617533232374221,
+          "edgeDominance": 0.14025356576862125,
+          "edgeColourBins": 94,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 3252,
+          "flatBlockFraction": 0.43641456582633054
+        }
       },
       "photoFile": "02552_876c9fec54.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3138,9 +4264,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.014685792349726777,
+        "borderDarkFraction": 0.026788924847177275,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 237614,
+          "whiteFraction": 0.363093083740857,
+          "borderDarkFraction": 0.026788924847177275,
+          "borderChromaticFraction": 0.16844210715569938,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.6492550242550242,
+          "edgeDominance": 0.08632421614409606,
+          "edgeColourBins": 177,
+          "edgeLineConsistency": 0.6881496881496881,
+          "distinctColourBins": 2267,
+          "flatBlockFraction": 0.34316939890710385
+        }
       },
       "photoFile": "02556_56429ab5a5.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3170,9 +4309,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.01912568306010929,
+        "borderDarkFraction": 0.03391422082459818,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 250677,
+          "whiteFraction": 0.36851805311217223,
+          "borderDarkFraction": 0.03391422082459818,
+          "borderChromaticFraction": 0.17839360587002095,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.6558285163776493,
+          "edgeDominance": 0.15313991920675726,
+          "edgeColourBins": 150,
+          "edgeLineConsistency": 0.6570327552986512,
+          "distinctColourBins": 1957,
+          "flatBlockFraction": 0.42109375
+        }
       },
       "photoFile": "02557_5e53f16713.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3182,7 +4334,7 @@
       "id": "local-02380",
       "sourceRow": 2380,
       "name": "Uni Floor",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 2,
@@ -3202,9 +4354,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.004439890710382513,
+        "borderDarkFraction": 0.002678597283757565,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 426400,
+          "whiteFraction": 0.19567776735459663,
+          "borderDarkFraction": 0.002678597283757565,
+          "borderChromaticFraction": 0.04481220861205224,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.21506497116253215,
+          "edgeDominance": 0.23844911147011308,
+          "edgeColourBins": 129,
+          "edgeLineConsistency": 0.2551594746716698,
+          "distinctColourBins": 4980,
+          "flatBlockFraction": 0.18984848484848485
+        }
       },
       "photoFile": "02558_8df32f0ce4.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3214,7 +4379,7 @@
       "id": "local-02381",
       "sourceRow": 2381,
       "name": "Uni Acid",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -3234,9 +4399,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.011953551912568305,
+        "borderDarkFraction": 0.008675986842105262,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.4232390625,
+          "borderDarkFraction": 0.008675986842105262,
+          "borderChromaticFraction": 0.2199424342105263,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.40290625,
+          "edgeDominance": 0.3279298844334135,
+          "edgeColourBins": 118,
+          "edgeLineConsistency": 0.53375,
+          "distinctColourBins": 5005,
+          "flatBlockFraction": 0.3965
+        }
       },
       "photoFile": "02559_ebdacfe765.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3246,7 +4424,7 @@
       "id": "local-02382",
       "sourceRow": 2382,
       "name": "Uni Wood",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 2,
@@ -3266,9 +4444,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.01058743169398907,
+        "borderDarkFraction": 0.00802131294703617,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 426400,
+          "whiteFraction": 0.16484287054409005,
+          "borderDarkFraction": 0.00802131294703617,
+          "borderChromaticFraction": 0.04491356094170793,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.2155513862830936,
+          "edgeDominance": 0.2008381689232753,
+          "edgeColourBins": 147,
+          "edgeLineConsistency": 0.2551594746716698,
+          "distinctColourBins": 7164,
+          "flatBlockFraction": 0.16106060606060607
+        }
       },
       "photoFile": "02560_7816dacd70.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3278,7 +4469,7 @@
       "id": "local-02386",
       "sourceRow": 2386,
       "name": "Uni Foam",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 3,
@@ -3298,9 +4489,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0194672131147541,
+        "borderDarkFraction": 0.010123355263157895,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 640000,
+          "whiteFraction": 0.39833125,
+          "borderDarkFraction": 0.010123355263157895,
+          "borderChromaticFraction": 0.21021381578947368,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.39790625,
+          "edgeDominance": 0.3595382078064871,
+          "edgeColourBins": 120,
+          "edgeLineConsistency": 0.51875,
+          "distinctColourBins": 4455,
+          "flatBlockFraction": 0.432
+        }
       },
       "photoFile": "02564_aa6df93352.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3310,7 +4514,7 @@
       "id": "local-02388",
       "sourceRow": 2388,
       "name": "Uni Hand",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 2,
@@ -3330,9 +4534,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.0020491803278688526,
+        "borderDarkFraction": 0.003547331537949208,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 426400,
+          "whiteFraction": 0.2464235459662289,
+          "borderDarkFraction": 0.003547331537949208,
+          "borderChromaticFraction": 0.043610459560420464,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.2092974775901605,
+          "edgeDominance": 0.27689243027888444,
+          "edgeColourBins": 135,
+          "edgeLineConsistency": 0.25140712945590993,
+          "distinctColourBins": 5157,
+          "flatBlockFraction": 0.2087878787878788
+        }
       },
       "photoFile": "02566_0d33af1573.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3342,7 +4559,7 @@
       "id": "local-02392",
       "sourceRow": 2392,
       "name": "Uni Quat",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 2,
@@ -3362,9 +4579,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.007172131147540984,
+        "borderDarkFraction": 0.005661251556482206,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 426400,
+          "whiteFraction": 0.1863860225140713,
+          "borderDarkFraction": 0.005661251556482206,
+          "borderChromaticFraction": 0.04488460313323488,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.21541241053436175,
+          "edgeDominance": 0.23032258064516128,
+          "edgeColourBins": 145,
+          "edgeLineConsistency": 0.2551594746716698,
+          "distinctColourBins": 4798,
+          "flatBlockFraction": 0.18242424242424243
+        }
       },
       "photoFile": "02570_c12b4c2950.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3374,7 +4604,7 @@
       "id": "local-02395",
       "sourceRow": 2395,
       "name": "Uni Degreaser",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "housekeeping-cleaning",
       "sub": null,
       "qualityScore": 2,
@@ -3394,9 +4624,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.005806010928961749,
+        "borderDarkFraction": 0.004589812642979179,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 426400,
+          "whiteFraction": 0.1865454971857411,
+          "borderDarkFraction": 0.004589812642979179,
+          "borderChromaticFraction": 0.044623982856977384,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.21416162879577513,
+          "edgeDominance": 0.24140168721609345,
+          "edgeColourBins": 135,
+          "edgeLineConsistency": 0.2551594746716698,
+          "distinctColourBins": 5758,
+          "flatBlockFraction": 0.17727272727272728
+        }
       },
       "photoFile": "02573_a4c23a6745.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3406,7 +4649,7 @@
       "id": "local-02663",
       "sourceRow": 2663,
       "name": "Labneh Pasta with Zaatar Oil",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "food-dry-goods",
       "sub": "Rice, pasta & grains",
       "qualityScore": 3,
@@ -3426,9 +4669,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.03551912568306011,
+        "borderDarkFraction": 0.04473880597014925,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 480000,
+          "whiteFraction": 0.0013604166666666667,
+          "borderDarkFraction": 0.04473880597014925,
+          "borderChromaticFraction": 0.27166666666666667,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.5448333333333333,
+          "edgeDominance": 0.1839247476292444,
+          "edgeColourBins": 117,
+          "edgeLineConsistency": 0.53125,
+          "distinctColourBins": 6832,
+          "flatBlockFraction": 0.15293333333333334
+        }
       },
       "photoFile": "02843_d41523e5cf.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3438,7 +4694,7 @@
       "id": "local-02819",
       "sourceRow": 2819,
       "name": "Milk, Cream & Cheese",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "fresh-chilled-frozen",
       "sub": null,
       "qualityScore": 3,
@@ -3460,7 +4716,20 @@
         "localScore": 3,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 481600,
+          "whiteFraction": 0.022610049833887043,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.009252359662195727,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.031041666666666665,
+          "edgeDominance": 0.48590604026845635,
+          "edgeColourBins": 18,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 2903,
+          "flatBlockFraction": 0.39973333333333333
+        }
       },
       "photoFile": "03003_e4badb8ebc.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3470,7 +4739,7 @@
       "id": "local-02857",
       "sourceRow": 2857,
       "name": "Printed Paper Cups",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Kitchen paper, foil & film",
       "qualityScore": 3,
@@ -3490,9 +4759,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.0020491803278688526,
+        "borderDarkFraction": 0.00036069651741293534,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 480000,
+          "whiteFraction": 0,
+          "borderDarkFraction": 0.00036069651741293534,
+          "borderChromaticFraction": 0.9957835820895522,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.9811666666666666,
+          "edgeDominance": 0.5584621482362268,
+          "edgeColourBins": 20,
+          "edgeLineConsistency": 0.9766666666666667,
+          "distinctColourBins": 893,
+          "flatBlockFraction": 0.6966666666666667
+        }
       },
       "photoFile": "03060_f1ada67799.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3502,7 +4784,7 @@
       "id": "local-02860",
       "sourceRow": 2860,
       "name": "Ice Cream Cups",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "paper-disposables",
       "sub": "Disposable cups, plates & cutlery",
       "qualityScore": 3,
@@ -3522,9 +4804,22 @@
           "background": true
         },
         "localScore": 3,
-        "borderDarkFraction": 0.10792349726775956,
+        "borderDarkFraction": 0.10378109452736319,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 480000,
+          "whiteFraction": 0.0006833333333333333,
+          "borderDarkFraction": 0.10378109452736319,
+          "borderChromaticFraction": 0.9529228855721393,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.9306666666666666,
+          "edgeDominance": 0.20679620343839542,
+          "edgeColourBins": 66,
+          "edgeLineConsistency": 0.95375,
+          "distinctColourBins": 5817,
+          "flatBlockFraction": 0.1352
+        }
       },
       "photoFile": "03063_f711abc637.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3534,7 +4829,7 @@
       "id": "local-02892",
       "sourceRow": 2892,
       "name": "Bathroom amenities",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "room-supplies-amenities",
       "sub": "Bathroom accessories",
       "qualityScore": 2,
@@ -3554,9 +4849,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.03825136612021858,
+        "borderDarkFraction": 0.07683081698885283,
         "transparentFraction": 0,
-        "composited": true
+        "composited": true,
+        "fullResolution": {
+          "auditedPixels": 614400,
+          "whiteFraction": 0.49960123697916664,
+          "borderDarkFraction": 0.07683081698885283,
+          "borderChromaticFraction": 0.24887999153379428,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.44957236842105264,
+          "edgeDominance": 0.0758030291944099,
+          "edgeColourBins": 98,
+          "edgeLineConsistency": 0.32,
+          "distinctColourBins": 1268,
+          "flatBlockFraction": 0.33760416666666665
+        }
       },
       "photoFile": "03096_31a7c472de.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3566,7 +4874,7 @@
       "id": "local-02898",
       "sourceRow": 2898,
       "name": "Dry amenities",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "room-supplies-amenities",
       "sub": null,
       "qualityScore": 2,
@@ -3586,9 +4894,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.015027322404371584,
+        "borderDarkFraction": 0.018799256408242346,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 460000,
+          "whiteFraction": 0.00025869565217391305,
+          "borderDarkFraction": 0.018799256408242346,
+          "borderChromaticFraction": 0.021469902861780955,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.07030172413793104,
+          "edgeDominance": 0.1342734518700184,
+          "edgeColourBins": 93,
+          "edgeLineConsistency": 0.07125,
+          "distinctColourBins": 1024,
+          "flatBlockFraction": 0.4219718309859155
+        }
       },
       "photoFile": "03102_26d90549ad.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3598,7 +4919,7 @@
       "id": "local-03019",
       "sourceRow": 3019,
       "name": "Bath Towels",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bath towels & robes",
       "qualityScore": 2,
@@ -3618,9 +4939,22 @@
           "background": true
         },
         "localScore": 2,
-        "borderDarkFraction": 0.0023907103825136613,
+        "borderDarkFraction": 0.004568106312292359,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.0012027777777777779,
+          "borderDarkFraction": 0.004568106312292359,
+          "borderChromaticFraction": 0.9892929365881843,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 1,
+          "edgeDominance": 0.4229891304347826,
+          "edgeColourBins": 57,
+          "edgeLineConsistency": 1,
+          "distinctColourBins": 788,
+          "flatBlockFraction": 0.09732142857142857
+        }
       },
       "photoFile": "03228_25a64f8db3.jpg",
       "rightsStatus": "PENDING_RIGHTS",
@@ -3630,7 +4964,7 @@
       "id": "local-03021",
       "sourceRow": 3021,
       "name": "Bed Linen",
-      "unit": "each",
+      "unit": "",
       "departmentKey": "linen-textiles",
       "sub": "Bed linen",
       "qualityScore": 2,
@@ -3652,7 +4986,20 @@
         "localScore": 2,
         "borderDarkFraction": 0,
         "transparentFraction": 0,
-        "composited": false
+        "composited": false,
+        "fullResolution": {
+          "auditedPixels": 360000,
+          "whiteFraction": 0.01663888888888889,
+          "borderDarkFraction": 0,
+          "borderChromaticFraction": 0.000018055756175068612,
+          "transparentFraction": 0,
+          "edgeChromaticCoverage": 0.0000966183574879227,
+          "edgeDominance": 1,
+          "edgeColourBins": 1,
+          "edgeLineConsistency": 0,
+          "distinctColourBins": 264,
+          "flatBlockFraction": 0.4035714285714286
+        }
       },
       "photoFile": "03230_6dd4f69d0d.jpg",
       "rightsStatus": "PENDING_RIGHTS",

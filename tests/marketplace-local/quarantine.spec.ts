@@ -13,6 +13,7 @@ import {
   resolveUnit,
   type SeedRow,
 } from "../../lib/marketplace-local/seed";
+import { imageMetrics, passingImageReport } from "./fixtures";
 
 const readJson = (file: string): unknown =>
   JSON.parse(readFileSync(path.join(process.cwd(), "docs/marketplace/inputs", file), "utf8")) as unknown;
@@ -33,24 +34,13 @@ const row = (overrides: Partial<SeedRow> & { sourceRow: number }): SeedRow => ({
 
 const passing = (localScore: 1 | 2 | 3 = 3): EvaluatedImage => ({
   bytes: Buffer.from("jpeg"),
-  report: {
-    ok: true,
-    reason: null,
-    width: 800,
-    height: 800,
-    aspectRatio: 1,
-    background: "light",
-    checks: { minResolution: true, aspectRatio: true, background: true },
-    localScore,
-    borderDarkFraction: 0,
-    transparentFraction: 0,
-    composited: false,
-  },
+  report: { ...passingImageReport(), localScore },
 });
 
 const failing = (): EvaluatedImage => ({
   bytes: Buffer.alloc(0),
   report: {
+    ...passingImageReport(),
     ok: false,
     reason: "IMAGE_TOO_SMALL",
     width: 300,
@@ -59,15 +49,17 @@ const failing = (): EvaluatedImage => ({
     background: "unresolved",
     checks: { minResolution: false, aspectRatio: true, background: false },
     localScore: 0,
-    borderDarkFraction: 0,
-    transparentFraction: 0,
-    composited: false,
+    fullResolution: imageMetrics({ auditedPixels: 300 * 300 }),
   },
 });
 
 const classify = (
   rows: SeedRow[],
-  options: { missingPhoto?: string; images?: Map<string, EvaluatedImage> } = {},
+  options: {
+    missingPhoto?: string;
+    images?: Map<string, EvaluatedImage>;
+    reviewHold?: Parameters<typeof classifySeedRows>[0]["reviewHold"];
+  } = {},
 ) =>
   classifySeedRows({
     rows,
@@ -76,6 +68,7 @@ const classify = (
     registryLabels,
     photoExists: (file) => file !== (options.missingPhoto ?? "00099_missing.jpg") && file.length > 0,
     imageQuality: (file) => options.images?.get(file) ?? passing(),
+    reviewHold: options.reviewHold,
   });
 
 describe("seed quarantine", () => {
@@ -156,6 +149,29 @@ describe("seed quarantine", () => {
     expect(crawlScore(2)).toBe(2);
     expect(crawlScore("3")).toBe(null);
     expect(resolveUnit("Bin Liner Roll")).toBe("roll");
-    expect(resolveUnit("Folded white cotton towels")).toBe("each");
+    expect(resolveUnit("Folded white cotton towels")).toBe("");
+    expect(resolveUnit("Scallops")).toBe("");
+  });
+
+  it("holds an explicitly reviewed name/photo mismatch and records why", () => {
+    const result = classify(
+      [
+        row({ sourceRow: 2 }),
+        row({ sourceRow: 909, name: "مجمدات", localFile: "00959_b7539cd7a1.jpg" }),
+      ],
+      {
+        reviewHold: (candidate) =>
+          candidate.localFile === "00959_b7539cd7a1.jpg"
+            ? "REVIEW_NAME_PHOTO_MISMATCH"
+            : null,
+      },
+    );
+
+    expect(result.listed.map((p) => p.id)).toEqual(["local-00002"]);
+    expect(result.quarantine.find((q) => q.sourceRow === 909)).toMatchObject({
+      name: "مجمدات",
+      reason: "REVIEW_NAME_PHOTO_MISMATCH",
+      departmentKey: "beverages",
+    });
   });
 });

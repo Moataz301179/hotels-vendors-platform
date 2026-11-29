@@ -63,8 +63,12 @@ export function LocalCatalogue({ catalogue }: { catalogue: BuyerCatalogue }) {
                         <h3>{card.name}</h3>
                         <p className={styles.meta}>
                           <span>{card.category}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{card.unit}</span>
+                          {card.unit && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span>{card.unit}</span>
+                            </>
+                          )}
                         </p>
                         <p className={styles.rfq}>{RFQ_LABEL}</p>
                       </div>

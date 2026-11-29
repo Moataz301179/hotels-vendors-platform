@@ -6,8 +6,11 @@
  * image fails any check is quarantined; it is never replaced with art or a
  * different product's photo.
  *
- * `sharp` is used for metadata, sampling and compositing. Nothing here touches
- * the taxonomy, the sidebar, the card copy or the theme.
+ * Every image is decoded and inspected at its original, full resolution. The
+ * old 128px border sample could miss a narrow colour streak or a flat cut-out
+ * residue; this audit measures the whole pixel grid instead. `sharp` is used
+ * for decoding, metadata and compositing. Nothing here touches the taxonomy,
+ * the sidebar, the card copy or the theme.
  */
 
 import sharp from "sharp";
@@ -29,18 +32,58 @@ const CUT_OUT_BORDER_FRACTION = 0.6;
 const RESIDUAL_BORDER_FRACTION = 0.12;
 const TRANSPARENT_ALPHA_MAX = 16;
 const TRANSPARENT_FRACTION = 0.05;
-const SAMPLE_SIZE = 128;
+
+/** Full-resolution defect thresholds. Colours are quantised to 16 levels. */
+const WHITE_FLOOR = 245;
+const CHROMATIC_MIN = 25;
+const EDGE_BAND_FRACTION = 0.05;
+const HARD_BLOCK_COVERAGE = 0.9;
+const HARD_BLOCK_DOMINANCE = 0.8;
+const HARD_BLOCK_COLOUR_BINS = 12;
+const STREAK_WHITE_FRACTION = 0.12;
+const STREAK_COVERAGE = 0.3;
+const STREAK_LINE_COVERAGE = 0.5;
+const STREAK_CONSISTENCY = 0.6;
+const STREAK_DOMINANCE = 0.2;
+const STREAK_COLOUR_BINS = 100;
+const COMPOSITE_RESIDUE_COVERAGE = 0.3;
+const COMPOSITE_RESIDUE_DOMINANCE = 0.2;
+const COMPOSITE_RESIDUE_COLOUR_BINS = 120;
+const PIXELATION_COLOUR_BINS = 90;
+const FLAT_BLOCK_FRACTION = 0.6;
+const FLAT_BLOCK_SIZE = 8;
+const FLAT_BLOCK_SPREAD = 6;
 
 export type ImageRejectReason =
   | "IMAGE_UNREADABLE"
   | "IMAGE_TOO_SMALL"
   | "BAD_ASPECT_RATIO"
-  | "BLACK_BACKGROUND_UNRESOLVED";
+  | "BLACK_BACKGROUND_UNRESOLVED"
+  | "HARD_COLOR_BLOCK"
+  | "COLOR_STREAK_OR_SMEAR"
+  | "NON_WHITE_BACKGROUND"
+  | "HEAVY_PIXELATION";
 
 export type ImageBackground =
   | "light"
   | "transparent-composited"
   | "black-composited";
+
+export type ImageAuditMetrics = {
+  auditedPixels: number;
+  whiteFraction: number;
+  borderDarkFraction: number;
+  borderChromaticFraction: number;
+  transparentFraction: number;
+  /** Strongest edge-band chromatic coverage, dominance and colour variety. */
+  edgeChromaticCoverage: number;
+  edgeDominance: number;
+  edgeColourBins: number;
+  edgeLineConsistency: number;
+  /** Distinct quantised colours and flat 8x8 blocks across the whole image. */
+  distinctColourBins: number;
+  flatBlockFraction: number;
+};
 
 export type ImageQualityReport = {
   ok: boolean;
@@ -59,6 +102,8 @@ export type ImageQualityReport = {
   borderDarkFraction: number | null;
   transparentFraction: number | null;
   composited: boolean;
+  /** Measurements from every pixel of the decoded image, never a sample. */
+  fullResolution: ImageAuditMetrics;
 };
 
 export type EvaluatedImage = {
@@ -67,18 +112,44 @@ export type EvaluatedImage = {
   bytes: Buffer;
 };
 
-type Sample = {
-  borderDarkFraction: number;
-  transparentFraction: number;
+type Edge = "left" | "right" | "top" | "bottom";
+
+type EdgeSample = {
+  coverage: number;
+  dominance: number;
+  colourBins: number;
+  lineConsistency: number;
 };
+
+type FullSample = {
+  metrics: ImageAuditMetrics;
+  edges: Record<Edge, EdgeSample>;
+};
+
+function emptyMetrics(): ImageAuditMetrics {
+  return {
+    auditedPixels: 0,
+    whiteFraction: 0,
+    borderDarkFraction: 0,
+    borderChromaticFraction: 0,
+    transparentFraction: 0,
+    edgeChromaticCoverage: 0,
+    edgeDominance: 0,
+    edgeColourBins: 0,
+    edgeLineConsistency: 0,
+    distinctColourBins: 0,
+    flatBlockFraction: 0,
+  };
+}
 
 function rejected(
   reason: ImageRejectReason,
   width = 0,
   height = 0,
-  sample: Sample | null = null,
+  sample?: FullSample,
 ): EvaluatedImage {
   const aspectRatio = width > 0 && height > 0 ? width / height : null;
+  const metrics = sample?.metrics ?? emptyMetrics();
   return {
     bytes: Buffer.alloc(0),
     report: {
@@ -97,43 +168,172 @@ function rejected(
         background: false,
       },
       localScore: 0,
-      borderDarkFraction: sample?.borderDarkFraction ?? null,
-      transparentFraction: sample?.transparentFraction ?? null,
+      borderDarkFraction: metrics.borderDarkFraction,
+      transparentFraction: metrics.transparentFraction,
       composited: false,
+      fullResolution: metrics,
     },
   };
 }
 
-async function sampleImage(bytes: Buffer): Promise<Sample> {
-  const { data, info } = await sharp(bytes)
+const isChromatic = (r: number, g: number, b: number) =>
+  Math.max(r, g, b) - Math.min(r, g, b) > CHROMATIC_MIN && Math.min(r, g, b) < WHITE_FLOOR;
+
+/** Transparent pixels are ignored as background, not treated as product colour. */
+function colourAt(data: Uint8Array | Buffer, offset: number, channels: number) {
+  if (channels >= 4 && data[offset + 3] <= TRANSPARENT_ALPHA_MAX) {
+    return [255, 255, 255] as const;
+  }
+  return [data[offset], data[offset + 1], data[offset + 2]] as const;
+}
+
+const colourBin = (r: number, g: number, b: number) => (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
+
+const distinctBin = (r: number, g: number, b: number) => (r >> 3) << 10 | (g >> 3) << 5 | (b >> 3);
+
+function edgeSample(
+  data: Uint8Array | Buffer,
+  channels: number,
+  width: number,
+  height: number,
+  band: number,
+  edge: Edge,
+): EdgeSample {
+  const bins = new Map<number, number>();
+  const lines = new Map<number, { chromatic: number; total: number }>();
+  let chromatic = 0;
+
+  const lineAt = (x: number, y: number) => (edge === "left" || edge === "right" ? y : x);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const onEdge =
+        (edge === "left" && x < band) ||
+        (edge === "right" && x >= width - band) ||
+        (edge === "top" && y < band) ||
+        (edge === "bottom" && y >= height - band);
+      if (!onEdge) continue;
+      const line = lineAt(x, y);
+      const count = lines.get(line) ?? { chromatic: 0, total: 0 };
+      count.total += 1;
+      const [r, g, b, a] = [
+        data[(y * width + x) * channels],
+        data[(y * width + x) * channels + 1],
+        data[(y * width + x) * channels + 2],
+        channels >= 4 ? data[(y * width + x) * channels + 3] : 255,
+      ];
+      if (isChromatic(r, g, b) && a > TRANSPARENT_ALPHA_MAX) {
+        chromatic += 1;
+        count.chromatic += 1;
+        const bin = colourBin(r, g, b);
+        bins.set(bin, (bins.get(bin) ?? 0) + 1);
+      }
+      lines.set(line, count);
+    }
+  }
+
+  const total = [...lines.values()].reduce((sum, line) => sum + line.total, 0);
+  const consistent = [...lines.values()].filter(
+    (line) => line.chromatic / line.total > STREAK_LINE_COVERAGE,
+  ).length;
+  return {
+    coverage: total > 0 ? chromatic / total : 0,
+    dominance: chromatic > 0 ? Math.max(...bins.values()) / chromatic : 0,
+    colourBins: bins.size,
+    lineConsistency: lines.size > 0 ? consistent / lines.size : 0,
+  };
+}
+
+/**
+ * Decode once and measure the entire image: border/alpha statistics, flat
+ * cut-out blocks, upscaling artefacts and colour distributions at full size.
+ */
+async function fullResolutionSample(bytes: Buffer): Promise<FullSample> {
+  const { data, info } = await sharp(bytes, { failOn: "error" })
     .ensureAlpha()
-    .resize(SAMPLE_SIZE, SAMPLE_SIZE, { fit: "fill" })
     .raw()
     .toBuffer({ resolveWithObject: true });
+  const width = info.width;
+  const height = info.height;
+  const channels = info.channels;
+  const pixels = width * height;
+  const band = Math.max(4, Math.round(Math.min(width, height) * EDGE_BAND_FRACTION));
 
-  const edge = Math.max(2, Math.floor(SAMPLE_SIZE * 0.05));
-  let borderCount = 0;
-  let borderDark = 0;
+  let white = 0;
   let transparent = 0;
+  let borderDark = 0;
+  let borderCount = 0;
+  let borderChromatic = 0;
+  const colourBins = new Set<number>();
 
-  for (let y = 0; y < SAMPLE_SIZE; y += 1) {
-    for (let x = 0; x < SAMPLE_SIZE; x += 1) {
-      const offset = (y * SAMPLE_SIZE + x) * info.channels;
-      const r = data[offset];
-      const g = data[offset + 1];
-      const b = data[offset + 2];
-      const alpha = data[offset + 3];
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const offset = (y * width + x) * channels;
+      const alpha = channels >= 4 ? data[offset + 3] : 255;
+      const [r, g, b] = colourAt(data, offset, channels);
       if (alpha <= TRANSPARENT_ALPHA_MAX) transparent += 1;
-      if (x < edge || y < edge || x >= SAMPLE_SIZE - edge || y >= SAMPLE_SIZE - edge) {
+      if (Math.min(r, g, b) >= WHITE_FLOOR) white += 1;
+      colourBins.add(distinctBin(r, g, b));
+      if (
+        x < band || y < band || x >= width - band || y >= height - band
+      ) {
         borderCount += 1;
         if ((r + g + b) / 3 < DARK_BORDER_LUMINANCE) borderDark += 1;
+        if (isChromatic(r, g, b) && alpha > TRANSPARENT_ALPHA_MAX) borderChromatic += 1;
       }
     }
   }
 
+  let flatBlocks = 0;
+  let blockCount = 0;
+  for (let by = 0; by + FLAT_BLOCK_SIZE <= height; by += FLAT_BLOCK_SIZE) {
+    for (let bx = 0; bx + FLAT_BLOCK_SIZE <= width; bx += FLAT_BLOCK_SIZE) {
+      let minR = 255; let maxR = 0;
+      let minG = 255; let maxG = 0;
+      let minB = 255; let maxB = 0;
+      for (let y = by; y < by + FLAT_BLOCK_SIZE; y += 1) {
+        for (let x = bx; x < bx + FLAT_BLOCK_SIZE; x += 1) {
+          const [r, g, b] = colourAt(data, (y * width + x) * channels, channels);
+          minR = Math.min(minR, r); maxR = Math.max(maxR, r);
+          minG = Math.min(minG, g); maxG = Math.max(maxG, g);
+          minB = Math.min(minB, b); maxB = Math.max(maxB, b);
+        }
+      }
+      blockCount += 1;
+      if (
+        maxR - minR <= FLAT_BLOCK_SPREAD &&
+        maxG - minG <= FLAT_BLOCK_SPREAD &&
+        maxB - minB <= FLAT_BLOCK_SPREAD
+      ) {
+        flatBlocks += 1;
+      }
+    }
+  }
+
+  const edges: Record<Edge, EdgeSample> = {
+    left: edgeSample(data, channels, width, height, band, "left"),
+    right: edgeSample(data, channels, width, height, band, "right"),
+    top: edgeSample(data, channels, width, height, band, "top"),
+    bottom: edgeSample(data, channels, width, height, band, "bottom"),
+  };
+  const strongest = Object.values(edges).reduce((best, edge) =>
+    edge.coverage * edge.dominance > best.coverage * best.dominance ? edge : best,
+  );
+
   return {
-    borderDarkFraction: borderDark / borderCount,
-    transparentFraction: transparent / (SAMPLE_SIZE * SAMPLE_SIZE),
+    metrics: {
+      auditedPixels: pixels,
+      whiteFraction: white / pixels,
+      borderDarkFraction: borderCount > 0 ? borderDark / borderCount : 0,
+      borderChromaticFraction: borderCount > 0 ? borderChromatic / borderCount : 0,
+      transparentFraction: transparent / pixels,
+      edgeChromaticCoverage: strongest.coverage,
+      edgeDominance: strongest.dominance,
+      edgeColourBins: strongest.colourBins,
+      edgeLineConsistency: strongest.lineConsistency,
+      distinctColourBins: colourBins.size,
+      flatBlockFraction: blockCount > 0 ? flatBlocks / blockCount : 0,
+    },
+    edges,
   };
 }
 
@@ -228,6 +428,48 @@ function scoreFor(background: ImageBackground, aspectRatio: number): 1 | 2 | 3 {
   return (1 + (nativeLight ? 1 : 0) + (preferredAspect ? 1 : 0)) as 1 | 2 | 3;
 }
 
+/** A flat, single-colour region touching an edge is an unresolved cut-out block. */
+function hasHardColourBlock(sample: FullSample): boolean {
+  const m = sample.metrics;
+  return (
+    m.edgeChromaticCoverage >= HARD_BLOCK_COVERAGE &&
+    m.edgeDominance >= HARD_BLOCK_DOMINANCE &&
+    m.edgeColourBins <= HARD_BLOCK_COLOUR_BINS
+  );
+}
+
+/** A chromatic band repeated along an edge of an otherwise white photo is a smear. */
+function hasColourStreak(sample: FullSample): boolean {
+  const m = sample.metrics;
+  return (
+    m.whiteFraction >= STREAK_WHITE_FRACTION &&
+    m.edgeChromaticCoverage >= STREAK_COVERAGE &&
+    m.edgeLineConsistency >= STREAK_CONSISTENCY &&
+    m.edgeDominance >= STREAK_DOMINANCE &&
+    m.edgeColourBins <= STREAK_COLOUR_BINS
+  );
+}
+
+/** Compositing must leave a white border, not a surviving coloured block. */
+function hasCompositeResidue(sample: FullSample): boolean {
+  const m = sample.metrics;
+  return (
+    m.edgeChromaticCoverage >= COMPOSITE_RESIDUE_COVERAGE &&
+    m.edgeDominance >= COMPOSITE_RESIDUE_DOMINANCE &&
+    m.edgeColourBins <= COMPOSITE_RESIDUE_COLOUR_BINS
+  );
+}
+
+/** Few quantised colours plus flat 8x8 blocks mean a heavily upscaled image. */
+function isHeavilyPixelated(sample: FullSample): boolean {
+  const m = sample.metrics;
+  return (
+    m.whiteFraction < 0.95 &&
+    m.distinctColourBins < PIXELATION_COLOUR_BINS &&
+    m.flatBlockFraction >= FLAT_BLOCK_FRACTION
+  );
+}
+
 /**
  * Evaluate one image and return white-backed bytes for accepted products.
  * Rejected products return an empty byte buffer and a recorded reason.
@@ -235,43 +477,52 @@ function scoreFor(background: ImageBackground, aspectRatio: number): 1 | 2 | 3 {
 export async function evaluateProductImage(bytes: Buffer): Promise<EvaluatedImage> {
   let width = 0;
   let height = 0;
-  let sample: Sample;
+  let before: FullSample;
   try {
-    const pipeline = sharp(bytes, { failOn: "error" });
-    const metadata = await pipeline.metadata();
+    const metadata = await sharp(bytes, { failOn: "error" }).metadata();
     width = metadata.width ?? 0;
     height = metadata.height ?? 0;
     if (!width || !height) return rejected("IMAGE_UNREADABLE");
-    sample = await sampleImage(bytes);
+    before = await fullResolutionSample(bytes);
   } catch {
     return rejected("IMAGE_UNREADABLE");
   }
 
   if (width < MIN_IMAGE_DIMENSION || height < MIN_IMAGE_DIMENSION) {
-    return rejected("IMAGE_TOO_SMALL", width, height, sample);
+    return rejected("IMAGE_TOO_SMALL", width, height, before);
   }
 
   const aspectRatio = width / height;
   if (aspectRatio < MIN_ASPECT_RATIO || aspectRatio > MAX_ASPECT_RATIO) {
-    return rejected("BAD_ASPECT_RATIO", width, height, sample);
+    return rejected("BAD_ASPECT_RATIO", width, height, before);
   }
 
   let background: ImageBackground = "light";
   let normalized = bytes;
-  if (sample.transparentFraction > TRANSPARENT_FRACTION) {
+  if (before.metrics.transparentFraction > TRANSPARENT_FRACTION) {
     normalized = await flattenTransparency(bytes);
     background = "transparent-composited";
-  } else if (sample.borderDarkFraction >= CUT_OUT_BORDER_FRACTION) {
+  } else if (before.metrics.borderDarkFraction >= CUT_OUT_BORDER_FRACTION) {
     normalized = await compositeCutOutOnWhite(bytes, width, height);
     background = "black-composited";
   }
 
-  const after = await sampleImage(normalized);
-  const backgroundOk =
-    after.borderDarkFraction < RESIDUAL_BORDER_FRACTION &&
-    (background === "light" || after.transparentFraction <= TRANSPARENT_FRACTION);
-  if (!backgroundOk) {
+  const after = await fullResolutionSample(normalized);
+  const darkUnresolved = after.metrics.borderDarkFraction >= RESIDUAL_BORDER_FRACTION;
+  if (darkUnresolved) {
     return rejected("BLACK_BACKGROUND_UNRESOLVED", width, height, after);
+  }
+  if (background !== "light" && hasCompositeResidue(after)) {
+    return rejected("NON_WHITE_BACKGROUND", width, height, after);
+  }
+  if (hasHardColourBlock(after)) {
+    return rejected("HARD_COLOR_BLOCK", width, height, after);
+  }
+  if (hasColourStreak(after)) {
+    return rejected("COLOR_STREAK_OR_SMEAR", width, height, after);
+  }
+  if (isHeavilyPixelated(after)) {
+    return rejected("HEAVY_PIXELATION", width, height, after);
   }
 
   return {
@@ -285,9 +536,10 @@ export async function evaluateProductImage(bytes: Buffer): Promise<EvaluatedImag
       background,
       checks: { minResolution: true, aspectRatio: true, background: true },
       localScore: scoreFor(background, aspectRatio),
-      borderDarkFraction: after.borderDarkFraction,
-      transparentFraction: after.transparentFraction,
+      borderDarkFraction: after.metrics.borderDarkFraction,
+      transparentFraction: after.metrics.transparentFraction,
       composited: background !== "light",
+      fullResolution: after.metrics,
     },
   };
 }

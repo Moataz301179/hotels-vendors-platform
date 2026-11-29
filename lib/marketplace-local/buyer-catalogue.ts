@@ -49,11 +49,14 @@ export function buildBuyerCatalogue(input: {
     input.perDepartment ?? 3,
   );
 
+  // Headings are numbered in rendered order (01..N), following the same tree
+  // order as the sidebar. Empty departments are absent from both, so the
+  // visible numbers never jump from e.g. 03 to 07.
   const departments = grouped
-    .map((group) => ({
+    .map((group, index) => ({
       key: group.key,
       label: group.label,
-      displayOrder: group.displayOrder,
+      displayOrder: index + 1,
       cards: group.products.flatMap((product) => {
         const photo = input.photos[product.id];
         // Never render an empty card or substitute art for a missing photo.
