@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeProductTour } from "@/components/marketing/home-product-tour";
 import { ArrowRight } from "@/components/ui/editorial-marks";
 import Image from "next/image";
 import Link from "next/link";
@@ -362,6 +363,8 @@ export function HomepageEditorial({
   return (
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio />
+
+      <HomeProductTour />
 
       <SupplierNetwork marks={supplierMarks} supplierCount={supplierCount} />
 

@@ -1,0 +1,154 @@
+"use client";
+
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+
+import { useLanguage } from "@/lib/i18n/language-context";
+import styles from "./home-product-tour.module.css";
+
+type Step = {
+  id: string;
+  number: string;
+  labelEn: string;
+  labelAr: string;
+  headingEn: string;
+  headingAr: string;
+  bodyEn: string;
+  bodyAr: string;
+};
+
+/** Copy carried over verbatim from the purchase-record steps already in the homepage. */
+const STEPS: readonly Step[] = [
+  {
+    id: "request",
+    number: "01",
+    labelEn: "Request",
+    labelAr: "طلب",
+    headingEn: "Request",
+    headingAr: "طلب",
+    bodyEn: "Describe the hotel's requirement and quantities.",
+    bodyAr: "وصف متطلب الفندق والكميات.",
+  },
+  {
+    id: "approve",
+    number: "02",
+    labelEn: "Approve",
+    labelAr: "موافقة",
+    headingEn: "Approve",
+    headingAr: "موافقة",
+    bodyEn: "The accountable authorized reviewer reviews the proposed purchase.",
+    bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
+  },
+  {
+    id: "order",
+    number: "03",
+    labelEn: "Order",
+    labelAr: "طلبية",
+    headingEn: "Order",
+    headingAr: "طلبية",
+    bodyEn: "Record the authorized purchase against the same purchase record.",
+    bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
+  },
+  {
+    id: "receive",
+    number: "04",
+    labelEn: "Receive",
+    labelAr: "استلام",
+    headingEn: "Receive",
+    headingAr: "استلام",
+    bodyEn: "Record quantities received and any differences against that record.",
+    bodyAr: "تسجيل الكميات المستلمة وأي فروق مقابل السجل نفسه.",
+  },
+  {
+    id: "reconcile",
+    number: "05",
+    labelEn: "Reconcile",
+    labelAr: "تسوية",
+    headingEn: "Reconcile",
+    headingAr: "تسوية",
+    bodyEn: "Compare purchase, receiving and invoice records and identify differences.",
+    bodyAr: "مقارنة سجلات الشراء والاستلام والفاتورة وتحديد الفروق.",
+  },
+];
+
+export function HomeProductTour() {
+  const { isArabic: ar } = useLanguage();
+  const [active, setActive] = useState(0);
+  const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const panelId = useId();
+  const step = STEPS[active];
+  const T = (en: string, arText: string) => (ar ? arText : en);
+
+  function onKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % STEPS.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + STEPS.length) % STEPS.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = STEPS.length - 1;
+    else return;
+    event.preventDefault();
+    setActive(next);
+    refs.current[next]?.focus();
+  }
+
+  return (
+    <section className={styles.section} aria-labelledby="home-tour-title">
+      <div className={styles.shell}>
+        <div className={styles.head}>
+          <p className={styles.kicker}>{T("THE PURCHASE RECORD, END TO END", "سجل الشراء من أوله إلى آخره")}</p>
+          <h2 id="home-tour-title">{T("One record, five steps.", "سجل واحد، خمس خطوات.")}</h2>
+        </div>
+
+        <div className={styles.tabs} role="tablist" aria-label={T("Purchase steps", "خطوات الشراء")}>
+          {STEPS.map((s, i) => (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              id={`tour-tab-${s.id}`}
+              ref={(el) => {
+                refs.current[i] = el;
+              }}
+              aria-selected={i === active}
+              aria-controls={panelId}
+              tabIndex={i === active ? 0 : -1}
+              className={`${styles.tab} ${i === active ? styles.tabOn : ""}`}
+              onClick={() => setActive(i)}
+              onKeyDown={(event) => onKey(event, i)}
+            >
+              <span className={styles.tabNum}>{s.number}</span>
+              <span>{ar ? s.labelAr : s.labelEn}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className={styles.frame} role="tabpanel" id={panelId} aria-labelledby={`tour-tab-${step.id}`}>
+          <div className={styles.bar}>
+            <i />
+            <i />
+            <i />
+            <span>app.hotelsvendors.com / purchase-record</span>
+          </div>
+          <div className={styles.body}>
+            <div className={styles.copy}>
+              <p className={styles.stepNum}>{step.number}</p>
+              <h3>{ar ? step.headingAr : step.headingEn}</h3>
+              <p>{ar ? step.bodyAr : step.bodyEn}</p>
+            </div>
+            <ol className={styles.rail}>
+              {STEPS.map((s, i) => (
+                <li
+                  key={s.id}
+                  className={i === active ? styles.railOn : i < active ? styles.railDone : ""}
+                  aria-current={i === active ? "step" : undefined}
+                >
+                  <span className={styles.dot} aria-hidden="true" />
+                  <span>{ar ? s.labelAr : s.labelEn}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
