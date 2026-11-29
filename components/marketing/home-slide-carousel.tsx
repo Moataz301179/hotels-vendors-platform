@@ -11,6 +11,7 @@ type Slide = {
   captionEn: string;
   captionAr: string;
   dev?: boolean;
+  sample?: boolean;
   visual: (ar: boolean) => ReactNode;
 };
 
@@ -77,10 +78,12 @@ function InvoiceVisual(ar: boolean) {
           <span className={styles.etaPill}>ETA</span>
         </div>
         <p className={styles.invoiceMeta}>INV-2481 · Nile Linen Co. → Hurghada Resort</p>
-        <div className={styles.invoiceRow}><span>{ar ? "منشفة حمام 70×140 (200)" : "Bath towel 70x140 (200)"}</span><span>EGP 19,200</span></div>
-        <div className={styles.invoiceRow}><span>{ar ? "طقم ملاية 300TC (120)" : "Bed linen set 300TC (120)"}</span><span>EGP 49,200</span></div>
+        <div className={styles.invoiceRow}><span>{ar ? "منشفة حمام 70×140 (200)" : "Bath towel 70x140 (200)"}</span><span>EGP 33,600</span></div>
+        <div className={styles.invoiceRow}><span>{ar ? "طقم ملاية 300TC (120)" : "Bed linen set 300TC (120)"}</span><span>EGP 40,365</span></div>
         <div className={styles.invoiceRow}><span>{ar ? "مطابقة مع الطلب والاستلام" : "Matched to order and receipt"}</span><span className={styles.okMark}>{ar ? "✓ متطابقة" : "✓ Matched"}</span></div>
-        <div className={`${styles.invoiceRow} ${styles.invoiceTotal}`}><span>{ar ? "الإجمالي شامل الضريبة" : "Total incl. 14% VAT"}</span><span>EGP 84,320</span></div>
+        <div className={styles.invoiceRow}><span>{ar ? "الإجمالي قبل الضريبة" : "Subtotal"}</span><span>EGP 73,965</span></div>
+        <div className={styles.invoiceRow}><span>{ar ? "ضريبة القيمة المضافة 14%" : "VAT 14%"}</span><span>EGP 10,355</span></div>
+        <div className={`${styles.invoiceRow} ${styles.invoiceTotal}`}><span>{ar ? "الإجمالي شامل الضريبة" : "Total incl. VAT"}</span><span>EGP 84,320</span></div>
       </div>
       <div className={styles.exportStep}>
         <span>{ar ? "تصدير إلى الحسابات المستحقة" : "Export to accounts payable"}</span>
@@ -174,6 +177,7 @@ const SLIDES: readonly Slide[] = [
   },
   {
     id: "eta",
+    sample: true,
     titleEn: "ETA invoice to payables",
     titleAr: "فاتورة ETA إلى الحسابات",
     captionEn: "Order, receipt and ETA invoice match on one record, ready for your accounts payable.",
@@ -191,6 +195,7 @@ const SLIDES: readonly Slide[] = [
   },
   {
     id: "autopilot",
+    sample: true,
     titleEn: "Autopilot keeps stock full",
     titleAr: "الطيار الآلي يحافظ على المخزون",
     captionEn: "When stock drops below par, a draft order is prepared for your approval.",
@@ -200,6 +205,7 @@ const SLIDES: readonly Slide[] = [
   },
   {
     id: "cost",
+    sample: true,
     titleEn: "Less cost, less waste",
     titleAr: "تكلفة وهدر أقل",
     captionEn: "See where money and stock leak, per property.",
@@ -264,6 +270,7 @@ export function HomeSlideCarousel() {
             <i /><i /><i />
             <span>hotelsvendors.com / {slide.id}</span>
           </div>
+          {slide.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
           <div className={styles.body}>
             <div className={styles.slideHead}>
               <h3>{ar ? slide.titleAr : slide.titleEn}</h3>

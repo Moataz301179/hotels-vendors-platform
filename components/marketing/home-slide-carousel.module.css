@@ -39,9 +39,9 @@
 .phoneSub{margin:0;font-size:11px;color:#9a8fa0}
 .phoneValue{margin:2px 0 0;font-size:17px;font-weight:700;color:#FFFFFF}
 .phoneLines{margin:0;font-size:11px;color:#9a8fa0}
-.phoneApprove{margin-top:8px;border:none;border-radius:10px;background:#C8BECA;color:#262027;font-weight:700;font-size:13px;padding:10px;cursor:default}
+.phoneApprove{margin-top:8px;border:none;border-radius:10px;background:#EDE9EF;color:#262027;font-weight:700;font-size:13px;padding:10px;cursor:default}
 .phoneBack{border:1px solid #4a4250;border-radius:10px;background:transparent;color:#9a8fa0;font-size:12px;padding:8px;cursor:default}
-.invoiceWrap{display:grid;gap:12px;max-width:860px}
+.invoiceWrap{display:grid;gap:12px}
 .invoice{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;background:#FFFFFF}
 .invoiceHead{display:flex;align-items:center;justify-content:space-between}
 .invoiceHead b{font-size:15px;color:var(--ink)}
@@ -53,14 +53,17 @@
 .exportStep{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink)}
 .exportStep::before{content:"→";color:var(--muted)}
 [dir="rtl"] .exportStep::before{content:"←"}
-.cardsCol{display:grid;gap:10px;max-width:860px}
+.cardsCol{display:grid;gap:10px}
 .optionCard{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#FFFFFF;font-size:13px;color:var(--ink)}
 .optionCard small{display:block}
 .smallNote{font-weight:400;color:var(--muted);font-size:11px}
 .draftPill{font-size:11px;font-weight:700;background:#F4F2F5;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .tinyNote{margin:0;font-size:12px;color:var(--muted)}
-.statGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:860px}
+.statGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .statCard{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;background:#FFFFFF}
 .statCard small{font-size:12px;color:var(--muted)}
 .statCard b{font-size:22px;color:var(--ink)}
 @media(max-width:720px){.offerRow{grid-template-columns:1fr}.statGrid{grid-template-columns:1fr}.shell{padding:0 12px}.offerCard img{height:150px}}
+
+.frame{position:relative}
+.sampleTag{position:absolute;top:42px;inset-inline-end:14px;font-size:11px;color:var(--muted);font-style:italic}
