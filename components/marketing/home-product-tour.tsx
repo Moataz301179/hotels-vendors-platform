@@ -165,13 +165,15 @@ export function HomeProductTour() {
             <span>app.hotelsvendors.com / purchase-record</span>
           </div>
           <div className={styles.body}>
-            <div ref={visualRef} className={`${styles.visual} ${step.mw ? styles.visualWide : ""}`}>
-              <img
-                src={step.img}
-                alt={ar ? step.altAr : step.altEn}
-                loading="lazy"
-                style={step.mw ? ({ "--mw": `${step.mw}px` } as CSSProperties) : undefined}
-              />
+            <div className={styles.visual}>
+              <div ref={visualRef} className={step.mw ? styles.visualWide : undefined}>
+                <img
+                  src={step.img}
+                  alt={ar ? step.altAr : step.altEn}
+                  loading="lazy"
+                  style={step.mw ? ({ "--mw": `${step.mw}px` } as CSSProperties) : undefined}
+                />
+              </div>
               {step.mw ? (
                 <span className={styles.swipeHint} aria-hidden="true">
                   {T("Swipe to see the full screen →", "→ اسحب لرؤية الشاشة كاملة")}
