@@ -38,6 +38,8 @@
     "lib/v2-auth.ts",
     "lib/procurement/**/*.ts",
     "lib/hovin-motion/**/*.ts",
+    "lib/marketplace-local/**/*.ts",
+    "components/marketplace-local/**/*.tsx",
     "components/marketing/hovin-receiving-preview.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"

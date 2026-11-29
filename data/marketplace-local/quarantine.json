@@ -1,0 +1,266 @@
+{
+  "version": "2026-11-29",
+  "note": "Rows the mapping file cannot place, or rows without a real local photo. Never guessed.",
+  "entries": [
+    {
+      "sourceRow": 43,
+      "name": "Um Ali",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 67,
+      "name": "Una Glass",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 69,
+      "name": "Clorofast Colors",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 70,
+      "name": "Clorofast Multiuse",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 236,
+      "name": "Grapes",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 239,
+      "name": "Peaches",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 245,
+      "name": "Carrots",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 246,
+      "name": "Spinach",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 489,
+      "name": "Feta Cheese",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 562,
+      "name": "Milk Toast",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 586,
+      "name": "Luxury",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 615,
+      "name": "Hotel bed linen",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 618,
+      "name": "Hotel bath towels",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 626,
+      "name": "Flexible Straws",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 629,
+      "name": "Coffee Cup, 4 oz",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 632,
+      "name": "Coloured Spoons",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 638,
+      "name": "Bin Liner Roll",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 830,
+      "name": "Liquid Chlorine (LIQUID CHLORE) 20 Liters",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 850,
+      "name": "Deosil",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 857,
+      "name": "Dragul",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 864,
+      "name": "Degreaser",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 871,
+      "name": "Softex",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 932,
+      "name": "TULIP COFFEE",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 979,
+      "name": "Fay Air Freshener & Malodor Neutralizer -Arabian Bokhour Fay",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 985,
+      "name": "Fay Multi-Purpose Cleaner Fay",
+      "reason": "MISSING_LOCAL_PHOTO"
+    },
+    {
+      "sourceRow": 1135,
+      "name": "Frozen Beef",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1174,
+      "name": "Industrial Stretch Film",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1279,
+      "name": "Blossom Cotton Sheet Set",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1303,
+      "name": "Bubbly Faux Fur Comforter",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1308,
+      "name": "Molokhia",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1315,
+      "name": "Broccoli",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1384,
+      "name": "Bathrobe Brown",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1385,
+      "name": "Bathrobe Orange",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1408,
+      "name": "Bath Mat",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 1677,
+      "name": "1/2 Trans/Black Plate",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2084,
+      "name": "Rizo Container + Lid",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2086,
+      "name": "Sushi Container",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2089,
+      "name": "Disposable Wooden Coffee Stirrer",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2162,
+      "name": "Peach Tea",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2166,
+      "name": "Strawberry",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2249,
+      "name": "Cot Fitted Sheets",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2252,
+      "name": "Cotton Bath Mats",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2257,
+      "name": "Cotton Hand Towels",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2258,
+      "name": "Hotel Towel Sets",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2364,
+      "name": "Classic 450 Tissues",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2397,
+      "name": "Uni Alka",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2738,
+      "name": "Bath Mat Aura",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2744,
+      "name": "Towels Elite",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2748,
+      "name": "Towels Opal",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2755,
+      "name": "Bathrobe Luna",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 2816,
+      "name": "Poultry",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    },
+    {
+      "sourceRow": 3018,
+      "name": "Egyptian cotton luxury towels for hotel export",
+      "reason": "MISSING_REGISTRY_CATEGORY"
+    }
+  ]
+}
