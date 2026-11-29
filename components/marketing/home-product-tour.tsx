@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-product-tour.module.css";
@@ -19,6 +19,8 @@ type Step = {
   altAr: string;
   /** Mobile: render at this width inside a horizontally scrollable frame so baked text stays readable. */
   mw?: number;
+  /** Mobile LTR: initial horizontal scroll offset, so wide app screens open on content, not the sidebar. */
+  ms?: number;
 };
 
 /** Copy carried over verbatim from the purchase-record steps already in the homepage. */
@@ -47,6 +49,7 @@ const STEPS: readonly Step[] = [
     bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
     img: "/home-visuals/walkthrough.img7.tight.jpg",
     mw: 1980,
+    ms: 275,
     altEn: "Approval screen for order PO-2481",
     altAr: "شاشة اعتماد الطلب PO-2481",
   },
@@ -61,6 +64,7 @@ const STEPS: readonly Step[] = [
     bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
     img: "/home-visuals/walkthrough.hero1.crop.jpg",
     mw: 1400,
+    ms: 190,
     altEn: "Orders across all properties",
     altAr: "الطلبات عبر كل العقارات",
   },
@@ -98,9 +102,17 @@ export function HomeProductTour() {
   const { isArabic: ar } = useLanguage();
   const [active, setActive] = useState(0);
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const visualRef = useRef<HTMLDivElement | null>(null);
   const panelId = useId();
   const step = STEPS[active];
   const T = (en: string, arText: string) => (ar ? arText : en);
+
+  // Wide steps open scrolled past the app sidebar in LTR; in RTL the frame naturally starts at the right edge (scrollLeft 0).
+  useEffect(() => {
+    const el = visualRef.current;
+    if (!el || !step.mw) return;
+    el.scrollLeft = ar ? 0 : step.ms ?? 0;
+  }, [active, ar, step]);
 
   function onKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next = index;
@@ -153,7 +165,7 @@ export function HomeProductTour() {
             <span>app.hotelsvendors.com / purchase-record</span>
           </div>
           <div className={styles.body}>
-            <div className={`${styles.visual} ${step.mw ? styles.visualWide : ""}`}>
+            <div ref={visualRef} className={`${styles.visual} ${step.mw ? styles.visualWide : ""}`}>
               <img
                 src={step.img}
                 alt={ar ? step.altAr : step.altEn}
