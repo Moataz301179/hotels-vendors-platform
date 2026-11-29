@@ -59,7 +59,7 @@ function PhoneVisual(ar: boolean) {
           <b className={styles.phonePo}>PO-2481</b>
           <p className={styles.phoneSub}>Hurghada Resort · Nile Linen Co.</p>
           <p className={styles.phoneValue}>EGP 84,320</p>
-          <p className={styles.phoneLines}>{ar ? "4 أصناف · التسليم الخميس" : "4 lines · delivery Thursday"}</p>
+          <p className={styles.phoneLines}>{ar ? "صنفان · التسليم الخميس" : "2 lines · delivery Thursday"}</p>
           <button type="button" className={styles.phoneApprove} tabIndex={-1}>{ar ? "اعتماد الطلب" : "Approve order"}</button>
           <button type="button" className={styles.phoneBack} tabIndex={-1}>{ar ? "إرجاع" : "Send back"}</button>
         </div>
