@@ -103,7 +103,8 @@ jobs:
           # launch copy. This confirms the packaged route rendered without
           # tying the release gate to an obsolete marketing sentence.
           grep -Fq 'Approve your orders in one tap' /tmp/hv-home.html
-          grep -Fq 'Fees follow the purchase order' /tmp/hv-home.html
+          # Fees section was removed from the homepage (owner-approved 2026-11-30); assert absence.
+          ! grep -Fq 'Fees follow the purchase order' /tmp/hv-home.html
           for path in /audit /security; do
             test "$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "http://127.0.0.1:3100$path")" = '307'
           done
