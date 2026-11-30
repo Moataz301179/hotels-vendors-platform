@@ -324,7 +324,7 @@ export function SupplierStockClient() {
     </section>
 
     <p className={styles.disclaimer}>
-      Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
+      Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
     </p>
   </div>;
 }

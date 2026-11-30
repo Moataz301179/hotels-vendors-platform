@@ -35,6 +35,7 @@ import {
   type ListedSupplierPhoto,
 } from "./home-hero-portfolio";
 import { HomeSlideCarousel } from "./home-slide-carousel";
+import { HomeHovinSection } from "./home-hovin";
 
 type FeaturedProduct = {
   id: string;
@@ -363,16 +364,17 @@ export function HomepageEditorial({
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio />
 
+      <HomeSupplierStrip listedSuppliers={listedSuppliers} />
+
       <HomeProductTour />
 
       <HomeSlideCarousel />
 
+      <HomeCategoryStrip areas={operatingAreas} />
+
       <SupplierNetwork marks={supplierMarks} />
 
-
-      <HomeSupplierStrip listedSuppliers={listedSuppliers} />
-
-      <HomeCategoryStrip areas={operatingAreas} />
+      <HomeHovinSection />
 
 
     </div>

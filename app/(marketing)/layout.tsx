@@ -74,7 +74,7 @@ const JSON_LD = {
       "@type": "Organization",
       "@id": "https://www.hotelsvendors.com/#organization",
   "name": "HOTELSVENDORS",
-  "legalName": "Restaurants for E-Marketing",
+  "legalName": "Hotels Vendors",
   "taxID": "704226146",
   "identifier": {
     "@type": "PropertyValue",

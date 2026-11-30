@@ -28,7 +28,7 @@ export async function GET(
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   const { correlationId } = await params;
   const signals = await poJourneyOrchestrator.getRoleNextActions(correlationId, actor.platformRole);
-  return NextResponse.json({ role: actor.platformRole, correlationId, signals, disclaimer: "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults." });
+  return NextResponse.json({ role: actor.platformRole, correlationId, signals, disclaimer: "Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults." });
 }
 
 export async function POST(

@@ -11,7 +11,7 @@
 import { resolveDualPrice, BUFFER_DEFAULT_RATE_BPS, BUFFER_BLOCK_THRESHOLD_BPS } from "@/lib/fintech/dual-price-engine";
 
 export const LIABILITY_DISCLAIMER =
-  "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
+  "Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
 
 export type AgentName = "Demand" | "Procurement" | "Inventory" | "Cashflow" | "Compliance";
 

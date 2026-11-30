@@ -83,7 +83,7 @@ export function MarketingFooter() {
         <div className="border-t border-border-invisible pt-6 pb-4">
           <div className="rounded-xl p-4 mb-4" style={{ backgroundColor: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.04)" }}>
             <p className="text-[11px] text-foreground-muted leading-relaxed text-center">
-              Platform owned and operated by <strong className="text-foreground-tertiary">Restaurants for E-Marketing</strong><br />
+              Platform owned and operated by <strong className="text-foreground-tertiary">Hotels Vendors</strong><br />
               Tax ID: <span className="text-foreground-muted">704226146</span> · Unified Commercial Registry Number: <span className="text-foreground-muted">105300900196948</span>
             </p>
           </div>

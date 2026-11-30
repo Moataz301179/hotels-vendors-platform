@@ -331,3 +331,33 @@
   .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .tile[aria-hidden] { display: none; }
 }
+
+/* ===== Release: dark designed stage, two-column stage (phone beside dashboard), top bar = sidebar colour, frame cycling ===== */
+.stage { background: radial-gradient(110% 90% at 50% 0%, #322a36 0%, #251F28 55%, #1d181f 100%); border-bottom: 1px solid #4C404E; }
+.dashLayer { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(14px, 2.4vw, 32px); place-items: center; padding: 84px clamp(14px, 4vw, 40px) 56px; }
+.dash { justify-self: end; width: min(1040px, 100%); border-color: #4C404E; }
+.phoneSlot { position: static; inset-inline-end: auto; bottom: auto; justify-self: start; z-index: 2; }
+.legend { color: #C9C0B2; }
+.dashMain .webBar { background: #222325; padding: 10px 14px 0; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
+.dashMain .webBar strong { color: #FFFFFF; }
+.dashMain .webBar .pill { color: #CBD4D7; }
+.dashMain .webBar .pill:nth-of-type(1) { color: #FFFFFF; box-shadow: inset 0 -2px 0 #C9E052; }
+.dashMain .webBar::after { background: #222325; height: 0; }
+.dashMain .webBar .demo, .dashMain .webBar .appTag { margin-bottom: 10px; }
+.dashMain .kpis > div, .dashMain .panel, .appSide span { transition: box-shadow .5s ease, background .5s ease; }
+.dash[data-frame="0"] .kpis > div { box-shadow: 0 0 0 2px #C9E052; }
+.dash[data-frame="1"] .appSide span[data-on="1"] { background: transparent; }
+.dash[data-frame="1"] .appSide span:nth-of-type(4) { background: var(--d-side-active); }
+.dash[data-frame="1"] .panels > .panel:first-child { box-shadow: 0 0 0 2px #C9E052; }
+.dash[data-frame="2"] .appSide span[data-on="1"] { background: transparent; }
+.dash[data-frame="2"] .appSide span:nth-of-type(5) { background: var(--d-side-active); }
+.dash[data-frame="2"] .panelStack .panel { box-shadow: 0 0 0 2px #C9E052; }
+@media (max-width: 860px) {
+  .dashLayer { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; align-items: start; justify-items: center; gap: 10px; padding: 70px 12px 40px; }
+  .dash { justify-self: center; }
+  .phoneSlot { justify-self: center; zoom: .62; }
+  .phoneCap { display: none; }
+}
+
+/* remove grey-lilac page band: dashboard sits on the dark stage */
+.dash, .dashMain { --d-page: #18181B; background: #18181B; }

@@ -27,6 +27,13 @@ export function HomeHeroPortfolio() {
   const dash = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const [phoneOn, setPhoneOn] = useState(false);
+  const [frame, setFrame] = useState(0);
+
+  useEffect(() => {
+    if (!phoneOn || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setFrame((f) => (f + 1) % 3), 2800);
+    return () => window.clearInterval(id);
+  }, [phoneOn]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -83,7 +90,7 @@ export function HomeHeroPortfolio() {
       <div className={styles.book} ref={wrap}>
         <div className={styles.stage}>
           <div className={styles.dashLayer}>
-            <div className={styles.dash} ref={dash}>
+            <div className={styles.dash} ref={dash} data-frame={frame}>
               <aside className={styles.appSide} aria-hidden="true">
                 <b>HotelsVendors</b>
                 <span>{T("Orders", "الطلبات")}</span><span data-on="1">{T("Approvals", "الموافقات")}</span><span>{T("Receiving", "الاستلام")}</span><span>{T("Invoices", "الفواتير")}</span><span>{T("Marketplace", "السوق")}</span>
@@ -214,3 +221,4 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
     </div>
   );
 }
+
