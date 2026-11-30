@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-slide-carousel.module.css";
 
@@ -224,20 +224,39 @@ const SLIDES: readonly Slide[] = [
     visual: IntegrationsVisual,
   },
 ];
-
 export function HomeSlideCarousel() {
   const { isArabic: ar } = useLanguage();
-  const [active, setActive] = useState(0);
-  const slide = SLIDES[active];
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [reduced, setReduced] = useState(false);
 
-  function go(next: number) {
-    setActive((next + SLIDES.length) % SLIDES.length);
-  }
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener?.("change", onChange);
+    const el = trackRef.current;
+    let raf = 0;
+    const measure = () => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      setProgress(total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0);
+    };
+    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      mq.removeEventListener?.("change", onChange);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
-  function onKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); go(index + 1); }
-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); go(index - 1); }
-  }
+  const N = SLIDES.length;
+  const seg = 1 / N;
 
   return (
     <section className={styles.section} aria-labelledby="home-slides-title">
@@ -246,39 +265,41 @@ export function HomeSlideCarousel() {
           <p className={styles.kicker}>{ar ? "المنصة في سبع شرائح" : "THE PLATFORM IN SEVEN SLIDES"}</p>
           <h2 id="home-slides-title">{ar ? "ماذا تفعل المنصة." : "What the platform does."}</h2>
         </div>
-
-        <div className={styles.navRow}>
-          <button type="button" className={styles.arrow} onClick={() => go(active - 1)} aria-label={ar ? "الشريحة السابقة" : "Previous slide"}>‹</button>
-          <div className={styles.dots} role="tablist" aria-label={ar ? "شرائح المنصة" : "Platform slides"}>
-            {SLIDES.map((s, i) => (
-              <button
-                key={s.id}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                aria-label={`${i + 1}. ${ar ? s.titleAr : s.titleEn}`}
-                className={`${styles.dot} ${i === active ? styles.dotOn : ""}`}
-                onClick={() => setActive(i)}
-                onKeyDown={(e) => onKey(e, i)}
-              />
-            ))}
-          </div>
-          <button type="button" className={styles.arrow} onClick={() => go(active + 1)} aria-label={ar ? "الشريحة التالية" : "Next slide"}>›</button>
-        </div>
-
-        <div className={styles.frame} role="tabpanel" aria-label={ar ? slide.titleAr : slide.titleEn}>
-          <div className={styles.bar}>
-            <i /><i /><i />
-            <span>hotelsvendors.com / {slide.id}</span>
-          </div>
-          {slide.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
-          <div className={styles.body}>
-            <div className={styles.slideHead}>
-              <h3>{ar ? slide.titleAr : slide.titleEn}</h3>
-              {slide.dev ? <DevBadge ar={ar} /> : null}
-            </div>
-            <div className={styles.visual}>{slide.visual(ar)}</div>
-            <p className={styles.caption}>{ar ? slide.captionAr : slide.captionEn}</p>
+      </div>
+      <div ref={trackRef} className={styles.track} style={reduced ? undefined : { height: `${(N + 1) * 100}vh` }}>
+        <div className={styles.sticky}>
+          <div className={styles.stack}>
+            {SLIDES.map((s, i) => {
+              const local = reduced ? 1 : Math.min(1, Math.max(0, (progress - i * seg) / seg));
+              const ty = i === 0 ? 0 : (1 - local) * 100;
+              return (
+                <article
+                  key={s.id}
+                  className={styles.slide}
+                  style={{ transform: reduced ? "none" : `translateY(${ty}%)`, zIndex: i + 1 }}
+                  aria-hidden={!reduced && i > 0 && local <= 0 ? true : undefined}
+                >
+                  <div className={styles.slideInner}>
+                    <div className={styles.slideText}>
+                      <p className={styles.slideIndex}>{i + 1} / {N}</p>
+                      <h3 className={styles.slideTitle}>{ar ? s.titleAr : s.titleEn}</h3>
+                      {s.dev ? <DevBadge ar={ar} /> : null}
+                      <p className={styles.caption}>{ar ? s.captionAr : s.captionEn}</p>
+                    </div>
+                    <div className={styles.frame}>
+                      <div className={styles.bar}>
+                        <i /><i /><i />
+                        <span>hotelsvendors.com / {s.id}</span>
+                      </div>
+                      {s.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
+                      <div className={styles.body}>
+                        <div className={styles.visual}>{s.visual(ar)}</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

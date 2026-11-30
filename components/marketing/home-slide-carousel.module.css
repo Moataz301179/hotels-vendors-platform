@@ -3,12 +3,6 @@
 .head{display:grid;gap:6px;margin-bottom:18px}
 .kicker{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .head h2{margin:0;font-size:clamp(22px,2.6vw,32px);color:var(--ink)}
-.navRow{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
-.arrow:hover{background:#FBFAFC}
-.dots{display:flex;gap:8px;flex:1;justify-content:center}
-.dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF;cursor:pointer;padding:0}
-.dotOn{background:var(--ink);border-color:var(--ink)}
 .frame{border:1px solid var(--line);border-radius:16px;background:#FFFFFF;overflow:hidden;box-shadow:0 18px 44px rgba(38,32,39,.10)}
 .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#F4F2F5}
 .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
@@ -67,3 +61,28 @@
 
 .frame{position:relative}
 .sampleTag{position:absolute;top:42px;inset-inline-end:14px;font-size:11px;color:var(--muted);font-style:italic}
+
+
+/* ===== scroll-driven stacked slide-up ===== */
+.track{position:relative}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.stack{position:relative;width:min(1120px,calc(100% - 48px));margin:0 auto;height:100%}
+.slide{position:absolute;inset:0;display:flex;align-items:center;background:var(--paper);will-change:transform}
+.slideInner{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%;max-height:94vh}
+.slideText{display:grid;gap:12px;justify-items:start}
+[dir="rtl"] .slideText{justify-items:end}
+.slideIndex{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.slideTitle{margin:0;font-size:clamp(24px,3vw,40px);line-height:1.15;color:var(--ink)}
+.frame{max-height:76vh;overflow:auto}
+@media(max-width:900px){
+  .slideInner{grid-template-columns:1fr;gap:16px;align-content:center}
+  .frame{max-height:54vh}
+  .slideTitle{font-size:clamp(20px,5.4vw,28px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .track{height:auto !important}
+  .sticky{position:static;height:auto;display:block;overflow:visible}
+  .stack{height:auto;display:grid;gap:40px;padding:16px 0 40px}
+  .slide{position:static;transform:none !important}
+  .frame{max-height:none;overflow:visible}
+}

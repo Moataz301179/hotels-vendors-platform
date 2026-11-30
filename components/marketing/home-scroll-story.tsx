@@ -385,6 +385,7 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
           <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
           <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse the catalogue"}</Link>
         </div>
+        <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse any product, we bring you the prices from different suppliers."}</p>
         <div className={styles.catsGrid}>
           {areas.map((a) => (
             <Link key={a.code} href={`/marketplace?category=${encodeURIComponent(a.group)}`} className={styles.cat}>

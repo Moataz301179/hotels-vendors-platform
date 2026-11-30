@@ -345,7 +345,6 @@ function cleanTitle(value: string) {
 }
 
 export function HomepageEditorial({
-  supplierCount,
   operatingAreas,
   featuredProducts,
   supplierMarks,
@@ -368,40 +367,24 @@ export function HomepageEditorial({
 
       <HomeSlideCarousel />
 
-      <SupplierNetwork marks={supplierMarks} supplierCount={supplierCount} />
+      <SupplierNetwork marks={supplierMarks} />
 
 
       <HomeSupplierStrip listedSuppliers={listedSuppliers} />
 
       <HomeCategoryStrip areas={operatingAreas} />
 
-      <section className={styles.planningSection} aria-labelledby="fee-funding-title">
-        <div className={styles.sectionShell}>
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.kicker}>{t("fee.kicker")}</p>
-              <h2 id="fee-funding-title">{t("fee.title")}</h2>
-            </div>
-            <p>
-              {t("fee.intro")}
-            </p>
-          </div>
-          <p className={styles.planningNote}>
-            {t("fee.note")}
-          </p>
-        </div>
-      </section>
 
     </div>
   );
 }
 
-function SupplierNetwork({ marks, supplierCount }: { marks: SupplierMark[]; supplierCount: number }) {
-  const { t } = useLanguage();
+function SupplierNetwork({ marks }: { marks: SupplierMark[] }) {
+  const { isArabic, t } = useLanguage();
   return <section className={styles.supplierSection} aria-labelledby="supplier-network-title">
     <div className={styles.sectionShell}>
       <EditorialReveal className={styles.sectionHeading}>
-        <div><p className={styles.kicker}>{t("home.supplierNetworkKicker")}</p><h2 id="supplier-network-title">{`${supplierCount} ${t("home.supplierNetworkTitle")}`}</h2><p className={styles.supplierBasis}>{t("home.supplierNetworkBasis")}</p></div>
+        <div><p className={styles.kicker}>{t("home.supplierNetworkKicker")}</p><h2 id="supplier-network-title">{isArabic ? "انضم إلى أكبر شبكة موردين لقطاع الضيافة في مصر" : "Join the biggest supplier network for the hospitality sector in Egypt"}</h2><p className={styles.supplierBasis}>{t("home.supplierNetworkBasis")}</p></div>
         <Link href="/suppliers/registry" className={styles.textLink}>{t("home.browseRegistry")} <ArrowRight size={15} aria-hidden="true" /></Link>
       </EditorialReveal>
       {marks.length ? <><SupplierMarquee marks={marks} /><p className={styles.supplierBasis}>{t("home.supplierMarksNote")}</p></> : null}

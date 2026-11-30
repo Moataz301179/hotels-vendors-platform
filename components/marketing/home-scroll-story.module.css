@@ -145,3 +145,5 @@ button.offer { display: block; }
 .copy h2 { font-size: clamp(44px, 5.6vw, 84px); max-width: 11ch; margin-bottom: 0; }
 .stage { min-height: 600px; padding: 40px; display: grid; place-items: center; }
 @media (max-width: 899px) { .stage { min-height: 0; padding: 24px; } }
+
+.catsIntro { margin: -16px 0 28px; max-width: 640px; font-size: 16px; line-height: 1.6; color: var(--muted); }

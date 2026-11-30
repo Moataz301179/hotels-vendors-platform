@@ -1,116 +1,195 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
+import { HERO_STATUS as S, type HeroStatus as Status } from "./home-hero-status";
+import { HovinReceivingDemo } from "./home-hovin-screens";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
-const ACTIVITY: [string, string][][] = [
-  [["PO-1048", "Bath towels · 240"], ["approved", "اعتُمد"]],
-  [["RFQ-212", "3 quotes received"], ["compare", "قارن"]],
-  [["GRN-98", "2 pcs short at dock"], ["flagged", "مُعلَّم"]],
-  [["STOCK", "Olive oil reordered"], ["auto-draft", "مسودة"]],
-];
+function Chip({ status, ar }: { status: Status; ar: boolean }) {
+  const label = ar ? { Live: "فعال", Partial: "جزئي", Planned: "مخطط" }[status] : status;
+  return <em className={styles.chip} data-status={status}>{label}</em>;
+}
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const out = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function HomeHeroPortfolio() {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
+  const wrap = useRef<HTMLDivElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
+  const dash = useRef<HTMLDivElement>(null);
+  const phone = useRef<HTMLDivElement>(null);
+  const [phoneOn, setPhoneOn] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPhoneOn(true);
+      return;
+    }
+    const el = wrap.current;
+    if (!el) return;
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const span = Math.max(1, r.height - window.innerHeight);
+      const p = clamp(-r.top / span);
+      const f = inOut(clamp(p / 0.45));
+      if (cover.current) {
+        cover.current.style.transform = `rotateX(${(-180 * f).toFixed(2)}deg)`;
+        cover.current.style.pointerEvents = p > 0.02 ? "none" : "auto";
+      }
+      if (dash.current) {
+        dash.current.style.transform = `translateY(${((1 - f) * 3).toFixed(2)}%) scale(${(0.94 + 0.06 * f).toFixed(4)})`;
+      }
+      const e = out(clamp((p - 0.55) / 0.25));
+      if (phone.current) {
+        phone.current.style.transform = `translateY(${((1 - e) * 115).toFixed(2)}%) scale(${(0.82 + 0.18 * e).toFixed(4)})`;
+        phone.current.style.opacity = String(e);
+      }
+      setPhoneOn(p > 0.55);
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    apply();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
+  }, []);
 
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
       <div className={styles.head}>
-        <p className={styles.eyebrow}>{T("HOTEL PURCHASING, CONSIDERED.", "المشتريات الفندقية، بعناية.")}</p>
         <h1 id="home-hero-title">
-          {ar ? (<>اعتمد طلباتك بلمسة واحدة <em>من تطبيق الموبايل.</em></>) : (<>Approve your orders in one tap <em>from your mobile app.</em></>)}
+          {T("The full procurement system built for Egyptian hotels.", "نظام المشتريات الكامل المبني للفنادق المصرية.")}
         </h1>
-        <p className={styles.tagline}>{T("Integrated with your ERP.", "متكامل مع نظام الـ ERP لديك.")}</p>
-        <p className={styles.lead}>
-          {T(
-            "A procurement operating layer for Egyptian hotel groups—connecting planning, ordering, receiving and the financial record without taking control away from the team.",
-            "طبقة تشغيل للمشتريات لمجموعات الفنادق المصرية، تربط التخطيط والطلب والاستلام والسجل المالي دون سحب القرار من الفريق.",
-          )}
+        <p className={styles.leadLine}>
+          {T("Approve your orders in one tap from your mobile app.", "اعتمد طلباتك بلمسة واحدة من تطبيق الموبايل.")}
         </p>
+        <p className={styles.tagline}>{T("Integrated with your ERP.", "متكامل مع نظام الـ ERP لديك.")}</p>
         <div className={styles.ctas}>
-          <Link href="/platform" className={styles.ctaPrimary}>{T("See the platform", "شاهد المنصة")}</Link>
-          <Link href="/catalog" className={styles.ctaSecondary}>{T("Browse catalogue", "تصفح الكتالوج")}</Link>
+          <Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>
+          <Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>
         </div>
       </div>
 
-      <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
-        <article className={styles.infoPanel}>
-          <p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>
-          <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
-          <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
-          <Link href="/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>
-        </article>
-        <article className={styles.infoPanel}>
-          <p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>
-          <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
-          <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
-          <Link href="/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>
-        </article>
-      </div>
+      <div className={styles.book} ref={wrap}>
+        <div className={styles.stage}>
+          <div className={styles.dashLayer}>
+            <div className={styles.dash} ref={dash}>
+              <aside className={styles.appSide} aria-hidden="true">
+                <b>HotelsVendors</b>
+                <span>{T("Orders", "الطلبات")}</span><span data-on="1">{T("Approvals", "الموافقات")}</span><span>{T("Receiving", "الاستلام")}</span><span>{T("Invoices", "الفواتير")}</span><span>{T("Marketplace", "السوق")}</span>
+              </aside>
+              <div className={styles.dashMain}>
+                <div className={styles.webCard} role="img" aria-label={T("HotelsVendors web app portfolio, demo data", "لوحة تطبيق الويب HotelsVendors، بيانات تجريبية")}>
+                  <div className={styles.webBar}>
+                    <strong>{T("Portfolio", "المحفظة")}</strong>
+                    <span className={styles.pill}>{T("All hotels", "كل الفنادق")}</span>
+                    <span className={styles.pill}>{T("This month", "هذا الشهر")}</span>
+                    <span className={styles.spacer} />
+                    <span className={styles.demo}>{T("Demo data", "بيانات تجريبية")}</span>
+                    <span className={styles.appTag}>{T("HotelsVendors web app", "تطبيق الويب HotelsVendors")}</span>
+                  </div>
 
-      <div className={styles.etaTrust}>
-        <img src="/eta-seal.png" width={26} height={26} alt={T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")} />
-        <span aria-hidden="true">{T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")}</span>
-      </div>
+                  <div className={styles.kpis}>
+                    <div><span>{T("Awaiting approval", "بانتظار الموافقة")} <Chip status={S.approval} ar={ar} /></span><b>EGP 75,800</b><i className={styles.kpiBar} /></div>
+                    <div><span>{T("Cost", "التكلفة")} <Chip status={S.cost} ar={ar} /></span><b>EGP 412k <small>{T("this month", "هذا الشهر")}</small></b></div>
+                    <div><span>{T("Wastage", "الهدر")} <Chip status={S.wastage} ar={ar} /></span><b>2.1% <small>{T("from counts", "من الجرد")}</small></b></div>
+                  </div>
 
-      <div className={styles.productStage} aria-label={T("HotelsVendors web dashboard and HOVIN mobile app. Sample data.", "لوحة تحكم HotelsVendors على الويب وتطبيق HOVIN للهاتف. بيانات توضيحية.")}>
-        <span className={styles.sampleTag}>{T("Sample data", "بيانات توضيحية")}</span>
+                  <div className={styles.chartCard} aria-hidden="true">
+                    <span>{T("Monthly spend by hotel", "الإنفاق الشهري حسب الفندق")}</span>
+                    <svg viewBox="0 0 300 40" preserveAspectRatio="none">
+                      <line className={styles.g} x1="0" x2="300" y1="10" y2="10" /><line className={styles.g} x1="0" x2="300" y1="20" y2="20" /><line className={styles.g} x1="0" x2="300" y1="30" y2="30" />
+                      <polyline className={`${styles.l} ${styles.l1}`} points="5,30 65,20 125,24 185,10 245,14 295,3" />
+                      <polyline className={`${styles.l} ${styles.l2}`} points="5,34 65,31 125,20 185,25 245,17 295,15" />
+                      <polyline className={`${styles.l} ${styles.l3}`} points="5,38 65,35 125,36 185,31 245,32 295,26" />
+                    </svg>
+                  </div>
 
-        <div className={styles.dashFrame}>
-          <div className={styles.dashBar}><i /><i /><i /><span>app.hotelsvendors.com</span></div>
-          <div className={styles.dashBody}>
-            <div className={styles.kpis}>
-              <div className={styles.kpi}><small>{T("Open purchase orders", "أوامر شراء مفتوحة")}</small><b>24</b><em className={styles.up}>+3 {T("today", "اليوم")}</em></div>
-              <div className={styles.kpi}><small>{T("Live RFQs", "طلبات عروض نشطة")}</small><b>7</b><em className={styles.up}>2 {T("new quotes", "عرضان جديدان")}</em></div>
-              <div className={styles.kpi}><small>{T("Items below par", "أصناف تحت المستوى")}</small><b>3</b><em className={styles.down}>-1 {T("this week", "هذا الأسبوع")}</em></div>
-            </div>
-            <div className={styles.chartCard}>
-              <div className={styles.chartHead}><span>{T("Spend vs budget · this week", "الإنفاق مقابل الميزانية · هذا الأسبوع")}</span><i>{T("Live", "مباشر")}</i></div>
-              <svg className={styles.chart} viewBox="0 0 560 160" preserveAspectRatio="none" aria-hidden="true">
-                <line x1="0" y1="40" x2="560" y2="40" className={styles.grid} />
-                <line x1="0" y1="80" x2="560" y2="80" className={styles.grid} />
-                <line x1="0" y1="120" x2="560" y2="120" className={styles.grid} />
-                <path className={styles.budgetLine} d="M0 70 H560" />
-                <path className={styles.spendLine} d="M0 130 C60 122 90 96 150 100 C210 104 240 60 300 66 C360 72 400 44 460 50 C510 55 540 34 560 30" />
-                <circle className={styles.dotEnd} cx="560" cy="30" r="5" />
-              </svg>
-              <div className={styles.stockBars}>
-                <div><span>{T("Linen", "المفروشات")}</span><div className={styles.track}><b style={{ ["--w" as string]: "82%" }} /></div></div>
-                <div><span>{T("F&B dry goods", "الأغذية الجافة")}</span><div className={styles.track}><b style={{ ["--w" as string]: "64%" }} /></div></div>
-                <div><span>{T("Amenities", "لوازم الضيافة")}</span><div className={styles.track}><b style={{ ["--w" as string]: "47%" }} /></div></div>
+                  <div className={styles.panels}>
+                    <div className={styles.panel}>
+                      <h3>{T("Invoice scan", "مسح الفاتورة")} <Chip status={S.invoiceLink} ar={ar} /></h3>
+                      <ul className={styles.rows}>
+                        <li><span>INV-8830 · PO-2411</span><b data-tone="warn">{T("ETA ID pending", "المعرّف الضريبي معلق")}</b></li>
+                        <li><span>INV-8821 · PO-2398</span><b data-ok="1" data-tone="ok">{T("Matched · ETA ID accepted", "مطابقة · المعرّف مقبول")}</b></li>
+                        <li><span>INV-8826 · PO-2407</span><b data-tone="bad">{T("Short received: 48 of 60", "استلام ناقص: 48 من 60")}</b></li>
+                      </ul>
+                      <div className={styles.scanZone}>
+                        <span>{T("Scan a paper invoice", "مسح فاتورة ورقية")}</span>
+                        <Chip status={S.invoiceScan} ar={ar} />
+                      </div>
+                    </div>
+
+                    <div className={styles.panelStack}>
+                      <div className={styles.panel}>
+                        <h3>{T("Cost & wastage", "التكلفة والهدر")} <Chip status={S.costWastage} ar={ar} /></h3>
+                        <ul className={styles.watch}>
+                          <li data-tone="warn">{T("Cleaning chemicals spend up 12%", "إنفاق مواد التنظيف ارتفع 12%")}</li>
+                          <li data-tone="mid">{T("Count variance: olive oil, 3 L short", "فرق جرد: زيت الزيتون ناقص 3 لتر")}</li>
+                          <li data-tone="ok">{T("Linen cost within last month's range", "تكلفة الكتان ضمن نطاق الشهر الماضي")}</li>
+                        </ul>
+                      </div>
+                      <div className={styles.panel}>
+                        <h3>{T("Predictive cost", "التكلفة التنبؤية")} <Chip status={S.predictive} ar={ar} /></h3>
+                        <ul className={styles.rows}>
+                          <li><span>{T("Bath towels 70x140", "مناشف حمام 70x140")}</span><b>200 {T("pcs", "قطعة")}</b></li>
+                          <li><span>{T("Rice 25kg", "أرز 25 كجم")}</span><b>30 {T("bags", "كيس")}</b></li>
+                          <li><span>{T("Shampoo 30ml", "شامبو 30 مل")}</span><b>2,000</b></li>
+                        </ul>
+                        <p className={styles.foot}>{T("Suggested from your delivery history. You approve every order.", "اقتراحات من سجل توريدك. أنت توافق على كل طلب.")}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className={styles.rowsCard}>
-              <div className={styles.chartHead}><span>{T("Latest activity", "أحدث الحركات")}</span><i>{T("Live", "مباشر")}</i></div>
-              {ACTIVITY.map((row, k) => (
-                <div key={row[0][0]} className={styles.actRow} style={{ ["--k" as string]: k }}>
-                  <b>{row[0][0]}</b><span>{ar ? (k === 0 ? "مناشف حمام · 240" : k === 1 ? "3 عروض أسعار واردة" : k === 2 ? "نقص قطعتين عند الاستلام" : "أعيد طلب زيت الزيتون") : row[0][1]}</span><em>{ar ? row[1][1] : row[1][0]}</em>
-                </div>
-              ))}
+            <div className={styles.phoneSlot} ref={phone}>
+              <HovinReceivingDemo play={phoneOn} set="final" />
+              <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /> <span>{T("Demo data", "بيانات تجريبية")}</span></p>
             </div>
+            <p className={styles.legend}>
+              {T("Demo data. Live: in use today. Partial: works with limits. Planned: not built yet.", "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.")}
+            </p>
           </div>
-        </div>
-
-        <div className={styles.phoneFrame} aria-label={T("HOVIN mobile receiving screen. Sample data.", "شاشة الاستلام في تطبيق HOVIN. بيانات توضيحية.")}>
-          <div className={styles.phoneNotch} />
-          <div className={styles.phoneScreen}>
-            <div className={styles.phoneHead}><b>HOVIN</b><span>{T("Receiving", "الاستلام")}</span></div>
-            <div className={styles.phonePo}>PO-1042</div>
-            <div className={styles.phoneItem} style={{ ["--k" as string]: 0 }}><i /><span>{T("Bath towels", "مناشف حمام")}</span><em>240/240</em></div>
-            <div className={styles.phoneItem} style={{ ["--k" as string]: 1 }}><i /><span>{T("Pillow covers", "أغطية وسائد")}</span><em>118/120</em></div>
-            <div className={styles.phoneItem} style={{ ["--k" as string]: 2 }}><i /><span>{T("Shampoo 30 ml", "شامبو 30 مل")}</span><em>96/96</em></div>
-            <div className={styles.scanBtn}><span className={styles.scanLine} />{T("Scan items", "امسح الأصناف")}</div>
-            <div className={styles.phoneNote}>{T("2 pcs short · flagged to buyer", "نقص قطعتين · أُبلغ المشتري")}</div>
+          <div className={styles.cover} ref={cover}>
+            <Image src="/atelier-lobby.jpg" alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")} fill priority sizes="100vw" className={styles.coverPhoto} />
+            <div className={styles.coverScrim} />
+            <p className={styles.scrollHint} aria-hidden="true">{T("Scroll", "مرر للأسفل")}</p>
           </div>
         </div>
       </div>
-      <p className={styles.imageCaption}>{T("One record from request to receiving — web dashboard for the office, HOVIN for the dock.", "سجل واحد من الطلب إلى الاستلام — لوحة الويب للمكتب، وHOVIN عند الرصيف.")}</p>
+
+      <div className={styles.belowFold}>
+        <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
+          <article className={styles.infoPanel}>
+            <p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>
+            <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
+            <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
+            <Link href="/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>
+          </article>
+          <article className={styles.infoPanel}>
+            <p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>
+            <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
+            <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
+            <Link href="/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>
+          </article>
+        </div>
+
+        <div className={styles.etaTrust}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/eta-seal.png" width={26} height={26} alt={T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")} />
+          <span aria-hidden="true">{T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")}</span>
+        </div>
+      </div>
     </section>
   );
 }
