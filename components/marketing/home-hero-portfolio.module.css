@@ -361,3 +361,9 @@
 
 /* remove grey-lilac page band: dashboard sits on the dark stage */
 .dash, .dashMain { --d-page: #18181B; background: #18181B; }
+
+@media (max-width: 860px) {
+  .dashLayer { overflow: visible; }
+  .dash { max-height: none; zoom: .62; width: min(640px, 160%); }
+  .phoneSlot { zoom: .5; }
+}

@@ -72,3 +72,7 @@
 .railOn{color:var(--ink);font-weight:600}
 .railOn .dot{background:var(--ink);border-color:var(--ink)}
 @media(max-width:720px){.body{grid-template-columns:1fr;gap:16px}.shell{padding:0 12px}.side{grid-template-columns:1fr}.rail{display:flex;flex-wrap:wrap;gap:8px 14px}.frame{max-width:100%}}
+
+.mockRows { grid-template-columns: minmax(0, 1fr); }
+.mockRows > div { min-width: 0; overflow: hidden; }
+.mockRows b { white-space: nowrap; }

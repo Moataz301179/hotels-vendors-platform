@@ -86,3 +86,8 @@
   .draftPill { grid-column: 1 / -1; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { .slide { will-change: auto; } }
+
+@media (max-width: 760px) {
+  .slide { padding-top: 60px; box-sizing: border-box; }
+  .phone { width: 150px; }
+}
