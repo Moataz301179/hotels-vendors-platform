@@ -1,80 +1,73 @@
-.section{background:var(--paper);padding:clamp(32px,5vw,64px) 0}
+.section{background:#EFEAE1}
+.band{background:#251F28;padding:clamp(28px,4vw,48px) 0}
+.ground{background:#EFEAE1;padding:clamp(24px,3.5vw,44px) 0 clamp(32px,5vw,64px)}
 .shell{max-width:1120px;margin:0 auto;padding:0 24px}
-.head{display:grid;gap:6px;margin-bottom:18px}
-.kicker{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.head h2{margin:0;font-size:clamp(22px,2.6vw,32px);color:var(--ink)}
+.head{display:grid;gap:6px}
+.kicker{margin:0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9C0B2}
+.head h2{margin:0;font-size:clamp(22px,2.6vw,32px);color:#FFFFFF}
+
+.track{position:relative}
+.sticky{position:sticky;top:84px}
+.flow{display:block}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tab{display:flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:13px;color:var(--ink);cursor:pointer}
-.tab:hover{background:#FBFAFC}
+.tab{display:flex;align-items:center;gap:8px;background:#F6F2EA;border:1px solid #D8D0C2;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:13px;color:var(--ink);text-decoration:none;cursor:pointer}
+.tab:hover{background:#EFEAE1}
 .tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.tabOn,.tabOn:hover{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.tabOn,.tabOn:hover{background:#251F28;border-color:#251F28;color:#FFFFFF}
 .tabNum{font-size:11px;opacity:.7}
-.frame{border:1px solid var(--line);border-radius:16px;background:#FFFFFF;overflow:hidden;box-shadow:0 18px 44px rgba(38,32,39,.10)}
-.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#F4F2F5}
-.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+
+.stack{display:grid;overflow:hidden;padding:0 0 28px;touch-action:pan-y}
+.cardDeck{grid-area:1/1;will-change:transform;display:grid}
+.cardDeck > .frame{height:100%;display:flex;flex-direction:column}
+.cardDeck > .frame > .body{flex:1;align-content:start}
+.list{display:grid;gap:20px}
+.cardList{scroll-margin-top:96px}
+
+.frame{border:1px solid #D8D0C2;border-radius:16px;background:#F6F2EA;overflow:hidden;box-shadow:0 18px 44px rgba(37,31,40,.12)}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid #D8D0C2;background:#EFEAE1}
+.bar i{width:9px;height:9px;border-radius:50%;background:#C9C0B2}
 .bar span{margin-inline-start:10px;color:var(--muted);font-family:var(--font-mono),monospace;font-size:11px}
 .body{display:grid;grid-template-columns:1fr;gap:16px;padding:20px}
 .visual{min-width:0}
 
-/* designed warm Atelier backdrop for the step mock */
 .stage{
-  border:1px solid var(--line);border-radius:12px;
+  border:1px solid #D8D0C2;border-radius:12px;
   background:
-    radial-gradient(140% 110% at 50% -20%, #FCFAFB 0%, rgba(252,250,251,0) 55%),
-    radial-gradient(circle at 12% 88%, rgba(140,108,124,.10) 0%, rgba(140,108,124,0) 46%),
-    radial-gradient(circle at 88% 82%, rgba(38,32,39,.06) 0%, rgba(38,32,39,0) 42%),
-    linear-gradient(180deg, #F6F1F4 0%, #F0E9ED 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -18px 36px rgba(38,32,39,.05);
+    radial-gradient(140% 110% at 50% -20%, #F6F2EA 0%, rgba(246,242,234,0) 55%),
+    radial-gradient(circle at 12% 88%, rgba(125,116,104,.12) 0%, rgba(125,116,104,0) 46%),
+    linear-gradient(180deg, #EFEAE1 0%, #E6DFD2 100%);
   padding:clamp(18px,3.4vw,34px);
   display:flex;justify-content:center;
 }
 
-/* crisp HTML mock card, proportional size */
 .mock{width:min(520px,100%)}
 .mockCard{
-  background:#FFFFFF;border:1px solid var(--line);border-radius:14px;
-  box-shadow:0 14px 34px rgba(38,32,39,.12);
+  background:#F6F2EA;border:1px solid #D8D0C2;border-radius:14px;
+  box-shadow:0 14px 34px rgba(37,31,40,.12);
   padding:clamp(16px,2.4vw,24px);display:grid;gap:12px;
 }
 .mockKicker{margin:0;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--muted)}
 .mockPo{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.05}
-.mockSub{margin:0;font-size:13px;color:var(--muted)}
-.mockValue{border:1px solid var(--line);border-radius:10px;background:#F8F5F7;padding:12px 14px;display:grid;gap:4px}
-.mockValue span{font-size:10px;letter-spacing:.12em;font-weight:700;color:var(--muted)}
-.mockValue b{font-size:clamp(18px,2vw,24px);color:var(--ink)}
-.mockRequest{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
-.mockRequest img{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--line);background:#EDE9EC}
+.mockRequest{display:flex;align-items:center;gap:10px}
+.mockRequest img{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid #D8D0C2;background:#EDE9EC}
 .mockRequest span{flex:1;font-size:13px;font-weight:600;color:var(--ink)}
-.mockRequest em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink);background:#F1EBEF;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-.mockRows{display:grid;gap:8px}
-.mockRows > div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#FFFFFF}
+.mockRequest em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink);background:#EFEAE1;border:1px solid #D8D0C2;border-radius:999px;padding:3px 10px}
+.mockRows{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.mockRows > div{display:flex;align-items:center;gap:10px;border:1px solid #D8D0C2;border-radius:10px;padding:9px 12px;background:#F6F2EA;min-width:0;overflow:hidden}
 .mockRows span{flex:1;font-size:13px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mockRows span i{font-style:normal;color:var(--muted);font-size:12px}
-.mockRows b{font-size:13px;color:var(--ink)}
-.mockRows em{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
+.mockRows b{font-size:13px;color:var(--ink);white-space:nowrap}
+.mockRows em{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid #D8D0C2;white-space:nowrap}
 .mockRows em[data-tone="ok"]{background:#EFEAE6;color:#3E5A3C;border-color:#D8D2C4}
 .mockRows em[data-tone="mid"]{background:#F4EFE7;color:#6B5A34;border-color:#E2D8C2}
-.mockRows em[data-tone="dim"]{background:#F4F2F5;color:var(--muted)}
+.mockRows em[data-tone="dim"]{background:#EFEAE1;color:var(--muted)}
 .mockRows em[data-tone="warn"]{background:#F7ECE6;color:#8A4B2D;border-color:#E8D2C4}
 .mockActions{display:flex;gap:10px;margin-top:2px}
-.mockApprove{flex:1;text-align:center;background:var(--ink);color:#FFFFFF;font-weight:700;font-size:14px;border-radius:10px;padding:11px}
-.mockReject{text-align:center;border:1px solid var(--line);color:var(--muted);font-size:13px;border-radius:10px;padding:11px 18px}
-.mockNote{margin:0;font-size:12px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.mockApprove{flex:1;text-align:center;background:#251F28;color:#FFFFFF;font-weight:700;font-size:14px;border-radius:10px;padding:11px}
+.mockReject{text-align:center;border:1px solid #D8D0C2;color:var(--muted);font-size:13px;border-radius:10px;padding:11px 18px}
+.mockNote{margin:0;font-size:12px;color:var(--muted);border-top:1px dashed #D8D0C2;padding-top:10px}
 
-.side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
 .copy h3{margin:6px 0 6px;font-size:clamp(16px,1.7vw,20px);color:var(--ink)}
 .copy p{margin:0;color:var(--muted);line-height:1.55}
-.stepNum{margin:0;font-size:12px;letter-spacing:.12em;color:var(--muted)}
-.rail{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
-.rail li{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--line);background:#FFFFFF}
-.railDone .dot{background:var(--muted);border-color:var(--muted)}
-.railOn{color:var(--ink);font-weight:600}
-.railOn .dot{background:var(--ink);border-color:var(--ink)}
-@media(max-width:720px){.body{grid-template-columns:1fr;gap:16px}.shell{padding:0 12px}.side{grid-template-columns:1fr}.rail{display:flex;flex-wrap:wrap;gap:8px 14px}.frame{max-width:100%}}
-
-.mockRows { grid-template-columns: minmax(0, 1fr); }
-.mockRows > div { min-width: 0; overflow: hidden; }
-.mockRows b { white-space: nowrap; }
-
-.mockRequest { border-top: 0; padding-top: 0; margin-top: 0; }
+.copy .stepNum,.stepNum{margin:0;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+@media(max-width:720px){.shell{padding:0 12px}.body{padding:14px;gap:12px}.sticky{top:72px}.tab{padding:7px 11px}}

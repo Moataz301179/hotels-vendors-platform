@@ -1,8 +1,8 @@
 .page {
   --font-editorial: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
-  --home-paper: #E9E8EC;
+  --home-paper: #EFEAE1;
   --home-ink: #262027;
-  --home-stone: #D8D5DB;
+  --home-stone: #D8D0C2;
   --home-olive: #6B5D6B;
   --home-brass: #262027;
   background: var(--home-paper);
@@ -11,10 +11,10 @@
 }
 
 :global(body):has(.page) {
-  --hv-header: #E9E8EC;
-  --hv-canvas: #E9E8EC;
-  --hv-surface: #FFFFFF;
-  --hv-border: #D8D5DB;
+  --hv-header: #EFEAE1;
+  --hv-canvas: #EFEAE1;
+  --hv-surface: #F6F2EA;
+  --hv-border: #D8D0C2;
   --hv-text-primary: #262027;
   --hv-text-secondary: #6B5D6B;
   --hv-text-muted: #6B5D6B;
@@ -25,10 +25,10 @@
   --hv-footer-bg: #262027;
   --hv-footer-text: #FFFFFF;
   --hv-footer-muted: #C8BECA;
-  --hv-bg-canvas: #E9E8EC;
-  --hv-bg-surface: #FFFFFF;
-  --hv-bg-elevated: #FFFFFF;
-  --hv-border-subtle: #D8D5DB;
+  --hv-bg-canvas: #EFEAE1;
+  --hv-bg-surface: #F6F2EA;
+  --hv-bg-elevated: #F6F2EA;
+  --hv-border-subtle: #D8D0C2;
   --hv-logo-plate: #FFFFFF;
   --hv-surface-secondary: #6B5D6B;
   --hv-surface-muted: #6B5D6B;
@@ -37,7 +37,7 @@
 
 :global(html):has(.page),
 :global(body):has(.page) {
-  background: #E9E8EC;
+  background: #EFEAE1;
 }
 
 :global(html[data-theme="dark"]):has(.page),
@@ -1998,3 +1998,12 @@
 
 .trailEtaSeal { margin: 14px 0 0; display: inline-flex; align-items: center; }
 .trailEtaSeal img { width: 44px; height: 44px; display: block; }
+
+/* Supplier network: dark heading band on the warm ground. */
+.supplierSection { padding: 0; background: #EFEAE1; }
+.headBand { background: #251F28; padding: clamp(36px, 4vw, 56px) 20px; }
+.headBand .sectionHeading h2 { color: #FFFFFF; }
+.headBand .kicker { color: #C9C0B2; border-color: #7D7468; background: transparent; }
+.headBand .supplierBasis { color: #C9C0B2; }
+.headBand .textLink { color: #EFEAE1; text-decoration-color: #C9C0B2; }
+.supplierBody { padding: clamp(28px, 3.5vw, 44px) 20px clamp(40px, 5vw, 64px); }

@@ -381,11 +381,15 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
   const { isArabic, t } = useLanguage();
   return (
     <section className={styles.cats} aria-labelledby="home-cats-title">
+      <div className={styles.catsBand}>
+        <div className={styles.catsShell}>
+          <SlideUp className={styles.catsHead}>
+            <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
+            <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse the catalogue"}</Link>
+          </SlideUp>
+        </div>
+      </div>
       <div className={styles.catsShell}>
-        <SlideUp className={styles.catsHead}>
-          <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
-          <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse the catalogue"}</Link>
-        </SlideUp>
         <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse any product, we bring you the prices from different suppliers."}</p>
         <div className={styles.catsGrid}>
           {areas.map((a) => (
@@ -401,3 +405,4 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
     </section>
   );
 }
+

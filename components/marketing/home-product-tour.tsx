@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-product-tour.module.css";
@@ -205,89 +206,158 @@ const MOCKS: Record<string, (p: { T: TFn }) => React.ReactNode> = {
   reconcile: ReconcileMock,
 };
 
+/* Card deck: five cards stacked in one place. While the section scrolls, the top card slides away
+   (same slide-up family, other direction) and reveals the next. The 01-05 labels follow it and jump to a card.
+   Without JS, and under reduced motion, the cards are a plain list in normal flow. */
+const TOTAL = STEPS.length;
+const START = 0.06;
+const STEP_SPAN = 0.22;
+const FROM = (k: number) => START + k * STEP_SPAN;
+
+function indexFor(p: number) {
+  let n = 0;
+  for (let k = 0; k < TOTAL - 1; k++) if (p >= FROM(k) + STEP_SPAN / 2) n = k + 1;
+  return n;
+}
+
+function DeckCard({
+  index,
+  progress,
+  deck,
+  active,
+  children,
+  id,
+}: {
+  index: number;
+  progress: MotionValue<number>;
+  deck: boolean;
+  active: boolean;
+  children: React.ReactNode;
+  id: string;
+}) {
+  const last = index === TOTAL - 1;
+  const y = useTransform(progress, last ? [0, 1] : [FROM(index), FROM(index) + STEP_SPAN], last ? ["0%", "0%"] : ["0%", "-112%"], { clamp: true });
+  return (
+    <motion.article
+      id={`tour-step-${id}`}
+      className={deck ? styles.cardDeck : styles.cardList}
+      style={deck ? { y, zIndex: TOTAL - index } : undefined}
+      aria-hidden={deck && !active ? true : undefined}
+    >
+      {children}
+    </motion.article>
+  );
+}
+
 export function HomeProductTour() {
   const { isArabic: ar } = useLanguage();
+  const reduce = useReducedMotion();
+  const [deck, setDeck] = useState(false);
   const [active, setActive] = useState(0);
-  const refs = useRef<Array<HTMLButtonElement | null>>([]);
-  const panelId = useId();
-  const step = STEPS[active];
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const T = (en: string, arText: string) => (ar ? arText : en);
-  const Mock = MOCKS[step.id] ?? RequestMock;
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
 
-  function onKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let next = index;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % STEPS.length;
-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + STEPS.length) % STEPS.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = STEPS.length - 1;
-    else return;
+  useEffect(() => {
+    setDeck(!reduce);
+  }, [reduce]);
+
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (deck) setActive(indexFor(p));
+  });
+
+  function goTo(i: number) {
+    const el = trackRef.current;
+    if (!el) return;
+    const next = Math.max(0, Math.min(TOTAL - 1, i));
+    const target = next === 0 ? 0 : FROM(next - 1) + STEP_SPAN + 0.01;
+    const top = el.getBoundingClientRect().top + window.scrollY + target * (el.offsetHeight - window.innerHeight);
+    window.scrollTo({ top, behavior: "smooth" });
+  }
+
+  function onLabel(event: MouseEvent<HTMLAnchorElement>, i: number) {
+    if (!deck) return;
     event.preventDefault();
-    setActive(next);
-    refs.current[next]?.focus();
+    goTo(i);
+  }
+
+  function onTouchStart(event: TouchEvent<HTMLDivElement>) {
+    const t = event.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY };
+  }
+
+  function onTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const s = touch.current;
+    touch.current = null;
+    if (!s || !deck) return;
+    const t = event.changedTouches[0];
+    const dx = t.clientX - s.x;
+    const dy = t.clientY - s.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const forward = ar ? dx > 0 : dx < 0;
+    goTo(active + (forward ? 1 : -1));
   }
 
   return (
     <section className={styles.section} aria-labelledby="home-tour-title">
-      <div className={styles.shell}>
-        <div className={styles.head}>
-          <p className={styles.kicker}>{T("THE PURCHASE RECORD, END TO END", "سجل الشراء من أوله إلى آخره")}</p>
-          <h2 id="home-tour-title">{T("One record, five steps.", "سجل واحد، خمس خطوات.")}</h2>
-        </div>
-
-        <div className={styles.tabs} role="tablist" aria-label={T("Purchase steps", "خطوات الشراء")}>
-          {STEPS.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              role="tab"
-              id={`tour-tab-${s.id}`}
-              ref={(el) => {
-                refs.current[i] = el;
-              }}
-              aria-selected={i === active}
-              aria-controls={panelId}
-              tabIndex={i === active ? 0 : -1}
-              className={`${styles.tab} ${i === active ? styles.tabOn : ""}`}
-              onClick={() => setActive(i)}
-              onKeyDown={(event) => onKey(event, i)}
-            >
-              <span className={styles.tabNum}>{s.number}</span>
-              <span>{ar ? s.labelAr : s.labelEn}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className={styles.frame} role="tabpanel" id={panelId} aria-labelledby={`tour-tab-${step.id}`}>
-          <div className={styles.bar}>
-            <i />
-            <i />
-            <i />
-            <span>app.hotelsvendors.com / purchase-record</span>
+      <div className={styles.band}>
+        <div className={styles.shell}>
+          <div className={styles.head}>
+            <p className={styles.kicker}>{T("THE PURCHASE RECORD, END TO END", "سجل الشراء من أوله إلى آخره")}</p>
+            <h2 id="home-tour-title">{T("One record, five steps.", "سجل واحد، خمس خطوات.")}</h2>
           </div>
-          <div className={styles.body}>
-            <div className={styles.visual}>
-              <div className={styles.stage} role="img" aria-label={ar ? step.altAr : step.altEn}>
-                <Mock T={T} />
+        </div>
+      </div>
+
+      <div className={styles.ground}>
+        <div className={styles.shell}>
+          <div ref={trackRef} className={deck ? styles.track : styles.trackList} style={deck ? { height: `${TOTAL * 72}vh` } : undefined}>
+            <div className={deck ? styles.sticky : styles.flow}>
+              <nav className={styles.tabs} aria-label={T("Purchase steps", "خطوات الشراء")}>
+                {STEPS.map((s, i) => (
+                  <a
+                    key={s.id}
+                    href={`#tour-step-${s.id}`}
+                    aria-current={i === active ? "step" : undefined}
+                    className={`${styles.tab} ${i === active ? styles.tabOn : ""}`}
+                    onClick={(event) => onLabel(event, i)}
+                  >
+                    <span className={styles.tabNum}>{s.number}</span>
+                    <span>{ar ? s.labelAr : s.labelEn}</span>
+                  </a>
+                ))}
+              </nav>
+
+              <div className={deck ? styles.stack : styles.list} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+                {STEPS.map((s, i) => {
+                  const Mock = MOCKS[s.id] ?? RequestMock;
+                  return (
+                    <DeckCard key={s.id} id={s.id} index={i} progress={scrollYProgress} deck={deck} active={i === active}>
+                      <div className={styles.frame}>
+                        <div className={styles.bar}>
+                          <i />
+                          <i />
+                          <i />
+                          <span>app.hotelsvendors.com / purchase-record</span>
+                        </div>
+                        <div className={styles.body}>
+                          <div className={styles.visual}>
+                            <div className={styles.stage} role="img" aria-label={ar ? s.altAr : s.altEn}>
+                              <Mock T={T} />
+                            </div>
+                          </div>
+                          <div className={styles.copy}>
+                            <p className={styles.stepNum}>{s.number}</p>
+                            <h3>{ar ? s.headingAr : s.headingEn}</h3>
+                            <p>{ar ? s.bodyAr : s.bodyEn}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </DeckCard>
+                  );
+                })}
               </div>
-            </div>
-            <div className={styles.side}>
-            <div className={styles.copy}>
-              <p className={styles.stepNum}>{step.number}</p>
-              <h3>{ar ? step.headingAr : step.headingEn}</h3>
-              <p>{ar ? step.bodyAr : step.bodyEn}</p>
-            </div>
-            <ol className={styles.rail}>
-              {STEPS.map((s, i) => (
-                <li
-                  key={s.id}
-                  className={i === active ? styles.railOn : i < active ? styles.railDone : ""}
-                  aria-current={i === active ? "step" : undefined}
-                >
-                  <span className={styles.dot} aria-hidden="true" />
-                  <span>{ar ? s.labelAr : s.labelEn}</span>
-                </li>
-              ))}
-            </ol>
             </div>
           </div>
         </div>

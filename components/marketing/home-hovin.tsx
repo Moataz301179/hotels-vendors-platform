@@ -61,12 +61,13 @@ export function HomeHovinSection() {
   const screens = [<HovinCameraDemo key="c" play={active === 0} dark={dark} />, <HovinReceivingDemo key="r" play={active === 1} dark={dark} />, <HovinCatalogueDemo key="p" play={active === 2} dark={dark} />, <HovinSettingsDemo key="s" play={active === 3} dark={dark} onTheme={setTheme} />];
 
   return (
+    <>
+    <div className={styles.band}><div className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Receiving and ordering, from your phone"}</h2></div></div>
     <section className={styles.wrap} ref={ref} aria-labelledby="home-hovin-title">
       <div className={styles.sticky}>
         <div className={styles.shell}>
           <div className={styles.copy}>
             <Image className={styles.logo} src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={900} height={276} priority />
-            <h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Receiving and ordering, from your phone"}</h2>
             <ul className={styles.list}>
               {ITEMS.map((it, i) => (
                 <li key={i}>
@@ -94,5 +95,7 @@ export function HomeHovinSection() {
         </div>
       </div>
     </section>
+    </>
   );
 }
+
