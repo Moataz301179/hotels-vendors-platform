@@ -47,14 +47,6 @@ export default async function CatalogProductPage({ params }: { params: Promise<{
           <p className={styles.detailMeta}>
             {item.group} · {item.subcategory}
           </p>
-          <p className={styles.detailMeta}>Listed by {item.supplier}</p>
-          {item.source ? (
-            <p className={styles.detailMeta}>
-              <a className={styles.secondaryLink} href={item.source} rel="nofollow noopener" target="_blank">
-                Supplier product page
-              </a>
-            </p>
-          ) : null}
           <p className={styles.detailMeta}>
             No price, stock or commercial term is published for a catalogue product. A hotel records
             the requirement here, and supplier terms come back inside the hotel workspace.

@@ -132,7 +132,6 @@ export default function CatalogExplorer({
                     <span className={`${styles.tag} ${styles.tag2}`}>{i.subcategory ?? i.group}</span>
                     <h2>{i.name}</h2>
                     <p>{i.group}</p>
-                    <p className={styles.sup}>{i.supplier}</p>
                   </div>
                 </article>
               </Link>
