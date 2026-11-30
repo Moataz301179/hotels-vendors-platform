@@ -8436,3 +8436,11 @@ html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;
 /* rel3f */
 .hv-auth-story-copy{width:100%}
 .hv-auth-story h1,.hv-auth-story-copy h1{font-size:32px!important;width:100%;max-width:450px!important;white-space:normal}
+
+/* rel3g */
+.hovin-brand-wordmark{background:transparent;border:0;padding:0;width:min(100%,260px)}
+.hovin-app-icon{background:transparent;border:0;object-fit:contain}
+
+/* rel3h */
+.hovin-brand-wordmark{background:#EFEAE1;padding:10px 16px;width:min(100%,240px)}
+.hovin-brand-hero .eyebrow{background:transparent!important;border-color:#5A4F5C!important;color:#C9C0B2!important}
