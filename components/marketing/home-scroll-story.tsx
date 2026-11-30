@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SlideUp, SlideUpLink } from "./slide-up";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
@@ -381,19 +382,19 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
   return (
     <section className={styles.cats} aria-labelledby="home-cats-title">
       <div className={styles.catsShell}>
-        <div className={styles.catsHead}>
+        <SlideUp className={styles.catsHead}>
           <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
           <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse the catalogue"}</Link>
-        </div>
+        </SlideUp>
         <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse any product, we bring you the prices from different suppliers."}</p>
         <div className={styles.catsGrid}>
           {areas.map((a) => (
-            <Link key={a.code} href={`/marketplace?category=${encodeURIComponent(a.group)}`} className={styles.cat}>
+            <SlideUpLink key={a.code} href={`/marketplace?category=${encodeURIComponent(a.group)}`} className={styles.cat}>
               <span className={styles.catImg}>
                 <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
               </span>
               <span className={styles.catName}>{AREA_KEYS[a.code] ? t(AREA_KEYS[a.code]) : a.shortTitle}</span>
-            </Link>
+            </SlideUpLink>
           ))}
         </div>
       </div>

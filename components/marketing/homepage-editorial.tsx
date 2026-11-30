@@ -30,6 +30,7 @@ import {
 import styles from "./homepage-editorial.module.css";
 import { HomeCategoryStrip } from "./home-scroll-story";
 import {
+  HomeAudience,
   HomeHeroPortfolio,
   HomeSupplierStrip,
   type ListedSupplierPhoto,
@@ -364,9 +365,11 @@ export function HomepageEditorial({
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
 
-      <HomeProductTour />
-
       <HomeSlideCarousel />
+
+      <HomeAudience />
+
+      <HomeProductTour />
 
       <HomeCategoryStrip areas={operatingAreas} />
 

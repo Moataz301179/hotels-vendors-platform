@@ -84,18 +84,11 @@ const STEPS: readonly Step[] = [
 
 type TFn = (en: string, arText: string) => string;
 
-/* Step 1: the one shared record card */
+/* Step 1: the hotel request (no shared-record header card) */
 function RequestMock({ T }: { T: TFn }) {
   return (
     <div className={styles.mock}>
       <div className={styles.mockCard}>
-        <p className={styles.mockKicker}>{T("THE ONE SHARED RECORD", "السجل المشترك الواحد")}</p>
-        <p className={styles.mockPo} dir="ltr">PO-2481</p>
-        <p className={styles.mockSub} dir="ltr">Hurghada Resort · Nile Linen Co.</p>
-        <div className={styles.mockValue}>
-          <span>{T("ORDER VALUE", "قيمة الطلب")}</span>
-          <b dir="ltr">EGP 84,320</b>
-        </div>
         <div className={styles.mockRequest}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/catalog-approved/p003.webp" alt="" width={44} height={44} loading="lazy" />

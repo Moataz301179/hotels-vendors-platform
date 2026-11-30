@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SlideUp } from "./slide-up";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
@@ -73,7 +74,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
 
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
-      <div className={styles.head}>
+      <SlideUp className={styles.head}>
         <h1 id="home-hero-title">
           {T("The full procurement system built for Egyptian hotels.", "نظام المشتريات الكامل المبني للفنادق المصرية.")}
         </h1>
@@ -85,7 +86,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
           <Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>
           <Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>
         </div>
-      </div>
+      </SlideUp>
 
       <div className={styles.book} ref={wrap}>
         <div className={styles.stage}>
@@ -176,29 +177,6 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
       </div>
 
       {belowStage}
-
-      <div className={styles.belowFold}>
-        <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
-          <article className={styles.infoPanel}>
-            <p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>
-            <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
-            <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
-            <Link href="/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>
-          </article>
-          <article className={styles.infoPanel}>
-            <p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>
-            <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
-            <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
-            <Link href="/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>
-          </article>
-        </div>
-
-        <div className={styles.etaTrust}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/eta-seal.png" width={26} height={26} alt={T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")} />
-          <span aria-hidden="true">{T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")}</span>
-        </div>
-      </div>
     </section>
   );
 }
@@ -224,3 +202,31 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
   );
 }
 
+export function HomeAudience() {
+  const { isArabic: ar } = useLanguage();
+  const T = (en: string, arText: string) => (ar ? arText : en);
+  return (
+    <div className={styles.belowFold}>
+        <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
+          <SlideUp as="article" className={styles.infoPanel}>
+            <p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>
+            <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
+            <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
+            <Link href="/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>
+          </SlideUp>
+          <SlideUp as="article" className={styles.infoPanel}>
+            <p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>
+            <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
+            <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
+            <Link href="/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>
+          </SlideUp>
+        </div>
+
+        <SlideUp className={styles.etaTrust}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/eta-seal.png" width={26} height={26} alt={T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")} />
+          <span aria-hidden="true">{T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")}</span>
+        </SlideUp>
+      </div>
+  );
+}

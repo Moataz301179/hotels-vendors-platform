@@ -367,3 +367,7 @@
   .dash { max-height: none; zoom: .62; width: min(640px, 160%); }
   .phoneSlot { zoom: .5; }
 }
+
+/* top areas = sidebar colour */
+.dash, .dashMain { --d-page: #222325; background: #222325; }
+.webBar { background: #222325; }
