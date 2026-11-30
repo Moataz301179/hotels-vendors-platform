@@ -8429,3 +8429,10 @@ html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;
 .hv-auth-shell,.hv-auth-shell>section,.hv-auth-shell>div,.hv-auth-shell-login .hv-auth-story{background:#F6F2EA!important;border-color:#D8D0C2}
 .hv-auth-story h1{overflow-wrap:normal!important;word-break:normal;font-size:clamp(28px,3.2vw,40px)!important}
 .hovin-brand-hero .btn,.hovin-brand-hero a.btn{background:#EFEAE1!important;color:#251F28!important;border-color:#EFEAE1!important}
+
+/* rel3e */
+.hv-auth-story h1{font-size:28px!important;line-height:1.12!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+
+/* rel3f */
+.hv-auth-story-copy{width:100%}
+.hv-auth-story h1,.hv-auth-story-copy h1{font-size:32px!important;width:100%;max-width:450px!important;white-space:normal}
