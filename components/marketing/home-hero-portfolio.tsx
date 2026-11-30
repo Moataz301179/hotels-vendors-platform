@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
 import { HERO_STATUS as S, type HeroStatus as Status } from "./home-hero-status";
@@ -19,7 +19,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const out = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export function HomeHeroPortfolio() {
+export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {}) {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
   const wrap = useRef<HTMLDivElement>(null);
@@ -174,6 +174,8 @@ export function HomeHeroPortfolio() {
           </div>
         </div>
       </div>
+
+      {belowStage}
 
       <div className={styles.belowFold}>
         <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>

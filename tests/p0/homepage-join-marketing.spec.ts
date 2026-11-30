@@ -16,7 +16,7 @@ const homeCss = readFileSync("app/(marketing)/public-home.module.css", "utf8");
 describe("homepage network entry (legacy unmounted component)", () => {
   it("renders the connected role switchboard instead of three marketing cards", () => {
     expect(page).toContain("HomepageEditorial");
-    expect(editorial).toContain("<HomeHeroPortfolio />");
+    expect(editorial).toContain("<HomeHeroPortfolio");
     expect(editorial).toContain("<HomeSlideCarousel />");
     expect(editorial).toContain('aria-labelledby="supplier-network-title"');
     expect(editorial).toContain('href="/suppliers/registry"');
