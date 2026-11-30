@@ -279,22 +279,19 @@ export function HomeSlideCarousel() {
                   style={{ transform: reduced ? "none" : `translateY(${ty}%)`, zIndex: i + 1 }}
                   aria-hidden={!reduced && i > 0 && local <= 0 ? true : undefined}
                 >
-                  <div className={styles.slideInner}>
-                    <div className={styles.slideText}>
-                      <p className={styles.slideIndex}>{i + 1} / {N}</p>
-                      <h3 className={styles.slideTitle}>{ar ? s.titleAr : s.titleEn}</h3>
-                      {s.dev ? <DevBadge ar={ar} /> : null}
-                      <p className={styles.caption}>{ar ? s.captionAr : s.captionEn}</p>
+                  <div className={styles.frame} aria-label={ar ? s.titleAr : s.titleEn}>
+                    <div className={styles.bar}>
+                      <i /><i /><i />
+                      <span>hotelsvendors.com / {s.id}</span>
                     </div>
-                    <div className={styles.frame}>
-                      <div className={styles.bar}>
-                        <i /><i /><i />
-                        <span>hotelsvendors.com / {s.id}</span>
+                    {s.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
+                    <div className={styles.body}>
+                      <div className={styles.slideHead}>
+                        <h3>{ar ? s.titleAr : s.titleEn}</h3>
+                        {s.dev ? <DevBadge ar={ar} /> : null}
                       </div>
-                      {s.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
-                      <div className={styles.body}>
-                        <div className={styles.visual}>{s.visual(ar)}</div>
-                      </div>
+                      <div className={styles.visual}>{s.visual(ar)}</div>
+                      <p className={styles.caption}>{ar ? s.captionAr : s.captionEn}</p>
                     </div>
                   </div>
                 </article>
