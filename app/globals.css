@@ -8396,3 +8396,36 @@ html[dir="rtl"] .role-dashboard-metric small {
 /* mauve sweep: no blue, indigo or green */
 html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;--cobalt-700:#3A2F3C;--ice-100:#EDE7EE;--ice-300:#D9CFDB;--accent-wash:#EDE7EE;--accent-base:#262027;--accent-base-rgb:76,64,78;--accent-400:#8E7F91;--accent-500:#262027;--accent-600:#262027;--accent-700:#3A2F3C;--accent-muted:rgba(76,64,78,.16);--green:#262027;--green-600:#262027;--success:#6B5B6E;--success-rgb:107,91,110;--blue-title:#1a1a1a}
 :focus-visible{outline-color:#262027}
+
+/* rel3 inner-pages pass */
+:root{--hv-serif:"Iowan Old Style", Baskerville, "Times New Roman", serif}
+.hv-public-page{background:#EFEAE1}
+.hv-public-hero,.hv-marketplace-hero{background:#251F28!important;color:#fff!important}
+.hv-public-hero h1,.hv-public-hero h2,.hv-marketplace-hero h1{color:#fff!important;font-family:var(--hv-serif)!important;font-weight:500}
+.hv-public-hero p,.hv-public-hero li,.hv-public-hero .hv-eyebrow,.hv-public-hero span{color:#C9C0B2!important}
+.hv-public-hero a:not([class*="button"]):not([class*="btn"]){color:#EFEAE1}
+.hv-public-section-head h2{font-family:var(--hv-serif)}
+
+
+/* rel3b */
+.hv-marketplace,.hv-marketplace main{background:#EFEAE1}
+.hv-auth-page{background:#EFEAE1}
+.hv-auth-story h1{font-family:var(--hv-serif);font-weight:500}
+
+/* rel3c */
+.hv-marketing-shell{--hv-canvas:#EFEAE1;--hv-bg-canvas:#EFEAE1;--hv-bg-surface:#F6F2EA;background:#EFEAE1}
+.hv-marketing-shell h1,.hv-public-page h2,.hv-register-page h1,.hv-register-page h2{font-family:var(--hv-serif);font-weight:500}
+.hv-public-page .hv-public-section,.hv-public-page .hv-public-section-alt{background:#EFEAE1}
+.hv-public-section .card,.hv-public-section article{background:#F6F2EA;border-color:#D8D0C2}
+.mobile-release-page{background:#EFEAE1}
+.hovin-brand-hero{background:#251F28}
+.hovin-brand-hero h1{color:#fff;font-family:var(--hv-serif);font-weight:500}
+.hovin-brand-hero .eyebrow,.hovin-brand-hero .mobile-release-lead,.hovin-brand-hero p{color:#C9C0B2}
+.hovin-brand-hero .btn{background:#EFEAE1;color:#251F28;border-color:#EFEAE1}
+.hv-auth-shell{background:#F6F2EA;border-color:#D8D0C2}
+.hv-auth-story h1{font-size:clamp(34px,4vw,48px);line-height:1.08;overflow-wrap:anywhere}
+
+/* rel3d */
+.hv-auth-shell,.hv-auth-shell>section,.hv-auth-shell>div,.hv-auth-shell-login .hv-auth-story{background:#F6F2EA!important;border-color:#D8D0C2}
+.hv-auth-story h1{overflow-wrap:normal!important;word-break:normal;font-size:clamp(28px,3.2vw,40px)!important}
+.hovin-brand-hero .btn,.hovin-brand-hero a.btn{background:#EFEAE1!important;color:#251F28!important;border-color:#EFEAE1!important}

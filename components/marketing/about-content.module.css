@@ -15,3 +15,12 @@
 @media (max-width: 920px) { .roleGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.sectionLead, .founderLayout { grid-template-columns: 1fr; }.sectionLead { gap: 16px; } }
 @media (max-width: 640px) { .container { width: calc(100% - 32px); }.page section { padding: 48px 0; }.hero h1 { font-size: clamp(38px, 11vw, 56px); }.pillarGrid, .roleGrid { grid-template-columns: 1fr; }.pillar { min-height: 0; }.foundation { grid-template-columns: 1fr; gap: 7px; }.closingInner { align-items: flex-start; flex-direction: column; }.closing .primary, .primary, .secondary { width: 100%; }.actions { display: grid; } }
 @media (prefers-reduced-motion: reduce) { .primary, .secondary, .role { transition: none; }.primary:hover, .secondary:hover { transform: none; } }
+
+/* rel3 inner-pages pass */
+.page{--hv-bg-canvas:#EFEAE1;--hv-bg-surface:#F6F2EA;--about-line:#D8D0C2}
+.hero{background:#251F28}
+.hero h1{color:#fff;font-family:var(--hv-serif);font-weight:500}
+.hero .eyebrow,.hero .lead{color:#C9C0B2}
+.hero .primary{background:#EFEAE1;color:#251F28;border-color:#EFEAE1}
+.hero .secondary{background:transparent;color:#EFEAE1;border-color:#C9C0B2}
+.page h2{font-family:var(--hv-serif);font-weight:500}

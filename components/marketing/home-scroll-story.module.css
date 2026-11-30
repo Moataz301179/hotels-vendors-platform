@@ -7,7 +7,7 @@
 }
 .num { display: block; font-size: 12px; letter-spacing: .22em; color: #6B5D6B; margin-bottom: 28px; }
 .tag { display: inline-block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #6B5D6B; margin-bottom: 18px; }
-.copy h2 { margin: 0 0 22px; font-family: var(--font-display, Georgia, "Times New Roman", serif); font-weight: 300; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.04; letter-spacing: -0.015em; color: #262027; max-width: 13ch; }
+.copy h2 { margin: 0 0 22px; font-family: var(--hv-serif); font-weight: 300; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.04; letter-spacing: -0.015em; color: #262027; max-width: 13ch; }
 .copy p { margin: 0 0 26px; font-size: 18px; line-height: 1.7; color: #4C404E; max-width: 46ch; }
 .copy ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .copy li { font-size: 15px; color: #262027; padding-inline-start: 26px; position: relative; }
@@ -105,7 +105,7 @@ button.offer { display: block; }
 .catsBand { background: #251F28; overflow: hidden; padding: clamp(32px, 4vw, 52px) 0 clamp(24px, 3vw, 36px); margin-bottom: 40px; }
 .catsShell { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 .catsHead { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
-.catsHead h2 { margin: 0; font-family: var(--font-display, Georgia, serif); font-weight: 300; font-size: clamp(32px, 4vw, 52px); color: #FFFFFF; letter-spacing: -0.015em; }
+.catsHead h2 { margin: 0; font-family: var(--hv-serif); font-weight: 300; font-size: clamp(32px, 4vw, 52px); color: #FFFFFF; letter-spacing: -0.015em; }
 .catsAll { font-size: 14px; color: #EFEAE1; text-decoration: none; border-bottom: 1px solid #C9C0B2; padding-bottom: 3px; white-space: nowrap; }
 .catsGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .cat { display: block; text-decoration: none; color: #262027; }

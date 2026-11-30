@@ -284,3 +284,8 @@
 .openButton, .body, .foot { flex-shrink: 0; }
 
 .category, .city { color: var(--hv-text-muted); }
+
+/* rel3 inner-pages pass */
+.specification{background:#E6DFD2}
+.card,.mark,.mark.has-logo{background:#F6F2EA}
+.mark.has-logo{background:#fff}

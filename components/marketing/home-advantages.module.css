@@ -4,7 +4,7 @@
 .section { background: #251F28; padding: 112px 24px 156px; overflow: clip; }
 .intro { max-width: 820px; margin: 0 auto 72px; text-align: center; display: grid; gap: 18px; }
 .kicker { margin: 0; font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 700; letter-spacing: .22em; color: #C9C0B2; }
-.intro h2 { margin: 0; font-family: var(--font-editorial, Georgia, "Times New Roman", serif); font-weight: 400; font-size: clamp(38px, 4.8vw, 62px); line-height: 1.02; letter-spacing: -.04em; color: #EFEAE1; }
+.intro h2 { margin: 0; font-family: var(--hv-serif); font-weight: 400; font-size: clamp(38px, 4.8vw, 62px); line-height: 1.02; letter-spacing: -.04em; color: #EFEAE1; }
 .intro p:last-child { max-width: 680px; margin: 0 auto; font-size: 17px; line-height: 1.65; color: #C9C0B2; }
 
 .stackWrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
@@ -23,7 +23,7 @@
 .status { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--c1); color: var(--c1); }
 .status[data-status="Live"] { background: var(--c1); color: #FFFFFF; }
 .status[data-status="Planned"] { border-style: dashed; }
-.left h3 { margin: 0; font-family: var(--font-display, Georgia, "Times New Roman", serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; color: #262027; }
+.left h3 { margin: 0; font-family: var(--hv-serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; color: #262027; }
 .left p { margin: 0; font-size: 16px; line-height: 1.65; color: #4C404E; max-width: 44ch; }
 .left ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .left li { font-size: 15px; color: #262027; padding-inline-start: 24px; position: relative; }

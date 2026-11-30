@@ -37,3 +37,18 @@
 .grid{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr);gap:6px}.img{height:84px}.img img{max-height:84px}.body h2{font-size:11px;min-height:28px}.body p{font-size:10px}.head{padding:0 12px 8px}.head h1{font-size:26px}}
+
+/* rel3 inner-pages pass */
+.page{background:#EFEAE1;padding-top:0}
+.head{position:relative;background:#251F28;clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax #251F28;padding:44px 24px 32px;margin-bottom:24px;max-width:1200px}
+.head h1{color:#fff;font-family:var(--hv-serif);font-weight:500}
+.head p{color:#C9C0B2;opacity:1}
+.side,.card,.sideToggle{background:#F6F2EA;border-color:#D8D0C2}
+.sideBtn:hover,.subBtn:hover{background:#EFEAE1}
+.subOn,.subOn:hover,.chips button,.tag{background:#E6DFD2}
+.chips .on,.chips .on:hover,.sideOn,.sideOn:hover{background:#251F28;border-color:#251F28;color:#EFEAE1}
+.subs{border-inline-start-color:#D8D0C2}
+
+/* rel3b */
+.head{max-width:none;clip-path:none;box-shadow:none;padding:44px max(24px,calc((100% - 1200px)/2 + 24px)) 32px}
+.head h1,.head p{max-width:1152px}

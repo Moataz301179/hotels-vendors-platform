@@ -560,3 +560,11 @@
 .railIcon { font: 700 11px var(--font-mono); color: currentColor; }
 .masthead, .banner, .sheetPanel { --hv-text-secondary: var(--hv-surface-secondary); --hv-text-muted: var(--hv-surface-muted); }
 @media (max-width: 720px) { .page { padding: 24px 16px; } }
+
+/* rel3 inner-pages pass */
+.page{background:#EFEAE1;--hv-bg-canvas:#EFEAE1}
+.title{font-family:var(--hv-serif);font-weight:500;letter-spacing:-.02em}
+
+/* rel3b */
+.masthead{background:#251F28;border-color:#251F28;color:#fff;--hv-text-primary:#fff;--hv-text-secondary:#C9C0B2;--hv-text-muted:#C9C0B2}
+.masthead .title{color:#fff}

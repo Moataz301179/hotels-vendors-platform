@@ -25,7 +25,7 @@
   margin: 0 0 16px;
   max-width: 880px;
   color: var(--ink);
-  font-family: var(--font-editorial, "Iowan Old Style", Baskerville, serif);
+  font-family: var(--hv-serif);
   font-size: clamp(38px, 5.6vw, 64px);
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -45,7 +45,7 @@
 .tagline {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-editorial, "Iowan Old Style", Baskerville, serif);
+  font-family: var(--hv-serif);
   font-size: clamp(19px, 2.4vw, 26px);
   font-style: italic;
 }
@@ -164,7 +164,7 @@
 }
 .infoPanel h2 {
   margin: 0;
-  font-family: var(--font-editorial, "Iowan Old Style", Baskerville, serif);
+  font-family: var(--hv-serif);
   font-size: clamp(24px, 2.4vw, 34px);
   font-weight: 400;
   line-height: 1.12;

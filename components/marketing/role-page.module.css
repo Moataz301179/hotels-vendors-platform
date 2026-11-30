@@ -35,3 +35,13 @@
 html[dir="rtl"] .hero h1,html[dir="rtl"] .sec h2,html[dir="rtl"] .close h2{font-family:inherit;font-weight:400;line-height:1.35;letter-spacing:0}
 html[dir="rtl"] .eyebrow,html[dir="rtl"] .kick,html[dir="rtl"] .tag{letter-spacing:0}
 html[dir="rtl"] .hero h1{max-width:18ch}
+
+/* rel3 inner-pages pass */
+.page{--g:#EFEAE1;--lilac:#F6F2EA;--hair:#D8D0C2;--mute:#5E5360}
+.hero{background:#251F28;border-bottom:0}
+.hero h1{color:#fff;font-family:var(--hv-serif);font-weight:500}
+.hero .eyebrow,.hero .lead{color:#C9C0B2}
+.hero .primary{background:#EFEAE1;color:#251F28}.hero .primary:hover{background:#fff}
+.hero .text{color:#EFEAE1;border-bottom-color:#C9C0B2}
+.sec h2,.close h2{font-family:var(--hv-serif);font-weight:500}
+html[dir="rtl"] .hero h1,html[dir="rtl"] .sec h2,html[dir="rtl"] .close h2{font-family:inherit}

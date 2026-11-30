@@ -22,7 +22,7 @@ const pillars = [
 
 const businessModel = [
   ["Procurement network", "Hotels frame requirements, suppliers respond with sealed terms, and the platform records the comparison, approval and receiving trail."],
-  ["Transactional model", "Revenue is intended to follow completed network activity rather than a flat listing fee, so the platform is aligned with the transactions it helps complete."],
+  ["Transactional model", "Revenue is intended to follow completed network activity, so the platform is aligned with the transactions it helps complete."],
   ["Compliance backbone", "Egyptian Tax Authority e-invoicing integration is built into the workflow, not added as an afterthought."],
   ["Provider-controlled finance", "External funders and carriers participate through their own portals. HOTELSVENDORS does not hold funds, extend credit or underwrite risk."],
 ];
