@@ -1,6 +1,6 @@
 {
  "version": 2,
- "count": 2445,
+ "count": 2444,
  "items": [
   {
    "rank": 1,
@@ -2761,18 +2761,6 @@
    "w": 480,
    "h": 480,
    "source": "https://nebularoasters.com/collections/nebula-coffee-roasters"
-  },
-  {
-   "rank": 231,
-   "catalogId": "hv-c3k-2092",
-   "group": "Food and beverage",
-   "subcategory": "Tea & coffee",
-   "name": "Nebula Coffee Roasters",
-   "supplier": "Nebula Coffee Roasters",
-   "image": "/catalog-approved-3k/p0231.webp",
-   "w": 480,
-   "h": 318,
-   "source": "https://nebularoasters.com/collections/all"
   },
   {
    "rank": 232,

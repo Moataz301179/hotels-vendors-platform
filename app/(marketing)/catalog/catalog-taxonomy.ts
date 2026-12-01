@@ -3,7 +3,6 @@ export type CatalogItem = {
   tier: number;
   group: string;
   name: string;
-  supplier: string;
   image: string;
   w: number;
   h: number;

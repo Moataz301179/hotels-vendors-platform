@@ -37,7 +37,6 @@ export default async function CatalogPage({
     group: row.group,
     subcategory: row.subcategory,
     name: row.name,
-    supplier: row.supplier,
     image: row.image,
     w: row.w,
     h: row.h,
@@ -45,7 +44,7 @@ export default async function CatalogPage({
   }));
   const groups = Array.from(new Set(items.map((item) => item.group)));
   const initialGroup = rawGroup && groups.includes(rawGroup) ? rawGroup : null;
-  const supplierCount = new Set(items.map((item) => item.supplier)).size;
+  const supplierCount = new Set(rows.map((row) => row.supplier)).size;
 
   return (
     <main className={`hv-public-page ${styles.page}`}>
