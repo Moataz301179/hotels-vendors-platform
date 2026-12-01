@@ -255,7 +255,7 @@ function InvoiceVisual(ar: boolean) {
       </div>
       <div className={`${styles.card} ${styles.invoice}`}>
         <div className={styles.invoiceHead}>
-          <b>Sample original invoice · Illustrative data</b>
+          <b>Sample original invoice</b>
           <span className={styles.etaPill}>ETA FIELDS</span>
         </div>
         <p className={styles.invoiceMeta} dir="ltr">INV-2481 · PO-2481 · GRN-0412</p>
@@ -269,7 +269,7 @@ function InvoiceVisual(ar: boolean) {
         <div className={`${styles.metaRow} ${styles.metaTotal}`}><span>{ar ? "الإجمالي شامل الضريبة" : "Total incl. VAT"}</span><span>EGP 84,320</span></div>
         <p className={styles.invoiceNote}>{ar ? "راجع الفرق قبل التسوية" : "Variance review: EGP 598 net (2 × EGP 299) held until receiving is checked; the three records stay linked."}</p>
       </div>
-      <div className={styles.exportRow}><span>{ar ? "مراجعة الفرق قبل التسوية" : "Release after variance review"}</span><DevBadge ar={ar} /></div>
+      <div className={styles.exportRow}><span>{ar ? "مراجعة الفرق قبل التسوية" : "Release after variance review"}</span></div>
     </div>
   );
 }
@@ -397,7 +397,7 @@ function SlideLayer({ slide, index, total, progress, ar, still }: { slide: Slide
       <div className={styles.inner}>
         <div className={styles.slideHead}>
           <h3>{ar ? slide.titleAr : slide.titleEn}</h3>
-          {slide.dev ? <DevBadge ar={ar} /> : null}
+          {slide.dev && !slide.sample ? <DevBadge ar={ar} /> : null}
         </div>
         {slide.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
         <div className={styles.visual}>{slide.visual(ar)}</div>

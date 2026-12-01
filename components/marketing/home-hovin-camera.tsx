@@ -70,7 +70,6 @@ export function HovinCameraDemo({ play, dark = false }: { play: boolean; dark?: 
               <span>PO-0421 · {t("line 1 · 120 received", "البند 1 · استلام 120")}</span>
             </div>
           )}
-          <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
         </div>
       </div>
       <div className={s.nav}><span>{t("Receipt", "الإيصال")}</span><span>{t("Camera", "الكاميرا")}</span><span>{t("Evidence", "الإثبات")}</span></div>

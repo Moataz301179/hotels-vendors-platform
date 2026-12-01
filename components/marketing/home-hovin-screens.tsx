@@ -94,7 +94,6 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
               <button type="button" tabIndex={-1} data-press={step === 6 ? "1" : "0"}>{t("Open receipt", "فتح الإيصال")}</button>
             </>
           )}
-          <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
         </div>
       </div>
       <Nav labels={[t("Inbound", "الوارد"), t("Scan", "مسح"), t("Handoff", "تسليم")]} on={0} />
@@ -141,7 +140,6 @@ export function HovinCatalogueDemo({ play, dark = false }: { play: boolean; dark
           ) : (
             <button type="button" tabIndex={-1} data-press={step === 7 ? "1" : "0"}>{t("Start a request", "ابدأ طلبًا")}</button>
           )}
-          <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
         </div>
       </div>
       <Nav labels={[t("Catalogue", "الكتالوج"), t("Search", "بحث"), t("Request", "طلب")]} on={0} />
@@ -174,7 +172,6 @@ export function HovinSettingsDemo({ play, dark = false, onTheme }: { play: boole
           </div>
           <p>{t("Saved to your account. System default is the starting point.", "يُحفظ في حسابك. مظهر النظام هو نقطة البداية.")}</p>
         </div>
-        <div className={s.cta}><em>{t("Illustrative sample data", "بيانات توضيحية")}</em></div>
       </div>
       <Nav labels={[t("Catalogue", "الكتالوج"), t("Search", "بحث"), t("Settings", "الإعدادات")]} on={2} />
     </PhoneShell>
