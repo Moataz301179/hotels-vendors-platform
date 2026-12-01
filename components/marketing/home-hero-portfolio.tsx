@@ -86,8 +86,8 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
           ) : (
             <>
               Connect purchase requests, loading-dock receipts, and invoice checks in one workflow across{" "}
-              <a href="https://www.hotelsvendors.com/">HotelsVendors</a> (https://www.hotelsvendors.com/) and{" "}
-              <a href="https://www.hotelsvendors.com/hovin">HOVIN</a> (https://www.hotelsvendors.com/hovin).
+              <a href="https://www.hotelsvendors.com/">HotelsVendors</a> and{" "}
+              <a href="https://www.hotelsvendors.com/hovin">HOVIN</a>.
             </>
           )}
         </p>
