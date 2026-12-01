@@ -16,7 +16,7 @@ describe("homepage photographic introduction", () => {
   // The Atelier homepage is rendered by HomepageEditorial, and its process trail must stay labelled as illustrative.
   it("renders the editorial homepage and keeps the process trail labelled as not live proof", () => {
     expect(page).toContain("HomepageEditorial");
-    expect(hovin).toContain("Illustrative screens. Not yet live.");
+    expect(hovin).toContain("Screens use illustrative sample data and reflect features in development or scope review.");
   });
 
   it("shows the connected evidence path and labels the scenario as illustrative", () => {
