@@ -32,7 +32,7 @@ function TermsDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "اختيار المورد عند الطلب" : "Choose a supplier at order time"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "اختيار المورد عند الطلب" : "Choose a supplier at order time"}</b></div>
         {rows.map(([name, days, on], k) => (
           <div key={name} className={styles.uiRow} data-on={on ? "1" : "0"} style={d(1 + k)}>
             <span>{name}</span><em>{days}</em>
@@ -50,7 +50,7 @@ function SavingsDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "بند طلب واحد" : "One order line"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "بند طلب واحد" : "One order line"}</b></div>
         <div className={styles.uiTitle}>{ar ? "شراشف سرير، كينغ · 120 قطعة" : "Bed linen, king · 120 pcs"}</div>
         <div className={styles.bars}>
           <div style={d(1)}><span>{ar ? "سعر العقد" : "Contract rate"}</span><div className={styles.track}><b style={{ width: "74%" }} /></div><em>100</em></div>
@@ -69,7 +69,7 @@ function TrackingDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "مسار الصنف" : "Item route"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "مسار الصنف" : "Item route"}</b></div>
         <div className={styles.uiTitle}>{ar ? "أغطية وسائد · أمر PO-1042" : "Pillow covers · PO-1042"}</div>
         <ol className={styles.route}>
           {stops.map((s, k) => <li key={s} data-on={k < 2 ? "1" : "0"} style={d(1 + k)}><i /><span>{s}</span></li>)}
@@ -104,7 +104,7 @@ function AccountingDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "تصدير للمحاسبة" : "Export for accounting"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "تصدير للمحاسبة" : "Export for accounting"}</b></div>
         <div className={styles.uiRow} style={d(1)}><span>{ar ? "الطلبات المعتمدة هذا الشهر" : "Approved orders this month"}</span><em>CSV</em></div>
         <div className={styles.uiRow} style={d(2)}><span>{ar ? "رمز التكلفة والمركز" : "Cost code and department"}</span><em>{ar ? "مضمن" : "Included"}</em></div>
       </div>
@@ -119,7 +119,7 @@ function AlertDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} data-alert="1" style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "تنبيه: تأخر التسليم" : "Alert: delivery late"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "تنبيه: تأخر التسليم" : "Alert: delivery late"}</b></div>
         <div className={styles.uiTitle}>{ar ? "PO-1042 · أغطية وسائد" : "PO-1042 · Pillow covers"}</div>
         <div className={styles.uiRow} style={d(1)}><span>{ar ? "كان متوقعًا" : "Was expected"}</span><em>{ar ? "الخميس" : "Thursday"}</em></div>
         <div className={styles.uiRow} style={d(2)}><span>{ar ? "الآن" : "Now"}</span><em>{ar ? "السبت" : "Saturday"}</em></div>
@@ -136,7 +136,7 @@ function RecordDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>PO-1042</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>PO-1042</b></div>
         {steps.map((s, k) => (
           <div key={s} className={styles.uiRow} data-on="1" style={d(1 + k)}><span>{s}</span><em>✓</em></div>
         ))}
@@ -152,7 +152,7 @@ function MultiPropertyDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "طلب المجموعة" : "Group order"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "طلب المجموعة" : "Group order"}</b></div>
         {properties.map(([property, quantity], index) => (
           <div key={property} className={styles.uiRow} data-on="1" style={d(index + 1)}><span>{property}</span><em>{quantity}</em></div>
         ))}
@@ -171,7 +171,7 @@ function SolverBudgetDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "مراجعة Solver" : "Solver review"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "مراجعة Solver" : "Solver review"}</b></div>
         {rows.map(([label, value, on], index) => (
           <div key={label} className={styles.uiRow} data-on={on ? "1" : "0"} style={d(index + 1)}><span>{label}</span><em>{value}</em></div>
         ))}
@@ -190,7 +190,7 @@ function InventoryDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "العد مقابل المستوى" : "Count against par"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "العد مقابل المستوى" : "Count against par"}</b></div>
         {rows.map(([label, value, on], index) => (
           <div key={label} className={styles.uiRow} data-on={on ? "1" : "0"} style={d(index + 1)}><span>{label}</span><em>{value}</em></div>
         ))}
@@ -206,7 +206,7 @@ function SupplierDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "طلب وارد" : "Incoming request"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "طلب وارد" : "Incoming request"}</b></div>
         <div className={styles.uiRow} style={d(1)}><span>{ar ? "شراشف سرير، كينغ" : "Bed linen, king"}</span><em>120</em></div>
         <div className={styles.uiRow} style={d(2)}><span>{ar ? "منطقة التسليم" : "Delivery area"}</span><em>{ar ? "الغردقة" : "Hurghada"}</em></div>
       </div>
@@ -224,7 +224,7 @@ function FunderDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "سجل واحد للممول" : "One record for the funder"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "سجل واحد للممول" : "One record for the funder"}</b></div>
         <ol className={styles.route}>
           {steps.map(([s, on], k) => <li key={s} data-on={on ? "1" : "0"} style={d(1 + k)}><i /><span>{s}</span></li>)}
         </ol>
@@ -243,7 +243,7 @@ function CarrierDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "رحلة" : "Trip"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "رحلة" : "Trip"}</b></div>
         {rows.map(([n, s], k) => (
           <div key={n} className={styles.uiRow} data-on={s === "Live" || s === "فعال" ? "1" : "0"} style={d(1 + k)}><span>{n}</span><em>{s}</em></div>
         ))}
@@ -264,7 +264,7 @@ function CameraDemo({ ar }: { ar: boolean }) {
         {boxes.map(([n, k]) => <span key={k} className={styles.camBox} data-k={k}><em>{n}</em></span>)}
       </div>
       <div className={styles.ui} style={d(2)}>
-        <div className={styles.uiHead}><b>{ar ? "عدّ بالكاميرا" : "Camera count"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "عدّ بالكاميرا" : "Camera count"}</b></div>
         <div className={styles.uiRow} data-on="0" style={d(3)}><span>{ar ? "التعرف على الأصناف" : "Object recognition"}</span><em>{ar ? "مخطط" : "Planned"}</em></div>
       </div>
     </div>
@@ -278,7 +278,7 @@ function RegistryDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "سجل الموردين" : "Supplier registry"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "سجل الموردين" : "Supplier registry"}</b></div>
         <div className={styles.search} style={d(1)}>{ar ? "ابحث عن مورد" : "Search suppliers"}</div>
         <div className={styles.chips}>
           {cats.map((c, k) => <span key={c} data-on={k === 2 ? "1" : "0"} style={d(2 + k)}>{c}</span>)}
@@ -300,7 +300,7 @@ function QuoteDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>{ar ? "طلب عروض أسعار" : "Quote request"}</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>{ar ? "طلب عروض أسعار" : "Quote request"}</b></div>
         <div className={styles.uiTitle}>{ar ? "شراشف سرير، كينغ · 120 قطعة" : "Bed linen, king · 120 pcs"}</div>
         <div className={styles.bars}>
           {rows.map(([n, v, low], k) => (
@@ -322,7 +322,7 @@ function ApprovalDemo({ ar }: { ar: boolean }) {
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
-        <div className={styles.uiHead}><b>PO-1042</b><i>{ar ? "توضيحي" : "Illustrative"}</i></div>
+        <div className={styles.uiHead}><b>PO-1042</b></div>
         <ol className={styles.route}>
           {steps.map(([a, c, on], k) => <li key={a} data-on={on ? "1" : "0"} style={d(1 + k)}><i /><span><b>{a}</b><small className={styles.sub}>{c}</small></span></li>)}
         </ol>
