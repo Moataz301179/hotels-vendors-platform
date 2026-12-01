@@ -6,17 +6,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
-import { HERO_STATUS as S, type HeroStatus as Status } from "./home-hero-status";
+
 import { HovinReceivingDemo } from "./home-hovin-screens";
 
 export type ListedSupplierPhoto = { name: string; image: string };
-
-function Chip({ status, ar }: { status: Status; ar: boolean }) {
-  const label = ar
-    ? { Live: "فعال", Partial: "جزئي", Planned: "مخطط" }[status]
-    : { Live: "Illustrative", Partial: "Scope review", Planned: "Sample" }[status];
-  return <em className={styles.chip} data-status={status}>{label}</em>;
-}
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -118,9 +111,9 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
                   </div>
 
                   <div className={styles.kpis}>
-                    <div><span>{T("Awaiting approval", "بانتظار الموافقة")} <Chip status={S.approval} ar={ar} /></span><b>EGP 75,800</b><i className={styles.kpiBar} /></div>
-                    <div><span>{T("Cost", "التكلفة")} <Chip status={S.cost} ar={ar} /></span><b>EGP 412k <small>{T("this month", "هذا الشهر")}</small></b></div>
-                    <div><span>{T("Wastage", "الهدر")} <Chip status={S.wastage} ar={ar} /></span><b>2.1% <small>{T("from counts", "من الجرد")}</small></b></div>
+                    <div><span>{T("Awaiting approval", "بانتظار الموافقة")}</span><b>EGP 75,800</b><i className={styles.kpiBar} /></div>
+                    <div><span>{T("Cost", "التكلفة")}</span><b>EGP 412k <small>{T("this month", "هذا الشهر")}</small></b></div>
+                    <div><span>{T("Wastage", "الهدر")}</span><b>2.1% <small>{T("from counts", "من الجرد")}</small></b></div>
                   </div>
 
                   <div className={styles.chartCard} aria-hidden="true">
@@ -135,7 +128,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
 
                   <div className={styles.panels}>
                     <div className={styles.panel}>
-                      <h3>{T("Invoice scan", "مسح الفاتورة")} <Chip status={S.invoiceLink} ar={ar} /></h3>
+                      <h3>{T("Invoice scan", "مسح الفاتورة")}</h3>
                       <ul className={styles.rows}>
                         <li><span>INV-8830 · PO-2411</span><b data-tone="warn">{T("ETA ID pending", "المعرّف الضريبي معلق")}</b></li>
                         <li><span>INV-8821 · PO-2398</span><b data-ok="1" data-tone="ok">{T("Matched · ETA ID accepted", "مطابقة · المعرّف مقبول")}</b></li>
@@ -143,13 +136,12 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
                       </ul>
                       <div className={styles.scanZone}>
                         <span>{T("Scan a paper invoice", "مسح فاتورة ورقية")}</span>
-                        <Chip status={S.invoiceScan} ar={ar} />
                       </div>
                     </div>
 
                     <div className={styles.panelStack}>
                       <div className={styles.panel}>
-                        <h3>{T("Cost & wastage", "التكلفة والهدر")} <Chip status={S.costWastage} ar={ar} /></h3>
+                        <h3>{T("Cost & wastage", "التكلفة والهدر")}</h3>
                         <ul className={styles.watch}>
                           <li data-tone="warn">{T("Cleaning chemicals spend up 12%", "إنفاق مواد التنظيف ارتفع 12%")}</li>
                           <li data-tone="mid">{T("Count variance: olive oil, 3 L short", "فرق جرد: زيت الزيتون ناقص 3 لتر")}</li>
@@ -157,7 +149,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
                         </ul>
                       </div>
                       <div className={styles.panel}>
-                        <h3>{T("Predictive cost", "التكلفة التنبؤية")} <Chip status={S.predictive} ar={ar} /></h3>
+                        <h3>{T("Predictive cost", "التكلفة التنبؤية")}</h3>
                         <ul className={styles.rows}>
                           <li><span>{T("Bath towels 70x140", "مناشف حمام 70x140")}</span><b>200 {T("pcs", "قطعة")}</b></li>
                           <li><span>{T("Rice 25kg", "أرز 25 كجم")}</span><b>30 {T("bags", "كيس")}</b></li>
@@ -172,7 +164,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
             </div>
             <div className={styles.phoneSlot} ref={phone}>
               <HovinReceivingDemo play={phoneOn} set="final" />
-              <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /> <span>{T("Demo data", "بيانات تجريبية")}</span></p>
+              <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")}</p>
             </div>
             <p className={styles.legend}>
               {T("Sample workflow metrics and screens shown for illustration.", "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.")}
