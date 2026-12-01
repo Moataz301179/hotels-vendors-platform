@@ -1,3 +1,4 @@
+import os
 """Known-answer tests: the MILP optimum must equal an exhaustive brute-force optimum on
 tiny instances, where brute force uses ONLY the independent certifier as oracle."""
 import copy
@@ -43,7 +44,7 @@ def tiny(seed, T, facility):
     return keep
 
 
-def brute(recs, prof):
+def brute(recs, prof, cap=7):
     adm, q = run_gates(recs, prof)
     assert not q
     pol = prof["policy"]
@@ -64,7 +65,7 @@ def brute(recs, prof):
                     c = certify(adm, pol, [ln], [{"supplier_ref": o["supplier_ref"], "zone": zone, "period": t}], 0, None)
                     if c["families"]["eligibility"]["violations"] == 0:
                         lines.append(ln)
-    if len(lines) > 7:
+    if len(lines) > cap:
         return "TOO_BIG", len(lines)
     best = None
     for combo in itertools.product(range(0, 7), repeat=len(lines)):
@@ -80,11 +81,10 @@ def brute(recs, prof):
 CASES = [(s, 1, True) for s in (11, 12, 13, 14, 15)] + [(s, 2, False) for s in (21, 22, 23, 24)]
 
 
-@pytest.mark.parametrize("seed,T,facility", CASES)
-def test_milp_matches_bruteforce(seed, T, facility, prof):
+def _check(seed, T, facility, prof, cap):
     p = copy.deepcopy(prof)
     recs = tiny(seed, T, facility)
-    best, nlines = brute(recs, p)
+    best, nlines = brute(recs, p, cap)
     if best == "TOO_BIG":
         pytest.skip(f"{nlines} eligible lines: brute force too large")
     out = run_decision(recs, p, mode="exact")
@@ -94,3 +94,15 @@ def test_milp_matches_bruteforce(seed, T, facility, prof):
     else:
         assert a["status"] == "OPTIMAL", a.get("diagnostics")
         assert a["objective_p"] == best
+
+
+@pytest.mark.parametrize("seed,T,facility", CASES)
+def test_milp_matches_bruteforce(seed, T, facility, prof):
+    _check(seed, T, facility, prof, 7)
+
+
+# Opt-in slow cases: brute force over 8 eligible lines (about 13 min). Deselected unless HV_RUN_SLOW=1.
+@pytest.mark.slow
+@pytest.mark.parametrize("seed,T,facility", [(22, 2, False), (23, 2, False)])
+def test_milp_matches_bruteforce_slow(seed, T, facility, prof):
+    _check(seed, T, facility, prof, int(os.environ.get("HV_BRUTE_CAP", "8")))
