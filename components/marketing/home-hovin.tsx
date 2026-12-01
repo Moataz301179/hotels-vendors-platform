@@ -17,8 +17,8 @@ const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
     ar: ["تابع التسليمات الواردة", "اعرف التسليمات المستحقة، وما بها من استثناءات، وما يتولاه فريق الاستلام بعدها."],
   },
   {
-    en: ["Product lookup and requests", "Find a catalogue item and start a purchase request without leaving the app."],
-    ar: ["ابحث عن المنتجات واطلبها", "ابحث عن بند في الكتالوج وابدأ طلب شراء دون مغادرة التطبيق."],
+    en: ["Add your supplier", "Add your supplier, then search their catalogue and start a request from the app."],
+    ar: ["أضف موردك", "أضف موردك، ثم ابحث في كتالوجه وابدأ الطلب من التطبيق."],
   },
 ];
 
