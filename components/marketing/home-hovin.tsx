@@ -20,10 +20,6 @@ const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
     en: ["Product reference & requests", "Look up reference items and start a purchase request from mobile."],
     ar: ["تصفح مراجع المنتجات", "ابحث في كتالوج الضيافة وابدأ طلبك من التطبيق نفسه."],
   },
-  {
-    en: ["Theme settings", "Switch between light and dark interface modes in settings."],
-    ar: ["فاتح أو داكن، باختيارك", "بدّل مظهر التطبيق من إعدادات حسابك."],
-  },
 ];
 
 export function HomeHovinSection() {
