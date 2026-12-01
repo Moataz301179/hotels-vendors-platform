@@ -64,7 +64,8 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
   const i = isArabic ? 1 : 0;
   const t = (en: string, ar: string) => (isArabic ? ar : en);
   // 0 empty, 1-4 rows in, 5 counts, 6 open row, 7 recorded view
-  const step = useLoop(play, [1200, 700, 700, 700, 700, 1800, 1800, 2000], 5);
+  // never show the counters over an empty list: frame 0 already has the first row in
+  const step = Math.max(1, useLoop(play, [1200, 700, 700, 700, 700, 1800, 1800, 2000], 5));
   const ready = 3;
   const exc = 1;
   return (
