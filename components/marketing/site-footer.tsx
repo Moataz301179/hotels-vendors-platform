@@ -39,7 +39,7 @@ export function SiteFooter() {
       <FooterColumn title={t("footer.partners")} links={[["/solutions/suppliers",t("footer.vendors")],["/solutions/carriers",t("footer.logistics")],["/solutions/funders",t("footer.finance")],["/contact",t("footer.partnerEnquiries")]]} />
       <FooterColumn title={t("footer.company")} links={[["/about",t("nav.about")],["/investors",t("nav.investors")],["/support",t("nav.support")],["/contact",t("nav.contact")]]} />
       <FooterColumn title={t("footer.legal")} links={[["/privacy",t("footer.privacy")],["/terms",t("footer.terms")]]} />
-    </div><div className={styles.bottom}>&copy; {new Date().getFullYear()} {t("footer.rights")}</div>
+    </div><div className={styles.bottom}>&copy; {new Date().getFullYear()} {t("footer.rights")} <span>Sample data, workflow previews, and illustrative figures on hotelsvendors.com are provided for product demonstration and are subject to ongoing development.</span></div>
   </div></footer>;
 }
 

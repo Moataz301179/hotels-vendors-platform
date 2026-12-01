@@ -12,7 +12,9 @@ import { HovinReceivingDemo } from "./home-hovin-screens";
 export type ListedSupplierPhoto = { name: string; image: string };
 
 function Chip({ status, ar }: { status: Status; ar: boolean }) {
-  const label = ar ? { Live: "فعال", Partial: "جزئي", Planned: "مخطط" }[status] : status;
+  const label = ar
+    ? { Live: "فعال", Partial: "جزئي", Planned: "مخطط" }[status]
+    : { Live: "Illustrative", Partial: "Scope review", Planned: "Sample" }[status];
   return <em className={styles.chip} data-status={status}>{label}</em>;
 }
 
@@ -76,15 +78,23 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
       <SlideUp className={styles.head}>
         <h1 id="home-hero-title">
-          {T("The full procurement system built for Egyptian hotels.", "نظام المشتريات الكامل المبني للفنادق المصرية.")}
+          {T("Hospitality procurement, receiving, and invoice matching—built for Egyptian properties", "نظام المشتريات الكامل المبني للفنادق المصرية.")}
         </h1>
         <p className={styles.leadLine}>
-          {T("Approve your orders in one tap from your mobile app.", "اعتمد طلباتك بلمسة واحدة من تطبيق الموبايل.")}
+          {ar ? (
+            "اعتمد طلباتك بلمسة واحدة من تطبيق الموبايل."
+          ) : (
+            <>
+              Connect purchase requests, loading-dock receipts, and invoice checks in one workflow across{" "}
+              <a href="https://www.hotelsvendors.com/">HotelsVendors</a> (https://www.hotelsvendors.com/) and{" "}
+              <a href="https://www.hotelsvendors.com/hovin">HOVIN</a> (https://www.hotelsvendors.com/hovin).
+            </>
+          )}
         </p>
-        <p className={styles.tagline}>{T("Integrated with your ERP.", "متكامل مع نظام الـ ERP لديك.")}</p>
+        <p className={styles.tagline}>{T("Procurement & Reconciliation · Illustrative Sample Data", "متكامل مع نظام الـ ERP لديك.")}</p>
         <div className={styles.ctas}>
-          <Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>
-          <Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>
+          <Link href="https://www.hotelsvendors.com/solutions/hotels" className={styles.ctaPrimary}>{T("Explore hotel workflows", "الفنادق")}</Link>
+          <Link href="https://www.hotelsvendors.com/solutions/suppliers" className={styles.ctaSecondary}>{T("Explore supplier workflows", "الموردون")}</Link>
         </div>
       </SlideUp>
 
@@ -165,7 +175,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
               <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /> <span>{T("Demo data", "بيانات تجريبية")}</span></p>
             </div>
             <p className={styles.legend}>
-              {T("Demo data. Live: in use today. Partial: works with limits. Planned: not built yet.", "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.")}
+              {T("Sample workflow metrics and screens shown for illustration.", "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.")}
             </p>
           </div>
           <div className={styles.cover} ref={cover}>
@@ -187,7 +197,7 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
 
   return (
     <div className={styles.strip} aria-label={T("Listed suppliers", "موردون مدرجون")}>
-      <p className={styles.stripLabel}>{T("Listed suppliers on the HotelsVendors registry. Photos are the suppliers' own product shots.", "موردون مدرجون في سجل HotelsVendors. الصور من منتجات الموردين.")}</p>
+      <p className={styles.stripLabel}>{T("Listed suppliers on the HotelsVendors registry. Photos are the suppliers' own product shots. Directory presence does not indicate a partnership or endorsement.", "موردون مدرجون في سجل HotelsVendors. الصور من منتجات الموردين.")}</p>
       <div className={styles.viewport}>
         <div className={styles.track}>
           {[...listedSuppliers, ...listedSuppliers].map((sup, i) => (
@@ -210,15 +220,15 @@ export function HomeAudience() {
         <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
           <SlideUp as="article" className={styles.infoPanel}>
             <p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>
-            <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
-            <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
-            <Link href="/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>
+            <h2>{T("Hotels & Resorts", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
+            <span>{T("Standardize item requests, track dock deliveries, and compare purchase orders, receipts, and invoices by property and cost center.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
+            <Link href="https://www.hotelsvendors.com/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>
           </SlideUp>
           <SlideUp as="article" className={styles.infoPanel}>
             <p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>
-            <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
-            <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
-            <Link href="/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>
+            <h2>{T("Hospitality Suppliers", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
+            <span>{T("Present structured product catalogs, receive clearer order and delivery records, and maintain accurate invoice references.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
+            <Link href="https://www.hotelsvendors.com/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>
           </SlideUp>
         </div>
 

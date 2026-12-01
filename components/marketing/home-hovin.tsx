@@ -9,19 +9,19 @@ import styles from "./home-hovin.module.css";
 
 const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
   {
-    en: ["Check deliveries at the dock", "Match each delivery line to its order from a phone and attach photo evidence."],
+    en: ["Dock receiving", "Match incoming delivery lines against the purchase order and attach photo evidence for exceptions."],
     ar: ["راجع التسليمات عند الرصيف", "طابق كل بند تسليم مع طلبه من الهاتف وأرفق صور الإثبات."],
   },
   {
-    en: ["See what is ready to receive", "One view of inbound deliveries, exceptions and the next handoff."],
+    en: ["Inbound queue", "Track scheduled deliveries, flagged variances, and the next operational handoff."],
     ar: ["شاهد ما هو جاهز للاستلام", "عرض واحد للتسليمات الواردة والاستثناءات والتسليم التالي."],
   },
   {
-    en: ["Browse product references", "Search the hospitality catalogue and start a request from the same app."],
+    en: ["Product reference & requests", "Look up reference items and start a purchase request from mobile."],
     ar: ["تصفح مراجع المنتجات", "ابحث في كتالوج الضيافة وابدأ طلبك من التطبيق نفسه."],
   },
   {
-    en: ["Light or dark, your choice", "Switch the app theme in your account settings."],
+    en: ["Theme settings", "Switch between light and dark interface modes in settings."],
     ar: ["فاتح أو داكن، باختيارك", "بدّل مظهر التطبيق من إعدادات حسابك."],
   },
 ];
@@ -62,12 +62,13 @@ export function HomeHovinSection() {
 
   return (
     <>
-    <div className={styles.band}><div className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Receiving and ordering, from your phone"}</h2></div></div>
+    <div className={styles.band}><div className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Receiving and ordering on mobile with HOVIN"}</h2></div></div>
     <section className={styles.wrap} ref={ref} aria-labelledby="home-hovin-title">
       <div className={styles.sticky}>
         <div className={styles.shell}>
           <div className={styles.copy}>
             <Image className={styles.logo} src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={900} height={276} priority />
+            <p className={styles.note}>Preview how dock teams and buyers interact with purchase records on mobile. Screens use illustrative sample data and reflect features in development or scope review.</p>
             <ul className={styles.list}>
               {ITEMS.map((it, i) => (
                 <li key={i}>
@@ -81,7 +82,7 @@ export function HomeHovinSection() {
             <p className={styles.note}>
               {isArabic ? "للتوضيح فقط. التطبيق غير متاح بعد كخدمة مباشرة." : "Illustrative screens. Not yet live."}
             </p>
-            <a className={styles.link} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more"}</a>
+            <a className={styles.link} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more about HOVIN"}</a>
           </div>
           <div className={styles.stage} aria-hidden="true">
             <div className={styles.scale}>

@@ -385,12 +385,12 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
         <div className={styles.catsShell}>
           <SlideUp className={styles.catsHead}>
             <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
-            <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse the catalogue"}</Link>
+            <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse full catalog"}</Link>
           </SlideUp>
         </div>
       </div>
       <div className={styles.catsShell}>
-        <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse any product, we bring you the prices from different suppliers."}</p>
+        <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse hospitality supply categories spanning food and beverage, housekeeping and linens, maintenance and engineering, safety, property equipment, and staff uniforms."}</p>
         <div className={styles.catsGrid}>
           {areas.map((a) => (
             <SlideUpLink key={a.code} href={`/marketplace?category=${encodeURIComponent(a.group)}`} className={styles.cat}>

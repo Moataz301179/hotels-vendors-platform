@@ -28,7 +28,7 @@ const STEPS: readonly Step[] = [
     labelAr: "طلب",
     headingEn: "Request",
     headingAr: "طلب",
-    bodyEn: "Describe the hotel's requirement and quantities.",
+    bodyEn: "Submit property and department item needs against active specifications and stock context.",
     bodyAr: "وصف متطلب الفندق والكميات.",
     altEn: "One shared purchase record with its order thread",
     altAr: "سجل شراء واحد مشترك مع محادثة الطلب",
@@ -40,7 +40,7 @@ const STEPS: readonly Step[] = [
     labelAr: "موافقة",
     headingEn: "Approve",
     headingAr: "موافقة",
-    bodyEn: "The accountable authorized reviewer reviews the proposed purchase.",
+    bodyEn: "Route requests through defined approval steps before issuing an order.",
     bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
     altEn: "Approval screen for order PO-2481",
     altAr: "شاشة اعتماد الطلب PO-2481",
@@ -52,7 +52,7 @@ const STEPS: readonly Step[] = [
     labelAr: "طلبية",
     headingEn: "Order",
     headingAr: "طلبية",
-    bodyEn: "Record the authorized purchase against the same purchase record.",
+    bodyEn: "Generate purchase orders (PO) with clear quantities, units, and agreed pricing.",
     bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
     altEn: "Orders across all properties",
     altAr: "الطلبات عبر كل العقارات",
@@ -64,7 +64,7 @@ const STEPS: readonly Step[] = [
     labelAr: "استلام",
     headingEn: "Receive",
     headingAr: "استلام",
-    bodyEn: "Record quantities received and any differences against that record.",
+    bodyEn: "Log actual delivered quantities and dock exceptions (GRN) on arrival.",
     bodyAr: "تسجيل الكميات المستلمة وأي فروق مقابل السجل نفسه.",
     altEn: "Goods received note GRN-0412",
     altAr: "إذن استلام البضائع GRN-0412",
@@ -76,7 +76,7 @@ const STEPS: readonly Step[] = [
     labelAr: "تسوية",
     headingEn: "Reconcile",
     headingAr: "تسوية",
-    bodyEn: "Compare purchase, receiving and invoice records and identify differences.",
+    bodyEn: "Compare PO, GRN, and invoice details—including ETA e-invoice and VAT fields—and flag variances for review.",
     bodyAr: "مقارنة سجلات الشراء والاستلام والفاتورة وتحديد الفروق.",
     altEn: "Audit trail for order PO-2481",
     altAr: "سجل التدقيق للطلب PO-2481",
@@ -90,12 +90,14 @@ function RequestMock({ T }: { T: TFn }) {
   return (
     <div className={styles.mock}>
       <div className={styles.mockCard}>
+        <p className={styles.mockKicker}>HURGHADA RESORT · HOUSEKEEPING</p>
         <div className={styles.mockRequest}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/catalog-approved/p003.webp" alt="" width={44} height={44} loading="lazy" />
-          <span>{T("100 hotel bath towels", "100 منشفة حمام فندقية")}</span>
+          <span>{T("200 hotel bath towels · 70×140", "100 منشفة حمام فندقية")}</span>
           <em>{T("3 offers", "3 عروض")}</em>
         </div>
+        <p className={styles.mockNote}>Active specification · stock context 6 on hand · PO-2481 draft</p>
       </div>
     </div>
   );
@@ -117,6 +119,7 @@ function ApproveMock({ T }: { T: TFn }) {
           <span className={styles.mockApprove}>{T("Approve", "اعتماد")}</span>
           <span className={styles.mockReject}>{T("Send back", "إرجاع")}</span>
         </div>
+        <p className={styles.mockNote}>No order is issued until the approval step is recorded.</p>
       </div>
     </div>
   );
@@ -142,6 +145,7 @@ function OrderMock({ T }: { T: TFn }) {
             </div>
           ))}
         </div>
+        <p className={styles.mockNote}>PO-2481 · 200 towels and 135 bed linen sets at agreed unit prices.</p>
       </div>
     </div>
   );
@@ -150,8 +154,8 @@ function OrderMock({ T }: { T: TFn }) {
 /* Step 4: goods received note */
 function ReceiveMock({ T }: { T: TFn }) {
   const rows = [
-    { item: T("Bath towels", "مناشف حمام"), qty: "240/240", tone: "ok" },
-    { item: T("Pillow covers", "أغطية وسائد"), qty: "118/120", tone: "warn" },
+    { item: T("Bath towels", "مناشف حمام"), qty: "200/200", tone: "ok" },
+    { item: T("Bed linen sets", "أغطية وسائد"), qty: "133/135", tone: "warn" },
     { item: T("Shampoo 30 ml", "شامبو 30 مل"), qty: "96/96", tone: "ok" },
   ];
   return (
@@ -167,7 +171,7 @@ function ReceiveMock({ T }: { T: TFn }) {
             </div>
           ))}
         </div>
-        <p className={styles.mockNote}>{T("2 pcs short · flagged to buyer", "نقص قطعتين · أُبلغ المشتري")}</p>
+        <p className={styles.mockNote}>{T("Short 2 on bed linen · flagged to buyer before invoice release", "نقص قطعتين · أُبلغ المشتري")}</p>
       </div>
     </div>
   );
@@ -176,9 +180,9 @@ function ReceiveMock({ T }: { T: TFn }) {
 /* Step 5: reconciliation / audit trail */
 function ReconcileMock({ T }: { T: TFn }) {
   const rows = [
-    { a: "PO-2481", b: "GRN-0412", s: T("Matched", "مطابق"), tone: "ok" },
-    { a: "INV-8830", b: "PO-2481", s: T("Matched", "مطابق"), tone: "ok" },
-    { a: T("Pillow covers", "أغطية وسائد"), b: T("2 pcs", "قطعتين"), s: T("Variance EGP 240", "فرق 240 ج.م"), tone: "warn" },
+    { a: "PO-2481", b: "GRN-0412", s: T("Quantities checked", "مطابق"), tone: "ok" },
+    { a: "INV-2481", b: "PO-2481", s: T("VAT 14% · sample ETA fields", "مطابق"), tone: "ok" },
+    { a: T("Bed linen · short 2", "أغطية وسائد"), b: T("EGP 598", "قطعتين"), s: T("Held for review", "فرق 240 ج.م"), tone: "warn" },
   ];
   return (
     <div className={styles.mock}>
@@ -192,7 +196,7 @@ function ReconcileMock({ T }: { T: TFn }) {
             </div>
           ))}
         </div>
-        <p className={styles.mockNote}>{T("Purchase, receiving and invoice on one record.", "الشراء والاستلام والفاتورة على سجل واحد.")}</p>
+        <p className={styles.mockNote}>{T("PO-2481 · GRN-0412 · INV-2481 on one record; variance reviewed before settlement.", "الشراء والاستلام والفاتورة على سجل واحد.")}</p>
       </div>
     </div>
   );
@@ -305,7 +309,8 @@ export function HomeProductTour() {
         <div className={styles.shell}>
           <div className={styles.head}>
             <p className={styles.kicker}>{T("THE PURCHASE RECORD, END TO END", "سجل الشراء من أوله إلى آخره")}</p>
-            <h2 id="home-tour-title">{T("One record, five steps.", "سجل واحد، خمس خطوات.")}</h2>
+            <h2 id="home-tour-title">{T("How a Purchase Record Moves", "سجل واحد، خمس خطوات.")}</h2>
+            <p className={styles.headSub}>Follow a single item record from initial request through invoice reconciliation. Sample figures shown.</p>
           </div>
         </div>
       </div>
