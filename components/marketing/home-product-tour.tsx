@@ -181,7 +181,7 @@ function ReceiveMock({ T }: { T: TFn }) {
 function ReconcileMock({ T }: { T: TFn }) {
   const rows = [
     { a: "PO-2481", b: "GRN-0412", s: T("Quantities checked", "مطابق"), tone: "ok" },
-    { a: "INV-2481", b: "PO-2481", s: T("VAT 14% · sample ETA fields", "مطابق"), tone: "ok" },
+    { a: "INV-2481", b: "PO-2481", s: T("VAT 14%", "مطابق"), tone: "ok" },
     { a: T("Bed linen · short 2", "أغطية وسائد"), b: T("EGP 598", "قطعتين"), s: T("Held for review", "فرق 240 ج.م"), tone: "warn" },
   ];
   return (

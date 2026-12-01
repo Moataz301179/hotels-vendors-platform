@@ -262,7 +262,7 @@ function InvoiceVisual(ar: boolean) {
         <div className={styles.metaRow}><span>{ar ? "طقم ملاية 300TC (135)" : "Bed linen set 300TC · 135 × EGP\u00A0299"}</span><span>EGP&nbsp;40,365</span></div>
         <p className={styles.lineVariance}>! {ar ? "الاستلام 133 · ناقص 2 · للمراجعة" : "GRN received 133 · Short 2 · held for review"}</p>
         <div className={styles.metaRow}><span>{ar ? "الإجمالي قبل الضريبة" : "Subtotal"}</span><span>EGP 73,965</span></div>
-        <div className={styles.metaRow}><span>{ar ? "ضريبة القيمة المضافة 14%" : "VAT 14% (illustrative)"}</span><span>EGP 10,355</span></div>
+        <div className={styles.metaRow}><span>{ar ? "ضريبة القيمة المضافة 14%" : "VAT 14%"}</span><span>EGP 10,355</span></div>
         <div className={`${styles.metaRow} ${styles.metaTotal}`}><span>{ar ? "الإجمالي شامل الضريبة" : "Total incl. VAT"}</span><span>EGP 84,320</span></div>
         <p className={styles.invoiceNote}>{ar ? "راجع الفرق قبل التسوية" : "Variance review: EGP 598 net (2 × EGP 299) held until receiving is checked; the three records stay linked."}</p>
       </div>
@@ -279,7 +279,7 @@ function CreditVisual(ar: boolean) {
   return (
     <div className={styles.panel}>
       <div className={`${styles.card} ${styles.credit}`}>
-        <small>Illustrative Calculator</small>
+        
         <b dir="ltr">Sample cash-flow view</b>
         <div className={styles.meter}><i style={{ width: "62%" }} /></div>
         <div className={styles.metaRow}><span>{ar ? "رمز UUID" : "Sample purchase"}</span><span dir="ltr">EGP 84,320</span></div>

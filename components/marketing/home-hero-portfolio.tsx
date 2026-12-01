@@ -103,7 +103,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
                     <span className={styles.pill}>{T("All hotels", "كل الفنادق")}</span>
                     <span className={styles.pill}>{T("This month", "هذا الشهر")}</span>
                     <span className={styles.spacer} />
-                    <span className={styles.demo}>{T("Demo data", "بيانات تجريبية")}</span>
+                    
                     <span className={styles.appTag}>{T("HotelsVendors web app", "تطبيق الويب HotelsVendors")}</span>
                   </div>
 

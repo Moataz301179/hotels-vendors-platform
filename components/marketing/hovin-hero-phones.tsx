@@ -18,10 +18,6 @@ function CheckMark() {
   );
 }
 
-function ExampleChip() {
-  const { t } = useLanguage();
-  return <span className={styles.verified}>{t("hovin.example.chip")}</span>;
-}
 
 export function PhoneShell({ children, label, dark = false, set }: { children: React.ReactNode; label: string; dark?: boolean; set?: string }) {
   return (
@@ -38,7 +34,7 @@ export function PhoneShell({ children, label, dark = false, set }: { children: R
           <span className={styles.wordmark}>
             <Image src={set === "final" && !dark ? "/brand/hovin/app-icon-light-grey.png" : "/brand/hovin/app-icon-purple.png"} alt="HOVIN" width={22} height={23} />
           </span>
-          <ExampleChip />
+          
         </div>
         {children}
         <div className={styles.homeIndicator} aria-hidden="true" />
