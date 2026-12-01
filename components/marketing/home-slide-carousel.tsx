@@ -14,9 +14,6 @@ type Slide = {
   visual: (ar: boolean) => ReactNode;
 };
 
-function DevBadge({ ar }: { ar: boolean }) {
-  return <span className={styles.devBadge}>{ar ? "قيد التطوير" : "In development"}</span>;
-}
 
 type SolverOption = {
   id: string;
@@ -48,8 +45,8 @@ const SOLVER_ITEMS: readonly SolverItem[] = [
     quantity: "100 towels",
     options: [
       { id: "A", arName: "العرض أ", img: "/catalog-approved/p003.webp", alt: "Folded white cotton towels", unit: 96, total: 9600, lead: 5, delivery: "Thu", short: 2 },
-      { id: "B", arName: "العرض ب", img: "/catalog-approved/p025.webp", alt: "Towels Opal", unit: 99, total: 9900, lead: 4, delivery: "Wed", short: 0 },
-      { id: "C", arName: "العرض ج", img: "/catalog-approved/p008.webp", alt: "Guest Towel 100% Cotton", unit: 104, total: 10400, lead: 2, delivery: "Mon", short: 1 },
+      { id: "B", arName: "العرض ب", img: "/catalog-approved-3k/p1697.webp", alt: "Plain white hotel towel set", unit: 99, total: 9900, lead: 4, delivery: "Wed", short: 0 },
+      { id: "C", arName: "العرض ج", img: "/catalog-approved-3k/p1706.webp", alt: "Plain white bath towels", unit: 104, total: 10400, lead: 2, delivery: "Mon", short: 1 },
     ],
   },
   {
@@ -397,9 +394,8 @@ function SlideLayer({ slide, index, total, progress, ar, still }: { slide: Slide
       <div className={styles.inner}>
         <div className={styles.slideHead}>
           <h3>{ar ? slide.titleAr : slide.titleEn}</h3>
-          {slide.dev && !slide.sample ? <DevBadge ar={ar} /> : null}
         </div>
-        {slide.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
+        {slide.sample || slide.dev ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
         <div className={styles.visual}>{slide.visual(ar)}</div>
       </div>
     </motion.article>
