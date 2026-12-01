@@ -65,15 +65,15 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
   const t = (en: string, ar: string) => (isArabic ? ar : en);
   // 0 empty, 1-4 rows in, 5 counts, 6 open row, 7 recorded view
   const step = useLoop(play, [1200, 700, 700, 700, 700, 1800, 1800, 2000], 5);
-  const ready = step >= 5 ? 3 : 0;
-  const exc = step >= 5 ? 1 : 0;
+  const ready = 3;
+  const exc = 1;
   return (
     <PhoneShell dark={dark} set={set} label={t("HOVIN hotel receiving, illustrative animation", "استلام الفندق في HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body}>
         <Header title={t("Hotel receiving", "استلام الفندق")} />
         <div className={s.stats}>
-          <div><strong>{ready === 0 ? "0" : String(ready).padStart(2, "0")}</strong><span>{t("Ready", "جاهز")}</span></div>
-          <div data-ex="1"><strong>{exc === 0 ? "0" : String(exc).padStart(2, "0")}</strong><span>{t("Exception", "استثناء")}</span></div>
+          <div><strong>{String(ready).padStart(2, "0")}</strong><span>{t("Ready", "جاهز")}</span></div>
+          <div data-ex="1"><strong>{String(exc).padStart(2, "0")}</strong><span>{t("Exception", "استثناء")}</span></div>
         </div>
         <div className={s.list}>
           {ROWS.map((r, k) => (
