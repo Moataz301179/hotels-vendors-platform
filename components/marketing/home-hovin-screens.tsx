@@ -72,8 +72,8 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
       <div className={s.body}>
         <Header title={t("Hotel receiving", "استلام الفندق")} />
         <div className={s.stats}>
-          <div><strong>{String(ready).padStart(2, "0")}</strong><span>{t("Ready", "جاهز")}</span></div>
-          <div data-ex="1"><strong>{String(exc).padStart(2, "0")}</strong><span>{t("Exception", "استثناء")}</span></div>
+          <div><strong>{ready === 0 ? "0" : String(ready).padStart(2, "0")}</strong><span>{t("Ready", "جاهز")}</span></div>
+          <div data-ex="1"><strong>{exc === 0 ? "0" : String(exc).padStart(2, "0")}</strong><span>{t("Exception", "استثناء")}</span></div>
         </div>
         <div className={s.list}>
           {ROWS.map((r, k) => (
