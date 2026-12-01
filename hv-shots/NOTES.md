@@ -18,6 +18,10 @@
    - Removed 15 per-card `<i>Illustrative</i>` badges; section-level captions remain (one notice per block).
    - Commit: c888a0c2
 
+5. Hero dashboard preview per-card badges — `components/marketing/home-hero-portfolio.tsx`
+   - Removed per-card Illustrative/Scope review/Sample chips (cost, wastage, invoice scan, cost & wastage, predictive cost, approval, phone) and phone Demo data tag; kept window-header DEMO DATA tag and section-level notice.
+   - Commit: 32a3249a
+
 ## Files touched
 - components/marketing/home-hero-portfolio.tsx
 - components/marketing/home-hovin-screens.tsx
@@ -31,6 +35,7 @@
 ## Screenshots
 - hv-shots/hero-1440x900.png, hero-390x844.png
 - hv-shots/hovin-1440x900.png, hovin-390x844.png
+- hv-shots/hero-dashboard-preview-1440x900.png
 
 ## Unfinished / unverified
 - Visual inspection of PNGs was not possible in this environment (no image-viewing tool); verification was done via DOM text and layout measurements. Screenshots are provided for human review.
