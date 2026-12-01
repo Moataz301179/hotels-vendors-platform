@@ -78,7 +78,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
       <SlideUp className={styles.head}>
         <h1 id="home-hero-title">
-          {T("Hospitality procurement, receiving, and invoice matching—built for Egyptian properties", "نظام المشتريات الكامل المبني للفنادق المصرية.")}
+          {T("Hospitality procurement, receiving, and invoice matching\u2060—\u2060built for Egyptian properties", "نظام المشتريات الكامل المبني للفنادق المصرية.")}
         </h1>
         <p className={styles.leadLine}>
           {ar ? (
