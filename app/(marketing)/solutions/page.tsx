@@ -10,7 +10,7 @@ export const metadata = publicPageMetadata(
 const en: RoleLoc = {
   eyebrow: 'Solutions', title: 'From a hotel requirement to an accountable handoff.',
   lead: 'Technology reimagined for the work that keeps a property operating: controlled sourcing, explicit authority and receiving evidence connected in one protected network record.',
-  primary: { label: 'Join the network', href: '/register' }, secondary: { label: 'Explore reviewed references', href: '/marketplace' },
+  primary: { label: 'Join the network', href: '/register' }, secondary: { label: 'Explore reviewed references', href: '/catalog' },
   sections: [{ kicker: 'By role', heading: 'Resolve the handoff. Keep the authority.',
     intro: 'Every product surface is anchored to a real workflow, a permission boundary and an outcome that can be evidenced, not a generic marketplace promise.',
     rows: [
@@ -24,7 +24,7 @@ const en: RoleLoc = {
 const ar: RoleLoc = {
   eyebrow: 'الحلول', title: 'من احتياج الفندق إلى تسليم موثّق المسؤولية.',
   lead: 'تقنية أُعيد تصوّرها للعمل الذي يُبقي العقار قيد التشغيل: مصادر مضبوطة، وصلاحيات صريحة، وأدلة استلام مترابطة في سجل شبكة واحد محمي.',
-  primary: { label: 'انضم إلى الشبكة', href: '/register' }, secondary: { label: 'استكشف المراجع المراجَعة', href: '/marketplace' },
+  primary: { label: 'انضم إلى الشبكة', href: '/register' }, secondary: { label: 'استكشف المراجع المراجَعة', href: '/catalog' },
   sections: [{ kicker: 'حسب الدور', heading: 'أنهِ التسليم. وأبقِ الصلاحية.',
     intro: 'ترتبط كل واجهة منتج بمسار عمل حقيقي وحدّ صلاحيات ونتيجة يمكن إثباتها، لا بوعد سوق عام.',
     rows: [

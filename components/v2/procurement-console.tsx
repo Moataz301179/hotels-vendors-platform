@@ -119,6 +119,8 @@ export function ProcurementConsole() {
     const params = new URL(window.location.href).searchParams;
     const initialProduct = params.get('product') ?? '';
     const initialCategory = params.get('category') ?? '';
+    const initialItemName = params.get('itemName')?.trim() ?? '';
+    const catalogRef = params.get('catalogRef')?.trim() ?? '';
     const catalogReferenceId = params.get('catalogReference')?.trim() ?? '';
     Promise.all([
       requestJson<{ products: Product[] }>('/api/v2/marketplace?q=' + encodeURIComponent(initialProduct)),
@@ -130,6 +132,7 @@ export function ProcurementConsole() {
     ]).then(([p, c, r, directory]) => {
       if (!active) return;
       setQ(initialProduct);
+      if (initialItemName) { setRequirement((current) => ({ ...current, itemName: initialItemName.slice(0, 240), notes: current.notes || (catalogRef ? `Catalogue reference ${catalogRef}.` : '') })); setNeedOpen(true); }
       if (initialCategory) setSelectedCategory(initialCategory);
       setProducts(p.products); setQuotes(c.quotes); setRequirements(r.rfqs);
       const reference = directory.profiles[0] ?? null;

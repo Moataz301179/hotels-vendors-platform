@@ -1,21 +1,33 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import styles from './catalog.module.css';
 import { buildTree, itemsIn, type CatalogItem } from './catalog-taxonomy';
 
-export default function CatalogExplorer({ items }: { items: CatalogItem[] }) {
-  const [group, setGroup] = useState<string | null>(null);
+const PAGE_SIZE = 96;
+
+export default function CatalogExplorer({
+  items,
+  initialGroup = null,
+}: {
+  items: CatalogItem[];
+  initialGroup?: string | null;
+}) {
+  const [group, setGroup] = useState<string | null>(initialGroup);
   const [sub, setSub] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
   const tree = useMemo(() => buildTree(items), [items]);
   const shown = useMemo(() => itemsIn(items, group, sub), [items, group, sub]);
+  const visible = shown.slice(0, limit);
 
   function pick(g: string | null, s: string | null) {
     setGroup(g);
     setSub(s);
+    setLimit(PAGE_SIZE);
     setOpen(false);
   }
 
@@ -98,34 +110,40 @@ export default function CatalogExplorer({ items }: { items: CatalogItem[] }) {
             ))}
           </nav>
           <p className={styles.status} role="status">
-            {shown.length} of {items.length} products
+            Showing {visible.length} of {shown.length} products
             {group ? ` · ${group}` : ''}
             {sub ? ` · ${sub}` : ''}
           </p>
           <section className={styles.grid} aria-label="Products">
-            {shown.map((i) => (
-              <article key={i.rank} className={styles.card} data-group={i.group}>
-                <div className={styles.img}>
-                  <Image
-                    src={i.image}
-                    alt={i.name}
-                    width={i.w}
-                    height={i.h}
-                    unoptimized
-                    loading={i.rank <= 12 ? 'eager' : 'lazy'}
-                  />
-                </div>
-                <div className={styles.body}>
-                  <span className={i.tier === 1 ? styles.tag : `${styles.tag} ${styles.tag2}`}>
-                    {i.tier === 1 ? 'Core staple' : 'Extended'}
-                  </span>
-                  <h2>{i.name}</h2>
-                  <p>{i.group}</p>
-                  <p className={styles.sup}>{i.supplier}</p>
-                </div>
-              </article>
+            {visible.map((i) => (
+              <Link key={i.catalogId ?? i.rank} href={`/catalog/p/${i.catalogId}`} className={styles.cardLink}>
+                <article className={styles.card} data-group={i.group}>
+                  <div className={styles.img}>
+                    <Image
+                      src={i.image}
+                      alt={i.name}
+                      width={i.w}
+                      height={i.h}
+                      unoptimized
+                      loading={i.rank <= 24 ? 'eager' : 'lazy'}
+                    />
+                  </div>
+                  <div className={styles.body}>
+                    <span className={`${styles.tag} ${styles.tag2}`}>{i.subcategory ?? i.group}</span>
+                    <h2>{i.name}</h2>
+                    <p>{i.group}</p>
+                  </div>
+                </article>
+              </Link>
             ))}
           </section>
+          {visible.length < shown.length && (
+            <div className={styles.more}>
+              <button type="button" className={styles.moreBtn} onClick={() => setLimit((v) => v + PAGE_SIZE)}>
+                Show more products
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </>

@@ -48,10 +48,14 @@ describe("dashboard role context", () => {
       if (args.where?.status === "PENDING_APPROVAL") return Promise.resolve([{ orderNumber: "HV-1001", createdAt: new Date() }]);
       return Promise.resolve([]);
     });
-    m.spendGroupBy.mockResolvedValue([{ year: 2026, month: 10, _sum: { amount: 125000 } }, { year: 2026, month: 11, _sum: { amount: 48000 } }]);
+    m.spendGroupBy.mockResolvedValue([{ category: "FOOD_BEVERAGE", year: 2026, month: 10, _sum: { amount: 125000 } }, { category: "FOOD_BEVERAGE", year: 2026, month: 11, _sum: { amount: 48000 } }]);
     m.hotelFindUnique.mockResolvedValue({ creditLimit: "500000", creditUsed: "120000" });
 
+    // Freeze the clock mid-month: the reorder-window signal depends on how far into the month "now" is.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-15T12:00:00Z"));
     const payload = await (await GET()).json();
+    vi.useRealTimers();
     expect(payload.hotel).toMatchObject({
       stages: { awaitingApproval: 3, exceptions: 1 },
       spend: { current: 0 },

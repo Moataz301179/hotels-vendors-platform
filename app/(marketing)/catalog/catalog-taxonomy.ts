@@ -3,10 +3,11 @@ export type CatalogItem = {
   tier: number;
   group: string;
   name: string;
-  supplier: string;
   image: string;
   w: number;
   h: number;
+  /** Stable public catalogue id, used for the product detail route and the request hand-off. */
+  catalogId?: string;
   /** Sub-category carried by the catalogue data. When present it wins over the interim keyword mapping. */
   subcategory?: string | null;
 };

@@ -393,7 +393,7 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
         <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse hospitality supply categories spanning food and beverage, housekeeping and linens, maintenance and engineering, safety, property equipment, and staff uniforms."}</p>
         <div className={styles.catsGrid}>
           {areas.map((a) => (
-            <SlideUpLink key={a.code} href={`/marketplace?category=${encodeURIComponent(a.group)}`} className={styles.cat}>
+            <SlideUpLink key={a.code} href="/catalog" className={styles.cat}>
               <span className={styles.catImg}>
                 <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
               </span>
