@@ -88,7 +88,7 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
             <div className={s.doneRow}><i>✓</i><div><strong>{t("Receipt recorded", "تم تسجيل الاستلام")}</strong><span>{t("Food & beverage delivery", "توريد أغذية ومشروبات")}</span></div></div>
           ) : (
             <>
-              <small>{t("NEXT HANDOFF", "التسليم التالي")}</small>
+              <small>{t("Next handoff", "التسليم التالي")}</small>
               <strong>{t("Food & beverage delivery", "توريد أغذية ومشروبات")}</strong>
               <button type="button" tabIndex={-1} data-press={step === 6 ? "1" : "0"}>{t("Open receipt", "فتح الإيصال")}</button>
             </>

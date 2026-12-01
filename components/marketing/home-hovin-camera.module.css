@@ -1,5 +1,6 @@
 .body { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #F7F4F6; }
-.splash { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: #F7F4F6; opacity: 0; transition: opacity .5s; z-index: 3; }
+.splash { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: #F7F4F6; opacity: 0; transition: opacity .5s; z-index: 3; pointer-events: none; }
+.splash[data-on="1"] { pointer-events: auto; }
 .splash[data-on="1"] { opacity: 1; animation: pulse 1.4s ease-in-out; }
 .splash img { width: 52px; height: auto; }
 .splash b { font-size: 10px; letter-spacing: .3em; color: #262027; }

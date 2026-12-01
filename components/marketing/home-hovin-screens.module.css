@@ -4,7 +4,7 @@
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .stats div { background: #fff; border: 1px solid #E6E0E8; border-radius: 10px; padding: 7px 9px; display: grid; }
 .stats strong { font-size: 20px; font-weight: 300; color: #262027; line-height: 1.1; }
-.stats span { font-size: 6.5px; letter-spacing: .12em; text-transform: uppercase; color: #6B5D6B; }
+.stats span { font-size: 6.5px; letter-spacing: .12em; color: #6B5D6B; }
 .stats div[data-ex="1"] strong { color: #B7791F; }
 .list { display: grid; gap: 4px; }
 .item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #E6E0E8; border-radius: 8px; padding: 7px 9px; font-size: 8px; color: #262027; opacity: 0; transform: translateX(16px); transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
