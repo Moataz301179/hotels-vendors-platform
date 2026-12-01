@@ -59,3 +59,17 @@
 ### Screenshots
 - hv-shots/hero-receiving-counters-1440x900.png
 - hv-shots/solver-tradeoff-1440x900.png
+
+## Dock fix applied — HOVIN mobile preview empty-screen (2026-12-01)
+
+Applied `home-hovin-*` changes from wt-dock (dc3984cb..fc0eff40):
+- `home-hovin-camera.module.css`: splash `pointer-events: none` (auto when `data-on=1`) so the invisible splash no longer swallows clicks.
+- `home-hovin-screens.module.css`: removed `text-transform: uppercase` on `.stats span`.
+- `home-hovin-screens.tsx`: "NEXT HANDOFF" → "Next handoff".
+
+### Pixel verification
+- Viewports: 1440x900 and 390x844. Scrolled to "Receiving and ordering on mobile with HOVIN" section, waited 1.5s.
+- Clicked each of the four feature rows (Dock receiving, Inbound queue, Product reference, Theme settings); screenshot after each click.
+- Phone screen shows content in every state; no bare `00` counters (DOM text check: `03 Ready`, `01 Exception`).
+- Screenshots: `hv-shots/hovin-empty-check-1440x900-*.png`, `hv-shots/hovin-empty-check-390x844-*.png`.
+- `npx tsc --noEmit`: passed.
