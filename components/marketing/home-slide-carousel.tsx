@@ -107,7 +107,7 @@ function tradeOff(item: SolverItem, preset: PresetId, winner: SolverOption) {
   const later = winner.lead - earliest.lead;
 
   if (preset === "cost") {
-    return `${winner.id} is ${money(cheapest.total - byCost[1].total)} below the next option, but lands ${later} day${later === 1 ? "" : "s"} after the earliest sample delivery. The receiving check holds any short line before the invoice is released.`;
+    return `${winner.id} is ${money(byCost[1].total - cheapest.total)} below the next option, but lands ${later} day${later === 1 ? "" : "s"} after the earliest sample delivery. The receiving check holds any short line before the invoice is released.`;
   }
   if (preset === "delivery") {
     const timing = later === 0 ? "on the same day as" : `${Math.abs(later)} day${later === 1 ? "" : "s"} earlier than`;
