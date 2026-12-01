@@ -1,0 +1,18 @@
+{
+  "case": "small_5h_8sku",
+  "ok": true,
+  "findings": [
+    {
+      "level": "WARN",
+      "code": "STATUS_NOT_OPTIMAL",
+      "detail": "GAP_EXCEEDS_TOLERANCE"
+    },
+    {
+      "level": "INFO",
+      "code": "LAB_BOUNDARIES",
+      "detail": "shadow-only; no PO; no payment; no funder movement; metric not billing base"
+    }
+  ],
+  "recomputed_pass_g0": false,
+  "recomputed_stop_g0": true
+}

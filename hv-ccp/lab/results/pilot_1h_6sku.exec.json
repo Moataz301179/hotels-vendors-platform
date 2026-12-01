@@ -1,0 +1,13 @@
+{
+  "lines": [
+    "Basket vs same-period baseline: solver 37,259.10 EGP on allocated volume; quality delta 11.14% (baseline ref 62,668.36 EGP). Not a billable saving.",
+    "Route mix: CASH 3 (30%), FUNDED 2 (20%), TERMS 5 (50%)",
+    "Exceptions: none flagged in this shadow run"
+  ],
+  "certificate_verdict": "PASS",
+  "status": "OPTIMAL",
+  "coverage_pct": 70.74074074074075,
+  "pass_g0": false,
+  "stop_g0": true,
+  "disclaimer": "Shadow / lab summary only. Requires onboarding approver before any commitment. Full certificate and audit log are authoritative."
+}

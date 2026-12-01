@@ -1,0 +1,47 @@
+{
+ "hotelId": "HGHRB01",
+ "statistics": [
+  {
+   "stayDate": "2026-12-01",
+   "roomsSold": 181,
+   "roomsAvailable": 250,
+   "forecast": true
+  },
+  {
+   "stayDate": "2026-12-02",
+   "roomsSold": 182,
+   "roomsAvailable": 250,
+   "forecast": true
+  },
+  {
+   "stayDate": "2026-12-03",
+   "roomsSold": 183,
+   "roomsAvailable": 250,
+   "forecast": true
+  },
+  {
+   "stayDate": "2026-12-04",
+   "roomsSold": 184,
+   "roomsAvailable": 250,
+   "forecast": true
+  },
+  {
+   "stayDate": "2026-12-05",
+   "roomsSold": 185,
+   "roomsAvailable": 250,
+   "forecast": true
+  },
+  {
+   "stayDate": "2026-12-06",
+   "roomsSold": 186,
+   "roomsAvailable": 250,
+   "forecast": true
+  },
+  {
+   "stayDate": "2026-12-07",
+   "roomsSold": 187,
+   "roomsAvailable": 250,
+   "forecast": true
+  }
+ ]
+}

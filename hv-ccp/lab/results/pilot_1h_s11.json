@@ -1,0 +1,15 @@
+{
+  "case": "pilot_1h",
+  "seed": 11,
+  "status": "OPTIMAL_WITHIN_GAP",
+  "cert": "PASS",
+  "perishable_period_fill_pct": 100.0,
+  "dry_period_fill_pct": 100.0,
+  "delta_quality_pct": 13.5709,
+  "net_coverage_pct": 100.0,
+  "g0_pass": true,
+  "t_solve_ms": 413.2,
+  "descoped_findings": 0,
+  "signalBundleHash": "902739c60218a1af3a9a272ae80068060f1b7560d703c0c9febfdd76b67a4fae",
+  "objective_p": 9498939
+}

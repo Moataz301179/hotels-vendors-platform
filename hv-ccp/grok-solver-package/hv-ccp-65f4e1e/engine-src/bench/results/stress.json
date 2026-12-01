@@ -1,0 +1,101 @@
+{
+ "by_fault": {
+  "approval_revoked": {
+   "BLOCKED": 148,
+   "INFEASIBLE": 13,
+   "OPTIMAL": 117
+  },
+  "bad_enum": {
+   "BLOCKED": 123,
+   "INFEASIBLE": 15,
+   "OPTIMAL": 140
+  },
+  "budget_cut": {
+   "BLOCKED": 45,
+   "INFEASIBLE": 119,
+   "OPTIMAL": 114
+  },
+  "cash_above_credit": {
+   "BLOCKED": 102,
+   "INFEASIBLE": 6,
+   "OPTIMAL": 170
+  },
+  "demand_spike": {
+   "BLOCKED": 33,
+   "INFEASIBLE": 175,
+   "OPTIMAL": 70
+  },
+  "dup_conflict": {
+   "BLOCKED": 125,
+   "INFEASIBLE": 8,
+   "OPTIMAL": 145
+  },
+  "facility_off": {
+   "BLOCKED": 277
+  },
+  "float_field": {
+   "BLOCKED": 129,
+   "INFEASIBLE": 12,
+   "OPTIMAL": 137
+  },
+  "huge_price": {
+   "BLOCKED": 42,
+   "INFEASIBLE": 41,
+   "OPTIMAL": 195
+  },
+  "missing_field": {
+   "BLOCKED": 117,
+   "INFEASIBLE": 12,
+   "OPTIMAL": 149
+  },
+  "multi": {
+   "BLOCKED": 177,
+   "INFEASIBLE": 40,
+   "OPTIMAL": 60
+  },
+  "negative_qty": {
+   "BLOCKED": 64,
+   "INFEASIBLE": 8,
+   "OPTIMAL": 206
+  },
+  "no_offers_for_sku": {
+   "BLOCKED": 278
+  },
+  "none": {
+   "BLOCKED": 34,
+   "INFEASIBLE": 21,
+   "OPTIMAL": 223
+  },
+  "null_field": {
+   "BLOCKED": 113,
+   "INFEASIBLE": 15,
+   "OPTIMAL": 150
+  },
+  "string_garbage": {
+   "BLOCKED": 122,
+   "INFEASIBLE": 7,
+   "OPTIMAL": 148
+  },
+  "supplier_down": {
+   "BLOCKED": 50,
+   "INFEASIBLE": 94,
+   "OPTIMAL": 134
+  },
+  "unknown_type": {
+   "BLOCKED": 31,
+   "INFEASIBLE": 19,
+   "OPTIMAL": 227
+  }
+ },
+ "by_status": {
+  "BLOCKED": 2010,
+  "INFEASIBLE": 605,
+  "OPTIMAL": 2385
+ },
+ "invariant_violations": 0,
+ "max_scenario_wall_s": 2.561,
+ "scenarios": 5000,
+ "violations_sample": [],
+ "wall_s": 21.4,
+ "workers": 7
+}

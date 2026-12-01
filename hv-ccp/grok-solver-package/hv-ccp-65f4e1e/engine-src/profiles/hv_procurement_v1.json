@@ -1,0 +1,55 @@
+{
+  "profile_id": "hv.procurement.quote_award",
+  "profileVersion": "1.0.0",
+  "solverSemVer": "0.1.0",
+  "model": "quote_award_v1",
+  "pinned_solver": {"name": "highs", "version": "1.16.0"},
+  "solver_options": {"threads": 1, "random_seed": 0, "parallel": "off", "presolve": "on",
+                     "mip_rel_gap": "0", "time_limit": "30"},
+  "money_scale": 2,
+  "elastic_weights": {"demand": 1000000, "supplier_capacity": 1000, "budget": 1},
+  "watermark": "2026-11-01T00:00:00Z",
+  "record_types": {
+    "demand": {
+      "key": ["line_id"],
+      "fields": {
+        "line_id": {"type": "string"},
+        "property_id": {"type": "string"},
+        "category": {"type": "string"},
+        "qty_required": {"type": "int", "min": "1"},
+        "observed_at": {"type": "datetime"}
+      }
+    },
+    "quote": {
+      "key": ["quote_id"],
+      "fields": {
+        "quote_id": {"type": "string"},
+        "rfq_id": {"type": "string"},
+        "line_id": {"type": "string"},
+        "supplier_ref": {"type": "string"},
+        "unit_price_egp": {"type": "decimal", "scale": 2, "min": "0.01", "max": "100000000"},
+        "qty_available": {"type": "int", "min": "0"},
+        "payment_terms": {"type": "enum", "values": ["N45", "N60"]},
+        "observed_at": {"type": "datetime"},
+        "note": {"type": "string", "required": false}
+      }
+    },
+    "budget": {
+      "key": ["property_id", "category"],
+      "fields": {
+        "property_id": {"type": "string"},
+        "category": {"type": "string"},
+        "cap_egp": {"type": "decimal", "scale": 2, "min": "0"},
+        "observed_at": {"type": "datetime"}
+      }
+    },
+    "supplier_capacity": {
+      "key": ["supplier_ref"],
+      "fields": {
+        "supplier_ref": {"type": "string"},
+        "max_units": {"type": "int", "min": "0"},
+        "observed_at": {"type": "datetime"}
+      }
+    }
+  }
+}

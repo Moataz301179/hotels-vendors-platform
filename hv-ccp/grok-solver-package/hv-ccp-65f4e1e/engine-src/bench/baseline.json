@@ -1,0 +1,37 @@
+{
+ "infeasible_budget": {
+  "artifactHash": "8bc738872038f865c51c00b69826b79a27ba560ae8eb9682145cd96e309462f4",
+  "certificate": null,
+  "objective_p": null,
+  "signalBundleHash": "58f0c5819ef49960a4979f805876913d92055099d5c27d275a53b7c8bcad7632",
+  "status": "INFEASIBLE"
+ },
+ "network_4h": {
+  "artifactHash": "c293f37ae6dac245007b6bcf894548c87bdad968a1147b5ed55380e32521602d",
+  "certificate": "PASS",
+  "objective_p": 1799824,
+  "signalBundleHash": "b6c3f009da6dd1aa7f3b6e5f3c3672e3710b317a753e7168f7707c739b3c53c2",
+  "status": "GAP_EXCEEDS_TOLERANCE"
+ },
+ "single_12sku": {
+  "artifactHash": "ee052d6c7697c16e7e2f299d89ad2b303bba8c116c3a8eb5546bbda4d437ae49",
+  "certificate": "PASS",
+  "objective_p": 5845941,
+  "signalBundleHash": "7e618775285f7148c33b642a59875e264ee6a3a105e02be9f4f684cd4099df96",
+  "status": "OPTIMAL"
+ },
+ "single_seed1": {
+  "artifactHash": "6c95dea7d44c653cbca33b6dbee64d61b3172bdde0189dad3ece9987fb758243",
+  "certificate": "PASS",
+  "objective_p": 3415563,
+  "signalBundleHash": "3ef1734c02426af190f0425e946bed45b86830cd4d8fcdf9bb7c3191d47af76b",
+  "status": "OPTIMAL"
+ },
+ "single_seed3_funded": {
+  "artifactHash": "7144f5b3cac196ba37f5021e1e7207cb5f2860c73c60b94fcb65d7c36d355619",
+  "certificate": "PASS",
+  "objective_p": 3442024,
+  "signalBundleHash": "c26fe43447f990e078d481ad5a4639247aed686b1e5744561191bae33af0116b",
+  "status": "OPTIMAL"
+ }
+}

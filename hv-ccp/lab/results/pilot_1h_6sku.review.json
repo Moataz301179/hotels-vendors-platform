@@ -1,0 +1,13 @@
+{
+  "case": "pilot_1h_6sku",
+  "ok": true,
+  "findings": [
+    {
+      "level": "INFO",
+      "code": "LAB_BOUNDARIES",
+      "detail": "shadow-only; no PO; no payment; no funder movement; metric not billing base"
+    }
+  ],
+  "recomputed_pass_g0": false,
+  "recomputed_stop_g0": true
+}

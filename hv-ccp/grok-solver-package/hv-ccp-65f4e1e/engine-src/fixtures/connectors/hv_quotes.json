@@ -1,0 +1,52 @@
+{
+ "rfqs": [
+  {
+   "id": "rfq_1",
+   "normalizedItemKey": "FNB-TOM-KG",
+   "requestedQty": 400,
+   "paymentTerms": "NET_60"
+  },
+  {
+   "id": "rfq_2",
+   "normalizedItemKey": "HK-TOWEL-UNIT",
+   "requestedQty": 300,
+   "paymentTerms": "NET_45"
+  }
+ ],
+ "quotes": [
+  {
+   "id": "q_1",
+   "rfqId": "rfq_1",
+   "supplierId": "sup_a",
+   "unitPrice": "18.20",
+   "creditPrice": "18.20",
+   "cashPrice": "16.40",
+   "quantity": 400,
+   "leadTimeDays": 2,
+   "deliveryFee": "150.00",
+   "validUntil": "2026-12-31T00:00:00Z",
+   "status": "SUBMITTED",
+   "bufferRateBps": 1200
+  },
+  {
+   "id": "q_2",
+   "rfqId": "rfq_2",
+   "supplierId": "sup_b",
+   "unitPrice": "236.00",
+   "creditPrice": "236.00",
+   "cashPrice": null,
+   "quantity": 300,
+   "leadTimeDays": 5,
+   "deliveryFee": "0",
+   "validUntil": "2026-12-31T00:00:00Z",
+   "status": "SUBMITTED"
+  },
+  {
+   "id": "q_3",
+   "rfqId": "rfq_1",
+   "supplierId": "sup_c",
+   "unitPrice": "17.90",
+   "status": "REJECTED"
+  }
+ ]
+}

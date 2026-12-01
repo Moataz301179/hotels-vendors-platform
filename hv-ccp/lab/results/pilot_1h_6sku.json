@@ -1,0 +1,70 @@
+{
+  "case": "pilot_1h_6sku",
+  "n_hotels": 1,
+  "n_skus": 6,
+  "T": 4,
+  "seed": 3,
+  "status": "OPTIMAL",
+  "certificate": "PASS",
+  "objective_p": 3830058,
+  "objective_egp": "38300.58",
+  "alloc_lines": 10,
+  "bundle_counts": {
+    "input": 100,
+    "admitted": 100,
+    "quarantined": 0
+  },
+  "t_gen_s": 0.0005,
+  "t_solve_s": 0.3276,
+  "metric": {
+    "delta_quality_p": 698064,
+    "delta_quality_pct": 11.139018158445506,
+    "baseline_spend_p": 6266836,
+    "solver_spend_p": 3725910,
+    "demand_qty_total": 540,
+    "allocated_qty_total": 382,
+    "coverage_pct": 70.74074074074075,
+    "pass_g0": false,
+    "stop_g0": true,
+    "note_count": 0
+  },
+  "option_a_scale_checks": [
+    {
+      "qty": 18,
+      "scaled": 18000,
+      "roundtrip": "18.000",
+      "ok": true
+    },
+    {
+      "qty": 17,
+      "scaled": 17000,
+      "roundtrip": "17.000",
+      "ok": true
+    },
+    {
+      "qty": 17,
+      "scaled": 17000,
+      "roundtrip": "17.000",
+      "ok": true
+    },
+    {
+      "qty": 18,
+      "scaled": 18000,
+      "roundtrip": "18.000",
+      "ok": true
+    },
+    {
+      "qty": 13,
+      "scaled": 13000,
+      "roundtrip": "13.000",
+      "ok": true
+    }
+  ],
+  "routes": {
+    "TERMS": 5,
+    "CASH": 3,
+    "FUNDED": 2
+  },
+  "ccp_version": "1.0.0-rc1",
+  "solverSemVer": "1.0.0"
+}

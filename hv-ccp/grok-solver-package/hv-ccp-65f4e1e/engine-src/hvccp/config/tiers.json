@@ -1,0 +1,22 @@
+{
+  "schema": "ccp.tiers/1",
+  "note": "Service tiers as configuration. Scopes/limits are PLACEHOLDERS pending owner decision.",
+  "tiers": {
+    "1": {"name": "Insight", "max_autonomy": "L0",
+          "features": ["should_cost", "anomalies", "ghost_findings", "quarantine_view"],
+          "endpoints": ["/v1/health", "/v1/insights", "/v1/ghost/findings", "/v1/verify/hash"],
+          "max_hotels": 500, "write_back": false, "finance": false},
+    "2": {"name": "Decision support", "max_autonomy": "L1",
+          "features": ["should_cost", "anomalies", "ghost_findings", "quarantine_view", "award", "plan", "explanations", "shadow"],
+          "endpoints": ["/v1/health", "/v1/insights", "/v1/ghost/findings", "/v1/verify/hash", "/v1/decisions", "/v1/decisions/{id}", "/v1/shadow/score"],
+          "max_hotels": 500, "write_back": false, "finance": false},
+    "3": {"name": "Orchestrated procurement", "max_autonomy": "L2",
+          "features": ["should_cost", "anomalies", "ghost_findings", "quarantine_view", "award", "plan", "explanations", "shadow", "network", "outbox", "scenario"],
+          "endpoints": ["/v1/health", "/v1/insights", "/v1/ghost/findings", "/v1/verify/hash", "/v1/decisions", "/v1/decisions/{id}", "/v1/shadow/score", "/v1/outbox", "/v1/outbox/{id}/approve", "/v1/releases"],
+          "max_hotels": 500, "write_back": "human_gated_mock_outbox", "finance": false},
+    "4": {"name": "Finance-integrated", "max_autonomy": "L2",
+          "features": ["should_cost", "anomalies", "ghost_findings", "quarantine_view", "award", "plan", "explanations", "shadow", "network", "outbox", "scenario", "funded_route", "evidence_pack"],
+          "endpoints": ["/v1/health", "/v1/insights", "/v1/ghost/findings", "/v1/verify/hash", "/v1/decisions", "/v1/decisions/{id}", "/v1/shadow/score", "/v1/outbox", "/v1/outbox/{id}/approve", "/v1/releases", "/v1/evidence/{id}", "/v1/evidence/verify"],
+          "max_hotels": 500, "write_back": "human_gated_mock_outbox", "finance": true}
+  }
+}

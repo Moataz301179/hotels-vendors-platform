@@ -1,0 +1,31 @@
+{
+ "d": {
+  "results": [
+   {
+    "PurchaseOrder": "4500012345",
+    "Supplier": "V-1001",
+    "PurchaseOrderDate": "2026-11-01",
+    "to_PurchaseOrderItem": {
+     "results": [
+      {
+       "PurchaseOrderItem": "00010",
+       "PurchaseOrderItemText": "TOMATOES FRESH",
+       "OrderQuantity": "120",
+       "PurchaseOrderQuantityUnit": "KG",
+       "NetPriceAmount": "1750.00",
+       "NetPriceQuantity": "100"
+      },
+      {
+       "PurchaseOrderItem": "00020",
+       "PurchaseOrderItemText": "CHKN BRST",
+       "OrderQuantity": "50",
+       "PurchaseOrderQuantityUnit": "KG",
+       "NetPriceAmount": "205.00",
+       "NetPriceQuantity": "1"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+  "case": "mid_25h_8sku",
+  "n_hotels": 25,
+  "n_skus": 8,
+  "T": 4,
+  "seed": 42,
+  "status": "BLOCKED",
+  "certificate": null,
+  "objective_p": null,
+  "objective_egp": null,
+  "alloc_lines": 0,
+  "bundle_counts": {
+    "input": 1284,
+    "admitted": 1284,
+    "quarantined": 0
+  },
+  "t_gen_s": 0.0016,
+  "t_solve_s": 0.2518,
+  "metric": {
+    "delta_quality_p": 0,
+    "delta_quality_pct": 0.0,
+    "baseline_spend_p": 224471776,
+    "solver_spend_p": 0,
+    "demand_qty_total": 17203,
+    "allocated_qty_total": 0,
+    "coverage_pct": 0.0,
+    "pass_g0": false,
+    "stop_g0": true,
+    "note_count": 0
+  },
+  "option_a_scale_checks": [
+    {
+      "qty": 20,
+      "scaled": 20000,
+      "roundtrip": "20.000",
+      "ok": true
+    },
+    {
+      "qty": 28,
+      "scaled": 28000,
+      "roundtrip": "28.000",
+      "ok": true
+    },
+    {
+      "qty": 29,
+      "scaled": 29000,
+      "roundtrip": "29.000",
+      "ok": true
+    },
+    {
+      "qty": 26,
+      "scaled": 26000,
+      "roundtrip": "26.000",
+      "ok": true
+    },
+    {
+      "qty": 16,
+      "scaled": 16000,
+      "roundtrip": "16.000",
+      "ok": true
+    }
+  ],
+  "routes": {},
+  "ccp_version": "1.0.0-rc1",
+  "solverSemVer": "1.0.0"
+}

@@ -1,0 +1,670 @@
+{
+ "profile_id": "hv.procurement.plan",
+ "profileVersion": "2.1.0",
+ "solverSemVer": "1.0.0",
+ "model": "plan_v2",
+ "pinned_solver": {
+  "name": "highs",
+  "version": "1.16.0"
+ },
+ "solver_options": {
+  "threads": 1,
+  "random_seed": 0,
+  "parallel": "off",
+  "presolve": "on",
+  "mip_rel_gap": "0",
+  "mip_abs_gap": "0.999"
+ },
+ "money_scale": 2,
+ "watermark": "2026-11-01T00:00:00Z",
+ "policy": {
+  "objective": "hotel_pv_cost_plus_fees_plus_reliability_penalty",
+  "use_present_value": true,
+  "apply_reliability_penalty": true,
+  "cold_start_penalty_bps": 300,
+  "max_suppliers_per_line": 2,
+  "brand_policy": "allow_any_if_no_rule",
+  "approval_policy": "require_APPROVED",
+  "require_cash_budget": false,
+  "funded_route_requires_funder_viability": true,
+  "hotel_rebate_share_bps": 0,
+  "funder_settlement_days": 2,
+  "relaxation_order": [
+   "quantity",
+   "supplier_capacity",
+   "finance",
+   "budget"
+  ],
+  "relaxation_order_status": "PLACEHOLDER_PENDING_OWNER (owner proposal: quantity -> supplier capacity -> budget last; 'finance' placement is an engineering placeholder)",
+  "network_decision_gap_tolerance": "0.015",
+  "tie_break": "stage2_canonical_rank",
+  "exact_max_hotels": 1,
+  "network_decision_gap_tolerance_status": "PLACEHOLDER_PENDING_OWNER (Lagrangian bound is conservative; see benchmarks)",
+  "stage2_max_vars": 1500
+ },
+ "record_types": {
+  "horizon": {
+   "key": [
+    "horizon_id"
+   ],
+   "fields": {
+    "horizon_id": {
+     "type": "string"
+    },
+    "periods": {
+     "type": "int",
+     "min": "1",
+     "max": "12"
+    },
+    "period_days": {
+     "type": "int",
+     "min": "1",
+     "max": "31"
+    },
+    "start_date": {
+     "type": "datetime"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "hotel": {
+   "key": [
+    "hotel_id"
+   ],
+   "fields": {
+    "hotel_id": {
+     "type": "string"
+    },
+    "zone": {
+     "type": "string"
+    },
+    "cluster": {
+     "type": "string"
+    },
+    "hotel_tier": {
+     "type": "enum",
+     "values": [
+      "CORE",
+      "PREMIER",
+      "COASTAL"
+     ]
+    },
+    "cost_of_capital_bps": {
+     "type": "int",
+     "min": "0",
+     "max": "10000"
+    },
+    "facility_status": {
+     "type": "enum",
+     "values": [
+      "NONE",
+      "PENDING",
+      "ACTIVE",
+      "REJECTED",
+      "EXPIRED"
+     ]
+    },
+    "facility_limit_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0",
+     "max": "100000000"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "sku": {
+   "key": [
+    "sku"
+   ],
+   "fields": {
+    "sku": {
+     "type": "string"
+    },
+    "category": {
+     "type": "enum",
+     "values": [
+      "FNB",
+      "HOUSEKEEPING",
+      "ENGINEERING",
+      "STEWARDING",
+      "FRONT_OFFICE",
+      "FFE_OSE"
+     ]
+    },
+    "base_unit": {
+     "type": "enum",
+     "values": [
+      "unit",
+      "kg",
+      "l",
+      "m",
+      "pack"
+     ]
+    },
+    "name_en": {
+     "type": "string"
+    },
+    "name_ar": {
+     "type": "string",
+     "required": false
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "demand": {
+   "key": [
+    "hotel_id",
+    "sku",
+    "period"
+   ],
+   "fields": {
+    "hotel_id": {
+     "type": "string"
+    },
+    "sku": {
+     "type": "string"
+    },
+    "period": {
+     "type": "int",
+     "min": "1",
+     "max": "12"
+    },
+    "qty": {
+     "type": "int",
+     "min": "0"
+    },
+    "qty_p90": {
+     "type": "int",
+     "min": "0",
+     "required": false
+    },
+    "source": {
+     "type": "enum",
+     "values": [
+      "FORECAST",
+      "REQUEST",
+      "ERP"
+     ]
+    },
+    "model_version": {
+     "type": "string",
+     "required": false
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   },
+   "checks": [
+    {
+     "kind": "lte",
+     "a": "qty",
+     "b": "qty_p90",
+     "code": "G2_ABOVE_MAX"
+    }
+   ]
+  },
+  "inventory": {
+   "key": [
+    "hotel_id",
+    "sku"
+   ],
+   "fields": {
+    "hotel_id": {
+     "type": "string"
+    },
+    "sku": {
+     "type": "string"
+    },
+    "opening_qty": {
+     "type": "int",
+     "min": "0"
+    },
+    "par_min": {
+     "type": "int",
+     "min": "0"
+    },
+    "storage_max": {
+     "type": "int",
+     "min": "0"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   },
+   "checks": [
+    {
+     "kind": "lte",
+     "a": "par_min",
+     "b": "storage_max",
+     "code": "G2_ABOVE_MAX"
+    },
+    {
+     "kind": "lte",
+     "a": "opening_qty",
+     "b": "storage_max",
+     "code": "G2_ABOVE_MAX"
+    }
+   ]
+  },
+  "offer": {
+   "key": [
+    "offer_id"
+   ],
+   "fields": {
+    "offer_id": {
+     "type": "string"
+    },
+    "supplier_ref": {
+     "type": "string"
+    },
+    "sku": {
+     "type": "string"
+    },
+    "brand": {
+     "type": "string"
+    },
+    "unit_price_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0.01",
+     "max": "100000000",
+     "required": false
+    },
+    "cash_price_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0.01",
+     "max": "100000000",
+     "required": false
+    },
+    "supplier_confirmed_conversion": {
+     "type": "bool",
+     "required": false
+    },
+    "terms_code": {
+     "type": "enum",
+     "values": [
+      "N45",
+      "N60",
+      "NET_30",
+      "NET_60",
+      "NET_90",
+      "DUE_ON_RECEIPT"
+     ]
+    },
+    "payment_terms_days": {
+     "type": "int",
+     "min": "0",
+     "max": "180"
+    },
+    "lead_time_periods": {
+     "type": "int",
+     "min": "0",
+     "max": "11"
+    },
+    "min_qty": {
+     "type": "int",
+     "min": "1"
+    },
+    "max_qty_per_period": {
+     "type": "int",
+     "min": "0"
+    },
+    "valid_from_period": {
+     "type": "int",
+     "min": "1",
+     "max": "12"
+    },
+    "valid_to_period": {
+     "type": "int",
+     "min": "1",
+     "max": "12"
+    },
+    "requires_early_payment": {
+     "type": "bool",
+     "required": false
+    },
+    "rfq_id": {
+     "type": "string",
+     "required": false
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   },
+   "checks": [
+    {
+     "kind": "lte",
+     "a": "cash_price_egp",
+     "b": "unit_price_egp",
+     "code": "G2_CASH_ABOVE_CREDIT"
+    },
+    {
+     "kind": "lte",
+     "a": "valid_from_period",
+     "b": "valid_to_period",
+     "code": "G2_ABOVE_MAX"
+    }
+   ],
+   "any_of": [
+    [
+     "unit_price_egp",
+     "cash_price_egp"
+    ]
+   ]
+  },
+  "offer_tier": {
+   "key": [
+    "offer_id",
+    "min_qty_total"
+   ],
+   "fields": {
+    "offer_id": {
+     "type": "string"
+    },
+    "min_qty_total": {
+     "type": "int",
+     "min": "1"
+    },
+    "unit_price_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0.01",
+     "max": "100000000",
+     "required": false
+    },
+    "cash_price_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0.01",
+     "max": "100000000",
+     "required": false
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   },
+   "checks": [
+    {
+     "kind": "lte",
+     "a": "cash_price_egp",
+     "b": "unit_price_egp",
+     "code": "G2_CASH_ABOVE_CREDIT"
+    }
+   ],
+   "any_of": [
+    [
+     "unit_price_egp",
+     "cash_price_egp"
+    ]
+   ]
+  },
+  "supplier": {
+   "key": [
+    "supplier_ref"
+   ],
+   "fields": {
+    "supplier_ref": {
+     "type": "string"
+    },
+    "capacity_per_period": {
+     "type": "int",
+     "min": "0"
+    },
+    "min_order_value_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0",
+     "max": "100000000"
+    },
+    "delivery_fee_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0",
+     "max": "100000000"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "approval": {
+   "key": [
+    "hotel_id",
+    "supplier_ref"
+   ],
+   "fields": {
+    "hotel_id": {
+     "type": "string"
+    },
+    "supplier_ref": {
+     "type": "string"
+    },
+    "status": {
+     "type": "enum",
+     "values": [
+      "APPROVED",
+      "SUSPENDED"
+     ]
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "brand_rule": {
+   "key": [
+    "hotel_id",
+    "sku",
+    "brand"
+   ],
+   "fields": {
+    "hotel_id": {
+     "type": "string"
+    },
+    "sku": {
+     "type": "string"
+    },
+    "brand": {
+     "type": "string"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "budget": {
+   "key": [
+    "hotel_id",
+    "category"
+   ],
+   "fields": {
+    "hotel_id": {
+     "type": "string"
+    },
+    "category": {
+     "type": "enum",
+     "values": [
+      "FNB",
+      "HOUSEKEEPING",
+      "ENGINEERING",
+      "STEWARDING",
+      "FRONT_OFFICE",
+      "FFE_OSE"
+     ]
+    },
+    "cap_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0",
+     "max": "100000000"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "cash_budget": {
+   "key": [
+    "hotel_id",
+    "period"
+   ],
+   "fields": {
+    "hotel_id": {
+     "type": "string"
+    },
+    "period": {
+     "type": "int",
+     "min": "1",
+     "max": "12"
+    },
+    "cap_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0",
+     "max": "100000000"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "funder": {
+   "key": [
+    "funder_id"
+   ],
+   "fields": {
+    "funder_id": {
+     "type": "string"
+    },
+    "rate_bps_annual": {
+     "type": "int",
+     "min": "0",
+     "max": "10000"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "supplier_score": {
+   "key": [
+    "supplier_ref"
+   ],
+   "fields": {
+    "supplier_ref": {
+     "type": "string"
+    },
+    "on_time_bps": {
+     "type": "int",
+     "min": "0",
+     "max": "10000"
+    },
+    "fill_rate_bps": {
+     "type": "int",
+     "min": "0",
+     "max": "10000"
+    },
+    "drift_bps": {
+     "type": "int",
+     "min": "-10000",
+     "max": "10000"
+    },
+    "penalty_bps": {
+     "type": "int",
+     "min": "0",
+     "max": "5000"
+    },
+    "n_deliveries": {
+     "type": "int",
+     "min": "0"
+    },
+    "model_version": {
+     "type": "string"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "price_forecast": {
+   "key": [
+    "sku",
+    "cluster"
+   ],
+   "fields": {
+    "sku": {
+     "type": "string"
+    },
+    "cluster": {
+     "type": "string"
+    },
+    "p50_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0.01",
+     "max": "100000000",
+     "required": false
+    },
+    "p90_egp": {
+     "type": "decimal",
+     "scale": 2,
+     "min": "0.01",
+     "max": "100000000",
+     "required": false
+    },
+    "n_obs": {
+     "type": "int",
+     "min": "0"
+    },
+    "insufficient_history": {
+     "type": "bool"
+    },
+    "model_version": {
+     "type": "string"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  },
+  "warm_start": {
+   "key": [
+    "hotel_id",
+    "offer_id",
+    "period"
+   ],
+   "fields": {
+    "hotel_id": {
+     "type": "string"
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "period": {
+     "type": "int",
+     "min": "1",
+     "max": "12"
+    },
+    "qty": {
+     "type": "int",
+     "min": "0"
+    },
+    "model_version": {
+     "type": "string"
+    },
+    "observed_at": {
+     "type": "datetime"
+    }
+   }
+  }
+ },
+ "solver_options_note": "mip_abs_gap 0.999 is exact optimality: every objective coefficient is an integer (piastres) so any integer-feasible objective is an integer"
+}

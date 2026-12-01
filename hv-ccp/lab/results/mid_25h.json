@@ -1,0 +1,26 @@
+{
+  "case": "mid_25h",
+  "status": "FEASIBLE_CERTIFIED",
+  "cert": "PASS",
+  "delta_quality_pct": 18.0456,
+  "net_coverage_pct": 100.0,
+  "t_solve_ms": 13610.2,
+  "g0_pass": true,
+  "reviewer_ok": true,
+  "alloc_lines": 300,
+  "n_hotels": 25,
+  "n_skus": 12,
+  "T": 4,
+  "seed": 42,
+  "metric_full": {
+    "delta_quality_pct": 18.04560161704402,
+    "coverage_pct": 100.0,
+    "baseline_spend_p": 452881177,
+    "solver_spend_p": 371156044,
+    "demand_qty_total": 39676,
+    "allocated_qty_total": 39676,
+    "pass_g0": true,
+    "stop_g0": false
+  },
+  "objective_p": 365398601
+}

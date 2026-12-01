@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "LineNo": 1,
+   "DeliveryNoteNo": "DN-7781",
+   "PONo": "4500012345",
+   "ArticleNo": "10023",
+   "ArticleName": "طماطم طازة",
+   "Unit": "كيلو",
+   "Quantity": "120",
+   "Price": "17.50",
+   "SupplierNo": "V-1001",
+   "Date": "2026-11-02"
+  },
+  {
+   "LineNo": 2,
+   "DeliveryNoteNo": "DN-7781",
+   "PONo": "4500012345",
+   "ArticleNo": "10045",
+   "ArticleName": "Eggs Grade A",
+   "Unit": "CS 30",
+   "Quantity": "10",
+   "Price": "150.00",
+   "SupplierNo": "V-1001",
+   "Date": "2026-11-02"
+  },
+  {
+   "LineNo": 3,
+   "DeliveryNoteNo": "DN-7790",
+   "PONo": null,
+   "ArticleName": "فوطة حمام 600 جم",
+   "Unit": "PCS",
+   "Quantity": "200",
+   "Price": null,
+   "SupplierNo": "V-2002",
+   "Date": "2026-11-03"
+  },
+  {
+   "LineNo": 4,
+   "DeliveryNoteNo": "DN-7791",
+   "PONo": null,
+   "ArticleName": "Mystery spice blend",
+   "Unit": "KG",
+   "Quantity": "3",
+   "Price": "400",
+   "SupplierNo": "V-3003",
+   "Date": "2026-11-03"
+  },
+  {
+   "LineNo": 5,
+   "DeliveryNoteNo": "DN-7792",
+   "PONo": null,
+   "ArticleName": "Sunflower oil",
+   "Unit": "KG",
+   "Quantity": "40",
+   "Price": "80",
+   "SupplierNo": "V-1001",
+   "Date": "2026-11-04"
+  }
+ ]
+}

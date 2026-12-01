@@ -1,0 +1,27 @@
+{
+  "option_a_adapter": "implemented",
+  "net_45_proposal": {
+    "title": "Add NET_45 and NET_60 to PaymentTermsCode",
+    "rationale": "CCP offer.terms_code accepts N45/N60/NET_30/NET_60/NET_90/DUE_ON_RECEIPT. INTEGRATION.md notes HV PaymentTermsCode lacks NET_45. Required before live pilot.",
+    "proposed_enum_values": [
+      "NET_30",
+      "NET_45",
+      "NET_60",
+      "NET_90",
+      "N45",
+      "N60",
+      "DUE_ON_RECEIPT"
+    ],
+    "fields": {
+      "terms_code": "enum above",
+      "payment_terms_days": "int 0..180 (source of truth for solver)"
+    },
+    "migration": "Additive enum values only; map existing N45\u2192NET_45 at boundary if unified",
+    "status": "PROPOSAL_ONLY \u2014 no production migration in this gate"
+  },
+  "csv_intake": "implemented",
+  "quote_refresh": "implemented",
+  "g0_pass_achieved": false,
+  "blocker": "Even with capacity/budget/lead-time calibration, OPTIMAL plans underfill period demand under inventory-balance + cost objective; coverage remains <90%. G4 held.",
+  "delta_quality_on_allocated_volume": "typically 20-25% when allocation non-empty (not a G0 pass without coverage)"
+}

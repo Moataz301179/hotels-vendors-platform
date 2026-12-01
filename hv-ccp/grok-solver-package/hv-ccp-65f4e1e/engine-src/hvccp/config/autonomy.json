@@ -1,0 +1,15 @@
+{
+  "schema": "ccp.autonomy/1",
+  "note": "Autonomy ladder per (tenant, category). ALL thresholds are PLACEHOLDERS awaiting owner decision.",
+  "levels": {
+    "L0": {"name": "Shadow / advisory", "ccp_may": "compute and show; no human action implied"},
+    "L1": {"name": "Recommend + named-human approve", "ccp_may": "prepare release; a named human approves each release"},
+    "L2": {"name": "Auto-release within limits", "ccp_may": "release certified decisions inside limits; humans see and can veto; anything outside limits falls back to L1"}
+  },
+  "promotion": {
+    "L0->L1": {"min_shadow_cycles": 8, "min_not_worse_share_bps": 9000, "max_certificate_failures": 0, "max_postcheck_failures": 0, "requires_named_human": true},
+    "L1->L2": {"min_l1_cycles": 12, "max_override_share_bps": 1000, "max_certificate_failures": 0, "min_realised_vs_claimed_bps": 8000, "requires_named_human": true}
+  },
+  "l2_limits": {"max_order_value_egp": "25000.00", "max_price_over_should_cost_p90_bps": 0, "statuses": ["OPTIMAL", "FEASIBLE_CERTIFIED"], "categories_excluded": ["FFE_OSE"]},
+  "demotion": {"on_certificate_failure": "L0", "on_postcheck_failure": "L0", "on_anomaly_spike": "L1"}
+}

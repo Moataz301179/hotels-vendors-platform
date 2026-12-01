@@ -1,0 +1,15 @@
+{
+  "case": "mid_25h",
+  "seed": 11,
+  "status": "FEASIBLE_CERTIFIED",
+  "cert": "PASS",
+  "perishable_period_fill_pct": 100.0,
+  "dry_period_fill_pct": 100.0,
+  "delta_quality_pct": 18.735,
+  "net_coverage_pct": 100.0,
+  "g0_pass": true,
+  "t_solve_ms": 14334.9,
+  "descoped_findings": 0,
+  "signalBundleHash": "6d59e2224cc9a8c01ff4ac4ed74f69eb9dbfddf0b12cb3abf41f7ad66ecba2d8",
+  "objective_p": 361799978
+}

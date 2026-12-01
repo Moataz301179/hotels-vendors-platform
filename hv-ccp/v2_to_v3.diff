@@ -1,0 +1,533 @@
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/STAGE1_OPEN.md hv-ccp-lab/STAGE1_OPEN.md
+--- v2/STAGE1_OPEN.md	1970-01-01 02:00:00
++++ hv-ccp-lab/STAGE1_OPEN.md	2026-12-01 23:59:48
+@@ -0,0 +1,11 @@
++# Stage 1 (v3) OPEN list
++All items below are unproven or undecided. Nothing here was verified against a live system.
++
++1. INVOLIV as default allowlist entry: OPEN until Mozi and legal confirm. Source: Mozi's own entry (no document).
++2. NET_60 treated as restricted: OPEN-PROPOSED. Only NET_45 was decided.
++3. ETA gate: eta_validation_status == "VALID" (v2 checked "ACCEPTED"), and the 24h verification window: OPEN-PROPOSED, to confirm against ETA docs.
++4. EtaAdapter and verify_with_adapter are an interface only, tested with a mock. NOT verified against ETA (needs credentials). Endpoint reference https://sdk.invoicing.eta.gov.eg (GET /api/v1.0/documents/{documentUUID}/details); response field names not fetched, OPEN.
++5. Grok thresholds (90% net coverage, 3% quality lift) are unsourced targets. Stress script only measures and reports them. OPEN.
++6. Stress data is synthetic (calibrated_gen extended to 520 SKUs). Results say nothing about real hotels or suppliers.
++7. Why an autouse conftest fixture (importing hvccp.finance) changed solver hashes in test_core is UNVERIFIED. The fixture is now opt-in (funder_fnd1) and solver code is untouched.
++8. Allowlist changes are logged in memory (ALLOWLIST_LOG) and to a log file only if log_path is passed; persistence/storage location for production is OPEN.
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/api.py hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/api.py
+--- v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/api.py	2026-12-01 22:44:46
++++ hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/api.py	2026-12-01 22:49:30
+@@ -264,7 +264,7 @@
+         b = await body(request)
+         try:
+             with app.state.s.lock:
+-                it = app.state.s.outbox.approve(id, b.get("approver"), eta_evidence=b.get("eta_evidence"))
++                it = app.state.s.outbox.approve(id, b.get("approver"), eta_evidence=b.get("eta_evidence"), funder_id=b.get("funder_id"))
+         except ReleaseGateError as e:
+             raise HTTPException(409, str(e))
+         except (LedgerError, KeyError) as e:
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/finance.py hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/finance.py
+--- v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/finance.py	2026-12-01 22:44:46
++++ hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/finance.py	2026-12-01 22:49:30
+@@ -43,17 +43,52 @@
+     return f == "HV" or f.startswith(("HV_", "HV-", "NATIVE"))
+ 
+ 
++# Explicit allowlist of licensed third-party funders (Stage 1). Default INVOLIV is OPEN:
++# Mozi + legal confirmation pending. Changes are a logged config action, not a code edit.
++import json as _json, time as _time
++DEFAULT_ALLOWED_THIRD_PARTY_FUNDERS = frozenset({"INVOLIV"})
++ALLOWED_THIRD_PARTY_FUNDERS = set(DEFAULT_ALLOWED_THIRD_PARTY_FUNDERS)
++ALLOWLIST_LOG = []  # entries: funder_id, approver, timestamp, action
++
++
++def _norm(funder_id):
++    return funder_id.strip().upper() if isinstance(funder_id, str) else ""
++
++
++def allowlist_change(action, funder_id, approver, log_path=None, ts=None):
++    """Logged config action. action in {"add","remove"}. Requires a named approver.
++    Native/empty ids can never be added."""
++    f = _norm(funder_id)
++    if action not in ("add", "remove") or not f:
++        raise ValueError("bad allowlist change")
++    if not isinstance(approver, str) or not approver.strip():
++        raise ValueError("allowlist change requires approver name")
++    if action == "add" and is_native_funder(f):
++        raise CreditGateError(f"{NATIVE_CREDIT_CODE}: native funder cannot be allowlisted")
++    (ALLOWED_THIRD_PARTY_FUNDERS.add if action == "add" else ALLOWED_THIRD_PARTY_FUNDERS.discard)(f)
++    e = {"action": action, "funder_id": f, "approver": approver.strip(),
++         "timestamp": ts or _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime())}
++    ALLOWLIST_LOG.append(e)
++    if log_path:
++        with open(log_path, "a") as fh:
++            fh.write(_json.dumps(e, sort_keys=True) + "\n")
++    return e
++
++
+ def credit_gate(funder_id):
+-    """Allowed only for a named, non-native (licensed third-party) funder. Never raises."""
++    """Allowed only for a funder on the explicit allowlist. Never raises. Empty, native,
++    internal and unlisted ids are refused."""
+     if is_native_funder(funder_id):
+         return {"allowed": False, "available": 0, "reason": NATIVE_CREDIT_CODE}
++    if _norm(funder_id) not in ALLOWED_THIRD_PARTY_FUNDERS:
++        return {"allowed": False, "available": 0, "reason": "FUNDER_NOT_ALLOWLISTED"}
+     return {"allowed": True, "reason": "THIRD_PARTY_FUNDER"}
+ 
+ 
+ def assert_credit_allowed(funder_id):
+     g = credit_gate(funder_id)
+     if not g["allowed"]:
+-        raise CreditGateError(f"{NATIVE_CREDIT_CODE}: funder {funder_id!r}")
++        raise CreditGateError(f"{g['reason']}: funder {funder_id!r}")
+     return g
+ 
+ 
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/integration/outbox.py hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/integration/outbox.py
+--- v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/integration/outbox.py	2026-12-01 22:44:46
++++ hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/integration/outbox.py	2026-12-01 22:49:30
+@@ -33,7 +33,7 @@
+         for a in artifact["allocation"]:
+             groups[(a["hotel_id"], a["supplier_ref"], a["period"])].append(
+                 {"sku": a["sku"], "offer_id": a["offer_id"], "qty": a["qty"], "unit_price_egp": a["unit_price_egp"],
+-                 "route": a["route"], "conditional_on_eta_clearance": a["conditional_on_eta_clearance"]})
++                 "route": a["route"], "terms_days": a.get("pay_delay_days"), "conditional_on_eta_clearance": a["conditional_on_eta_clearance"]})
+         d = self._read()
+         ids = []
+         for (h, s, t), lines in sorted(groups.items()):
+@@ -47,7 +47,7 @@
+         self._write(d)
+         return ids
+ 
+-    def approve(self, intent_id, approver, eta_evidence=None):
++    def approve(self, intent_id, approver, eta_evidence=None, funder_id=None):
+         if not _is_named_human(approver):
+             raise LedgerError("write-back approval requires a named human")
+         d = self._read()
+@@ -56,7 +56,7 @@
+                        for e in self.ledger.read())
+         if not released:
+             raise LedgerError("artifact not released by a named human; cannot approve write-back")
+-        assert_funded_releasable(it["lines"], eta_evidence, it["hotel_id"], it["period"])  # fail closed
++        assert_funded_releasable(it["lines"], eta_evidence, it["hotel_id"], it["period"], funder_id=funder_id)  # fail closed
+         it["status"] = "APPROVED_MOCK_NOT_SENT"
+         self._write(d)
+         self.ledger.append("WRITEBACK_APPROVED", "obxok:" + intent_id, {"intent_id": intent_id}, actor="human:" + approver)
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/release_gates.py hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/release_gates.py
+--- v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/release_gates.py	2026-12-01 22:44:46
++++ hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/hvccp/release_gates.py	2026-12-01 22:49:30
+@@ -1,9 +1,17 @@
+-"""Release gates (fail closed). FUNDED lines are awarded 'conditional on ETA clearance'
+-(finance.py, factoring-gate.ts); nothing FUNDED may be released or written back until a
+-verified etaTaxUuid is on record for that exact line."""
++"""Release gates (fail closed). Restricted lines (route FUNDED, or TERMS with a restricted
++payment-terms length) need (a) an allowlisted third-party funder and (b) a structured, verified,
++unexpired ETA record. ETA parts are INTERFACE ONLY, NOT VERIFIED AGAINST ETA (needs credentials).
++Endpoint reference: https://sdk.invoicing.eta.gov.eg  GET /api/v1.0/documents/{documentUUID}/details
++(exact response fields = OPEN, not checked)."""
++import time
++from datetime import datetime, timezone
++from .finance import credit_gate
+ 
+ ETA_CODE = "FUNDED_REQUIRES_VERIFIED_ETA_TAX_UUID"
+-ETA_VERIFIED_STATUS = "ACCEPTED"
++FUNDER_CODE = "RESTRICTED_LINE_REQUIRES_ALLOWLISTED_FUNDER"
++ETA_VALID_STATUS = "VALID"       # OPEN-PROPOSED: previously "ACCEPTED"; confirm against ETA docs
++RESTRICTED_TERMS_DAYS = frozenset({45, 60})  # NET_45 decided; NET_60 OPEN (unconfirmed)
++ETA_MAX_AGE_SECONDS = 24 * 3600              # OPEN-PROPOSED expiry window
+ 
+ 
+ class ReleaseGateError(RuntimeError):
+@@ -12,20 +20,61 @@
+         self.code, self.detail = code, detail
+ 
+ 
+-def _verified(ev):
+-    u = ev.get("etaTaxUuid") if isinstance(ev, dict) else None
+-    return isinstance(u, str) and bool(u.strip()) and ev.get("status") == ETA_VERIFIED_STATUS
++class EtaAdapter:
++    """Interface only. Implementations fetch GET /api/v1.0/documents/{uuid}/details and return
++    {eta_tax_uuid, eta_validation_status, eta_verified_at}. No live implementation shipped."""
++    def details(self, eta_tax_uuid):
++        raise NotImplementedError
+ 
+ 
+-def assert_funded_releasable(lines, eta_evidence, hotel_id, period):
+-    """lines: PO-draft lines (dicts with route, offer_id). eta_evidence: list of
+-    {hotel_id, offer_id, period, etaTaxUuid, status}. Raises ReleaseGateError(ETA_CODE) for any
+-    FUNDED line with no matching evidence, an empty/missing uuid, or a status other than ACCEPTED.
+-    No evidence (None) means every FUNDED line is refused."""
++def _ts(v):
++    if isinstance(v, (int, float)) and not isinstance(v, bool):
++        return float(v)
++    if isinstance(v, str):
++        try:
++            return datetime.fromisoformat(v.replace("Z", "+00:00")).astimezone(timezone.utc).timestamp()
++        except ValueError:
++            return None
++    return None
++
++
++def _verified(ev, now=None, max_age=ETA_MAX_AGE_SECONDS):
++    if not isinstance(ev, dict):
++        return False
++    u = ev.get("eta_tax_uuid")
++    if not (isinstance(u, str) and u.strip()):
++        return False
++    if ev.get("eta_verified") is not True or ev.get("eta_validation_status") != ETA_VALID_STATUS:
++        return False
++    t = _ts(ev.get("eta_verified_at"))
++    now = time.time() if now is None else now
++    return t is not None and t <= now + 60 and now - t <= max_age
++
++
++def is_restricted(line):
++    r = line.get("route")
++    return r == "FUNDED" or (r == "TERMS" and line.get("terms_days") in RESTRICTED_TERMS_DAYS)
++
++
++def assert_funded_releasable(lines, eta_evidence, hotel_id, period, funder_id=None, now=None):
++    """eta_evidence: list of {hotel_id, offer_id, period, eta_tax_uuid, eta_verified,
++    eta_validation_status, eta_verified_at}. Raises ReleaseGateError for any restricted line with
++    no allowlisted funder (FUNDER_CODE) or no strictly verified, unexpired ETA record (ETA_CODE)."""
+     ev = {(e.get("hotel_id"), e.get("offer_id"), e.get("period")): e for e in (eta_evidence or []) if isinstance(e, dict)}
+     for ln in lines:
+-        if ln.get("route") != "FUNDED":
++        if not is_restricted(ln):
+             continue
+-        if not _verified(ev.get((hotel_id, ln.get("offer_id"), period))):
++        if not credit_gate(funder_id)["allowed"]:
++            raise ReleaseGateError(FUNDER_CODE, {"funder_id": funder_id, "offer_id": ln.get("offer_id")})
++        if not _verified(ev.get((hotel_id, ln.get("offer_id"), period)), now):
+             raise ReleaseGateError(ETA_CODE, {"hotel_id": hotel_id, "offer_id": ln.get("offer_id"), "period": period})
+     return True
++
++
++def verify_with_adapter(adapter, eta_tax_uuid, now=None):
++    """Build a structured record from an adapter. Never trusts missing fields."""
++    d = adapter.details(eta_tax_uuid) or {}
++    st = d.get("eta_validation_status")
++    return {"eta_tax_uuid": eta_tax_uuid, "eta_validation_status": st,
++            "eta_verified": st == ETA_VALID_STATUS and d.get("eta_tax_uuid") == eta_tax_uuid,
++            "eta_verified_at": d.get("eta_verified_at")}
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/tests/conftest.py hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/tests/conftest.py
+--- v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/tests/conftest.py	2026-12-01 22:44:46
++++ hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/tests/conftest.py	2026-12-01 23:49:02
+@@ -11,3 +11,13 @@
+ @pytest.fixture(scope="session")
+ def prof():
+     return json.load(open(os.path.join(ROOT, "profiles", "hv_plan_v2.json")))
++
++
++@pytest.fixture
++def funder_fnd1():
++    """Opt-in: tests that release FUNDED/NET_45/NET_60 lines with funder FND-1 request this fixture. Not autouse: an autouse fixture that imports hvccp.finance changed solver results in test_core (cause UNVERIFIED)."""
++    from hvccp import finance
++    saved = set(finance.ALLOWED_THIRD_PARTY_FUNDERS)
++    finance.allowlist_change("add", "FND-1", "test-fixture")
++    yield
++    finance.ALLOWED_THIRD_PARTY_FUNDERS.clear(); finance.ALLOWED_THIRD_PARTY_FUNDERS.update(saved)
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/tests/test_api.py hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/tests/test_api.py
+--- v2/grok-solver-package/hv-ccp-65f4e1e/engine-src/tests/test_api.py	2026-12-01 22:44:46
++++ hv-ccp-lab/grok-solver-package/hv-ccp-65f4e1e/engine-src/tests/test_api.py	2026-12-01 23:49:02
+@@ -71,20 +71,22 @@
+     assert client.get("/v1/decisions/..%2F..%2Fetc", headers=H("ops4")).status_code in (400, 404)
+ 
+ 
+-def test_release_outbox_evidence(client, decided):
++def test_release_outbox_evidence(client, decided, funder_fnd1):
+     h = decided["artifactHash"]
+     assert client.post("/v1/releases", headers=H("ops4"), json={"decision_id": h, "approver": "agent:x"}).status_code == 409
+     ids = client.post("/v1/outbox", headers=H("ops4"), json={"decision_id": h}).json()["intent_ids"]
+     assert client.post(f"/v1/outbox/{ids[0]}/approve", headers=H("ops4"), json={"approver": "Moataz Ghani"}).status_code == 409
+     assert client.post("/v1/releases", headers=H("ops4"), json={"decision_id": h, "approver": "Moataz Ghani"}).status_code == 200
+     it = next(i for i in client.get("/v1/outbox", headers=H("ops4")).json()["intents"] if i["intent_id"] == ids[0])
+-    funded = [ln for ln in it["lines"] if ln["route"] == "FUNDED"]
++    funded = [ln for ln in it["lines"] if ln["route"] == "FUNDED" or (ln["route"] == "TERMS" and ln.get("terms_days") in (45, 60))]
+     if funded:  # FUNDED lines cannot be approved without a verified etaTaxUuid (fail closed)
+         r0 = client.post(f"/v1/outbox/{ids[0]}/approve", headers=H("ops4"), json={"approver": "Moataz Ghani"})
+-        assert r0.status_code == 409 and "FUNDED_REQUIRES_VERIFIED_ETA_TAX_UUID" in r0.text
+-    ev = [{"hotel_id": it["hotel_id"], "offer_id": ln["offer_id"], "period": it["period"], "etaTaxUuid": "ETA-TEST-1", "status": "ACCEPTED"}
++        assert r0.status_code == 409 and "RESTRICTED_LINE_REQUIRES_ALLOWLISTED_FUNDER" in r0.text
++        r1 = client.post(f"/v1/outbox/{ids[0]}/approve", headers=H("ops4"), json={"approver": "Moataz Ghani", "funder_id": "FND-1"})
++        assert r1.status_code == 409 and "FUNDED_REQUIRES_VERIFIED_ETA_TAX_UUID" in r1.text
++    ev = [{"hotel_id": it["hotel_id"], "offer_id": ln["offer_id"], "period": it["period"], "eta_tax_uuid": "ETA-TEST-1", "eta_verified": True, "eta_validation_status": "VALID", "eta_verified_at": __import__("time").time()}
+           for ln in funded]
+-    r = client.post(f"/v1/outbox/{ids[0]}/approve", headers=H("ops4"), json={"approver": "Moataz Ghani", "eta_evidence": ev})
++    r = client.post(f"/v1/outbox/{ids[0]}/approve", headers=H("ops4"), json={"approver": "Moataz Ghani", "eta_evidence": ev, "funder_id": "FND-1"})
+     assert r.json()["status"] == "APPROVED_MOCK_NOT_SENT"
+     pack = client.get(f"/v1/evidence/{h}", headers=H("fund4")).json()
+     v = client.post("/v1/evidence/verify", headers=H("fund4"), json={"pack": pack}).json()
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/lab/src/stress_large_basket.py hv-ccp-lab/lab/src/stress_large_basket.py
+--- v2/lab/src/stress_large_basket.py	1970-01-01 02:00:00
++++ hv-ccp-lab/lab/src/stress_large_basket.py	2026-12-01 23:55:18
+@@ -0,0 +1,105 @@
++"""Stage 1 stress: large basket on SYNTHETIC generated data only (no dataset downloads).
++Thresholds 90% coverage / 3% quality lift are Grok's unsourced targets (OPEN): this script only
++MEASURES and reports them. Usage: python stress_large_basket.py N_HOTELS N_SKUS T SEED TIME_LIMIT_S"""
++import json, math, sys, time
++from pathlib import Path
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
++import calibrated_gen as cg                      # noqa: E402  (adds engine-src to sys.path)
++from presolve_descoping import descoped_records  # noqa: E402
++from g0_metric import build_actual_price_index, compute_delta_quality, is_perishable_sku  # noqa: E402
++from hvccp.engine import run_decision            # noqa: E402
++
++PROFILE_PATH = HERE.parent / "profiles" / "hv_plan_v2_lab_hardfill.json"
++LOCK = {"threads": 1, "random_seed": 0, "mip_rel_gap": "0.01"}   # determinism lock
++
++
++def extend_catalog(n_skus):
++    base = list(cg.SKU_CATALOG[:12])
++    for i in range(len(cg.SKU_CATALOG), n_skus):
++        sku, cat, unit, en, ar, p = base[i % 12]
++        cg.SKU_CATALOG.append((f"{sku}-S{i:04d}", cat, unit, f"{en} #{i}", f"{ar} {i}", p))
++
++
++def locked_profile(time_limit=None):
++    prof = json.loads(PROFILE_PATH.read_text())
++    prof["solver_options"] = {**prof["solver_options"], **LOCK}
++    if time_limit:
++        prof["solver_options"]["time_limit"] = str(time_limit)
++    return prof
++
++
++def make_records(n_hotels, n_skus, T, seed, tight=True):
++    extend_catalog(n_skus)
++    recs = cg.generate_calibrated(n_hotels=n_hotels, n_skus=n_skus, T=T, seed=seed, opening_frac=0, par_frac=0,
++                                  capacity_mult=8, max_qty_mult=8, budget_slack="3.0", suspend_rate=0)
++    kept, findings = descoped_records(recs)
++    if tight:  # tight dry/cold storage: cap at 1.5x the peak period demand (perishables stay at 0)
++        peak = {}
++        for r in kept:
++            if r.get("record_type") == "demand":
++                k = (r["hotel_id"], r["sku"]); peak[k] = max(peak.get(k, 0), int(r["qty"]))
++        for r in kept:
++            if r.get("record_type") == "inventory" and not is_perishable_sku(r["sku"]):
++                k = (r["hotel_id"], r["sku"])
++                r["storage_max"] = max(int(r.get("par_min") or 0) + 1, int(r.get("opening_qty") or 0), math.ceil(1.5 * peak.get(k, 1)))
++    return kept, findings
++
++
++def has_float(o):
++    if isinstance(o, float):
++        return True
++    if isinstance(o, dict):
++        return any(has_float(v) for v in o.values())
++    if isinstance(o, list):
++        return any(has_float(v) for v in o)
++    return False
++
++
++def audit(kept, alloc):
++    rec, dem, inv = {}, {}, {}
++    for a in alloc:
++        k = (a["hotel_id"], a["sku"], int(a["period"])); rec[k] = rec.get(k, 0) + int(a["qty"])
++    for r in kept:
++        if r.get("record_type") == "demand":
++            dem[(r["hotel_id"], r["sku"], int(r["period"]))] = int(r["qty"])
++        elif r.get("record_type") == "inventory":
++            inv[(r["hotel_id"], r["sku"])] = r
++    per = {}
++    for (h, s, t) in dem:
++        per.setdefault((h, s), []).append(t)
++    carry_viol = cap_viol = n_perish_lines = 0
++    for (h, s), ts in per.items():
++        i = inv.get((h, s), {}); cur = int(i.get("opening_qty") or 0); smax = i.get("storage_max")
++        for t in sorted(ts):
++            cur += rec.get((h, s, t), 0) - dem[(h, s, t)]
++            if is_perishable_sku(s):
++                n_perish_lines += 1
++                carry_viol += cur > 0
++            elif smax is not None:
++                cap_viol += cur > int(smax)
++    return {"perishable_carry_violations": carry_viol, "storage_cap_violations": cap_viol, "perishable_hotel_sku_periods": n_perish_lines}
++
++
++def run_case(n_hotels, n_skus, T, seed, time_limit):
++    kept, findings = make_records(n_hotels, n_skus, T, seed)
++    prof = locked_profile(time_limit)
++    t0 = time.perf_counter(); out = run_decision(kept, prof); secs = time.perf_counter() - t0
++    art = out["artifact"]; alloc = art.get("allocation") or []
++    m = compute_delta_quality(demand_records=[r for r in kept if r.get("record_type") == "demand"], allocation=alloc,
++                              actual_price_index=build_actual_price_index(kept),
++                              inventory_records=[r for r in kept if r.get("record_type") == "inventory"])
++    res = {"n_hotels": n_hotels, "n_skus": n_skus, "T": T, "seed": seed, "status": art.get("status"),
++           "allocation_lines": len(alloc), "descoped_findings": len(findings), "solve_seconds": round(secs, 2),
++           "net_coverage_pct": round(m.coverage_pct, 4),
++           "delta_quality_pct": None if m.delta_quality_pct is None else round(m.delta_quality_pct, 4),
++           "perishable_period_fill_pct": round(m.perishable_period_fill_pct, 4),
++           "float_in_artifact": has_float(art), "artifactHash": out.get("artifactHash"),
++           "thresholds": "90% coverage and 3% lift = Grok unsourced targets, OPEN; values above are measured"}
++    res.update(audit(kept, alloc))
++    return res
++
++
++if __name__ == "__main__":
++    h, s, t, seed, tl = (int(x) for x in sys.argv[1:6])
++    print(json.dumps(run_case(h, s, t, seed, tl), sort_keys=True))
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/lab/src/test_gates_and_penalty.py hv-ccp-lab/lab/src/test_gates_and_penalty.py
+--- v2/lab/src/test_gates_and_penalty.py	2026-12-01 22:44:46
++++ hv-ccp-lab/lab/src/test_gates_and_penalty.py	2026-12-01 23:49:02
+@@ -91,23 +91,83 @@
+ LINES = [{"sku": "S", "offer_id": "O1", "qty": 1, "route": "FUNDED"}, {"sku": "T", "offer_id": "O2", "qty": 1, "route": "TERMS"}]
+ 
+ 
+-def test_funded_requires_verified_eta_tax_uuid_real_gate():
++@pytest.fixture(autouse=True)
++def _allowlist_reset():
++    saved = set(finance.ALLOWED_THIRD_PARTY_FUNDERS)
++    finance.allowlist_change("add", "FND-1", "test-fixture")
++    yield
++    finance.ALLOWED_THIRD_PARTY_FUNDERS.clear(); finance.ALLOWED_THIRD_PARTY_FUNDERS.update(saved)
++
++
++NOW = 1_800_000_000.0
++FUNDER = "INVOLIV"
++
++
++def _ev(**kw):
++    e = {"hotel_id": "H1", "offer_id": "O1", "period": 1, "eta_tax_uuid": "U-1", "eta_verified": True, "eta_validation_status": "VALID", "eta_verified_at": NOW}
++    e.update(kw)
++    return [e]
++
++
++def test_funded_requires_verified_eta_record_real_gate():
+     with pytest.raises(ReleaseGateError) as e:
+-        assert_funded_releasable(LINES, None, "H1", 1)
++        assert_funded_releasable(LINES, None, "H1", 1, funder_id=FUNDER, now=NOW)
+     assert e.value.code == ETA_CODE == "FUNDED_REQUIRES_VERIFIED_ETA_TAX_UUID"
+-    for bad in ({"etaTaxUuid": "", "status": "ACCEPTED"}, {"etaTaxUuid": None, "status": "ACCEPTED"},
+-                {"etaTaxUuid": "U-1", "status": "PENDING"}, {"etaTaxUuid": "U-1"}):
+-        ev = [{"hotel_id": "H1", "offer_id": "O1", "period": 1, **bad}]
++    bads = ({"eta_tax_uuid": ""}, {"eta_tax_uuid": None}, {"eta_validation_status": "ACCEPTED"},
++            {"eta_validation_status": "INVALID"}, {"eta_verified": "true"}, {"eta_verified": False},
++            {"eta_verified_at": None}, {"eta_verified_at": NOW - 90000}, {"eta_verified_at": NOW + 99999})
++    for bad in bads:
+         with pytest.raises(ReleaseGateError):
+-            assert_funded_releasable(LINES, ev, "H1", 1)
+-    wrong_period = [{"hotel_id": "H1", "offer_id": "O1", "period": 2, "etaTaxUuid": "U-1", "status": "ACCEPTED"}]
++            assert_funded_releasable(LINES, _ev(**bad), "H1", 1, funder_id=FUNDER, now=NOW)
+     with pytest.raises(ReleaseGateError):
+-        assert_funded_releasable(LINES, wrong_period, "H1", 1)
+-    ok = [{"hotel_id": "H1", "offer_id": "O1", "period": 1, "etaTaxUuid": "U-1", "status": "ACCEPTED"}]
+-    assert assert_funded_releasable(LINES, ok, "H1", 1) is True
+-    assert assert_funded_releasable([LINES[1]], None, "H1", 1) is True  # non-FUNDED unaffected
++        assert_funded_releasable(LINES, _ev(period=2), "H1", 1, funder_id=FUNDER, now=NOW)
++    assert assert_funded_releasable(LINES, _ev(), "H1", 1, funder_id=FUNDER, now=NOW) is True
++    assert assert_funded_releasable([LINES[1]], None, "H1", 1, now=NOW) is True  # unrestricted TERMS unaffected
+ 
+ 
++def test_restricted_terms_lines_and_funder_allowlist():
++    from hvccp.release_gates import FUNDER_CODE
++    net45 = [{"offer_id": "O1", "route": "TERMS", "terms_days": 45}]
++    net60 = [{"offer_id": "O1", "route": "TERMS", "terms_days": 60}]
++    for ln in (net45, net60, LINES[:1]):
++        for fid in (None, "", "HV", "NATIVE_HV", "UNLISTED"):
++            with pytest.raises(ReleaseGateError) as e:
++                assert_funded_releasable(ln, _ev(), "H1", 1, funder_id=fid, now=NOW)
++            assert e.value.code == FUNDER_CODE
++        with pytest.raises(ReleaseGateError) as e:
++            assert_funded_releasable(ln, None, "H1", 1, funder_id=FUNDER, now=NOW)
++        assert e.value.code == ETA_CODE
++        assert assert_funded_releasable(ln, _ev(), "H1", 1, funder_id="involiv", now=NOW) is True
++
++
++def test_allowlist_change_is_logged_and_guarded(tmp_path):
++    lp = str(tmp_path / "al.jsonl")
++    with pytest.raises(ValueError):
++        finance.allowlist_change("add", "NEWFUND", "", log_path=lp)
++    with pytest.raises(finance.CreditGateError):
++        finance.allowlist_change("add", "HV_X", "Mozi", log_path=lp)
++    assert finance.credit_gate("NEWFUND")["reason"] == "FUNDER_NOT_ALLOWLISTED"
++    e = finance.allowlist_change("add", "newfund", "Mozi", log_path=lp, ts="2026-12-01T00:00:00Z")
++    assert e == {"action": "add", "funder_id": "NEWFUND", "approver": "Mozi", "timestamp": "2026-12-01T00:00:00Z"}
++    assert finance.credit_gate("NEWFUND")["allowed"] is True
++    finance.allowlist_change("remove", "NEWFUND", "Mozi", log_path=lp)
++    assert finance.credit_gate("NEWFUND")["allowed"] is False
++    assert len(open(lp).read().splitlines()) == 2
++    assert finance.DEFAULT_ALLOWED_THIRD_PARTY_FUNDERS == frozenset({"INVOLIV"})
++
++
++def test_eta_adapter_interface_only_mock():
++    from hvccp.release_gates import EtaAdapter, verify_with_adapter
++
++    class Mock(EtaAdapter):  # MOCK: interface only, not verified against ETA
++        def __init__(self, st): self.st = st
++        def details(self, u): return {"eta_tax_uuid": u, "eta_validation_status": self.st, "eta_verified_at": NOW}
++    assert verify_with_adapter(Mock("VALID"), "U-1")["eta_verified"] is True
++    assert verify_with_adapter(Mock("INVALID"), "U-1")["eta_verified"] is False
++    with pytest.raises(NotImplementedError):
++        verify_with_adapter(EtaAdapter(), "U-1")
++
++
+ def test_outbox_approve_refuses_funded_without_eta(tmp_path):
+     import hvccp.ledger as L
+     led = L.Ledger(str(tmp_path / "led.jsonl")) if hasattr(L, "Ledger") else None
+@@ -118,11 +178,18 @@
+          "unit_price_egp": "1.00", "route": "FUNDED", "conditional_on_eta_clearance": True}]}
+     (iid,) = ob.create_intents(art, h)
+     led.append("EXTRACTION_RELEASED", "release:" + h, {"artifactHash": h}, actor="human:Mona Ali")
++    from hvccp.release_gates import FUNDER_CODE
+     with pytest.raises(ReleaseGateError) as e:
+         ob.approve(iid, "Mona Ali")
++    assert e.value.code == FUNDER_CODE  # no allowlisted funder
++    with pytest.raises(ReleaseGateError) as e:
++        ob.approve(iid, "Mona Ali", funder_id=FUNDER)
+     assert e.value.code == ETA_CODE
+-    ev = [{"hotel_id": "H1", "offer_id": "O1", "period": 1, "etaTaxUuid": "U-1", "status": "ACCEPTED"}]
+-    assert ob.approve(iid, "Mona Ali", eta_evidence=ev)["status"] == "APPROVED_MOCK_NOT_SENT"
++    import time
++    ev = _ev(eta_verified_at=time.time())
++    with pytest.raises(ReleaseGateError):
++        ob.approve(iid, "Mona Ali", eta_evidence=ev)  # no allowlisted funder
++    assert ob.approve(iid, "Mona Ali", eta_evidence=ev, funder_id=FUNDER)["status"] == "APPROVED_MOCK_NOT_SENT"
+ 
+ 
+ # ---- Gap 3: zero native HV credit (hvccp/finance.py credit_gate; enforced in problem.build_problem) ----
+@@ -133,7 +200,9 @@
+         with pytest.raises(finance.CreditGateError) as e:
+             finance.assert_credit_allowed(fid)
+         assert e.value.code == "HV_NO_NATIVE_CREDIT"
+-    assert finance.credit_gate("FND-1")["allowed"] is True
++    finance.ALLOWED_THIRD_PARTY_FUNDERS.discard("FND-1")
++    assert finance.credit_gate("FND-1")["reason"] == "FUNDER_NOT_ALLOWLISTED"
++    assert finance.credit_gate("INVOLIV")["allowed"] is True
+ 
+ 
+ def _rebate_profile():
+diff -ruN -x __pycache__ -x .pytest_cache -x *.pyc v2/lab/src/test_stage1_determinism_stress.py hv-ccp-lab/lab/src/test_stage1_determinism_stress.py
+--- v2/lab/src/test_stage1_determinism_stress.py	1970-01-01 02:00:00
++++ hv-ccp-lab/lab/src/test_stage1_determinism_stress.py	2026-12-01 23:57:00
+@@ -0,0 +1,30 @@
++"""Stage 1 tests: determinism lock and large-basket invariants on SYNTHETIC data.
++90% coverage / 3% lift are Grok's unsourced targets (OPEN) and are NOT asserted here."""
++import json, subprocess, sys
++from pathlib import Path
++import stress_large_basket as S
++
++HERE = Path(__file__).resolve().parent
++
++
++def test_lock_values_in_profile():
++    so = S.locked_profile()["solver_options"]
++    assert so["threads"] == 1 and so["random_seed"] == 0 and so["mip_rel_gap"] == "0.01"
++
++
++def test_repeat_runs_identical_hash_and_cross_process():
++    r1 = S.run_case(2, 24, 3, 5, 0)
++    r2 = S.run_case(2, 24, 3, 5, 0)
++    assert r1["artifactHash"] and r1["artifactHash"] == r2["artifactHash"]
++    out = subprocess.run([sys.executable, str(HERE / "stress_large_basket.py"), "2", "24", "3", "5", "0"],
++                         capture_output=True, text=True, check=True, cwd=str(HERE)).stdout.strip().splitlines()[-1]
++    assert json.loads(out)["artifactHash"] == r1["artifactHash"]
++
++
++def test_stress_invariants_small_synthetic():
++    r = S.run_case(3, 48, 4, 9, 0)
++    assert r["status"] in ("FEASIBLE_CERTIFIED", "OPTIMAL", "OPTIMAL_WITHIN_GAP"), r["status"]
++    assert r["perishable_carry_violations"] == 0
++    assert r["storage_cap_violations"] == 0
++    assert r["float_in_artifact"] is False
++    assert r["net_coverage_pct"] > 0   # measured value only; the 90% threshold is OPEN

@@ -1,0 +1,23 @@
+{
+  "case": "mid_25h_8sku",
+  "ok": false,
+  "findings": [
+    {
+      "level": "WARN",
+      "code": "STATUS_NOT_OPTIMAL",
+      "detail": "BLOCKED"
+    },
+    {
+      "level": "FAIL",
+      "code": "CERTIFICATE_NOT_PASS",
+      "detail": null
+    },
+    {
+      "level": "INFO",
+      "code": "LAB_BOUNDARIES",
+      "detail": "shadow-only; no PO; no payment; no funder movement; metric not billing base"
+    }
+  ],
+  "recomputed_pass_g0": false,
+  "recomputed_stop_g0": true
+}

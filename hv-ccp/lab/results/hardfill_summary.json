@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "case": "pilot_1h",
+      "status": "OPTIMAL_WITHIN_GAP",
+      "cert": "PASS",
+      "delta_quality_pct": 24.7013,
+      "net_coverage_pct": 100.0,
+      "t_solve_ms": 557.7,
+      "g0_pass": true,
+      "reviewer_ok": true,
+      "alloc_lines": 8,
+      "n_hotels": 1,
+      "n_skus": 8,
+      "T": 4,
+      "seed": 3
+    },
+    {
+      "case": "mid_25h",
+      "status": "FEASIBLE_CERTIFIED",
+      "cert": "PASS",
+      "delta_quality_pct": 18.0456,
+      "net_coverage_pct": 100.0,
+      "t_solve_ms": 13610.2,
+      "g0_pass": true,
+      "reviewer_ok": true,
+      "alloc_lines": 300,
+      "n_hotels": 25,
+      "n_skus": 12,
+      "T": 4,
+      "seed": 42
+    },
+    {
+      "case": "mid_100h",
+      "status": "FEASIBLE_CERTIFIED",
+      "cert": "PASS",
+      "delta_quality_pct": 21.8777,
+      "net_coverage_pct": 100.0,
+      "t_solve_ms": 40709.8,
+      "g0_pass": true,
+      "reviewer_ok": true,
+      "alloc_lines": 1200,
+      "n_hotels": 100,
+      "n_skus": 12,
+      "T": 3,
+      "seed": 7
+    }
+  ],
+  "p50_ms": 13610.2,
+  "p95_ms": 13610.2,
+  "g0_all_pass": true,
+  "reviewer_all_ok": true
+}
