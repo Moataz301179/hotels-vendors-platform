@@ -13,12 +13,12 @@ const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
     ar: ["راجع التسليمات عند الرصيف", "طابق كل بند تسليم مع طلبه من الهاتف وأرفق صور الإثبات."],
   },
   {
-    en: ["Inbound queue", "Track scheduled deliveries, flagged variances, and the next operational handoff."],
-    ar: ["شاهد ما هو جاهز للاستلام", "عرض واحد للتسليمات الواردة والاستثناءات والتسليم التالي."],
+    en: ["Incoming deliveries", "See which deliveries are due, which have variances, and what the receiving team handles next."],
+    ar: ["تابع التسليمات الواردة", "اعرف التسليمات المستحقة، وما بها من استثناءات، وما يتولاه فريق الاستلام بعدها."],
   },
   {
-    en: ["Product reference & requests", "Look up reference items and start a purchase request from mobile."],
-    ar: ["تصفح مراجع المنتجات", "ابحث في كتالوج الضيافة وابدأ طلبك من التطبيق نفسه."],
+    en: ["Product lookup and requests", "Find a catalogue item and start a purchase request without leaving the app."],
+    ar: ["ابحث عن المنتجات واطلبها", "ابحث عن بند في الكتالوج وابدأ طلب شراء دون مغادرة التطبيق."],
   },
 ];
 
@@ -75,9 +75,6 @@ export function HomeHovinSection() {
                 </li>
               ))}
             </ul>
-            <p className={styles.note}>
-              {isArabic ? "للتوضيح فقط. التطبيق غير متاح بعد كخدمة مباشرة." : "Illustrative screens. Not yet live."}
-            </p>
             <a className={styles.link} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more about HOVIN"}</a>
           </div>
           <div className={styles.stage} aria-hidden="true">
