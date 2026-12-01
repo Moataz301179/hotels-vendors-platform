@@ -96,13 +96,11 @@ def _check(seed, T, facility, prof, cap):
         assert a["objective_p"] == best
 
 
+# TODO (revisit in final touch-up): optional vs always-on. Cases 22 and 23 have 8 eligible lines, so the brute force
+# takes about 13 minutes. Mozi decided to run all 9 cases in the default suite for now (2026-12-02).
+BRUTE_CAP = int(os.environ.get("HV_BRUTE_CAP", "8"))
+
+
 @pytest.mark.parametrize("seed,T,facility", CASES)
 def test_milp_matches_bruteforce(seed, T, facility, prof):
-    _check(seed, T, facility, prof, 7)
-
-
-# Opt-in slow cases: brute force over 8 eligible lines (about 13 min). Deselected unless HV_RUN_SLOW=1.
-@pytest.mark.slow
-@pytest.mark.parametrize("seed,T,facility", [(22, 2, False), (23, 2, False)])
-def test_milp_matches_bruteforce_slow(seed, T, facility, prof):
-    _check(seed, T, facility, prof, int(os.environ.get("HV_BRUTE_CAP", "8")))
+    _check(seed, T, facility, prof, BRUTE_CAP)

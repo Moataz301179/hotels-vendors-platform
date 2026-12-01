@@ -22,15 +22,3 @@ def funder_fnd1():
     yield
     finance.ALLOWED_THIRD_PARTY_FUNDERS.clear(); finance.ALLOWED_THIRD_PARTY_FUNDERS.update(saved)
 
-
-def pytest_configure(config):
-    config.addinivalue_line("markers", "slow: opt-in slow tests, run with HV_RUN_SLOW=1")
-
-
-def pytest_collection_modifyitems(config, items):
-    import os
-    if os.environ.get("HV_RUN_SLOW") == "1":
-        return
-    keep = [i for i in items if "slow" not in i.keywords]
-    config.hook.pytest_deselected(items=[i for i in items if "slow" in i.keywords])
-    items[:] = keep
