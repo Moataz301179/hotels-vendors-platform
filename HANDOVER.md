@@ -1,5 +1,19 @@
 # HotelsVendors — Production-Ready Handover
 
+## Strategy — Pre-PO Cost Intelligence pilot design — 2026-11-22
+
+- **Source revision:** docs + shadow solver on branch `cursor/pre-po-cost-intelligence-pilot-f8ba` (commit recorded at merge). No production deploy; no money/PO writes.
+- **Changed scope:** Six-seat panel agreed one-truth architecture; **concept testified** via pure shadow module `lib/pre-po/one-truth/` + 11 vitest proofs (replay, profile tailoring, budget gate, no LLM on decision path). Primary product class. Does not change OpenCode rails scope.
+- **Artifacts:**
+  - `docs/strategy/pre-po-one-truth-concept-verification.md` — **concept verification record** (11/11 PASS).
+  - `lib/pre-po/one-truth/*` + `tests/unit/pre-po-one-truth-concept.spec.ts`
+  - `docs/strategy/pre-po-one-truth-solver-architecture-agreement.md` — seed of record.
+  - Exploration panel, wedge, 90-day beachhead, workbook templates.
+- **Verification evidence:** `npm run test:solver -- tests/unit/pre-po-one-truth-concept.spec.ts` → 11/11; sample freeze hashes in agent artifact `pre-po-one-truth-concept-verification.json`.
+- **Unresolved risks:** Devil gates still open for live hotels; synthetic SKUs only; ADR-0002 Proposed; no production wiring.
+- **UI placement (2026-11-22 follow-up):** Product name is **Cost Control Plane** (primary decision SaaS — not a “Pre-PO feature”). Standalone workspace at `/cost-control`. Legacy `/pre-po` redirects. API `GET /api/v2/cost-control/concept`. **Does not touch** OpenCode redesign surfaces (`dashboard`, `globals.css`, role nav). See `docs/strategy/pre-po-ui-placement.md`.
+- **Exact next action:** owner opens `/cost-control` as hotel user; OpenCode later wires first-class shell entry. Next product step = live beachhead data or Accept→RFQ only if authorized — not auto-PO.
+
 ## Deployed release — 2026-11-21 (supplier registry + dark toolbar; verified live)
 
 - **Source revision deployed:** `e771033dedb19b9364adbf2d95131427d94a5c33` on `main`. It contains code commit `c2e04907` (registry/search/toolbar, workspace preview fix, nav fix, mobile surfaces) plus docs commit `e771033d`. Previous deployed SHA was `fb2ea768`.
