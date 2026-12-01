@@ -260,9 +260,9 @@ function InvoiceVisual(ar: boolean) {
         </div>
         <p className={styles.invoiceMeta} dir="ltr">INV-2481 · PO-2481 · GRN-0412</p>
         <p className={styles.invoiceMeta} dir="ltr">Nile Linen Co. → Hurghada Resort · VAT 14%</p>
-        <div className={styles.metaRow}><span>{ar ? "منشفة حمام 70×140 (200)" : "Bath towel 70×140 · 200 × EGP 168"}</span><span>EGP 33,600</span></div>
+        <div className={styles.metaRow}><span>{ar ? "منشفة حمام 70×140 (200)" : "Bath towel 70×140 · 200 × EGP\u00A0168"}</span><span>EGP&nbsp;33,600</span></div>
         <p className={styles.lineMatch}>✓ {ar ? "مطابق للطلب والاستلام" : "Matched to PO + GRN"}</p>
-        <div className={styles.metaRow}><span>{ar ? "طقم ملاية 300TC (135)" : "Bed linen set 300TC · 135 × EGP 299"}</span><span>EGP 40,365</span></div>
+        <div className={styles.metaRow}><span>{ar ? "طقم ملاية 300TC (135)" : "Bed linen set 300TC · 135 × EGP\u00A0299"}</span><span>EGP&nbsp;40,365</span></div>
         <p className={styles.lineVariance}>! {ar ? "الاستلام 133 · ناقص 2 · للمراجعة" : "GRN received 133 · Short 2 · held for review"}</p>
         <div className={styles.metaRow}><span>{ar ? "الإجمالي قبل الضريبة" : "Subtotal"}</span><span>EGP 73,965</span></div>
         <div className={styles.metaRow}><span>{ar ? "ضريبة القيمة المضافة 14%" : "VAT 14% (illustrative)"}</span><span>EGP 10,355</span></div>
