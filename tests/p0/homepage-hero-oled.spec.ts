@@ -14,9 +14,10 @@ const folioCss = readFileSync("components/marketing/signal-folio.module.css", "u
 describe("homepage photographic introduction", () => {
   // Superseded: the old hero photograph / SignalFolio ordering pinned the previous homepage.
   // The Atelier homepage is rendered by HomepageEditorial, and its process trail must stay labelled as illustrative.
-  it("renders the editorial homepage and keeps the process trail labelled as not live proof", () => {
+  it("renders the editorial homepage and keeps the data scope labelled as not live proof", () => {
     expect(page).toContain("HomepageEditorial");
-    expect(hovin).toContain("Screens use illustrative sample data and reflect features in development or scope review.");
+    expect(editorial).toContain("Screens on this page show sample data. Solver integration, SAP, Odoo, Accounting and API connectors are not live yet.");
+    expect(hovin).toContain("Dock teams scan, record and flag exceptions on the phone; buyers approve from the same purchase record.");
   });
 
   it("shows the connected evidence path and labels the scenario as illustrative", () => {

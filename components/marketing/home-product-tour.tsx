@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
+import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 import { useLanguage } from "@/lib/i18n/language-context";
+import { useOnceFadeUp } from "./use-once-fade-up";
 import styles from "./home-product-tour.module.css";
 
 type Step = {
@@ -256,16 +257,13 @@ function DeckCard({
 export function HomeProductTour() {
   const { isArabic: ar } = useLanguage();
   const reduce = useReducedMotion();
-  const [deck, setDeck] = useState(false);
+  const deck = reduce === false;
   const [active, setActive] = useState(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const revealRef = useOnceFadeUp<HTMLElement>();
   const touch = useRef<{ x: number; y: number } | null>(null);
   const T = (en: string, arText: string) => (ar ? arText : en);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
-
-  useEffect(() => {
-    setDeck(!reduce);
-  }, [reduce]);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     if (deck) setActive(indexFor(p));
@@ -304,13 +302,13 @@ export function HomeProductTour() {
   }
 
   return (
-    <section className={styles.section} aria-labelledby="home-tour-title">
+    <section ref={revealRef} className={styles.section} aria-labelledby="home-tour-title">
       <div className={styles.band}>
         <div className={styles.shell}>
           <div className={styles.head}>
             <p className={styles.kicker}>{T("THE PURCHASE RECORD, END TO END", "سجل الشراء من أوله إلى آخره")}</p>
             <h2 id="home-tour-title">{T("How a Purchase Record Moves", "سجل واحد، خمس خطوات.")}</h2>
-            <p className={styles.headSub}>Follow a single item record from initial request through invoice reconciliation. Sample figures shown.</p>
+            <p className={styles.headSub}>{T("Follow a single item record from initial request through invoice reconciliation.", "تابع سجل صنف واحد من الطلب الأولي حتى مطابقة الفاتورة.")}</p>
           </div>
         </div>
       </div>

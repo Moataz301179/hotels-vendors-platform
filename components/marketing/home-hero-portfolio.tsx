@@ -1,76 +1,206 @@
 "use client";
 
 import Link from "next/link";
-import { SlideUp } from "./slide-up";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SlideUp } from "./slide-up";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { useOnceFadeUp } from "./use-once-fade-up";
 import styles from "./home-hero-portfolio.module.css";
-import { HERO_STATUS as S, type HeroStatus as Status } from "./home-hero-status";
-import { HovinReceivingDemo } from "./home-hovin-screens";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
-function Chip({ status, ar }: { status: Status; ar: boolean }) {
-  const label = ar ? { Live: "فعال", Partial: "جزئي", Planned: "مخطط" }[status] : status;
-  return <em className={styles.chip} data-status={status}>{label}</em>;
-}
-
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const out = (t: number) => 1 - Math.pow(1 - t, 3);
+const money = (value: number) => `EGP ${value.toLocaleString("en-US")}`;
+
+type PropertyId = "hurghada" | "sharm" | "cairo";
+type LineId = "towels" | "linen" | "shampoo";
+type StatusKind = "ready" | "held" | "matched";
+
+type Property = {
+  id: PropertyId;
+  nameEn: string;
+  nameAr: string;
+  qty: Record<LineId, number>;
+  approverEn: string;
+  approverAr: string;
+};
+
+const PROPERTIES: readonly Property[] = [
+  {
+    id: "hurghada",
+    nameEn: "Hurghada Resort",
+    nameAr: "منتجع الغردقة",
+    qty: { towels: 200, linen: 135, shampoo: 2000 },
+    approverEn: "Finance Director",
+    approverAr: "المدير المالي",
+  },
+  {
+    id: "sharm",
+    nameEn: "Sharm Bay Hotel",
+    nameAr: "فندق خليج شرم",
+    qty: { towels: 120, linen: 80, shampoo: 900 },
+    approverEn: "Group CFO",
+    approverAr: "المدير المالي للمجموعة",
+  },
+  {
+    id: "cairo",
+    nameEn: "Cairo Nile Suites",
+    nameAr: "أجنحة النيل بالقاهرة",
+    qty: { towels: 90, linen: 60, shampoo: 600 },
+    approverEn: "Finance Director",
+    approverAr: "المدير المالي",
+  },
+];
+
+type Line = { id: LineId; en: string; ar: string; unit: number; lead: number; short: number };
+
+const LINES: readonly Line[] = [
+  { id: "towels", en: "Bath towels 70×140", ar: "مناشف حمام 70×140", unit: 168, lead: 5, short: 0 },
+  { id: "linen", en: "Bed linen 300TC", ar: "طقم ملاية 300TC", unit: 299, lead: 4, short: 2 },
+  { id: "shampoo", en: "Shampoo 30ml", ar: "شامبو 30 مل", unit: 12, lead: 2, short: 0 },
+];
+
+const RATIONALE: Record<LineId, { en: string; ar: string; tokensEn: string[]; tokensAr: string[] }> = {
+  towels: {
+    en: "The lowest total inside the 5-day window, with no receiving exception on this line.",
+    ar: "أقل إجمالي داخل نافذة 5 أيام، دون أي استثناء استلام في هذا البند.",
+    tokensEn: ["Lowest total", "5-day lead", "No exception"],
+    tokensAr: ["أقل إجمالي", "تسليم 5 أيام", "لا استثناء"],
+  },
+  linen: {
+    en: "Held: receiving is 2 units short of the order and the invoice. The Solver draft shows the trade-off and holds EGP 598 before settlement.",
+    ar: "معلق: الاستلام ناقص وحدتين عن الطلب والفاتورة. توضح مسودة سولفر المقايضة وتحتفظ بـ 598 جنيهًا قبل التسوية.",
+    tokensEn: ["2 units short", "EGP 598 held", "Awaiting sign-off"],
+    tokensAr: ["ناقص وحدتين", "598 جنيهًا معلقة", "في انتظار الاعتماد"],
+  },
+  shampoo: {
+    en: "Matched across purchase order, receipt and invoice. The ETA fields are shown as a sample match.",
+    ar: "مطابق بين أمر الشراء والاستلام والفاتورة. حقول ETA معروضة كمطابقة توضيحية.",
+    tokensEn: ["PO = GRN = INV", "No variance", "ETA sample"],
+    tokensAr: ["الطلب = الاستلام = الفاتورة", "لا فروق", "عينة ETA"],
+  },
+};
+
+const STATUS_COPY: Record<StatusKind, { en: string; ar: string }> = {
+  ready: { en: "Ready", ar: "جاهز" },
+  held: { en: "Held", ar: "معلق" },
+  matched: { en: "Matched", ar: "مطابق" },
+};
+
+function statusFor(line: Line): StatusKind {
+  if (line.short > 0) return "held";
+  return line.id === "shampoo" ? "matched" : "ready";
+}
 
 export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {}) {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
   const wrap = useRef<HTMLDivElement>(null);
   const cover = useRef<HTMLDivElement>(null);
-  const dash = useRef<HTMLDivElement>(null);
-  const phone = useRef<HTMLDivElement>(null);
-  const [phoneOn, setPhoneOn] = useState(false);
-  const [frame, setFrame] = useState(0);
+  const execLayer = useRef<HTMLDivElement>(null);
+  const execReveal = useOnceFadeUp<HTMLDivElement>();
+  const [propId, setPropId] = useState<PropertyId>("hurghada");
+  const [lineId, setLineId] = useState<LineId>("linen");
+
+  const property = PROPERTIES.find((p) => p.id === propId) ?? PROPERTIES[0];
+  const rows = LINES.map((line) => {
+    const qty = property.qty[line.id];
+    return {
+      ...line,
+      qty,
+      grn: qty - line.short,
+      held: line.short * line.unit,
+      total: qty * line.unit,
+      status: statusFor(line),
+    };
+  });
+  const planNet = rows.reduce((sum, row) => sum + row.total, 0);
+  const heldTotal = rows.reduce((sum, row) => sum + row.held, 0);
+  const netAfterHold = planNet - heldTotal;
+  const vat = Math.round(netAfterHold * 0.14);
+  const total = netAfterHold + vat;
+  const demand = rows.reduce((sum, row) => sum + row.qty, 0);
+  const selected = rows.find((row) => row.id === lineId) ?? rows[0];
+  const rationale = RATIONALE[selected.id];
+  const announce = ar
+    ? `${property.nameAr}، ${selected.ar}: ${rationale.ar} الإجمالي ${money(total)}.`
+    : `${property.nameEn}, ${selected.en}: ${rationale.en} Total ${money(total)}.`;
+
+  const inputs = [
+    { en: "Demand", ar: "الطلب", value: `${demand.toLocaleString("en-US")} ${T("units", "وحدة")}` },
+    { en: "Low stock", ar: "مخزون منخفض", value: T("4 lines", "4 بنود") },
+    { en: "Due this week", ar: "مستحق هذا الأسبوع", value: T("3 deliveries", "3 تسليمات") },
+    { en: "Budget", ar: "الميزانية", value: "82%" },
+    { en: "Credit", ar: "الائتمان", value: T("OK", "سليم") },
+    { en: "Offers", ar: "العروض", value: T("6 per line", "6 لكل بند") },
+  ];
 
   useEffect(() => {
-    if (!phoneOn || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setFrame((f) => (f + 1) % 3), 2800);
-    return () => window.clearInterval(id);
-  }, [phoneOn]);
+    const wrapEl = wrap.current;
+    const coverEl = cover.current;
+    const execEl = execLayer.current;
+    if (!wrapEl || !coverEl || !execEl) return;
 
-  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setPhoneOn(true);
+      execEl.removeAttribute("inert");
+      execEl.removeAttribute("aria-hidden");
       return;
     }
-    const el = wrap.current;
-    if (!el) return;
+
     let raf = 0;
     const apply = () => {
       raf = 0;
-      const r = el.getBoundingClientRect();
-      const span = Math.max(1, r.height - window.innerHeight);
-      const p = clamp(-r.top / span);
-      const f = inOut(clamp(p / 0.45));
-      if (cover.current) {
-        cover.current.style.transform = `rotateX(${(-180 * f).toFixed(2)}deg)`;
-        cover.current.style.pointerEvents = p > 0.02 ? "none" : "auto";
+      if (window.innerWidth <= 720) {
+        coverEl.style.transform = "";
+        coverEl.style.opacity = "";
+        execEl.style.transform = "";
+        execEl.style.opacity = "";
+        coverEl.removeAttribute("aria-hidden");
+        execEl.removeAttribute("inert");
+        execEl.removeAttribute("aria-hidden");
+        return;
       }
-      if (dash.current) {
-        dash.current.style.transform = `translateY(${((1 - f) * 3).toFixed(2)}%) scale(${(0.94 + 0.06 * f).toFixed(4)})`;
+
+      const rect = wrapEl.getBoundingClientRect();
+      const span = Math.max(1, rect.height - window.innerHeight);
+      const p = clamp(-rect.top / span);
+      const coverF = out(clamp(p / 0.55));
+      const execF = out(clamp(p / 0.35));
+
+      coverEl.style.transform = `translate3d(0, ${(-104 * coverF).toFixed(2)}%, 0)`;
+      coverEl.style.opacity = String(1 - clamp(p / 0.42));
+      coverEl.style.pointerEvents = p > 0.02 ? "none" : "auto";
+      execEl.style.transform = `translate3d(0, ${((1 - execF) * 5).toFixed(2)}%, 0)`;
+      execEl.style.opacity = String(0.55 + 0.45 * execF);
+
+      if (p > 0.34) {
+        coverEl.setAttribute("aria-hidden", "true");
+        execEl.removeAttribute("inert");
+        execEl.removeAttribute("aria-hidden");
+      } else {
+        coverEl.removeAttribute("aria-hidden");
+        execEl.setAttribute("inert", "");
+        execEl.setAttribute("aria-hidden", "true");
       }
-      const e = out(clamp((p - 0.55) / 0.25));
-      if (phone.current) {
-        phone.current.style.transform = `translateY(${((1 - e) * 115).toFixed(2)}%) scale(${(0.82 + 0.18 * e).toFixed(4)})`;
-        phone.current.style.opacity = String(e);
-      }
-      setPhoneOn(p > 0.55);
     };
-    const on = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+
     apply();
-    window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on);
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
+
+  const statusClass = (status: StatusKind) =>
+    status === "held" ? styles.badgeHeld : status === "matched" ? styles.badgeMatched : styles.badgeReady;
 
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
@@ -90,88 +220,162 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
 
       <div className={styles.book} ref={wrap}>
         <div className={styles.stage}>
-          <div className={styles.dashLayer}>
-            <div className={styles.dash} ref={dash} data-frame={frame}>
-              <aside className={styles.appSide} aria-hidden="true">
-                <b>HotelsVendors</b>
-                <span>{T("Orders", "الطلبات")}</span><span data-on="1">{T("Approvals", "الموافقات")}</span><span>{T("Receiving", "الاستلام")}</span><span>{T("Invoices", "الفواتير")}</span><span>{T("Marketplace", "السوق")}</span>
-              </aside>
-              <div className={styles.dashMain}>
-                <div className={styles.webCard} role="img" aria-label={T("HotelsVendors web app portfolio, demo data", "لوحة تطبيق الويب HotelsVendors، بيانات تجريبية")}>
-                  <div className={styles.webBar}>
-                    <strong>{T("Portfolio", "المحفظة")}</strong>
-                    <span className={styles.pill}>{T("All hotels", "كل الفنادق")}</span>
-                    <span className={styles.pill}>{T("This month", "هذا الشهر")}</span>
-                    <span className={styles.spacer} />
-                    
-                    <span className={styles.appTag}>{T("HotelsVendors web app", "تطبيق الويب HotelsVendors")}</span>
-                  </div>
+          <div className={styles.execLayer} ref={execLayer} dir={ar ? "rtl" : "ltr"}>
+            <div className={styles.exec} ref={execReveal}>
+              <header className={styles.execTop}>
+                <div>
+                  <p className={styles.execKicker}>{T("SOLVER · DECISION ENGINE", "سولفر · محرك القرار")}</p>
+                  <h2 className={styles.execTitle}>{T("A plan the CFO can sign.", "خطة يستطيع المدير المالي اعتمادها.")}</h2>
+                </div>
+                <span className={styles.execBadge}>{T("Solver draft", "مسودة سولفر")}</span>
+              </header>
 
-                  <div className={styles.kpis}>
-                    <div><span>{T("Awaiting approval", "بانتظار الموافقة")} <Chip status={S.approval} ar={ar} /></span><b>EGP 75,800</b><i className={styles.kpiBar} /></div>
-                    <div><span>{T("Cost", "التكلفة")} <Chip status={S.cost} ar={ar} /></span><b>EGP 412k <small>{T("this month", "هذا الشهر")}</small></b></div>
-                    <div><span>{T("Wastage", "الهدر")} <Chip status={S.wastage} ar={ar} /></span><b>2.1% <small>{T("from counts", "من الجرد")}</small></b></div>
-                  </div>
+              <div className={styles.execProps} role="group" aria-label={T("Choose a property", "اختر عقارًا")}>
+                {PROPERTIES.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={styles.execPropBtn}
+                    aria-pressed={item.id === propId}
+                    onClick={() => setPropId(item.id)}
+                  >
+                    {ar ? item.nameAr : item.nameEn}
+                  </button>
+                ))}
+              </div>
 
-                  <div className={styles.chartCard} aria-hidden="true">
-                    <span>{T("Monthly spend by hotel", "الإنفاق الشهري حسب الفندق")}</span>
-                    <svg viewBox="0 0 300 40" preserveAspectRatio="none">
-                      <line className={styles.g} x1="0" x2="300" y1="10" y2="10" /><line className={styles.g} x1="0" x2="300" y1="20" y2="20" /><line className={styles.g} x1="0" x2="300" y1="30" y2="30" />
-                      <polyline className={`${styles.l} ${styles.l1}`} points="5,30 65,20 125,24 185,10 245,14 295,3" />
-                      <polyline className={`${styles.l} ${styles.l2}`} points="5,34 65,31 125,20 185,25 245,17 295,15" />
-                      <polyline className={`${styles.l} ${styles.l3}`} points="5,38 65,35 125,36 185,31 245,32 295,26" />
-                    </svg>
+              <div className={styles.execRibbon}>
+                {inputs.map((item) => (
+                  <div className={styles.execInput} key={item.en}>
+                    <span>{ar ? item.ar : item.en}</span>
+                    <b><bdi dir="ltr">{item.value}</bdi></b>
                   </div>
+                ))}
+              </div>
 
-                  <div className={styles.panels}>
-                    <div className={styles.panel}>
-                      <h3>{T("Invoice scan", "مسح الفاتورة")} <Chip status={S.invoiceLink} ar={ar} /></h3>
-                      <ul className={styles.rows}>
-                        <li><span>INV-8830 · PO-2411</span><b data-tone="warn">{T("ETA ID pending", "المعرّف الضريبي معلق")}</b></li>
-                        <li><span>INV-8821 · PO-2398</span><b data-ok="1" data-tone="ok">{T("Matched · ETA ID accepted", "مطابقة · المعرّف مقبول")}</b></li>
-                        <li><span>INV-8826 · PO-2407</span><b data-tone="bad">{T("Short received: 48 of 60", "استلام ناقص: 48 من 60")}</b></li>
-                      </ul>
-                      <div className={styles.scanZone}>
-                        <span>{T("Scan a paper invoice", "مسح فاتورة ورقية")}</span>
-                        <Chip status={S.invoiceScan} ar={ar} />
-                      </div>
+              <div className={styles.execGrid}>
+                <div className={styles.execCol}>
+                  <section className={styles.panel} aria-labelledby="exec-plan-title">
+                    <div className={styles.panelHead}>
+                      <h3 id="exec-plan-title" className={styles.panelTitle}>{T("Plan lines", "بنود الخطة")}</h3>
+                      <span className={styles.panelMeta}>{ar ? property.nameAr : property.nameEn}</span>
                     </div>
-
-                    <div className={styles.panelStack}>
-                      <div className={styles.panel}>
-                        <h3>{T("Cost & wastage", "التكلفة والهدر")} <Chip status={S.costWastage} ar={ar} /></h3>
-                        <ul className={styles.watch}>
-                          <li data-tone="warn">{T("Cleaning chemicals spend up 12%", "إنفاق مواد التنظيف ارتفع 12%")}</li>
-                          <li data-tone="mid">{T("Count variance: olive oil, 3 L short", "فرق جرد: زيت الزيتون ناقص 3 لتر")}</li>
-                          <li data-tone="ok">{T("Linen cost within last month's range", "تكلفة الكتان ضمن نطاق الشهر الماضي")}</li>
-                        </ul>
-                      </div>
-                      <div className={styles.panel}>
-                        <h3>{T("Predictive cost", "التكلفة التنبؤية")} <Chip status={S.predictive} ar={ar} /></h3>
-                        <ul className={styles.rows}>
-                          <li><span>{T("Bath towels 70x140", "مناشف حمام 70x140")}</span><b>200 {T("pcs", "قطعة")}</b></li>
-                          <li><span>{T("Rice 25kg", "أرز 25 كجم")}</span><b>30 {T("bags", "كيس")}</b></li>
-                          <li><span>{T("Shampoo 30ml", "شامبو 30 مل")}</span><b>2,000</b></li>
-                        </ul>
-                        <p className={styles.foot}>{T("Suggested from your delivery history. You approve every order.", "اقتراحات من سجل توريدك. أنت توافق على كل طلب.")}</p>
-                      </div>
+                    <div className={styles.planHead} aria-hidden="true">
+                      <span>{T("Item", "الصنف")}</span>
+                      <span className={styles.planNum}>{T("Qty", "الكمية")}</span>
+                      <span className={`${styles.planNum} ${styles.planUnit}`}>{T("Unit", "الوحدة")}</span>
+                      <span className={`${styles.planNum} ${styles.planLead}`}>{T("Lead", "التسليم")}</span>
+                      <span className={styles.planNum}>{T("Line total", "إجمالي البند")}</span>
+                      <span>{T("Status", "الحالة")}</span>
                     </div>
-                  </div>
+                    {rows.map((row) => (
+                      <button
+                        key={row.id}
+                        type="button"
+                        className={styles.planRow}
+                        aria-pressed={row.id === selected.id}
+                        onClick={() => setLineId(row.id)}
+                      >
+                        <span className={styles.planLine}>{ar ? row.ar : row.en}</span>
+                        <span className={styles.planNum}><bdi dir="ltr">{row.qty.toLocaleString("en-US")}</bdi></span>
+                        <span className={`${styles.planNum} ${styles.planUnit}`}><bdi dir="ltr">{money(row.unit)}</bdi></span>
+                        <span className={`${styles.planNum} ${styles.planLead}`}><bdi dir="ltr">{row.lead}d</bdi></span>
+                        <span className={styles.planNum}><bdi dir="ltr">{money(row.total)}</bdi></span>
+                        <span className={`${styles.badge} ${statusClass(row.status)}`}>
+                          {ar ? STATUS_COPY[row.status].ar : STATUS_COPY[row.status].en}
+                        </span>
+                      </button>
+                    ))}
+                    <p className={styles.panelNote}>
+                      {T("Plan totals are sample data. VAT is not inferred for live invoices.", "إجماليات الخطة بيانات توضيحية. لا تُحتسب ضريبة القيمة المضافة للفواتير الفعلية تلقائيًا.")}
+                    </p>
+                  </section>
+                </div>
+
+                <div className={styles.execCol}>
+                  <section className={styles.panel} aria-labelledby="exec-why-title">
+                    <div className={styles.panelHead}>
+                      <h3 id="exec-why-title" className={styles.panelTitle}>{T("Why this plan", "لماذا هذه الخطة")}</h3>
+                    </div>
+                    <p className={styles.whyText}>{ar ? rationale.ar : rationale.en}</p>
+                    <div className={styles.tokens}>
+                      {(ar ? rationale.tokensAr : rationale.tokensEn).map((token) => (
+                        <span key={token} className={styles.token}>{token}</span>
+                      ))}
+                    </div>
+                  </section>
+
+                  <section className={styles.panel} aria-labelledby="exec-variance-title">
+                    <div className={styles.panelHead}>
+                      <h3 id="exec-variance-title" className={styles.panelTitle}>{T("Variance ledger", "سجل الفروق")}</h3>
+                      <span className={styles.panelMeta}>{T("PO · GRN · INV", "طلب · استلام · فاتورة")}</span>
+                    </div>
+                    <div className={styles.ledgerHead} aria-hidden="true">
+                      <span>{T("Item", "الصنف")}</span>
+                      <span className={styles.ledgerNum}>PO</span>
+                      <span className={styles.ledgerNum}>GRN</span>
+                      <span className={styles.ledgerNum}>INV</span>
+                      <span className={styles.ledgerNum}>Δ</span>
+                      <span className={styles.ledgerNum}>{T("Held", "معلق")}</span>
+                    </div>
+                    {rows.map((row) => {
+                      const delta = row.grn - row.qty;
+                      return (
+                        <div key={row.id} className={styles.ledgerRow} data-held={row.held > 0 ? "1" : undefined}>
+                          <span className={styles.ledgerItem}>{ar ? row.ar : row.en}</span>
+                          <span className={styles.ledgerNum}><bdi dir="ltr">{row.qty.toLocaleString("en-US")}</bdi></span>
+                          <span className={styles.ledgerNum}><bdi dir="ltr">{row.grn.toLocaleString("en-US")}</bdi></span>
+                          <span className={styles.ledgerNum}><bdi dir="ltr">{row.qty.toLocaleString("en-US")}</bdi></span>
+                          <span className={styles.ledgerNum} data-tone={delta < 0 ? "variance" : undefined}><bdi dir="ltr">{delta}</bdi></span>
+                          <span className={styles.ledgerNum}><bdi dir="ltr">{row.held ? money(row.held) : "0"}</bdi></span>
+                        </div>
+                      );
+                    })}
+                  </section>
+
+                  <section className={styles.panel} aria-labelledby="exec-vat-title">
+                    <div className={styles.panelHead}>
+                      <h3 id="exec-vat-title" className={styles.panelTitle}>{T("VAT and ETA", "الضريبة وETA")}</h3>
+                      <span className={styles.panelMeta}>{T("14%", "14%")}</span>
+                    </div>
+                    <dl className={styles.vatGrid}>
+                      <dt>{T("Plan net", "صافي الخطة")}</dt>
+                      <dd><bdi dir="ltr">{money(planNet)}</bdi></dd>
+                      <dt>{T("Held before settlement", "معلق قبل التسوية")}</dt>
+                      <dd><bdi dir="ltr">{money(heldTotal)}</bdi></dd>
+                      <dt>{T("VAT 14% · illustrative", "ضريبة 14% · توضيحية")}</dt>
+                      <dd><bdi dir="ltr">{money(vat)}</bdi></dd>
+                      <dt className={styles.vatTotal}>{T("Total after hold", "الإجمالي بعد التعليق")}</dt>
+                      <dd className={styles.vatTotal}><bdi dir="ltr">{money(total)}</bdi></dd>
+                    </dl>
+                    <p className={styles.etaRow}>
+                      <span>{T("ETA fields", "حقول ETA")}</span>
+                      <b>{T("Matched · sample", "مطابقة · عينة")}</b>
+                    </p>
+                  </section>
                 </div>
               </div>
+
+              <div className={styles.execApproval}>
+                <div className={styles.approver}>
+                  <span>{T("Primary approver", "المعتمد الأساسي")}</span>
+                  <b>{T("Hotel GM", "المدير العام للفندق")}</b>
+                </div>
+                <div className={styles.approver}>
+                  <span>{T("Co-approver", "المعتمد المشارك")}</span>
+                  <b>{ar ? property.approverAr : property.approverEn}</b>
+                </div>
+                <span className={styles.gate}>{T("Locked until sign-off", "مقفل حتى الاعتماد")}</span>
+              </div>
+
+              <p className={styles.srOnly} aria-live="polite">{announce}</p>
             </div>
-            <div className={styles.phoneSlot} ref={phone}>
-              <HovinReceivingDemo play={phoneOn} set="final" />
-              <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /> <span>{T("Demo data", "بيانات تجريبية")}</span></p>
-            </div>
-            <p className={styles.legend}>
-              {T("Demo data. Live: in use today. Partial: works with limits. Planned: not built yet.", "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.")}
-            </p>
           </div>
+
           <div className={styles.cover} ref={cover}>
             <Image src="/atelier-lobby.jpg" alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")} fill priority sizes="100vw" className={styles.coverPhoto} />
             <div className={styles.coverScrim} />
-            <p className={styles.scrollHint} aria-hidden="true">{T("Scroll", "مرر للأسفل")}</p>
+            <p className={styles.scrollHint} aria-hidden="true">{T("Scroll to open the plan", "مرر لفتح الخطة")}</p>
           </div>
         </div>
       </div>

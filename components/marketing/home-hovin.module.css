@@ -4,7 +4,9 @@
 .wrap { height: 380vh; background: #EFEAE1; }
 .sticky { position: sticky; top: 72px; height: calc(100vh - 72px); min-height: 640px; display: flex; align-items: center; }
 .shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-.logo { display: block; width: min(320px, 70%); height: auto; mix-blend-mode: multiply; margin-bottom: 22px; }
+.logo { display: block; width: min(320px, 70%); height: auto; mix-blend-mode: multiply; margin-bottom: 18px; }
+.rail { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.rail li { border: 1px solid #D8D0C2; border-radius: 999px; padding: 3px 10px; color: #4C404E; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 
 .list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 4px; }
 .list button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 14px 0 14px 18px; border-inline-start: 2px solid #E1DAE4; opacity: .5; transition: opacity .3s, border-color .3s; }

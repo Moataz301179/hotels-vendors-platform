@@ -94,7 +94,7 @@ const SLIDES: Slide[] = [
       "طلب التمويل مرتبط بأمر الشراء، فيراجع الممول ما يتم شراؤه. القرار للممول، والتمويل غير مضمون.",
     ],
     points: [
-      ["Only funders contribute to the purchase order fee", "الممولون وحدهم يساهمون في رسوم أمر الشراء"],
+      ["Funding decisions rest with the funder; no approval is implied", "قرار التمويل يعود للممول؛ ولا يعني الطلب موافقة"],
     ],
     panelTitle: ["Funding request", "طلب تمويل"],
     badge: ["In review", "قيد المراجعة"],
