@@ -1,0 +1,32 @@
+[Unit]
+Description=HV Cost Control Plane (hv-ccp), staging unit, not installed anywhere
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=hvccp
+Group=hvccp
+WorkingDirectory=/opt/hv-ccp/deploy
+EnvironmentFile=/etc/hv-ccp/hv-ccp.env
+Environment=HVCCP_SERVE=1 PYTHONDONTWRITEBYTECODE=1
+# One worker on purpose: the ledger is a single-writer file store guarded by an in-process lock.
+ExecStart=/opt/hv-ccp/venv/bin/uvicorn hv_ccp_service:app --host 127.0.0.1 --port 8765 --workers 1 --timeout-keep-alive 5
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=hv-ccp
+StateDirectoryMode=0700
+UMask=0077
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
