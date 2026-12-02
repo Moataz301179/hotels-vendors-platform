@@ -1,0 +1,75 @@
+{
+  "spec": "hovin_sync_spec",
+  "version": "0.2.0-staged",
+  "status": "DRAFT_NOT_WIRED",
+  "quote_refresh_triggers": {
+    "fnb_perishable": {
+      "max_age_hours_min": 24,
+      "max_age_hours_max": 48,
+      "note": "default 24h (conservative) until the owner picks a value within 24-48h",
+      "default_max_age_hours": 24
+    },
+    "dry_goods_housekeeping": {
+      "max_age_days": 14
+    },
+    "on_expiry": "quote older than its trigger is not eligible for allocation (fail closed)",
+    "required_field": "quotedAt (ISO-8601)",
+    "unknown_category_or_missing_or_invalid_quotedAt": "ineligible; quarantine with UNKNOWN_QUOTE_CATEGORY or MISSING_QUOTE_TIMESTAMP"
+  },
+  "funded_acceptance": {
+    "funderTag": "INVOLIV",
+    "rule": "FUNDED requires funderTag == INVOLIV AND etaVerified == true",
+    "etaVerified_definition": "etaTaxUuid is present AND etaVerifiedAt is set after a successful ETA lookup",
+    "otherwise": "route to TERMS or CASH, or quarantine with reason UNVERIFIED_ETA; never FUNDED",
+    "native_credit": "attempts to use native credit are quarantined with reason NATIVE_CREDIT"
+  },
+  "payment_terms_allowed": [
+    "NET_45",
+    "NET_60"
+  ],
+  "offline_grn_unit_rules": {
+    "description": "Offline goods-received notes carry milli-units; display and ledger use display-units.",
+    "milli_to_display": "display_qty = milli_qty / 1000",
+    "display_to_milli": "milli_qty = display_qty * 1000, accepted only if exactly an integer (at most 3 decimals); no rounding",
+    "integer_only": true,
+    "reject_if": [
+      "milli_qty is not an integer",
+      "milli_qty < 0",
+      "display quantity has more than 3 decimals"
+    ],
+    "on_reject": "quarantine with reason UNIT_MISMATCH"
+  },
+  "open": [
+    "HOVIN sync transport and auth not specified",
+    "No ETA lookup client exists in this bundle",
+    "Owner to choose F&B max age within 24-48h (default 24h applied)",
+    "CASH mode required fields not defined",
+    "Human identity source (Clerk role/user record) to be wired by the app"
+  ],
+  "funding_modes": {
+    "FUNDED": "funderTag == INVOLIV AND etaVerified == true",
+    "TERMS": "paymentTerms in [NET_45, NET_60] AND funderTag is null",
+    "CASH": "no funderTag, no paymentTerms; required fields to be defined (OPEN)",
+    "otherwise": "quarantine, fail closed"
+  },
+  "quarantine_reasons": [
+    "UNVERIFIED_ETA",
+    "NATIVE_CREDIT",
+    "NO_OFFER",
+    "UNIT_MISMATCH",
+    "STALE_QUOTE",
+    "UNKNOWN_QUOTE_CATEGORY",
+    "MISSING_QUOTE_TIMESTAMP"
+  ],
+  "export_approved_po_gate": {
+    "requires": [
+      "certificate_verdict == PASS",
+      "approvedBy is a verified named human and == JWT sub",
+      "summaryShownAt <= approvedAt (both valid timestamps)",
+      "summarySha256 equals sha256 of the exact 3 lines shown",
+      "approval.solverRunId == the run being exported",
+      "JWT orgId and hotelId match the run"
+    ],
+    "on_any_failure": "fail closed, no export"
+  }
+}

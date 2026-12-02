@@ -1,0 +1,107 @@
+// STAGED DIFF, NOT APPLIED. Do not paste into prisma/schema.prisma without review and a migration.
+// Additive only: no existing model or enum is edited. Relations to Hotel/Tenant/Supplier are
+// intentionally plain String ids here (OPEN: add @relation + back-references at merge time).
+// Money is stored as integer minor units (piastres), never floats.
+
+enum HvCcpPaymentTerms {
+  NET_45
+  NET_60
+}
+
+// Only INVOLIV funding is representable. Any other funder must fail closed in code.
+enum HvCcpFunderTag {
+  INVOLIV
+}
+
+enum HvCcpSolverRunMode {
+  exact
+  network
+}
+
+enum HvCcpCertificateVerdict {
+  PASS
+  FAIL
+}
+
+enum HvCcpQuarantineReason {
+  UNVERIFIED_ETA
+  NATIVE_CREDIT
+  NO_OFFER
+  UNIT_MISMATCH
+  STALE_QUOTE
+  UNKNOWN_QUOTE_CATEGORY
+  MISSING_QUOTE_TIMESTAMP
+}
+
+enum HvCcpSolverRunStatus {
+  OPTIMAL
+  FEASIBLE_CERTIFIED
+  GAP_EXCEEDS_TOLERANCE
+  BLOCKED
+  FAILED
+}
+
+model SolverRun {
+  id                String               @id @default(cuid())
+  tenantId          String
+  hotelId           String
+  mode              HvCcpSolverRunMode
+  status            HvCcpSolverRunStatus
+  solverVersion     String               // e.g. highspy 1.16.0
+  engineCommit      String
+  inputSha256       String               // hash of canonical input records
+  outputSha256      String               // hash of canonical plan
+  objectiveMinor    BigInt?
+  boundGapBps       Int?                 // basis points
+  certificateVerdict HvCcpCertificateVerdict
+  certificateJson   Json
+  shadow            Boolean              @default(true)
+  approvedBy        String?              // explicit human user id; null until approved
+  approvedAt        DateTime?
+  summaryShownAt    DateTime?            // when the 3-line executive summary was shown to approvedBy
+  summarySha256     String?              // sha256 of the exact 3 lines shown (canonical: lines joined by \n)
+  createdAt         DateTime             @default(now())
+
+  quarantined       QuarantinedLine[]
+
+  @@index([tenantId, hotelId, createdAt])
+  @@index([inputSha256])
+  @@index([tenantId, hotelId, status, createdAt])
+}
+
+model QuarantinedLine {
+  id          String    @id @default(cuid())
+  solverRunId String
+  tenantId    String
+  hotelId     String
+  sku         String
+  reason      HvCcpQuarantineReason
+  detailJson  Json?
+  createdAt   DateTime  @default(now())
+
+  solverRun   SolverRun @relation(fields: [solverRunId], references: [id], onDelete: Cascade)
+
+  @@index([solverRunId])
+  @@index([tenantId, hotelId, reason])
+}
+
+// Funding fields for a purchase-order line / offer. Proposed as a side table so the existing
+// Order/OrderItem models are untouched. OPEN: decide side table vs columns on OrderItem.
+model HvCcpFundingTerms {
+  id            String            @id @default(cuid())
+  tenantId      String
+  hotelId       String
+  orderItemId   String            @unique
+  paymentTerms  HvCcpPaymentTerms
+  etaTaxUuid    String?           // ETA invoice UUID
+  etaVerifiedAt DateTime?         // set only after ETA lookup succeeded
+  funderTag     HvCcpFunderTag?   // INVOLIV or null (unfunded)
+  createdAt     DateTime          @default(now())
+
+  @@index([tenantId, hotelId])
+  @@index([tenantId, hotelId, funderTag, etaVerifiedAt])
+}
+// Invariant enforced in code (contracts/hovin_sync_spec.json), not by the DB:
+//   funderTag = INVOLIV  =>  etaTaxUuid IS NOT NULL AND etaVerifiedAt IS NOT NULL
+// Database-level invariants live in contracts/hv_ccp_constraints.sql (staged, not applied):
+// the funding CHECK and the all-or-none approval CHECK. Prisma cannot express CHECK constraints.
