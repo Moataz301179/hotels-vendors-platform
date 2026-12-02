@@ -1956,7 +1956,7 @@
   .heroTop { padding: 0; }
 }
 
-/* Purchase planning and fee sections: mauve premium ground (approved preview). */
+/* Purchase planning sections: mauve premium ground (approved preview). */
 .planningSection {
   padding: clamp(48px, 5vw, 72px) 20px;
   border-bottom: 1px solid #B9AABF;
@@ -2007,3 +2007,20 @@
 .headBand .supplierBasis { color: #C9C0B2; }
 .headBand .textLink { color: #EFEAE1; text-decoration-color: #C9C0B2; }
 .supplierBody { padding: clamp(28px, 3.5vw, 44px) 20px clamp(40px, 5vw, 64px); }
+
+/* One consolidated scope note above the global footer. */
+.scopeNote {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 18px clamp(18px, 4vw, 34px) 30px;
+  border-top: 1px solid #D8D0C2;
+  background: #EFEAE1;
+}
+.scopeNote p {
+  max-width: 84ch;
+  margin: 0 auto;
+  text-align: center;
+  color: #4C404E;
+  font-size: 12px;
+  line-height: 1.65;
+}

@@ -365,9 +365,9 @@ export function HomepageEditorial({
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
 
-      <HomeSlideCarousel />
-
       <HomeAudience />
+
+      <HomeSlideCarousel />
 
       <HomeProductTour />
 
@@ -377,8 +377,21 @@ export function HomepageEditorial({
 
       <HomeHovinSection />
 
-
+      <HomeScopeNote />
     </div>
+  );
+}
+
+function HomeScopeNote() {
+  const { isArabic } = useLanguage();
+  return (
+    <section className={styles.scopeNote} aria-label={isArabic ? "نطاق البيانات" : "Data scope"}>
+      <p>
+        {isArabic
+          ? "تعرض الشاشات في هذه الصفحة بيانات توضيحية. تكامل Solver وتكاملات SAP وOdoo والمحاسبة وواجهات API ليست متصلة بعد."
+          : "Screens on this page show sample data. Solver integration, SAP, Odoo, Accounting and API connectors are not live yet."}
+      </p>
+    </section>
   );
 }
 

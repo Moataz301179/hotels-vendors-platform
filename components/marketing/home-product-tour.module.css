@@ -17,7 +17,7 @@
 .tabOn,.tabOn:hover{background:#251F28;border-color:#251F28;color:#FFFFFF}
 .tabNum{font-size:11px;opacity:.7}
 
-.stack{display:grid;overflow:hidden;padding:0 0 28px;touch-action:pan-y}
+.stack{display:grid;overflow:clip;padding:0 0 28px;touch-action:pan-y}
 .cardDeck{grid-area:1/1;will-change:transform;display:grid}
 .cardDeck > .frame{height:100%;display:flex;flex-direction:column}
 .cardDeck > .frame > .body{flex:1}

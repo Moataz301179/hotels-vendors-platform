@@ -9,11 +9,11 @@ const advantagesCss = readFileSync("components/marketing/home-advantages.module.
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
-  it("keeps the two information panels and centered title above an unobstructed image", () => {
-    // Approved flip hero (Mozi 2026-11-30): title block first, then the scroll-linked flip stage, role panels below.
+  it("keeps the approved title, scroll flip stage and role panels without tilt", () => {
+    // Approved flip hero (Mozi 2026-12-02): title block first, then the scroll-linked vertical flip, role panels below.
     expect(hero.indexOf("styles.head")).toBeLessThan(hero.indexOf("styles.book"));
     expect(hero.indexOf("styles.book")).toBeLessThan(hero.indexOf("styles.infoGrid"));
-    expect(heroCss).toContain("rotateX");
+    expect(heroCss).not.toContain("rotateX");
     expect(hero.match(/className={styles.infoPanel}/g)).toHaveLength(2);
     expect(hero).not.toContain("coverText");
     expect(heroCss).not.toContain(".coverText");

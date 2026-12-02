@@ -64,7 +64,13 @@ export function HomeHovinSection() {
         <div className={styles.shell}>
           <div className={styles.copy}>
             <Image className={styles.logo} src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={900} height={276} priority />
-            <p className={styles.note}>Preview how dock teams and buyers interact with purchase records on mobile. Screens use illustrative sample data and reflect features in development or scope review.</p>
+            <ol className={styles.rail} aria-label={isArabic ? "مسار إثبات الرصيف" : "Dock evidence path"}>
+              {(isArabic
+                ? ["الباركود", "الكاميرا", "الاستثناء", "جاهز"]
+                : ["Barcode", "Camera", "Exception", "Ready"]
+              ).map((step) => <li key={step}>{step}</li>)}
+            </ol>
+            <p className={styles.note}>{isArabic ? "يسجل فريق الرصيف ويوثق ويحدد الاستثناءات من الهاتف، ويعتمد المشترون من سجل الشراء نفسه." : "Dock teams scan, record and flag exceptions on the phone; buyers approve from the same purchase record."}</p>
             <ul className={styles.list}>
               {ITEMS.map((it, i) => (
                 <li key={i}>
