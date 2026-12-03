@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, FileSpreadsheet, ImageIcon, Upload, XCircle } from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
+import { AlertCircle, CheckCircle2, FileSpreadsheet, Upload, XCircle } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
 import styles from './supplier-stock.module.css';
 
@@ -25,33 +25,16 @@ type UploadResult = { rows: StockRow[]; errors: string[] };
 
 export function SupplierStockClient() {
   const [file, setFile] = useState<File | null>(null);
-  const [photoFiles, setPhotoFiles] = useState<File[]>([]);
   const [results, setResults] = useState<StockRow[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
-  const [preview, setPreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const photoInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (preview) URL.revokeObjectURL(preview);
-    return () => { if (preview) URL.revokeObjectURL(preview); };
-  }, [preview]);
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0] ?? null;
     setFile(f);
     setResults([]);
     setErrors([]);
-  };
-
-  const handlePhotos = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
-    setPhotoFiles(files);
-    if (files.length > 0) {
-      if (preview) URL.revokeObjectURL(preview);
-      setPreview(URL.createObjectURL(files[0]));
-    }
   };
 
   const parseExcel = useCallback(async (f: File): Promise<UploadResult> => {
@@ -104,38 +87,18 @@ export function SupplierStockClient() {
     }
   };
 
-  const handlePhotoMapping = async () => {
-    if (photoFiles.length === 0) { setErrors(['No photo selected']); return; }
-    setLoading(true);
-    setErrors([]);
-    try {
-      const form = new FormData();
-      photoFiles.forEach(f => form.append('photos', f));
-      const res = await fetch('/api/v2/supplier/stock/photo-map', { method: 'POST', body: form });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'Photo mapping failed');
-      setResults(data.rows ?? []);
-      setErrors(data.errors ?? []);
-    } catch (e) {
-      setErrors([e instanceof Error ? e.message : 'Photo mapping failed']);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const blockedCount = results.filter(r => r.blocked).length;
 
   return <div className={styles.surface}>
     <header className={styles.hero}>
       <div>
         <span className="eyebrow">Supplier Stock Upload</span>
-        <h2>Upload Excel or photos. Buffer {'<'} 8% = BLOCKED row.</h2>
-        <p>Excel: sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice. Photos: invoice / price list → human confirm before catalog. Buffer = (credit - cash) / credit.</p>
+        <h2>Upload Excel. Buffer {'<'} 8% = BLOCKED row.</h2>
+        <p>Excel: sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice. Buffer = (credit - cash) / credit.</p>
       </div>
       <div className={styles.metrics} aria-label="Stock upload summary">
         <div className={styles.metric}><span>Rows</span><strong>{results.length}</strong></div>
         <div className={styles.metric}><span>Blocked</span><strong>{blockedCount}</strong></div>
-        <div className={styles.metric}><span>Photos</span><strong>{photoFiles.length}</strong></div>
       </div>
     </header>
 
@@ -161,27 +124,6 @@ export function SupplierStockClient() {
       </div>
     </section>
 
-    <section className={styles.section} aria-labelledby="photo-mapping-title">
-      <div className={styles.sectionHead}>
-        <div>
-          <span className="eyebrow">Photo / WhatsApp mapping</span>
-          <h2 id="photo-mapping-title">Upload invoice / price list photos</h2>
-          <p>Supplier sends photo. Map to SKU + barcode + expiry. Human CONFIRM before catalog. Never auto-accept AI mapping.</p>
-        </div>
-        <ImageIcon size={24} aria-hidden="true" />
-      </div>
-      <div className={styles.uploadArea}>
-        <input type="file" ref={photoInputRef} accept="image/*" multiple onChange={handlePhotos} hidden id="stock-photos" />
-        <label htmlFor="stock-photos" className={styles.btnUpload}>
-          <ImageIcon size={20} aria-hidden="true" /> Choose photos
-        </label>
-        <button className="btn btn-blue" onClick={handlePhotoMapping} disabled={loading || photoFiles.length === 0}>
-          {loading ? 'Mapping…' : 'Map with human confirm'}
-        </button>
-      </div>
-      {preview && <img src={preview} alt="Photo preview" className={styles.preview} />}
-    </section>
-
     <section className={styles.section} aria-labelledby="results-title">
       <div className={styles.sectionHead}>
         <div>
@@ -191,7 +133,7 @@ export function SupplierStockClient() {
         </div>
         <CheckCircle2 size={24} aria-hidden="true" />
       </div>
-      {results.length === 0 ? <p className={styles.empty}>No rows. Upload Excel or photos to validate.</p> : (
+      {results.length === 0 ? <p className={styles.empty}>No rows. Upload an Excel file to validate.</p> : (
         <div className={styles.table}>
           <table className="table">
             <thead>
