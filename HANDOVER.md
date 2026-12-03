@@ -1,5 +1,17 @@
 # HotelsVendors — Production-Ready Handover
 
+## HOVIN field app · 2026-12-03
+
+Local implementation based on eb4662ba8994eec9a797209677d03d45d72f2426 lives in `hovin/`. The app uses the existing hotel APIs for requests, quote acceptance, approvals, receiving and count observations. The independent Expo app includes the supplied PNGs, English and Arabic screens, a SQLite outbox and a human-confirmed repeated-package matcher.
+
+Local checks included nine passing Node tests, native project generation, SQLCipher configuration inspection and Metro exports for both platforms. Android offline assembly could not resolve the `org.gradle.toolchains.foojay-resolver-convention:1.0.0` plugin while run with Gradle offline. iOS pod installation was interrupted when local disk space became low.
+
+**Unverified:** no signed or installable binary was produced; no simulator or physical-device session was run; Clerk email-code authentication and tenant/role revocation were not exercised against an isolated backend; receipt, RFQ, quote acceptance, approval and count commands were not sent to an authenticated server; the server audit chain and agent-release behavior were not observed end to end; camera permission, physical barcode scanning, VoiceOver, TalkBack, Arabic focus order, dynamic text and reduced motion were not exercised on devices; repeated-package recognition accuracy has not been measured on real hotel shelves; receipt-photo upload and push delivery are not implemented.
+
+**Exact local verification:** from the repository root run `cd hovin && npm ci --legacy-peer-deps`, then `npm test`, then `CI=1 EXPO_NO_TELEMETRY=1 npx expo export --platform ios --platform android --output-dir dist`. To regenerate native projects run `npx expo prebuild --clean --no-install`; confirm SQLCipher with `rg -n -i 'sqlcipher' ios/Podfile.properties.json android/gradle.properties`; install native dependencies with `cd ios && COCOAPODS_DISABLE_STATS=true pod install --no-repo-update`, or build Android from `android/` with `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=/Users/Moatazi/Library/Android/sdk ./gradlew :app:assembleDebug`. For an isolated device run, set `EXPO_PUBLIC_HOVIN_API_ORIGIN` to an isolated HTTPS server and `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` to its matching Clerk test key, then run `npx expo run:ios` or `npx expo run:android`. Do not point this unverified client at production.
+
+**Exact next action:** use an isolated backend and provisioned hotel test users to run the signed-in English and Arabic flows on one iOS and one Android device, verify each resulting API response and audit entry, then measure the camera count against labelled shelf images before producing a release candidate.
+
 ## Unauthorized design change reverted — 2026-11-22
 
 - **Owner finding:** the owner never instructed a dark-blue hero background in either Light or Dark theme. Background, font-colour, typography and palette changes require explicit owner instruction or acceptance; no inferred design direction or benchmark measurement grants permission.
