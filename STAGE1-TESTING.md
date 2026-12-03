@@ -103,3 +103,35 @@ Scope: added snapshot recorder + tests and extended e2e harness; no Codex-owned 
 - Live engine requires complete plan_v2 records; incomplete inputs fail closed (`BLK_MISSING_*`/INFEASIBLE). Harness sanitizes for engine only and does not alter approved snapshot payload.
 - No writes outside worktree; temp files under `.tmp/`.
 - No secrets written. No deploy/merge/production DB changes/force-push.
+
+## PROFILE-SELECTION (tenant-scoped solver profile v2/v3)
+
+Date: 2026-12-03
+Branch: `opencode/hv-ccp-stage1-slice`
+
+### Commands and results
+
+| Command | Result |
+|---|---|
+| `node --test hv-ccp/contracts/transport.test.mjs hv-ccp/contracts/release-status.test.mjs hv-ccp/contracts/route-boundary.test.mjs hv-ccp/contracts/payment-terms.test.mjs hv-ccp/contracts/durable-approval.test.mjs` | PASS (10/10) - existing Codex tests unmodified/pass |
+| `cd hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src && PYTHONPATH=. python3 -m pytest tests/test_quantity_v3.py -q` | PASS (14/14), includes v3 pin-check refusal |
+| `node --test hv-ccp/contracts/profile-selection.test.mjs` | PASS (5/5): v3 fractional certified 1.5 base units via real engine CLI; v2 fractional blocked with named blockers; unknown profile no request sent; v2 snapshot refused after tenant switch to v3; v2 approval hash rejected after tenant switch to v3 |
+| `node --test hv-ccp/contracts/snapshot-recorder.test.mjs` | PASS (5/5), includes profile stamping/default |
+| `node --test hv-ccp/contracts/*.test.mjs` | PASS (26/26) |
+| `cd hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src && PYTHONPATH=. python3 bench/scale.py d:10` | PASS - objective 26195956, bound 25698917, certificate PASS, artifactHash 9c6f6bdc423215a356e9198490be896ab7d3035c4d0c98f73f29c15904c5c6a5 |
+
+### PROVEN / NOT PROVEN
+
+1. **Tenant-scoped profile selection (route.ts)** - **PROVEN**. `CCP_TENANT_CONFIG_JSON[tenantId].profile` accepts `hv_plan_v2` default/`hv_plan_v3`; any other value returns 503 `CCP_PROFILE_NOT_ENABLED`, fail closed. Profile never read from request body (schema still strict `{inputSnapshotId}`). `CCP_DECISION_RECEIVED` and `CCP_DECISION_FAILED` audit entries record selected profile; mismatch failure records profile/snapshotProfile/reason.
+2. **Bridge profile param** - **PROVEN**. `requestCcpDecision` accepts profile (default `hv_plan_v2`), validates against allowed set; unsupported profile throws `CCP_PROFILE_UNSUPPORTED` before any request; test proves no request fires. POST body uses resolved `profile_id`.
+3. **Snapshot-profile pinning** - **PROVEN**. `recordApprovedRunInput` stamps `changes.profile` (default `hv_plan_v2`). Route refuses snapshot whose recorded profile differs from tenant current profile with 409 `CCP_PROFILE_MISMATCH` and reason `SNAPSHOT_PROFILE_DIFFERS_FROM_TENANT`; audit failure recorded. Test proves older v2-approved snapshot refused after tenant switches to v3 (not silently accepted).
+4. **Approval integrity** - **PROVEN**. Summary hash is profile-aware via `summaryHashWithProfile(lines, profile)`; presentation schema carries profile; `ccp-approval.ts` passes profile into persist/authorize and records profile on approval/audit rows. `summaryHash(lines)` retained for backward compat. `authorizeExport` accepts legacy v2 line-only hash when profile is v2, but rejects v2 hash when summary/profile is v3 - test proves v2 approval does not authorize after switch to v3 (`SUMMARY_HASH_MISMATCH`). All 6 existing Codex tests pass unmodified.
+5. **Pin-check for v3 (engine)** - **PROVEN**. `run_decision` calls `check_pin(profile["pinned_solver"]["version"])` before v3 dispatch. `hv_plan_v3` extends `hv_plan_v2` and inherits `pinned_solver` `{name:highs,version:1.16.0}` (verified by loading profiles). Added pytest `test_v3_rejects_mismatched_solver_pin` expecting pin refusal on mismatched version; passes.
+6. **Route-level proof both ways** - **PROVEN (real engine CLI)**. `profile-selection.test.mjs` runs real `python3 -m hvccp.cli decide ... --profile profiles/hv_plan_v3.json`/v2 against engine-src with PYTHONPATH. v3 fractional 1.5 kg returns certificate PASS and allocation contains `quantity_base_units=="1.5"` and atomic `qty==15`. v2 same fractional input is blocked/not releasable with named blocker/quarantine reasons (integer/quantity contract). Unknown profile fails closed with no request sent. Temp files only in `.tmp/`.
+7. **v2 baseline unchanged** - **PROVEN**. All `hv-ccp/contracts/*.test.mjs` pass (26/26). Python v3 tests pass (14/14). `bench/scale.py d:10` matches required baseline exactly.
+
+### Not proven / caveats
+
+- No live Next.js HTTP route invocation against running app; route behavior proven by code inspection, existing route-boundary contract test, and unit/contract tests around bridge/snapshot/approval. Route imports may require Next build environment not installed here.
+- Real-engine profile-selection proof uses CLI with engine-complete sanitized records; HV adapter currently emits integer MOQ/qty shapes and would need adapter evolution for end-to-end fractional HV inputs (outside scope).
+- No DB migration/schema changes; profile stored in AuditLog changes JSON only.
