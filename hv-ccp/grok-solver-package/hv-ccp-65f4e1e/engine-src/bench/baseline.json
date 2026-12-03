@@ -1,37 +1,37 @@
 {
  "infeasible_budget": {
-  "artifactHash": "8bc738872038f865c51c00b69826b79a27ba560ae8eb9682145cd96e309462f4",
+  "artifactHash": "cb081f6104884c7d0bb43b77dca0d2d1b6e1228fa67694c86678b5c06450c778",
   "certificate": null,
   "objective_p": null,
-  "signalBundleHash": "58f0c5819ef49960a4979f805876913d92055099d5c27d275a53b7c8bcad7632",
+  "signalBundleHash": "1d27c502c41427e5f79f901f1dfccc42d9b6f7d2c8f33e0ebafaa60a37039f89",
   "status": "INFEASIBLE"
  },
  "network_4h": {
-  "artifactHash": "c293f37ae6dac245007b6bcf894548c87bdad968a1147b5ed55380e32521602d",
+  "artifactHash": "98ec7d5d015ab6c8280e5d987ffe1d6b1c12718ac2804af6bd26d8b3e52d1149",
   "certificate": "PASS",
   "objective_p": 1799824,
-  "signalBundleHash": "b6c3f009da6dd1aa7f3b6e5f3c3672e3710b317a753e7168f7707c739b3c53c2",
+  "signalBundleHash": "fdccad4d0e681c0af9583799ddbd6504e0981567b06d1ebfec156dca164d2378",
   "status": "GAP_EXCEEDS_TOLERANCE"
  },
  "single_12sku": {
-  "artifactHash": "ee052d6c7697c16e7e2f299d89ad2b303bba8c116c3a8eb5546bbda4d437ae49",
+  "artifactHash": "ca4e41d07cb5cd564a634375bf4556493af064bf60abdf23a7e92fed80e6c35b",
   "certificate": "PASS",
   "objective_p": 5845941,
-  "signalBundleHash": "7e618775285f7148c33b642a59875e264ee6a3a105e02be9f4f684cd4099df96",
+  "signalBundleHash": "5c2c6c9ab7c96fe9d7d74e2c61a1c3954bfa50e7805678bb7daecd1832621389",
   "status": "OPTIMAL"
  },
  "single_seed1": {
-  "artifactHash": "6c95dea7d44c653cbca33b6dbee64d61b3172bdde0189dad3ece9987fb758243",
+  "artifactHash": "63c80fe0bfcb31b6ad6c15b1863fd15a2044055b0ba923d8551c8947a8ce21d9",
   "certificate": "PASS",
   "objective_p": 3415563,
-  "signalBundleHash": "3ef1734c02426af190f0425e946bed45b86830cd4d8fcdf9bb7c3191d47af76b",
+  "signalBundleHash": "f2e9f735fc0a97f7059b6d35a958048b395597bcfcbb55c899d1ecb9d56a8ce8",
   "status": "OPTIMAL"
  },
  "single_seed3_funded": {
-  "artifactHash": "7144f5b3cac196ba37f5021e1e7207cb5f2860c73c60b94fcb65d7c36d355619",
+  "artifactHash": "8064a0ea4e2d155940e3c5ad864c863da7c57ea0a5e12362aef59fa5576205a1",
   "certificate": "PASS",
-  "objective_p": 3442024,
-  "signalBundleHash": "c26fe43447f990e078d481ad5a4639247aed686b1e5744561191bae33af0116b",
+  "objective_p": 3514440,
+  "signalBundleHash": "b006ba9d52ad710e7d7ff2a0cc40688a0cc2470f321f36aebdd70011639f7816",
   "status": "OPTIMAL"
  }
 }
