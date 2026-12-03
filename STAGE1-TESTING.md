@@ -135,3 +135,50 @@ Branch: `opencode/hv-ccp-stage1-slice`
 - No live Next.js HTTP route invocation against running app; route behavior proven by code inspection, existing route-boundary contract test, and unit/contract tests around bridge/snapshot/approval. Route imports may require Next build environment not installed here.
 - Real-engine profile-selection proof uses CLI with engine-complete sanitized records; HV adapter currently emits integer MOQ/qty shapes and would need adapter evolution for end-to-end fractional HV inputs (outside scope).
 - No DB migration/schema changes; profile stored in AuditLog changes JSON only.
+
+## EXACT-MODE (certified runs)
+
+Date: 2026-12-03  
+Branch: `opencode/hv-ccp-stage1-slice`  
+Scope: engine-src only (profiles/engine/network/certified results/baseline) + STAGE1-TESTING.md + .tmp sample. No push.
+
+### Policy / runtime pin
+
+- Certified runs are **exact**: `profiles/hv_plan_v2.json` sets `network.subproblem_gap = "0"` with comment; `hv_plan_v3.json` inherits via `extends`.
+- `network.exploratory_subproblem_gap = "0.001"` is labeled exploratory/non-certified only.
+- `hvccp.engine._decide` reads subproblem gap from profile (default `"0"`), passes to `solve_network`, and enforces: certificate attached only when effective subproblem gap is `"0"`. Exploratory gap returns `status=EXPLORATORY_NON_CERTIFIED`, `certificate=null`, `exploratory=true`, allocation withheld, suppressed cert in diagnostics.
+- Runtime pin (authoritative recorded runs): this VPS, python 3.10.12, highspy 1.16.0, threads 1, random_seed 0, workers 4, exact_subproblem_gap 0.
+- Defect rule: **a different host must reproduce the same objective in exact mode or be treated as a defect.**
+
+### Retired exploratory measurements
+
+- Old tolerance-mode hashes retired as exploratory-mode measurements: d:10 `9c6f6bdc423215a356e9198490be896ab7d3035c4d0c98f73f29c15904c5c6a5`, d:100 `d44713bb...` (prior tolerance run; replaced by exact certified artifacts below).
+
+### Commands and results
+
+| Command | Result |
+|---|---|
+| `cd hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src && PYTHONPATH=. python3 -m pytest tests/test_core.py -q` | PASS (18/18) |
+| `cd hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src && PYTHONPATH=. python3 bench/scale.py d:10` | PASS - status GAP_EXCEEDS_TOLERANCE, objective 26195956, bound 25698917, gap 0.018974, certificate PASS, artifactHash 226318028fb480e1b807a3e753fe30042b3bf7f8b7f3a3a17c96e6c6004fd317 |
+| `cd hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src && PYTHONPATH=. python3 bench/scale.py d:100` | PASS - status FEASIBLE_CERTIFIED, objective 287650921, bound 285170283, gap 0.008624, certificate PASS, artifactHash 8e51e8c42536c79da1d5c1d41011f7fa23fd80547f76cc5fe0041829542f93e2 |
+| full engine-path re-record (run_decision, network, workers 4, fixture n_hotels=100 n_skus=6 T=4 seed=8 suspend_rate=0.0) | wrote `bench/results/certified-d100-exact.json` with full artifact+artifactHash+runtime pin |
+| full engine-path re-record d:10 same fixture family | wrote `bench/results/certified-d10-exact.json` |
+| `cp hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src/bench/results/certified-d100-exact.json .tmp/run-artifact.sample.json` | PASS - demo recording replaced |
+| `cd hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src && PYTHONPATH=. python3 bench/regress.py --update` | PASS - baseline updated for exact-mode hashes (single_seed*/infeasible_budget/network_4h objective/status preserved where applicable; signal/artifact hashes changed due exact-mode/profile metadata) |
+| `cd hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src && PYTHONPATH=. python3 -m pytest tests -q -k 'not known_answer'` | PASS (113 passed, 9 deselected, 1 warning) |
+| `cd hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src && PYTHONPATH=. python3 -m pytest tests/test_known_answer.py -q` | **NOT COMPLETED** - exceeded 1200s timeout in exact mode; not reported as pass. Requires separate run/triage (brute-force known-answer cases are expensive with exact subproblems). |
+| `node --test hv-ccp/contracts/*.test.mjs` | PASS (26/26) |
+
+### Recorded certified results
+
+- **d:10**: status `GAP_EXCEEDS_TOLERANCE`, objective `26195956`, bound `25698917`, gap `0.018974`, certificate `PASS`, artifactHash `226318028fb480e1b807a3e753fe30042b3bf7f8b7f3a3a17c96e6c6004fd317`
+- **d:100**: status `FEASIBLE_CERTIFIED`, objective `287650921`, bound `285170283`, gap `0.008624`, certificate `PASS`, artifactHash `8e51e8c42536c79da1d5c1d41011f7fa23fd80547f76cc5fe0041829542f93e2`
+
+### Files changed (logical)
+
+- `hvccp/models/network.py`: default `solve_network` `sub_gap="0"` (exact).
+- `profiles/hv_plan_v2.json`: added `network.subproblem_gap="0"` certified + `exploratory_subproblem_gap="0.001"` labeled non-certified; v3 inherits via extends.
+- `hvccp/engine.py`: profile-driven subproblem gap, pass-through to `solve_network`, exploratory-mode certificate suppression (`EXPLORATORY_NON_CERTIFIED`, certificate null, exploratory marker), diagnostics include gap/exactness.
+- `bench/baseline.json`, `bench/results/certified-d10-exact.json`, `bench/results/certified-d100-exact.json`, `bench/results/scale.jsonl`: exact-mode recordings/baseline refresh.
+- `.tmp/run-artifact.sample.json`: replaced with exact d:100 full artifact.
+
