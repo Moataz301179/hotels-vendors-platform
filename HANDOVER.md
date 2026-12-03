@@ -1,5 +1,15 @@
 # HotelsVendors — Production-Ready Handover
 
+## Stage 2 allocation baseline — 2026-12-03
+
+Branch `codex/solver-stage2`, based on `85f18636`. Two runs of the unchanged
+100-hotel scale harness returned certificate PASS and gap 0.9566%, with identical
+artifact hash. The historical 4.22% did not reproduce. No allocation or protected
+source changes retained. Reproduction commands, input hash, environment limits
+and remaining unsupported scope are in `docs/solver-stage2-quality.md`.
+Next action: use this measured baseline for review; investigate the historical
+benchmark provenance before attributing a 4.22% → 0.9566% improvement to any work.
+
 ## CCP scoped integration — 2026-12-03 (branch only; incomplete integration)
 
 Source branch: `codex/hovin-solver-slice`. Route replacement `11d10a36`;
