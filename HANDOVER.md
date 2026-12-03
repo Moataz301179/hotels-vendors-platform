@@ -1,5 +1,12 @@
 # HotelsVendors — Production-Ready Handover
 
+## Solver Job 2 — FX design and fixtures only
+
+Design in `docs/solver-fx-scenarios.md`; six sample scenario checks passed. No FX
+execution or invented numeric rates. The 100-hotel v2 baseline rerun remained
+identical in objective, bound, certificate and artifact hash (76.5s). Next job:
+console feasibility on a new branch from current main, additive files only.
+
 ## Solver Job 1 — versioned fractional inputs
 
 On `codex/solver-stage2`: v3 contract, exact quantity normalization, version loader,
