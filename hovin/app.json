@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "HOVIN",
+    "slug": "hovin-field",
+    "version": "1.0.0",
+    "scheme": "hovin",
+    "icon": "./assets/mark.png",
+    "ios": { "bundleIdentifier": "com.hotelsvendors.hovin" },
+    "android": {
+      "package": "com.hotelsvendors.hovin",
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan delivery barcodes and count stock in a shelf photo.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
+      ["expo-sqlite", { "useSQLCipher": true }],
+      "expo-secure-store"
+    ]
+  }
+}
