@@ -7,7 +7,7 @@ from .gates import SUPPLIER_KEY_FIELDS, assert_anonymous
 ANON_RE = re.compile(r"^SUP-[0-9a-f]{16}$")
 
 HOTEL_LINE_FIELDS = ("hotel_id", "sku", "category", "period", "qty", "unit_price_egp", "line_total_egp",
-                     "supplier_key", "pay_delay_days", "conditional_on_eta_clearance")
+                     "supplier_key", "pay_delay_days", "conditional_on_eta_clearance", "quantity_uom", "quantity_precision")
 HOTEL_FORBIDDEN = {"supplier_ref", "supplier_unit_receipt_p", "supplier_receipt_total_p", "offer_id", "cash_price_egp"}
 
 
@@ -27,7 +27,7 @@ def _profile_fields():
         d = os.path.join(os.path.dirname(__file__), "..", "profiles")
         for fn in sorted(os.listdir(d)):
             if fn.endswith(".json"):
-                for rt, spec in json.load(open(os.path.join(d, fn)))["record_types"].items():
+                for rt, spec in json.load(open(os.path.join(d, fn))).get("record_types", {}).items():
                     out.setdefault(rt, set()).update(spec["fields"])
         _PROFILE_FIELDS = out
     return _PROFILE_FIELDS
@@ -43,6 +43,11 @@ def hotel_view(out, tenant_salt, hotel_id=None):
     a = out["artifact"]
     lines = [{k: ln[k] for k in HOTEL_LINE_FIELDS if k in ln} for ln in a.get("allocation", [])
              if hotel_id is None or ln["hotel_id"] == hotel_id]
+    if a.get('quantity_contract', {}).get('version') == 'hv_plan_v3':
+        originals = [ln for ln in a.get('allocation', []) if hotel_id is None or ln['hotel_id'] == hotel_id]
+        for line, original in zip(lines, originals):
+            line['qty'] = original['quantity_base_units']
+            line['unit_price_egp'] = original['unit_price_base_egp']
     pf = _profile_fields()
     qv, other = [], 0
     for q in out["quarantine"]:

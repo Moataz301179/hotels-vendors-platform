@@ -1,5 +1,14 @@
 # HotelsVendors — Production-Ready Handover
 
+## Solver Job 1 — versioned fractional inputs
+
+On `codex/solver-stage2`: v3 contract, exact quantity normalization, version loader,
+natural-unit hotel projection and delivery/lead-time tests. V2 contract and delivery
+logic unchanged. `test_quantity_v3.py` + `test_phaseb.py`: 20 passed in 10.33s.
+100-hotel baseline rerun: identical objective, bound, certificate and artifact hash.
+See `docs/solver-v3-quantities.md` for exact commands, limits and verification scope.
+HTTP runtime verification remains open. Next job: FX scenario design and fixtures.
+
 ## Stage 2 allocation baseline — 2026-12-03
 
 Branch `codex/solver-stage2`, based on `85f18636`. Two runs of the unchanged

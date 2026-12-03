@@ -1,0 +1,13 @@
+{
+  "extends": "hv_plan_v2",
+  "profileVersion": "3.0.0",
+  "model": "plan_v3",
+  "quantity_contract": {
+    "encoding": "exact decimal strings or integers; JSON floats refused",
+    "sku_fields": {"base_unit": "required nonempty string", "quantity_precision": "required integer 0..6"},
+    "supplier_fields": {"capacity_unit": "required; must match every supplied SKU base_unit"},
+    "price_basis": "EGP per base_unit; exact integer piastres per atomic quantity required",
+    "normalization": "common decimal scale, no quantity rounding",
+    "unsupported": ["mixed-unit supplier capacity", "funding", "nonzero present-value or reliability adjustments", "sub-piastre atomic prices"]
+  }
+}

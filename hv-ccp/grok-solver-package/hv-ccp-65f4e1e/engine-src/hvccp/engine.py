@@ -31,6 +31,11 @@ def model_versions(admitted):
 
 def run_decision(raw_records, profile, tenant_salt="tenant-dev-salt", mode="auto", network_iterations=8,
                  workers=4, time_limit=None, ai_validator="default", extra_scope=None):
+    if profile.get('model') == 'plan_v3':
+        from .quantities_v3 import run_v3
+        return run_v3(raw_records, profile, tenant_salt=tenant_salt, mode=mode,
+                      network_iterations=network_iterations, workers=workers,
+                      time_limit=time_limit, ai_validator=ai_validator, extra_scope=extra_scope)
     check_pin(profile["pinned_solver"]["version"])
     if ai_validator == "default":
         from .validator.ai_validator import RulesValidator
