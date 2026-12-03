@@ -142,3 +142,22 @@ test("written entry carries the sha256 of the exact records", async () => {
   assert.equal(client.calls[0].data.changes.inputSha256, expected);
   assert.equal(sha256Records(adapted.records), expected);
 });
+
+test("records selected profile and defaults to hv_plan_v2 for backward compatibility", async () => {
+  const adapted = adaptHvToCcp(baseInput());
+  const client = fakeClient();
+  const res = await recordApprovedRunInput({
+    tenantId: "tenant-1", actorId: "user-approver-1", approverName: "Named Approver",
+    adapterOutput: adapted, sample: true, client, profile: "hv_plan_v3",
+  });
+  assert.equal(res.ok, true);
+  assert.equal(res.changes.profile, "hv_plan_v3");
+
+  const client2 = fakeClient();
+  const res2 = await recordApprovedRunInput({
+    tenantId: "tenant-1", actorId: "user-approver-1", approverName: "Named Approver",
+    adapterOutput: adapted, sample: true, client: client2,
+  });
+  assert.equal(res2.ok, true);
+  assert.equal(res2.changes.profile, "hv_plan_v2");
+});
