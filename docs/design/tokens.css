@@ -1,24 +1,28 @@
 /* HotelsVendors design tokens - the single source of truth for colour.
-   Colour is CLOSED (owner decision, 2026-12-03). Read this before drawing anything.
-   Every value below is taken from colours the live site already ships.
+   Colour is CLOSED (owner decision, 2026-12-03). Read this before drawing anything,
+   and check every render pixel-side against these values before it goes to main.
    Rules:
-   - Large dark grounds use --hv-dark (#151215). Light grounds use --hv-ground or
-     --hv-ground-warm. Never a plain white section.
+   - Page ground is --hv-ground (#EFEAE1, the warm cream the live site ships).
+     Raised surfaces are --hv-surface (#F6F2EA). Large dark grounds are --hv-dark (#151215).
+     #E9E8EC is NOT a page ground.
+   - Never a plain white section.
    - #4C404E is rejected as a background. Never use it.
    - No blue or indigo anywhere.
-   - One accent only: --hv-accent (#A67C1E). Everything else is neutral or mauve.
+   - One accent only: --hv-accent (#A67C1E), used scarcely.
+   - #C8BECA is support only, never a ground.
+   - Language: English leads; Arabic is a layer added after the English is accepted.
 */
 :root{
-  --hv-dark:#151215;         /* large dark grounds: heading bands, footers, dark sections */
-  --hv-ink:#262027;          /* primary text on light grounds; dark neutral fills */
-  --hv-ink-2:#251F28;        /* secondary dark neutral */
-  --hv-panel:#1B171E;        /* dark panel surface inside a light section */
-  --hv-ground:#E9E8EC;       /* light ground */
-  --hv-ground-warm:#F6F2EA;  /* warm light ground / card surface */
-  --hv-surface:#EFEAE1;      /* rows and nested surfaces on warm ground */
-  --hv-line:#C4C4C4;         /* hairline borders */
-  --hv-mauve:#C8BECA;        /* light purple: meters, secondary fills */
-  --hv-mauve-2:#D9CFDB;      /* lighter purple: tracks, chips */
-  --hv-accent:#A67C1E;       /* THE accent - gold. Use sparingly. */
-  --hv-muted:#6B5D6B;        /* secondary text */
+  --hv-dark:#151215;
+  --hv-ink:#262027;
+  --hv-ink-2:#251F28;
+  --hv-panel:#1B171E;
+  --hv-ground:#EFEAE1;
+  --hv-surface:#F6F2EA;
+  --hv-surface-2:#EFEAE1;
+  --hv-line:#C4C4C4;
+  --hv-mauve:#C8BECA;
+  --hv-mauve-2:#D9CFDB;
+  --hv-accent:#A67C1E;
+  --hv-muted:#6B5D6B;
 }
