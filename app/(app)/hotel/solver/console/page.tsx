@@ -62,6 +62,7 @@ const copy = {
     violations: 'violations',
     checked: 'checked',
     minSlack: 'min slack',
+    engineCodeLabel: 'Engine code',
   },
   ar: {
     eyebrow: 'وحدة حل المشتريات',
@@ -93,14 +94,40 @@ const copy = {
     violations: 'مخالفات',
     checked: 'تم فحصه',
     minSlack: 'أقل هامش',
+    engineCodeLabel: 'رمز المحرك',
   },
 };
 
-function fmtP(v: number | string | null | undefined) {
+const NUM = new Intl.NumberFormat('en-US');
+const GAP = new Intl.NumberFormat('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+
+const STATUS_MAP: Record<string, string> = {
+  FEASIBLE_CERTIFIED: 'Certified, feasible',
+  GAP_EXCEEDS_TOLERANCE: 'Gap exceeds tolerance',
+  EXPLORATORY_NON_CERTIFIED: 'Exploratory, not certified',
+};
+
+function fmtStatus(v: string | null | undefined) {
+  if (!v) return '—';
+  return STATUS_MAP[v] ?? v;
+}
+
+function fmtObjectiveP(v: number | string | null | undefined) {
   if (v === null || v === undefined) return '—';
   const n = typeof v === 'number' ? v : Number(v);
-  if (Number.isFinite(n)) return new Intl.NumberFormat('en-EG').format(n) + ' p';
+  if (Number.isFinite(n)) return NUM.format(n);
   return String(v);
+}
+
+function fmtGap(v: string | number | null | undefined) {
+  if (v === null || v === undefined) return '—';
+  const n = typeof v === 'number' ? v : Number(v);
+  if (Number.isFinite(n)) return GAP.format(n * 100) + '%';
+  return String(v);
+}
+
+function fmtFamilyName(name: string) {
+  return name.replace(/_/g, ' ');
 }
 
 export default function SolverConsolePage() {
@@ -186,17 +213,16 @@ export default function SolverConsolePage() {
           <article className="sc-hero">
             <div className="sc-hero-main">
               <p className="sc-kicker">{t.objective}</p>
-              <p className="sc-number"><span className="sc-egp">EGP</span> {p.objective_egp}</p>
+              <p className="sc-number"><span className="sc-egp">EGP</span> {fmtObjectiveP(p.objective_egp)}</p>
               <div className="sc-hero-meta">
                 <div><span className="sc-meta-k">{t.verdict}</span><span className="sc-meta-v">{p.certificate.verdict ?? '—'}</span></div>
-                <div><span className="sc-meta-k">{t.gap}</span><span className="sc-meta-v">{String(p.certificate.gap ?? '—')}</span></div>
-                <div><span className="sc-meta-k">{t.bound}</span><span className="sc-meta-v">{fmtP(p.certificate.bound_p)}</span></div>
+                <div><span className="sc-meta-k">{t.gap}</span><span className="sc-meta-v">{fmtGap(p.certificate.gap)}</span></div>
+                <div><span className="sc-meta-k">{t.bound}</span><span className="sc-meta-v">{p.certificate.bound_p == null ? '—' : `EGP ${fmtObjectiveP(p.certificate.bound_p)}`}</span></div>
               </div>
               <p className="sc-hash"><span>{t.hash}</span> <code title={p.artifactHash}>{p.artifactHashShort}</code></p>
             </div>
             <aside className="sc-hero-side">
-              <p className="sc-side-line"><span>Status</span><strong>{p.status ?? '—'}</strong></p>
-              <p className="sc-side-line"><span>Objective (p)</span><strong>{fmtP(p.objective_p)}</strong></p>
+              <p className="sc-side-line"><span>Status</span><strong>{fmtStatus(p.status)}</strong></p>
               <p className="sc-side-line"><span>Violations</span><strong>{p.certificate.violation_count ?? '—'}</strong></p>
               <p className="sc-side-line"><span>Objective match</span><strong>{p.certificate.objective_match === null ? '—' : p.certificate.objective_match ? 'true' : 'false'}</strong></p>
             </aside>
@@ -209,18 +235,18 @@ export default function SolverConsolePage() {
               <p className="sc-section-k">{t.candidateTitle}</p>
               {p.candidateGap.bestAlternative ? (
                 <div className="sc-lines">
-                  <p className="sc-line"><span>{p.candidateGap.bestAlternative.candidate}</span><span>{fmtP(p.candidateGap.bestAlternative.objective_p)}</span></p>
-                  <p className="sc-line sc-line-accent"><span>{t.delta}</span><span>{fmtP(p.candidateGap.deltaP)}</span></p>
+                  <p className="sc-line"><span>{p.candidateGap.bestAlternative.candidate}</span><span>EGP {fmtObjectiveP(p.candidateGap.bestAlternative.objective_p)}</span></p>
+                  <p className="sc-line sc-line-accent"><span>{t.delta}</span><span>EGP {fmtObjectiveP(p.candidateGap.deltaP)}</span></p>
                 </div>
               ) : <p className="sc-quiet">{t.candidateEmpty}</p>}
 
               <p className="sc-section-k sc-gap-top">{t.familiesTitle}</p>
               <div className="sc-lines">
                 {p.tightFamilies.slice(0, 4).map((f) => (
-                  <p className="sc-line" key={f.name}><span>{f.name}</span><span>{t.minSlack} {String(f.min_slack)}</span></p>
+                  <p className="sc-line" key={f.name}><span>{fmtFamilyName(f.name)}</span><span>{t.minSlack} {fmtObjectiveP(f.min_slack)}</span></p>
                 ))}
                 {p.headroomFamilies.slice(0, 2).map((f) => (
-                  <p className="sc-line sc-line-muted" key={f.name}><span>{f.name}</span><span>{t.minSlack} {String(f.min_slack)}</span></p>
+                  <p className="sc-line sc-line-muted" key={f.name}><span>{fmtFamilyName(f.name)}</span><span>{t.minSlack} {fmtObjectiveP(f.min_slack)}</span></p>
                 ))}
                 {p.families.length === 0 ? <p className="sc-quiet">{t.familiesEmpty}</p> : null}
               </div>
@@ -228,7 +254,7 @@ export default function SolverConsolePage() {
 
             <div className="sc-support-col">
               <p className="sc-section-k">{t.refusalsTitle}</p>
-              <p className="sc-quiet sc-label-small">{p.refusals.label}</p>
+              <p className="sc-quiet sc-label-small">{t.engineCodeLabel}</p>
               {p.refusals.notes.length > 0 ? (
                 <div className="sc-lines">
                   {p.refusals.notes.map((n, i) => <p className="sc-line" key={i}><span>{String(n.code ?? 'note')}</span><span>{Object.entries(n).filter(([k]) => k !== 'code').map(([k, v]) => `${k}: ${String(v)}`).join(' · ') || '—'}</span></p>)}
@@ -252,19 +278,20 @@ export default function SolverConsolePage() {
   );
 }
 
+// Keep in sync with CONSOLE_CSS in hv-ccp/contracts/console_export.ts (verified by console-export.test.mjs).
 const css = `
 :root{--hv-ground:#EFEAE1;--hv-surface:#F6F2EA;--hv-surface-2:#EFEAE1;--hv-dark:#151215;--hv-ink:#262027;--hv-muted:#6B5D6B;--hv-line:#C4C4C4;--hv-accent:#A67C1E;--hv-mauve:#C8BECA;--hv-mauve-2:#D9CFDB;}
 .solver-console{min-height:100vh;background:var(--hv-ground);color:var(--hv-ink);padding:48px 20px 72px;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;}
 .sc-shell{max-width:1180px;margin:0 auto;}
 .sc-head{max-width:760px;padding:8px 0 40px;border-bottom:1px solid var(--hv-line);}
-.sc-eyebrow,.sc-kicker,.sc-section-k,.sc-meta-k,.sc-label span,.sc-status,.sc-label-small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--hv-muted);}
-.sc-title{margin:18px 0 0;font-size:clamp(40px,7vw,88px);line-height:.95;letter-spacing:-.04em;font-weight:500;max-width:11ch;}
+.sc-eyebrow,.sc-kicker,.sc-section-k,.sc-meta-k,.sc-label span,.sc-status,.sc-label-small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;line-height:1.2;letter-spacing:.02em;text-transform:none;color:var(--hv-muted);}
+.sc-title{margin:18px 0 0;font-size:clamp(36px,5.2vw,56px);line-height:.98;letter-spacing:-.03em;font-weight:500;max-width:13ch;}
 .sc-lede{margin:24px 0 0;max-width:42rem;font-size:18px;line-height:1.7;color:var(--hv-ink);}
 .sc-form{display:flex;gap:16px;align-items:end;margin-top:32px;flex-wrap:wrap;}
 .sc-label{display:flex;flex-direction:column;gap:10px;flex:1;min-width:260px;}
 .sc-input{background:var(--hv-surface);border:1px solid var(--hv-line);color:var(--hv-ink);padding:14px 16px;font:15px/1.4 "Helvetica Neue",Arial,sans-serif;outline:none;}
 .sc-input:focus{border-color:var(--hv-accent);}
-.sc-run{background:var(--hv-dark);color:var(--hv-surface);border:1px solid var(--hv-dark);padding:14px 20px;font:12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;}
+.sc-run{background:var(--hv-dark);color:var(--hv-surface);border:1px solid var(--hv-dark);padding:14px 20px;font:13px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;text-transform:none;cursor:pointer;}
 .sc-run:disabled{opacity:.45;cursor:default;}
 .sc-status{margin-top:18px;color:var(--hv-accent);}
 .sc-status-error{color:var(--hv-ink);}.sc-status-blocked{color:var(--hv-muted);}.sc-status-loading{color:var(--hv-muted);}
@@ -273,7 +300,7 @@ const css = `
 .sc-state-error .sc-state-title{color:var(--hv-ink);}
 .sc-hero{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;padding:52px 0 44px;border-bottom:1px solid var(--hv-line);}
 .sc-number{margin:14px 0 0;font-size:clamp(56px,10vw,132px);line-height:.88;letter-spacing:-.055em;font-weight:500;}
-.sc-egp{font-size:.28em;letter-spacing:.08em;vertical-align:.45em;margin-right:.18em;color:var(--hv-muted);}
+.sc-egp{font-size:.28em;letter-spacing:.04em;vertical-align:.45em;margin-right:.18em;color:var(--hv-muted);}
 .sc-hero-meta{display:flex;gap:28px 40px;flex-wrap:wrap;margin-top:30px;}
 .sc-hero-meta>div{display:flex;flex-direction:column;gap:8px;min-width:120px;}
 .sc-meta-v{font:18px/1.3 "Helvetica Neue",Arial,sans-serif;color:var(--hv-ink);}
