@@ -1041,6 +1041,11 @@ model Invoice {
   supplierDiscountRate  Decimal              @default(0)
   cashDiscountDelta     Decimal              @default(0)
   hotelAdminFeeAmount   Decimal              @default(0)
+  // Kept in place and unused: nothing reads or writes these. They come out in a
+  // later migration once the supplier fee path is live, proven and backed up.
+  platformFee           Decimal              @default(0)
+  platformFeeRate       Decimal              @default(0)
+  hotelAdminFeeRate     Decimal              @default(0)
   taxInvoiceVerified    Boolean              @default(false)  // system only approves funding on verified tax invoices
   createdAt             DateTime             @default(now())
   updatedAt             DateTime             @updatedAt

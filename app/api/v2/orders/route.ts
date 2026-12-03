@@ -92,9 +92,10 @@ export async function PATCH(req:Request){
  const result=await prisma.$transaction(async tx=>{
   const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,deletedAt:null},data:{status:b.status,...(estimatedDelivery?{estimatedDelivery}:{})}});
   if(changed.count===1){const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'STATUS_CHANGED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{from:order.status,to:b.status,...(estimatedDelivery?{estimatedDelivery:estimatedDelivery.toISOString()}:{}),}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'STATUS_CHANGED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_WORKSPACE_WRITE',payload:{from:order.status,to:b.status,estimatedDelivery:estimatedDelivery?.toISOString()??null},auditLogId});
-   // Production is strictly referral-only: no marketplace commission is charged
-   // on confirmation. Historical PlatformCommission rows remain readable for
-   // audit, but no new charge is ever created from this path.
+   // The fee is the supplier's: 1% of the merchandise subtotal, recorded on the
+   // order at placement (feeBase, appliedFeeRate, feeAmount) and invoiced to the
+   // supplier separately. The hotel pays nothing. No fee is charged from this
+   // transition path, and no new PlatformCommission row is created here.
    if(b.status==='CONFIRMED'){const intent=await persistReleaseIntent(tx,{tenantId:order.tenantId,userId:order.requesterId,orderId:order.id,orderReference:order.id.slice(-8),releasedById:user.id,releasedByRole:user.platformRole,channel:'IN_APP'});releaseIntentId=intent.id;}}
   return changed;
  });

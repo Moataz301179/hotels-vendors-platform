@@ -1,6 +1,6 @@
 -- Fee model, Postgres-native.
--- Applies to: Order fee lock, PlatformSettings default rate, goods-invoice fee removal,
--- and the separate supplier fee invoice document.
+-- Applies to: Order fee lock, PlatformSettings default rate, and the separate
+-- supplier fee invoice document. Nothing destructive.
 -- Not applied anywhere yet. Reviewed before it runs.
 
 BEGIN;
@@ -19,12 +19,9 @@ COMMENT ON COLUMN "Order"."feeAmount" IS 'Fee charged to the supplier for this o
 ALTER TABLE "PlatformSettings"
   ALTER COLUMN "platformFeeRate" SET DEFAULT 1;
 
--- 3. The goods invoice no longer carries a fee. All three columns default to 0 and
---    nothing in the codebase writes them; they are dropped rather than left empty.
-ALTER TABLE "Invoice"
-  DROP COLUMN IF EXISTS "platformFee",
-  DROP COLUMN IF EXISTS "platformFeeRate",
-  DROP COLUMN IF EXISTS "hotelAdminFeeRate";
+-- 3. The goods invoice keeps its old fee columns. Nothing reads or writes them,
+--    and they are not dropped here: that waits for a later migration, once the
+--    supplier fee path is live and proven, with a fresh backup in hand.
 
 -- 4. The supplier fee invoice is its own document, keyed to one order.
 CREATE TABLE IF NOT EXISTS "SupplierFeeInvoice" (
