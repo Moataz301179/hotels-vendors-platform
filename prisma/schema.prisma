@@ -1765,6 +1765,12 @@ model SupplierStock {
   gtin            String?
   supplierSku     String
   unspsc          String?
+  size            String?
+  batch           String?
+  expiry          String?
+  creditPrice     Decimal? @db.Decimal(12, 2)
+  cashPrice       Decimal? @db.Decimal(12, 2)
+  bufferBps       Int?
   quantity        Int
   unitOfMeasure   String
   location        String?

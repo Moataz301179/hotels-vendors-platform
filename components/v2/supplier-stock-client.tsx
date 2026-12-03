@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, FileSpreadsheet, Upload, XCircle } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
 import styles from './supplier-stock.module.css';
@@ -28,6 +28,11 @@ export function SupplierStockClient() {
   const [results, setResults] = useState<StockRow[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
+  const [unit, setUnit] = useState('piece');
+  const [stockLocation, setStockLocation] = useState('main store');
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState('');
+  const [inventoryCount, setInventoryCount] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -71,6 +76,54 @@ export function SupplierStockClient() {
     }
     return { rows: stockRows, errors: errs };
   }, []);
+
+  const loadInventory = useCallback(async () => {
+    try {
+      const data = await requestJson<{ count: number }>('/api/v2/supplier/stock');
+      setInventoryCount(data.count);
+    } catch {
+      setInventoryCount(null);
+    }
+  }, []);
+
+  useEffect(() => { void loadInventory(); }, [loadInventory]);
+
+  const handleSave = async () => {
+    const rows = results.filter((row) => !row.blocked);
+    if (rows.length === 0) { setErrors(['No validated rows to save. Blocked rows are not stored.']); return; }
+    setSaving(true);
+    setErrors([]);
+    setSaved('');
+    try {
+      const data = await requestJson<{ created: number; updated: number; rejected: number; errors: { sku: string; error: string }[] }>('/api/v2/supplier/stock', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          source: 'EXCEL',
+          items: rows.map((row) => ({
+            sku: row.sku,
+            supplierSku: row.sku,
+            barcode: row.barcode || null,
+            size: row.size,
+            batch: row.batch,
+            expiry: row.expiry,
+            quantity: row.qty,
+            unitOfMeasure: unit,
+            location: stockLocation,
+            creditPrice: row.creditPrice,
+            cashPrice: row.cashPrice,
+          })),
+        }),
+      });
+      setSaved(`${data.created} rows stored, ${data.updated} updated${data.rejected ? `, ${data.rejected} rejected by the server` : ''}.`);
+      if (data.errors?.length) setErrors(data.errors.map((entry) => `${entry.sku}: ${entry.error}`));
+      await loadInventory();
+    } catch (e) {
+      setErrors([e instanceof Error ? e.message : 'Stock save failed']);
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const handleUpload = async () => {
     if (!file) { setErrors(['No file selected']); return; }
@@ -159,6 +212,30 @@ export function SupplierStockClient() {
           </table>
         </div>
       )}
+    </section>
+
+    <section className={styles.section} aria-labelledby="save-title">
+      <div className={styles.sectionHead}>
+        <div>
+          <span className="eyebrow">Save to stock</span>
+          <h2 id="save-title">Store the validated rows</h2>
+          <p>Only rows with a buffer of at least 8% are stored, with both prices. Re-uploading the same SKU updates that row instead of duplicating it.</p>
+        </div>
+        <CheckCircle2 size={24} aria-hidden="true" />
+      </div>
+      <div className={styles.uploadArea}>
+        <label>Unit of measure
+          <input value={unit} onChange={(event) => setUnit(event.target.value)} maxLength={50} />
+        </label>
+        <label>Stock location
+          <input value={stockLocation} onChange={(event) => setStockLocation(event.target.value)} maxLength={100} />
+        </label>
+        <button className="btn btn-blue" onClick={handleSave} disabled={saving || results.length === 0}>
+          {saving ? 'Saving…' : `Save ${results.filter((row) => !row.blocked).length} rows to stock`}
+        </button>
+      </div>
+      {saved && <p role="status">{saved}</p>}
+      <p className="muted">{inventoryCount === null ? 'Stored stock could not be read for this account.' : `${inventoryCount} stock rows are stored for this Vendor account.`}</p>
     </section>
 
     <p className={styles.disclaimer}>
