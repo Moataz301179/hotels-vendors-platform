@@ -30,6 +30,15 @@ def model_versions(admitted):
     return sorted(mv)
 
 
+def network_subproblem_gap(profile):
+    gap = str(profile.get("network", {}).get("subproblem_gap", "0"))
+    return gap
+
+
+def _is_exact_subproblem_gap(gap):
+    return str(gap) == "0"
+
+
 def run_decision(raw_records, profile, tenant_salt="tenant-dev-salt", mode="auto", network_iterations=8,
                  workers=4, time_limit=None, ai_validator="default", extra_scope=None):
     profile_id = profile.get('profile_id') or profile.get('profileId')
@@ -79,6 +88,8 @@ def _decide(P, profile, adm, salt, mode, iters, workers, time_limit):
     if mode == "auto":
         mode = "exact" if nh <= profile["policy"].get("exact_max_hotels", 1) else "network"
     if mode == "exact":
+        sub_gap = network_subproblem_gap(profile)
+        exact_sub = _is_exact_subproblem_gap(sub_gap)
         out = planmod.solve_decision(P, profile, time_limit=time_limit)
         r = out["stage1"]
         if r.status != "OPTIMAL":
@@ -111,14 +122,18 @@ def _decide(P, profile, adm, salt, mode, iters, workers, time_limit):
         bound = min(bound, obj) if bound is not None else None
         gap_tol = Decimal(profile["solver_options"].get("mip_rel_gap", "0"))
         status = "OPTIMAL" if gap_tol == 0 else "OPTIMAL_WITHIN_GAP"
-        diag = {"tie_break": out["tie_break"], "nodes": r.nodes, "notes": P.notes, "method": "monolithic_exact"}
+        diag = {"tie_break": out["tie_break"], "nodes": r.nodes, "notes": P.notes, "method": "monolithic_exact",
+                "subproblem_gap": sub_gap, "exact_subproblems": exact_sub}
     else:
         from .models.network import solve_network
-        res = solve_network(P, profile, iterations=iters, workers=workers)
+        sub_gap = network_subproblem_gap(profile)
+        exact_sub = _is_exact_subproblem_gap(sub_gap)
+        res = solve_network(P, profile, iterations=iters, workers=workers, sub_gap=sub_gap)
         if res["status"] != "FEASIBLE":
-            return {"status": "NO_PRIMAL", "allocation": [], "objective_egp": None,
-                    "diagnostics": {"network": _hashable({k: v for k, v in res.items()
-                                                          if k not in ("solution", "wall_s", "cpu_s")}), "notes": P.notes}}
+            diag = {"network": _hashable({k: v for k, v in res.items()
+                                          if k not in ("solution", "wall_s", "cpu_s")}), "notes": P.notes,
+                    "subproblem_gap": sub_gap, "exact_subproblems": exact_sub}
+            return {"status": "NO_PRIMAL", "allocation": [], "objective_egp": None, "diagnostics": diag}
         alloc = []
         for (h, i, t), q in sorted(res["solution"].items()):
             op = P.options[i]
@@ -133,8 +148,14 @@ def _decide(P, profile, adm, salt, mode, iters, workers, time_limit):
         tol = Decimal(profile["policy"]["network_decision_gap_tolerance"])
         status = "FEASIBLE_CERTIFIED" if Decimal(obj - bound) / Decimal(max(obj, 1)) <= tol else "GAP_EXCEEDS_TOLERANCE"
         diag = {"method": "lagrangian_decomposition", "iterations": res["iterations"], "rounds": res["rounds"],
-                "lagrangian_history": res["history"], "notes": P.notes}
+                "lagrangian_history": res["history"], "notes": P.notes, "subproblem_gap": sub_gap,
+                "exact_subproblems": exact_sub}
     cert = certify(adm, profile["policy"], alloc, drops, obj, bound)
+    if not exact_sub:
+        diag["exploratory"] = True
+        diag["certificate_suppressed"] = cert
+        return {"status": "EXPLORATORY_NON_CERTIFIED", "allocation": [], "objective_egp": None,
+                "objective_p": obj, "certificate": None, "exploratory": True, "diagnostics": diag}
     if cert["verdict"] != "PASS":
         return {"status": "POSTCHECK_FAILED", "allocation": [], "objective_egp": None,
                 "certificate": cert, "diagnostics": diag}

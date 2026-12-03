@@ -17,6 +17,12 @@
  },
  "money_scale": 2,
  "watermark": "2026-11-01T00:00:00Z",
+ "network": {
+  "subproblem_gap": "0",
+  "_comment": "Certified runs are exact: subproblem_gap 0 required for any certificate.",
+  "exploratory_subproblem_gap": "0.001",
+  "_exploratory_comment": "Exploratory only, non-certified; never produces a PASS certificate."
+ },
  "policy": {
   "objective": "hotel_pv_cost_plus_fees_plus_reliability_penalty",
   "use_present_value": true,

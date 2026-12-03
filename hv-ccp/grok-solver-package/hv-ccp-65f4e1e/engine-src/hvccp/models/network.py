@@ -165,7 +165,7 @@ def solve_master(P, profile, gap="0.001", time_limit=None):
             "objective_p": r.obj, "usage": usage, "tiers": tiers, "wall": r.wall}
 
 
-def solve_network(P, profile, iterations=8, workers=4, sub_gap="0.001", sweeps=2, global_sweeps=1, master=True, price_directed=False):
+def solve_network(P, profile, iterations=8, workers=4, sub_gap="0", sweeps=2, global_sweeps=1, master=True, price_directed=False):
     t0 = time.perf_counter()
     _G["P"] = P
     opts = {**profile["solver_options"], "mip_rel_gap": sub_gap}
