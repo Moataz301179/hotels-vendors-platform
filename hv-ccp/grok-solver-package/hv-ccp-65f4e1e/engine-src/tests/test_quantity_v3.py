@@ -93,3 +93,9 @@ def test_missing_delivery_fee_cannot_become_zero():
     del next(r for r in rows if r['record_type']=='supplier')['delivery_fee_egp']
     with pytest.raises(QuantityRefusal,match='V3_INPUT_QUARANTINED'):
         run_decision(rows,load_profile('hv_plan_v3'),mode='exact')
+
+def test_v3_rejects_mismatched_solver_pin():
+    profile = copy.deepcopy(load_profile('hv_plan_v3'))
+    profile['pinned_solver']['version'] = '9.9.9'
+    with pytest.raises(Exception, match='pinned|9\\.9\\.9'):
+        run_decision(sample(True), profile, mode='exact')

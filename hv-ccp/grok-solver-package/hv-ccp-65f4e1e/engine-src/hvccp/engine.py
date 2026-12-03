@@ -9,6 +9,7 @@ from decimal import Decimal
 
 from . import CCP_VERSION
 from .canonical import dec_str, sha256_hex
+from .contracts import load_profile
 from .finance import egp
 from .gates import anon_supplier_key
 from .models import plan as planmod
@@ -31,12 +32,25 @@ def model_versions(admitted):
 
 def run_decision(raw_records, profile, tenant_salt="tenant-dev-salt", mode="auto", network_iterations=8,
                  workers=4, time_limit=None, ai_validator="default", extra_scope=None):
+    profile_id = profile.get('profile_id') or profile.get('profileId')
+    if "pinned_solver" not in profile:
+        if profile_id:
+            try:
+                profile = load_profile(profile_id)
+            except Exception:
+                pass
+        if "pinned_solver" not in profile:
+            model = profile.get('model')
+            if model == 'plan_v3':
+                profile = load_profile('hv_plan_v3')
+            elif model == 'plan_v2' or profile.get('profileVersion', '').startswith('2'):
+                profile = load_profile('hv_plan_v2')
+    check_pin(profile["pinned_solver"]["version"])
     if profile.get('model') == 'plan_v3':
         from .quantities_v3 import run_v3
         return run_v3(raw_records, profile, tenant_salt=tenant_salt, mode=mode,
                       network_iterations=network_iterations, workers=workers,
                       time_limit=time_limit, ai_validator=ai_validator, extra_scope=extra_scope)
-    check_pin(profile["pinned_solver"]["version"])
     if ai_validator == "default":
         from .validator.ai_validator import RulesValidator
         ai_validator = RulesValidator()
