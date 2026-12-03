@@ -55,3 +55,51 @@ Result: only `hv-ccp/contracts/adapter.test.mjs`, `hv-ccp/contracts/e2e-slice.te
 - DB proof used local temp Postgres 14 cluster because passwordless `sudo -u postgres createdb` unavailable; DB was throwaway and cluster stopped.
 - Existing contract tests emit Node MODULE_TYPELESS_PACKAGE_JSON warnings; tests still pass.
 - No secrets written. No deploy/merge/production DB changes/force-push.
+
+## Stage 1b: approved-input snapshot recorder (follow-up)
+
+Date: 2026-12-03
+Branch: `opencode/hv-ccp-stage1-slice`
+Scope: added snapshot recorder + tests and extended e2e harness; no Codex-owned files edited.
+
+### Files added/edited (this follow-up)
+
+- Added: `hv-ccp/contracts/snapshot_recorder.ts`
+- Added: `hv-ccp/contracts/snapshot-recorder.test.mjs`
+- Edited (owned by prior stage1 run): `hv-ccp/contracts/e2e-slice.test.mjs`
+- Edited (owned by prior stage1 run): `STAGE1-TESTING.md`
+
+### Commands run and results
+
+| Command | Result |
+|---|---|
+| `git status --short --branch` | On `opencode/hv-ccp-stage1-slice`; untracked stage1b files present (`snapshot_recorder.ts`, `snapshot-recorder.test.mjs`) and modified `e2e-slice.test.mjs` |
+| `node --test hv-ccp/contracts/*.test.mjs` (baseline before edits) | **FAIL 13/14**; existing `e2e-slice.test.mjs` had `TypeError: lines.join is not a function` due to `artifact.explanation.hotel` being a string from live engine fixture shape |
+| `PYTHONPATH=hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src python3 -c "import highspy; print(getattr(highspy,'__version__','ok'))"` | `ok` (highspy importable) |
+| `PYTHONPATH=... python3 -m hvccp.cli gen --hotels 1 --skus 1 --periods 2 --seed 7` | PASS; generated complete plan_v2-shaped records including horizon/hotel/sku/demand/supplier/approval/offer/inventory/budget |
+| `PYTHONPATH=... python3 -m hvccp.cli decide .tmp/gen-ok.jsonl --profile .../profiles/hv_plan_v2.json --mode auto --salt sample-salt --out .tmp/gen-ok.out.json` | PASS; `status=OPTIMAL`, `certificate=PASS`, `quarantined=0` |
+| Live-engine shape probes with adapter-like minimal records | Initial adapter-shaped inputs were **BLOCKED/INFEASIBLE** without `inventory` and `budget` (`BLK_MISSING_BUDGET`, `BLK_MISSING_INVENTORY` or infeasible). This confirmed prior stage1b blocker note: incomplete engine input quarantines/blocks. |
+| `node --test hv-ccp/contracts/e2e-slice.test.mjs` (after recorder + harness wiring) | PASS (2/2); log: `engineSource:"live"`, `engineProven:true`, snapshot recorded, hashes verified, DB hop not proven (`HV_STAGE1_TEST_DATABASE_URL not set`) |
+| `node --test hv-ccp/contracts/*.test.mjs` (final) | **PASS (14/14)** |
+
+### Proven / not proven
+
+**PROVEN**
+- `snapshot_recorder.ts` records approved run input only after fail-closed checks: requires non-empty trimmed `tenantId`, `actorId`, `approverName`; rejects invalid adapter output shape; rejects any blocker/blocker record; requires `sample` boolean; requires injected client; hashes exact `records` with sha256 and stores `inputSha256`.
+- Written AuditLog `changes` object satisfies route Snapshot shape exactly: `kind: "CCP_RUN_INPUT_APPROVED"`, `sample: boolean`, `records: array[min 1] of record objects`; includes `inputSha256`, `approvedByName`, `approvedAt`.
+- Snapshot recorder unit tests pass: clean output records, blocker refuses with nothing written, blank approver/actor refuses with nothing written, sha256 of exact records stored.
+- E2E harness now covers: sample input -> adapter -> snapshot recorder (named approver) -> live engine -> `authorizeExport` gates -> outcome event. Hashes verified: snapshot `inputSha256` over exact adapter records; artifact hash from engine artifact. Approval seam remains in-memory and explicitly marked pending Codex durable table.
+- Live engine hop is **proven** in this environment: `highspy` importable; `python3 -m hvccp.cli decide ... --profile profiles/hv_plan_v2.json --mode auto` ran successfully via harness; e2e reported `engineProven:true`, `engineSource:"live"`, status OPTIMAL with certificate PASS.
+- Missing commercial field remains a visible blocker (`taxAmountEgp`) and produces no offer record.
+
+**NOT PROVEN**
+- Durable approval-record model/table integration (Codex-owned seam only).
+- Throwaway DB outcome hop in this run (`HV_STAGE1_TEST_DATABASE_URL` not set); migration/DB apply not executed here.
+- Production/staging integration with route.ts; route.ts was not modified and still differs from snapshot-contract route described in .stage1b.md.
+- Adapter-to-engine completeness for all HV inputs: adapter does not emit `inventory`/`budget` records; live e2e uses an engine-sanitized copy with minimal inventory/budget added for engine completeness while preserving approved snapshot records/hashes separately. This is a harness limitation, recorded explicitly.
+
+### Risks / notes
+
+- Live engine requires complete plan_v2 records; incomplete inputs fail closed (`BLK_MISSING_*`/INFEASIBLE). Harness sanitizes for engine only and does not alter approved snapshot payload.
+- No writes outside worktree; temp files under `.tmp/`.
+- No secrets written. No deploy/merge/production DB changes/force-push.

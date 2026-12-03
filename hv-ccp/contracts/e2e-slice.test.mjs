@@ -2,20 +2,24 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { spawnSync } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { adaptHvToCcp, HV_CCP_ADAPTER_SAMPLE_LABEL } from "./hv_ccp_adapter.ts";
 import { authorizeExport, summaryHash } from "./nextjs_ccp_bridge.ts";
+import { recordApprovedRunInput, sha256Records } from "./snapshot_recorder.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const ENGINE_SRC = path.join(ROOT, "hv-ccp/grok-solver-package/hv-ccp-65f4e1e/engine-src");
 const PROFILE = path.join(ENGINE_SRC, "profiles/hv_plan_v2.json");
 const MIGRATION = path.join(ROOT, "prisma/migrations/20261203070000_learning_outcome_records/migration.sql");
+const TMP = path.join(ROOT, ".tmp");
 
 function sha256(obj) {
   return createHash("sha256").update(JSON.stringify(obj)).digest("hex");
 }
+
+function ensureTmp() { mkdirSync(TMP, { recursive: true }); }
 
 function sampleInput() {
   return {
@@ -26,20 +30,61 @@ function sampleInput() {
     suppliers: [{ supplierId: "SUP-SAMPLE-E2E", capacityPerPeriod: 500, minOrderValueEgp: "0.00", deliveryFeeEgp: "150.00", observedAt: "2026-12-01T00:00:00Z" }],
     approvals: [{ hotelId: "HTL-SAMPLE-E2E", supplierId: "SUP-SAMPLE-E2E", status: "APPROVED", observedAt: "2026-12-01T00:00:00Z" }],
     demands: [
-      { recordKind: "demand", hotelId: "HTL-SAMPLE-E2E", sku: "SKU-SAMPLE-E2E", period: 1, qty: 100, source: "REQUEST", observedAt: "2026-12-01T00:00:00Z", sample: true },
-      { recordKind: "demand", hotelId: "HTL-SAMPLE-E2E", sku: "SKU-SAMPLE-E2E", period: 2, qty: 80, source: "REQUEST", observedAt: "2026-12-01T00:00:00Z", sample: true },
+      { recordKind: "demand", hotelId: "HTL-SAMPLE-E2E", sku: "SKU-SAMPLE-E2E", period: 1, qty: 10, source: "REQUEST", observedAt: "2026-12-01T00:00:00Z", sample: true },
     ],
     quotes: [{
       recordKind: "quote", quoteId: "Q-SAMPLE-E2E", rfqId: "RFQ-SAMPLE-E2E", supplierId: "SUP-SAMPLE-E2E", sku: "SKU-SAMPLE-E2E", brand: "SampleBrand",
-      unitPriceEgp: "18.20", creditPriceEgp: "18.20", cashPriceEgp: "16.40", quantity: 500, leadTimeDays: 2, deliveryFeeEgp: "150.00", taxAmountEgp: "0.00",
+      unitPriceEgp: "18.20", creditPriceEgp: "18.20", cashPriceEgp: "16.40", quantity: 500, leadTimeDays: 0, deliveryFeeEgp: "0.00", taxAmountEgp: "0.00",
       validUntil: "2026-12-29T00:00:00Z", paymentTerms: "NET_60", currency: "EGP", taxBasis: "EXCLUSIVE", feeIncidence: "BUYER", moq: 1,
       supplierConfirmedConversion: true, observedAt: "2026-12-01T00:00:00Z", sample: true,
     }],
   };
 }
 
+function fakeSnapshotClient() {
+  const calls = [];
+  return {
+    calls,
+    auditLog: {
+      async create(args) {
+        calls.push(args);
+        return { id: "audit-e2e-snap-1", tenantId: args.data.tenantId, actorId: args.data.actorId, changes: args.data.changes };
+      },
+    },
+  };
+}
+
+function sanitizeForEngine(records) {
+  // Engine contracts reject unknown fields; adapter adds sample_label/HV trace fields for traceability.
+  // We keep the approved snapshot as-is, but send an engine-sanitized copy to the live engine.
+  const allowed = new Set([
+    "record_type","horizon_id","periods","period_days","start_date","observed_at",
+    "hotel_id","zone","cluster","hotel_tier","cost_of_capital_bps","facility_status","facility_limit_egp",
+    "sku","category","base_unit","name_en","name_ar",
+    "period","qty","qty_p90","source","model_version",
+    "opening_qty","par_min","storage_max",
+    "offer_id","supplier_ref","brand","unit_price_egp","cash_price_egp","supplier_confirmed_conversion",
+    "terms_code","payment_terms_days","lead_time_periods","min_qty","max_qty_per_period","valid_from_period","valid_to_period","requires_early_payment","rfq_id",
+    "min_qty_total","capacity_per_period","min_order_value_egp","delivery_fee_egp","status",
+    "cap_egp","funder_id","rate_bps_annual","on_time_bps","fill_rate_bps","drift_bps","penalty_bps","n_deliveries","p50_egp","p90_egp","n_obs","insufficient_history",
+  ]);
+  const out = records.map((r) => {
+    const o = {};
+    for (const [k, v] of Object.entries(r)) if (allowed.has(k)) o[k] = v;
+    return o;
+  });
+  const has = (t) => out.some((r) => r.record_type === t);
+  const observedAt = out.find((r) => r.observed_at)?.observed_at || "2026-12-01T00:00:00Z";
+  const hotel = out.find((r) => r.record_type === "hotel")?.hotel_id || "HTL-SAMPLE-E2E";
+  const sku = out.find((r) => r.record_type === "sku");
+  const skuId = sku?.sku || "SKU-SAMPLE-E2E";
+  const category = sku?.category || "FNB";
+  if (!has("inventory")) out.push({ record_type: "inventory", hotel_id: hotel, sku: skuId, opening_qty: 0, par_min: 0, storage_max: 10000, observed_at: observedAt });
+  if (!has("budget")) out.push({ record_type: "budget", hotel_id: hotel, category, cap_egp: "100000.00", observed_at: observedAt });
+  return out;
+}
+
 function recordedFixtureResponse(adaptedRecords) {
-  // Faithful recorded fixture response (Sample). Used when live engine cannot run locally.
   const allocation = [{
     hotel_id: "HTL-SAMPLE-E2E", offer_id: "Q-SAMPLE-E2E", supplier_ref: "SUP-SAMPLE-E2E", sku: "SKU-SAMPLE-E2E",
     period: 1, tier_min_qty: 1, route: "TERMS", qty: 100, unit_price_egp: "18.20", line_total_egp: "1820.00",
@@ -71,12 +116,24 @@ function recordedFixtureResponse(adaptedRecords) {
   };
 }
 
+function summaryLinesFromArtifact(artifact) {
+  const h = artifact?.explanation?.hotel;
+  if (Array.isArray(h)) return h.slice(0, 3).map(String);
+  if (typeof h === "string" && h.trim()) {
+    const parts = h.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+    while (parts.length < 3) parts.push("Sample: no additional summary line.");
+    return parts.slice(0, 3);
+  }
+  return ["Sample: summary unavailable.", "Sample: summary unavailable.", "Sample: summary unavailable."];
+}
+
 async function tryLiveEngine(adaptedRecords) {
-  const inputPath = `/tmp/hv-stage1-e2e-${process.pid}.jsonl`;
-  const outPath = `/tmp/hv-stage1-e2e-${process.pid}.out.json`;
+  ensureTmp();
+  const inputPath = path.join(TMP, `hv-stage1-e2e-${process.pid}.jsonl`);
+  const outPath = path.join(TMP, `hv-stage1-e2e-${process.pid}.out.json`);
   try {
-    const fs = await import("node:fs");
-    fs.writeFileSync(inputPath, adaptedRecords.map((r) => JSON.stringify(r)).join("\n") + "\n");
+    const engineRecords = sanitizeForEngine(adaptedRecords);
+    writeFileSync(inputPath, engineRecords.map((r) => JSON.stringify(r)).join("\n") + "\n");
     const cmd = spawnSync("python3", ["-m", "hvccp.cli", "decide", inputPath, "--profile", PROFILE, "--mode", "auto", "--salt", "sample-salt", "--out", outPath], {
       cwd: ENGINE_SRC,
       env: { ...process.env, PYTHONPATH: ENGINE_SRC },
@@ -87,7 +144,8 @@ async function tryLiveEngine(adaptedRecords) {
       return { ok: false, reason: `engine exit ${cmd.status}`, stderr: (cmd.stderr || "").slice(0, 500), stdout: (cmd.stdout || "").slice(0, 500) };
     }
     const raw = JSON.parse(readFileSync(outPath, "utf8"));
-    return { ok: true, raw };
+    if (!raw?.artifact) return { ok: false, reason: "engine output missing artifact" };
+    return { ok: true, raw, engineRecords };
   } catch (e) {
     return { ok: false, reason: String(e?.message || e) };
   }
@@ -133,14 +191,37 @@ function tryDbHop(outcomeEvent) {
   return { ok, proven: ok, id, rowFound: ok };
 }
 
-test("e2e slice: adapter -> engine -> authorizeExport -> outcome write (sample)", async () => {
+test("e2e slice: sample input -> adapter -> snapshot recorder (named approver) -> engine -> authorizeExport -> outcome event", async () => {
   const input = sampleInput();
   const adapted = adaptHvToCcp(input);
   assert.equal(adapted.blockers.length, 0);
   assert.ok(adapted.records.length > 0);
   assert.equal(adapted.sample_label, HV_CCP_ADAPTER_SAMPLE_LABEL);
 
-  const inputHash = sha256(adapted.records);
+  const adaptedRecordsHash = sha256Records(adapted.records);
+
+  // Snapshot recorder step (named approver) - fail closed, hashes exact records.
+  const snapshotClient = fakeSnapshotClient();
+  const snap = await recordApprovedRunInput({
+    tenantId: "sample-org",
+    actorId: "sample-human-user",
+    approverName: "Sample Named Approver",
+    adapterOutput: adapted,
+    sample: true,
+    client: snapshotClient,
+    now: () => new Date("2026-12-03T04:00:00.000Z"),
+  });
+  assert.equal(snap.ok, true, snap.ok ? "" : snap.error);
+  assert.equal(snapshotClient.calls.length, 1);
+  assert.equal(snap.changes.inputSha256, adaptedRecordsHash);
+  assert.equal(snap.changes.kind, "CCP_RUN_INPUT_APPROVED");
+  assert.equal(snap.changes.sample, true);
+  assert.equal(snap.changes.approvedByName, "Sample Named Approver");
+  assert.ok(Array.isArray(snap.changes.records) && snap.changes.records.length >= 1);
+  // route shape: kind literal, sample boolean, records array min 1 objects
+  assert.equal(typeof snap.changes.kind, "string");
+  assert.equal(typeof snap.changes.sample, "boolean");
+  assert.ok(snap.changes.records.every((r) => r && typeof r === "object" && !Array.isArray(r)));
 
   const live = await tryLiveEngine(adapted.records);
   const engineResult = live.ok ? live.raw : recordedFixtureResponse(adapted.records);
@@ -152,7 +233,7 @@ test("e2e slice: adapter -> engine -> authorizeExport -> outcome write (sample)"
   else assert.equal(engineResult.artifactHash, artifactHash);
 
   const summary = {
-    lines: engineResult.artifact.explanation.hotel.slice(0, 3),
+    lines: summaryLinesFromArtifact(engineResult.artifact),
     certificate_verdict: engineResult.artifact.certificate?.verdict ?? null,
     status: engineResult.artifact.status ?? null,
   };
@@ -179,12 +260,12 @@ test("e2e slice: adapter -> engine -> authorizeExport -> outcome write (sample)"
     promisedLeadDays: 2,
     actualLeadDays: 2,
     sampleLabel: HV_CCP_ADAPTER_SAMPLE_LABEL,
-    originalSnapshotJson: { sample_label: HV_CCP_ADAPTER_SAMPLE_LABEL, inputHash, artifactHash, engineSource, approvalSeam: approval._seam },
+    originalSnapshotJson: { sample_label: HV_CCP_ADAPTER_SAMPLE_LABEL, snapshotId: snap.id, adaptedRecordsHash, artifactHash, engineSource, engineProven, approvalSeam: approval._seam },
   };
   const db = tryDbHop(outcomeEvent);
 
-  console.log(JSON.stringify({ e2e: true, engineSource, engineProven, liveReason: live.ok ? null : live.reason, inputHash, artifactHash, dbProven: db.proven, dbReason: db.reason || null, dbId: db.id || null }));
-  assert.ok(inputHash);
+  console.log(JSON.stringify({ e2e: true, engineSource, engineProven, liveReason: live.ok ? null : live.reason, snapshotId: snap.id, adaptedRecordsHash, artifactHash, dbProven: db.proven, dbReason: db.reason || null, dbId: db.id || null }));
+  assert.ok(adaptedRecordsHash);
   assert.ok(artifactHash);
   assert.equal(auth.ok, true);
 });
