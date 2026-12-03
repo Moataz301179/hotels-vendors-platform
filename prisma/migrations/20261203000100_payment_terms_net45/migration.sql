@@ -1,0 +1,1 @@
+ALTER TYPE "PaymentTermsCode" ADD VALUE IF NOT EXISTS 'NET_45';
