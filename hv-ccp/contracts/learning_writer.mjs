@@ -1,9 +1,14 @@
 // Server-side learning/outcome writer. Parameterized queries only. No secrets.
 // Connection string must come from env: HV_LEARNING_DATABASE_URL or DATABASE_URL.
 import { randomUUID } from "node:crypto";
-import { Client } from "pg";
 
 export const SAMPLE_LABEL = "Sample";
+
+async function getPgClient() {
+  // Dynamic import so tests that don't use DB hop can run without node_modules/pg present.
+  const mod = await import("pg");
+  return mod.Client ?? mod.default?.Client;
+}
 
 function getConnectionString(env = process.env) {
   const cs = env.HV_LEARNING_DATABASE_URL || env.DATABASE_URL;
@@ -12,6 +17,8 @@ function getConnectionString(env = process.env) {
 }
 
 async function withClient(connectionString, fn) {
+  const Client = await getPgClient();
+  if (!Client) throw new Error("PG_CLIENT_UNAVAILABLE");
   const client = new Client({ connectionString });
   await client.connect();
   try {
