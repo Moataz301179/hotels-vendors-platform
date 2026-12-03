@@ -13,6 +13,7 @@ import { ReleaseIdentity } from '@/components/v2/release-identity';
 import { RequirementMatching } from '@/components/v2/requirement-matching';
 import { SupplierContractRegister } from '@/components/v2/supplier-contract-register';
 import { SupplierVerificationReview } from '@/components/v2/supplier-verification-review';
+import { CatalogPublicationReview } from '@/components/v2/catalog-publication-review';
 
 type WorkspaceMode = 'health' | 'trust' | 'catalogue' | 'register' | 'governance';
 
@@ -66,7 +67,7 @@ export function AdminCommandCenter() {
 
     {mode === 'health' && <Panel id="admin-panel-health" labelledBy="admin-tab-health"><AdminOperationsOverview /><ReleaseIdentity /></Panel>}
     {mode === 'trust' && <Panel id="admin-panel-trust" labelledBy="admin-tab-trust"><div className="admin-command-stack"><PendingUserReview /><SupplierVerificationReview /><AdminClient /></div></Panel>}
-    {mode === 'catalogue' && <Panel id="admin-panel-catalogue" labelledBy="admin-tab-catalogue"><div className="admin-command-stack"><DirectorySourceGovernance /><DirectoryCandidateReview /><RequirementMatching /></div></Panel>}
+    {mode === 'catalogue' && <Panel id="admin-panel-catalogue" labelledBy="admin-tab-catalogue"><div className="admin-command-stack"><CatalogPublicationReview /><DirectorySourceGovernance /><DirectoryCandidateReview /><RequirementMatching /></div></Panel>}
     {mode === 'register' && <Panel id="admin-panel-register" labelledBy="admin-tab-register"><SupplierContractRegister /></Panel>}
     {mode === 'governance' && <Panel id="admin-panel-governance" labelledBy="admin-tab-governance"><div className="admin-command-stack"><div className="admin-command-notice"><strong>Policy changes are deliberate.</strong><span>Start only after selecting the hotel organization affected. Every permission, approval rule and department scope is recorded.</span></div><AdminControls /></div></Panel>}
     <p className="admin-command-context"><strong>Current work mode:</strong> {active.label}. {active.description}</p>
