@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { schema, queue, receipt, approve, quantity } from "../src/field.mjs";
+import {
+  COUNT_CAPTURE_MAX_AGE_MS,
+  schema,
+  queue,
+  receipt,
+  approve,
+  quantity,
+} from "../src/field.mjs";
 function setup(send) {
   const sql = new DatabaseSync(":memory:");
   sql.exec(schema);
@@ -17,7 +24,10 @@ test("lost response is replayed with unchanged command and concurrent drains coa
     if (calls.length === 1) throw Error("offline");
     return { count: { id: "ack" } };
   });
-  await q.add("count", "uuid", { clientSubmissionId: "uuid" });
+  await q.add("count", "uuid", {
+    clientSubmissionId: "uuid",
+    capturedAt: new Date().toISOString(),
+  });
   await q.sync();
   assert.equal((await q.list())[0].state, "queued");
   await Promise.all([q.sync(), q.sync()]);
@@ -33,6 +43,26 @@ test("conflicting GRN goes to human review and approvals cannot enter outbox", a
   await q.sync();
   assert.equal((await q.list())[0].state, "review");
   await assert.rejects(q.add("approve", "test2", {}));
+});
+test("count older than 24 hours requests a fresh capture without calling the server", async () => {
+  let calls = 0;
+  const q = setup(async () => {
+    calls += 1;
+    return { count: { id: "unexpected" } };
+  });
+  await q.add("count", "stale-count", {
+    clientSubmissionId: "stale-count",
+    productId: "product-1",
+    observedQuantity: 4,
+    barcode: "001234",
+    capturedAt: new Date(Date.now() - COUNT_CAPTURE_MAX_AGE_MS - 1).toISOString(),
+  });
+  await q.sync();
+  const [row] = await q.list();
+  assert.equal(calls, 0);
+  assert.equal(row.state, "review");
+  assert.equal(row.detail, "COUNT_CAPTURE_EXPIRED");
+  assert.match(row.payload, /001234/);
 });
 test("partial signatures and final approvals mirror server response", async () => {
   assert.equal(

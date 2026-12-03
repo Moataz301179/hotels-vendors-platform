@@ -130,7 +130,23 @@ function Title({ children }) {
     </Text>
   );
 }
-function Desk({ t, userId, getToken, signOut }) {
+function Panel({ children, dark = false }) {
+  return (
+    <View
+      style={{
+        gap: 10,
+        padding: 16,
+        borderRadius: 16,
+        borderWidth: 1,
+        borderColor: dark ? ink : line,
+        backgroundColor: dark ? ink : "#FFFDF8",
+      }}
+    >
+      {children}
+    </View>
+  );
+}
+function Desk({ t, ar, userId, getToken, signOut }) {
   const [field, F] = useState(null),
     [tasks, T] = useState([]),
     [deliveries, D] = useState([]),
@@ -143,7 +159,9 @@ function Desk({ t, userId, getToken, signOut }) {
     [number, N] = useState("");
   const [camera, C] = useState(null),
     [notice, M] = useState(""),
-    [busy, L] = useState(false);
+    [busy, L] = useState(false),
+    [syncState, X] = useState("starting"),
+    [lastSync, Y] = useState(null);
   const [catalog, K] = useState([]),
     [quotes, Q] = useState([]),
     [chosen, J] = useState(null),
@@ -215,6 +233,7 @@ function Desk({ t, userId, getToken, signOut }) {
         api,
       );
       async function refresh() {
+        X("syncing");
         const now = (await api("/mobile/context")).user;
         if (
           now.id !== context.id ||
@@ -237,14 +256,18 @@ function Desk({ t, userId, getToken, signOut }) {
           }),
         ]);
         if (!alive) return;
-        T(
-          orders.orders
-            .filter((o) => o.allowedActions?.includes("APPROVED"))
-            .map(({ id, orderNumber, total, currency }) => ({ id, orderNumber, total, currency })),
-        );
+        const approvals = orders.orders
+          .filter((o) => o.allowedActions?.includes("APPROVED"))
+          .map(({ id, orderNumber, total, currency }) => ({ id, orderNumber, total, currency }));
+        T(approvals);
+        await f.save("approvals", approvals);
         await f.save("deliveries", receipts.handoffs);
         D(receipts.handoffs);
         H(await f.queue.list());
+        const syncedAt = new Date().toISOString();
+        await f.save("last-sync", syncedAt);
+        Y(syncedAt);
+        X("current");
       }
       async function tick() {
         if (!alive || lock.current) return;
@@ -266,6 +289,11 @@ function Desk({ t, userId, getToken, signOut }) {
               service.current = null;
               alive = false;
             }
+            if (!e.status) {
+              X("offline");
+              H(await f.queue.list());
+              return;
+            }
             throw e;
           }
         });
@@ -273,7 +301,9 @@ function Desk({ t, userId, getToken, signOut }) {
       if (!alive || epoch !== generation.current) return;
       service.current = { api, refresh };
       F(f);
+      T((await f.read("approvals")) || []);
       D((await f.read("deliveries")) || []);
+      Y(await f.read("last-sync"));
       H(await f.queue.list());
       await tick();
       if (!alive) return;
@@ -365,11 +395,51 @@ function Desk({ t, userId, getToken, signOut }) {
       if (e.status) throw e;
     }
   }
+  async function repeatExpiredCount(row) {
+    const prior = JSON.parse(row.payload);
+    navigate("count");
+    B(prior.barcode || "");
+    N("");
+    P(null);
+    if (prior.barcode) {
+      await scan(prior.barcode);
+      return;
+    }
+    P({
+      id: prior.productId,
+      name: t("Previously counted product", "الصنف الذي تم جرده سابقاً"),
+      unitOfMeasure: "",
+    });
+  }
   const nav = (s, en, ar) => (
     <Button quiet label={t(en, ar)} disabled={busy} action={() => navigate(s)} />
   );
   return (
     <>
+      <View
+        accessibilityRole={syncState === "offline" ? "alert" : "text"}
+        style={{
+          padding: 12,
+          borderRadius: 10,
+          borderWidth: 1,
+          borderColor: syncState === "offline" ? purple : line,
+          backgroundColor: syncState === "offline" ? "#EFE5F4" : cream,
+        }}
+      >
+        <Text style={{ color: ink, fontWeight: "600" }}>
+          {syncState === "offline"
+            ? t("Offline · showing saved work", "غير متصل · يتم عرض العمل المحفوظ")
+            : syncState === "syncing" || syncState === "starting"
+              ? t("Syncing…", "جارٍ المزامنة…")
+              : t("Server current", "البيانات محدّثة")}
+        </Text>
+        {lastSync && (
+          <Text style={{ color: ink, opacity: 0.72 }}>
+            {t("Last sync", "آخر مزامنة")} ·{" "}
+            {new Date(lastSync).toLocaleString(ar ? "ar-EG" : "en-EG")}
+          </Text>
+        )}
+      </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
         {nav("desk", "Tasks", "المهام")}
         {nav("count", "Stock count", "الجرد")}
@@ -477,19 +547,34 @@ function Desk({ t, userId, getToken, signOut }) {
         {screen === "desk" && (
           <>
             <Title>{t("Hotel operations", "عمليات الفندق")}</Title>
+            <Panel dark>
+              <View
+                accessibilityRole="summary"
+                style={{
+                  borderInlineStartWidth: 3,
+                  borderInlineStartColor: purple,
+                  paddingStart: 12,
+                }}
+              >
+                <Text style={{ color: cream, fontFamily: serif, fontSize: 26 }}>
+                  {t("Field work, clearly queued", "العمل الميداني، بترتيب واضح")}
+                </Text>
+                <Text style={{ color: cream, opacity: 0.78, lineHeight: 22 }}>
+                  {tasks.length} {t("awaiting sign-off", "بانتظار الاعتماد")} · {deliveries.length}{" "}
+                  {t("incoming deliveries", "توريدات واردة")}
+                </Text>
+              </View>
+            </Panel>
             <Text style={{ fontSize: 20, fontFamily: serif }}>
               {t("Awaiting sign-off", "بانتظار الاعتماد")}
             </Text>
             {tasks.map((o) => (
-              <View
-                key={o.id}
-                style={{ gap: 8, borderTopWidth: 1, borderColor: line, paddingVertical: 12 }}
-              >
+              <Panel key={o.id}>
                 <Text>
                   {o.orderNumber} · {o.total ?? "—"} {o.currency}
                 </Text>
                 <Button
-                  disabled={busy}
+                  disabled={busy || syncState === "offline"}
                   label={t("Approve", "اعتماد")}
                   action={() =>
                     run(async () => {
@@ -504,7 +589,7 @@ function Desk({ t, userId, getToken, signOut }) {
                     })
                   }
                 />
-              </View>
+              </Panel>
             ))}
             {!tasks.length && <Text>{t("No approvals loaded.", "لا توجد اعتمادات محمّلة.")}</Text>}
             <Text style={{ fontSize: 20, fontFamily: serif }}>
@@ -667,7 +752,24 @@ function Desk({ t, userId, getToken, signOut }) {
                     }[row.state]
                   }
                 </Text>
-                <Text selectable>{row.detail || row.id}</Text>
+                {row.detail === "COUNT_CAPTURE_EXPIRED" ? (
+                  <View style={{ gap: 8 }}>
+                    <Text accessibilityRole="alert">
+                      {t(
+                        "This count is more than 24 hours old. Capture a fresh count before sending it.",
+                        "مرّ أكثر من 24 ساعة على هذا الجرد. التقط جرداً جديداً قبل الإرسال.",
+                      )}
+                    </Text>
+                    <Button
+                      quiet
+                      label={t("Capture a fresh count", "التقاط جرد جديد")}
+                      disabled={busy}
+                      action={() => run(() => repeatExpiredCount(row))}
+                    />
+                  </View>
+                ) : (
+                  <Text selectable>{row.detail || row.id}</Text>
+                )}
               </View>
             ))}
             <Button
@@ -688,12 +790,12 @@ function Desk({ t, userId, getToken, signOut }) {
     </>
   );
 }
-function Session({ t }) {
+function Session({ t, ar }) {
   const auth = useAuth();
   return !auth.isLoaded ? (
     <Text>{t("Loading…", "جار التحميل…")}</Text>
   ) : auth.isSignedIn ? (
-    <Desk key={auth.userId} t={t} {...auth} />
+    <Desk key={auth.userId} t={t} ar={ar} {...auth} />
   ) : (
     <Login t={t} />
   );
@@ -731,7 +833,7 @@ export default function App() {
           </View>
           {key?.startsWith("pk_test_") ? (
             <ClerkProvider publishableKey={key} tokenCache={tokenCache}>
-              <Session t={t} />
+              <Session t={t} ar={ar} />
             </ClerkProvider>
           ) : (
             <Title>{t("Configure test sign-in", "إعداد تسجيل الدخول التجريبي")}</Title>

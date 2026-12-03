@@ -6,6 +6,14 @@ CREATE TABLE IF NOT EXISTS commands (
 CREATE TABLE IF NOT EXISTS snapshots (name TEXT PRIMARY KEY, value TEXT NOT NULL);
 `;
 
+export const COUNT_CAPTURE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+export function countCaptureExpired(payload, now = Date.now()) {
+  if (!payload || typeof payload.capturedAt !== "string") return true;
+  const capturedAt = Date.parse(payload.capturedAt);
+  return !Number.isFinite(capturedAt) || capturedAt < now - COUNT_CAPTURE_MAX_AGE_MS;
+}
+
 export function quantity(value) {
   const digits = String(value)
     .trim()
@@ -41,9 +49,18 @@ export function queue(db, api) {
       "SELECT * FROM commands WHERE state='queued' ORDER BY created,rowid",
     );
     for (const row of rows) {
+      const payload = JSON.parse(row.payload);
+      if (row.kind === "count" && countCaptureExpired(payload)) {
+        await db.runAsync(
+          "UPDATE commands SET state='review',detail=? WHERE id=?",
+          "COUNT_CAPTURE_EXPIRED",
+          row.id,
+        );
+        continue;
+      }
       try {
         const path = { count: "/inventory/counts", receipt: "/grn", request: "/rfq" }[row.kind];
-        const data = await api(path, "POST", JSON.parse(row.payload), row.id);
+        const data = await api(path, "POST", payload, row.id);
         const id = data[{ count: "count", receipt: "grn", request: "rfq" }[row.kind]]?.id;
         if (!id) throw Error("response");
         await db.runAsync("UPDATE commands SET state='sent',detail=? WHERE id=?", id, row.id);
@@ -73,7 +90,10 @@ export function queue(db, api) {
         active = undefined;
       }));
     },
-    list: () => db.getAllAsync("SELECT id,kind,state,detail FROM commands ORDER BY created DESC"),
+    list: () =>
+      db.getAllAsync(
+        "SELECT id,kind,state,detail,payload,created FROM commands ORDER BY created DESC",
+      ),
   };
 }
 
