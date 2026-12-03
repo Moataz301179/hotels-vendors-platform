@@ -1,0 +1,120 @@
+// STAGED FRAGMENT, NOT APPLIED. Additive only; no existing model/enum edited.
+// Learning and outcome event records for stage-1 HV-to-CCP integration.
+// Plain String ids, money as integer piastres, append-only by convention.
+// Do not add durable approval-record model here (owned by Codex scope).
+
+enum HvLearningEventKind {
+  RUN_LINEAGE
+  DECISION
+  OVERRIDE
+  EXECUTED_COMMITMENT
+  OUTCOME_OBSERVATION
+}
+
+enum HvDecisionAction {
+  APPROVE
+  REJECT
+  DEFER
+  OVERRIDE
+}
+
+model HvCcpRunLineage {
+  id                    String   @id @default(cuid())
+  tenantId              String
+  hotelId               String
+  solverRunId           String
+  inputHash             String
+  profileHash           String?
+  triggeringEvent       String
+  triggeringRef         String?
+  assumptionsJson       Json
+  alternativesJson      Json
+  boundGapBps           Int?
+  blocked               Boolean  @default(false)
+  blockerCodesJson      Json?
+  sampleLabel           String   @default("Sample")
+  recordedAt            DateTime @default(now())
+  createdAt             DateTime @default(now())
+
+  @@index([tenantId, hotelId, recordedAt])
+  @@index([solverRunId])
+  @@index([inputHash])
+}
+
+model HvCcpDecisionEvent {
+  id                 String           @id @default(cuid())
+  tenantId           String
+  hotelId            String
+  solverRunId        String
+  action             HvDecisionAction
+  reasonCode         String?
+  reasonText         String?
+  actorId            String
+  actorRole          String?
+  replacementRunId   String?
+  summaryHash        String?
+  approvalRecordRef  String?          // seam: durable approval record id when Codex model exists
+  originalSnapshotJson Json           // capture original version before later events overwrite
+  sampleLabel        String           @default("Sample")
+  recordedAt         DateTime         @default(now())
+  createdAt          DateTime         @default(now())
+
+  @@index([tenantId, hotelId, recordedAt])
+  @@index([solverRunId])
+  @@index([actorId, recordedAt])
+}
+
+model HvCcpExecutedCommitment {
+  id                    String   @id @default(cuid())
+  tenantId              String
+  hotelId               String
+  solverRunId           String
+  runLineId             String
+  quoteVersionId        String
+  poLineId              String
+  supplierRef           String?
+  sku                   String?
+  qty                   Int
+  unitPricePiastres     BigInt
+  lineTotalPiastres     BigInt
+  currency              String
+  promisedLeadDays      Int?
+  promisedAt            DateTime?
+  originalSnapshotJson  Json     // append-only original version
+  sampleLabel           String   @default("Sample")
+  recordedAt            DateTime @default(now())
+  createdAt             DateTime @default(now())
+
+  @@index([tenantId, hotelId, recordedAt])
+  @@index([solverRunId])
+  @@index([quoteVersionId])
+  @@index([poLineId])
+}
+
+model HvCcpOutcomeObservation {
+  id                      String   @id @default(cuid())
+  tenantId                String
+  hotelId                 String
+  solverRunId             String?
+  executedCommitmentId    String?
+  runLineId               String?
+  poLineId                String?
+  promisedQty             Int?
+  deliveredQty            Int?
+  acceptedQty             Int?
+  promisedUnitPricePiastres BigInt?
+  actualUnitPricePiastres   BigInt?
+  promisedLeadDays        Int?
+  actualLeadDays          Int?
+  deliveredAt             DateTime?
+  varianceReason          String?
+  originalSnapshotJson    Json     // capture original version before later events overwrite
+  sampleLabel             String   @default("Sample")
+  recordedAt              DateTime @default(now())
+  createdAt               DateTime @default(now())
+
+  @@index([tenantId, hotelId, recordedAt])
+  @@index([solverRunId])
+  @@index([executedCommitmentId])
+  @@index([poLineId])
+}
