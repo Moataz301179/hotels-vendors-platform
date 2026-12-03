@@ -1,7 +1,30 @@
-// STAGED CONTRACT, NOT WIRED INTO THE APP. Types and guard functions only; no network I/O.
+// Server-only CCP contract and HTTP transport. Never import into a mobile/client bundle.
 // Not compiled against the product tsconfig (OPEN). Org-scoped Clerk JWT claims + explicit human
 // approval before export_approved_po. Every check fails closed.
 import { createHash } from "node:crypto";
+
+/** Resolve credentials per tenant on the server; never accept an engine URL or key from a request. */
+export async function requestCcpDecision(
+  records: readonly Record<string, unknown>[],
+  config: { engineUrl: string; apiKey: string },
+  transport: typeof fetch = fetch,
+): Promise<unknown> {
+  const url = new URL(config.engineUrl);
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
+      url.search || url.hash || url.pathname !== '/' || !config.apiKey.trim())
+    throw new Error('CCP_INVALID_CONFIG');
+  const response = await transport(new URL('/v1/decisions', url), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-API-Key': config.apiKey },
+    body: JSON.stringify({ profile_id: 'hv_plan_v2', records, mode: 'auto' }),
+    signal: AbortSignal.timeout(60_000),
+    redirect: 'error',
+    cache: 'no-store',
+  });
+  // Do not include upstream bodies: they may contain private supplier data.
+  if (!response.ok) throw new Error(`CCP_HTTP_${response.status}`);
+  return response.json();
+}
 
 export interface CcpJwtClaims {
   sub: string;      // Clerk user id
@@ -28,7 +51,7 @@ export interface ApprovalRecord {
 export type BridgeError =
   | "MISSING_CLAIMS" | "ORG_MISMATCH" | "HOTEL_MISMATCH" | "BAD_SUMMARY"
   | "NO_HUMAN_APPROVER" | "SUMMARY_NOT_SHOWN" | "SUMMARY_HASH_MISMATCH" | "RUN_MISMATCH"
-  | "CERT_NOT_PASS" | "TOKEN_EXPIRED" | "BAD_TIMESTAMP";
+  | "CERT_NOT_PASS" | "STATUS_NOT_RELEASABLE" | "TOKEN_EXPIRED" | "BAD_TIMESTAMP";
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: BridgeError };
 
@@ -70,6 +93,8 @@ export function validateSummary(s: ExecutiveSummary | null | undefined): Result<
   if (!s || !Array.isArray(s.lines) || s.lines.length !== 3 || s.lines.some((l) => !isStr(l)))
     return { ok: false, error: "BAD_SUMMARY" };
   if (s.certificate_verdict !== "PASS") return { ok: false, error: "CERT_NOT_PASS" };
+  if (!["OPTIMAL", "OPTIMAL_WITHIN_GAP", "FEASIBLE_CERTIFIED"].includes(s.status ?? ""))
+    return { ok: false, error: "STATUS_NOT_RELEASABLE" };
   return { ok: true, value: s };
 }
 
