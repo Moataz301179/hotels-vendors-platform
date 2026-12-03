@@ -28,10 +28,12 @@ from .ledger import Ledger, LedgerError, record_run, release_extraction
 from .release_gates import ReleaseGateError
 from .solverkit import PINNED_HIGHS
 from .views import funder_view, hotel_view, ops_view
+from .contracts import load_profile
+from .quantities_v3 import QuantityRefusal
 
 HERE = os.path.dirname(__file__)
 TIERS = json.load(open(os.path.join(HERE, "config", "tiers.json")))["tiers"]
-PROFILES = {"hv_plan_v2": os.path.join(HERE, "..", "profiles", "hv_plan_v2.json")}
+PROFILES = {name: os.path.join(HERE, "..", "profiles", name + ".json") for name in ("hv_plan_v2", "hv_plan_v3")}
 
 
 class State:
@@ -54,7 +56,7 @@ class State:
         kf = keys_file or os.environ.get("HVCCP_API_KEYS_FILE")
         self.keys = json.load(open(kf)) if kf else {}
         self.lock = threading.Lock()
-        self.profiles = {k: json.load(open(p)) for k, p in PROFILES.items()}
+        self.profiles = {k: load_profile(k) for k in PROFILES}
 
     def path(self, *p):
         return os.path.join(self.dir, *p)
@@ -135,8 +137,11 @@ def create_app(state=None):
             raise HTTPException(403, "hotel count above tier limit")
         if nh > 1 and "network" not in TIERS[str(p["tier"])]["features"]:
             raise HTTPException(403, "multi-hotel plans require tier 3+")
-        out = run_decision(b["records"], prof, tenant_salt=p["salt"], mode=mode,
-                           extra_scope={"tenant": p["tenant"], "tier": str(p["tier"])})
+        try:
+            out = run_decision(b["records"], prof, tenant_salt=p["salt"], mode=mode,
+                               extra_scope={"tenant": p["tenant"], "tier": str(p["tier"])})
+        except QuantityRefusal as exc:
+            raise HTTPException(422, str(exc)) from exc
         with s.lock:
             record_run(s.ledger, out)
         stored = {k: out[k] for k in ("bundle", "quarantine", "signalBundleHash", "artifact", "artifactHash")}

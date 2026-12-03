@@ -1,5 +1,31 @@
 # HotelsVendors — Production-Ready Handover
 
+## Solver Job 2 — FX design and fixtures only
+
+Design in `docs/solver-fx-scenarios.md`; six sample scenario checks passed. No FX
+execution or invented numeric rates. The 100-hotel v2 baseline rerun remained
+identical in objective, bound, certificate and artifact hash (76.5s). Next job:
+console feasibility on a new branch from current main, additive files only.
+
+## Solver Job 1 — versioned fractional inputs
+
+On `codex/solver-stage2`: v3 contract, exact quantity normalization, version loader,
+natural-unit hotel projection and delivery/lead-time tests. V2 contract and delivery
+logic unchanged. `test_quantity_v3.py` + `test_phaseb.py`: 20 passed in 10.33s.
+100-hotel baseline rerun: identical objective, bound, certificate and artifact hash.
+See `docs/solver-v3-quantities.md` for exact commands, limits and verification scope.
+HTTP runtime verification remains open. Next job: FX scenario design and fixtures.
+
+## Stage 2 allocation baseline — 2026-12-03
+
+Branch `codex/solver-stage2`, based on `85f18636`. Two runs of the unchanged
+100-hotel scale harness returned certificate PASS and gap 0.9566%, with identical
+artifact hash. The historical 4.22% did not reproduce. No allocation or protected
+source changes retained. Reproduction commands, input hash, environment limits
+and remaining unsupported scope are in `docs/solver-stage2-quality.md`.
+Next action: use this measured baseline for review; investigate the historical
+benchmark provenance before attributing a 4.22% → 0.9566% improvement to any work.
+
 ## CCP scoped integration — 2026-12-03 (branch only; incomplete integration)
 
 Source branch: `codex/hovin-solver-slice`. Route replacement `11d10a36`;

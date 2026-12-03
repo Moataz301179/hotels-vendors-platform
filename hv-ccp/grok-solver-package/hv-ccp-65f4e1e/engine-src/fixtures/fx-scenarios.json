@@ -1,0 +1,14 @@
+{
+  "sample": true,
+  "design_version": "fx-scenarios/1",
+  "valuation_date": "2026-12-03",
+  "max_rate_age_days": 1,
+  "cases": [
+    {"id":"same-currency","input_currency":"EGP","supplier_currency":"EGP","settlement_currency":"EGP","amount":"125.50","rate":null,"expected":{"status":"NO_CONVERSION_REQUIRED","amount":"125.50","currency":"EGP"}},
+    {"id":"missing-rate","input_currency":"EGP","supplier_currency":"USD","settlement_currency":"EGP","amount":"125.50","rate":null,"expected":{"status":"REFUSED","reason":"FX_RATE_MISSING"}},
+    {"id":"stale-rate-metadata","input_currency":"EGP","supplier_currency":"USD","settlement_currency":"EGP","amount":"125.50","rate":{"source":"sample-metadata-only","evidence":"sample-not-market-evidence","date":"2026-11-01","value":null},"expected":{"status":"REFUSED","reason":"FX_RATE_STALE"}},
+    {"id":"future-rate-metadata","input_currency":"EGP","supplier_currency":"USD","settlement_currency":"EGP","amount":"125.50","rate":{"source":"sample-metadata-only","evidence":"sample-not-market-evidence","date":"2026-12-04","value":null},"expected":{"status":"REFUSED","reason":"FX_RATE_FUTURE_DATED"}},
+    {"id":"missing-source","input_currency":"EGP","supplier_currency":"USD","settlement_currency":"EGP","amount":"125.50","rate":{"source":null,"date":"2026-12-03","value":null},"expected":{"status":"REFUSED","reason":"FX_RATE_SOURCE_MISSING"}},
+    {"id":"three-currencies-no-legs","input_currency":"EGP","supplier_currency":"USD","settlement_currency":"EUR","amount":"125.50","rate":null,"expected":{"status":"REFUSED","reason":"FX_RATE_MISSING"}}
+  ]
+}
