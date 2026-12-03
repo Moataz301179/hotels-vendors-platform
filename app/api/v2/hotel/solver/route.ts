@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
-import { requestCcpDecision } from "@/hv-ccp/contracts/nextjs_ccp_bridge";
+import { requestCcpDecision, isCcpProfileId, type CcpProfileId } from "@/hv-ccp/contracts/nextjs_ccp_bridge";
 
 // The adapter team supplies a server-recorded, approved input snapshot. Never
 // accept commercial records or tenant credentials from the mobile request.
@@ -24,20 +24,29 @@ export async function POST(request: Request) {
   const input = Snapshot.safeParse(snapshot?.changes);
   if (!input.success || !snapshot?.actorId) return NextResponse.json({ error: 'CCP_APPROVED_INPUT_REQUIRED' }, { status: 409 });
   // Each credential must be provisioned with the engine's matching tenant scope.
-  let credentials: { engineUrl: string; apiKey: string } | undefined;
-  try { credentials = JSON.parse(process.env.CCP_TENANT_CONFIG_JSON || '{}')[actor.tenantId]; } catch { /* fail closed */ }
-  if (!credentials) return NextResponse.json({ error: 'CCP_NOT_CONFIGURED' }, { status: 503 });
+  let tenantConfig: { engineUrl: string; apiKey: string; profile?: unknown } | undefined;
+  try { tenantConfig = JSON.parse(process.env.CCP_TENANT_CONFIG_JSON || '{}')[actor.tenantId]; } catch { /* fail closed */ }
+  if (!tenantConfig) return NextResponse.json({ error: 'CCP_NOT_CONFIGURED' }, { status: 503 });
+  const rawProfile = tenantConfig.profile ?? 'hv_plan_v2';
+  if (!isCcpProfileId(rawProfile)) return NextResponse.json({ error: 'CCP_PROFILE_NOT_ENABLED' }, { status: 503 });
+  const profile: CcpProfileId = rawProfile;
+  const snapshotProfile = input.data.profile ?? 'hv_plan_v2';
+  if (!isCcpProfileId(snapshotProfile) || snapshotProfile !== profile) {
+    await prisma.auditLog.create({ data: { tenantId: actor.tenantId, actorId: actor.id, entityId: snapshot.id, changes: { kind: 'CCP_DECISION_FAILED', profile, snapshotProfile, reason: 'CCP_PROFILE_MISMATCH' } } });
+    return NextResponse.json({ error: 'CCP_PROFILE_MISMATCH', reason: 'SNAPSHOT_PROFILE_DIFFERS_FROM_TENANT' }, { status: 409 });
+  }
+  const credentials = { engineUrl: tenantConfig.engineUrl, apiKey: tenantConfig.apiKey, profile };
   try {
     const result = await requestCcpDecision(input.data.records, credentials);
     const run = await prisma.auditLog.create({ data: {
       tenantId: actor.tenantId, actorId: actor.id, entityId: snapshot.id,
-      changes: { kind: 'CCP_DECISION_RECEIVED', sample: input.data.sample, inputSnapshotId: snapshot.id, result: JSON.parse(JSON.stringify(result)) },
+      changes: { kind: 'CCP_DECISION_RECEIVED', sample: input.data.sample, inputSnapshotId: snapshot.id, profile, result: JSON.parse(JSON.stringify(result)) },
     } });
     // Raw engine results can contain private supplier economics. A separately
     // authorized presentation must project them before hotel users see them.
     return NextResponse.json({ solverRunId: run.id, sample: input.data.sample, status: 'RECORDED_REQUIRES_REVIEW' });
   } catch {
-    await prisma.auditLog.create({ data: { tenantId: actor.tenantId, actorId: actor.id, entityId: snapshot.id, changes: { kind: 'CCP_DECISION_FAILED' } } });
+    await prisma.auditLog.create({ data: { tenantId: actor.tenantId, actorId: actor.id, entityId: snapshot.id, changes: { kind: 'CCP_DECISION_FAILED', profile } } });
     return NextResponse.json({ error: 'CCP_DECISION_FAILED' }, { status: 502 });
   }
 }
@@ -46,4 +55,5 @@ const Snapshot = z.object({
   kind: z.literal('CCP_RUN_INPUT_APPROVED'),
   sample: z.boolean(),
   records: z.array(z.record(z.string(), z.unknown())).min(1),
+  profile: z.enum(['hv_plan_v2','hv_plan_v3']).optional(),
 });

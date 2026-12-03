@@ -3,12 +3,25 @@
 // approval before export_approved_po. Every check fails closed.
 import { createHash } from "node:crypto";
 
+export const CCP_ALLOWED_PROFILES = ["hv_plan_v2", "hv_plan_v3"] as const;
+export type CcpProfileId = (typeof CCP_ALLOWED_PROFILES)[number];
+
+export function isCcpProfileId(v: unknown): v is CcpProfileId {
+  return typeof v === "string" && (CCP_ALLOWED_PROFILES as readonly string[]).includes(v);
+}
+
 /** Resolve credentials per tenant on the server; never accept an engine URL or key from a request. */
 export async function requestCcpDecision(
   records: readonly Record<string, unknown>[],
-  config: { engineUrl: string; apiKey: string },
-  transport: typeof fetch = fetch,
+  config: { engineUrl: string; apiKey: string; profile?: unknown },
+  profileOrTransport: CcpProfileId | typeof fetch = "hv_plan_v2",
+  transportMaybe: typeof fetch = fetch,
 ): Promise<unknown> {
+  const explicitProfile = typeof profileOrTransport === "function" ? undefined : profileOrTransport;
+  const profile = explicitProfile ?? (config.profile ?? "hv_plan_v2");
+  const transport = typeof profileOrTransport === "function" ? profileOrTransport : transportMaybe;
+  if (!isCcpProfileId(profile))
+    throw new Error('CCP_PROFILE_UNSUPPORTED');
   const url = new URL(config.engineUrl);
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
       url.search || url.hash || url.pathname !== '/' || !config.apiKey.trim())
@@ -16,7 +29,7 @@ export async function requestCcpDecision(
   const response = await transport(new URL('/v1/decisions', url), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': config.apiKey },
-    body: JSON.stringify({ profile_id: 'hv_plan_v2', records, mode: 'auto' }),
+    body: JSON.stringify({ profile_id: profile, records, mode: 'auto' }),
     signal: AbortSignal.timeout(60_000),
     redirect: 'error',
     cache: 'no-store',
@@ -38,6 +51,7 @@ export interface ExecutiveSummary {
   lines: [string, string, string]; // output of executive_summary.py, exactly 3 lines
   certificate_verdict: string | null;
   status: string | null;
+  profile?: CcpProfileId;
 }
 
 export interface ApprovalRecord {
@@ -72,6 +86,10 @@ const isStr = (v: unknown): v is string => typeof v === "string" && v.trim().len
 
 export function summaryHash(lines: readonly string[]): string {
   return createHash("sha256").update(lines.join("\n"), "utf8").digest("hex");
+}
+
+export function summaryHashWithProfile(lines: readonly string[], profile: CcpProfileId): string {
+  return createHash("sha256").update(JSON.stringify({ lines: [...lines], profile }), "utf8").digest("hex");
 }
 
 /** Claims must come from a verified Clerk JWT (verification itself is the caller's job). */
@@ -119,9 +137,13 @@ export function authorizeExport(
   const approved = Date.parse(approval.approvedAt);
   if (!Number.isFinite(shown) || !Number.isFinite(approved)) return { ok: false, error: "BAD_TIMESTAMP" };
   if (shown > approved) return { ok: false, error: "SUMMARY_NOT_SHOWN" };
-  const h = summaryHash(summary.lines);
-  if (!isStr(approval.summarySha256) || approval.summarySha256.toLowerCase() !== h)
+  const expected = isCcpProfileId(summary.profile)
+    ? [summaryHashWithProfile(summary.lines, summary.profile), ...(summary.profile === "hv_plan_v2" ? [summaryHash(summary.lines)] : [])]
+    : [summaryHash(summary.lines)];
+  const got = isStr(approval.summarySha256) ? approval.summarySha256.toLowerCase() : "";
+  if (!expected.includes(got))
     return { ok: false, error: "SUMMARY_HASH_MISMATCH" };
+  const h = expected[0];
   return {
     ok: true,
     value: { solverRunId, orgId: claims.orgId, hotelId: claims.hotelId, approval, summarySha256: h } as unknown as AuthorizedExport,

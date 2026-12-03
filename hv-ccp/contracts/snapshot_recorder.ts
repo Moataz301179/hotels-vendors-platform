@@ -4,6 +4,7 @@
 // blocked adapter output, missing approver identity, or invalid shape is never recorded.
 import { createHash } from "node:crypto";
 import { HV_CCP_ADAPTER_SAMPLE_LABEL, type HvCcpAdapterResult, type HvCcpBlocker } from "./hv_ccp_adapter.ts";
+import { isCcpProfileId, type CcpProfileId } from "./nextjs_ccp_bridge.ts";
 
 export const CCP_RUN_INPUT_APPROVED_KIND = "CCP_RUN_INPUT_APPROVED" as const;
 
@@ -14,6 +15,7 @@ export interface ApprovedRunInputChanges {
   inputSha256: string;
   approvedByName: string;
   approvedAt: string;
+  profile: CcpProfileId;
 }
 
 export interface ApprovedRunInputAuditRow {
@@ -46,6 +48,7 @@ export interface RecordApprovedRunInputArgs {
   sample: boolean;
   client: SnapshotRecorderClient;
   now?: () => Date;
+  profile?: CcpProfileId;
 }
 
 export type RecordApprovedRunInputResult =
@@ -108,6 +111,10 @@ export async function recordApprovedRunInput(
   if (!args.client?.auditLog || typeof args.client.auditLog.create !== "function") {
     return { ok: false, error: "CCP_SNAPSHOT_CLIENT_INVALID" };
   }
+  const profile = args.profile ?? "hv_plan_v2";
+  if (!isCcpProfileId(profile)) {
+    return { ok: false, error: "CCP_SNAPSHOT_PROFILE_INVALID" };
+  }
 
   const approvedAt = (args.now ?? (() => new Date()))().toISOString();
   if (!isNonEmptyString(approvedAt) || Number.isNaN(Date.parse(approvedAt))) {
@@ -122,6 +129,7 @@ export async function recordApprovedRunInput(
     inputSha256,
     approvedByName: approverName,
     approvedAt,
+    profile,
   };
 
   const row = await args.client.auditLog.create({
