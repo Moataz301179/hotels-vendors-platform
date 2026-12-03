@@ -207,8 +207,6 @@ CREATE TABLE "ConsolidatedOrder" (
 );
 
 -- RedefineTables
-PRAGMA defer_foreign_keys=ON;
-PRAGMA foreign_keys=OFF;
 CREATE TABLE "new_Invoice" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "invoiceNumber" TEXT NOT NULL,
@@ -240,7 +238,7 @@ CREATE TABLE "new_Invoice" (
     CONSTRAINT "Invoice_factoringCompanyId_fkey" FOREIGN KEY ("factoringCompanyId") REFERENCES "FactoringCompany" ("id") ON DELETE SET NULL ON UPDATE CASCADE
 );
 INSERT INTO "new_Invoice" ("createdAt", "currency", "digitalSignature", "dueDate", "etaStatus", "etaUuid", "factoringAmount", "factoringCompanyId", "factoringStatus", "hotelId", "id", "invoiceNumber", "issueDate", "orderId", "paidDate", "paymentStatus", "status", "submissionLog", "subtotal", "supplierId", "total", "updatedAt", "vatAmount", "vatRate") SELECT "createdAt", "currency", "digitalSignature", "dueDate", "etaStatus", "etaUuid", "factoringAmount", "factoringCompanyId", "factoringStatus", "hotelId", "id", "invoiceNumber", "issueDate", "orderId", "paidDate", "paymentStatus", "status", "submissionLog", "subtotal", "supplierId", "total", "updatedAt", "vatAmount", "vatRate" FROM "Invoice";
-DROP TABLE "Invoice";
+DROP TABLE "Invoice" CASCADE;
 ALTER TABLE "new_Invoice" RENAME TO "Invoice";
 CREATE UNIQUE INDEX "Invoice_invoiceNumber_key" ON "Invoice"("invoiceNumber");
 CREATE UNIQUE INDEX "Invoice_etaUuid_key" ON "Invoice"("etaUuid");
@@ -268,11 +266,9 @@ CREATE TABLE "new_Order" (
     CONSTRAINT "Order_supplierId_fkey" FOREIGN KEY ("supplierId") REFERENCES "Supplier" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
 );
 INSERT INTO "new_Order" ("createdAt", "currency", "deliveryDate", "deliveryInstructions", "etaSubmissionId", "hotelId", "id", "orderNumber", "propertyId", "requesterId", "status", "subtotal", "supplierId", "total", "updatedAt", "vatAmount") SELECT "createdAt", "currency", "deliveryDate", "deliveryInstructions", "etaSubmissionId", "hotelId", "id", "orderNumber", "propertyId", "requesterId", "status", "subtotal", "supplierId", "total", "updatedAt", "vatAmount" FROM "Order";
-DROP TABLE "Order";
+DROP TABLE "Order" CASCADE;
 ALTER TABLE "new_Order" RENAME TO "Order";
 CREATE UNIQUE INDEX "Order_orderNumber_key" ON "Order"("orderNumber");
-PRAGMA foreign_keys=ON;
-PRAGMA defer_foreign_keys=OFF;
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Cart_userId_key" ON "Cart"("userId");

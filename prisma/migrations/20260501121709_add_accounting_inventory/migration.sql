@@ -30,8 +30,6 @@ CREATE TABLE "InventorySnapshot" (
 );
 
 -- RedefineTables
-PRAGMA defer_foreign_keys=ON;
-PRAGMA foreign_keys=OFF;
 CREATE TABLE "new_Product" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "sku" TEXT NOT NULL,
@@ -62,11 +60,9 @@ CREATE TABLE "new_Product" (
     CONSTRAINT "Product_supplierId_fkey" FOREIGN KEY ("supplierId") REFERENCES "Supplier" ("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
 INSERT INTO "new_Product" ("category", "createdAt", "currency", "description", "id", "images", "leadTimeDays", "minOrderQty", "name", "shelfLifeDays", "sku", "specs", "status", "stockQuantity", "subcategory", "supplierId", "temperatureReq", "unitOfMeasure", "unitPrice", "updatedAt", "volumeTiers") SELECT "category", "createdAt", "currency", "description", "id", "images", "leadTimeDays", "minOrderQty", "name", "shelfLifeDays", "sku", "specs", "status", "stockQuantity", "subcategory", "supplierId", "temperatureReq", "unitOfMeasure", "unitPrice", "updatedAt", "volumeTiers" FROM "Product";
-DROP TABLE "Product";
+DROP TABLE "Product" CASCADE;
 ALTER TABLE "new_Product" RENAME TO "Product";
 CREATE UNIQUE INDEX "Product_sku_key" ON "Product"("sku");
-PRAGMA foreign_keys=ON;
-PRAGMA defer_foreign_keys=OFF;
 
 -- CreateIndex
 CREATE UNIQUE INDEX "JournalEntry_entryNumber_key" ON "JournalEntry"("entryNumber");
