@@ -1,5 +1,40 @@
 # HotelsVendors — Production-Ready Handover
 
+## CCP scoped integration — 2026-12-03 (branch only; incomplete integration)
+
+Source branch: `codex/hovin-solver-slice`. Route replacement `11d10a36`;
+NET_45 migration `ef2a6956`; approval implementation in the commit containing this note.
+Deleted the hotel route's MLP call, catalogue candidate construction, fixed 0.8
+reliability and two-day fallback. The route now requires `inputSnapshotId` pointing
+to a tenant-scoped AuditLog entry with kind `CCP_RUN_INPUT_APPROVED`, explicit
+`sample` boolean and `records`. This changes the old mobile request contract;
+the separate adapter team must produce those server-approved snapshots and wire
+the caller. Missing snapshots fail closed. No adapter or learning records added.
+
+Server configuration: `CCP_TENANT_CONFIG_JSON` maps tenant IDs to objects with
+`engineUrl` (origin only) and `apiKey` (matching engine tenant scope). Never use a
+public Expo/Next environment variable for it. Raw engine output remains in the
+server audit record; the route returns only a run ID and review status.
+
+Approval entry point: `approveCcpPresentation(presentationId)` checks the current
+named actor and `order:approve`, loads a tenant-scoped server presentation, checks
+certificate PASS and allowed status plus shown-summary hash, then writes approval
+and audit together in a Prisma transaction. Presentation producer/UI and calls to
+this service remain for integration; no new endpoint was created. Server-generated
+presentation provenance and its exact binding to the engine artifact require
+integration verification before any execution path uses the result.
+
+Ran: `node --experimental-strip-types --test hv-ccp/contracts/*.test.mjs` — 10/10
+passed. `git diff --check` passed. Transport test uses engine JSONL fixture records
+with mocked HTTP, not a running engine. Database persistence, route execution,
+full TypeScript build and migration application are UNVERIFIED. Migration was
+written only; no database was contacted. Resume by installing this checkout's
+dependencies, running `npm exec tsc -- --noEmit`, applying migrations ONLY to an
+isolated local test PostgreSQL via `npm exec prisma -- migrate deploy`, and testing
+the approval service with that database. Never use a production DATABASE_URL.
+
+Stage 2 remains: quality gap, engine tax/fractional quantities, FX and freshness TTL.
+
 ## HOVIN field app · 2026-12-03
 
 Local implementation based on eb4662ba8994eec9a797209677d03d45d72f2426 lives in `hovin/`. The app uses the existing hotel APIs for requests, quote acceptance, approvals, receiving and count observations. The independent Expo app includes the supplied PNGs, English and Arabic screens, a SQLite outbox and a human-confirmed repeated-package matcher.

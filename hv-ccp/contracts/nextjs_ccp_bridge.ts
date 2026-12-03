@@ -132,3 +132,23 @@ export function authorizeExport(
 export interface ExportApprovedPo {
   (authorized: AuthorizedExport): Promise<unknown>;
 }
+
+/** Return authorization only AFTER the durable writer commits. The writer must
+ * atomically store approval + audit; a rejected write cannot authorize execution. */
+export async function persistApprovedDecision(
+  claims: CcpJwtClaims,
+  summary: ExecutiveSummary,
+  approval: ApprovalRecord,
+  solverRunId: string,
+  namedApprover: string,
+  humanVerified: boolean,
+  commit: (record: ApprovalRecord & { approverName: string; orgId: string; hotelId: string }) => Promise<void>,
+): Promise<Result<AuthorizedExport>> {
+  const scope = requireScope(claims, { orgId: claims.orgId, hotelId: claims.hotelId });
+  if (!scope.ok) return scope;
+  if (!isStr(namedApprover)) return {ok:false, error:'NO_HUMAN_APPROVER'};
+  const authorized = authorizeExport(claims, summary, approval, solverRunId, humanVerified);
+  if (!authorized.ok) return authorized;
+  await commit({...approval, approverName:namedApprover.trim(), orgId:claims.orgId, hotelId:claims.hotelId});
+  return authorized;
+}
