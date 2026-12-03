@@ -5,6 +5,7 @@ import { getActor } from "@/lib/v2-auth";
 import { requireActiveEligibility } from '@/lib/auth/eligibility';
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { requestCcpDecision, isCcpProfileId, type CcpProfileId } from "@/hv-ccp/contracts/nextjs_ccp_bridge";
+import { recordConsoleProjection } from "@/hv-ccp/contracts/console_projection";
 
 // The adapter team supplies a server-recorded, approved input snapshot. Never
 // accept commercial records or tenant credentials from the mobile request.
@@ -42,9 +43,14 @@ export async function POST(request: Request) {
       tenantId: actor.tenantId, actorId: actor.id, entityId: snapshot.id,
       changes: { kind: 'CCP_DECISION_RECEIVED', sample: input.data.sample, inputSnapshotId: snapshot.id, profile, result: JSON.parse(JSON.stringify(result)) },
     } });
-    // Raw engine results can contain private supplier economics. A separately
-    // authorized presentation must project them before hotel users see them.
-    return NextResponse.json({ solverRunId: run.id, sample: input.data.sample, status: 'RECORDED_REQUIRES_REVIEW' });
+    // Raw engine results can contain private supplier economics. Record a buyer-safe
+    // presentation projection from the stored engine result before hotel users see it.
+    const projection = await recordConsoleProjection({
+      tenantId: actor.tenantId, actorId: actor.id, hotelId: actor.tenantId, solverRunId: run.id,
+      rawResult: result, profile, client: prisma as any,
+    });
+    if (!projection.ok) return NextResponse.json({ error: projection.error }, { status: 502 });
+    return NextResponse.json({ solverRunId: run.id, sample: input.data.sample, status: 'RECORDED_REQUIRES_REVIEW', projectionId: projection.value.id });
   } catch {
     await prisma.auditLog.create({ data: { tenantId: actor.tenantId, actorId: actor.id, entityId: snapshot.id, changes: { kind: 'CCP_DECISION_FAILED', profile } } });
     return NextResponse.json({ error: 'CCP_DECISION_FAILED' }, { status: 502 });
