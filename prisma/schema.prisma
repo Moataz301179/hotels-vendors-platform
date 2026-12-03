@@ -515,6 +515,9 @@ model Supplier {
   strikeCount                       Int                                @default(0)
   strikeReason                      String?
   attestation                       String?
+  verificationNote                  String?
+  verificationDecidedAt             DateTime?
+  verificationDecidedBy             String?
 
   @@index([tenantId])
   @@index([city])
