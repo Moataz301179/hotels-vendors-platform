@@ -5,7 +5,7 @@ import { getActor } from "@/lib/v2-auth";
 type InvoiceSummaryRow = {
   paymentStatus: string;
   _count: { _all: number };
-  _sum: { total: unknown; platformFee: unknown; hotelAdminFeeAmount: unknown };
+  _sum: { total: unknown; hotelAdminFeeAmount: unknown };
 };
 
 type PaymentSummaryRow = {
@@ -34,7 +34,7 @@ export async function GET() {
       by: ["paymentStatus"],
       where: { deletedAt: null },
       _count: { _all: true },
-      _sum: { total: true, platformFee: true, hotelAdminFeeAmount: true },
+      _sum: { total: true, hotelAdminFeeAmount: true },
     }),
     prisma.payment.groupBy({
       by: ["status"],
@@ -60,7 +60,7 @@ export async function GET() {
       paidGross: invoiceTotal("PAID"),
       factoredInvoices: invoiceCount("FACTORED"),
       factoredGross: invoiceTotal("FACTORED"),
-      cashBasisPlatformFees: numeric(paid?._sum.platformFee) + numeric(paid?._sum.hotelAdminFeeAmount),
+      cashBasisPlatformFees: numeric(paid?._sum.hotelAdminFeeAmount),
       paymentTransactions: {
         pending: paymentByStatus.get("PENDING")?._count._all ?? 0,
         paid: paymentByStatus.get("PAID")?._count._all ?? 0,

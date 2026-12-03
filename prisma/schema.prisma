@@ -129,6 +129,7 @@ model Tenant {
   @@index([parentTenantId], map: "Tenant_parent_idx")
   @@index([uuid])
   @@index([verificationStatus], map: "Tenant_verification_idx")
+  supplierFeeInvoices SupplierFeeInvoice[]
 }
 
 model Role {
@@ -520,6 +521,7 @@ model Supplier {
   @@index([status])
   @@index([tier])
   @@index([deletedAt], map: "Supplier_deleted_idx")
+  supplierFeeInvoices SupplierFeeInvoice[]
 }
 
 /// Public-source intake only. A candidate is not a transacting Supplier until
@@ -777,8 +779,13 @@ model Order {
   vatAmount                   Decimal?                   @db.Decimal(12, 2)
   total                       Decimal?                   @db.Decimal(12, 2)
   shippingCost                Decimal?                   @db.Decimal(12, 2)
+  /// Fee locked at placement: base is the merchandise subtotal, before VAT and delivery.
+  feeBase                     Decimal?                   @db.Decimal(12, 2)
+  appliedFeeRate              Decimal?                   @db.Decimal(5, 2)
+  feeAmount                   Decimal?                   @db.Decimal(12, 2)
   scheduledOrderId            String?
   creditTransactions          CreditTransaction[]
+  supplierFeeInvoices         SupplierFeeInvoice[]
   disputes                    Dispute[]
   invoices                    Invoice[]
   hotel                       Hotel                      @relation(fields: [hotelId], references: [id])
@@ -1033,9 +1040,6 @@ model Invoice {
   acceleratedCashRate   Decimal              @default(0)
   supplierDiscountRate  Decimal              @default(0)
   cashDiscountDelta     Decimal              @default(0)
-  platformFee           Decimal              @default(0)
-  platformFeeRate       Decimal              @default(0)
-  hotelAdminFeeRate     Decimal              @default(0)
   hotelAdminFeeAmount   Decimal              @default(0)
   taxInvoiceVerified    Boolean              @default(false)  // system only approves funding on verified tax invoices
   createdAt             DateTime             @default(now())
@@ -3060,7 +3064,7 @@ model PlatformSettings {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  platformFeeRate Decimal @default(2.5) @db.Decimal(5, 2)
+  platformFeeRate Decimal @default(1) @db.Decimal(5, 2)
   minOrderFee     Decimal @default(0) @db.Decimal(12, 2)
   maxOrderFee     Decimal @default(0) @db.Decimal(12, 2)
 
@@ -6070,4 +6074,31 @@ model PublisherItem {
   @@unique([tenantId, dnaCategory, productKey])
   @@index([tenantId, publisherSlug])
   @@index([tenantId, dnaCategory])
+}
+
+/// HotelsVendors fee charged to the supplier for one order.
+/// A separate document from the goods invoice: the fee never appears on that invoice.
+model SupplierFeeInvoice {
+  id          String    @id @default(cuid())
+  feeNumber   String    @unique
+  orderId     String
+  supplierId  String
+  tenantId    String
+  currency    String    @default("EGP")
+  feeBase     Decimal   @db.Decimal(12, 2)
+  appliedRate Decimal   @db.Decimal(5, 2)
+  feeAmount   Decimal   @db.Decimal(12, 2)
+  status      String    @default("ISSUED")
+  issuedAt    DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  uuid        String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt   DateTime?
+  order       Order     @relation(fields: [orderId], references: [id])
+  supplier    Supplier  @relation(fields: [supplierId], references: [id])
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([supplierId])
+  @@index([orderId])
 }

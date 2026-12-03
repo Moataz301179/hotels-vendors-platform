@@ -66,53 +66,63 @@ export async function applyPlatformFees(args: ApplyFeesArgs): Promise<
 
   const { prisma } = await import("@/lib/prisma");
 
-  const existing = await prisma.invoice.findFirst({
+  const invoice = await prisma.invoice.findFirst({
     where: { id: invoiceId, tenantId, deletedAt: null },
-    select: { platformFee: true, platformFeeRate: true, total: true },
+    select: { orderId: true, supplierId: true, subtotal: true, total: true },
   });
 
-  if (!existing) throw new Error(`Invoice ${invoiceId} not found in tenant ${tenantId}`);
+  if (!invoice) throw new Error(`Invoice ${invoiceId} not found in tenant ${tenantId}`);
 
-  const platformFee = Number(existing.platformFee);
-  const platformFeeRate = Number(existing.platformFeeRate ?? transactionRateBps("CORE") / 10_000);
-  const invoiceTotal = Number(existing.total);
+  const feeBase = Number(invoice.subtotal ?? invoice.total ?? 0);
 
-  if (platformFee > 0) {
+  // The fee lives on its own supplier document, never on the goods invoice.
+  const existingFee = await prisma.supplierFeeInvoice.findFirst({
+    where: { orderId: invoice.orderId, deletedAt: null },
+    select: { feeAmount: true, appliedRate: true, feeBase: true },
+  });
+
+  if (existingFee) {
+    const applied = Number(existingFee.feeAmount);
     return {
       transactionFee: {
         feeType: "TRANSACTION",
-        amount: platformFee,
-        rate: platformFeeRate,
-        baseAmount: invoiceTotal,
-        breakdown: `Already applied: EGP ${platformFee.toLocaleString()}`,
+        amount: applied,
+        rate: Number(existingFee.appliedRate) / 100,
+        baseAmount: Number(existingFee.feeBase),
+        breakdown: `Already applied: EGP ${applied.toLocaleString()}`,
         currency: "EGP",
         basis: "approved-tier-structure",
       },
-      factoringReferralFee: calculatePlatformFee(invoiceTotal, hotelTier, "FACTORING_REFERRAL"),
+      factoringReferralFee: calculatePlatformFee(feeBase, hotelTier, "FACTORING_REFERRAL"),
       documentProcessingFee: {
         feeType: "DOCUMENT_PROCESSING",
         amount: fromCents(BigInt(500) * BigInt(documentCount)),
         rate: 0,
-        baseAmount: invoiceTotal,
+        baseAmount: feeBase,
         breakdown: `Document processing (hypothetical flat fee): EGP 5.00 × ${documentCount}`,
         currency: "EGP",
         basis: "hypothetical",
       },
-      claimedRateTotal: platformFee,
-      hypotheticalTotal: fromCents(BigInt(500) * BigInt(documentCount)) + calculatePlatformFee(invoiceTotal, hotelTier, "FACTORING_REFERRAL").amount,
-      illustrativeTotal: platformFee,
+      claimedRateTotal: applied,
+      hypotheticalTotal: fromCents(BigInt(500) * BigInt(documentCount)) + calculatePlatformFee(feeBase, hotelTier, "FACTORING_REFERRAL").amount,
+      illustrativeTotal: applied,
       chargeable: false,
       alreadyApplied: true,
     };
   }
 
-  const breakdown = calculateFullFeeBreakdown(invoiceTotal, hotelTier, documentCount);
+  const breakdown = calculateFullFeeBreakdown(feeBase, hotelTier, documentCount);
+  const appliedRatePercent = Math.round((transactionRateBps(hotelTier) / 100) * 100) / 100;
 
-  await prisma.invoice.update({
-    where: { id: invoiceId },
+  await prisma.supplierFeeInvoice.create({
     data: {
-      platformFee: breakdown.claimedRateTotal,
-      platformFeeRate: transactionRateBps(hotelTier) / 10_000,
+      feeNumber: `HVF-${crypto.randomUUID().slice(0, 12).toUpperCase()}`,
+      orderId: invoice.orderId,
+      supplierId: invoice.supplierId,
+      tenantId,
+      feeBase,
+      appliedRate: appliedRatePercent,
+      feeAmount: breakdown.claimedRateTotal,
     },
   });
 
