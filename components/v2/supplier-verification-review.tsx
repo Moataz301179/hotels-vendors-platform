@@ -24,6 +24,7 @@ type SupplierRow = {
   phone: string | null;
   email: string;
   certifications: string | null;
+  website: string | null;
   isVerified: boolean;
   status: string;
   tenantVerificationStatus: string | null;
@@ -133,6 +134,7 @@ export function SupplierVerificationReview() {
           <div><dt className="eyebrow">Operating address</dt><dd>{row.address || 'Not recorded'}</dd></div>
           <div><dt className="eyebrow">Contact</dt><dd>{row.phone || 'No phone'} · {row.email}</dd></div>
           <div><dt className="eyebrow">Certifications</dt><dd>{row.certifications || 'None recorded'}</dd></div>
+          <div><dt className="eyebrow">Verified website</dt><dd>{row.website || 'Not recorded'}</dd></div>
           <div><dt className="eyebrow">Workspace tax status</dt><dd>{row.tenantVerificationStatus || 'Not set'}</dd></div>
         </dl>
 

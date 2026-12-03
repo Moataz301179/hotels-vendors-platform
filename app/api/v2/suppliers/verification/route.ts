@@ -30,7 +30,7 @@ export async function GET() {
     select: {
       id: true, name: true, legalName: true, taxId: true, commercialReg: true,
       city: true, governorate: true, address: true, phone: true, email: true,
-      certifications: true, isVerified: true, status: true, tenantId: true, createdAt: true,
+      certifications: true, website: true, isVerified: true, status: true, tenantId: true, createdAt: true,
       verificationNote: true, verificationDecidedAt: true, verificationDecidedBy: true,
     },
     // Unverified work sits at the top of the queue: it is the only work waiting.
