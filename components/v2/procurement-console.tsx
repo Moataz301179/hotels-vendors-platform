@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Search, SearchX } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
-import { addProductToRequestList, removeRecordedRequestListItems, setRequestListQuantity, type RequestListItem } from '@/lib/procurement/request-list';
+import { addProductToRequestList, persistRequestList, readRequestList, removeRecordedRequestListItems, setRequestListQuantity, type RequestListItem } from '@/lib/procurement/request-list';
 import { OPERATING_GROUPS, operatingCategory } from '@/lib/directory/operating-category';
 import { ProcurementAssistant } from './procurement-assistant';
 
@@ -91,6 +91,9 @@ export function ProcurementConsole() {
   const [earlyReason, setEarlyReason] = useState('');
   const requirementSubmissionKey = useRef<string | null>(null);
   const requestListRef = useRef<HTMLElement | null>(null);
+  const requestListLoaded = useRef(false);
+  useEffect(() => { setRequestList(readRequestList()); requestListLoaded.current = true; }, []);
+  useEffect(() => { if (requestListLoaded.current) persistRequestList(requestList); }, [requestList]);
 
   async function load() {
     setBusy(true);
