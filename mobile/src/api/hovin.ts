@@ -210,6 +210,18 @@ export type AssistantReply = {
   model?: string | null;
 };
 
+export type SupplierStockUpdate = {
+  sku: string;
+  supplierSku: string;
+  barcode?: string | null;
+  quantity: number;
+  unitOfMeasure: string;
+  location: string;
+  creditPrice: number;
+  cashPrice: number;
+  remarks?: string | null;
+};
+
 
 export class HovinApiError extends Error {
   constructor(public readonly status: number, public readonly code: string) {
@@ -338,6 +350,11 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
+    }),
+    updateSupplierStock: (item: SupplierStockUpdate) => request<{ created: number; updated: number; rejected: number; errors: Array<{sku:string;error:string}>; items: Array<{stockId:string;sku:string;quantity:number}> }>('/api/v2/supplier/stock', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ source: 'MANUAL', mode: 'CONFIRM', items: [item] }),
     }),
     notifications: () => request<{ notifications: PhoneNotification[]; unread: number }>('/api/v2/notifications'),
     markNotification: (notificationId: string) => request<{ ok: true }>('/api/v2/notifications', {

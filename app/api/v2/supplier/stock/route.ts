@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
+import { createHash } from 'node:crypto';
 
 /**
  * Supplier stock rows, as validated on the stock screen.
@@ -36,7 +37,25 @@ const stockUploadSchema = z.object({
   items: z.array(stockUploadItemSchema).min(1).max(1000),
   source: z.enum(["EXCEL", "CSV", "JSON", "MANUAL"]).default("EXCEL"),
   notes: z.string().max(1000).optional(),
+  mode: z.enum(['PREVIEW','CONFIRM']).default('CONFIRM'),
+  expectedPreviewHash: z.string().length(64).optional(),
 });
+
+function previewHash(data:{items:unknown[];source:string;notes?:string}) {
+  return createHash('sha256').update(JSON.stringify({items:data.items,source:data.source,notes:data.notes??null})).digest('hex');
+}
+
+function validateRows(items:z.infer<typeof stockUploadItemSchema>[]) {
+  const seen=new Set<string>();
+  return items.map((item,index)=>{
+    const bufferBps=item.creditPrice>0?Math.round(((item.creditPrice-item.cashPrice)/item.creditPrice)*10000):0;
+    const errors:string[]=[];
+    if(seen.has(item.supplierSku)) errors.push('DUPLICATE_SUPPLIER_SKU_IN_UPLOAD');
+    seen.add(item.supplierSku);
+    if(bufferBps<MINIMUM_BUFFER_BPS) errors.push(`BUFFER_BELOW_MINIMUM:${bufferBps}`);
+    return {row:index+2,sku:item.sku,supplierSku:item.supplierSku,quantity:item.quantity,bufferBps,valid:errors.length===0,errors};
+  });
+}
 
 async function supplierScope() {
   const actor = await getActor();
@@ -59,16 +78,22 @@ export async function POST(request: Request) {
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "INVALID_JSON" }, { status: 400 }); }
   const parsed = stockUploadSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: "VALIDATION_FAILED", issues: parsed.error.issues }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: "VALIDATION_FAILED", rowErrors: parsed.error.issues.map(issue=>({row:typeof issue.path[1]==='number'?issue.path[1]+2:null,field:issue.path.slice(2).join('.'),error:issue.code})) }, { status: 400 });
   const data = parsed.data;
+  const rows=validateRows(data.items);
+  const hash=previewHash(data);
+  if(data.mode==='PREVIEW') return NextResponse.json({previewHash:hash,valid:rows.filter(row=>row.valid).length,invalid:rows.filter(row=>!row.valid).length,rows,errors:rows.filter(row=>!row.valid)}, {headers:{'Cache-Control':'private, no-store'}});
+  if(data.source!=='MANUAL'&&data.expectedPreviewHash!==hash) return NextResponse.json({error:'STOCK_PREVIEW_CONFIRMATION_REQUIRED',previewHash:hash},{status:409});
+  const invalidSkus=new Set(rows.filter(row=>!row.valid).map(row=>row.supplierSku));
 
   const saved: Array<{ sku: string; supplierSku: string; quantity: number; creditPrice: number; cashPrice: number; bufferBps: number; stockId: string; created: boolean }> = [];
   const errors: Array<{ sku: string; error: string }> = [];
 
   for (const item of data.items) {
     const bufferBps = item.creditPrice > 0 ? Math.round(((item.creditPrice - item.cashPrice) / item.creditPrice) * 10000) : 0;
-    if (bufferBps < MINIMUM_BUFFER_BPS) {
-      errors.push({ sku: item.sku, error: `BUFFER_BELOW_MINIMUM:${bufferBps}` });
+    if (invalidSkus.has(item.supplierSku)) {
+      const failure=rows.find(row=>row.supplierSku===item.supplierSku);
+      errors.push({ sku: item.sku, error: failure?.errors.join(',')||'ROW_REJECTED' });
       continue;
     }
     try {
@@ -125,6 +150,7 @@ export async function POST(request: Request) {
     notes: data.notes,
     items: saved,
     message: `Stock saved: ${saved.length} rows.`,
+    previewHash: hash,
   });
 }
 

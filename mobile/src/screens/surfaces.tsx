@@ -166,6 +166,7 @@ export function HomeSurface({
   onOpenProposal,
   onOpenTask,
   onOpenCatalog,
+  onOpenStock,
   onOpenAssistant,
   refreshing,
   onRefresh,
@@ -178,6 +179,7 @@ export function HomeSurface({
   onOpenProposal: (proposal: PhoneProposal) => void;
   onOpenTask: (task: PhoneTask) => void;
   onOpenCatalog?: () => void;
+  onOpenStock?: () => void;
   onOpenAssistant?: () => void;
   refreshing?: boolean;
   onRefresh?: () => void;
@@ -282,6 +284,7 @@ export function HomeSurface({
           {home.plan.capabilities.includes("catalog") && onOpenCatalog ? <Button label={t("work.catalog")} tone="quiet" onPress={onOpenCatalog} /> : null}
         </View>
       ) : <ProposalBlock tone="white" proposal={home.proposal} onPress={() => onOpenProposal(home.proposal)} />}
+      {home.plan.capabilities.includes("update-stock") && onOpenStock ? <Button label={t("stock.open")} onPress={onOpenStock} testID="open-stock" /> : null}
       <View style={{ gap: space.sm }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <T kind="caption" tone="muted">{t("home.queue")}</T>

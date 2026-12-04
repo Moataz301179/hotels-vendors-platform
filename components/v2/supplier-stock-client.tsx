@@ -32,6 +32,7 @@ export function SupplierStockClient() {
   const [stockLocation, setStockLocation] = useState('main store');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState('');
+  const [previewHash, setPreviewHash] = useState('');
   const [inventoryCount, setInventoryCount] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -95,11 +96,14 @@ export function SupplierStockClient() {
     setErrors([]);
     setSaved('');
     try {
+      if (!previewHash) throw new Error('Validate and preview the unchanged workbook before confirming.');
       const data = await requestJson<{ created: number; updated: number; rejected: number; errors: { sku: string; error: string }[] }>('/api/v2/supplier/stock', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           source: 'EXCEL',
+          mode: 'CONFIRM',
+          expectedPreviewHash: previewHash,
           items: rows.map((row) => ({
             sku: row.sku,
             supplierSku: row.sku,
@@ -116,6 +120,7 @@ export function SupplierStockClient() {
         }),
       });
       setSaved(`${data.created} rows stored, ${data.updated} updated${data.rejected ? `, ${data.rejected} rejected by the server` : ''}.`);
+      setPreviewHash('');
       if (data.errors?.length) setErrors(data.errors.map((entry) => `${entry.sku}: ${entry.error}`));
       await loadInventory();
     } catch (e) {
@@ -131,8 +136,12 @@ export function SupplierStockClient() {
     setErrors([]);
     try {
       const res = await parseExcel(file);
-      setResults(res.rows);
-      setErrors(res.errors);
+      const items=res.rows.map(row=>({sku:row.sku,supplierSku:row.sku,barcode:row.barcode||null,size:row.size,batch:row.batch,expiry:row.expiry,quantity:row.qty,unitOfMeasure:unit,location:stockLocation,creditPrice:row.creditPrice,cashPrice:row.cashPrice}));
+      const preview=await requestJson<{previewHash:string;rows:Array<{supplierSku:string;valid:boolean;errors:string[]}>;errors:Array<{row:number;sku:string;errors:string[]}>}>('/api/v2/supplier/stock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({source:'EXCEL',mode:'PREVIEW',items,notes:'Desktop Excel stock preview'})});
+      const bySku=new Map(preview.rows.map(row=>[row.supplierSku,row]));
+      setResults(res.rows.map(row=>{const server=bySku.get(row.sku);return {...row,blocked:server?!server.valid:row.blocked,blockReason:server?.errors.join(', ')||row.blockReason}}));
+      setErrors([...res.errors,...preview.errors.map(error=>`Row ${error.row} (${error.sku}): ${error.errors.join(', ')}`)]);
+      setPreviewHash(preview.previewHash);
     } catch (e) {
       setErrors([e instanceof Error ? e.message : 'Excel parse failed']);
     } finally {
@@ -225,12 +234,12 @@ export function SupplierStockClient() {
       </div>
       <div className={styles.uploadArea}>
         <label>Unit of measure
-          <input value={unit} onChange={(event) => setUnit(event.target.value)} maxLength={50} />
+          <input value={unit} onChange={(event) => {setUnit(event.target.value);setPreviewHash('');}} maxLength={50} />
         </label>
         <label>Stock location
-          <input value={stockLocation} onChange={(event) => setStockLocation(event.target.value)} maxLength={100} />
+          <input value={stockLocation} onChange={(event) => {setStockLocation(event.target.value);setPreviewHash('');}} maxLength={100} />
         </label>
-        <button className="btn btn-blue" onClick={handleSave} disabled={saving || results.length === 0}>
+        <button className="btn btn-blue" onClick={handleSave} disabled={saving || results.length === 0 || !previewHash}>
           {saving ? 'Saving…' : `Save ${results.filter((row) => !row.blocked).length} rows to stock`}
         </button>
       </div>

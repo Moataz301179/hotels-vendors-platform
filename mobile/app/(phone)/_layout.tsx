@@ -99,6 +99,7 @@ export default function PhoneLayout() {
       <Tabs.Screen name="account" options={{ href: null }} />
       <Tabs.Screen name="assistant" options={{ href: null }} />
       <Tabs.Screen name="catalog" options={{ href: null }} />
+      <Tabs.Screen name="stock" options={{ href: null }} />
     </Tabs>
   );
 }
