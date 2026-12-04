@@ -32,3 +32,17 @@ node scripts/work-registry.mjs list
 
 The registry is a local, network-free file. Replace the example row before
 using the registry for real work.
+
+## Daily unbacked-up work check
+
+Run the report once a day from the repository root (or pass a path to another
+repository):
+
+```bash
+node scripts/unbacked-up-report.mjs
+node scripts/unbacked-up-report.mjs /path/to/repo
+```
+
+It lists local branches with commits not on origin, worktrees with uncommitted
+paths, and stashes. It exits non-zero when anything is found, so a daily job or
+a pre-shutdown check can fail loudly instead of losing work silently.
