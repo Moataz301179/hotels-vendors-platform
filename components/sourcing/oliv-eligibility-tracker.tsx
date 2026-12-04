@@ -110,7 +110,7 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
       </div>
 
       {result && (
-        <div className={`text-xs mb-4 px-3 py-2 rounded-md ${String(result).startsWith("Error") ? (dark ? "bg-red-500/10 text-red-300" : "bg-red-50 text-red-700") : (dark ? "bg-emerald-500/10 text-emerald-300" : "bg-emerald-50 text-emerald-800")}`}>
+        <div className={`text-xs mb-4 px-3 py-2 rounded-md ${String(result).startsWith("Error") ? (dark ? "bg-red-500/10 text-red-300" : "bg-red-50 text-red-700") : (dark ? "bg-stone-500/10 text-stone-300" : "bg-stone-50 text-stone-800")}`}>
           {result}
         </div>
       )}
@@ -145,7 +145,7 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
                     <div className={`text-sm font-semibold tabular-nums ${dark ? "text-white" : "text-slate-700"}`}>{fmt(l.annualEgp)}</div>
                     <span className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full border ${
                       referred
-                        ? (dark ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30" : "bg-emerald-50 text-emerald-700 border-emerald-200")
+                        ? (dark ? "bg-stone-500/10 text-stone-300 border-stone-500/30" : "bg-stone-50 text-stone-700 border-stone-200")
                         : (dark ? "bg-white/5 text-white/50 border-white/10" : "bg-slate-50 text-slate-500 border-slate-200")
                     }`}>
                       <CheckCircle2 className="w-3.5 h-3.5" />

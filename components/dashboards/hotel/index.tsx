@@ -114,7 +114,7 @@ export function HotelDashboard() {
       value: `EGP ${fmt(metrics.potentialSavings)}`,
       trend: undefined,
       icon: TrendingUp,
-      iconBg: "bg-emerald-100 text-emerald-600",
+      iconBg: "bg-stone-100 text-stone-600",
       description: language === "ar"
         ? `المدخرات المحتملة · المؤكدة: EGP ${fmt(metrics.verifiedSavings)} · المحققة: EGP ${fmt(metrics.realizedSavings)}`
         : `Potential savings. Verified: EGP ${fmt(metrics.verifiedSavings)} · Realized: EGP ${fmt(metrics.realizedSavings)}`

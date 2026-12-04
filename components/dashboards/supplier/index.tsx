@@ -66,7 +66,7 @@ export function SupplierDashboard() {
   const t = (key: keyof typeof arabicLabels) => (key === "orders" ? "الطلبات" : key);
 
   const metricItems = [
-    { label: "Assigned RFQs", value: fmt(metrics.rfqs), icon: Clipboard, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Only requests allocated to your organization." },
+    { label: "Open assigned RFQs", value: fmt(metrics.rfqs), icon: Clipboard, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Allocated to your organization and still open. Includes ones you have already answered." },
     { label: "Active catalogue records", value: fmt(metrics.activeProducts), icon: PackageCheck, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Vendor-owned records with their own publication status." },
     { label: "Orders to fulfil", value: fmt(metrics.orders), icon: ClipboardCheck, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Confirmed work requiring a controlled handoff." },
     { label: "Active suppliers", value: fmt(metrics.activeSuppliers), icon: ShieldCheck, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Verified supplier identities in the network." },
@@ -74,7 +74,8 @@ export function SupplierDashboard() {
 
   const actionItems = [
     { title: "Manage catalogue & stock", description: "Add or update your own product evidence, availability and commercial data.", href: "/suppliers", icon: PackageCheck },
-    { title: "Respond to assigned RFQs", description: "Prepare complete terms only for sourcing events allocated to your organization.", href: "/suppliers", icon: ClipboardCheck },
+    { title: "Upload stock", description: "Upload a stock file, check it, then save it.", href: "/suppliers/stock", icon: FileText },
+    { title: "Respond to assigned RFQs", description: "Prepare complete terms only for sourcing events allocated to your organization.", href: "/suppliers#vendor-rfq-title", icon: ClipboardCheck },
     { title: "Confirm fulfilment", description: "Follow confirmed purchase orders and handoff requirements.", href: "/orders", icon: FileText },
     { title: "Prepare ETA records", description: "Review the regulated invoice-record workflow.", href: "/eta-compliance", icon: ShieldCheck }
   ];

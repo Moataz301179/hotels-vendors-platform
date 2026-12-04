@@ -20,13 +20,13 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: 'HOTELSVENDORS',
-    images: [{ url: '/hero-clean.jpeg', width: 1920, height: 1080, alt: 'Hotel suite representing the HOTELSVENDORS hospitality network' }],
+    images: [{ url: '/category-hotel-technology.jpg', width: 1920, height: 1080, alt: 'Connected hotel room representing the HOTELSVENDORS hospitality network' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'HOTELSVENDORS | Hospitality Procurement Network',
     description: 'Bring hotel demand together, source suppliers and review procurement opportunities.',
-    images: ['/hero-clean.jpeg'],
+    images: ['/category-hotel-technology.jpg'],
   },
 };
 

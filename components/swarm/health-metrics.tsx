@@ -60,7 +60,7 @@ export function HealthMetrics({ health }: HealthMetricsProps) {
             {m.progress !== undefined && (
               <div className="h-1 bg-white/5 rounded-full overflow-hidden mt-3">
                 <div
-                  className="h-full bg-emerald-500 rounded-full transition-all"
+                  className="h-full bg-stone-500 rounded-full transition-all"
                   style={{ width: `${m.progress}%` }}
                 />
               </div>
@@ -79,7 +79,7 @@ export function HealthMetrics({ health }: HealthMetricsProps) {
                 <span
                   className={`w-2 h-2 rounded-full ${
                     model.status === "HEALTHY"
-                      ? "bg-emerald-400"
+                      ? "bg-stone-400"
                       : model.status === "DEGRADED"
                       ? "bg-amber-400"
                       : "bg-red-400"
@@ -92,7 +92,7 @@ export function HealthMetrics({ health }: HealthMetricsProps) {
               <span
                 className={`text-xs ${
                   model.status === "HEALTHY"
-                    ? "text-emerald-400"
+                    ? "text-stone-400"
                     : model.status === "DEGRADED"
                     ? "text-amber-400"
                     : "text-red-400"
@@ -117,7 +117,7 @@ export function HealthMetrics({ health }: HealthMetricsProps) {
               const count = eventsBySeverity[sev] || 0;
               const colors: Record<string, string> = {
                 DEBUG: "bg-white/5 text-white/30",
-                INFO: "bg-accent-base/10 text-accent-base",
+                INFO: "bg-stone-500/10 text-stone-400",
                 WARNING: "bg-amber-500/10 text-amber-400",
                 ERROR: "bg-red-500/10 text-red-400",
                 CRITICAL: "bg-red-500/20 text-red-400 border border-red-500/30",

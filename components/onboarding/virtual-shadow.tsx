@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useLanguage } from '@/lib/i18n/language-context';
 import { ArrowRight, CheckCircle2, Eye } from 'lucide-react';
 
 type ShadowRole = 'HOTEL' | 'SUPPLIER' | 'SHIPPING' | 'FACTORING' | 'ADMIN' | string;
@@ -14,16 +15,17 @@ const shadowByRole: Record<string, { title: string; detail: string; steps: strin
 };
 
 export function VirtualShadow({ role }: { role: ShadowRole }) {
+  const { tx } = useLanguage();
   const shadow = shadowByRole[role] ?? shadowByRole.HOTEL;
   return (
     <aside className="virtual-shadow" aria-labelledby="virtual-shadow-title">
       <div className="virtual-shadow-heading">
         <span className="virtual-shadow-icon"><Eye aria-hidden="true" size={18} /></span>
-        <div><span className="eyebrow">Virtual Shadow</span><h2 id="virtual-shadow-title">{shadow.title}</h2></div>
+        <div><span className="eyebrow">{tx('Virtual Shadow')}</span><h2 id="virtual-shadow-title">{tx(shadow.title)}</h2></div>
       </div>
-      <p>{shadow.detail}</p>
-      <ol>{shadow.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, '0')}</span><strong>{step}</strong><CheckCircle2 aria-hidden="true" size={15} /></li>)}</ol>
-      <Link className="virtual-shadow-link" href={shadow.href}>Preview your first workspace <ArrowRight aria-hidden="true" size={15} /></Link>
+      <p>{tx(shadow.detail)}</p>
+      <ol>{shadow.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, '0')}</span><strong>{tx(step)}</strong><CheckCircle2 aria-hidden="true" size={15} /></li>)}</ol>
+      <Link className="virtual-shadow-link" href={shadow.href}>{tx('Preview your first workspace')} <ArrowRight aria-hidden="true" size={15} /></Link>
     </aside>
   );
 }

@@ -178,7 +178,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
                   <span className="text-sm text-white/25 line-through">
                     EGP {product.unitPrice.toLocaleString()}
                   </span>
-                  <span className="text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                  <span className="text-xs text-stone-400 bg-stone-500/10 px-2 py-0.5 rounded-md border border-stone-500/20">
                     -8% {t("memberPrice")}
                   </span>
                 </>
@@ -201,7 +201,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
                   {tc("lowStock")} — {product.stockQuantity} {t("unitsLeft")}
                 </span>
               ) : (
-                <span className="px-3 py-1.5 rounded-lg text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
+                <span className="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-400 bg-stone-500/10 border border-stone-500/20">
                   {tc("inStock")} — {product.stockQuantity} {t("unitsAvailable")}
                 </span>
               )}

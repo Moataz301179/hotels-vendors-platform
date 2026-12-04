@@ -16,7 +16,7 @@
 import { poJourneyOrchestrator, type RoleSignal, type Pillar } from "./po-journey-orchestrator";
 
 export const LIABILITY_DISCLAIMER =
-  "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
+  "Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
 
 export interface RoleAssistantResult {
   role: string;

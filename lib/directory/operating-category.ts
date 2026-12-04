@@ -17,6 +17,7 @@ const AREAS = {
   LINEN_TEXTILES: { code: "LINEN_TEXTILES", group: "Housekeeping & laundry", subcategory: "Linen, towels & textile care" },
 
   GUEST_AMENITIES: { code: "GUEST_AMENITIES", group: "Guest rooms & amenities", subcategory: "In-room amenities & replenishment" },
+  IN_ROOM_EQUIPMENT: { code: "IN_ROOM_EQUIPMENT", group: "Guest rooms & amenities", subcategory: "In-room equipment & replenishment" },
 
   SAFETY_SECURITY: { code: "SAFETY_SECURITY", group: "Safety & compliance", subcategory: "Inspection & protection" },
 

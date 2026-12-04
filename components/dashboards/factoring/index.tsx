@@ -59,7 +59,7 @@ export function FactoringDashboard() {
     { label: "Funding requests", value: fmt(data.fundingRequests), icon: WalletCards, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Records released for your review" },
     { label: "Authorized orders", value: fmt(data.orders), icon: Clipboard, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Commercial evidence available" },
     { label: "Pending review", value: fmt(data.pendingInvoices), icon: Clock, iconBg: "bg-(--ice-100) text-(--ice-400)", description: "Awaiting funding decision" },
-    { label: "Total under review", value: `EGP ${fmt(data.totalValue)}`, icon: TrendingUp, iconBg: "bg-emerald-100 text-emerald-600", description: "Aggregate value of released receivables" },
+    { label: "Total under review", value: `EGP ${fmt(data.totalValue)}`, icon: TrendingUp, iconBg: "bg-stone-100 text-stone-600", description: "Aggregate value of released receivables" },
   ];
 
   const actionItems = [

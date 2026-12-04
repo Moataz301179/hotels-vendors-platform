@@ -1,8 +1,9 @@
 "use client";
 
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
-import type { Locale } from "./translations";
-import { isRTL } from "./translations";
+import type { Locale, TranslationKey } from "./translations";
+import { isRTL, translateUiKey, uiTranslations } from "./translations";
+import { translatePhrase } from "./translation-bridge";
 
 interface LanguageContextValue {
   locale: Locale;
@@ -10,6 +11,9 @@ interface LanguageContextValue {
   toggleLocale: () => void;
   dir: "ltr" | "rtl";
   isRTL: boolean;
+  isArabic: boolean;
+  t: (key: TranslationKey | string, values?: Record<string, string | number>) => string;
+  tx: (text: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -51,6 +55,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (mounted && typeof window !== "undefined") {
       document.documentElement.lang = locale;
       document.documentElement.dir = isRTL(locale) ? "rtl" : "ltr";
+      document.documentElement.dataset.locale = locale;
     }
   }, [locale, mounted]);
 
@@ -60,6 +65,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     toggleLocale,
     dir: isRTL(locale) ? "rtl" : "ltr",
     isRTL: isRTL(locale),
+    isArabic: locale === "ar",
+    t: (key, values) => {
+      if (Object.prototype.hasOwnProperty.call(uiTranslations.en, key)) {
+        return translateUiKey(locale, key as TranslationKey, values);
+      }
+      return translatePhrase(locale, key);
+    },
+    tx: (text) => translatePhrase(locale, text),
   };
 
   return (

@@ -22,7 +22,7 @@ export async function getOnboardingActor(roleHint?: "HOTEL" | "SUPPLIER"): Promi
   return getActorInternal(true, roleHint);
 }
 
-async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUPPLIER"): Promise<User | null> {
+async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUPPLIER", provision = true): Promise<User | null> {
   const { userId } = await auth();
   if (!userId) return null;
   const cu = await currentUser();
@@ -73,7 +73,7 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
   }
 
   // Operational identity resolution must never create or return a pending account.
-  if (!allowPending) return null;
+  if (!allowPending || !provision) return null;
 
   // Signup role is onboarding intent only. After provisioning, DB platformRole is authoritative.
   // ADMIN can never be self-provisioned from Clerk metadata.
@@ -134,6 +134,20 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
   if (user.status === "PENDING_VERIFICATION") return user;
   if (user.status !== "ACTIVE" || !isVerified) return null;
   return user;
+}
+
+/**
+ * Supplier stock upload actor: a SUPPLIER who is ACTIVE or still
+ * PENDING_VERIFICATION may upload private stock. Same Clerk binding and
+ * verified-email checks as every actor; SUSPENDED/deleted users stay null.
+ * Grants nothing beyond private upload. Never provisions: an identity with no
+ * existing User row gets null instead of a new tenant/user/role, so a GET of
+ * the stock route or page cannot create records. Buyer-visible listings are
+ * Products published only through admin catalog review.
+ */
+export async function getSupplierStockActor(): Promise<User | null> {
+  const user = await getActorInternal(true, undefined, false);
+  return user && user.platformRole === "SUPPLIER" ? user : null;
 }
 
 export async function requireActor() {

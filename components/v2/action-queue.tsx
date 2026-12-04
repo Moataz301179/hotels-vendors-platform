@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ClipboardList, Workflow } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
+import { useLanguage } from '@/lib/i18n/language-context';
 
 type QueueItem = {
   id: string;
@@ -19,6 +20,7 @@ type QueueItem = {
  * Every row carries a reason and a route, so a count always leads somewhere.
  */
 export function ActionQueue() {
+  const { tx } = useLanguage();
   const [items, setItems] = useState<QueueItem[] | null>(null);
 
   useEffect(() => {
@@ -39,16 +41,16 @@ export function ActionQueue() {
     <section className="card action-queue" aria-labelledby="action-queue-title">
       <div className="action-queue-head">
         <div>
-          <span className="eyebrow">Needs your action</span>
-          <h2 id="action-queue-title">Decisions waiting on you</h2>
+          <span className="eyebrow">{tx('Needs your action')}</span>
+          <h2 id="action-queue-title">{tx('Decisions waiting on you')}</h2>
         </div>
         {items && items.length > 0 && <span className="action-queue-count">{items.length}</span>}
       </div>
       {items === null ? (
-        <p className="muted" role="status">Loading your action queue…</p>
+        <p className="muted" role="status">{tx('Loading your action queue…')}</p>
       ) : items.length === 0 ? (
         <p className="action-queue-empty">
-          Nothing is waiting on you. New requirements, responses and delivery milestones appear here.
+          {tx('Nothing is waiting on you. New requirements, responses and delivery milestones appear here.')}
         </p>
       ) : (
         <ul className="action-queue-list">

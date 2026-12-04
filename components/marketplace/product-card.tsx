@@ -99,7 +99,7 @@ export function ProductCard({
           </div>
         </div>
         <div className="mt-auto flex items-center justify-between">
-          <span className={`text-xs ${stockQuantity > 0 ? "text-green-400" : "text-red-400"}`} style={{ fontWeight: 400 }}>
+          <span className={`text-xs ${stockQuantity > 0 ? "text-stone-400" : "text-red-400"}`} style={{ fontWeight: 400 }}>
             {stockQuantity > 0 ? "In Stock" : "Out of Stock"}
           </span>
           {onAddToCart && (

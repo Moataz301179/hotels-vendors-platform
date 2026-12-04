@@ -31,7 +31,7 @@ import {
 } from "@/lib/fintech/dual-price-engine";
 
 export const LIABILITY_DISCLAIMER =
-  "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
+  "Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
 
 export interface FactoringGateResult {
   decision: AutomationDecision;

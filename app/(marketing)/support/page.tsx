@@ -10,7 +10,7 @@ const paths = [
   ["Create the right workspace", "Use Join the network and choose Hotel or Vendor. Carrier and funder access is provisioned by HOTELSVENDORS. It is not a public sign-up.", "Open the choice", "/register"],
   ["Finish organization setup", "After sign-up, the next screen is the organization profile. Submit the legal name, tax registration, city and governorate. Purchasing stays closed until that profile is verified.", "See the setup path", "/getting-started"],
   ["Return to an existing account", "Sign in with the same email. If the browser is already signed in, choose Open workspace. Do not create a second account for the same organization.", "Sign in", "/login?redirect_url=%2Fauth%2Fcontinue"],
-  ["Use the catalogue", "The public catalogue is a specification list. Add quantities to the hotel list, then continue inside the hotel workspace. Prices, stock and vendor names are not shown there.", "Open the catalogue", "/marketplace"],
+  ["Use the catalogue", "The public catalogue shows supplier product photos. Add a product to the requirement, then continue inside the hotel workspace. Prices, stock and vendor names are not shown there.", "Open the catalogue", "/catalog"],
 ];
 
 export default function SupportPage() {

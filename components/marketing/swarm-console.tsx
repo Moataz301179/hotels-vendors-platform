@@ -51,7 +51,7 @@ function truncate(text: string, max = 220): string {
 function StatusBadge({ status }: { status: string }) {
   if (status === "completed") {
     return (
-      <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+      <span className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-stone-50 text-stone-800 border border-stone-200 font-semibold">
         <CheckCircle2 size={11} /> Completed
       </span>
     );

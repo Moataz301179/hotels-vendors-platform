@@ -37,7 +37,7 @@ export function CategoryAlbums() {
           {CATEGORY_COVERS.map((cat) => (
             <Link
               key={cat.code}
-              href={`/marketplace?category=${cat.code}`}
+              href="/catalog"
               className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-slate-100 aspect-[4/5] transition-shadow hover:shadow-lg"
             >
               {cat.img ? (

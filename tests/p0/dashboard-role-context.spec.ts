@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const m = vi.hoisted(() => ({
   actor: vi.fn(), orderCount: vi.fn(), orderFindMany: vi.fn(), rfqCount: vi.fn(), opportunityCount: vi.fn(), savingsAggregate: vi.fn(),
   productCount: vi.fn(), supplierCount: vi.fn(), shipmentCount: vi.fn(), fundingCount: vi.fn(), potentialAggregate: vi.fn(),
-  invoiceCount: vi.fn(), invoiceFindMany: vi.fn(), spendAggregate: vi.fn(), spendGroupBy: vi.fn(), hotelFindUnique: vi.fn(),
+  grantFindMany: vi.fn(), invoiceCount: vi.fn(), invoiceFindMany: vi.fn(), spendAggregate: vi.fn(), spendGroupBy: vi.fn(), hotelFindUnique: vi.fn(),
 }));
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
@@ -14,6 +14,7 @@ vi.mock("@/lib/prisma", () => ({ prisma: {
   invoice: { count: m.invoiceCount, findMany: m.invoiceFindMany },
   spendRecord: { aggregate: m.spendAggregate, groupBy: m.spendGroupBy },
   hotel: { findUnique: m.hotelFindUnique },
+  rfqSupplierAccess: { findMany: m.grantFindMany },
 } }));
 
 import { GET } from "@/app/api/v2/dashboard/route";
@@ -27,6 +28,7 @@ describe("dashboard role context", () => {
     m.savingsAggregate.mockResolvedValue({ _sum: { realizedAmount: 0, verifiedAmount: 0, potentialSaving: 0 } });
     m.spendAggregate.mockResolvedValue({ _sum: { amount: 0 } });
     m.hotelFindUnique.mockResolvedValue(null);
+    m.grantFindMany.mockResolvedValue([]);
     m.potentialAggregate.mockResolvedValue({ _sum: { potentialImpact: 0 } });
   });
 
@@ -46,10 +48,14 @@ describe("dashboard role context", () => {
       if (args.where?.status === "PENDING_APPROVAL") return Promise.resolve([{ orderNumber: "HV-1001", createdAt: new Date() }]);
       return Promise.resolve([]);
     });
-    m.spendGroupBy.mockResolvedValue([{ year: 2026, month: 10, category: 'GUEST_SUPPLIES', _sum: { amount: 125000 } }, { year: 2026, month: 11, category: 'GUEST_SUPPLIES', _sum: { amount: 48000 } }]);
+    m.spendGroupBy.mockResolvedValue([{ category: "FOOD_BEVERAGE", year: 2026, month: 10, _sum: { amount: 125000 } }, { category: "FOOD_BEVERAGE", year: 2026, month: 11, _sum: { amount: 48000 } }]);
     m.hotelFindUnique.mockResolvedValue({ creditLimit: "500000", creditUsed: "120000" });
 
+    // Freeze the clock mid-month: the reorder-window signal depends on how far into the month "now" is.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-11-15T12:00:00Z"));
     const payload = await (await GET()).json();
+    vi.useRealTimers();
     expect(payload.hotel).toMatchObject({
       stages: { awaitingApproval: 3, exceptions: 1 },
       spend: { current: 0 },
@@ -70,6 +76,23 @@ describe("dashboard role context", () => {
       expect(args.where.supplierId).toBe("supplier-1");
       expect(args.where.tenantId).toBeUndefined();
     });
+  });
+
+  it("counts a supplier's RFQs through its grants, not RfqRequest.supplierId (which is null for sealed RFQs)", async () => {
+    m.actor.mockResolvedValue({ id: "user-2", tenantId: "sup-1", platformRole: "SUPPLIER", role: "SUPPLIER_USER", supplierId: "supplier-1" });
+    m.grantFindMany.mockResolvedValue([{ rfqId: "r1" }, { rfqId: "r2" }]);
+    m.rfqCount.mockResolvedValue(2);
+    const payload = await (await GET()).json();
+    expect(m.grantFindMany).toHaveBeenCalledWith({ where: { supplierId: "supplier-1", supplierTenantId: "sup-1", revokedAt: null }, select: { rfqId: true } });
+    expect(m.rfqCount).toHaveBeenCalledWith({ where: { id: { in: ["r1", "r2"] }, deletedAt: null, status: { in: ["PENDING", "QUOTED"] } } });
+    expect(payload.metrics.rfqs).toBe(2);
+  });
+
+  it("a supplier with no grants sees zero assigned RFQs without a count query", async () => {
+    m.actor.mockResolvedValue({ id: "user-2", tenantId: "sup-1", platformRole: "SUPPLIER", role: "SUPPLIER_USER", supplierId: "supplier-1" });
+    const payload = await (await GET()).json();
+    expect(payload.metrics.rfqs).toBe(0);
+    expect(m.rfqCount).not.toHaveBeenCalled();
   });
 
   it("never attaches hotel operations for ADMIN", async () => {

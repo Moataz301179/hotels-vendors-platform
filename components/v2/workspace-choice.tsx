@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useLanguage } from '@/lib/i18n/language-context';
 import { ArrowLeft, ArrowRight, Building2, Handshake, ShieldAlert } from 'lucide-react';
 
 const choices = [
@@ -46,6 +47,7 @@ function PreviewHandoff({ role, onBack }: { role: 'HOTEL' | 'SUPPLIER'; onBack: 
 export function WorkspaceChoice({ reason, preview = false }: { reason?: string; preview?: boolean }) {
   const [error, setError] = useState('');
   const [errorCode, setErrorCode] = useState('');
+  const { tx } = useLanguage();
   const [busy, setBusy] = useState('');
   const [previewRole, setPreviewRole] = useState<'HOTEL' | 'SUPPLIER' | null>(null);
 
@@ -90,28 +92,28 @@ export function WorkspaceChoice({ reason, preview = false }: { reason?: string; 
   return <div className="hv-register-choice">
     <p className="workspace-status" role="status">
       {preview
-        ? 'Local review mode. Choosing a workspace only previews the next step; no organization is created.'
+        ? tx('Local review mode. Choosing a workspace only previews the next step; no organization is created.')
         : reason === 'unlinked'
-          ? 'This sign-in is valid, but it is not linked to a hotel or vendor workspace yet.'
-          : 'Your sign-in is complete. Choose the organization that will own this workspace.'}
+          ? tx('This sign-in is valid, but it is not linked to a hotel or vendor workspace yet.')
+          : tx('Your sign-in is complete. Choose the organization that will own this workspace.')}
     </p>
     {choices.map(({ role, title, detail, icon: Icon }) => (
       <button className="card entry-card hv-register-card" type="button" key={role} disabled={Boolean(busy)} onClick={() => choose(role)}>
         <span className="hv-register-icon"><Icon size={21} aria-hidden="true" /></span>
-        <h3>{title}</h3>
-        <p>{detail}</p>
-        <span className="hv-register-action">{busy === role ? 'Opening…' : preview ? 'Preview this workspace' : 'Use this workspace'}</span>
+        <h3>{tx(title)}</h3>
+        <p>{tx(detail)}</p>
+        <span className="hv-register-action">{tx(busy === role ? 'Opening…' : preview ? 'Preview this workspace' : 'Use this workspace')}</span>
       </button>
     ))}
     {error ? (
       <div className="workspace-status workspace-status--error" role="alert">
         <ShieldAlert size={16} aria-hidden="true" />
-        <span>{error}</span>
+        <span>{tx(error)}</span>
         <span className="workspace-status-actions">
           {errorCode === 'WORKSPACE_ROLE_CONFLICT'
-            ? <Link href="/support">Contact support</Link>
-            : <Link href="/login?redirect_url=%2Fregister%3Fchoose%3D1">Use a different account</Link>}
-          <Link href="/support">Get help</Link>
+            ? <Link href="/support">{tx('Contact support')}</Link>
+            : <Link href="/login?redirect_url=%2Fregister%3Fchoose%3D1">{tx('Use a different account')}</Link>}
+          <Link href="/support">{tx('Get help')}</Link>
         </span>
       </div>
     ) : null}

@@ -20,7 +20,7 @@ type WorkspaceMode = 'health' | 'trust' | 'catalogue' | 'register' | 'governance
 
 const modes: Array<{ id: WorkspaceMode; label: string; description: string; icon: typeof DatabaseZap }> = [
   { id: 'health', label: 'Network health', description: 'Review queues, recorded settlement status and the running release identity.', icon: DatabaseZap },
-  { id: 'trust', label: 'Trust & access', description: 'Review organizations, Vendor verification and immutable activity records.', icon: ShieldCheck },
+  { id: 'trust', label: 'Trust & access', description: 'Review organizations, Vendor verification and activity records.', icon: ShieldCheck },
   { id: 'catalogue', label: 'Catalogue governance', description: 'Approve permitted sources, review private candidates and route uncovered demand.', icon: FileSearch },
   { id: 'register', label: 'Contracting register', description: 'Review target organizations by operating area before any commercial relationship exists.', icon: ShieldCheck },
   { id: 'governance', label: 'Policy controls', description: 'Define scoped hotel controls only when policy changes are deliberate and auditable.', icon: ClipboardCheck },

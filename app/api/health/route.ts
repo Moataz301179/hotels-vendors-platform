@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { SCRAPED_SUPPLIER_MEDIA_ENABLED } from "@/lib/catalog/scraped-media-gate";
 
 // Release identity must be read from the running process, not frozen into a
 // statically generated route during the build.
@@ -68,6 +69,9 @@ export async function GET() {
     sourceCommit: process.env.HV_SOURCE_SHA ?? null,
     database: "ready",
     authorization: "configured",
+    // Boolean from the same gate the public pages use. The deploy gate refuses
+    // a candidate that does not report exactly false. No env value is exposed.
+    scrapedMedia: SCRAPED_SUPPLIER_MEDIA_ENABLED,
     time: new Date().toISOString(),
   });
 }

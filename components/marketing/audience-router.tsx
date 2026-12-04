@@ -124,13 +124,13 @@ export function AudienceRouter() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center" key={active}>
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-slate-200 bg-slate-50 text-slate-500 text-[10px] font-semibold uppercase tracking-widest mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> {AUDIENCES.find((a) => a.id === active)?.tag}
+              <span className="w-1.5 h-1.5 rounded-full bg-stone-500" /> {AUDIENCES.find((a) => a.id === active)?.tag}
             </div>
             <h3 className="text-2xl font-bold text-slate-900 tracking-tight leading-snug">{persona.heading}</h3>
             <ul className="mt-5 space-y-2.5">
               {persona.points.map((p) => (
                 <li key={p} className="flex items-start gap-2.5 text-sm text-slate-700">
-                  <CheckCircle2 size={16} className="text-emerald-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 size={16} className="text-stone-600 mt-0.5 shrink-0" />
                   {p}
                 </li>
               ))}
@@ -149,24 +149,24 @@ export function AudienceRouter() {
               {active === "hotel" && (
                 <>
                   <p className="flex justify-between"><span className="text-slate-500">Approval chain</span><span className="font-medium text-slate-900">4-tier · auto-routed</span></p>
-                  <p className="flex justify-between"><span className="text-slate-500">Spend forecast</span><span className="font-medium text-emerald-700">↓ 8% MoM</span></p>
-                  <p className="flex justify-between"><span className="text-slate-500">ETA invoices</span><span className="font-medium text-emerald-700">All submitted</span></p>
+                  <p className="flex justify-between"><span className="text-slate-500">Spend forecast</span><span className="font-medium text-stone-700">↓ 8% MoM</span></p>
+                  <p className="flex justify-between"><span className="text-slate-500">ETA invoices</span><span className="font-medium text-stone-700">All submitted</span></p>
                   <p className="flex justify-between"><span className="text-slate-500">Properties</span><span className="font-medium text-slate-900">3 managed</span></p>
                 </>
               )}
               {active === "supplier" && (
                 <>
-                  <p className="flex justify-between"><span className="text-slate-500">Platform + listing fees</span><span className="font-medium text-emerald-700">0%</span></p>
+                  <p className="flex justify-between"><span className="text-slate-500">Platform + listing fees</span><span className="font-medium text-stone-700">0%</span></p>
                   <p className="flex justify-between"><span className="text-slate-500">Cash-out</span><span className="font-medium text-slate-900">48h via licensed funder</span></p>
-                  <p className="flex justify-between"><span className="text-slate-500">Profile verification</span><span className="font-medium text-emerald-700">3× boost</span></p>
+                  <p className="flex justify-between"><span className="text-slate-500">Profile verification</span><span className="font-medium text-stone-700">3× boost</span></p>
                 </>
               )}
               {active === "funder" && (
                 <>
                   <p className="flex justify-between"><span className="text-slate-500">Registry</span><span className="font-medium text-slate-900">FRA-compliant</span></p>
                   <p className="flex justify-between"><span className="text-slate-500">Facility</span><span className="font-medium text-slate-900">Suez Canal Bank</span></p>
-                  <p className="flex justify-between"><span className="text-slate-500">Credit scoring</span><span className="font-medium text-emerald-700">Automated</span></p>
-                  <p className="flex justify-between"><span className="text-slate-500">Invoice locks</span><span className="font-medium text-emerald-700">Single-instance</span></p>
+                  <p className="flex justify-between"><span className="text-slate-500">Credit scoring</span><span className="font-medium text-stone-700">Automated</span></p>
+                  <p className="flex justify-between"><span className="text-slate-500">Invoice locks</span><span className="font-medium text-stone-700">Single-instance</span></p>
                 </>
               )}
             </div>

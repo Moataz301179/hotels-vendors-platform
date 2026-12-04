@@ -1,0 +1,31 @@
+.band { background: #251F28; padding: clamp(28px, 4vw, 48px) 0; }
+.bandShell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 44px; }
+.bandShell h2 { margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; font-weight: 400; color: #FFFFFF; letter-spacing: -0.01em; }
+.wrap { height: 380vh; background: #EFEAE1; }
+.sticky { position: sticky; top: 72px; height: calc(100vh - 72px); min-height: 640px; display: flex; align-items: center; }
+.shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.logo { display: block; width: min(320px, 70%); height: auto; mix-blend-mode: multiply; margin-bottom: 22px; }
+
+.list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 4px; }
+.list button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 14px 0 14px 18px; border-inline-start: 2px solid #E1DAE4; opacity: .5; transition: opacity .3s, border-color .3s; }
+.list button.on { opacity: 1; border-color: #4C404E; }
+.list strong { display: block; font-size: 18px; font-weight: 500; color: #262027; margin-bottom: 4px; }
+.list span { display: block; font-size: 15px; line-height: 1.5; color: #4C404E; max-width: 430px; }
+.note { margin: 0 0 18px; font-size: 12px; color: #6f6472; }
+.link { display: inline-block; padding: 11px 20px; border-radius: 10px; background: #262027; color: #fff; font-size: 14px; text-decoration: none; }
+.stage { display: grid; place-items: center; height: 640px; }
+.scale { position: relative; width: 300px; height: 620px; }
+.slot { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .6s; }
+.slot > div { transform: scale(1.5); }
+.slot[data-pos="now"] { opacity: 1; transform: translateX(0); }
+.slot[data-pos="prev"] { opacity: 0; transform: translateX(-90px); }
+.slot[data-pos="next"] { opacity: 0; transform: translateX(90px); }
+@media (max-width: 899px) {
+  .wrap { height: auto; padding: 48px 0; }
+  .sticky { position: static; height: auto; min-height: 0; }
+  .shell { grid-template-columns: 1fr; padding: 0 20px; gap: 28px; }
+  .stage { height: 480px; }
+  .slot > div { transform: scale(1.1); }
+  .scale { height: 460px; }
+}
+@media (prefers-reduced-motion: reduce) { .slot { transition: none; } }

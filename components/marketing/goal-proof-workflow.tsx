@@ -219,7 +219,7 @@ export function GoalProofWorkflow() {
               step.terminalOut.map((line, i) => (
                 <div key={i} className={`flex gap-2 ${
                   line.includes("ERROR") ? "text-red-400" :
-                  line.includes("APPROVED") || line.includes("COMPLETE") || line.includes("disbursed") ? "text-emerald-400" :
+                  line.includes("APPROVED") || line.includes("COMPLETE") || line.includes("disbursed") ? "text-stone-400" :
                   line.includes("⚠") ? "text-amber-400" :
                   "text-foreground-muted"
                 }`}>

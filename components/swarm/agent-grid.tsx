@@ -21,9 +21,9 @@ interface AgentGridProps {
 }
 
 const squadColors: Record<string, string> = {
-  director: "text-purple-400 border-purple-500/30 bg-purple-500/10",
-  growth: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-  operations: "text-accent-base border-accent-base/30 bg-accent-base/10",
+  director: "text-stone-400 border-stone-500/30 bg-stone-500/10",
+  growth: "text-stone-400 border-stone-500/30 bg-stone-500/10",
+  operations: "text-stone-400 border-stone-500/30 bg-stone-500/10",
   intelligence: "text-amber-400 border-amber-500/30 bg-amber-500/10",
   execution: "text-rose-400 border-rose-500/30 bg-rose-500/10",
 };
@@ -94,10 +94,10 @@ export function AgentGrid({ agents, onTriggerAgent }: AgentGridProps) {
             {/* Status */}
             <div className="flex items-center gap-2 text-xs mb-3">
               {agent.status === "running" && (
-                <span className="text-emerald-400">● Running</span>
+                <span className="text-stone-400">● Running</span>
               )}
               {agent.status === "idle" && (
-                <span className="text-accent-base">● Idle</span>
+                <span className="text-stone-400">● Idle</span>
               )}
               {agent.status === "error" && (
                 <span className="text-red-400">● Error</span>
@@ -122,7 +122,7 @@ export function AgentGrid({ agents, onTriggerAgent }: AgentGridProps) {
                 </div>
                 <div className="h-1 bg-white/5 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-emerald-500 rounded-full transition-all"
+                    className="h-full bg-stone-500 rounded-full transition-all"
                     style={{ width: `${agent.successRate}%` }}
                   />
                 </div>

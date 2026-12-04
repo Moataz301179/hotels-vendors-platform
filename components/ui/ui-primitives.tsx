@@ -53,11 +53,11 @@ export function Btn({ variant = "primary", size = "md", className = "", ...rest 
 export type Tone = "ok" | "warn" | "bad" | "info" | "sky" | "mute" | "brass";
 
 const TONE_CLS: Record<Tone, string> = {
-  ok: "bg-emerald-600/10 text-emerald-800 text-emerald-700 border-emerald-600/25",
+  ok: "bg-stone-600/10 text-stone-800 text-stone-700 border-stone-600/25",
   warn: "bg-amber-500/10 text-amber-800 text-amber-700 border-amber-500/30",
   bad: "bg-red-600/10 text-red-800 text-red-700 border-red-600/25",
-  info: "bg-accent-base/10 text-accent-base border-accent-base/25",
-  sky: "bg-sky-600/10 text-sky-800 text-sky-700 border-sky-600/25",
+  info: "bg-stone-700/10 text-stone-800 text-stone-700 border-stone-700/25",
+  sky: "bg-stone-600/10 text-stone-800 text-stone-700 border-stone-600/25",
   mute: "bg-ink-500/10 text-ink-600 text-ink-600 border-ink-500/25",
   brass: "bg-brass-500/10 text-brass-700 text-brass-700 border-brass-500/30",
 };

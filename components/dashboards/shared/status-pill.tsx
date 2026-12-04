@@ -2,18 +2,24 @@ interface StatusPillProps {
   status: string;
 }
 
+// Atelier palette: deep mauve = done, warm amber = in progress or pending, muted rust = failed, grey = neutral.
+const DONE = { dot: "bg-[#262027]", bg: "bg-[#262027]/10 text-[#262027] border-[#262027]/30" };
+const WAIT = { dot: "bg-[#B7791F]", bg: "bg-[#B7791F]/10 text-[#8A5A14] border-[#B7791F]/30" };
+const FAIL = { dot: "bg-[#A4472E]", bg: "bg-[#A4472E]/10 text-[#8A3A25] border-[#A4472E]/30" };
+const NEUTRAL = { dot: "bg-[#8C8590]", bg: "bg-[#8C8590]/10 text-[#625B66] border-[#8C8590]/30" };
+
 const STATUS_MAP: Record<string, { text: string; dot: string; bg: string }> = {
-  approved: { text: "Approved", dot: "bg-emerald-400", bg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  pending: { text: "Pending", dot: "bg-amber-400", bg: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-  rejected: { text: "Rejected", dot: "bg-red-500", bg: "bg-red-500/10 text-red-400 border-red-500/20" },
-  "in transit": { text: "In Transit", dot: "bg-cyan-400", bg: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  confirmed: { text: "Confirmed", dot: "bg-cyan-400", bg: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  shipped: { text: "Shipped", dot: "bg-yellow-400", bg: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20" },
-  delivered: { text: "Delivered", dot: "bg-emerald-400", bg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  processing: { text: "Processing", dot: "bg-purple-400", bg: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-  draft: { text: "Draft", dot: "bg-gray-500", bg: "bg-gray-500/10 text-gray-400 border-gray-500/20" },
-  low: { text: "Low Stock", dot: "bg-amber-400", bg: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-  critical: { text: "Critical", dot: "bg-red-500", bg: "bg-red-500/10 text-red-400 border-red-500/20" },
+  approved: { text: "Approved", ...DONE },
+  pending: { text: "Pending", ...WAIT },
+  rejected: { text: "Rejected", ...FAIL },
+  "in transit": { text: "In Transit", ...WAIT },
+  confirmed: { text: "Confirmed", ...DONE },
+  shipped: { text: "Shipped", ...WAIT },
+  delivered: { text: "Delivered", ...DONE },
+  processing: { text: "Processing", ...WAIT },
+  draft: { text: "Draft", ...NEUTRAL },
+  low: { text: "Low Stock", ...WAIT },
+  critical: { text: "Critical", ...FAIL },
 };
 
 export function StatusPill({ status }: StatusPillProps) {

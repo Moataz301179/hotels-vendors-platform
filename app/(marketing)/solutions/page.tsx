@@ -1,7 +1,5 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, CircleDollarSign, Network, ScanSearch, Truck } from 'lucide-react';
 import { publicPageMetadata } from '@/lib/seo';
+import { RolePage, type RoleLoc } from '@/components/marketing/role-page';
 
 export const metadata = publicPageMetadata(
   'Hospitality Procurement Network Solutions',
@@ -9,17 +7,33 @@ export const metadata = publicPageMetadata(
   '/solutions',
 );
 
-const solutions = [
-  { href: '/intelligence', action: 'Explore intelligence', title: 'Decision briefs', text: 'Organize permissioned operating context into a reviewable brief with its source and uncertainty intact.', icon: ScanSearch, result: 'A signal to validate' },
-  { href: '/suppliers', action: 'Open Vendor workspace', title: 'Controlled sourcing', text: 'Connect a verified Vendor to an authorized requirement without exposing private terms prematurely.', icon: Network, result: 'A governed response' },
-  { href: '/carrier', action: 'Open carrier workspace', title: 'Receiving evidence', text: 'Link assigned delivery handoffs, exceptions and proof of receipt to the same commercial record.', icon: Truck, result: 'An accountable handoff' },
-  { href: '/funding', action: 'Review funding records', title: 'Provider referrals', text: 'Record a consented referral and reconciliation status while the independent provider controls every financial decision.', icon: CircleDollarSign, result: 'Provider-controlled outcome' },
-];
+const en: RoleLoc = {
+  eyebrow: 'Solutions', title: 'From a hotel requirement to an accountable handoff.',
+  lead: 'Technology reimagined for the work that keeps a property operating: controlled sourcing, explicit authority and receiving evidence connected in one protected network record.',
+  primary: { label: 'Join the network', href: '/register' }, secondary: { label: 'Explore reviewed references', href: '/catalog' },
+  sections: [{ kicker: 'By role', heading: 'Resolve the handoff. Keep the authority.',
+    intro: 'Every product surface is anchored to a real workflow, a permission boundary and an outcome that can be evidenced, not a generic marketplace promise.',
+    rows: [
+      { title: 'Hotels: bring demand together', body: 'Review recorded demand, request supplier quotes and follow approvals and receiving.' },
+      { title: 'Vendors: respond to assigned demand', body: 'Complete a profile, publish catalog items for verification and answer hotel requests.' },
+      { title: 'Carriers: an accountable handoff', body: 'Link assigned delivery handoffs, exceptions and proof of receipt to the same commercial record.' },
+      { title: 'Funders: provider-controlled outcomes', body: 'Record a consented referral and reconciliation status while the independent provider controls every financial decision.' },
+    ] }],
+  note: { heading: 'HV connects the record. The responsible party decides.', body: 'HOTELSVENDORS does not approve financing, execute a payout, guarantee a saving or turn a directory reference into a binding offer. It makes the evidence and next accountable action easier to see.' },
+};
+const ar: RoleLoc = {
+  eyebrow: 'الحلول', title: 'من احتياج الفندق إلى تسليم موثّق المسؤولية.',
+  lead: 'تقنية أُعيد تصوّرها للعمل الذي يُبقي العقار قيد التشغيل: مصادر مضبوطة، وصلاحيات صريحة، وأدلة استلام مترابطة في سجل شبكة واحد محمي.',
+  primary: { label: 'انضم إلى الشبكة', href: '/register' }, secondary: { label: 'استكشف المراجع المراجَعة', href: '/catalog' },
+  sections: [{ kicker: 'حسب الدور', heading: 'أنهِ التسليم. وأبقِ الصلاحية.',
+    intro: 'ترتبط كل واجهة منتج بمسار عمل حقيقي وحدّ صلاحيات ونتيجة يمكن إثباتها، لا بوعد سوق عام.',
+    rows: [
+      { title: 'الفنادق: اجمع الطلب', body: 'راجع الطلب المسجّل، واطلب عروض الموردين، وتابع الموافقات والاستلام.' },
+      { title: 'الموردون: ردّ على الطلب المسند', body: 'أكمل الملف، وانشر أصناف الكتالوج للتحقق، وأجب عن طلبات الفنادق.' },
+      { title: 'الناقلون: تسليم موثّق المسؤولية', body: 'اربط تسليمات الشحن المسندة والاستثناءات وإثبات الاستلام بالسجل التجاري نفسه.' },
+      { title: 'الممولون: نتائج يتحكم بها المزوّد', body: 'سجّل إحالة بموافقة وحالة التسوية بينما يتحكم المزوّد المستقل في كل قرار مالي.' },
+    ] }],
+  note: { heading: 'Hotels Vendors تربط السجل. والطرف المسؤول هو من يقرر.', body: 'لا توافق Hotels Vendors على التمويل، ولا تنفّذ صرفًا، ولا تضمن وفرًا، ولا تحوّل مرجعًا في الدليل إلى عرض ملزم. إنها تجعل الدليل والإجراء التالي المسؤول أوضح.' },
+};
 
-export default function Solutions() {
-  return <main className="hv-public-page hv-solutions">
-    <section className="hv-public-hero"><div className="shell hv-public-hero-inner hv-public-photo-layout"><div><h1>From a hotel requirement to an accountable handoff.</h1><p>Technology reimagined for the work that keeps a property operating: controlled sourcing, explicit authority and receiving evidence connected in one protected network record.</p><div className="hv-public-actions"><Link href="/register" className="btn btn-blue">Join the network <ArrowRight size={15}/></Link><Link href="/marketplace" className="hv-public-text-link">Explore reviewed references <ArrowRight size={15}/></Link></div></div><figure className="hv-public-photo"><Image src="/hv-procurement-team.webp" alt="Hotel operations manager, executive and chef reviewing a shared purchase record on a tablet in a storeroom" fill sizes="(max-width: 900px) 100vw, 42vw" preload /></figure></div></section>
-    <section className="hv-public-section"><div className="shell"><div className="hv-public-section-head"><div><h2>Resolve the handoff.<br/><em>Keep the authority.</em></h2></div><p>Every product surface is anchored to a real workflow, a permission boundary and an outcome that can be evidenced—not a generic marketplace promise.</p></div><div className="hv-solution-ledger">{solutions.map(({title,text,icon:Icon,result,href,action})=><article className="hv-solution-row" key={title}><span className="hv-public-actor-icon"><Icon size={20}/></span><div className="hv-solution-main"><h3>{title}</h3><p>{text}</p></div><div><p className="hv-solution-result">{result}</p><Link href={href} className="hv-public-text-link">{action} <ArrowRight size={15} aria-hidden="true" /></Link></div></article>)}</div></div></section>
-    <section className="hv-public-alt-section"><div className="shell hv-solutions-note"><h2>HV connects the record.<br/><em>The responsible party decides.</em></h2><p>HOTELSVENDORS does not approve financing, execute a payout, guarantee a saving or turn a directory reference into a binding offer. It makes the evidence and next accountable action easier to see.</p></div></section>
-  </main>;
-}
+export default function Solutions() { return <RolePage en={en} ar={ar} />; }

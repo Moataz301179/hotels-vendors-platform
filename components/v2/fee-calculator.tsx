@@ -34,7 +34,7 @@ export function FeeCalculator({ defaultTier = "CORE" }: { defaultTier?: HotelTie
 
   const rows: Array<{ label: string; fee: FeeBreakdown["transactionFee"]; hint: string }> = result
     ? [
-        { label: "Transaction fee", fee: result.transactionFee, hint: `${tier} tier · approved tier structure` },
+        { label: "Transaction fee", fee: result.transactionFee, hint: `${tier} tier · illustrative rate` },
         { label: "Factoring referral", fee: result.factoringReferralFee, hint: "hypothetical rate" },
         { label: "Document processing", fee: result.documentProcessingFee, hint: "hypothetical flat fee" },
       ]
@@ -145,9 +145,8 @@ export function FeeCalculator({ defaultTier = "CORE" }: { defaultTier?: HotelTie
       )}
 
       <p className="fee-calculator__note muted">
-        Formula: integer-cent arithmetic × basis-point rates. Rates come from the approved tier structure
-        (2.5% / 2.0% / 1.5%); factoring referral and document fees are hypothetical until confirmed.
-        Calculating a fee is not an approval and does not post anything.
+        Formula: integer-cent arithmetic × basis-point rates (2.5% / 2.0% / 1.5%). These rates are illustrative and not final;
+        factoring referral and document fees are hypothetical until confirmed. Calculating a fee is not an approval and does not post anything.
       </p>
     </section>
   );

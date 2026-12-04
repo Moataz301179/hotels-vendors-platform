@@ -1,7 +1,16 @@
 import Image from "next/image";
 import type { RegistryEntry } from "@/lib/registry/supplier-registry";
-import { REGISTRY_CATEGORY_META, REGISTRY_VERIFICATION_META, registryHost } from "@/lib/registry/supplier-registry";
+import { REGISTRY_CATEGORY_META, registryHost } from "@/lib/registry/supplier-registry";
 import styles from "./supplier-card.module.css";
+import { SupplierLogo } from './supplier-logo';
+import { useLanguage } from "@/lib/i18n/language-context";
+
+const AREA_INDEX: Record<string, string> = {
+  FOOD_BEVERAGE_DRY_GOODS: '01', FOOD_BEVERAGE_BEVERAGES: '01', FOOD_BEVERAGE_CHILLED_FROZEN: '01',
+  COMMERCIAL_KITCHEN: '01', TABLEWARE_BUFFET: '01', PACKAGING_DISPOSABLES: '01',
+  HOUSEKEEPING_CLEANING_CHEMICALS: '02', HOUSEKEEPING_PAPER_DISPOSABLES: '02', LINEN_TEXTILES: '02',
+  GUEST_AMENITIES: '03', IN_ROOM_EQUIPMENT: '03', FFE_FURNITURE: '05', OUTDOOR_POOL: '05', STAFF_UNIFORMS: '07',
+};
 
 type Props = {
   entries: RegistryEntry[];
@@ -10,52 +19,29 @@ type Props = {
 };
 
 /**
- * The supplier card: a presentable, clickable registry tile.
- *
- * Visual system: HV editorial — porcelain field, ink type, one restrained
- * ice-blue signal. Motion is a slow parallax drift on the product family strip
- * so the card reads as a living supplier shelf rather than a static tile. It
- * honours prefers-reduced-motion in the stylesheet.
- *
- * The monogram mark is HV-authored (initials on a tonal field). It is used
- * because third-party logo hosts are not proxied yet — the codebase rule is no
- * browser requests to third-party hosts until a first-party media proxy exists.
- * When a first-party logo asset is present it renders instead.
+ * Public supplier card. The card intentionally exposes only commercial
+ * identity: normalised logo, supplier name, hospitality category, city and
+ * website. Crawler notes and verification workflow evidence stay internal.
  */
 export function SupplierCard({ entries, onOpen, activeId }: Props) {
+  const { t, tx } = useLanguage();
   return (
-    <ul className={styles.grid} aria-label="Supplier references">
+    <ul className={styles.grid} aria-label={t("registry.references")}>
       {entries.map((entry) => {
         const meta = REGISTRY_CATEGORY_META[entry.category];
         const host = registryHost(entry.website);
-        const verification = REGISTRY_VERIFICATION_META[entry.verification];
-        const toneClass =
-          verification.tone === "positive"
-            ? styles.verifyPositive
-            : verification.tone === "negative"
-              ? styles.verifyNegative
-              : styles.verifyNeutral;
         const isActive = activeId === entry.id;
-        const initials = entry.name
-          .split(/\s+/)
-          .filter((word) => /[\p{L}\p{N}]/u.test(word))
-          .slice(0, 2)
-          .map((word) => word[0]?.toUpperCase())
-          .join("");
-
         return (
           <li key={entry.id} className={styles.item}>
-            <button
-              type="button"
-              className={`${styles.card}${isActive ? ` ${styles["is-active"]}` : ""}`}
-              onClick={() => onOpen(entry)}
-              aria-label={`Open ${entry.name} — ${verification.label}`}
-              aria-expanded={isActive}
-            >
-              {/* Own-site imagery: when the supplier's own hero/product shot was
-                  captured, show it full-width. Otherwise fall back to the generic
-                  first-party family strip so no third party is hotlinked. */}
-              {entry.heroImage ? (
+            <article className={`${styles.card}${isActive ? ` ${styles["is-active"]}` : ""}`}>
+              <button
+                type="button"
+                className={styles.openButton}
+                onClick={() => onOpen(entry)}
+                aria-label={`${t("registry.browse")}: ${entry.name}`}
+                aria-expanded={isActive}
+              >
+                {entry.heroImage ? (
                 <span className={`${styles.strip} ${styles.stripSingle}`} aria-hidden="true">
                   <span className={styles.stripCell}>
                     <Image
@@ -69,66 +55,37 @@ export function SupplierCard({ entries, onOpen, activeId }: Props) {
                   </span>
                 </span>
               ) : (
-                <span className={styles.strip} aria-hidden="true">
-                  {meta.families.map((family, index) => (
-                    <span
-                      className={styles.stripCell}
-                      key={family}
-                      style={{ ["--drift" as string]: `${index * 1.4}s` }}
-                    >
-                      <Image
-                        src={meta.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 760px) 90px, 110px"
-                        className={styles.stripImage}
-                        loading="lazy"
-                      />
-                      <span className={styles.stripLabel}>{family}</span>
-                    </span>
-                  ))}
+                <span className={styles.specification} aria-hidden="true">
+                  <span>{AREA_INDEX[entry.category]}</span>
+                  <strong>{tx(meta.label)}</strong>
                 </span>
               )}
 
-              <span className={styles.body}>
-                <span className={styles.head}>
-                  <span className={`${styles.mark}${entry.logo ? ` ${styles["has-logo"]}` : ""}`} aria-hidden="true">
-                    {entry.logo ? (
-                      <Image
-                        src={entry.logo}
-                        alt=""
-                        fill
-                        sizes="72px"
-                        className={styles.logoImage}
-                        loading="lazy"
-                      />
-                    ) : (
-                      initials || "—"
-                    )}
-                  </span>
+                <span className={styles.body}>
+                  <span className={styles.head}>
+                  <SupplierLogo name={entry.name} src={entry.logo} className={`${styles.mark}${entry.logo ? ` ${styles["has-logo"]}` : ""}`} imageClassName={styles.logoImage} />
                   <span className={styles.identity}>
                     <span className={styles.name}>{entry.name}</span>
                     <span className={styles.host}>{host ?? entry.website}</span>
                   </span>
                 </span>
 
-                <span className={styles.category}>{meta.label}</span>
-
-                {entry.note ? <span className={styles.note}>{entry.note}</span> : null}
-
-                <span className={styles.foot}>
-                  <span
-                    className={`${styles.verify} ${toneClass}`}
-                    title={verification.detail}
-                  >
-                    <span className={styles.verifyDot} aria-hidden="true" />
-                    {verification.label}
-                  </span>
-                  {entry.city ? <span className={styles.city}>{entry.city}</span> : null}
-                  <span className={styles.open}>Visit site</span>
+                  <span className={styles.category}>{AREA_INDEX[entry.category]} · {tx(meta.label)}</span>
                 </span>
+              </button>
+
+              <span className={styles.foot}>
+                <span className={styles.city} aria-label={`${t("registry.location")}: ${tx(entry.city ?? "Egypt")}`}>{tx(entry.city ?? "Egypt")}</span>
+                <a
+                  className={styles.open}
+                  href={entry.website}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  {t("registry.visit")}
+                </a>
               </span>
-            </button>
+            </article>
           </li>
         );
       })}

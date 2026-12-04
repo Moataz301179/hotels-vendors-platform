@@ -1,0 +1,598 @@
+.stage {
+  position: relative;
+  display: flex;
+  min-height: 430px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--hv-border-subtle);
+  background: color-mix(in srgb, var(--hv-bg-elevated) 48%, var(--hv-bg-surface));
+  isolation: isolate;
+}
+
+.phoneBack,
+.phoneMain,
+.phoneFront {
+  position: absolute;
+  top: 50%;
+  width: 196px;
+  transform: translateY(-50%);
+}
+
+.phoneBack {
+  inset-inline-start: 3%;
+  z-index: 0;
+  transform: translateY(-50%) rotate(-4deg);
+}
+
+.phoneMain {
+  z-index: 1;
+}
+
+.phoneFront {
+  inset-inline-end: 3%;
+  z-index: 2;
+  transform: translateY(-50%) rotate(4deg);
+}
+
+.phone {
+  position: relative;
+  width: 196px;
+  height: 402px;
+  padding: 5px;
+  border: 2px solid #8d8b86;
+  border-radius: 39px;
+  background: linear-gradient(145deg, #dedbd4 0%, #77746f 48%, #c8c4bc 100%);
+  box-shadow: 0 22px 42px rgba(8, 10, 12, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.58);
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid #050505;
+  border-radius: 32px;
+  background: var(--hv-bg-canvas);
+  color: var(--hv-text-primary);
+}
+
+.dynamicIsland {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 7px;
+  inset-inline-start: 50%;
+  width: 64px;
+  height: 18px;
+  border-radius: 999px;
+  background: #000000;
+  transform: translateX(-50%);
+}
+
+.statusBar {
+  display: flex;
+  min-height: 29px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 13px 0;
+  background: var(--hv-bg-surface);
+  color: var(--hv-text-primary);
+  font: 700 6px var(--font-mono);
+}
+
+.appHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 7px 8px;
+  border-block: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-surface);
+}
+
+.wordmark {
+  display: grid;
+  width: 62px;
+  height: 25px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--hv-border-subtle);
+  background: #ffffff;
+}
+
+.wordmark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.verified {
+  padding: 3px 4px;
+  border: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-elevated);
+  color: var(--hv-text-primary);
+  font-size: 4.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 7px 5px;
+  overflow: hidden;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--hv-text-primary);
+  font: 700 5px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.body h3 {
+  margin: 0;
+  color: var(--hv-text-primary);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-surface);
+}
+
+.phoneBack .statRow {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.statRow div {
+  display: grid;
+  gap: 1px;
+  padding: 5px;
+  border-inline-end: 1px solid var(--hv-border-subtle);
+}
+
+.statRow div:last-child {
+  border-inline-end: 0;
+}
+
+.statRow strong {
+  color: var(--hv-text-primary);
+  font-size: 11px;
+}
+
+.statRow span {
+  color: var(--hv-text-secondary);
+  font-size: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.handoffCard,
+.requestCard {
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-surface);
+}
+
+.handoffCard > span,
+.requestCard > span {
+  color: var(--hv-text-secondary);
+  font: 700 4.5px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.handoffCard > strong,
+.requestCard > strong {
+  color: var(--hv-text-primary);
+  font-size: 7px;
+}
+
+.handoffCard > small,
+.requestCard > small {
+  color: var(--hv-text-secondary);
+  font-size: 5px;
+}
+
+.handoffCard button,
+.catalogueAction {
+  min-height: 24px;
+  border: 1px solid var(--hovin-logo-blue);
+  background: var(--hovin-logo-blue);
+  color: #050505;
+  font: 750 5.5px var(--font-body);
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-block: 4px;
+  border-block-start: 1px solid var(--hv-border-subtle);
+  color: var(--hv-text-primary);
+  font-size: 5px;
+}
+
+.checkRow svg {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.search {
+  padding: 5px 6px;
+  border: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-surface);
+  color: var(--hv-text-secondary);
+  font-size: 5px;
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.productTile {
+  min-width: 0;
+  padding-block-end: 4px;
+  border: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-surface);
+}
+
+.productTile > span {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-block-end: 1px solid var(--hv-border-subtle);
+}
+
+.productTile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.productTile strong {
+  display: block;
+  padding: 4px 4px 0;
+  overflow: hidden;
+  color: var(--hv-text-primary);
+  font-size: 4.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catalogueAction {
+  margin-top: auto;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block-start: 1px solid var(--hv-border-subtle);
+  background: var(--hv-bg-surface);
+}
+
+.nav span {
+  padding: 6px 2px;
+  color: var(--hv-text-secondary);
+  font-size: 4px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.nav span:first-child {
+  border-block-start: 1px solid var(--hv-text-primary);
+  color: var(--hv-text-primary);
+}
+
+.homeIndicator {
+  width: 58px;
+  height: 3px;
+  margin: 4px auto 5px;
+  border-radius: 999px;
+  background: var(--hv-text-primary);
+}
+
+.volumeButtons,
+.powerButton {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  width: 3px;
+  border-radius: 999px;
+  background: #202020;
+}
+
+.cameraBody {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 7px;
+  padding: 8px 7px 6px;
+  background: #090b0d;
+  color: #ffffff;
+}
+
+.cameraTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.72);
+  font: 700 5px var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.cameraTopline strong {
+  color: var(--hovin-logo-blue);
+  font-size: 5px;
+}
+
+.cameraView {
+  position: relative;
+  min-height: 190px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(145deg, #262b2f 0%, #121619 48%, #30363a 100%);
+}
+
+.liveCameraScene {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 0 13%, rgba(255, 255, 255, 0.08) 13% 14%, transparent 14% 76%, rgba(255, 255, 255, 0.07) 76% 77%, transparent 77%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 32%);
+}
+
+.loadingBay {
+  position: absolute;
+  inset: 16% 8% 12%;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.22));
+  transform: perspective(180px) rotateX(5deg);
+}
+
+.receivingCarton {
+  position: absolute;
+  left: 22%;
+  top: 36%;
+  width: 55%;
+  height: 42%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(145deg, #7c6a55, #4e4235);
+  box-shadow: 8px 9px 18px rgba(0, 0, 0, 0.36);
+  transform: skewY(-3deg);
+}
+
+.receivingCarton::before,
+.receivingCarton::after {
+  content: "";
+  position: absolute;
+  background: rgba(220, 203, 174, 0.38);
+}
+
+.receivingCarton::before { inset: 0 auto 0 48%; width: 12%; }
+.receivingCarton::after { inset: 22% 7% auto; height: 1px; }
+
+.receivingCarton i {
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  width: 32%;
+  height: 24%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(243, 241, 233, 0.82);
+}
+
+.barcode {
+  position: absolute;
+  z-index: 2;
+  left: 56%;
+  top: 61%;
+  width: 18%;
+  height: 9%;
+  background: repeating-linear-gradient(90deg, #111 0 1px, #eee 1px 2px, #111 2px 4px, #eee 4px 5px);
+  transform: rotate(-3deg);
+}
+
+.itemBottle,
+.itemBox {
+  position: absolute;
+  z-index: 1;
+  bottom: 20%;
+  background: rgba(226, 231, 230, 0.72);
+}
+
+.itemBottle { left: 12%; width: 12%; height: 25%; border-radius: 4px 4px 2px 2px; }
+.itemBottle::before { content: ""; position: absolute; inset: -12% 25% auto; height: 14%; background: inherit; }
+.itemBox { right: 9%; width: 17%; height: 20%; border: 1px solid rgba(255, 255, 255, 0.22); }
+
+.scanShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.16), transparent 34%, transparent 68%, rgba(0, 0, 0, 0.5));
+}
+
+.scanFrame {
+  position: absolute;
+  inset: 26% 14% 28%;
+}
+
+.scanFrame i {
+  position: absolute;
+  width: 23px;
+  height: 23px;
+  border-color: var(--hovin-logo-blue);
+  border-style: solid;
+}
+
+.scanFrame i:nth-child(1) { inset: 0 auto auto 0; border-width: 2px 0 0 2px; }
+.scanFrame i:nth-child(2) { inset: 0 0 auto auto; border-width: 2px 2px 0 0; }
+.scanFrame i:nth-child(3) { inset: auto auto 0 0; border-width: 0 0 2px 2px; }
+.scanFrame i:nth-child(4) { inset: auto 0 0 auto; border-width: 0 2px 2px 0; }
+
+.scanLine {
+  position: absolute;
+  inset: 50% 18% auto;
+  height: 1px;
+  background: var(--hovin-logo-blue);
+  box-shadow: 0 0 9px var(--hovin-logo-blue);
+}
+
+.cameraView p {
+  position: absolute;
+  inset: auto 0 9px;
+  margin: 0;
+  color: #ffffff;
+  font-size: 5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.scanResult {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #15191d;
+}
+
+.scanResult span { color: var(--hovin-logo-blue); font: 700 4px var(--font-mono); letter-spacing: 0.08em; }
+.scanResult strong { color: #ffffff; font-size: 7px; }
+.scanResult small { color: rgba(255, 255, 255, 0.66); font-size: 4.5px; }
+
+.shutter {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  margin-inline: auto;
+  place-items: center;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.shutter span {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.phoneBack .nav span:first-child {
+  border-block-start-color: transparent;
+  color: var(--hv-text-secondary);
+}
+
+.phoneBack .nav span:nth-child(2) {
+  border-block-start: 1px solid var(--hovin-logo-blue);
+  color: var(--hv-text-primary);
+}
+
+.volumeButtons {
+  inset-block-start: 84px;
+  inset-inline-start: -5px;
+  height: 50px;
+  box-shadow: 0 58px 0 #202020;
+}
+
+.powerButton {
+  inset-block-start: 104px;
+  inset-inline-end: -5px;
+  height: 45px;
+}
+
+@media (max-width: 1180px) {
+  .phoneBack {
+    inset-inline-start: -4%;
+  }
+
+  .phoneFront {
+    inset-inline-end: -4%;
+  }
+}
+
+@media (max-width: 960px) {
+  .stage {
+    min-height: 410px;
+  }
+
+  .phoneBack {
+    inset-inline-start: 2%;
+  }
+
+  .phoneFront {
+    inset-inline-end: 2%;
+  }
+}
+
+@media (max-width: 620px) {
+  .stage {
+    min-height: 390px;
+  }
+
+  .phoneBack,
+  .phoneFront {
+    display: none;
+  }
+
+  .phoneMain {
+    width: 220px;
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .phone {
+    width: 220px;
+    height: 440px;
+  }
+}
+
+.productPlaceholder {
+  background: var(--hv-bg-elevated);
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in srgb, var(--hv-border-subtle) 70%, transparent) 4px 5px);
+}
+.productTile small {
+  display: block;
+  padding: 1px 4px 0;
+  color: var(--hv-text-secondary);
+  font-size: 4px;
+}
+
+/* iPhone-shaped frame: rounded titanium body, thin even bezel, Dynamic Island, home indicator, side buttons */
+.phone { width: 200px; height: 432px; padding: 6px; border: 0; border-radius: 46px !important; background: linear-gradient(145deg, #3a3340 0%, #4C404E 42%, #211d23 100%); box-shadow: 0 24px 48px rgba(38, 32, 39, 0.35), inset 0 0 0 1.5px #7b6d7e, inset 0 0 0 3px #16131a; }
+.screen { border: 0; border-radius: 40px !important; }
+.dynamicIsland { inset-block-start: 11px; width: 58px; height: 17px; }
+.statusBar { min-height: 36px; padding: 12px 20px 0; }
+.volumeButtons { position: absolute; left: -3px; right: auto; top: 112px; width: 3px; height: 30px; border-radius: 2px 0 0 2px !important; background: #4C404E; box-shadow: 0 40px 0 0 #4C404E; }
+.volumeButtons::before { content: ""; position: absolute; left: 0; top: -38px; width: 3px; height: 16px; border-radius: 2px 0 0 2px !important; background: #4C404E; }
+.powerButton { position: absolute; right: -3px; left: auto; top: 140px; width: 3px; height: 52px; border-radius: 0 2px 2px 0 !important; background: #4C404E; }
+.homeIndicator { width: 66px; height: 4px; margin: 6px auto 8px; border-radius: 3px !important; background: #262027; flex: none; }
+.wordmark { width: auto; height: auto; border: 0; background: transparent; display: flex; align-items: center; }
+.wordmark img { width: 22px; height: auto; }
+.dynamicIsland { border-radius: 999px !important; }
+
+/* HOVIN app dark theme: same tokens, dark mauve / OLED ground. */
+.screen[data-hovin-theme="dark"] { --hv-bg-canvas: #0E0C10; --hv-bg-surface: #141116; --hv-bg-elevated: #1B171E; --hv-text-primary: #F4EFF5; --hv-text-secondary: #A99DAC; --hv-border-subtle: #2E2832; background: #0E0C10; color: #F4EFF5; }
+.screen[data-hovin-theme="dark"] .homeIndicator { background: #F4EFF5; }
+
+/* Mozi's final HOVIN sets (phonemsg-01M8H5GRWVF43RTENMEFRDEP1W). Opt-in via data-hovin-set="final"; other phones are untouched. */
+.screen[data-hovin-set="final"][data-hovin-theme="dark"] { --f-screen: #0A090C; --f-chrome: #1B081B; --f-card: #261F2E; --f-border: #433E47; --f-frame: #575757; --f-text: #FAFAFA; --f-muted: #BFBABF; --f-chip: #CEC9CF; --f-cta: #0A7517; --f-cta-text: #FAFAFA; --f-ok: #13B508; --f-bad: #D91C1C; --f-notice: #F0C219; }
+.screen[data-hovin-set="final"][data-hovin-theme="light"] { --f-screen: #DAD8D8; --f-chrome: #F5F5F5; --f-card: #FFFFFF; --f-border: #BFBAC5; --f-frame: #CDCACE; --f-text: #524B53; --f-muted: #57526F; --f-chip: #4F4A4A; --f-cta: #473F50; --f-cta-text: #64F218; --f-ok: #0CC60F; --f-bad: #DD0E0E; --f-notice: #181519; }
+.screen[data-hovin-set="final"] { --hv-bg-canvas: var(--f-screen); --hv-bg-surface: var(--f-chrome); --hv-bg-elevated: var(--f-card); --hv-text-primary: var(--f-text); --hv-text-secondary: var(--f-muted); --hv-border-subtle: var(--f-border); background: var(--f-screen); color: var(--f-text); }
+.screen[data-hovin-set="final"] .homeIndicator { background: var(--f-text); }
+.screen[data-hovin-set="final"] .verified { color: var(--f-chip); border-color: var(--f-chip); background: transparent; }
+.screen[data-hovin-set="final"] .appHeader svg, .screen[data-hovin-set="final"] .statusBar { color: var(--f-ok); }
+.screen[data-hovin-set="final"] .statusBar { color: var(--f-chip); }
