@@ -1,0 +1,809 @@
+{
+ "artifact": {
+  "allocation": [],
+  "ccp_version": "1.0.0-rc1",
+  "diagnostics": {
+   "blockers": [
+    {
+     "code": "BLK_NO_HORIZON",
+     "count": 0
+    },
+    {
+     "code": "BLK_NO_DEMAND"
+    }
+   ],
+   "notes": []
+  },
+  "explanation": {
+   "funder": "No line in this decision uses the funder early-payment route.",
+   "hotel": "No decision was made because required data is missing: BLK_NO_DEMAND, BLK_NO_HORIZON. Nothing was assumed or set to zero; add the missing records and run again."
+  },
+  "modelVersions": [],
+  "objective_egp": null,
+  "profileVersion": "2.1.0",
+  "schema": "ccp.artifact/2",
+  "signalBundleHash": "e98ef3f6ab16185192b29889c3592b03c827857167d0ca433306c50b17b9121a",
+  "solver": {
+   "name": "highs",
+   "options": {
+    "mip_abs_gap": "0.999",
+    "mip_rel_gap": "0",
+    "parallel": "off",
+    "presolve": "on",
+    "random_seed": 0,
+    "threads": 1
+   },
+   "version": "1.16.0"
+  },
+  "solverSemVer": "1.0.0",
+  "status": "BLOCKED"
+ },
+ "artifactHash": "566aabc0ee8a79c782705ea201318dba266ca333e21fb8602b023d16c096ab4c",
+ "bundle": {
+  "admitted": [],
+  "aiValidator": "ai-validator-rules-1.0.0",
+  "counts": {
+   "admitted": 0,
+   "input": 32,
+   "quarantined": 32
+  },
+  "modelVersions": [],
+  "profileVersion": "2.1.0",
+  "profile_hash": "6f2325709531f7063c5a1a8bef7c869accde243388e887f62a7a825f9bdf6547",
+  "profile_id": "hv.procurement.plan",
+  "quarantine_refs": [
+   [
+    "00ef39978223f45595ce87ab2a7efbf9ee701b087b9205c150d97e58d8f4e176",
+    0
+   ],
+   [
+    "04cc4573e8864f865ddd43bd2f9478b32837ea28024c7f092fc9fdeabcfc4c09",
+    0
+   ],
+   [
+    "0a9bd8f9243377e91d5a739223c86f08b30c6fd26cbd85a0791a9ee5625b49ba",
+    0
+   ],
+   [
+    "0f40ba7bb5d182dab23812e76321aee677dc6a7d537ee3f6182cccba52acbc6b",
+    0
+   ],
+   [
+    "152e7144e89aee31c6545b772f651693a6233c005c89587231cf8d5ad12f341c",
+    0
+   ],
+   [
+    "23787da1c70a408a03fe865ccb81122165d372ed50ee2e777119ef4ded5eeb08",
+    0
+   ],
+   [
+    "313c56d832da451526e033f094ecf5aefbeaf20a618f282f9e5a87381b4c8855",
+    0
+   ],
+   [
+    "3426f54f20713d1e13ccdf5aeed98cd2a7832bc4c9a3c4adbadbbe046aa31051",
+    0
+   ],
+   [
+    "4997df4088ffb5b80c94a410f3dd3202f898232cfb2655cf4e478b68a81e5ec9",
+    0
+   ],
+   [
+    "4c80937b1819bcd5aa0ac6ffd5545e8c7ac873db6d158c874cbda682511660c9",
+    0
+   ],
+   [
+    "4da9e3f865f1e0b79604eaa02e57cf2b9d78a6fd363ce549c68a1d45da8e7db2",
+    0
+   ],
+   [
+    "4e57772b45749a57916f181865349a5d7793ed1eb9b4fb1b7265eddcc3391a60",
+    0
+   ],
+   [
+    "5e4859756313a293f3e886ab770813d2639498c3326388e20f13754d2c83c01a",
+    0
+   ],
+   [
+    "5f030b1b319234af88f4efd5ac7b1bf7a0d99517a76df581089afc7a3ae05f74",
+    0
+   ],
+   [
+    "60d381ba71e07072ae9ea8a108c834831a4573134a4621a3b7837e299d1c7ba3",
+    0
+   ],
+   [
+    "69deb3ae125fb9d3c1499f627329ce6f44fc05a3388b71e0dac3574ff645c076",
+    0
+   ],
+   [
+    "7b45cc0e001790bd7e549e2c1b9e3679404e9f2ae8d9b879fb5c56b8f6ddc2c4",
+    0
+   ],
+   [
+    "7fab573fe3fccdf7743c6dadaab2eafc91a69614509c80682c2308cc29e6b983",
+    0
+   ],
+   [
+    "858c851bf988f1b9695632e4884a27e50ed58b50603c336f5a4ced076c4d6906",
+    0
+   ],
+   [
+    "9065f0a3fac810f3a9b3f371c27bba938cc2c465cd1facdade2d3291e57cf68d",
+    0
+   ],
+   [
+    "91320e47be0589ff920ea1d001acf0c551548ba009b004d349b4fc94401765a9",
+    0
+   ],
+   [
+    "ac1730e996ba57cdc50960f7d9e716ad0b53c4c6a51382f69704aea89a1db3a0",
+    0
+   ],
+   [
+    "ad1f6d32eb791e5122c75db52e69c48b2e770286b6ab947bd772631c5c128f9e",
+    0
+   ],
+   [
+    "c1b364b5b2582316bcbc1fa2df3ad9928e48a8a46de935f1c7d585aaab2d0ce8",
+    0
+   ],
+   [
+    "c8229fe2c89433b22ffc481b8bce7384fc122c01824f5807dde6314fb1279e6c",
+    0
+   ],
+   [
+    "ccd36953893e6b851699068f17870feea13420577a79bbd26d84e4fe487626e9",
+    0
+   ],
+   [
+    "d2832fb368cdc18d93fbe97293d563eb4f2e031a49505bea0cff6101f967b94b",
+    0
+   ],
+   [
+    "dbac3904edfb55aed788cce07ffbdeb98ccdf2d46862cf6628e793d922501c51",
+    0
+   ],
+   [
+    "e5545ee6a4e5e0e0ee8d0accc337f76fdd98024f201e1461795f6275a763f34a",
+    0
+   ],
+   [
+    "f5f52ed018fe665d15b0f5964419814c20900614e21e32d9eab259bf4cdfac2c",
+    0
+   ],
+   [
+    "f6c0e45a6a428420c04864a74c76b03c116bc2630ad38bcb65002002b0865775",
+    0
+   ],
+   [
+    "f80c5abf09ca570c0d09b6a560b11abb8f054ccfaa7d30b24a2d2fff21bbaad1",
+    0
+   ]
+  ],
+  "schema": "ccp.signal_bundle/1",
+  "solverSemVer": "1.0.0"
+ },
+ "quarantine": [
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "00ef39978223f45595ce87ab2a7efbf9ee701b087b9205c150d97e58d8f4e176",
+   "raw": {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 18,
+    "qty_p90": 21,
+    "record_type": "demand",
+    "sample_label": "Sample",
+    "sku": "FNB-TOM-KG",
+    "source": "FORECAST"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "2246c3cdabb737ad4f985e033b9e37a94c1e7da09fa8e660a70d50ea3a9b124e"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "04cc4573e8864f865ddd43bd2f9478b32837ea28024c7f092fc9fdeabcfc4c09",
+   "raw": {
+    "brand": "BrandC",
+    "cash_price_egp": "16.47",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00002",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "requires_early_payment": true,
+    "sample_label": "Sample",
+    "sku": "FNB-TOM-KG",
+    "supplier_ref": "SUP-000",
+    "terms_code": "N60",
+    "unit_price_egp": "18.72",
+    "valid_from_period": 1,
+    "valid_to_period": 2
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "9146da402c19ffbc42fca664124a621a5f8ad3d2b368c03bf177f339c27e7178"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "0a9bd8f9243377e91d5a739223c86f08b30c6fd26cbd85a0791a9ee5625b49ba",
+   "raw": {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "450",
+    "min_order_value_egp": "1500",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-001"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "6ac7bc1d64bc50ee40746a04a2b92b8890d0d6e20761e8d29603b3fb4a0ab039"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "0f40ba7bb5d182dab23812e76321aee677dc6a7d537ee3f6182cccba52acbc6b",
+   "raw": {
+    "cluster": "RED_SEA_5S",
+    "cost_of_capital_bps": 2700,
+    "facility_limit_egp": "100000",
+    "facility_status": "ACTIVE",
+    "hotel_id": "HTL-0000",
+    "hotel_tier": "PREMIER",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "hotel",
+    "sample_label": "Sample",
+    "zone": "Z000"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "72b5ccecbdc800099e48d0a82427965d4dbb9c5acbfc70d12e51e48c4fb9f2ed"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "152e7144e89aee31c6545b772f651693a6233c005c89587231cf8d5ad12f341c",
+   "raw": {
+    "brand": "BrandA",
+    "cash_price_egp": "18.14",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00003",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sample_label": "Sample",
+    "sku": "FNB-TOM-KG",
+    "supplier_ref": "SUP-002",
+    "terms_code": "N45",
+    "unit_price_egp": "20.16",
+    "valid_from_period": 1,
+    "valid_to_period": 2
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "6d4a8b8e260aaec05eefdf0dc3c78ef1164631b33666c469d4b97da92638304e"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "23787da1c70a408a03fe865ccb81122165d372ed50ee2e777119ef4ded5eeb08",
+   "raw": {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_ar": "طماطم",
+    "name_en": "Tomatoes",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sample_label": "Sample",
+    "sku": "FNB-TOM-KG"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "15d17be502ef9465d898e96cce0c790d1c1dbc022042dd0fc95dff83b663f8ee"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "313c56d832da451526e033f094ecf5aefbeaf20a618f282f9e5a87381b4c8855",
+   "raw": {
+    "drift_bps": 245,
+    "fill_rate_bps": 8626,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 55,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 9387,
+    "penalty_bps": 299,
+    "record_type": "supplier_score",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-001"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "983908206fbcd382fa28ea2144c25958a268f0206ab975d93e5f5bb645dd4d95"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "3426f54f20713d1e13ccdf5aeed98cd2a7832bc4c9a3c4adbadbbe046aa31051",
+   "raw": {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "150",
+    "min_order_value_egp": "0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-002"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "cad5d173fd3f7047189c6f3964e6f41dd7523f73bfdbce45acaec9fe22ab2150"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "4997df4088ffb5b80c94a410f3dd3202f898232cfb2655cf4e478b68a81e5ec9",
+   "raw": {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "sample_label": "Sample",
+    "status": "SUSPENDED",
+    "supplier_ref": "SUP-002"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "da4ae502ad29ede046d4deac1ea5beabecb4760cf1b4534096ec068eeaef2715"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "4c80937b1819bcd5aa0ac6ffd5545e8c7ac873db6d158c874cbda682511660c9",
+   "raw": {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "450",
+    "min_order_value_egp": "0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-000"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "2dca7a235bc611aee535f393986b6a8cd454dd9c19c665989cfd8562f9e4d444"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "4da9e3f865f1e0b79604eaa02e57cf2b9d78a6fd363ce549c68a1d45da8e7db2",
+   "raw": {
+    "min_qty_total": 7,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00001",
+    "record_type": "offer_tier",
+    "sample_label": "Sample",
+    "unit_price_egp": "15.88"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "994ddee8d61d1e7535aaf151e2999f651f2cb0bff06713ed7e862ce4c0ee90ae"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "4e57772b45749a57916f181865349a5d7793ed1eb9b4fb1b7265eddcc3391a60",
+   "raw": {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "450",
+    "min_order_value_egp": "0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-003"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "fe4bd6f203a600c9513bdb8081acb71b9f50a69aa931a8d41e36e930baaa257a"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "5e4859756313a293f3e886ab770813d2639498c3326388e20f13754d2c83c01a",
+   "raw": {
+    "brand": "BrandC",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00001",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sample_label": "Sample",
+    "sku": "FNB-TOM-KG",
+    "supplier_ref": "SUP-004",
+    "terms_code": "N45",
+    "unit_price_egp": "16.38",
+    "valid_from_period": 1,
+    "valid_to_period": 2
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "aaad8f9f60354bc7fed64d0cab090ef89c2abac2273723938431c3ad93e09512"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "5f030b1b319234af88f4efd5ac7b1bf7a0d99517a76df581089afc7a3ae05f74",
+   "raw": {
+    "cash_price_egp": "16.49",
+    "min_qty_total": 18,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00003",
+    "record_type": "offer_tier",
+    "sample_label": "Sample",
+    "unit_price_egp": "18.74"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "2e3b04726d08d74061238494eaf78088d72e5107f620d4f792fc1a6d191c0ff2"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "60d381ba71e07072ae9ea8a108c834831a4573134a4621a3b7837e299d1c7ba3",
+   "raw": {
+    "drift_bps": 18,
+    "fill_rate_bps": 9640,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 58,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 7190,
+    "penalty_bps": 148,
+    "record_type": "supplier_score",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-002"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "d065665a410ae927d626e0b5b30a99f1859c7466c1a734676fe1360d4e7e6276"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "69deb3ae125fb9d3c1499f627329ce6f44fc05a3388b71e0dac3574ff645c076",
+   "raw": {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "sample_label": "Sample",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-003"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "caaf503654a9f89baf3272d9670640994f581249678c3a0dc7ebc73ab432563c"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "7b45cc0e001790bd7e549e2c1b9e3679404e9f2ae8d9b879fb5c56b8f6ddc2c4",
+   "raw": {
+    "drift_bps": 46,
+    "fill_rate_bps": 9808,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 17,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 9339,
+    "penalty_bps": 190,
+    "record_type": "supplier_score",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-004"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "41aee440762a5459ac348d5cd448ca2fbbf110686d967df7b3256f36b94ee4b1"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "7fab573fe3fccdf7743c6dadaab2eafc91a69614509c80682c2308cc29e6b983",
+   "raw": {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 25,
+    "par_min": 3,
+    "record_type": "inventory",
+    "sample_label": "Sample",
+    "sku": "FNB-TOM-KG",
+    "storage_max": 67
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "73c6c2cfae3992215a64f2930c68caa5d46e25829f36d9e7ca950c1414739ef3"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "858c851bf988f1b9695632e4884a27e50ed58b50603c336f5a4ced076c4d6906",
+   "raw": {
+    "drift_bps": 239,
+    "fill_rate_bps": 8621,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 33,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 8738,
+    "penalty_bps": 63,
+    "record_type": "supplier_score",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-000"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "77c032b19bfa6c38e7eefc61309cbb098da5fecb584991067cd4fff34a5df77b"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "9065f0a3fac810f3a9b3f371c27bba938cc2c465cd1facdade2d3291e57cf68d",
+   "raw": {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "sample_label": "Sample",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-001"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "d4189d6c4527837ef346ee48eb9ece31c7af4481eb9b9863b0cd509bd912c172"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "91320e47be0589ff920ea1d001acf0c551548ba009b004d349b4fc94401765a9",
+   "raw": {
+    "horizon_id": "H-2026-12",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period_days": 7,
+    "periods": 2,
+    "record_type": "horizon",
+    "sample_label": "Sample",
+    "start_date": "2026-12-01T00:00:00Z"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "d6ddd0b37383a21f221239f8f32aa8031a592d7e97e494d85e463f945ad813fe"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "ac1730e996ba57cdc50960f7d9e716ad0b53c4c6a51382f69704aea89a1db3a0",
+   "raw": {
+    "min_qty_total": 18,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00001",
+    "record_type": "offer_tier",
+    "sample_label": "Sample",
+    "unit_price_egp": "15.23"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "1db3b4a2d9a20f5ba1dbcacc06384ca775237c5fec7a7f2b817b42b3f5ee3448"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "ad1f6d32eb791e5122c75db52e69c48b2e770286b6ab947bd772631c5c128f9e",
+   "raw": {
+    "cash_price_egp": "17.2",
+    "min_qty_total": 7,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00003",
+    "record_type": "offer_tier",
+    "sample_label": "Sample",
+    "unit_price_egp": "19.55"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "1de787a1098671e81de142a1778b06d3440bc564395185cd3d618bd808bfb015"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "c1b364b5b2582316bcbc1fa2df3ad9928e48a8a46de935f1c7d585aaab2d0ce8",
+   "raw": {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "450",
+    "min_order_value_egp": "0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-004"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "c43badba8aebd749a49b221a394a169aecc8b1dca87fe1d44e84669bba003634"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "c8229fe2c89433b22ffc481b8bce7384fc122c01824f5807dde6314fb1279e6c",
+   "raw": {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "sample_label": "Sample",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-004"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "1b0547cec3dcee300987ca59b5186862be70ebeee140aac733ce52a6b3f7b618"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "ccd36953893e6b851699068f17870feea13420577a79bbd26d84e4fe487626e9",
+   "raw": {
+    "cash_price_egp": "15.97",
+    "min_qty_total": 7,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00002",
+    "record_type": "offer_tier",
+    "sample_label": "Sample",
+    "unit_price_egp": "18.15"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "43878f8fadb4cc88b65ff9fa6ca619d6c5e8a8f1225b04cef3ccf4e3eca0d9ad"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "d2832fb368cdc18d93fbe97293d563eb4f2e031a49505bea0cff6101f967b94b",
+   "raw": {
+    "cash_price_egp": "15.31",
+    "min_qty_total": 18,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00002",
+    "record_type": "offer_tier",
+    "sample_label": "Sample",
+    "unit_price_egp": "17.4"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "c114c64a5b7ea582eb82a33ce5fafbd099402b7e012acde27ce3ca1a8fac4d62"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "dbac3904edfb55aed788cce07ffbdeb98ccdf2d46862cf6628e793d922501c51",
+   "raw": {
+    "funder_id": "FND-1",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "rate_bps_annual": 2400,
+    "record_type": "funder",
+    "sample_label": "Sample"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "80e03e75cf28f405ab533871a9d9ed868c8d322defbaec534014572c49853f2c"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "e5545ee6a4e5e0e0ee8d0accc337f76fdd98024f201e1461795f6275a763f34a",
+   "raw": {
+    "cap_egp": "753",
+    "category": "FNB",
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "budget",
+    "sample_label": "Sample"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "216a9b0665d87ed18a765488bde7d2c3c08335ae01458df41055c89df14920d7"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "f5f52ed018fe665d15b0f5964419814c20900614e21e32d9eab259bf4cdfac2c",
+   "raw": {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 13,
+    "qty_p90": 15,
+    "record_type": "demand",
+    "sample_label": "Sample",
+    "sku": "FNB-TOM-KG",
+    "source": "FORECAST"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "f9fed3506ba81ad5ee5acfc59c66f0a6d0505d5babdaf6e52e385a97aace3392"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "f6c0e45a6a428420c04864a74c76b03c116bc2630ad38bcb65002002b0865775",
+   "raw": {
+    "drift_bps": 107,
+    "fill_rate_bps": 9669,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 28,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 7482,
+    "penalty_bps": 286,
+    "record_type": "supplier_score",
+    "sample_label": "Sample",
+    "supplier_ref": "SUP-003"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "77714720dfe246f36af935c287ac3c5b272626553bc5348f35079a8e888481c5"
+  },
+  {
+   "detail": "not in profile",
+   "field": "sample_label",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "f80c5abf09ca570c0d09b6a560b11abb8f054ccfaa7d30b24a2d2fff21bbaad1",
+   "raw": {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "sample_label": "Sample",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-000"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "688b5af85b06128bca060c79326572e918799a6011655f5723acc3b5a2c35828"
+  }
+ ],
+ "signalBundleHash": "e98ef3f6ab16185192b29889c3592b03c827857167d0ca433306c50b17b9121a"
+}

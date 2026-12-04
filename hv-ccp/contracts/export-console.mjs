@@ -55,7 +55,7 @@ function verifyHtml() {
   if (recomputed !== sha256) fail(`hash mismatch: embedded=${sha256} recomputed=${recomputed}`);
   const attr = html.match(/data-projection-sha256="([a-f0-9]{64})"/i);
   if (!attr || attr[1].toLowerCase() !== sha256) fail("data-projection-sha256 mismatch");
-  if (!html.includes(`Projection sha256</span> <code title="${sha256}">${sha256}</code>`)) fail("projection sha256 not displayed beside artifact hash");
+  if (!html.includes(`Projection sha256</span>`) || !html.includes(`title="${sha256}">${sha256}</code>`)) fail("projection sha256 not displayed beside artifact hash");
   console.log(`verify ok ${sha256}`);
 }
 

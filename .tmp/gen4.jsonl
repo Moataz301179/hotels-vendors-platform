@@ -1,0 +1,32 @@
+{"record_type": "horizon", "horizon_id": "H-2026-12", "periods": 4, "period_days": 7, "start_date": "2026-12-01T00:00:00Z", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "funder", "funder_id": "FND-1", "rate_bps_annual": 2400, "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "sku", "sku": "FNB-TOM-KG", "category": "FNB", "base_unit": "kg", "name_en": "Tomatoes", "name_ar": "\u0637\u0645\u0627\u0637\u0645", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "hotel", "hotel_id": "HTL-0000", "zone": "Z000", "cluster": "RED_SEA_5S", "hotel_tier": "PREMIER", "cost_of_capital_bps": 2700, "facility_status": "ACTIVE", "facility_limit_egp": "100000", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "period": 1, "qty": 28, "qty_p90": 32, "source": "FORECAST", "model_version": "demand-ratio-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "period": 2, "qty": 19, "qty_p90": 22, "source": "FORECAST", "model_version": "demand-ratio-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "period": 3, "qty": 24, "qty_p90": 28, "source": "FORECAST", "model_version": "demand-ratio-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "period": 4, "qty": 18, "qty_p90": 21, "source": "FORECAST", "model_version": "demand-ratio-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "inventory", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "opening_qty": 34, "par_min": 5, "storage_max": 99, "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "budget", "hotel_id": "HTL-0000", "category": "FNB", "cap_egp": "2163", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-000", "status": "SUSPENDED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-001", "status": "APPROVED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-002", "status": "APPROVED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-003", "status": "APPROVED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-004", "status": "APPROVED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-000", "capacity_per_period": 200, "min_order_value_egp": "1500", "delivery_fee_egp": "150", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-000", "on_time_bps": 7914, "fill_rate_bps": 9791, "drift_bps": 271, "penalty_bps": 298, "n_deliveries": 12, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-001", "capacity_per_period": 200, "min_order_value_egp": "1500", "delivery_fee_egp": "450", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-001", "on_time_bps": 8624, "fill_rate_bps": 8601, "drift_bps": 63, "penalty_bps": 23, "n_deliveries": 76, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-002", "capacity_per_period": 200, "min_order_value_egp": "0", "delivery_fee_egp": "300", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-002", "on_time_bps": 8716, "fill_rate_bps": 8795, "drift_bps": 226, "penalty_bps": 60, "n_deliveries": 78, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-003", "capacity_per_period": 200, "min_order_value_egp": "500", "delivery_fee_egp": "450", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-003", "on_time_bps": 9793, "fill_rate_bps": 8870, "drift_bps": 2, "penalty_bps": 297, "n_deliveries": 78, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-004", "capacity_per_period": 200, "min_order_value_egp": "1500", "delivery_fee_egp": "150", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-004", "on_time_bps": 8525, "fill_rate_bps": 8699, "drift_bps": 230, "penalty_bps": 364, "n_deliveries": 13, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "offer", "offer_id": "OF-00001", "supplier_ref": "SUP-004", "sku": "FNB-TOM-KG", "brand": "BrandB", "terms_code": "N60", "lead_time_periods": 0, "min_qty": 10, "max_qty_per_period": 50, "valid_from_period": 1, "valid_to_period": 4, "observed_at": "2026-11-20T09:00:00Z", "payment_terms_days": 60, "unit_price_egp": "17.28", "cash_price_egp": "16.24"}
+{"record_type": "offer_tier", "offer_id": "OF-00001", "min_qty_total": 22, "unit_price_egp": "16.76", "observed_at": "2026-11-20T09:00:00Z", "cash_price_egp": "14.74"}
+{"record_type": "offer_tier", "offer_id": "OF-00001", "min_qty_total": 53, "unit_price_egp": "16.07", "observed_at": "2026-11-20T09:00:00Z", "cash_price_egp": "14.14"}
+{"record_type": "offer", "offer_id": "OF-00002", "supplier_ref": "SUP-000", "sku": "FNB-TOM-KG", "brand": "BrandB", "terms_code": "N45", "lead_time_periods": 0, "min_qty": 1, "max_qty_per_period": 50, "valid_from_period": 1, "valid_to_period": 4, "observed_at": "2026-11-20T09:00:00Z", "payment_terms_days": 45, "cash_price_egp": "15.99"}
+{"record_type": "offer", "offer_id": "OF-00003", "supplier_ref": "SUP-002", "sku": "FNB-TOM-KG", "brand": "BrandC", "terms_code": "N60", "lead_time_periods": 0, "min_qty": 10, "max_qty_per_period": 50, "valid_from_period": 1, "valid_to_period": 4, "observed_at": "2026-11-20T09:00:00Z", "payment_terms_days": 60, "unit_price_egp": "17.82", "cash_price_egp": "15.32", "requires_early_payment": true}
+{"record_type": "offer_tier", "offer_id": "OF-00003", "min_qty_total": 22, "unit_price_egp": "17.28", "observed_at": "2026-11-20T09:00:00Z", "cash_price_egp": "15.2"}
+{"record_type": "offer_tier", "offer_id": "OF-00003", "min_qty_total": 53, "unit_price_egp": "16.57", "observed_at": "2026-11-20T09:00:00Z", "cash_price_egp": "14.58"}

@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--hv-ground:#EFEAE1;--hv-surface:#F6F2EA;--hv-surface-2:#EFEAE1;--hv-dark:#151215;--hv-ink:#262027;--hv-muted:#6B5D6B;--hv-line:#C4C4C4;--hv-accent:#A67C1E;--hv-mauve:#C8BECA;--hv-mauve-2:#D9CFDB;}
+.solver-console{min-height:100vh;background:var(--hv-ground);color:var(--hv-ink);padding:48px 20px 72px;font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;}
+.sc-shell{max-width:1180px;margin:0 auto;}
+.sc-head{max-width:760px;padding:8px 0 40px;border-bottom:1px solid var(--hv-line);}
+.sc-eyebrow,.sc-kicker,.sc-section-k,.sc-meta-k,.sc-label span,.sc-status,.sc-label-small{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--hv-muted);}
+.sc-title{margin:18px 0 0;font-size:clamp(40px,7vw,88px);line-height:.95;letter-spacing:-.04em;font-weight:500;max-width:11ch;}
+.sc-lede{margin:24px 0 0;max-width:42rem;font-size:18px;line-height:1.7;color:var(--hv-ink);}
+.sc-form{display:flex;gap:16px;align-items:end;margin-top:32px;flex-wrap:wrap;}
+.sc-label{display:flex;flex-direction:column;gap:10px;flex:1;min-width:260px;}
+.sc-input{background:var(--hv-surface);border:1px solid var(--hv-line);color:var(--hv-ink);padding:14px 16px;font:15px/1.4 "Helvetica Neue",Arial,sans-serif;outline:none;}
+.sc-input:focus{border-color:var(--hv-accent);}
+.sc-run{background:var(--hv-dark);color:var(--hv-surface);border:1px solid var(--hv-dark);padding:14px 20px;font:12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;}
+.sc-run:disabled{opacity:.45;cursor:default;}
+.sc-status{margin-top:18px;color:var(--hv-accent);}
+.sc-status-error{color:#7A2E1D;}.sc-status-blocked{color:var(--hv-muted);}.sc-status-loading{color:var(--hv-muted);}
+.sc-state{margin-top:28px;padding:28px 0;border-bottom:1px solid var(--hv-line);}
+.sc-state-title{margin:0;font-size:28px;line-height:1.2;}.sc-state-detail{margin:10px 0 0;color:var(--hv-muted);font:14px/1.6 "Helvetica Neue",Arial,sans-serif;}
+.sc-state-error .sc-state-title{color:#7A2E1D;}
+.sc-hero{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;padding:52px 0 44px;border-bottom:1px solid var(--hv-line);}
+.sc-number{margin:14px 0 0;font-size:clamp(56px,10vw,132px);line-height:.88;letter-spacing:-.055em;font-weight:500;}
+.sc-egp{font-size:.28em;letter-spacing:.08em;vertical-align:.45em;margin-right:.18em;color:var(--hv-muted);}
+.sc-hero-meta{display:flex;gap:28px 40px;flex-wrap:wrap;margin-top:30px;}
+.sc-hero-meta>div{display:flex;flex-direction:column;gap:8px;min-width:120px;}
+.sc-meta-v{font:18px/1.3 "Helvetica Neue",Arial,sans-serif;color:var(--hv-ink);}
+.sc-hash{margin:30px 0 0;font:13px/1.6 "Helvetica Neue",Arial,sans-serif;color:var(--hv-muted);}
+.sc-hash code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--hv-ink);background:transparent;}
+.sc-hero-side{padding-top:18px;border-top:1px solid var(--hv-mauve);}
+.sc-side-line{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--hv-line);margin:0;font:13px/1.4 "Helvetica Neue",Arial,sans-serif;color:var(--hv-muted);}
+.sc-side-line strong{color:var(--hv-ink);font-weight:500;text-align:right;}
+.sc-support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;padding-top:40px;}
+.sc-section-k{margin:0 0 16px;}.sc-gap-top{margin-top:36px;}
+.sc-lines{display:flex;flex-direction:column;}
+.sc-line{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-bottom:1px solid rgba(196,196,196,.55);margin:0;font:14px/1.5 "Helvetica Neue",Arial,sans-serif;}
+.sc-line span:last-child{text-align:right;color:var(--hv-muted);}
+.sc-line-accent span:last-child{color:var(--hv-accent);}
+.sc-line-muted span:last-child{color:var(--hv-muted);}
+.sc-lines-small .sc-line{font-size:13px;padding:10px 0;}
+.sc-quiet{margin:0;color:var(--hv-muted);font:14px/1.7 "Helvetica Neue",Arial,sans-serif;}
+.sc-prose{margin:16px 0 0;font:14px/1.7 Georgia,serif;color:var(--hv-ink);max-width:38rem;}
+@media (max-width:900px){.sc-hero,.sc-support{grid-template-columns:1fr;gap:28px;}.sc-hero-side{padding-top:0;}}
+@media (max-width:640px){.solver-console{padding:32px 16px 56px;}.sc-title{max-width:12ch;}.sc-number{font-size:clamp(52px,16vw,84px);}.sc-form{flex-direction:column;align-items:stretch;}.sc-run{width:100%;}}
+</style></head><body><main class="solver-console" data-state="error"><section class="sc-shell"><header class="sc-head"><p class="sc-eyebrow">Solver console</p><h1 class="sc-title">The certified plan, before any action is taken.</h1><p class="sc-lede">This screen records a buyer-safe projection of the solver result. It shows the certified number and the evidence behind it. It does not show supplier identities or private commercial data.</p><div class="sc-form"><label class="sc-label"><span>Approved input snapshot ID</span><input class="sc-input" value="snapshot-1" /></label><button class="sc-run">Run and record</button></div><p class="sc-status sc-status-error">Error</p></header><section class="sc-state sc-state-error" role="alert"><p class="sc-state-title">Missing result. Nothing is shown until a recorded projection exists.</p><p class="sc-state-detail">CCP_PROJECTION_MISSING</p></section></section></main></body></html>

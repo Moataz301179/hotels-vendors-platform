@@ -1,0 +1,160 @@
+{
+ "artifact": {
+  "allocation": [],
+  "ccp_version": "1.0.0-rc1",
+  "diagnostics": {
+   "blockers": [
+    {
+     "code": "BLK_NO_DEMAND"
+    }
+   ],
+   "notes": []
+  },
+  "explanation": {
+   "funder": "No line in this decision uses the funder early-payment route.",
+   "hotel": "No decision was made because required data is missing: BLK_NO_DEMAND. Nothing was assumed or set to zero; add the missing records and run again."
+  },
+  "modelVersions": [
+   "v3-test"
+  ],
+  "objective_egp": null,
+  "profileVersion": "2.1.0",
+  "schema": "ccp.artifact/2",
+  "signalBundleHash": "e76f3448d17f7e593d6b1dbcad1ed5fc282cd4d4c82e105238b6c5ccbb264027",
+  "solver": {
+   "name": "highs",
+   "options": {
+    "mip_abs_gap": "0.999",
+    "mip_rel_gap": "0",
+    "parallel": "off",
+    "presolve": "on",
+    "random_seed": 0,
+    "threads": 1
+   },
+   "version": "1.16.0"
+  },
+  "solverSemVer": "1.0.0",
+  "status": "BLOCKED"
+ },
+ "artifactHash": "0edea4d022ad47ba1192aff26265493e0bb767ba7fd380b0c3942dcd83c2c2d2",
+ "bundle": {
+  "admitted": [
+   {
+    "cluster": "CAIRO_5S",
+    "cost_of_capital_bps": 0,
+    "facility_limit_egp": "0",
+    "facility_status": "NONE",
+    "hotel_id": "HTL-FRAC",
+    "hotel_tier": "CORE",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "hotel",
+    "zone": "Z1"
+   },
+   {
+    "drift_bps": 0,
+    "fill_rate_bps": 9800,
+    "model_version": "v3-test",
+    "n_deliveries": 10,
+    "observed_at": "2026-12-01T00:00:00Z",
+    "on_time_bps": 9500,
+    "penalty_bps": 0,
+    "record_type": "supplier_score",
+    "supplier_ref": "SUP-FRAC"
+   },
+   {
+    "cap_egp": "100000",
+    "category": "FNB",
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "budget"
+   },
+   {
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-FRAC"
+   },
+   {
+    "horizon_id": "H-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period_days": 7,
+    "periods": 1,
+    "record_type": "horizon",
+    "start_date": "2026-12-01T00:00:00Z"
+   },
+   {
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "opening_qty": 0,
+    "par_min": 0,
+    "record_type": "inventory",
+    "sku": "SKU-FRAC",
+    "storage_max": 10000
+   }
+  ],
+  "aiValidator": "ai-validator-rules-1.0.0",
+  "counts": {
+   "admitted": 6,
+   "input": 8,
+   "quarantined": 2
+  },
+  "modelVersions": [
+   "v3-test"
+  ],
+  "profileVersion": "2.1.0",
+  "profile_hash": "6f2325709531f7063c5a1a8bef7c869accde243388e887f62a7a825f9bdf6547",
+  "profile_id": "hv.procurement.plan",
+  "quarantine_refs": [
+   [
+    "aa1eaff533f1095ea24a0d168f0dfcfef3e2d8563049397afde951a87d085f2d",
+    0
+   ],
+   [
+    "e94508efa9a73d5c722f7596e45e5973e49d80d57bcc435e1a409f0628c9ae7d",
+    0
+   ]
+  ],
+  "schema": "ccp.signal_bundle/1",
+  "solverSemVer": "1.0.0"
+ },
+ "quarantine": [
+  {
+   "detail": "not in profile",
+   "field": "quantity_precision",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "aa1eaff533f1095ea24a0d168f0dfcfef3e2d8563049397afde951a87d085f2d",
+   "raw": {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_en": "Sample Tomatoes",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "quantity_precision": 1,
+    "record_type": "sku",
+    "sku": "SKU-FRAC"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "a5a4b627cb569200bae5a21547f5bc7816500a7b850de670ae418f3d9695ded5"
+  },
+  {
+   "detail": "not in profile",
+   "field": "capacity_unit",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "e94508efa9a73d5c722f7596e45e5973e49d80d57bcc435e1a409f0628c9ae7d",
+   "raw": {
+    "capacity_per_period": 500,
+    "capacity_unit": "kg",
+    "delivery_fee_egp": "15.00",
+    "min_order_value_egp": "0.00",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-FRAC"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "1fddc862e5cb2f1be64aa34a83936c7a76defb42f2c3a7b8ea596554a90a4003"
+  }
+ ],
+ "signalBundleHash": "e76f3448d17f7e593d6b1dbcad1ed5fc282cd4d4c82e105238b6c5ccbb264027"
+}

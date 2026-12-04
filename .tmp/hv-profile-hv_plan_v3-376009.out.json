@@ -1,0 +1,136 @@
+{
+ "artifact": {
+  "allocation": [],
+  "ccp_version": "1.0.0-rc1",
+  "diagnostics": {
+   "blockers": [
+    {
+     "code": "BLK_NO_DEMAND"
+    }
+   ],
+   "notes": []
+  },
+  "explanation": {
+   "funder": "No line in this decision uses the funder early-payment route.",
+   "hotel": "No decision was made because required data is missing: BLK_NO_DEMAND. Nothing was assumed or set to zero; add the missing records and run again."
+  },
+  "modelVersions": [
+   "v3-test"
+  ],
+  "objective_egp": null,
+  "profileVersion": "3.0.0",
+  "quantity_contract": {
+   "atomic_scale": 10,
+   "certificate_basis": "atomic quantities",
+   "source_records_hash": "1f495ad614bf20aeac7ae520e0cc8902a9dc56ea60a3258c5a3196e1dae248fa",
+   "version": "hv_plan_v3"
+  },
+  "schema": "ccp.artifact/2",
+  "signalBundleHash": "ec73952488e048cf2496610d7c309c71017aa402365b980d6f5fe2b0fe9a0468",
+  "solver": {
+   "name": "highs",
+   "options": {
+    "mip_abs_gap": "0.999",
+    "mip_rel_gap": "0",
+    "parallel": "off",
+    "presolve": "on",
+    "random_seed": 0,
+    "threads": 1
+   },
+   "version": "1.16.0"
+  },
+  "solverSemVer": "1.0.0",
+  "status": "BLOCKED"
+ },
+ "artifactHash": "63b047121d827a48419a2e176bd13e959ebceb6b6d90ff7d614b9423183200c5",
+ "bundle": {
+  "admitted": [
+   {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_en": "Sample Tomatoes",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "sku",
+    "sku": "SKU-FRAC"
+   },
+   {
+    "cluster": "CAIRO_5S",
+    "cost_of_capital_bps": 0,
+    "facility_limit_egp": "0",
+    "facility_status": "NONE",
+    "hotel_id": "HTL-FRAC",
+    "hotel_tier": "CORE",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "hotel",
+    "zone": "Z1"
+   },
+   {
+    "drift_bps": 0,
+    "fill_rate_bps": 9800,
+    "model_version": "v3-test",
+    "n_deliveries": 10,
+    "observed_at": "2026-12-01T00:00:00Z",
+    "on_time_bps": 9500,
+    "penalty_bps": 0,
+    "record_type": "supplier_score",
+    "supplier_ref": "SUP-FRAC"
+   },
+   {
+    "cap_egp": "100000",
+    "category": "FNB",
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "budget"
+   },
+   {
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-FRAC"
+   },
+   {
+    "capacity_per_period": 5000,
+    "delivery_fee_egp": "15",
+    "min_order_value_egp": "0",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-FRAC"
+   },
+   {
+    "horizon_id": "H-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period_days": 7,
+    "periods": 1,
+    "record_type": "horizon",
+    "start_date": "2026-12-01T00:00:00Z"
+   },
+   {
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "opening_qty": 0,
+    "par_min": 0,
+    "record_type": "inventory",
+    "sku": "SKU-FRAC",
+    "storage_max": 100000
+   }
+  ],
+  "aiValidator": "ai-validator-rules-1.0.0",
+  "counts": {
+   "admitted": 8,
+   "input": 8,
+   "quarantined": 0
+  },
+  "modelVersions": [
+   "v3-test"
+  ],
+  "profileVersion": "2.1.0",
+  "profile_hash": "6f2325709531f7063c5a1a8bef7c869accde243388e887f62a7a825f9bdf6547",
+  "profile_id": "hv.procurement.plan",
+  "quarantine_refs": [],
+  "schema": "ccp.signal_bundle/1",
+  "solverSemVer": "1.0.0"
+ },
+ "quarantine": [],
+ "signalBundleHash": "ec73952488e048cf2496610d7c309c71017aa402365b980d6f5fe2b0fe9a0468"
+}

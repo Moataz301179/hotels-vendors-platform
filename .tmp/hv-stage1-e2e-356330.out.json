@@ -1,0 +1,243 @@
+{
+ "artifact": {
+  "allocation": [
+   {
+    "category": "FNB",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-SAMPLE-E2E",
+    "hotel_unit_price_p": 1820,
+    "line_total_egp": "182",
+    "line_total_p": 18200,
+    "offer_id": "Q-SAMPLE-E2E",
+    "pay_delay_days": 60,
+    "pay_period": 10,
+    "period": 1,
+    "qty": 10,
+    "route": "TERMS",
+    "sku": "SKU-SAMPLE-E2E",
+    "supplier_key": "SUP-054fc7366cf5c223",
+    "supplier_receipt_total_p": 18200,
+    "supplier_ref": "SUP-SAMPLE-E2E",
+    "supplier_unit_receipt_p": 1820,
+    "tier_min_qty": 0,
+    "unit_price_egp": "18.2"
+   }
+  ],
+  "ccp_version": "1.0.0-rc1",
+  "certificate": {
+   "bound_p": 18080,
+   "families": {
+    "budget": {
+     "checked": 1,
+     "min_slack": 9981800,
+     "violations": 0
+    },
+    "drops_consistent": {
+     "checked": 1,
+     "min_slack": 0,
+     "violations": 0
+    },
+    "eligibility": {
+     "checked": 1,
+     "min_slack": 0,
+     "violations": 0
+    },
+    "moq": {
+     "checked": 1,
+     "min_slack": 9,
+     "violations": 0
+    },
+    "mov": {
+     "checked": 1,
+     "min_slack": 18200,
+     "violations": 0
+    },
+    "offer_max": {
+     "checked": 1,
+     "min_slack": 490,
+     "violations": 0
+    },
+    "par_min": {
+     "checked": 4,
+     "min_slack": 0,
+     "violations": 0
+    },
+    "split": {
+     "checked": 1,
+     "min_slack": 1,
+     "violations": 0
+    },
+    "storage_max": {
+     "checked": 4,
+     "min_slack": 10000,
+     "violations": 0
+    },
+    "supplier_capacity": {
+     "checked": 1,
+     "min_slack": 490,
+     "violations": 0
+    },
+    "tier_min": {
+     "checked": 1,
+     "min_slack": 10,
+     "violations": 0
+    },
+    "tier_single": {
+     "checked": 1,
+     "min_slack": 0,
+     "violations": 0
+    }
+   },
+   "gap": "0.000000",
+   "objective_claimed_p": 18080,
+   "objective_match": true,
+   "objective_recomputed_p": 18080,
+   "schema": "ccp.certificate/1",
+   "verdict": "PASS",
+   "violation_count": 0,
+   "violations": []
+  },
+  "diagnostics": {
+   "method": "monolithic_exact",
+   "nodes": 0,
+   "notes": [],
+   "tie_break": "stage2_rank"
+  },
+  "drops": [],
+  "explanation": {
+   "funder": "No line in this decision uses the funder early-payment route.",
+   "hotel": "Recommended plan is proven optimal. It respects every budget, par level, storage limit, supplier capacity, minimum order and approved-supplier/brand rule (18 checks, 0 violations, re-checked by independent code). HTL-SAMPLE-E2E: 10 units from 1 supplier(s), total EGP 182 on TERMS terms. Savings vs should-cost: insufficient history."
+  },
+  "modelVersions": [],
+  "nominal_spend_egp": "182",
+  "objective_egp": "180.8",
+  "objective_p": 18080,
+  "profileVersion": "2.1.0",
+  "savings": {
+   "lines_without_baseline": 1,
+   "status": "insufficient history",
+   "vs_should_cost_p": null
+  },
+  "schema": "ccp.artifact/2",
+  "signalBundleHash": "f33a735da1ce7a1370953a2bfbf2aa8bf20cfe3565751ac7eb155d4d2cfa1f41",
+  "solver": {
+   "name": "highs",
+   "options": {
+    "mip_abs_gap": "0.999",
+    "mip_rel_gap": "0",
+    "parallel": "off",
+    "presolve": "on",
+    "random_seed": 0,
+    "threads": 1
+   },
+   "version": "1.16.0"
+  },
+  "solverSemVer": "1.0.0",
+  "status": "OPTIMAL"
+ },
+ "artifactHash": "0131c0b1fb5a4c098d0a9f9000f63e85ab294a9e6ef41641d83632bd8ab78289",
+ "bundle": {
+  "admitted": [
+   {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_en": "Sample Tomatoes",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "sku",
+    "sku": "SKU-SAMPLE-E2E"
+   },
+   {
+    "capacity_per_period": 500,
+    "delivery_fee_egp": "0",
+    "min_order_value_egp": "0",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-SAMPLE-E2E"
+   },
+   {
+    "cap_egp": "100000",
+    "category": "FNB",
+    "hotel_id": "HTL-SAMPLE-E2E",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "budget"
+   },
+   {
+    "brand": "SampleBrand",
+    "cash_price_egp": "16.4",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 500,
+    "min_qty": 1,
+    "observed_at": "2026-12-01T00:00:00Z",
+    "offer_id": "Q-SAMPLE-E2E",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "SKU-SAMPLE-E2E",
+    "supplier_confirmed_conversion": true,
+    "supplier_ref": "SUP-SAMPLE-E2E",
+    "terms_code": "N60",
+    "unit_price_egp": "18.2",
+    "valid_from_period": 1,
+    "valid_to_period": 4
+   },
+   {
+    "cluster": "CAIRO_5S",
+    "cost_of_capital_bps": 2200,
+    "facility_limit_egp": "0",
+    "facility_status": "NONE",
+    "hotel_id": "HTL-SAMPLE-E2E",
+    "hotel_tier": "CORE",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "hotel",
+    "zone": "Z-SAMPLE"
+   },
+   {
+    "hotel_id": "HTL-SAMPLE-E2E",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-SAMPLE-E2E"
+   },
+   {
+    "horizon_id": "H-SAMPLE-E2E",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period_days": 7,
+    "periods": 4,
+    "record_type": "horizon",
+    "start_date": "2026-12-01T00:00:00Z"
+   },
+   {
+    "hotel_id": "HTL-SAMPLE-E2E",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period": 1,
+    "qty": 10,
+    "record_type": "demand",
+    "sku": "SKU-SAMPLE-E2E",
+    "source": "REQUEST"
+   },
+   {
+    "hotel_id": "HTL-SAMPLE-E2E",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "opening_qty": 0,
+    "par_min": 0,
+    "record_type": "inventory",
+    "sku": "SKU-SAMPLE-E2E",
+    "storage_max": 10000
+   }
+  ],
+  "aiValidator": "ai-validator-rules-1.0.0",
+  "counts": {
+   "admitted": 9,
+   "input": 9,
+   "quarantined": 0
+  },
+  "modelVersions": [],
+  "profileVersion": "2.1.0",
+  "profile_hash": "6f2325709531f7063c5a1a8bef7c869accde243388e887f62a7a825f9bdf6547",
+  "profile_id": "hv.procurement.plan",
+  "quarantine_refs": [],
+  "schema": "ccp.signal_bundle/1",
+  "solverSemVer": "1.0.0"
+ },
+ "quarantine": [],
+ "signalBundleHash": "f33a735da1ce7a1370953a2bfbf2aa8bf20cfe3565751ac7eb155d4d2cfa1f41"
+}

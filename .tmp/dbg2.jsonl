@@ -1,0 +1,10 @@
+{"record_type":"horizon","horizon_id":"H-FRAC","periods":1,"period_days":7,"start_date":"2026-12-01T00:00:00Z","observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"hotel","hotel_id":"HTL-FRAC","zone":"Z1","cluster":"CAIRO_5S","hotel_tier":"CORE","cost_of_capital_bps":0,"facility_status":"NONE","facility_limit_egp":"0.00","observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"sku","sku":"SKU-FRAC","category":"FNB","base_unit":"kg","quantity_precision":1,"name_en":"Sample Tomatoes","observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"supplier","supplier_ref":"SUP-FRAC","capacity_per_period":500,"capacity_unit":"kg","min_order_value_egp":"0.00","delivery_fee_egp":"15.00","observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"supplier_score","supplier_ref":"SUP-FRAC","on_time_bps":9500,"fill_rate_bps":9800,"drift_bps":0,"penalty_bps":0,"n_deliveries":10,"observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"approval","hotel_id":"HTL-FRAC","supplier_ref":"SUP-FRAC","status":"APPROVED","observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"inventory","hotel_id":"HTL-FRAC","sku":"SKU-FRAC","opening_qty":0,"par_min":0,"storage_max":10000,"observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"budget","hotel_id":"HTL-FRAC","category":"FNB","cap_egp":"100000.00","observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"demand","hotel_id":"HTL-FRAC","sku":"SKU-FRAC","period":1,"qty":"1.5","qty_p90":"1.5","source":"REQUEST","observed_at":"2026-12-01T00:00:00Z"}
+{"record_type":"offer","offer_id":"Q-FRAC","supplier_ref":"SUP-FRAC","sku":"SKU-FRAC","brand":"SampleBrand","unit_price_egp":"10.00","min_qty":"0.1","max_qty_per_period":500,"lead_time_periods":0,"valid_from_period":1,"valid_to_period":1,"payment_terms_days":60,"terms_code":"N60","requires_early_payment":false,"rfq_id":"RFQ-FRAC","observed_at":"2026-12-01T00:00:00Z"}

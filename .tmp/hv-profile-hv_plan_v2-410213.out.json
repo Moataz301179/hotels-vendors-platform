@@ -1,0 +1,214 @@
+{
+ "artifact": {
+  "allocation": [],
+  "ccp_version": "1.0.0-rc1",
+  "diagnostics": {
+   "blockers": [
+    {
+     "code": "BLK_NO_DEMAND"
+    }
+   ],
+   "notes": []
+  },
+  "explanation": {
+   "funder": "No line in this decision uses the funder early-payment route.",
+   "hotel": "No decision was made because required data is missing: BLK_NO_DEMAND. Nothing was assumed or set to zero; add the missing records and run again."
+  },
+  "modelVersions": [
+   "v3-test"
+  ],
+  "objective_egp": null,
+  "profileVersion": "2.1.0",
+  "schema": "ccp.artifact/2",
+  "signalBundleHash": "4f6bb0c70912e05b10acb20d1fd73ffd4cb1f19fca370a7eda6f7ad1d841b82a",
+  "solver": {
+   "name": "highs",
+   "options": {
+    "mip_abs_gap": "0.999",
+    "mip_rel_gap": "0",
+    "parallel": "off",
+    "presolve": "on",
+    "random_seed": 0,
+    "threads": 1
+   },
+   "version": "1.16.0"
+  },
+  "solverSemVer": "1.0.0",
+  "status": "BLOCKED"
+ },
+ "artifactHash": "813b0a99872a477c3d253d0b9a9e009a0a5a786ac7e389906255ba516fb1cd49",
+ "bundle": {
+  "admitted": [
+   {
+    "cluster": "CAIRO_5S",
+    "cost_of_capital_bps": 0,
+    "facility_limit_egp": "0",
+    "facility_status": "NONE",
+    "hotel_id": "HTL-FRAC",
+    "hotel_tier": "CORE",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "hotel",
+    "zone": "Z1"
+   },
+   {
+    "drift_bps": 0,
+    "fill_rate_bps": 9800,
+    "model_version": "v3-test",
+    "n_deliveries": 10,
+    "observed_at": "2026-12-01T00:00:00Z",
+    "on_time_bps": 9500,
+    "penalty_bps": 0,
+    "record_type": "supplier_score",
+    "supplier_ref": "SUP-FRAC"
+   },
+   {
+    "cap_egp": "100000",
+    "category": "FNB",
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "budget"
+   },
+   {
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-FRAC"
+   },
+   {
+    "horizon_id": "H-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period_days": 7,
+    "periods": 1,
+    "record_type": "horizon",
+    "start_date": "2026-12-01T00:00:00Z"
+   },
+   {
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "opening_qty": 0,
+    "par_min": 0,
+    "record_type": "inventory",
+    "sku": "SKU-FRAC",
+    "storage_max": 10000
+   }
+  ],
+  "aiValidator": "ai-validator-rules-1.0.0",
+  "counts": {
+   "admitted": 6,
+   "input": 10,
+   "quarantined": 4
+  },
+  "modelVersions": [
+   "v3-test"
+  ],
+  "profileVersion": "2.1.0",
+  "profile_hash": "ab9ee1fa9efa781a457aa30d4dbe34bb9c9b5748b82e38ac121ab5b08288b513",
+  "profile_id": "hv.procurement.plan",
+  "quarantine_refs": [
+   [
+    "1ad77b5a5f8cbdee5a04f0683532291a6f7f708b758be04920a56e4835eb2b07",
+    0
+   ],
+   [
+    "a1d7209bf8ad743a640f45a6959eeb018fda905b6e388c44e658828c7201de00",
+    0
+   ],
+   [
+    "aa1eaff533f1095ea24a0d168f0dfcfef3e2d8563049397afde951a87d085f2d",
+    0
+   ],
+   [
+    "e94508efa9a73d5c722f7596e45e5973e49d80d57bcc435e1a409f0628c9ae7d",
+    0
+   ]
+  ],
+  "schema": "ccp.signal_bundle/1",
+  "solverSemVer": "1.0.0"
+ },
+ "quarantine": [
+  {
+   "detail": "'1.5'",
+   "field": "qty",
+   "gate": 2,
+   "occurrence": 0,
+   "quarantine_id": "1ad77b5a5f8cbdee5a04f0683532291a6f7f708b758be04920a56e4835eb2b07",
+   "raw": {
+    "hotel_id": "HTL-FRAC",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period": 1,
+    "qty": "1.5",
+    "qty_p90": "1.5",
+    "record_type": "demand",
+    "sku": "SKU-FRAC",
+    "source": "REQUEST"
+   },
+   "reason_code": "G2_BAD_INT",
+   "record_hash": "703c8218d3f2ce641cc02fb0fcb6fc9a4cfc15853fa2a7f13ebcbc70b2f51fed"
+  },
+  {
+   "detail": "'0.1'",
+   "field": "min_qty",
+   "gate": 2,
+   "occurrence": 0,
+   "quarantine_id": "a1d7209bf8ad743a640f45a6959eeb018fda905b6e388c44e658828c7201de00",
+   "raw": {
+    "brand": "SampleBrand",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 500,
+    "min_qty": "0.1",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "offer_id": "Q-FRAC",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "requires_early_payment": false,
+    "rfq_id": "RFQ-FRAC",
+    "sku": "SKU-FRAC",
+    "supplier_ref": "SUP-FRAC",
+    "terms_code": "N60",
+    "unit_price_egp": "10.00",
+    "valid_from_period": 1,
+    "valid_to_period": 1
+   },
+   "reason_code": "G2_BAD_INT",
+   "record_hash": "42c6df36fade672e7e5826c2bd672dcee605285743717505ec06dbc3a60345a5"
+  },
+  {
+   "detail": "not in profile",
+   "field": "quantity_precision",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "aa1eaff533f1095ea24a0d168f0dfcfef3e2d8563049397afde951a87d085f2d",
+   "raw": {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_en": "Sample Tomatoes",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "quantity_precision": 1,
+    "record_type": "sku",
+    "sku": "SKU-FRAC"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "a5a4b627cb569200bae5a21547f5bc7816500a7b850de670ae418f3d9695ded5"
+  },
+  {
+   "detail": "not in profile",
+   "field": "capacity_unit",
+   "gate": 1,
+   "occurrence": 0,
+   "quarantine_id": "e94508efa9a73d5c722f7596e45e5973e49d80d57bcc435e1a409f0628c9ae7d",
+   "raw": {
+    "capacity_per_period": 500,
+    "capacity_unit": "kg",
+    "delivery_fee_egp": "15.00",
+    "min_order_value_egp": "0.00",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-FRAC"
+   },
+   "reason_code": "G1_UNEXPECTED_FIELD",
+   "record_hash": "1fddc862e5cb2f1be64aa34a83936c7a76defb42f2c3a7b8ea596554a90a4003"
+  }
+ ],
+ "signalBundleHash": "4f6bb0c70912e05b10acb20d1fd73ffd4cb1f19fca370a7eda6f7ad1d841b82a"
+}

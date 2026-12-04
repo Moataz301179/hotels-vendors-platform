@@ -1,0 +1,8 @@
+{"record_type": "horizon", "horizon_id": "H1", "periods": 4, "period_days": 7, "start_date": "2026-12-01T00:00:00Z", "observed_at": "2026-12-01T00:00:00Z"}
+{"record_type": "hotel", "hotel_id": "HTL1", "zone": "Z1", "cluster": "CAIRO_5S", "hotel_tier": "CORE", "cost_of_capital_bps": 2200, "facility_status": "NONE", "facility_limit_egp": "0.00", "observed_at": "2026-12-01T00:00:00Z"}
+{"record_type": "sku", "sku": "SKU1", "category": "FNB", "base_unit": "kg", "name_en": "Tomatoes", "observed_at": "2026-12-01T00:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP1", "capacity_per_period": 500, "min_order_value_egp": "0.00", "delivery_fee_egp": "150.00", "observed_at": "2026-12-01T00:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL1", "supplier_ref": "SUP1", "status": "APPROVED", "observed_at": "2026-12-01T00:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL1", "sku": "SKU1", "period": 1, "qty": 100, "source": "REQUEST", "observed_at": "2026-12-01T00:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL1", "sku": "SKU1", "period": 2, "qty": 80, "source": "REQUEST", "observed_at": "2026-12-01T00:00:00Z"}
+{"record_type": "offer", "offer_id": "Q1", "supplier_ref": "SUP1", "sku": "SKU1", "brand": "B", "terms_code": "N60", "payment_terms_days": 60, "lead_time_periods": 1, "min_qty": 1, "max_qty_per_period": 500, "valid_from_period": 1, "valid_to_period": 4, "unit_price_egp": "18.20", "cash_price_egp": "16.40", "observed_at": "2026-12-01T00:00:00Z"}

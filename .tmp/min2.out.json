@@ -1,0 +1,191 @@
+{
+ "artifact": {
+  "allocation": [],
+  "ccp_version": "1.0.0-rc1",
+  "diagnostics": {
+   "blockers": [
+    {
+     "code": "BLK_INFEASIBLE_REQUIRES_RELAXATION",
+     "requires": "named human approval"
+    }
+   ],
+   "elastic_relaxation": {
+    "relaxation_order": [
+     "quantity",
+     "supplier_capacity",
+     "finance",
+     "budget"
+    ],
+    "stages": [
+     {
+      "class": "budget",
+      "required_relaxation": 0
+     },
+     {
+      "class": "finance",
+      "required_relaxation": 0
+     },
+     {
+      "class": "supplier_capacity",
+      "required_relaxation": 0
+     },
+     {
+      "class": "quantity",
+      "required_relaxation": 100
+     }
+    ],
+    "status": "OPTIMAL",
+    "violations": [
+     {
+      "class": "quantity",
+      "key": [
+       "HTL1",
+       "SKU1",
+       "1"
+      ],
+      "required_relaxation": 100,
+      "units": "units"
+     }
+    ]
+   },
+   "highs_model_status": "kInfeasible",
+   "notes": []
+  },
+  "explanation": {
+   "funder": "No line in this decision uses the funder early-payment route.",
+   "hotel": "The order cannot be met within every rule at once. Following the agreed relaxation order (quantity -> supplier_capacity -> finance -> budget), the smallest change that makes it possible is: quantity short by 100 units. No award was issued; a blocker awaits a named approver."
+  },
+  "modelVersions": [],
+  "objective_egp": null,
+  "profileVersion": "2.1.0",
+  "schema": "ccp.artifact/2",
+  "signalBundleHash": "7f671bd1d308b77324edbaa5508357ea4676d8968efa26eeed795dcdaa0b3eaa",
+  "solver": {
+   "name": "highs",
+   "options": {
+    "mip_abs_gap": "0.999",
+    "mip_rel_gap": "0",
+    "parallel": "off",
+    "presolve": "on",
+    "random_seed": 0,
+    "threads": 1
+   },
+   "version": "1.16.0"
+  },
+  "solverSemVer": "1.0.0",
+  "status": "INFEASIBLE"
+ },
+ "artifactHash": "13b0c59d219f045ece61e183958dd684a70ebd00c368778881e8c747e52e765f",
+ "bundle": {
+  "admitted": [
+   {
+    "cluster": "CAIRO_5S",
+    "cost_of_capital_bps": 2200,
+    "facility_limit_egp": "0",
+    "facility_status": "NONE",
+    "hotel_id": "HTL1",
+    "hotel_tier": "CORE",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "hotel",
+    "zone": "Z1"
+   },
+   {
+    "hotel_id": "HTL1",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period": 1,
+    "qty": 100,
+    "record_type": "demand",
+    "sku": "SKU1",
+    "source": "REQUEST"
+   },
+   {
+    "capacity_per_period": 500,
+    "delivery_fee_egp": "150",
+    "min_order_value_egp": "0",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP1"
+   },
+   {
+    "brand": "B",
+    "cash_price_egp": "16.4",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 500,
+    "min_qty": 1,
+    "observed_at": "2026-12-01T00:00:00Z",
+    "offer_id": "Q1",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "SKU1",
+    "supplier_ref": "SUP1",
+    "terms_code": "N60",
+    "unit_price_egp": "18.2",
+    "valid_from_period": 1,
+    "valid_to_period": 4
+   },
+   {
+    "hotel_id": "HTL1",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP1"
+   },
+   {
+    "hotel_id": "HTL1",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period": 2,
+    "qty": 80,
+    "record_type": "demand",
+    "sku": "SKU1",
+    "source": "REQUEST"
+   },
+   {
+    "horizon_id": "H1",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "period_days": 7,
+    "periods": 4,
+    "record_type": "horizon",
+    "start_date": "2026-12-01T00:00:00Z"
+   },
+   {
+    "hotel_id": "HTL1",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "opening_qty": 0,
+    "par_min": 0,
+    "record_type": "inventory",
+    "sku": "SKU1",
+    "storage_max": 10000
+   },
+   {
+    "cap_egp": "100000",
+    "category": "FNB",
+    "hotel_id": "HTL1",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "budget"
+   },
+   {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_en": "Tomatoes",
+    "observed_at": "2026-12-01T00:00:00Z",
+    "record_type": "sku",
+    "sku": "SKU1"
+   }
+  ],
+  "aiValidator": "ai-validator-rules-1.0.0",
+  "counts": {
+   "admitted": 10,
+   "input": 10,
+   "quarantined": 0
+  },
+  "modelVersions": [],
+  "profileVersion": "2.1.0",
+  "profile_hash": "6f2325709531f7063c5a1a8bef7c869accde243388e887f62a7a825f9bdf6547",
+  "profile_id": "hv.procurement.plan",
+  "quarantine_refs": [],
+  "schema": "ccp.signal_bundle/1",
+  "solverSemVer": "1.0.0"
+ },
+ "quarantine": [],
+ "signalBundleHash": "7f671bd1d308b77324edbaa5508357ea4676d8968efa26eeed795dcdaa0b3eaa"
+}

@@ -1,0 +1,32 @@
+{"record_type": "horizon", "horizon_id": "H-2026-12", "periods": 4, "period_days": 7, "start_date": "2026-12-01T00:00:00Z", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "funder", "funder_id": "FND-1", "rate_bps_annual": 2400, "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "sku", "sku": "FNB-TOM-KG", "category": "FNB", "base_unit": "kg", "name_en": "Tomatoes", "name_ar": "\u0637\u0645\u0627\u0637\u0645", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "hotel", "hotel_id": "HTL-0000", "zone": "Z000", "cluster": "SINAI_4S", "hotel_tier": "CORE", "cost_of_capital_bps": 2200, "facility_status": "ACTIVE", "facility_limit_egp": "72000", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "period": 1, "qty": 2, "qty_p90": 2, "source": "FORECAST", "model_version": "demand-ratio-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "period": 2, "qty": 2, "qty_p90": 2, "source": "FORECAST", "model_version": "demand-ratio-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "period": 3, "qty": 2, "qty_p90": 2, "source": "FORECAST", "model_version": "demand-ratio-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "demand", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "period": 4, "qty": 1, "qty_p90": 1, "source": "FORECAST", "model_version": "demand-ratio-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "inventory", "hotel_id": "HTL-0000", "sku": "FNB-TOM-KG", "opening_qty": 0, "par_min": 0, "storage_max": 100000, "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "budget", "hotel_id": "HTL-0000", "category": "FNB", "cap_egp": "100000.00", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-000", "status": "SUSPENDED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-001", "status": "APPROVED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-002", "status": "APPROVED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-003", "status": "APPROVED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "approval", "hotel_id": "HTL-0000", "supplier_ref": "SUP-004", "status": "SUSPENDED", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-000", "capacity_per_period": 10000, "min_order_value_egp": "0.00", "delivery_fee_egp": "0.00", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-000", "on_time_bps": 7937, "fill_rate_bps": 9710, "drift_bps": 2, "penalty_bps": 162, "n_deliveries": 8, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-001", "capacity_per_period": 10000, "min_order_value_egp": "0.00", "delivery_fee_egp": "0.00", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-001", "on_time_bps": 9660, "fill_rate_bps": 9608, "drift_bps": -46, "penalty_bps": 195, "n_deliveries": 32, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-002", "capacity_per_period": 10000, "min_order_value_egp": "0.00", "delivery_fee_egp": "0.00", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-002", "on_time_bps": 7118, "fill_rate_bps": 9580, "drift_bps": 63, "penalty_bps": 391, "n_deliveries": 61, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-003", "capacity_per_period": 10000, "min_order_value_egp": "0.00", "delivery_fee_egp": "0.00", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-003", "on_time_bps": 7954, "fill_rate_bps": 9207, "drift_bps": 68, "penalty_bps": 346, "n_deliveries": 33, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier", "supplier_ref": "SUP-004", "capacity_per_period": 10000, "min_order_value_egp": "0.00", "delivery_fee_egp": "0.00", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "supplier_score", "supplier_ref": "SUP-004", "on_time_bps": 7088, "fill_rate_bps": 9352, "drift_bps": 234, "penalty_bps": 328, "n_deliveries": 17, "model_version": "reliability-beta-1.0.0", "observed_at": "2026-11-20T09:00:00Z"}
+{"record_type": "offer", "offer_id": "OF-00001", "supplier_ref": "SUP-001", "sku": "FNB-TOM-KG", "brand": "BrandB", "terms_code": "N60", "lead_time_periods": 1, "min_qty": 1, "max_qty_per_period": 10000, "valid_from_period": 1, "valid_to_period": 4, "observed_at": "2026-11-20T09:00:00Z", "payment_terms_days": 60, "unit_price_egp": "20.34", "cash_price_egp": "19.11"}
+{"record_type": "offer_tier", "offer_id": "OF-00001", "min_qty_total": 8, "unit_price_egp": "19.72", "observed_at": "2026-11-20T09:00:00Z", "cash_price_egp": "17.35"}
+{"record_type": "offer_tier", "offer_id": "OF-00001", "min_qty_total": 19, "unit_price_egp": "18.91", "observed_at": "2026-11-20T09:00:00Z", "cash_price_egp": "16.64"}
+{"record_type": "offer", "offer_id": "OF-00002", "supplier_ref": "SUP-002", "sku": "FNB-TOM-KG", "brand": "BrandC", "terms_code": "N60", "lead_time_periods": 1, "min_qty": 1, "max_qty_per_period": 10000, "valid_from_period": 1, "valid_to_period": 4, "observed_at": "2026-11-20T09:00:00Z", "payment_terms_days": 60, "unit_price_egp": "21.06", "cash_price_egp": "19.79"}
+{"record_type": "offer_tier", "offer_id": "OF-00002", "min_qty_total": 8, "unit_price_egp": "20.42", "observed_at": "2026-11-20T09:00:00Z", "cash_price_egp": "17.96"}
+{"record_type": "offer_tier", "offer_id": "OF-00002", "min_qty_total": 19, "unit_price_egp": "19.58", "observed_at": "2026-11-20T09:00:00Z", "cash_price_egp": "17.23"}
+{"record_type": "offer", "offer_id": "OF-00003", "supplier_ref": "SUP-000", "sku": "FNB-TOM-KG", "brand": "BrandC", "terms_code": "N45", "lead_time_periods": 0, "min_qty": 1, "max_qty_per_period": 10000, "valid_from_period": 1, "valid_to_period": 4, "observed_at": "2026-11-20T09:00:00Z", "payment_terms_days": 45, "cash_price_egp": "16.31"}
