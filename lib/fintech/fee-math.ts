@@ -5,10 +5,8 @@
  * integer cents and all rates as integer basis points, so every result is exact
  * and reproducible. No binary floating-point rounding is used for payable figures.
  *
- * Revenue streams:
- *   1. TRANSACTION FEE: 2.5% (CORE) / 2.0% (PREMIER) / 1.5% (COASTAL)  [approved tier structure]
- *   2. FACTORING REFERRAL: 0.5% flat on invoice value                   [hypothetical until confirmed]
- *   3. DOCUMENT PROCESSING: EGP 5 per ETA-compliant document             [hypothetical until confirmed]
+ * No rate is held in this module. Rates are PlatformSettings only; any
+ * calculation here refuses until a rate is supplied by the caller.
  *
  * ⚠️  HotelsVendors does NOT hold cash. Calculating a fee is never an approval.
  */
@@ -60,14 +58,11 @@ export class FeeInputError extends Error {
 // RATE TABLE (basis points, integer)
 // ─────────────────────────────────────────
 
-const TRANSACTION_RATES_BPS: Record<HotelTier, number> = {
-  CORE: 250, // 2.5%
-  PREMIER: 200, // 2.0%
-  COASTAL: 150, // 1.5%
-};
+// Intentionally empty: no hardcoded rate. Calculations refuse until set.
+const TRANSACTION_RATES_BPS: Partial<Record<HotelTier, number>> = {};
 
-const FACTORING_REFERRAL_BPS = 50; // 0.5%
-const DOCUMENT_PROCESSING_FEE_CENTS = BigInt(500); // EGP 5.00
+const FACTORING_REFERRAL_BPS = 0;
+const DOCUMENT_PROCESSING_FEE_CENTS = BigInt(0);
 const BPS_DENOMINATOR = BigInt(10_000);
 const CENTS_DENOMINATOR = BigInt(100);
 const MAX_INVOICE_CENTS = BigInt("100000000000"); // EGP 1,000,000,000 ceiling
@@ -120,10 +115,11 @@ function bpsToPercent(bps: number): string {
 }
 
 export function transactionRateBps(tier: HotelTier): number {
-  if (!(tier in TRANSACTION_RATES_BPS)) {
-    throw new FeeInputError(`Unknown hotel tier: ${String(tier)}`);
+  const bps = TRANSACTION_RATES_BPS[tier];
+  if (bps === undefined) {
+    throw new FeeInputError("No rate is configured here. Rates come from PlatformSettings.");
   }
-  return TRANSACTION_RATES_BPS[tier];
+  return bps;
 }
 
 // ─────────────────────────────────────────

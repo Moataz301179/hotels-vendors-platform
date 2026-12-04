@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
-import { marketplaceRate } from "@/lib/fintech/order-commission";
 
 /**
  * Supplier-side marketplace commission history.
@@ -26,7 +25,7 @@ export async function GET() {
       commission: sum.commission + Number(entry.commission),
       net: sum.net + Number(entry.netAmount),
     }), { gross: 0, commission: 0, net: 0 });
-    return NextResponse.json({ entries, totals, currentRate: marketplaceRate(), basis: "Recorded at order confirmation; rate and gross are stored on every row." });
+    return NextResponse.json({ entries, totals, basis: "Recorded at order confirmation; rate and gross are stored on every row." });
   }
 
   if (actor.platformRole === "ADMIN") {
@@ -35,7 +34,7 @@ export async function GET() {
       orderBy: { createdAt: "desc" },
       take: 500,
     });
-    return NextResponse.json({ entries, currentRate: marketplaceRate() });
+    return NextResponse.json({ entries });
   }
 
   return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });

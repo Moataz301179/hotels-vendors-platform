@@ -10,17 +10,10 @@
  * No code path in this module creates or mutates a commission record.
  */
 
-export const DEFAULT_MARKETPLACE_RATE = 0.025;
-
-export function marketplaceRate(): number {
-  const raw = Number(process.env.HV_MARKETPLACE_COMMISSION_RATE);
-  if (Number.isFinite(raw) && raw >= 0 && raw <= 0.2) return raw;
-  return DEFAULT_MARKETPLACE_RATE;
-}
-
 export type CommissionBreakdown = { rate: number; grossAmount: number; commission: number; netAmount: number };
 
-export function computeOrderCommission(grossAmount: number, rate = marketplaceRate()): CommissionBreakdown {
+export function computeOrderCommission(grossAmount: number, rate: number): CommissionBreakdown {
+  if (!Number.isFinite(rate) || rate < 0) throw new Error("RATE_NOT_PROVIDED");
   if (!Number.isFinite(grossAmount) || grossAmount < 0) throw new Error("INVALID_GROSS_AMOUNT");
   const gross = Number(grossAmount.toFixed(2));
   const commission = Number((gross * rate).toFixed(2));

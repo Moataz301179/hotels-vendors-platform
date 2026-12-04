@@ -4,7 +4,7 @@ import { executeLLM, type LLMMessage } from "@/lib/ai/llm";
 import { PUBLIC_ASSISTANT_SYSTEM, resolvePublicActions } from "@/lib/ai/public-assistant";
 import { getActor } from "@/lib/v2-auth";
 import { prisma } from "@/lib/prisma";
-import { calculateFullFeeBreakdown } from "@/lib/fintech/fee-math";
+import { orderFeeFromSetting } from "@/lib/procurement/order-fee";
 import { hasPermission } from "@/lib/auth/rbac";
 import { scrubMessages, scrubPii } from "@/lib/ai/pii-scrubber";
 import { sanitizeMessages } from "@/lib/ai/sanitization";
@@ -72,7 +72,7 @@ const FIELD_PERMISSION: Record<string, string[] | null> = {
   inventory_alerts: ["count", "alerts", "productId", "sku", "name", "stockLevel", "reorderPoint", "projectedDays", "leadTimeDays", "observedAt"],
   opportunity_snapshot: ["openProductIntelligenceOpportunities"],
   cashflow_alerts: ["overdueInvoiceCount", "overdueAmount", "currency", "invoices", "id", "invoiceNumber", "dueDate", "total"],
-  fee_calculation: ["claimedRateTotal", "hypotheticalTotal", "illustrativeTotal", "chargeable"],
+  fee_calculation: ["ratePercent", "feeAmount", "carriedBy", "chargeable"],
 };
 
 /** Recursively strip every key not in `allowed`. `null` = no restriction. */
@@ -88,47 +88,30 @@ function applyFieldScope(result: unknown, allowed: string[] | null): unknown {
   return out;
 }
 
-// Deterministic fee calculation. The amount is parsed from the question, never
-// invented by the model, and the arithmetic is integer-cent/basis-point — so
-// the model cannot approximate it.
-function feeCalculationTool(question: string): ToolSnapshot | null {
+// Deterministic fee figure. The amount is parsed from the question, never
+// invented by the model. The rate comes only from PlatformSettings; with no
+// setting there is no figure. The supplier carries the fee, never the hotel.
+async function feeCalculationTool(question: string): Promise<ToolSnapshot | null> {
   const normalized = question.replace(/,/g, "");
   const match = normalized.match(/(\d+(?:\.\d+)?)\s*(?:egp|pounds?|جنيه)?/i);
   if (!match) return null;
-  const invoiceTotal = Number(match[1]);
-  if (!Number.isFinite(invoiceTotal) || invoiceTotal <= 0) return null;
-  const hotelTier = /premier/i.test(question) ? "PREMIER" : /coastal|shore|resort/i.test(question) ? "COASTAL" : "CORE";
-  try {
-    const breakdown = calculateFullFeeBreakdown(invoiceTotal, hotelTier);
-    return observedTool(
-      "fee_calculation",
-      {
-        input: { invoiceTotal, hotelTier, currency: "EGP", amountSource: "parsed_from_question" },
-        // Renamed: an INTERNAL Decision Log label is NOT owner-authorized.
-        // This is an ESTIMATE for the assistant to reason with, never a charge.
-        claimedRateTotal: breakdown.claimedRateTotal,
-        // Hypothetical extras have no approval evidence; never a payable.
-        hypotheticalTotal: breakdown.hypotheticalTotal,
-        illustrativeTotal: breakdown.illustrativeTotal,
-        chargeable: false, // no fee is chargeable until authorization is evidenced
-        transactionFee: breakdown.transactionFee.amount,
-        factoringReferralFee: breakdown.factoringReferralFee.amount,
-        documentProcessingFee: breakdown.documentProcessingFee.amount,
-        basis: {
-          transaction: breakdown.transactionFee.basis,
-          factoringReferral: breakdown.factoringReferralFee.basis,
-          documentProcessing: breakdown.documentProcessingFee.basis,
-        },
-        note:
-          "claimedRateTotal is an ESTIMATE at internally recorded tier rates — it is NOT traceable owner authorization and must never be charged or persisted as a payable amount. " +
-          "hypotheticalExtras have no approval evidence and must never be invoiced or persisted as a payable amount. " +
-          "Exact integer-cent arithmetic.",
-      },
-      "deterministic platform fee calculator"
-    );
-  } catch {
-    return null;
-  }
+  const base = Number(match[1]);
+  if (!Number.isFinite(base) || base <= 0) return null;
+  const settings = await prisma.platformSettings.findFirst({ select: { platformFeeRate: true, minOrderFee: true, maxOrderFee: true }, orderBy: { updatedAt: "desc" } });
+  if (!settings || settings.platformFeeRate === null || settings.platformFeeRate === undefined) return null;
+  const fee = orderFeeFromSetting(base, { platformFeeRate: Number(settings.platformFeeRate), minOrderFee: Number(settings.minOrderFee ?? 0), maxOrderFee: Number(settings.maxOrderFee ?? 0) });
+  return observedTool(
+    "fee_calculation",
+    {
+      input: { merchandiseSubtotal: base, currency: "EGP", amountSource: "parsed_from_question" },
+      ratePercent: fee.rate,
+      feeAmount: fee.amount,
+      carriedBy: "supplier",
+      chargeable: false,
+      note: "Estimate on the merchandise subtotal at the current platform setting. The supplier carries it; the hotel pays HV nothing. Never persist it as a payable amount.",
+    },
+    "platform settings"
+  );
 }
 
 async function answerPublicAssistant(question: string, prior: LLMMessage[]) {
@@ -363,7 +346,7 @@ export async function POST(req: Request) {
   const safeQuestion = scrubbedQuestion.messages[0]?.content ?? parsed.data.question;
 
   const tools = await collectProcurementTools(actor.tenantId, actor);
-  const feeTool = feeCalculationTool(safeQuestion);
+  const feeTool = await feeCalculationTool(safeQuestion);
   if (feeTool && (await canUseTool(actor, "fee_calculation"))) tools.push(feeTool);
   const toolContext = tools.map((tool) => `${tool.name} [source=${tool.evidence.source}; scope=${tool.evidence.scope}; observedAt=${tool.evidence.observedAt}]: ${JSON.stringify(tool.result)}`).join("\n");
   const system: LLMMessage = {
