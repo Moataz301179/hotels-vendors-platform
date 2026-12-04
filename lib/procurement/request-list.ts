@@ -46,7 +46,7 @@ export function readRequestList(): RequestListItem[] {
 
 export function persistRequestList(items: RequestListItem[]): void {
   try {
-    window.localStorage.setItem(REQUEST_LIST_STORAGE_KEY, JSON.stringify(items));
+    window.localStorage.setItem(REQUEST_LIST_STORAGE_KEY, JSON.stringify(items.map(({ id, name, sku, unitOfMeasure, quantity, idempotencyKey }) => ({ id, name, sku, unitOfMeasure, quantity, idempotencyKey }))));
   } catch {
     /* storage unavailable: the list still works for this page view */
   }
