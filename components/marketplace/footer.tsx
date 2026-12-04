@@ -96,8 +96,6 @@ export function InstitutionalFooter() {
               <span style={{ fontWeight: 400 }}>Compliant with Egyptian Tax Authority</span>
               <span style={{ fontWeight: 400 }}>•</span>
               <span style={{ fontWeight: 400 }}>48h Supplier Payouts</span>
-              <span style={{ fontWeight: 400 }}>•</span>
-              <span style={{ fontWeight: 400 }}>1.5–2.5% Platform Fees</span>
             </div>
           </div>
         </div>
