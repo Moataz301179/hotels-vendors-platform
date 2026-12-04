@@ -4,6 +4,7 @@ import { getActor } from '@/lib/v2-auth';
 import { appendAuditEntry } from '@/lib/audit/tamper-proof';
 import { appendNetworkTransactionEvent } from '@/lib/procurement/network-transaction-ledger';
 import { costBreakdown } from '@/lib/procurement/pre-spend';
+import { checkoutPreviewTotals } from '@/lib/procurement/checkout-preview';
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { FinancialAccessDeniedError, requireFinancialAccess } from '@/lib/auth/financial-access';
 import { hasResolvedProductEvidence } from '@/lib/catalog/resolved-product-evidence';
@@ -32,17 +33,25 @@ export async function POST(req:Request){
  const policyCandidates=user.departmentId?await prisma.procurementApprovalPolicy.findMany({where:{tenantId:user.tenantId,isActive:true,deletedAt:null,OR:[{departmentId:user.departmentId},{departmentId:null}],AND:[{OR:[{minAmount:null},{minAmount:{lte:costs.totalCost}}]},{OR:[{maxAmount:null},{maxAmount:{gte:costs.totalCost}}]}]},orderBy:{createdAt:'asc'},select:{id:true,departmentId:true,minAmount:true,maxAmount:true,primaryApproverId:true,secondaryApproverId:true}}):[];
  const policy=policyCandidates.sort((a,b)=>Number(Boolean(b.departmentId))-Number(Boolean(a.departmentId)))[0];
  if(user.departmentId&&!policy)return NextResponse.json({error:'APPROVAL_POLICY_REQUIRED'},{status:409});
- try{
- const order=await prisma.$transaction(async tx=>{
-  const claimed=await tx.rfqRequest.updateMany({where:{id:quote.rfqId,tenantId:user.tenantId,status:{in:['PENDING','QUOTED']}},data:{status:'CONVERTED_TO_ORDER',exceptionReason:parsed.data.exceptionReason??undefined}});
-  if(claimed.count!==1)throw new Error('ALREADY_CONVERTED');
-  await tx.procurementQuote.update({where:{id:quote.id},data:{status:'ACCEPTED'}});
-  const subtotal=costs.productCost,total=costs.totalCost;
-  const created=await tx.order.create({data:{orderNumber:'HV-'+crypto.randomUUID().slice(0,12).toUpperCase(),tenantId:user.tenantId,hotelId:hotel.id,supplierId:quote.supplierId,requesterId:user.id,departmentId:user.departmentId||undefined,procurementApprovalPolicyId:policy?.id,approvalPolicySnapshot:policy?{policyId:policy.id,departmentId:policy.departmentId,primaryApproverId:policy.primaryApproverId,secondaryApproverId:policy.secondaryApproverId,requiredApproverIds:[policy.primaryApproverId,...(policy.secondaryApproverId?[policy.secondaryApproverId]:[])]}:undefined,status:'PENDING_APPROVAL',currency:quote.currency,subtotal,shippingCost:costs.deliveryCost,vatAmount:costs.taxCost,total,deliveryInstructions:'Supplier quote '+quote.id,items:{create:{productId:product.id,quantity:quote.quantity,unitPrice:quote.unitPrice,total:subtotal,creditPrice:quote.creditPrice,cashPrice:quote.cashPrice,bufferRateBps:quote.bufferRateBps,supplierConfirmedConversion:quote.supplierConfirmedConversion}}}});
-  const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:created.id,actionType:'CREATED',tenantId:user.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{quoteId:quote.id,rfqId:quote.rfqId,orderNumber:created.orderNumber,costs,selectionTiming:parsed.data.exceptionReason?'EARLY_EXCEPTION':'AFTER_RESPONSE_DEADLINE',exceptionReason:parsed.data.exceptionReason??null}},tx);
-  await appendNetworkTransactionEvent(tx,{tenantId:user.tenantId,rootRfqId:quote.rfqId,orderId:created.id,sourceEntityName:'ORDER',sourceEntityId:created.id,eventType:'CREATED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_QUOTE_SELECTION',payload:{quoteId:quote.id,orderNumber:created.orderNumber,costs,exceptionReason:parsed.data.exceptionReason??null},auditLogId});
-  return created;
- });
+  try{
+  const order=await prisma.$transaction(async tx=>{
+   const claimed=await tx.rfqRequest.updateMany({where:{id:quote.rfqId,tenantId:user.tenantId,status:{in:['PENDING','QUOTED']}},data:{status:'CONVERTED_TO_ORDER',exceptionReason:parsed.data.exceptionReason??undefined}});
+   if(claimed.count!==1)throw new Error('ALREADY_CONVERTED');
+   await tx.procurementQuote.update({where:{id:quote.id},data:{status:'ACCEPTED'}});
+   const settings=await tx.platformSettings.findFirst({select:{platformFeeRate:true,minOrderFee:true,maxOrderFee:true},orderBy:{updatedAt:'desc'}});
+   const totals=checkoutPreviewTotals(costs,{platformFeeRate:Number(settings?.platformFeeRate??0),minOrderFee:Number(settings?.minOrderFee??0),maxOrderFee:Number(settings?.maxOrderFee??0)});
+   if(!totals)throw new Error('QUOTE_TOTALS_INCOMPLETE');
+   const subtotal=totals.productSubtotal;
+   const deliveryFeeAmount=totals.deliveryFee??0;
+   const vatAmount=totals.taxAmount??0;
+   const platformFeeAmount=totals.biddingFee;
+   const platformFeeRate=totals.biddingFeeRate;
+   const total=Math.round((subtotal+vatAmount+deliveryFeeAmount+platformFeeAmount)*100)/100;
+   const created=await tx.order.create({data:{orderNumber:'HV-'+crypto.randomUUID().slice(0,12).toUpperCase(),tenantId:user.tenantId,hotelId:hotel.id,supplierId:quote.supplierId,requesterId:user.id,departmentId:user.departmentId||undefined,procurementApprovalPolicyId:policy?.id,approvalPolicySnapshot:policy?{policyId:policy.id,departmentId:policy.departmentId,primaryApproverId:policy.primaryApproverId,secondaryApproverId:policy.secondaryApproverId,requiredApproverIds:[policy.primaryApproverId,...(policy.secondaryApproverId?[policy.secondaryApproverId]:[])]}:undefined,status:'PENDING_APPROVAL',currency:quote.currency,subtotal,shippingCost:deliveryFeeAmount,vatAmount,total,platformFeeRate,platformFeeAmount,deliveryFeeRate:0,deliveryFeeAmount,deliveryCurrency:quote.currency,deliveryFeeSource:'QUOTE',deliveryInstructions:'Supplier quote '+quote.id,items:{create:{productId:product.id,quantity:quote.quantity,unitPrice:quote.unitPrice,total:subtotal,creditPrice:quote.creditPrice,cashPrice:quote.cashPrice,bufferRateBps:quote.bufferRateBps,supplierConfirmedConversion:quote.supplierConfirmedConversion}}}});
+   const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:created.id,actionType:'CREATED',tenantId:user.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{quoteId:quote.id,rfqId:quote.rfqId,orderNumber:created.orderNumber,costs,selectionTiming:parsed.data.exceptionReason?'EARLY_EXCEPTION':'AFTER_RESPONSE_DEADLINE',exceptionReason:parsed.data.exceptionReason??null}},tx);
+   await appendNetworkTransactionEvent(tx,{tenantId:user.tenantId,rootRfqId:quote.rfqId,orderId:created.id,sourceEntityName:'ORDER',sourceEntityId:created.id,eventType:'CREATED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_QUOTE_SELECTION',payload:{quoteId:quote.id,orderNumber:created.orderNumber,costs,exceptionReason:parsed.data.exceptionReason??null},auditLogId});
+   return created;
+  });
  const {supplierId,...buyerOrder}=order;
  return NextResponse.json({order:buyerOrder},{status:201});
  }catch(e){if(e instanceof Error&&e.message==='ALREADY_CONVERTED')return NextResponse.json({error:'This request already has an order'},{status:409});throw e;}
