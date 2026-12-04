@@ -22,6 +22,8 @@
       }
     ],
     "paths": {
+      "@clerk/nextjs": ["./fp-clerk-stub.tsx"],
+      "@clerk/nextjs/server": ["./fp-clerk-stub-server.ts"],
       "@/*": [
         "./*"
       ]

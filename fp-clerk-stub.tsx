@@ -1,0 +1,12 @@
+'use client';
+import React from 'react';
+export const ClerkProvider = ({children}: any) => <>{children}</>;
+export const useAuth = (): any => ({ isLoaded: true, isSignedIn: false, userId: null, sessionId: null, getToken: async () => null, signOut: async () => {} });
+export const useUser = (): any => ({ isLoaded: true, isSignedIn: false, user: null });
+export const SignIn = () => null;
+export const SignUp = () => null;
+export const SignInButton = ({children}: any) => <>{children}</>;
+export const SignUpButton = ({children}: any) => <>{children}</>;
+export const UserButton = () => null;
+export const SignedIn = () => null;
+export const SignedOut = ({children}: any) => <>{children}</>;
