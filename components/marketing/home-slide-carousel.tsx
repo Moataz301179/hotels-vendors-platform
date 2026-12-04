@@ -10,7 +10,7 @@ type Slide = {
   titleEn: string;
   titleAr: string;
   dev?: boolean;
-  sample?: boolean;
+  preview?: boolean;
   visual: (ar: boolean) => ReactNode;
 };
 
@@ -104,14 +104,14 @@ function tradeOff(item: SolverItem, preset: PresetId, winner: SolverOption) {
   const later = winner.lead - earliest.lead;
 
   if (preset === "cost") {
-    return `${winner.id} is ${money(byCost[1].total - cheapest.total)} below the next option, but lands ${later} day${later === 1 ? "" : "s"} after the earliest sample delivery. The receiving check holds any short line before the invoice is released.`;
+    return `${winner.id} is ${money(byCost[1].total - cheapest.total)} below the next option, but lands ${later} day${later === 1 ? "" : "s"} after the earliest delivery. The receiving check holds any short line before the invoice is released.`;
   }
   if (preset === "delivery") {
     const timing = later === 0 ? "on the same day as" : `${Math.abs(later)} day${later === 1 ? "" : "s"} earlier than`;
     return `${winner.id} arrives on ${winner.delivery}, ${timing} the lowest-total option, at ${money(extra)} more. Dock evidence still has to match the PO before settlement.`;
   }
   const costNote = extra === 0 ? "at the lowest total" : `at ${money(extra)} above the lowest total`;
-  return `${winner.id} carries the fewest sample short lines (${winner.short}) ${costNote}. PO, GRN and invoice stay linked so the variance is visible before approval to pay.`;
+  return `${winner.id} carries the fewest short lines (${winner.short}) ${costNote}. PO, GRN and invoice stay linked so the variance is visible before approval to pay.`;
 }
 
 /* 1. Quote comparison: an in-slide solver, scoped to the panel and animated on toggle. */
@@ -182,10 +182,10 @@ function OffersVisual(ar: boolean) {
             ) : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={option.img} alt={option.alt} loading="lazy" />
-            <b>{ar ? option.arName : `Sample option ${option.id}`}</b>
+            <b>{ar ? option.arName : `Option ${option.id}`}</b>
             <div className={styles.metaRow}><span>{ar ? "سعر القطعة" : "Unit price"}</span><span>{money(option.unit)}</span></div>
             <div className={styles.metaRow}><span>{ar ? "التسليم" : "Delivery"}</span><span>{option.delivery} · {option.lead}d</span></div>
-            <div className={styles.metaRow}><span>{ar ? "فروق الاستلام" : "Sample short lines"}</span><span>{option.short}</span></div>
+            <div className={styles.metaRow}><span>{ar ? "فروق الاستلام" : "Short lines"}</span><span>{option.short}</span></div>
             <div className={`${styles.metaRow} ${styles.metaTotal}`}><span>{ar ? "الإجمالي" : "Total"}</span><span>{money(option.total)}</span></div>
           </div>
         ))}
@@ -240,7 +240,7 @@ function PhoneVisual(ar: boolean) {
   );
 }
 
-/* 3. Sample original invoice: one matched line, one quantity/variance line. */
+/* 3. Original invoice preview: one matched line, one quantity/variance line. */
 function InvoiceVisual(ar: boolean) {
   const chain = ar ? ["الطلب PO-2481", "الاستلام GRN-0412", "الفاتورة INV-2481"] : ["Order PO-2481", "Receipt GRN-0412", "Invoice INV-2481"];
   return (
@@ -252,7 +252,7 @@ function InvoiceVisual(ar: boolean) {
       </div>
       <div className={`${styles.card} ${styles.invoice}`}>
         <div className={styles.invoiceHead}>
-          <b>Sample original invoice</b>
+          <b>Original invoice</b>
           <span className={styles.etaPill}>ETA FIELDS</span>
         </div>
         <p className={styles.invoiceMeta} dir="ltr">INV-2481 · PO-2481 · GRN-0412</p>
@@ -280,9 +280,9 @@ function CreditVisual(ar: boolean) {
     <div className={styles.panel}>
       <div className={`${styles.card} ${styles.credit}`}>
         
-        <b dir="ltr">Sample cash-flow view</b>
+        <b dir="ltr">Cash-flow view</b>
         <div className={styles.meter}><i style={{ width: "62%" }} /></div>
-        <div className={styles.metaRow}><span>{ar ? "رمز UUID" : "Sample purchase"}</span><span dir="ltr">EGP 84,320</span></div>
+        <div className={styles.metaRow}><span>{ar ? "رمز UUID" : "Purchase"}</span><span dir="ltr">EGP 84,320</span></div>
         <div className={styles.metaRow}><span>{ar ? "الاعتماد" : "Planning input"}</span><span>{ar ? "لمشترياتك أو مبيعاتك" : "14% illustrative rate"}</span></div>
         <div className={styles.metaRow}><span>{ar ? "حتى 10 مليون جنيه" : "Outcome"}</span><span>{ar ? "لمشترياتك أو مبيعاتك" : "Not a financing offer"}</span></div>
       </div>
@@ -329,7 +329,7 @@ function SavingsVisual(ar: boolean) {
   return (
     <div className={`${styles.panel} ${styles.savings}`}>
       <div className={`${styles.card} ${styles.chart}`}>
-        <small>{ar ? "تكلفة التوريد هذا الربع" : "Sample receiving check"}</small>
+        <small>{ar ? "تكلفة التوريد هذا الربع" : "Receiving check"}</small>
         <b>{ar ? "أقل بنسبة 8%" : "8 lines checked"}</b>
         <div className={styles.bars}>
           {bars.map((b) => (
@@ -343,7 +343,7 @@ function SavingsVisual(ar: boolean) {
         <ul>
           <li>{ar ? "فروق استلام" : "Receiving short 2"}</li>
           <li>{ar ? "فاقد مخازن" : "Store count variance"}</li>
-          <li>{ar ? "لكل عقار" : "Per property, sample"}</li>
+          <li>{ar ? "لكل عقار" : "Per property"}</li>
         </ul>
       </div>
     </div>
@@ -360,7 +360,7 @@ function ConnectVisual(ar: boolean) {
   ];
   return (
     <div className={`${styles.panel} ${styles.connect}`}>
-      <p className={styles.panelLine}>{ar ? "نظامان مستهدفان · تسليم محاسبي واحد · عرض توضيحي" : "2 connector targets · 1 accounting handoff · sample only"}</p>
+      <p className={styles.panelLine}>{ar ? "نظامان مستهدفان · تسليم محاسبي واحد · عرض توضيحي" : "2 connector targets · 1 accounting handoff · not live"}</p>
       <div className={styles.hub}>HV</div>
       <div className={styles.nodes}>
         {nodes.map(([n, s]) => (
@@ -372,12 +372,12 @@ function ConnectVisual(ar: boolean) {
 }
 
 const SLIDES: readonly Slide[] = [
-  { id: "compare", sample: true, titleEn: "Compare the full total before spend is approved.", titleAr: "قارن أسعار جميع الموردين في مكان واحد.", visual: OffersVisual },
+  { id: "compare", preview: true, titleEn: "Compare the full total before spend is approved.", titleAr: "قارن أسعار جميع الموردين في مكان واحد.", visual: OffersVisual },
   { id: "approve", titleEn: "Stop unapproved spend before the order is issued.", titleAr: "اعتمد أي طلب بضغطة واحدة.", visual: PhoneVisual },
-  { id: "invoice", sample: true, titleEn: "Keep PO, GRN and invoice records aligned.", titleAr: "من الطلب إلى الفاتورة، كل شيء في مكان واحد.", visual: InvoiceVisual },
+  { id: "invoice", preview: true, titleEn: "Keep PO, GRN and invoice records aligned.", titleAr: "من الطلب إلى الفاتورة، كل شيء في مكان واحد.", visual: InvoiceVisual },
   { id: "credit", dev: true, titleEn: "Illustrative cash-flow planning, not a financing offer.", titleAr: "قدّم على خط الائتمان الخاص بك برمز UUID عبر شبكتنا، حتى 10 مليون جنيه، معتمد مسبقًا لمشترياتك أو مبيعاتك.", visual: CreditVisual },
-  { id: "stock", sample: true, dev: true, titleEn: "Reorder drafts stay with the buyer for approval.", titleAr: "لن ينفد مخزونك أبدًا.", visual: StockVisual },
-  { id: "savings", sample: true, dev: true, titleEn: "Compare sample receiving differences, not savings promises.", titleAr: "توفير التكاليف قبل الإنفاق.", visual: SavingsVisual },
+  { id: "stock", preview: true, dev: true, titleEn: "Reorder drafts stay with the buyer for approval.", titleAr: "لن ينفد مخزونك أبدًا.", visual: StockVisual },
+  { id: "savings", preview: true, dev: true, titleEn: "Compare receiving differences, not savings promises.", titleAr: "توفير التكاليف قبل الإنفاق.", visual: SavingsVisual },
   { id: "connect", dev: true, titleEn: "ERP and accounting connections remain in scope review, not live.", titleAr: "اربط نظام ERP والمحاسبة لديك.", visual: ConnectVisual },
 ];
 
@@ -395,7 +395,7 @@ function SlideLayer({ slide, index, total, progress, ar, still }: { slide: Slide
         <div className={styles.slideHead}>
           <h3>{ar ? slide.titleAr : slide.titleEn}</h3>
         </div>
-        {slide.sample || slide.dev ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
+        {slide.preview || slide.dev ? <span className={styles.previewTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Illustrative preview · not a live screen"}</span> : null}
         <div className={styles.visual}>{slide.visual(ar)}</div>
       </div>
     </motion.article>

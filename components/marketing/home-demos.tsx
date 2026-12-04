@@ -91,7 +91,7 @@ function Offers({ t, i }: { t: T; i: number }) {
             <button key={o.n} type="button" className={styles.offer} data-best={after && r === 0 ? "1" : "0"} data-sel={after && sel === k ? "1" : "0"} style={style} onClick={() => setSel(k)}>
               {after && <i className={styles.rank}>{r + 1}</i>}
               <b>{o.n}</b>
-              <span className={styles.price}>{o.p}<small>{t("per unit, sample", "للوحدة، عينة")}</small></span>
+              <span className={styles.price}>{o.p}<small>{t("per unit", "للوحدة، عينة")}</small></span>
               <span className={styles.meta}>{o.d[i]} · {o.pay[i]}</span>
             </button>
           );
@@ -99,7 +99,7 @@ function Offers({ t, i }: { t: T; i: number }) {
       </div>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
+        <em>{t("Illustrative preview data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -130,7 +130,7 @@ function Chats({ t, i }: { t: T; i: number }) {
           <span key={k} className={styles.bubble} style={after ? { transform: "translate(60px,150px) scale(.4)", opacity: 0 } : { left: `${MPOS[k][0]}%`, top: MPOS[k][1], transform: `rotate(${MPOS[k][2]}deg)` }}>{m[i]}</span>
         ))}
         <div className={styles.reqCard} data-on={after ? "1" : "0"}>
-          <small>{t("Request, sample", "طلب، عينة")}</small>
+          <small>{t("Request", "طلب، عينة")}</small>
           <p><span>{t("Bath towels", "مناشف حمام")}</span><b>200</b></p>
           <p><span>{t("Delivery", "التوصيل")}</span><b>{t("Sunday", "الأحد")}</b></p>
           <p><span>{t("Payment terms", "شروط الدفع")}</span><b>{t("30 days", "30 يومًا")}</b></p>
@@ -139,7 +139,7 @@ function Chats({ t, i }: { t: T; i: number }) {
       </div>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
+        <em>{t("Illustrative preview data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -177,10 +177,10 @@ function Terms({ t, i }: { t: T; i: number }) {
           );
         })}
       </div>
-      <div className={styles.total}><span>{t("Sample total", "إجمالي تقريبي")}</span><b>{total.toLocaleString("en-US")}</b></div>
+      <div className={styles.total}><span>{t("Total", "إجمالي تقريبي")}</span><b>{total.toLocaleString("en-US")}</b></div>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
+        <em>{t("Illustrative preview data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -217,7 +217,7 @@ function Record({ t, i }: { t: T; i: number }) {
       <p className={styles.note}>{t("Funders review each step of the record. Click a step to move the status.", "يراجع الممولون كل خطوة في السجل. اضغط على خطوة لتغيير الحالة.")} {t("HotelsVendors does not lend, and funding is never guaranteed.", "لا تقرض Hotels Vendors، والتمويل غير مضمون أبدًا.")}</p>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
+        <em>{t("Illustrative preview data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -286,10 +286,10 @@ function Planner({ t }: { t: T }) {
         <span>{t("Open requests to group", "طلبات مفتوحة للتجميع")}: <b>{n}</b></span>
         <input className={styles.range} type="range" min={5} max={40} value={n} onChange={(e) => setN(Number(e.target.value))} />
       </label>
-      <div className={styles.total}><span>{t("Requests arranged into groups (sample)", "طلبات مرتبة في مجموعات (عينة)")}</span><b>{saved}</b></div>
+      <div className={styles.total}><span>{t("Requests arranged into groups", "طلبات مرتبة في مجموعات (عينة)")}</span><b>{saved}</b></div>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Testing, sample data, not live", "قيد الاختبار، بيانات توضيحية، غير مباشر")}</em>
+        <em>{t("Illustrative preview · in testing", "قيد الاختبار، بيانات توضيحية، غير مباشر")}</em>
       </div>
     </div>
   );

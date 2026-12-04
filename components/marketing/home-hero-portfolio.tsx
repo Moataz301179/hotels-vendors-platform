@@ -97,7 +97,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
                 <span>{T("Orders", "الطلبات")}</span><span data-on="1">{T("Approvals", "الموافقات")}</span><span>{T("Receiving", "الاستلام")}</span><span>{T("Invoices", "الفواتير")}</span><span>{T("Marketplace", "السوق")}</span>
               </aside>
               <div className={styles.dashMain}>
-                <div className={styles.webCard} role="img" aria-label={T("HotelsVendors web app portfolio, demo data", "لوحة تطبيق الويب HotelsVendors، بيانات تجريبية")}>
+                <div className={styles.webCard} role="img" aria-label={T("HotelsVendors web app portfolio preview", "لوحة تطبيق الويب HotelsVendors، بيانات تجريبية")}>
                   <div className={styles.webBar}>
                     <strong>{T("Portfolio", "المحفظة")}</strong>
                     <span className={styles.pill}>{T("All hotels", "كل الفنادق")}</span>
@@ -162,10 +162,10 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
             </div>
             <div className={styles.phoneSlot} ref={phone}>
               <HovinReceivingDemo play={phoneOn} set="final" />
-              <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /> <span>{T("Demo data", "بيانات تجريبية")}</span></p>
+              <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")} <Chip status={S.phoneReceiving} ar={ar} /></p>
             </div>
             <p className={styles.legend}>
-              {T("Demo data. Live: in use today. Partial: works with limits. Planned: not built yet.", "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.")}
+              {T("Illustrative product screens. Live: in use today. Partial: works with limits. Planned: not built yet.", "بيانات تجريبية. فعال: قيد الاستخدام اليوم. جزئي: يعمل بحدود. مخطط: لم يُبنَ بعد.")}
             </p>
           </div>
           <div className={styles.cover} ref={cover}>

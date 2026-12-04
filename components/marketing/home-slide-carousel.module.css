@@ -9,7 +9,7 @@
 .slideHead { display: grid; gap: 10px; justify-items: start; max-width: 980px; }
 .slideHead h3 { margin: 0; color: #EFEAE1; font-family: var(--hv-serif); font-weight: 500; font-size: clamp(24px, 3.4vw, 46px); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
 .devBadge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: rgba(166, 124, 30, 0.18); color: #E3BE6A; border: 1px solid #A67C1E; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
-.sampleTag { color: #C9C0B2; font-size: 11px; letter-spacing: 0.05em; opacity: 0.8; }
+.previewTag { color: #C9C0B2; font-size: 11px; letter-spacing: 0.05em; opacity: 0.8; }
 .visual { width: 100%; }
 .panel { background: #EFEAE1; color: #251F28; border-radius: 22px; padding: clamp(14px, 2.2vw, 26px); display: grid; gap: 12px; box-shadow: 0 30px 70px -30px rgba(0,0,0,0.6); border: 1px solid #C9C0B2; }
 .panelLine { margin: 0; font-size: 13px; font-weight: 600; color: #4C404E; }
@@ -88,7 +88,7 @@
 .solverBreak b { color: #251F28; font-size: 13px; font-variant-numeric: tabular-nums; }
 .solverTrade { margin: 0; color: #4C404E; font-size: 12px; line-height: 1.55; }
 
-/* Sample invoice matching detail, using the existing card tokens. */
+/* Invoice matching detail, using the existing card tokens. */
 .lineMatch { margin: -4px 0 0; color: #A67C1E; font-size: 11px; font-weight: 700; }
 .lineVariance { margin: -4px 0 0; color: #A67C1E; font-size: 11px; font-weight: 700; }
 .invoiceNote { margin: 0; padding-top: 7px; border-top: 1px dashed #4C404E; color: #C9C0B2; font-size: 11px; line-height: 1.5; }

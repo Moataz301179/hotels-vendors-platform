@@ -136,7 +136,7 @@ export function HovinCatalogueDemo({ play, dark = false }: { play: boolean; dark
         </div>
         <div className={s.cta}>
           {step >= 8 ? (
-            <div className={s.doneRow}><i>✓</i><div><strong>{t("Request started", "بدأ الطلب")}</strong><span>{t("Bed linen, sample", "مفروشات، عينة")}</span></div></div>
+            <div className={s.doneRow}><i>✓</i><div><strong>{t("Request started", "بدأ الطلب")}</strong><span>{t("Bed linen", "مفروشات، عينة")}</span></div></div>
           ) : (
             <button type="button" tabIndex={-1} data-press={step === 7 ? "1" : "0"}>{t("Start a request", "ابدأ طلبًا")}</button>
           )}
