@@ -131,13 +131,13 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
               className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-lg"
               style={{
                 backgroundColor: "var(--chrome, #141516)",
-                border: "2px solid #5B92FE",
-                boxShadow: "0 0 24px rgba(91,146,254,0.28)",
+                border: "2px solid #0A7517",
+                boxShadow: "0 0 24px rgba(10,117,23,0.28)",
               }}
             >
-              <Icon size={24} color="#e3eef7" strokeWidth={2} />
+              <Icon size={24} color="#DAD8D8" strokeWidth={2} />
             </div>
-            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#5B92FE] border-2 border-[#141516] animate-pulse" />
+            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#0A7517] border-2 border-[#141516] animate-pulse" />
             <div className="absolute -top-12 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg bg-[#141516] border border-white/10 text-[11px] text-white/80 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
               {config.tooltip}
             </div>
@@ -165,13 +165,13 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
             <div className="flex items-center gap-2.5">
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center"
-                style={{ backgroundColor: "rgba(47,111,176,0.18)" }}
+                style={{ backgroundColor: "rgba(10,117,23,0.18)" }}
               >
                 <Icon size={16} color="#FFFFFF" strokeWidth={2.2} />
               </div>
               <div>
                 <p className="text-sm font-bold text-white">{config.title}</p>
-                <p className="text-[10px] text-[#e3eef7]/70 flex items-center gap-1">
+                <p className="text-[10px] text-[#DAD8D8]/70 flex items-center gap-1">
                   <span
                     className="w-1.5 h-1.5 rounded-full"
                     style={{ backgroundColor: `var(${accentVar})` }}
@@ -213,7 +213,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
                           key={action.id}
                           href={action.href}
                           className="inline-flex items-center rounded-full px-3 py-1.5 text-[11px] font-medium text-white/90 transition-colors hover:text-white"
-                          style={{ backgroundColor: "rgba(47,111,176,0.28)", border: "1px solid rgba(157,195,230,0.35)" }}
+                          style={{ backgroundColor: "rgba(10,117,23,0.28)", border: "1px solid rgba(218,216,216,0.35)" }}
                         >
                           {action.label}
                         </Link>
@@ -248,19 +248,19 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
                 onKeyDown={(e) => e.key === "Enter" && handleSend()}
                 placeholder="Ask the AI Assistant..."
                 disabled={loading}
-                className="flex-1 bg-transparent text-[13px] text-[#e3eef7] placeholder:text-[#e3eef7]/45 focus:outline-none"
+                className="flex-1 bg-transparent text-[13px] text-[#DAD8D8] placeholder:text-[#DAD8D8]/45 focus:outline-none"
               />
               <button
                 onClick={() => handleSend()}
                 disabled={loading || !input.trim()}
                 className="p-1.5 rounded-lg border transition-colors disabled:opacity-30"
-                style={{ backgroundColor: input.trim() ? "#5b92fe" : "transparent", borderColor: "#3f78e0", color: "#5b92fe" }}
+                style={{ backgroundColor: input.trim() ? "#0A7517" : "transparent", borderColor: "#0A090C", color: "#0A7517" }}
                 aria-label="Send message"
               >
-                <Send size={14} color={input.trim() ? "#1A222B" : "#5b92fe"} />
+                <Send size={14} color={input.trim() ? "#1A222B" : "#0A7517"} />
               </button>
             </div>
-            <p className="text-[9px] text-[#e3eef7]/80 text-center mt-2 pb-0.5">
+            <p className="text-[9px] text-[#DAD8D8]/80 text-center mt-2 pb-0.5">
               Public guidance never accesses organization records.
             </p>
           </div>

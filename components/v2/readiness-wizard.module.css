@@ -44,13 +44,13 @@
 }
 
 .rail li[data-state="done"] {
-  color: #315d8a;
+  color: #473F50;
 }
 .rail li[data-state="done"]::before {
   content: "✓";
   border-color: #b9d2e2;
   background: #f0f7fb;
-  color: #315d8a;
+  color: #473F50;
   font-size: 10px;
 }
 
@@ -58,8 +58,8 @@
   color: var(--workspace-ink, #17262f);
 }
 .rail li[data-state="current"]::before {
-  border-color: #5b92fe;
-  background: #5b92fe;
+  border-color: #0A7517;
+  background: #0A7517;
   color: #fff;
 }
 
@@ -167,14 +167,14 @@
 }
 
 .choice button:focus-visible {
-  outline: 3px solid #3f78e0;
+  outline: 3px solid #0A090C;
   outline-offset: 2px;
 }
 
 .choice button[aria-pressed="true"] {
-  border-color: #5b92fe;
+  border-color: #0A7517;
   background: #eef3ff;
-  color: #22357a;
+  color: #473F50;
 }
 
 .field {
@@ -200,7 +200,7 @@
 }
 
 .field input:focus-visible {
-  outline: 3px solid #3f78e0;
+  outline: 3px solid #0A090C;
   outline-offset: 1px;
 }
 
@@ -234,7 +234,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #315d8a;
+  color: #473F50;
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.05em;
@@ -257,7 +257,7 @@
   gap: 11px;
   align-items: flex-start;
   padding: 15px 16px;
-  border: 1px solid #c6d8e4;
+  border: 1px solid #DAD8D8;
   border-radius: 4px;
   background: #f8fbfc;
 }
@@ -266,7 +266,7 @@
   width: 18px;
   height: 18px;
   margin: 2px 0 0;
-  accent-color: #5b92fe;
+  accent-color: #0A7517;
   flex: 0 0 auto;
 }
 
@@ -277,7 +277,7 @@
 }
 
 .consentRow a {
-  color: #3f78e0;
+  color: #0A090C;
   font-weight: 650;
 }
 
@@ -378,7 +378,7 @@
   display: grid;
   gap: 15px;
   padding: 22px 23px;
-  border: 1px solid #c6d8e4;
+  border: 1px solid #DAD8D8;
   border-radius: 4px;
   background: linear-gradient(135deg, #f8fbfc 0%, #edf5f9 100%);
 }
@@ -413,14 +413,14 @@
   border: 1px solid #b9c9d3;
   border-radius: var(--radius-control, 6px);
   background: #fff;
-  color: #22357a;
+  color: #473F50;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }
 
 .storeLinks a:hover {
-  border-color: #5b92fe;
+  border-color: #0A7517;
 }
 
 .storeLinks span {
@@ -451,7 +451,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #5b92fe;
+  background: #0A7517;
   flex: 0 0 auto;
   transform: translateY(-2px);
 }

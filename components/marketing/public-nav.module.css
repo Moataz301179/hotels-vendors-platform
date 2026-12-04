@@ -10,7 +10,7 @@
 .desktop a:hover { color:#fff; }
 .signIn { display:flex; align-items:center; min-height:42px; padding:8px 16px; border-radius:var(--radius-control); background:#fff; color:var(--charcoal); font-size:13px; font-weight:650; text-decoration:none; transition:background .16s; }
 .signIn:hover { background:var(--paper-100); }
-.join { display:flex; align-items:center; min-height:42px; padding:8px 16px; border-radius:var(--radius-control); background:var(--blue); color:var(--chrome-oled); border:1px solid var(--blue); font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; transition:background .16s,border-color .16s,color .16s; }
+.join { display:flex; align-items:center; min-height:42px; padding:8px 16px; border-radius:var(--radius-control); background:var(--blue); color:#DAD8D8; border:1px solid var(--blue); font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; transition:background .16s,border-color .16s,color .16s; }
 .join:hover { background:var(--blue-strong); border-color:var(--blue-strong); color:#fff; }
 .dropdown { position:relative; }
 .dropdown summary { cursor:pointer; min-height:44px; display:flex; align-items:center; gap:6px; list-style:none; font-size:14px; }

@@ -366,7 +366,7 @@
   padding: 0 16px;
   border: 1px solid var(--cobalt-600);
   background: var(--cobalt-600);
-  color: var(--chrome-oled);
+  color: #DAD8D8;
   font-size: 12px;
   font-weight: 750;
   transition: background .18s ease, border-color .18s ease, color .18s ease;

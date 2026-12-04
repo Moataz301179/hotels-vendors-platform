@@ -23,8 +23,8 @@
 .uploadArea{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .btnUpload{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .btnUpload:hover{border-color:var(--muted)}
-.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#1a222b}
-.btn-primary:hover{background:#9dc3e6}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#DAD8D8}
+.btn-primary:hover{background:#473F50}
 .btn-primary:disabled{opacity:.6;cursor:not-allowed}
 .empty{padding:18px;color:var(--muted);font-size:0.95rem}
 .notice{padding:13px 15px;border:1px solid var(--line);background:#fff1f0;color:#8a5b11;font-size:0.9rem;line-height:1.5}

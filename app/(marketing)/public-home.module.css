@@ -203,7 +203,7 @@
   border: 1px solid var(--cobalt-600);
   border-radius: var(--radius-control);
   background: var(--cobalt-600);
-  color: var(--chrome-oled);
+  color: #DAD8D8;
   font-size: 13px;
   font-weight: 750;
   text-decoration: none;

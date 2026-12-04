@@ -46,7 +46,7 @@ export default async function EtaCompliancePage() {
 
       <div className="grid4" style={{ marginTop: 28 }}>
         {([
-          ["Orders monitored", rows.length, "#3f78e0"],
+          ["Orders monitored", rows.length, "#0A090C"],
           ["Needs attention", attention.length, attention.length ? "#b0432f" : "#2f7d4f"],
           ["Missing ETA", rows.filter(row => row.compliance === "MISSING").length, "#9a6a12"],
           ["Past ETA", rows.filter(row => row.compliance === "OVERDUE").length, "#b0432f"],

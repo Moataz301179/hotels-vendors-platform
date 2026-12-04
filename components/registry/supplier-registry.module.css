@@ -26,7 +26,7 @@
 
 .eyebrow {
   margin: 0;
-  color: #5B92FE;
+  color: #0A7517;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .12em;
@@ -92,13 +92,13 @@
 }
 
 .searchWrap:focus-within {
-  border-color: #5090F0;
-  box-shadow: 0 0 0 3px rgba(80, 144, 240, .22);
+  border-color: #0A7517;
+  box-shadow: 0 0 0 3px rgba(10,117,23,.22);
 }
 
 .searchIcon {
   flex: none;
-  color: #5090F0;
+  color: #0A7517;
   pointer-events: none;
 }
 
@@ -152,7 +152,7 @@
 
 .railIcon {
   flex: none;
-  color: #5090F0;
+  color: #0A7517;
 }
 
 .railItem {
@@ -178,8 +178,8 @@
 .railItem:hover { background: #303030; color: #fff; }
 
 .railItem.is-active {
-  background: #5090F0;
-  color: #101010;
+  background: #0A7517;
+  color: #DAD8D8;
 }
 
 .railItem.is-active .railIcon { color: #101010; }
@@ -211,7 +211,7 @@
   flex-wrap: wrap;
   padding: 22px 24px;
   background: var(--paper-100);
-  border-left: 3px solid #5B92FE;
+  border-left: 3px solid #0A7517;
 }
 
 .bannerLabel {
@@ -361,7 +361,7 @@
   font-family: var(--font-display), sans-serif;
   font-size: 17px;
   font-weight: 800;
-  color: #5B92FE;
+  color: #0A7517;
   overflow: hidden;
 }
 
@@ -369,7 +369,7 @@
 
 .sheetEyebrow {
   margin: 0;
-  color: #5B92FE;
+  color: #0A7517;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .12em;
@@ -514,8 +514,8 @@
   cursor: pointer;
   transition: background .2s ease, transform .2s ease;
 }
-.loadMore:hover { background: #3f78e0; border-color: #3f78e0; transform: translateY(-2px); }
-.loadMore:focus-visible { outline: 2px solid #9dc3e6; outline-offset: 2px; }
+.loadMore:hover { background: #0A090C; border-color: #0A090C; transform: translateY(-2px); }
+.loadMore:focus-visible { outline: 2px solid #473F50; outline-offset: 2px; }
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slide { from { transform: translateX(24px); } to { transform: translateX(0); } }

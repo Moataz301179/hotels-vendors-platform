@@ -27,7 +27,7 @@
 .funderOptionNote a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 20px; border: 1px solid transparent; border-radius: var(--radius-control); font-size: 14px; font-weight: 700; text-decoration: none; transition: background .18s ease; }
-.primary { background: var(--cobalt-600); color: var(--chrome-oled); }
+.primary { background: var(--cobalt-600); color: #DAD8D8; }
 .primary:hover { background: var(--cobalt-700); color: var(--paper-0); }
 .secondary { background: color-mix(in srgb, var(--hero-grey-deep) 88%, transparent); border-color: color-mix(in srgb, var(--paper-0) 70%, transparent); color: var(--paper-0); }
 .secondary:hover { background: color-mix(in srgb, var(--hero-grey) 90%, var(--paper-0)); }
