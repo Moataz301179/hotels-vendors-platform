@@ -11,9 +11,15 @@ export async function GET() {
   // The packaged-runtime smoke test proves the release can boot with its CI
   // credentials. Production deployment never sets this marker and therefore
   // continues to require live Clerk keys.
-  const authorizationConfigured = process.env.NODE_ENV === "production" && process.env.HV_RELEASE_SMOKE !== "1"
-    ? clerkPublishableKey?.startsWith("pk_live_") && clerkSecretKey?.startsWith("sk_live_")
-    : Boolean(clerkPublishableKey && clerkSecretKey);
+  // Live keys are required in production. A staging or packaged runtime may
+  // run production code with test keys, and says so explicitly: an uptime or
+  // release gate must not read a healthy stack as unauthorised.
+  const testKeysAllowed = process.env.HV_ALLOW_TEST_KEYS === "1";
+  const authorizationConfigured = testKeysAllowed
+    ? Boolean(clerkPublishableKey && clerkSecretKey)
+    : process.env.NODE_ENV === "production" && process.env.HV_RELEASE_SMOKE !== "1"
+      ? clerkPublishableKey?.startsWith("pk_live_") && clerkSecretKey?.startsWith("sk_live_")
+      : Boolean(clerkPublishableKey && clerkSecretKey);
   if (!authorizationConfigured) {
     return NextResponse.json({
       ok: false,

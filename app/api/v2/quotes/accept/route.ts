@@ -27,6 +27,12 @@ export async function POST(req:Request){
  if(quote.validUntil&&quote.validUntil<new Date())return NextResponse.json({error:'This quote has expired. Request an updated quote.'},{status:409});
  if(!['PENDING','QUOTED'].includes(quote.rfq.status)||quote.rfq.tenantId!==user.tenantId||quote.rfq.deletedAt)return NextResponse.json({error:'This request is no longer available for conversion'},{status:409});
  if(quote.rfq.responseDeadline&&quote.rfq.responseDeadline>new Date()&&!parsed.data.exceptionReason)return NextResponse.json({error:'RFQ_RESPONSE_WINDOW_OPEN',message:'Wait for the sealed response deadline or record a procurement exception reason.'},{status:409});
+ // Early selection is a deliberate, recorded exception and is only allowed where
+ // sealing cannot protect a competition: a request assigned to exactly one supplier.
+ if(parsed.data.exceptionReason){
+  const assignedSuppliers=await prisma.rfqSupplierAccess.count({where:{rfqId:quote.rfqId,revokedAt:null}});
+  if(assignedSuppliers!==1)return NextResponse.json({error:'RFQ_EARLY_EXCEPTION_NOT_PERMITTED',message:'Early selection is only permitted on a request assigned to a single supplier. This request has '+assignedSuppliers+' assigned suppliers, so its sealed window must close first.'},{status:409});
+ }
  const productId=quote.productId??quote.rfq.productId;
  if(!productId)return NextResponse.json({error:'A matched verified product is required before this response can become an order.'},{status:409});
  const [hotel,product]=await Promise.all([prisma.hotel.findFirst({where:{tenantId:user.tenantId,status:'ACTIVE',deletedAt:null},select:{id:true}}),prisma.product.findFirst({where:{id:productId,supplierId:quote.supplierId,status:'ACTIVE',deletedAt:null,source:{not:'FIXTURE'}},select:{id:true,sourceKey:true}})]);
