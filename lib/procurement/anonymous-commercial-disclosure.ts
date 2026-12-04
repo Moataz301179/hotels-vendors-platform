@@ -38,7 +38,7 @@ type QuoteForBuyer = {
     id: string;
     requestedQty: number;
     status: string;
-    responseDeadline?: Date | null;
+    responseDeadline?: Date | string | null;
     supplierGrantCount?: number;
     product: { id: string; name: string; sku: string; unitOfMeasure: string } | null;
   };
