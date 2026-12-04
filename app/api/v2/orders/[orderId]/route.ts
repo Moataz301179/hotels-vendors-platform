@@ -68,6 +68,13 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ord
   // Keep the private foreign key out of the DTO.
   const { supplierId, ...safeOrder } = order;
   void supplierId;
+  // The fee is the supplier's cost. Only the supplier and the operator see it.
+  const seesFee = user.platformRole === 'SUPPLIER' || user.platformRole === 'ADMIN';
+  if (!seesFee) {
+    delete (safeOrder as Record<string, unknown>).feeBase;
+    delete (safeOrder as Record<string, unknown>).appliedFeeRate;
+    delete (safeOrder as Record<string, unknown>).feeAmount;
+  }
 
   return NextResponse.json({
     order: {

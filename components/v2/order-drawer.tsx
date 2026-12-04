@@ -45,8 +45,13 @@ type OrderDetail = {
   paymentGuaranteed: boolean;
   paymentGuaranteeMethod: string | null;
   subtotal: number | string | null;
-  taxAmount: number | string | null;
-  totalAmount: number | string | null;
+  totalAmount?: number | string | null;
+  vatAmount: number | string | null;
+  shippingCost: number | string | null;
+  total: number | string | null;
+  feeBase?: number | string | null;
+  appliedFeeRate?: number | string | null;
+  feeAmount?: number | string | null;
   etaCompliance: string;
   createdAt: string;
   supplier?: { name: string; city: string; isVerified: boolean };
@@ -166,8 +171,12 @@ export function OrderDrawer({
                 </div>
                 <div className="drawer-totals">
                   <span>Subtotal <strong>{money(order.subtotal)} {order.currency}</strong></span>
-                  <span>Tax <strong>{money(order.taxAmount)} {order.currency}</strong></span>
-                  <span>Total <strong>{money(order.totalAmount)} {order.currency}</strong></span>
+                  <span>Delivery <strong>{money(order.shippingCost)} {order.currency}</strong></span>
+                  <span>VAT <strong>{money(order.vatAmount)} {order.currency}</strong></span>
+                  <span>Total <strong>{money(order.total)} {order.currency}</strong></span>
+                  {order.feeAmount !== undefined && order.feeAmount !== null && (
+                    <span>Platform fee on this order, carried by the supplier <strong>{money(order.feeAmount)} {order.currency}</strong> ({money(order.appliedFeeRate)}% of {money(order.feeBase)})</span>
+                  )}
                 </div>
               </section>
 
