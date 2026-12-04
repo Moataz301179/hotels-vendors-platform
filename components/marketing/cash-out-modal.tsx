@@ -138,7 +138,7 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
             <ArrowRight size={14} />
           </button>
           <p className="mt-2 text-center text-[10px] text-slate-400">
-            Indicative figures shown before you continue to the provider. No hidden platform fees.
+            Indicative figures shown before you continue to the provider.
           </p>
         </div>
       </div>

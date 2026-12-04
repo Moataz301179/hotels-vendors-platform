@@ -4,9 +4,9 @@ import { HV_THEME } from "@/components/theme/tokens";
 
 /**
  * HOTELSVENDORS Institutional Header
- * Mirrors ICE.com's dark institutional header:
+ * Dark institutional header:
  * - Solid #0A0A0A background (owner-locked)
- * - Top utility bar with trust badges (ETA compliant, 48h payout, 1.5% fees)
+ * - Top utility bar with trust badges (ETA compliant, 48h payout)
  * - Main navigation (Products | Suppliers | Insights | Solutions | Support)
  * - Search + mobile menu
  * - 2px borders, no bold fonts (font-weight: 400)
@@ -32,10 +32,10 @@ interface InstitutionalHeaderProps {
 export function InstitutionalHeader({ showTrustBar = true }: InstitutionalHeaderProps) {
   return (
     <>
-      {/* Trust bar — mirrors ICE's regulatory/institutional badges */}
+      {/* Trust bar — regulatory/institutional badges */}
       {showTrustBar && <TrustBar />}
 
-      {/* Main header — ICE dark institutional style */}
+      {/* Main header — dark institutional style */}
       <header
         className="border-b"
         style={{
@@ -72,7 +72,7 @@ export function InstitutionalHeader({ showTrustBar = true }: InstitutionalHeader
             </span>
           </Link>
 
-          {/* Desktop nav — mirrors ICE's horizontal nav */}
+          {/* Desktop nav — horizontal nav */}
           <nav className="hidden md:flex items-center gap-8">
             {HV_NAV_ITEMS.map((item) => (
               <Link
@@ -135,14 +135,13 @@ export function InstitutionalHeader({ showTrustBar = true }: InstitutionalHeader
 }
 
 /**
- * Trust bar — mirrors ICE's institutional trust indicators
- * Shows: ETA e-invoicing compliance badge, 48h payout badge, 1.5% fee badge
+ * Trust bar — institutional trust indicators
+ * Shows: ETA e-invoicing compliance badge, 48h payout badge
  */
 function TrustBar() {
   const badges = [
     { label: "ETA E-Invoicing Integrated", icon: "🧾" },
     { label: "48h Supplier Payouts", icon: "⚡" },
-    { label: "1.5–2.5% Fees", icon: "💰" },
   ];
   return (
     <div

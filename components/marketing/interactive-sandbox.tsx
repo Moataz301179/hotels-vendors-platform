@@ -69,7 +69,7 @@ export function InteractiveSandbox() {
     log("[factoring] verifying ETA e-invoice #ETA-1004-88231", undefined);
     await new Promise((r) => setTimeout(r, 450));
     log("[factoring] early payout approved", true);
-    log("[factoring] net cash-out: EGP 14,098 (2.1% fee)", true);
+    log("[factoring] cash-out: EGP 14,400", true);
   }
 
   async function runDockScan() {

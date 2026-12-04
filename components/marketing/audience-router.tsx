@@ -37,7 +37,7 @@ const PERSONAS: Record<Audience, { heading: string; points: string[]; ctaPrimary
   supplier: {
     heading: "List free, get paid in 48 hours. Zero platform friction.",
     points: [
-      "0% platform & listing fees — keep more of every order",
+      "Keep more of every order",
       "Cash-out through the licensed funder's published 48h target",
       "HOVIN scan-to-fulfill — accept orders, scan, ship from your phone",
       "3× profile verification boost for faster buyer trust",
