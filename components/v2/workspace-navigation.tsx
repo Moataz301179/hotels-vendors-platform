@@ -12,9 +12,15 @@ export function isWorkspaceNavigationActive(href: string, pathname: string, sear
  return target.search === '' || target.search === search;
 }
 
+export function activeWorkspaceHref(hrefs: string[], pathname: string, search: string) {
+ const matches = hrefs.filter((href) => isWorkspaceNavigationActive(href, pathname, search));
+ return matches.sort((a, b) => new URL(b, 'https://workspace.invalid').pathname.length - new URL(a, 'https://workspace.invalid').pathname.length || b.length - a.length)[0];
+}
+
 export function WorkspaceNavigation({role}:{role:string}) {
  const pathname=usePathname();
  const search = useSearchParams().toString();
  const currentSearch = search ? `?${search}` : '';
- return <nav className="side" aria-label="Workspace navigation">{navigationForRole(role).map((group)=><div className="side-group" key={group.label}><span className="side-label">{group.label}</span>{group.items.map((item)=>{const Icon=icons[item.icon];return <Link key={item.href} href={item.href} aria-current={isWorkspaceNavigationActive(item.href, pathname, currentSearch)?'page':undefined}><Icon aria-hidden="true"/>{item.label}</Link>})}</div>)}</nav>;
+ const activeHref = activeWorkspaceHref(navigationForRole(role).flatMap((group) => group.items.map((item) => item.href)), pathname, currentSearch);
+ return <nav className="side" aria-label="Workspace navigation">{navigationForRole(role).map((group)=><div className="side-group" key={group.label}><span className="side-label">{group.label}</span>{group.items.map((item)=>{const Icon=icons[item.icon];return <Link key={item.href} href={item.href} aria-current={item.href === activeHref?'page':undefined}><Icon aria-hidden="true"/>{item.label}</Link>})}</div>)}</nav>;
 }
