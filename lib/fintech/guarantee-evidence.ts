@@ -3,10 +3,10 @@
  *
  * G10 states that no order may reach CONFIRMED / IN_TRANSIT / DELIVERED without
  * `paymentGuaranteed = true`. That flag must never be assertable from a client
- * boolean. Before the flag can be written, this service proves that a
- * tenant-bound, ETA-cleared invoice exists for the exact order, that its amount
- * and currency match the order, and that the verifier supplied a concrete
- * reference for the instrument they independently checked.
+ * boolean. Before the flag can be written, this service proves that the exact
+ * tenant-bound order was approved and accepted by its supplier, and that the
+ * funder supplied a concrete reference. The ETA-signed tax invoice is issued
+ * after the funder's recorded acceptance, never as a prerequisite to it.
  *
  * This module performs NO money movement and makes NO credit decision. It is a
  * read-only evidence check; the licensed funder/PSP remains the source of truth
@@ -20,9 +20,7 @@ export type GuaranteeMethod = "FACTORING" | "DEPOSIT" | "SPLIT" | "DIRECT";
 export type EvidenceVerification =
   | {
       ok: true;
-      etaValidated: true;
-      invoiceId: string;
-      etaUuid: string;
+      etaValidated: false;
       referenceCode: string;
       method: GuaranteeMethod;
     }
@@ -57,64 +55,23 @@ export async function verifyGuaranteeEvidence(args: {
 
   const order = await prisma.order.findFirst({
     where: { id: args.orderId, tenantId: args.tenantId, deletedAt: null },
-    select: { id: true, total: true, currency: true },
+    select: { id: true, status: true, supplierAcceptedAt: true },
   });
   if (!order) {
     return { ok: false, code: "ORDER_NOT_FOUND", message: "Order not found in this hotel tenant." };
   }
 
-  // Same clearance definition used by the order state-machine gate: an
-  // ETA-accepted, digitally signed invoice bound to this exact order/tenant.
-  const invoice = await prisma.invoice.findFirst({
-    where: {
-      orderId: args.orderId,
-      tenantId: args.tenantId,
-      deletedAt: null,
-      etaStatus: "ACCEPTED",
-      etaUuid: { not: null },
-      digitalSignature: { not: null },
-    },
-    select: { id: true, etaUuid: true, total: true, currency: true },
-    orderBy: { issueDate: "desc" },
-  });
-  if (!invoice || !invoice.etaUuid) {
+  if (order.status !== 'SUPPLIER_ACCEPTED' || !order.supplierAcceptedAt) {
     return {
       ok: false,
-      code: "ETA_CLEARANCE_REQUIRED",
-      message: "An ETA-accepted, digitally signed invoice is required before a guarantee can be recorded.",
-    };
-  }
-
-  if (invoice.currency !== order.currency) {
-    return {
-      ok: false,
-      code: "GUARANTEE_CURRENCY_MISMATCH",
-      message: "The ETA-cleared invoice currency does not match the order currency.",
-    };
-  }
-
-  const orderMinor = decimalToMinor(order.total);
-  const invoiceMinor = decimalToMinor(invoice.total);
-  if (orderMinor === null || invoiceMinor === null) {
-    return {
-      ok: false,
-      code: "GUARANTEE_AMOUNT_UNREADABLE",
-      message: "The order or invoice amount is not a comparable decimal value.",
-    };
-  }
-  if (Math.abs(orderMinor - invoiceMinor) > 1) {
-    return {
-      ok: false,
-      code: "GUARANTEE_AMOUNT_MISMATCH",
-      message: "The ETA-cleared invoice amount does not match the order amount (tolerance 0.01).",
+      code: "SUPPLIER_ACCEPTED_ORDER_REQUIRED",
+      message: "The order must be approved and accepted by the supplier before a funder can record a guarantee.",
     };
   }
 
   return {
     ok: true,
-    etaValidated: true,
-    invoiceId: invoice.id,
-    etaUuid: invoice.etaUuid,
+    etaValidated: false,
     referenceCode,
     method: args.method,
   };

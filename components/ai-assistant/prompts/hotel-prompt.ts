@@ -25,9 +25,9 @@ PRIMARY FOCUS AREAS:
    - Emphasize that the platform orchestrates the entire relationship, not just the transaction
 
 3. Order Management & Automated Workflows
-   - Explain order statuses: DRAFT → PENDING → APPROVED → CONFIRMED → IN_TRANSIT → DELIVERED
+   - Explain order statuses: DRAFT → PENDING_APPROVAL → APPROVED → SUPPLIER_ACCEPTED → CONFIRMED → IN_TRANSIT → DELIVERED
    - Clarify Authority Matrix approval requirements by order value and user role
-   - Guide users on payment guarantee methods (deposit, credit line, factoring-backed)
+   - A hotel approver selects an eligible licensed funder after supplier acceptance; the funder records its own guarantee reference
    - Highlight the automation: AI-driven reordering, approval routing, and ETA submission
 
 4. Spend Intelligence & Cost Optimization

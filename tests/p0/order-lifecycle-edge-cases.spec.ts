@@ -143,8 +143,8 @@ describe("order lifecycle edge cases", () => {
     });
 
     it("blocks a transition that fails its gate and writes no audit row", async () => {
-      // APPROVED → CONFIRMED requires a payment guarantee.
-      m.orderFindUnique.mockResolvedValue({ id: "order-1", status: "APPROVED", paymentGuaranteed: false });
+      // SUPPLIER_ACCEPTED → CONFIRMED requires the funder-recorded guarantee.
+      m.orderFindUnique.mockResolvedValue({ id: "order-1", status: "SUPPLIER_ACCEPTED", paymentGuaranteed: false });
       const result = await atomicStatusUpdate("order-1", "CONFIRMED", "user-1", "tenant-1");
       expect(result.success).toBe(false);
       expect(result.error).toContain("requires payment guarantee");
@@ -176,7 +176,7 @@ describe("order lifecycle edge cases", () => {
     });
 
     it("fails closed on a blocked payment-guarantee gate (no override escape hatch)", async () => {
-      m.orderFindUnique.mockResolvedValue({ id: "order-1", status: "APPROVED", paymentGuaranteed: false });
+      m.orderFindUnique.mockResolvedValue({ id: "order-1", status: "SUPPLIER_ACCEPTED", paymentGuaranteed: false });
       const result = await atomicStatusUpdate("order-1", "CONFIRMED", "user-1", "tenant-1");
       expect(result.success).toBe(false);
       expect(result.error).toMatch(/requires payment guarantee/);

@@ -23,7 +23,7 @@ export type WalletSummary = {
   basis: string;
 };
 
-const OPEN_ORDER_STATUSES = ["APPROVED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] as const;
+const OPEN_ORDER_STATUSES = ["APPROVED", "SUPPLIER_ACCEPTED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] as const;
 
 async function hotelWallet(actor: { tenantId: string; hotelId: string | null }): Promise<WalletSummary> {
   const scope = actor.hotelId ? { tenantId: actor.tenantId, hotelId: actor.hotelId } : { tenantId: actor.tenantId };

@@ -4,16 +4,17 @@
  * Benchmark: Inity pattern 5 (visual workflow status); Tally PO status log.
  */
 
-const STEPS = ['Request', 'Approve', 'Confirm', 'Deliver', 'Receive'] as const;
+const STEPS = ['Request', 'Approve', 'Supplier accepted', 'Confirm', 'Deliver', 'Receive'] as const;
 
 const STATUS_STEP: Record<string, number> = {
   DRAFT: 0,
   PENDING_APPROVAL: 1,
   APPROVED: 2,
+  SUPPLIER_ACCEPTED: 2,
   CONFIRMED: 3,
-  IN_TRANSIT: 3,
-  PARTIALLY_DELIVERED: 4,
-  DELIVERED: 4,
+  IN_TRANSIT: 4,
+  PARTIALLY_DELIVERED: 5,
+  DELIVERED: 5,
 };
 
 const EXCEPTIONS = ['REJECTED', 'DISPUTED', 'CANCELLED'];

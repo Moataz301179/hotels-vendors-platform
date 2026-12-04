@@ -765,6 +765,10 @@ model Order {
   paymentGuaranteed           Boolean                    @default(false)
   paymentGuaranteeMethod      String?
   paymentGuaranteeSetAt       DateTime?
+  paymentGuaranteeReference   String?
+  paymentGuaranteeFunderId    String?
+  supplierAcceptedById        String?
+  supplierAcceptedAt          DateTime?
   checkoutGroupId             String?
   shippingMethod              String?
   estimatedDelivery           DateTime?
@@ -800,6 +804,7 @@ model Order {
   procurementApprovalPolicy   ProcurementApprovalPolicy? @relation(fields: [procurementApprovalPolicyId], references: [id], onDelete: Restrict)
   tenant                      Tenant                     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   approvals                   OrderApproval[]
+  funderAssignments           OrderFunderAssignment[]
   items                       OrderItem[]
   ReturnRequest               ReturnRequest[]
   tripStops                   TripStop[]
@@ -815,6 +820,35 @@ model Order {
   @@index([status])
   @@index([createdAt])
   @@index([deletedAt], map: "Order_deleted_idx")
+}
+
+enum OrderFunderAssignmentStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+/// One explicit request from a hotel approver to a licensed network funder.
+/// The funder's acceptance is the guarantee evidence; HV never assigns one.
+model OrderFunderAssignment {
+  id                 String                      @id @default(cuid())
+  orderId            String
+  tenantId           String
+  factoringCompanyId String
+  selectedById       String
+  selectedAt         DateTime                    @default(now())
+  status             OrderFunderAssignmentStatus @default(PENDING)
+  funderReference    String?
+  decidedById        String?
+  decidedAt          DateTime?
+  declineReason      String?
+  createdAt          DateTime                    @default(now())
+  updatedAt          DateTime                    @updatedAt
+  order              Order                       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  factoringCompany   FactoringCompany            @relation(fields: [factoringCompanyId], references: [id], onDelete: Restrict)
+
+  @@index([orderId, status])
+  @@index([tenantId, factoringCompanyId, status])
 }
 
 model POJourneyEvent {
@@ -1287,6 +1321,7 @@ model FactoringCompany {
   invoices          Invoice[]
   users             User[]
   networkLicence FunderNetworkLicence?
+  orderAssignments OrderFunderAssignment[]
 }
 
 enum HvFunderVerificationStatus {
@@ -3260,6 +3295,7 @@ enum OrderStatus {
   DRAFT
   PENDING_APPROVAL
   APPROVED
+  SUPPLIER_ACCEPTED
   REJECTED
   CONFIRMED
   IN_TRANSIT

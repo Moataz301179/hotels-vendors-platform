@@ -125,6 +125,7 @@ export type PhoneOrder = {
   status: string;
   estimatedDelivery?: string | null;
   paymentGuaranteed?: boolean;
+  paymentGuaranteeReference?: string | null;
   invoiceIssued?: boolean;
   supplierName?: string | null;
   assignmentStatus?: string | null;

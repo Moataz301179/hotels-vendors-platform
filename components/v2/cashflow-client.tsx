@@ -132,7 +132,7 @@ export function CashflowClient() {
         <div>
           <span className="eyebrow">Orders</span>
           <h2 id="cashflow-orders-title">Order values</h2>
-          <p>Each row: order #, total, status. PENDING_APPROVAL / APPROVED / CONFIRMED / DELIVERED / SETTLED.</p>
+          <p>Each row: order #, total, status. PENDING_APPROVAL / APPROVED / SUPPLIER_ACCEPTED / CONFIRMED / DELIVERED / SETTLED.</p>
         </div>
         <CreditCard size={24} aria-hidden="true" />
       </div>

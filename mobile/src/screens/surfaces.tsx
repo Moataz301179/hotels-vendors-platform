@@ -18,6 +18,25 @@ import { FieldShade } from "../components/FieldShade";
 import { Button, Field, Group, Notice, Pan, Row, Status, T, Wordmark, factLabel } from "../components/ui";
 import { type BundlePromotion } from "../market/commodities";
 
+const ORDER_STATUS_KEYS: Record<string, MessageKey> = {
+  DRAFT: "order.status.DRAFT",
+  PENDING_APPROVAL: "order.status.PENDING_APPROVAL",
+  APPROVED: "order.status.APPROVED",
+  SUPPLIER_ACCEPTED: "order.status.SUPPLIER_ACCEPTED",
+  CONFIRMED: "order.status.CONFIRMED",
+  IN_TRANSIT: "order.status.IN_TRANSIT",
+  PARTIALLY_DELIVERED: "order.status.PARTIALLY_DELIVERED",
+  DELIVERED: "order.status.DELIVERED",
+  REJECTED: "order.status.REJECTED",
+  DISPUTED: "order.status.DISPUTED",
+  CANCELLED: "order.status.CANCELLED",
+};
+
+function orderStatusLabel(status: string, t: (key: MessageKey) => string) {
+  const key = ORDER_STATUS_KEYS[status];
+  return key ? t(key) : status;
+}
+
 export function ChromeBar() {
   return (
     <View style={{ backgroundColor: colors.chrome }}>
@@ -660,7 +679,7 @@ export function OrdersSurface({
             <MotionEnter key={order.id} index={index}>
               <Row
                 title={order.orderNumber}
-                detail={order.supplierName ? `${order.status} · ${order.supplierName}` : order.status}
+                detail={[orderStatusLabel(order.status, t), order.supplierName, order.paymentGuaranteeReference ? `${t("orders.guarantee")} ${order.paymentGuaranteeReference}` : null].filter(Boolean).join(" · ")}
                 onPress={() => onOpen(order.id)}
                 hairline={index < orders.length - 1}
                 testID={`order-${order.id}`}
@@ -697,7 +716,7 @@ export function TrackingSurface({
     <Page testID={testID}>
       <T kind="caption" tone="muted">{t("tracking.referred")}</T>
       <T kind="title">{detail.orderNumber}</T>
-      <Status label={detail.status} tone="blue" />
+      <Status label={orderStatusLabel(detail.status, t)} tone="blue" />
       <ProcurementStageRail stage={stage} />
       <Pan>
         <CheckpointRail checkpoints={detail.checkpoints} orderStatus={detail.status} />

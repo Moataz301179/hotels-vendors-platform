@@ -44,6 +44,7 @@ type OrderDetail = {
   deliveryInstructions: string | null;
   paymentGuaranteed: boolean;
   paymentGuaranteeMethod: string | null;
+  paymentGuaranteeReference: string | null;
   subtotal: number | string | null;
   totalAmount?: number | string | null;
   vatAmount: number | string | null;
@@ -145,7 +146,7 @@ export function OrderDrawer({
                   <div><dt>Department</dt><dd>{order.department?.name ?? '—'}</dd></div>
                   <div><dt>Cost center</dt><dd>{order.costCenter ?? '—'}</dd></div>
                   <div><dt>PO number</dt><dd>{order.poNumber ?? '—'}</dd></div>
-                  <div><dt>Payment guarantee</dt><dd>{order.paymentGuaranteed ? `Recorded${order.paymentGuaranteeMethod ? ` · ${order.paymentGuaranteeMethod}` : ''}` : 'Not recorded'}</dd></div>
+                  <div><dt>Payment guarantee</dt><dd>{order.paymentGuaranteed ? `Recorded${order.paymentGuaranteeMethod ? ` · ${order.paymentGuaranteeMethod}` : ''}${order.paymentGuaranteeReference ? ` · ${order.paymentGuaranteeReference}` : ''}` : 'Not recorded'}</dd></div>
                 </dl>
               </section>
 

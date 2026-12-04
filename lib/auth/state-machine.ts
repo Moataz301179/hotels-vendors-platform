@@ -15,8 +15,9 @@ import { OrderStatus } from "@prisma/client";
 const VALID_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
   DRAFT: ["PENDING_APPROVAL", "CANCELLED"],
   PENDING_APPROVAL: ["APPROVED", "REJECTED", "CANCELLED"],
-  APPROVED: ["CONFIRMED", "CANCELLED"],
+  APPROVED: ["SUPPLIER_ACCEPTED", "CANCELLED"],
   REJECTED: ["DRAFT"], // Can be resubmitted
+  SUPPLIER_ACCEPTED: ["CONFIRMED", "CANCELLED"],
   CONFIRMED: ["IN_TRANSIT", "CANCELLED"],
   IN_TRANSIT: ["PARTIALLY_DELIVERED", "DELIVERED", "DISPUTED"],
   PARTIALLY_DELIVERED: ["DELIVERED", "DISPUTED"],
@@ -71,7 +72,7 @@ export interface TransitionGate {
 }
 
 const TRANSITION_GATES: TransitionGate[] = [
-  { from: "APPROVED", to: "CONFIRMED", requires: { paymentGuarantee: true } },
+  { from: "SUPPLIER_ACCEPTED", to: "CONFIRMED", requires: { paymentGuarantee: true } },
   { from: "CONFIRMED", to: "IN_TRANSIT", requires: { paymentGuarantee: true, etaValidation: true } },
   { from: "IN_TRANSIT", to: "PARTIALLY_DELIVERED", requires: { authorityApproval: true, etaValidation: true } },
   { from: "IN_TRANSIT", to: "DELIVERED", requires: { authorityApproval: true, etaValidation: true } },

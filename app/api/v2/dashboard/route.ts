@@ -32,7 +32,7 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
     spendNow, spendSeries, spendByCategory, credit,
   ] = await Promise.all([
     prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: "PENDING_APPROVAL" } }),
-    prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: { in: ["APPROVED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] } } }),
+    prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: { in: ["APPROVED", "SUPPLIER_ACCEPTED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] } } }),
     prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: "DELIVERED", updatedAt: { gte: ago30 } } }),
     prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: "DISPUTED" } }),
     prisma.invoice.count({ where: { ...hotelScope, deletedAt: null, etaStatus: { in: ["REJECTED", "MANUAL_RESOLUTION"] } } }),
