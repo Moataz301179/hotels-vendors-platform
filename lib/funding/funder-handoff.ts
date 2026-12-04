@@ -107,8 +107,9 @@ export function buildHandoff(params: {
   readinessId: string;
   verifiedOnboardings: number;
 }): HandoffPayload {
-  const destination =
-    params.route === "PURCHASE_FINANCING" ? FUNDER_PUBLIC.purchaseApply : FUNDER_PUBLIC.apply;
+  // Destination carries only an opaque, non-reversible attribution reference.
+  // The raw referral credential never appears in URLs, UI, logs, or bundles.
+  const destination = referralHandoffUrl({ route: params.route, referenceId: params.readinessId });
 
   return {
     name: FUNDER_PUBLIC.name,

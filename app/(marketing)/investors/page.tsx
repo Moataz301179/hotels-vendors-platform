@@ -62,7 +62,7 @@ export default function InvestorsPage() {
   return <main className="hv-public-page">
     <section className="hv-public-hero"><div className="shell hv-public-hero-inner"><div><p className="eyebrow">Investor briefing · 2026</p><h1>The operating layer for hospitality supply.</h1><p>HOTELSVENDORS is building a reviewable procurement network for the work behind every hotel stay: requirements, supplier terms, approvals, delivery and receiving evidence.</p><div className="hv-public-actions"><Link href="/register" className="btn btn-blue">Explore the workspace <ArrowRight size={16}/></Link><Link href="/contact" className="hv-public-text-link">Talk to the team</Link></div></div></div></section>
 
-    <Section icon={<Building2 size={21} className="text-[var(--hv-button-bg)]"/>} eyebrow="Company profile" title="What HOTELSVENDORS is." intro="A hospitality procurement network connecting hotels, suppliers, carriers and external funders. The platform is operated by an Egyptian entity and serves properties across the country." items={pillars} />
+    <Section icon={<Building2 size={21} className="text-[var(--hv-button-bg)]"/>} eyebrow="Company profile" title="What HOTELSVENDORS is." intro="A hospitality procurement network connecting hotels, suppliers, carriers and external funders. The network is being built for hotel properties across Egypt." items={pillars} />
 
     <Section icon={<Network size={21} className="text-[var(--hv-button-bg)]"/>} eyebrow="Business model" title="How the network is intended to earn." intro="The model is transactional and compliance-led. No figure below is presented as current revenue or as a commitment to charge." items={businessModel} />
 

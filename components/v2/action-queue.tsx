@@ -17,18 +17,26 @@ type QueueItem = {
 /**
  * "Needs Your Action" — the dashboard's decision surface.
  * Every row carries a reason and a route, so a count always leads somewhere.
+ * A failed load is never presented as an empty business state.
  */
 export function ActionQueue() {
   const [items, setItems] = useState<QueueItem[] | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     let active = true;
     requestJson<{ items: QueueItem[] }>('/api/v2/action-queue')
       .then((data) => {
-        if (active) setItems(data.items);
+        if (active) {
+          setItems(data.items);
+          setUnavailable(false);
+        }
       })
       .catch(() => {
-        if (active) setItems([]);
+        if (active) {
+          setItems([]);
+          setUnavailable(true);
+        }
       });
     return () => {
       active = false;
@@ -42,9 +50,13 @@ export function ActionQueue() {
           <span className="eyebrow">Needs your action</span>
           <h2 id="action-queue-title">Decisions waiting on you</h2>
         </div>
-        {items && items.length > 0 && <span className="action-queue-count">{items.length}</span>}
+        {!unavailable && items && items.length > 0 && <span className="action-queue-count">{items.length}</span>}
       </div>
-      {items === null ? (
+      {unavailable ? (
+        <p className="action-queue-empty" role="status">
+          Your action queue could not be loaded. Open the relevant workspace from the workboard above. Nothing is inferred here.
+        </p>
+      ) : items === null ? (
         <p className="muted" role="status">Loading your action queue…</p>
       ) : items.length === 0 ? (
         <p className="action-queue-empty">

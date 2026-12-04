@@ -5,6 +5,14 @@
 
 /* Tailwind utilities resolve through the same light/dark tokens as the app. */
 @theme {
+  --color-bg-dark: #121417;
+  --color-secondary: #212A3E;
+  --color-text-heading: #FFFFFF;
+  --color-text-body: #D9D9D9;
+  --color-primary: #4175DF;
+  --color-primary-shade: #1D59C9;
+  --color-accent: #92B8FF;
+  --color-highlight: #F5A623;
   --color-header: var(--hv-header);
   --color-canvas: var(--hv-canvas);
   --color-surface: var(--hv-surface);
@@ -29,6 +37,14 @@
 
 /* Compatibility names for components outside the marketing shell. */
 :root {
+  --color-bg-dark: #121417;
+  --color-secondary: #212A3E;
+  --color-text-heading: #FFFFFF;
+  --color-text-body: #D9D9D9;
+  --color-primary: #4175DF;
+  --color-primary-shade: #1D59C9;
+  --color-accent: #92B8FF;
+  --color-highlight: #F5A623;
   --foreground: var(--hv-text-primary);
   --foreground-muted: var(--hv-text-secondary);
   --foreground-tertiary: var(--hv-text-secondary);
@@ -122,16 +138,22 @@
 /* Unified architectural palette: theme tokens are owned here. */
 :root,
 [data-theme="light"] {
-  --hv-header: #f0f0f0;
-  --hv-canvas: #918f88;
+  --hv-header: #ffffff;
+  --hv-canvas: #a6a9ab;
   --hv-surface: #ffffff;
-  --hv-border: #2e7ac2;
-  --hv-text-primary: #050505;
-  --hv-text-secondary: #1e2430;
-  --hv-surface-secondary: #334155;
-  --hv-surface-muted: #475569;
+  --hv-border: #4b78e2;
+  --hv-accent-focus: #4b78e2;
+  --hv-text-primary: #1f2229;
+  --hv-text-secondary: #393c41;
+  --hv-surface-secondary: var(--hv-text-secondary);
+  --hv-surface-muted: var(--hv-text-secondary);
   --hv-button-bg: #4667af;
   --hv-button-text: #ffffff;
+  --hv-action-blue: #4667af;
+  --hv-action-blue-text: #ffffff;
+  --hv-footer-bg: #292219;
+  --hv-footer-text: #ffffff;
+  --hv-footer-muted: #d1d1d1;
   --hv-mustard-muted: var(--hv-text-secondary);
   --hv-badge-bg: #e8d8a6;
   --hv-badge-text: #000000;
@@ -1190,6 +1212,27 @@ textarea:not(.cl-root *):focus {
   border-top: 1px solid var(--hv-border-subtle);
 }
 
+.hovin-install-qr {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.hovin-install-qr > div {
+  gap: 5px;
+}
+
+.hovin-install-qr img {
+  display: block;
+}
+
+.hovin-install-qr span {
+  color: var(--hv-text-secondary);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .hovin-app-icon {
   width: 64px;
   height: 64px;
@@ -1332,6 +1375,10 @@ textarea:not(.cl-root *):focus {
 
   .hovin-store-row {
     flex-direction: column;
+  }
+
+  .hovin-install-qr {
+    margin-inline-start: 0;
   }
 
   .hovin-brand-wordmark {
@@ -3555,6 +3602,32 @@ button:disabled {
   background: var(--workspace-accent-soft);
   border-color: var(--text-secondary);
   color: var(--accent-primary);
+}
+/* Dashboard sidebar keeps the same dark surface and readable ink in both themes. */
+.app-shell .side {
+  --workspace-panel: var(--color-secondary);
+  --workspace-border: var(--color-accent);
+  --bg-surface: var(--color-secondary);
+  --bg-elevated: var(--color-secondary);
+  --text-primary: var(--color-text-heading);
+  --text-secondary: var(--color-text-body);
+  --border-hairline: var(--color-accent);
+  --accent-primary: var(--color-accent);
+  background: var(--workspace-panel);
+  border-right-color: var(--workspace-border);
+}
+.app-shell .side a:hover {
+  background: color-mix(in srgb, var(--color-text-heading) 8%, var(--color-secondary));
+  color: var(--color-text-heading);
+}
+.app-shell .side a.active,
+.app-shell .side a[aria-current="page"] {
+  background: color-mix(in srgb, var(--color-accent) 14%, var(--color-secondary));
+  border-color: var(--color-accent);
+  color: var(--color-text-heading);
+}
+.app-shell .side a > svg {
+  color: inherit;
 }
 .app-shell .app-body {
   max-width: 1540px;
@@ -6682,26 +6755,32 @@ html:not([data-theme]) {
 }
 
 html[data-theme="dark"] {
-  --hv-header: #1e1a15;
-  --hv-canvas: #716e6a;
-  --hv-surface: #1f1f1f;
-  --hv-border: #81899c;
-  --hv-text-primary: #ffffff;
-  --hv-text-secondary: #e5e7eb;
-  --hv-surface-secondary: #cbd5e1;
-  --hv-surface-muted: #94a3b8;
-  --hv-button-bg: #ffffff;
-  --hv-button-text: #0d0f12;
+  --hv-header: var(--color-bg-dark);
+  --hv-canvas: var(--color-bg-dark);
+  --hv-surface: var(--color-secondary);
+  --hv-border: var(--color-accent);
+  --hv-accent-focus: var(--color-accent);
+  --hv-text-primary: var(--color-text-heading);
+  --hv-text-secondary: var(--color-text-body);
+  --hv-surface-secondary: var(--color-text-body);
+  --hv-surface-muted: var(--color-text-body);
+  --hv-button-bg: var(--color-primary);
+  --hv-button-text: var(--color-text-heading);
+  --hv-action-blue: var(--color-primary);
+  --hv-action-blue-text: var(--color-text-heading);
+  --hv-footer-bg: var(--color-bg-dark);
+  --hv-footer-text: var(--color-text-heading);
+  --hv-footer-muted: var(--color-text-body);
   --hv-mustard-muted: var(--hv-text-secondary);
   --hv-badge-bg: #e8d8a6;
   --hv-badge-text: #000000;
-  --hv-logo-plate: #F0F0F0;
+  --hv-logo-plate: #f0f0f0;
   --hovin-logo-blue: #42BAEC;
   --hovin-logo-blue-hover: #67C8EF;
 
   --hv-bg-canvas: var(--hv-canvas);
   --hv-bg-surface: var(--hv-surface);
-  --hv-bg-elevated: var(--hv-surface);
+  --hv-bg-elevated: var(--color-secondary);
   --hv-border-subtle: var(--hv-border);
   --hv-text-muted: var(--hv-text-secondary);
 
@@ -8176,4 +8255,24 @@ html[dir="rtl"] .hv-auth-shell {
   .hv-auth-trust {
     margin-top: 8px;
   }
+}
+
+/* Theme-specific logo artwork: exact ink and paper vectors, never CSS recoloring. */
+.hv-brand-lockup {
+  display: inline-grid;
+}
+.hv-brand-lockup > .hv-brand-logo {
+  grid-area: 1 / 1;
+  width: 183px !important;
+  height: auto !important;
+  filter: none !important;
+}
+.hv-brand-lockup > .hv-brand-logo-paper {
+  display: none;
+}
+html[data-theme="dark"] .hv-brand-lockup > .hv-brand-logo-ink {
+  display: none;
+}
+html[data-theme="dark"] .hv-brand-lockup > .hv-brand-logo-paper {
+  display: block;
 }

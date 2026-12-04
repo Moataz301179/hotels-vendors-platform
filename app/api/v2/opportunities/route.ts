@@ -4,10 +4,44 @@ import { getActor } from '@/lib/v2-auth';
 import { appendAuditEntry } from '@/lib/audit/tamper-proof';
 const transitions:Record<string,string[]>={DETECTED:['REVIEWING'],REVIEWING:['RESEARCHING','ACTION_READY'],RESEARCHING:['ACTION_READY'],ACTION_READY:['RFQ_SENT','APPROVED'],RFQ_SENT:['APPROVED','RESEARCHING'],APPROVED:['EXECUTING'],EXECUTING:['RESULT_PENDING'],RESULT_PENDING:['VERIFIED','CLOSED'],VERIFIED:['CLOSED'],CLOSED:[]};
 const reviewer=(u:{platformRole:string;role:string})=>u.platformRole==='ADMIN'||(u.platformRole==='HOTEL'&&['OWNER','GM','REGIONAL_GM','FINANCIAL_CONTROLLER'].includes(u.role));
+
+type BuyerOpportunityRow = {
+ id: string; uuid: string | null; type: string; status: string; title: string; description: string | null;
+ baseline: unknown; currentValue: unknown; potentialImpact: unknown; confidence: number | null;
+ recommendedAction: string | null; affectedProductId: string | null; affectedCategory: string | null;
+ affectedProduct: { name: string; sku: string } | null; verificationState: string | null;
+ realizedResult: unknown; savingsLedgers: unknown[]; createdAt: Date; updatedAt: Date;
+};
+
+/** Buyer-facing findings never carry supplier identity, source URLs or private evidence. */
+function toBuyerOpportunity(row:BuyerOpportunityRow){
+ return {
+  id:row.id,
+  uuid:row.uuid,
+  type:row.type,
+  status:row.status,
+  title:row.title,
+  description:row.description,
+  baseline:row.baseline,
+  currentValue:row.currentValue,
+  potentialImpact:row.potentialImpact,
+  confidence:row.confidence,
+  recommendedAction:row.recommendedAction,
+  affectedProductId:row.affectedProductId,
+  affectedCategory:row.affectedCategory,
+  affectedProduct:row.affectedProduct?{name:row.affectedProduct.name,sku:row.affectedProduct.sku}:null,
+  verificationState:row.verificationState,
+  realizedResult:row.realizedResult,
+  savingsLedgers:row.savingsLedgers,
+  createdAt:row.createdAt,
+  updatedAt:row.updatedAt,
+ };
+}
+
 export async function GET(){
  const u=await getActor();if(!u)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401});if(!['HOTEL','ADMIN'].includes(u.platformRole))return NextResponse.json({error:'HOTEL_ROLE_REQUIRED'},{status:403});
- const opportunities=await prisma.opportunity.findMany({where:{tenantId:u.tenantId,deletedAt:null},include:{affectedSupplier:{select:{name:true}},affectedProduct:{select:{name:true,sku:true}},savingsLedgers:{select:{status:true,realizedAmount:true,verifiedAmount:true,potentialSaving:true}}},orderBy:{createdAt:'desc'},take:100});
- return NextResponse.json({opportunities,canVerifyOutcomes:reviewer(u)});
+ const opportunities=await prisma.opportunity.findMany({where:{tenantId:u.tenantId,deletedAt:null},include:{affectedProduct:{select:{name:true,sku:true}},savingsLedgers:{select:{status:true,realizedAmount:true,verifiedAmount:true,potentialSaving:true}}},orderBy:{createdAt:'desc'},take:100});
+ return NextResponse.json({opportunities:opportunities.map(toBuyerOpportunity),canVerifyOutcomes:reviewer(u)});
 }
 export async function PATCH(req:Request){
  const u=await getActor();if(!u)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401});if(!['HOTEL','ADMIN'].includes(u.platformRole))return NextResponse.json({error:'HOTEL_ROLE_REQUIRED'},{status:403});

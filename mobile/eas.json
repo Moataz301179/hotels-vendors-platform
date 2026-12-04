@@ -14,7 +14,8 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0"
+        "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0",
+        "EXPO_PUBLIC_HOVIN_DEV_SIGNIN": "1"
       }
     },
     "preview": {
@@ -26,7 +27,8 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0"
+        "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0",
+        "EXPO_PUBLIC_HOVIN_DEV_SIGNIN": "1"
       }
     },
     "production": {
@@ -39,6 +41,7 @@
       },
       "env": {
         "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0",
+        "EXPO_PUBLIC_HOVIN_DEV_SIGNIN": "0",
         "EXPO_PUBLIC_HOVIN_API_ORIGIN": "https://www.hotelsvendors.com"
       }
     }

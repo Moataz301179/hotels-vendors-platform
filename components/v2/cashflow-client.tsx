@@ -76,8 +76,9 @@ export function CashflowClient() {
     <header className={styles.hero}>
       <div>
         <span className="eyebrow">Cashflow · Money in view</span>
+        <h1 className="sr-only">Cashflow</h1>
         <h2>Where the money sits, what is due, what is still in motion.</h2>
-        <p>Hotel sees credit on terms; supplier sees cash via funder; funder sees referrals; admin sees overview. Cash price never shown to hotel; funder fee never shown to hotel.</p>
+        <p>Recorded cashflow context by role. Commercial terms, cash pricing and funder fees are never displayed to a buyer.</p>
       </div>
       <div className={styles.metrics} aria-label="Cashflow summary">
         <div className={styles.metric}><span>Open orders</span><strong>{pending}</strong></div>
@@ -93,7 +94,7 @@ export function CashflowClient() {
         <div>
           <span className="eyebrow">Factoring status</span>
           <h2 id="cashflow-requests-title">Factoring requests</h2>
-          <p>One ETA UUID = one factoring. No double-financing. 88 in 48h via licensed funder.</p>
+          <p>One ETA UUID = one factoring request. No double-financing. Timelines and terms are recorded on the referral, not assumed here.</p>
         </div>
         <Landmark size={24} aria-hidden="true" />
       </div>
@@ -104,7 +105,7 @@ export function CashflowClient() {
               <tr>
                 <th>Status</th>
                 <th>Requested</th>
-                <th>Company</th>
+                <th>Partner</th>
                 <th>Disbursed</th>
                 <th>Settled</th>
               </tr>
@@ -114,7 +115,7 @@ export function CashflowClient() {
                 <tr key={r.id}>
                   <td><span className={`chip ${statusTone(r.status)}`}>{r.status}</span></td>
                   <td className={styles.numeric}>{number(r.requestedAmount).toLocaleString('en-EG')} EGP</td>
-                  <td>{r.factoringCompanyId ?? '—'}</td>
+                  <td>Partner reference withheld</td>
                   <td>{r.disbursedAt ? new Date(r.disbursedAt).toLocaleDateString('en-EG') : '—'}</td>
                   <td>{r.settledAt ? new Date(r.settledAt).toLocaleDateString('en-EG') : '—'}</td>
                 </tr>
@@ -153,7 +154,7 @@ export function CashflowClient() {
                   <td>{o.orderNumber ?? o.id.slice(-8).toUpperCase()}</td>
                   <td><span className={`chip ${statusTone(o.status)}`}>{o.status}</span></td>
                   <td className={styles.numeric}>{number(o.total).toLocaleString('en-EG')} EGP</td>
-                  <td>{o.status === 'PENDING_APPROVAL' ? '90 days @ 0%' : o.status === 'APPROVED' ? '90 days @ 0%' : 'Per terms'}</td>
+                  <td>Per recorded terms</td>
                 </tr>
               ))}
             </tbody>
@@ -165,7 +166,7 @@ export function CashflowClient() {
     </section>
 
     <p className={styles.disclaimer}>
-      Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
+      HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.
     </p>
   </div>;
 }

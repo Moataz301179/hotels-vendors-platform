@@ -117,9 +117,19 @@ export default function Receive() {
             if (!data) return;
             scanLocked.current = true;
             const isDeliveryCode = /^\d{6}$/.test(data);
-            setNote(isDeliveryCode ? `${t("receive.code.scanned")}: ${data}` : `${t("receive.item.scanned")}: ${data}`);
             setScanMode(false);
             setCameraOpen(false);
+            if (isDeliveryCode) {
+              setNote(`${t("receive.code.scanned")}: ${data}`);
+              // The server matches the code against this order and tenant and
+              // records the confirmation. A local note alone would be evidence
+              // of nothing.
+              void phone.client().confirmDeliveryCode(orderId, data)
+                .then(() => setNote(t("receive.code.confirmed")))
+                .catch((error: unknown) => setNote(error instanceof HovinApiError ? error.message : t("state.error")));
+            } else {
+              setNote(`${t("receive.item.scanned")}: ${data}`);
+            }
             setTimeout(() => { scanLocked.current = false; }, 800);
           } : undefined}
         />

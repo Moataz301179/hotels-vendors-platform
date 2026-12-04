@@ -90,8 +90,6 @@
 }
 
 .card {
-  max-height: 520px;
-  overflow-y: auto;
   padding: 0;
   --card-bg: var(--hv-bg-surface);
   --card-ink: var(--hv-text-primary);
@@ -100,7 +98,7 @@
   --card-cta: var(--hv-button-bg);
   --card-cta-ink: var(--hv-button-text);
   display: flex;
-  height: 100%;
+  height: auto;
   min-width: 0;
   flex-direction: column;
   border: 1px solid var(--card-line);
@@ -114,7 +112,7 @@
   display: block;
   width: 100%;
   flex: none;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   place-items: center;
   margin: 0;
   padding: 0;
@@ -123,22 +121,6 @@
   border-radius:0px;
   background: var(--hv-bg-surface);
 }
-
-.reject {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: 10px;
-  inset-inline-end: 10px;
-  padding: 5px 7px;
-  border: 1px solid var(--card-line);
-  border-radius:0px;
-  background: var(--card-bg);
-  color: var(--card-ink);
-  font: 700 10px var(--font-mono);
-  cursor: pointer;
-}
-.reject:disabled { opacity: .5; cursor: wait; }
-.error { grid-column: 1 / -1; color: var(--hv-text-primary); }
 
 .frame img {
   position: absolute;
@@ -182,9 +164,9 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
-  padding: 12px 14px;
+  padding: 14px 16px;
 }
 
 .categoryRow {
@@ -257,7 +239,7 @@
   aspect-ratio: 3 / 2;
   flex: none;
   place-items: center;
-  padding: 6px;
+  padding: 12px;
   border: 1px solid var(--card-line);
   background: var(--hv-bg-surface);
 }
@@ -304,9 +286,9 @@
 .actions {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 10px;
   margin-block-start: auto;
-  padding-block-start: 12px;
+  padding-block-start: 14px;
 }
 
 .primaryAction,
@@ -412,10 +394,10 @@
     grid-template-columns: 1fr;
   }
 
-  .frame { aspect-ratio: 16 / 10; }
+  .frame { aspect-ratio: 4 / 3; }
 }
 
-.card:hover, .card:focus-within { border-color: var(--hv-text-primary); }
+.card:hover, .card:focus-within { border-color: var(--hv-accent-focus); }
 .actions svg { flex: none; }
 .secondaryAction { background: var(--hv-bg-surface); }
 

@@ -1,9 +1,8 @@
 "use client";
 
-import { EditorialMark, ArrowRight, ArrowUpRight, FileText } from "@/components/ui/editorial-marks";
+import { ArrowRight } from "@/components/ui/editorial-marks";
 import Image from "next/image";
 import Link from "next/link";
-import { HeroCarousel, type HeroSlide } from "./hero-carousel";
 import {
   Check,
   CircleDollarSign,
@@ -21,7 +20,7 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import type { TranslationKey } from "@/lib/i18n/translations";
 
@@ -31,6 +30,7 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
+import { ProductStory } from "./product-story";
 
 type FeaturedProduct = {
   id: string;
@@ -46,6 +46,7 @@ type OperatingArea = {
   code: string;
   title: string;
   shortTitle: string;
+  group: string;
   subcategories: readonly string[];
   image: string;
   imageAlt: string;
@@ -57,68 +58,20 @@ type SupplierMark = {
   logo: string;
 };
 
+type CatalogueTotals = {
+  supplierCount: number;
+  productCount: number;
+  updatedLabel: string;
+  registrySupplierCount?: number;
+};
+
 type HomepageEditorialProps = {
   supplierCount: number;
   operatingAreas: OperatingArea[];
   featuredProducts: FeaturedProduct[];
   supplierMarks: SupplierMark[];
+  catalogueTotals: CatalogueTotals;
 };
-
-const areaMarks = {
-  "01": "dining", "02": "linen", "03": "room", "04": "engineering",
-  "05": "furniture", "06": "technology", "07": "service",
-} as const;
-
-const heroSlides: readonly HeroSlide[] = [
-  {
-    src: "/catalog/category-furniture.jpg",
-    alt: "Hotel lounge furniture and textiles specified for a hospitality fit-out",
-    label: "FF&E / guest-facing interiors",
-    objectPosition: "center 58%",
-  },
-  {
-    src: "/category-food-beverage-v2.jpg",
-    alt: "Chef preparing ingredients in a professional hotel kitchen",
-    label: "Food & beverage / daily service",
-    objectPosition: "center 50%",
-  },
-  {
-    src: "/category-housekeeping.png",
-    alt: "Housekeeping linen and cleaning supplies staged for room turnover",
-    label: "Housekeeping / linen & chemical supply",
-    objectPosition: "center 52%",
-  },
-  {
-    src: "/category-guest-supplies.png",
-    alt: "Guest amenities arranged for a hotel room replenishment cycle",
-    label: "Guest rooms / replenishment",
-    objectPosition: "center 48%",
-  },
-  {
-    src: "/category-hotel-technology.jpg",
-    alt: "Connected guest-room technology and property controls",
-    label: "Technology / connected property",
-    objectPosition: "center 50%",
-  },
-];
-
-function rotated<T>(items: readonly T[], seed: number) {
-  if (!items.length) return [] as T[];
-  const offset = ((seed % items.length) + items.length) % items.length;
-  return [...items.slice(offset), ...items.slice(0, offset)];
-}
-
-function autonomousSeed(length: number) {
-  if (!length) return 0;
-  try {
-    const bytes = new Uint32Array(1);
-    crypto.getRandomValues(bytes);
-    return bytes[0] % length;
-  } catch {
-    return Math.floor(Math.random() * length);
-  }
-}
-
 
 const procurementStages = [
   {
@@ -268,9 +221,119 @@ const operatingAreaCopy: Record<string, { title: TranslationKey; shortTitle: Tra
   "03": { title: "areas.guestRooms", shortTitle: "areas.guestRoomsShort" },
   "04": { title: "areas.engineering", shortTitle: "areas.engineeringShort" },
   "05": { title: "areas.furniture", shortTitle: "areas.furnitureShort" },
-  "06": { title: "areas.technology", shortTitle: "areas.technologyShort" },
-  "07": { title: "areas.services", shortTitle: "areas.servicesShort" },
+  "06": { title: "areas.services", shortTitle: "areas.servicesShort" },
+  "07": { title: "areas.safety", shortTitle: "areas.safetyShort" },
+  "08": { title: "areas.technology", shortTitle: "areas.technologyShort" },
+  "09": { title: "areas.uniforms", shortTitle: "areas.uniformsShort" },
 };
+
+const atelierRoles = [
+  {
+    id: "hotels",
+    labelEn: "Hotels",
+    labelAr: "الفنادق",
+    headingEn: "From what you need to what arrives.",
+    headingAr: "من ما تحتاجه إلى ما يصل.",
+    bodyEn:
+      "Define the requirement, review sourcing options and keep the purchase record through receiving and reconciliation.",
+    bodyAr:
+      "تحديد المتطلب، مراجعة خيارات التوريد، والاحتفاظ بسجل الشراء حتى الاستلام والتسوية.",
+  },
+  {
+    id: "suppliers",
+    labelEn: "Suppliers",
+    labelAr: "الموردون",
+    headingEn: "Respond against one record.",
+    headingAr: "الاستجابة مقابل سجل واحد.",
+    bodyEn:
+      "Respond to requirements and provide product, quote and fulfilment information against the same purchase record.",
+    bodyAr:
+      "الاستجابة للمتطلبات وتقديم معلومات المنتج والعرض والتنفيذ مقابل سجل الشراء نفسه.",
+  },
+  {
+    id: "funders",
+    labelEn: "Funders",
+    labelAr: "الممولون",
+    headingEn: "A separate funding conversation.",
+    headingAr: "حوار تمويل منفصل.",
+    bodyEn:
+      "Review a funding request when funding is needed, linked to the same purchase record. Funding is conditional and does not imply approval or guaranteed settlement.",
+    bodyAr:
+      "مراجعة طلب تمويل عند الحاجة إليه، مرتبطًا بسجل الشراء نفسه. التمويل مشروط ولا يعني الموافقة أو تسوية مضمونة.",
+  },
+] as const;
+
+const atelierSteps = [
+  {
+    id: "request",
+    number: "01",
+    labelEn: "Request",
+    labelAr: "طلب",
+    headingEn: "Request",
+    headingAr: "طلب",
+    bodyEn: "Describe the hotel's requirement and quantities.",
+    bodyAr: "وصف متطلب الفندق والكميات.",
+  },
+  {
+    id: "approve",
+    number: "02",
+    labelEn: "Approve",
+    labelAr: "موافقة",
+    headingEn: "Approve",
+    headingAr: "موافقة",
+    bodyEn: "The accountable authorized reviewer reviews the proposed purchase.",
+    bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
+  },
+  {
+    id: "order",
+    number: "03",
+    labelEn: "Order",
+    labelAr: "طلبية",
+    headingEn: "Order",
+    headingAr: "طلبية",
+    bodyEn: "Record the authorized purchase against the same purchase record.",
+    bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
+  },
+  {
+    id: "receive",
+    number: "04",
+    labelEn: "Receive",
+    labelAr: "استلام",
+    headingEn: "Receive",
+    headingAr: "استلام",
+    bodyEn: "Record quantities received and any differences against that record.",
+    bodyAr: "تسجيل الكميات المستلمة وأي فروق مقابل السجل نفسه.",
+  },
+  {
+    id: "reconcile",
+    number: "05",
+    labelEn: "Reconcile",
+    labelAr: "تسوية",
+    headingEn: "Reconcile",
+    headingAr: "تسوية",
+    bodyEn: "Compare purchase, receiving and invoice records and identify differences.",
+    bodyAr: "مقارنة سجلات الشراء والاستلام والفاتورة وتحديد الفروق.",
+  },
+] as const;
+
+function moveAtelierTabFocus(
+  event: KeyboardEvent<HTMLButtonElement>,
+  index: number,
+  count: number,
+  refs: { current: Array<HTMLButtonElement | null> },
+  select: (next: number) => void,
+) {
+  let next = index;
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % count;
+  else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + count) % count;
+  else if (event.key === "Home") next = 0;
+  else if (event.key === "End") next = count - 1;
+  else return;
+
+  event.preventDefault();
+  select(next);
+  refs.current[next]?.focus();
+}
 
 function cleanTitle(value: string) {
   return value.replace(/\s+/g, " ").trim();
@@ -281,116 +344,202 @@ export function HomepageEditorial({
   operatingAreas,
   featuredProducts,
   supplierMarks,
+  catalogueTotals,
 }: HomepageEditorialProps) {
-  const { isArabic, t } = useLanguage();
-  const [gallerySeed, setGallerySeed] = useState(0);
-
-  useEffect(() => {
-    const kickoff = window.setTimeout(() => {
-      setGallerySeed(autonomousSeed(Math.max(featuredProducts.length, supplierMarks.length)));
-    }, 0);
-    const timer = window.setInterval(() => {
-      setGallerySeed((current) => current + 1);
-    }, 18000);
-    return () => {
-      window.clearTimeout(kickoff);
-      window.clearInterval(timer);
-    };
-  }, [featuredProducts.length, supplierMarks.length]);
-
-  const galleryProducts = useMemo(
-    () => rotated(featuredProducts, gallerySeed).slice(0, 8),
-    [featuredProducts, gallerySeed],
-  );
-  const galleryMarks = useMemo(
-    () => rotated(supplierMarks, gallerySeed).slice(0, 24),
-    [supplierMarks, gallerySeed],
-  );
+  const { isArabic } = useLanguage();
+  const [activeRole, setActiveRole] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+  const roleTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const stepTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const rolePanelId = useId();
+  const stepPanelId = useId();
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-homepage>
       <section className={styles.hero} aria-labelledby="home-hero-title">
-        <div className={styles.heroTop}>
-          <div className={styles.heroTopInner}>
-            <p className={styles.heroKicker}>{t("home.kicker")}</p>
-
-            <EditorialReveal className={styles.heroCopy}>
-              <h1 id="home-hero-title">{t("home.headline")}</h1>
-              <div className={styles.heroActionRow}>
-                <p className={styles.heroSubhead}>
-                  {isArabic ? `${supplierCount} ${t("home.subhead")}` : `${supplierCount} verified suppliers across 07 operating areas. ETA e-invoicing. 48-hour settlement.`}
-                </p>
-                <div className={styles.heroActions}>
-                  <Link href="/marketplace" className={styles.primaryButton}>
-                    {t("home.explore")} <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                  <Link href="/suppliers/registry" className={styles.secondaryButton}>
-                    {t("home.browseSuppliers")}
-                  </Link>
-                </div>
-              </div>
-            </EditorialReveal>
+        <div className={styles.atelierOpening}>
+          <div className={styles.atelierTitle}>
+            <p className={styles.atelierEyebrow}>
+              {isArabic ? "المشتريات الفندقية، بعناية." : "HOTEL PURCHASING, CONSIDERED."}
+            </p>
+            <h1 id="home-hero-title">
+              {isArabic ? (
+                <>كل فندق. كل عملية شراء.<br /><em>قرار أكثر ذكاءً.</em></>
+              ) : (
+                <>Every property. Every purchase.<br /><em>A smarter decision.</em></>
+              )}
+            </h1>
+            <p className={styles.atelierLead}>
+              {isArabic
+                ? "خطّط للاحتياجات، راجع الميزانية، واربط قرارات الشراء بدليل الاستلام مع Hotels Vendors وHOVIN."
+                : "Plan what you need. Review the budget. Connect purchasing decisions to receiving evidence with Hotels Vendors and HOVIN."}
+            </p>
           </div>
-        </div>
 
-        <div className={styles.heroShowcase}>
-          <div className={styles.heroShowcaseInner}>
-            <div className={styles.heroFrame}>
-              <HeroCarousel slides={heroSlides} />
-              <div className={styles.heroStatusBar}>
-                <span>
-                  <strong>{t("home.procurementContext")}</strong> {t("home.contextDetail")}
-                </span>
-                <span>
-                  {t("home.networkSummary")}
-                </span>
+          <div className={styles.atelierGallery}>
+            <figure className={`${styles.atelierFigure} ${styles.atelierProperty}`}>
+              <div className={styles.atelierPhotoFrame}>
+                <Image
+                  src="/atelier-lobby.jpg"
+                  alt="Lounge seating and chandeliers inside a hotel"
+                  width={1920}
+                  height={1080}
+                  priority
+                  sizes="100vw"
+                  className={styles.atelierPhoto}
+                />
               </div>
-            </div>
-          </div>
-        </div>
+              <figcaption>THE PROPERTY</figcaption>
+            </figure>
 
-        <div className={styles.heroMetricsShell}>
-          <div className={styles.heroKpis} aria-label={t("home.kpi.suppliers")}>
-            <div className={styles.heroKpi}>
-              <strong>{supplierCount}</strong>
-              <span>{t("home.kpi.suppliers")}</span>
+            <div className={styles.atelierNote}>
+              <strong>ONE<br />PURCHASE.</strong>
+              <p>Different responsibilities.<br />A connected way forward.</p>
             </div>
-            <div className={styles.heroKpi}>
-              <strong>48h</strong>
-              <span>{t("home.kpi.settlement")}</span>
+
+            <figure className={`${styles.atelierFigure} ${styles.atelierPeople}`}>
+              <div className={styles.atelierPhotoFrame}>
+                <Image
+                  src="/atelier-people.webp"
+                  alt="Hotel operator and property staff at work"
+                  width={1536}
+                  height={1024}
+                  sizes="(max-width: 650px) 50vw, 420px"
+                  className={styles.atelierPhoto}
+                />
+              </div>
+              <figcaption>THE PEOPLE</figcaption>
+            </figure>
+          </div>
+
+
+          <div className={styles.atelierEngagement}>
+            <p className={styles.atelierScopeNote}>
+              {isArabic
+                ? "هذه نظرة إلى الطريقة المقصودة لترابط الخطوات، وليست دليلاً على أن جميع المسارات مفعّلة."
+                : "How the intended process fits together — not proof that every flow is live."}
+            </p>
+
+            <div className={styles.atelierRoles}>
+              <p className={styles.atelierSectionLabel}>
+                {isArabic ? "الأشخاص حول عملية الشراء" : "THE PEOPLE AROUND THE PURCHASE"}
+              </p>
+              <div
+                className={styles.atelierRoleTabs}
+                role="tablist"
+                aria-label={isArabic ? "استكشف أدوار المشاركين" : "Explore participant roles"}
+              >
+                {atelierRoles.map((role, index) => (
+                  <button
+                    key={role.id}
+                    ref={(node) => {
+                      roleTabRefs.current[index] = node;
+                    }}
+                    id={`${rolePanelId}-tab-${role.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === activeRole}
+                    aria-controls={`${rolePanelId}-panel`}
+                    tabIndex={index === activeRole ? 0 : -1}
+                    className={styles.atelierRoleTab}
+                    onClick={() => setActiveRole(index)}
+                    onKeyDown={(event) =>
+                      moveAtelierTabFocus(event, index, atelierRoles.length, roleTabRefs, setActiveRole)
+                    }
+                  >
+                    {isArabic ? role.labelAr : role.labelEn} <span aria-hidden="true">↗</span>
+                  </button>
+                ))}
+              </div>
+              <div
+                className={styles.atelierRoleCopy}
+                id={`${rolePanelId}-panel`}
+                role="tabpanel"
+                aria-labelledby={`${rolePanelId}-tab-${atelierRoles[activeRole].id}`}
+                tabIndex={0}
+                aria-live="polite"
+              >
+                <h3>{isArabic ? atelierRoles[activeRole].headingAr : atelierRoles[activeRole].headingEn}</h3>
+                <p>{isArabic ? atelierRoles[activeRole].bodyAr : atelierRoles[activeRole].bodyEn}</p>
+              </div>
+              <p className={styles.atelierDelivery}>
+                {isArabic
+                  ? "يتبع التسليم احتياجات الطلب. قد يقوم المورد بالتسليم مباشرة؛ ويشارك ناقل منفصل عند الحاجة إلى الشحن."
+                  : "Delivery follows the order's needs. The supplier may deliver directly; a separate carrier participates when shipping is needed."}
+              </p>
             </div>
-            <div className={styles.heroKpi}>
-              <strong>ETA</strong>
-              <span>{t("home.kpi.eta")}</span>
+
+            <div className={styles.atelierFlow}>
+              <p className={styles.atelierSectionLabel}>
+                {isArabic ? "تتبع عملية شراء واحدة" : "FOLLOW ONE PURCHASE"}
+              </p>
+              <div
+                className={styles.atelierFlowButtons}
+                role="tablist"
+                aria-label={isArabic ? "مراحل الشراء" : "Purchase stages"}
+              >
+                {atelierSteps.map((step, index) => (
+                  <button
+                    key={step.id}
+                    ref={(node) => {
+                      stepTabRefs.current[index] = node;
+                    }}
+                    id={`${stepPanelId}-tab-${step.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === activeStep}
+                    aria-controls={`${stepPanelId}-panel`}
+                    tabIndex={index === activeStep ? 0 : -1}
+                    className={styles.atelierFlowButton}
+                    onClick={() => setActiveStep(index)}
+                    onKeyDown={(event) =>
+                      moveAtelierTabFocus(event, index, atelierSteps.length, stepTabRefs, setActiveStep)
+                    }
+                  >
+                    <span>{step.number}</span>{isArabic ? step.labelAr : step.labelEn}
+                  </button>
+                ))}
+              </div>
+              <div
+                className={styles.atelierFlowDetail}
+                id={`${stepPanelId}-panel`}
+                role="tabpanel"
+                aria-labelledby={`${stepPanelId}-tab-${atelierSteps[activeStep].id}`}
+                tabIndex={0}
+                aria-live="polite"
+              >
+                <span>{atelierSteps[activeStep].number}</span>
+                <h3>{isArabic ? atelierSteps[activeStep].headingAr : atelierSteps[activeStep].headingEn}</h3>
+                <p>{isArabic ? atelierSteps[activeStep].bodyAr : atelierSteps[activeStep].bodyEn}</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <ProcurementTrail />
+      <ProductStory />
+      <SupplierNetwork marks={supplierMarks} supplierCount={supplierCount} isArabic={isArabic} />
 
       <OperatingAreas areas={operatingAreas} />
 
-      <FeaturedProducts products={galleryProducts} supplierCount={supplierCount} />
-
-      <section className={styles.supplierSection} aria-labelledby="supplier-network-title">
-        <div className={styles.sectionShell}>
-          <EditorialReveal className={styles.sectionHeading}>
-            <div>
-              <p className={styles.kicker}>{t("home.supplierNetworkKicker")}</p>
-              <h2 id="supplier-network-title">{isArabic ? `${supplierCount} ${t("home.supplierNetworkTitle")}` : `${supplierCount} Suppliers. One Registry.`}</h2>
-            </div>
-            <Link href="/suppliers/registry" className={styles.textLink}>
-              {t("home.browseRegistry")} <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </EditorialReveal>
-          <SupplierMarquee marks={galleryMarks} />
-        </div>
-      </section>
+      <FeaturedProducts products={featuredProducts} catalogueTotals={catalogueTotals} />
 
       <RoleEntryStrip />
     </div>
   );
+}
+
+function SupplierNetwork({ marks, supplierCount, isArabic }: { marks: SupplierMark[]; supplierCount: number; isArabic: boolean }) {
+  const { t } = useLanguage();
+  return <section className={styles.supplierSection} aria-labelledby="supplier-network-title">
+    <div className={styles.sectionShell}>
+      <EditorialReveal className={styles.sectionHeading}>
+        <div><p className={styles.kicker}>{t("home.supplierNetworkKicker")}</p><h2 id="supplier-network-title">{isArabic ? `${supplierCount} ${t("home.supplierNetworkTitle")}` : `${supplierCount} Suppliers. One Registry.`}</h2></div>
+        <Link href="/suppliers/registry" className={styles.textLink}>{t("home.browseRegistry")} <ArrowRight size={15} aria-hidden="true" /></Link>
+      </EditorialReveal>
+      <SupplierMarquee marks={marks} />
+    </div>
+  </section>;
 }
 
 function ProcurementTrail() {
@@ -514,7 +663,7 @@ function ProcurementTrail() {
               <motion.div
                 key={stage.id}
                 className={styles.ledgerBody}
-                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
                 transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -590,40 +739,32 @@ function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
 
         <StaggerIndex className={styles.areaList}>
           {areas.map((area) => {
-            const areaMark = areaMarks[area.code as keyof typeof areaMarks] ?? "service";
             const localized = operatingAreaCopy[area.code];
             const title = localized ? t(localized.title) : area.title;
             const shortTitle = localized ? t(localized.shortTitle) : area.shortTitle;
             return (
               <StaggerIndexItem className={styles.areaItem} key={area.code}>
                 <Link
-                  href={`/marketplace?category=${encodeURIComponent(area.title)}`}
+                  href={`/marketplace?category=${encodeURIComponent(area.group)}`}
                   className={styles.areaRow}
                   aria-label={`${t("areas.open")}: ${title} · ${area.supplierCount} ${area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}`}
                 >
-                  <span className={styles.areaCode}>{area.code}</span>
-                  <span className={styles.areaIcon}>
-                    <EditorialMark kind={areaMark} size={18} />
-                  </span>
                   <span className={styles.areaThumb}>
                     <Image
                       src={area.image}
                       alt=""
                       fill
-                      sizes="64px"
+                      sizes="(max-width: 720px) 50vw, (max-width: 1100px) 33vw, 33vw"
                       className={styles.areaThumbImage}
                     />
                   </span>
-                  <span className={styles.areaTitle}>
-                    <strong>{title}</strong>
-                    <small>{shortTitle}</small>
-                  </span>
-                  <span className={styles.areaCount}>
-                    <strong>{area.supplierCount}</strong>
-                    <small>{area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}</small>
-                  </span>
-                  <span className={styles.areaOpenLink}>
-                    {t("areas.open")} <ArrowRight size={15} aria-hidden="true" />
+                  <span className={styles.areaCardContent}>
+                    <span className={styles.areaTitle}>
+                      <span className={styles.areaCode}>{area.code}</span>
+                      <strong>{title}</strong>
+                      <small>{shortTitle}</small>
+                    </span>
+                    <span className={styles.areaCount}><strong>{area.supplierCount}</strong><small>{area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}</small></span>
                   </span>
                 </Link>
               </StaggerIndexItem>
@@ -637,12 +778,11 @@ function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
 
 function FeaturedProducts({
   products,
-  supplierCount,
+  catalogueTotals,
 }: {
   products: FeaturedProduct[];
-  supplierCount: number;
+  catalogueTotals: CatalogueTotals;
 }) {
-  const reduceMotion = useReducedMotion();
   const { t } = useLanguage();
 
   return (
@@ -650,49 +790,31 @@ function FeaturedProducts({
       <div className={styles.sectionShell}>
         <EditorialReveal className={styles.sectionHeading}>
           <div>
-            <p className={styles.kicker}>{t("products.kicker")}</p>
-            <h2 id="featured-products-title">
-              {t("products.title")}
-            </h2>
+            <p className={styles.kicker}>{t("products.previewKicker")}</p>
+            <h2 id="featured-products-title">{t("products.previewTitle")}</h2>
+            <Link href="/marketplace" className={`${styles.textLink} ${styles.sectionHeadingLink}`}>
+              {t("products.browseCatalogue")} <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
-          <p>{t("products.description")}</p>
+          <p>{t("products.previewDescription")}</p>
         </EditorialReveal>
 
-        <div className={styles.categorySupplierBar}>
-          <p>
-            {t("products.featured")} · {t("products.showing")} <strong>{products.length}</strong> {t("products.of")}{" "}
-            <strong>{supplierCount}</strong> {t("products.verified")}
-          </p>
-          <Link href="/suppliers/registry" className={styles.categorySupplierAction}>
-            {t("products.viewAll")} ({supplierCount}) <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
+        <CatalogueTotalsStrip totals={catalogueTotals} />
 
         <div className={styles.productGrid}>
-          {products.map((product, index) => {
+          {products.map((product) => {
             const unitLabel = [product.unitOfMeasure, product.packSize].filter(Boolean).join(" · ");
-            const productQuery = encodeURIComponent(product.productTitle);
             return (
-              <motion.article
+              <article
                 key={product.id}
                 className={styles.productCard}
-                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.55,
-                  delay: reduceMotion ? 0 : Math.min(index * 0.04, 0.24),
-                  ease: [0.16, 1, 0.3, 1],
-                }}
               >
                 <div className={styles.productFrame}>
-                  <motion.img
+                  <img
                     src={product.productImage}
                     alt={cleanTitle(product.productTitle)}
                     loading="lazy"
                     decoding="async"
-                    whileHover={reduceMotion ? undefined : { scale: 1.025 }}
-                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   />
                 </div>
                 <div className={`${styles.productCaption} hv-observation-body`}>
@@ -707,20 +829,14 @@ function FeaturedProducts({
                   ) : null}
                   <div className={styles.productActions}>
                     <Link
-                      href={`/workspace/marketplace?product=${productQuery}&intent=spec-sheet`}
+                      href={`/marketplace?productId=${encodeURIComponent(product.id)}`}
                       className={styles.productPrimaryAction}
                     >
-                      <FileText size={16} aria-hidden="true" /> {t("products.requestSpec")}
-                    </Link>
-                    <Link
-                      href={`/workspace/marketplace?product=${productQuery}&intent=sample-quote`}
-                      className={styles.productSecondaryAction}
-                    >
-                      {t("products.quoteSample")} <ArrowUpRight size={16} aria-hidden="true" />
+                      {t("products.viewInMarketplace")} <ArrowRight size={16} aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>
@@ -729,58 +845,57 @@ function FeaturedProducts({
   );
 }
 
-function SupplierMarquee({ marks }: { marks: SupplierMark[] }) {
+function CatalogueTotalsStrip({ totals }: { totals: CatalogueTotals }) {
   const { t } = useLanguage();
-  const marqueeRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-  const isInView = useInView(marqueeRef, { amount: 0.1 });
-  const visibleMarks = marks.slice(0, 24);
+  const hasTotals = typeof totals.supplierCount === "number" && typeof totals.productCount === "number";
 
   return (
-    <div ref={marqueeRef} className={styles.marqueeViewport}>
-      <motion.div
-        className={styles.marqueeTrack}
-        animate={isInView && !reduceMotion ? { x: ["0%", "-50%"] } : { x: "0%" }}
-        transition={
-          isInView && !reduceMotion
-            ? { duration: 44, repeat: Infinity, ease: "linear" }
-            : { duration: 0 }
-        }
-      >
-        <div className={styles.marqueeGroup}>
-          {visibleMarks.map((mark) => (
-            <Link
-              key={mark.name}
-              href="/suppliers/registry"
-              className={styles.marqueeMark}
-              aria-label={`${t("registry.browse")}: ${mark.name}`}
-            >
-              <Image
-                src={mark.logo}
-                alt=""
-                width={150}
-                height={36}
-                sizes="150px"
-                className={styles.marqueeLogo}
-              />
-            </Link>
-          ))}
-        </div>
-        <div className={styles.marqueeGroup} aria-hidden="true">
-          {visibleMarks.map((mark) => (
-            <span key={`${mark.name}-duplicate`} className={styles.marqueeMark}>
-              <Image
-                src={mark.logo}
-                alt=""
-                width={150}
-                height={36}
-                sizes="150px"
-                className={styles.marqueeLogo}
-              />
-            </span>
-          ))}
-        </div>
-      </motion.div>
+    <div className={styles.catalogueTotals} aria-label={t("products.totalsTitle")}>
+      <div className={styles.catalogueTotal}>
+        <strong>{typeof totals.registrySupplierCount === "number" ? totals.registrySupplierCount : t("products.totalUnavailable")}</strong>
+        <span>{t("products.totalRegistrySuppliers")}</span>
+      </div>
+      <div className={styles.catalogueTotal}>
+        <strong>{typeof totals.supplierCount === "number" ? totals.supplierCount : t("products.totalUnavailable")}</strong>
+        <span>{t("products.totalSuppliers")}</span>
+      </div>
+      <div className={styles.catalogueTotal}>
+        <strong>{typeof totals.productCount === "number" ? totals.productCount : t("products.totalUnavailable")}</strong>
+        <span>{t("products.totalProducts")}</span>
+      </div>
+      <p className={styles.catalogueTotalsBasis}>
+        {hasTotals && totals.updatedLabel
+          ? t("products.totalsBasis", { date: totals.updatedLabel })
+          : t("products.totalsUnavailable")}
+      </p>
+    </div>
+  );
+}
+
+function SupplierMarquee({ marks }: { marks: SupplierMark[] }) {
+  const { t } = useLanguage();
+
+  return (
+    <div className={styles.marqueeViewport}>
+      <div className={styles.marqueeTrack}>
+        {marks.map((mark) => (
+          <Link
+            key={mark.name}
+            href="/suppliers/registry"
+            className={styles.marqueeMark}
+            aria-label={`${t("registry.browse")}: ${mark.name}`}
+          >
+            <Image
+              src={mark.logo}
+              alt=""
+              width={150}
+              height={36}
+              sizes="150px"
+              className={styles.marqueeLogo}
+            />
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

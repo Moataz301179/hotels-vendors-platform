@@ -1,6 +1,6 @@
 # Per-role dashboard design brief — Version C "Network Workbench"
 
-**Status:** Proposed design direction for owner approval. No implementation is authorized.
+**Status:** Direction selected by the owner; implementation is authorized for this repository. This design decision is not a release approval.
 
 ## 1. Why this document exists
 
@@ -53,20 +53,21 @@ bar.
 - Motion explains state change (a version superseding, a line pausing, a confidence band narrowing).
   It never performs for its own sake.
 
-### The visual-direction conflict that must be resolved
+### Binding owner decision — G7 dark glassmorphism
 
-Two project sources currently disagree and I will not silently pick one:
+Two project sources previously disagreed:
 
 - **AGENTS.md G7** specifies *dark mode glassmorphism* — translucent layers, `bg-white/5`,
   `border-white/10`, `backdrop-blur`.
 - **`hv-visual-design-system`** specifies porcelain/off-white and mist-grey surfaces with precise
-  charcoal, restrained ice-blue, and explicitly says to avoid glassmorphism overload.
+  charcoal, restrained ice-blue, and advises against glassmorphism overload.
 
-Version C was selected as dark/ice-blue and G7-compatible, but the newer design skill points toward
-a light editorial system. My recommendation is a **synthesis**: charcoal/ink workbench shell with
-porcelain data surfaces and restrained ice-blue signal — genuinely dark at the frame level, but
-with opaque, highly legible data planes rather than stacked translucency. This satisfies G7's
-institutional seriousness while meeting the anti-slop rule. Owner decision required.
+The owner has decided: **G7 dark glassmorphism is canonical for all five dashboards.** The
+porcelain/charcoal/ice-blue "synthesis" is rejected, and the `hv-visual-design-system` warm-paper
+language does not override this decision for dashboards. Public marketing may remain editorial.
+Dashboard surfaces will use restrained translucent glass over a dark institutional shell, sparse
+functional status colour, medium-high data density and AA contrast. This records a design decision
+only: it is not a G7/CRO signature, audit sign-off, or claim of release readiness.
 
 ## 4. Screen inventory — one primary screen per role
 

@@ -152,7 +152,7 @@ export function HotelIntegrationClient() {
     </section>
 
     <p className={styles.disclaimer}>
-      Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
+      HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.
     </p>
   </div>;
 }

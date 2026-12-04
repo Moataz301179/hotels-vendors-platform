@@ -6,6 +6,7 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { unreadCount } from "@/lib/notifications/service";
 import { planMobileWorkspace, phonePermissions, RECEIVING_ROLES, type MobilePlan } from "@/lib/mobile/workspace";
 import { carrierCheckpoints, proposeNextAction, type Proposal, type WorkFacts } from "@/lib/mobile/intelligence";
+import { getHotelCreditAvailability } from "@/lib/finance/credit-availability";
 
 export type PhoneActor = {
   id: string;
@@ -362,17 +363,36 @@ function publicItem(item: {
 export async function loadPhoneOrder(actor: PhoneActor, plan: MobilePlan, orderId: string) {
   const tracking = await loadTracking(actor, plan, orderId);
   if (!tracking) return null;
-  const code = plan.capabilities.includes("delivery-code")
-    ? await ensureDeliveryCode(actor, plan, orderId)
-    : null;
-  return { ...tracking, deliveryCode: code };
+  const [code, items] = await Promise.all([
+    plan.capabilities.includes("delivery-code") ? ensureDeliveryCode(actor, plan, orderId) : Promise.resolve(null),
+    loadOrderItems(actor, plan, orderId),
+  ]);
+  return { ...tracking, deliveryCode: code, items };
+}
+
+async function loadOrderItems(actor: PhoneActor, plan: MobilePlan, orderId: string) {
+  if (plan.workspace === "hotel") {
+    const order = await prisma.order.findFirst({
+      where: { id: orderId, tenantId: actor.tenantId, deletedAt: null },
+      select: { items: { where: { deletedAt: null }, select: { id: true, quantity: true, receivedQuantity: true, product: { select: { id: true, name: true, sku: true, unitOfMeasure: true } } } } },
+    });
+    return (order?.items ?? []).map(publicItem);
+  }
+  if (plan.workspace === "supplier" && actor.supplierId) {
+    const order = await prisma.order.findFirst({
+      where: { id: orderId, supplierId: actor.supplierId, tenantId: actor.tenantId, deletedAt: null },
+      select: { items: { where: { deletedAt: null }, select: { id: true, quantity: true, receivedQuantity: true, product: { select: { id: true, name: true, sku: true, unitOfMeasure: true } } } } },
+    });
+    return (order?.items ?? []).map(publicItem);
+  }
+  return [];
 }
 
 async function supplierTracking(actor: PhoneActor, orderId: string) {
   if (!actor.supplierId) return null;
   const order = await prisma.order.findFirst({
     where: { id: orderId, supplierId: actor.supplierId, tenantId: actor.tenantId, deletedAt: null },
-    select: { id: true, orderNumber: true, status: true, estimatedDelivery: true },
+    select: { id: true, orderNumber: true, status: true, estimatedDelivery: true, paymentGuaranteed: true, invoices: { where: { deletedAt: null }, select: { id: true }, take: 1 } },
   });
   if (!order) return null;
   const assignment = await prisma.carrierOrderAssignment.findFirst({
@@ -399,6 +419,8 @@ async function supplierTracking(actor: PhoneActor, orderId: string) {
     assignmentStatus: assignment?.status ?? null,
     originHub: shipment?.originHub ?? null,
     destinationHub: shipment?.destinationHub ?? null,
+    paymentGuaranteed: order.paymentGuaranteed,
+    invoiceIssued: order.invoices.length > 0,
     checkpoints: carrierCheckpoints({
       assignmentStatus: assignment?.status ?? null,
       shipmentStatus: shipment?.status ?? null,
@@ -441,7 +463,7 @@ export async function loadTracking(actor: PhoneActor, plan: MobilePlan, orderId:
     if (plan.workspace !== "hotel") return null;
     const order = await prisma.order.findFirst({
       where: { id: orderId, tenantId: actor.tenantId, deletedAt: null },
-      select: { id: true, orderNumber: true, status: true, estimatedDelivery: true },
+      select: { id: true, orderNumber: true, status: true, estimatedDelivery: true, paymentGuaranteed: true, invoices: { where: { deletedAt: null }, select: { id: true }, take: 1 } },
     });
     if (!order) return null;
     return {
@@ -453,6 +475,8 @@ export async function loadTracking(actor: PhoneActor, plan: MobilePlan, orderId:
       assignmentStatus: null,
       originHub: null,
       destinationHub: null,
+      paymentGuaranteed: order.paymentGuaranteed,
+      invoiceIssued: order.invoices.length > 0,
       checkpoints: carrierCheckpoints({
         assignmentStatus: null,
         shipmentStatus: null,
@@ -468,6 +492,9 @@ export async function loadTracking(actor: PhoneActor, plan: MobilePlan, orderId:
   if (plan.workspace === "hotel" && assignment.hotelTenantId !== actor.tenantId) return null;
   if (plan.workspace === "carrier-code" && assignment.carrierTenantId !== actor.tenantId) return null;
   const shipment = assignment.shipments[0] ?? null;
+  const orderFlags = plan.workspace === "hotel"
+    ? await prisma.order.findFirst({ where: { id: assignment.order.id, tenantId: actor.tenantId, deletedAt: null }, select: { paymentGuaranteed: true, invoices: { where: { deletedAt: null }, select: { id: true }, take: 1 } } })
+    : null;
   return {
     orderId: assignment.order.id,
     orderNumber: assignment.order.orderNumber,
@@ -477,6 +504,8 @@ export async function loadTracking(actor: PhoneActor, plan: MobilePlan, orderId:
     assignmentStatus: assignment.status,
     originHub: shipment?.originHub ?? null,
     destinationHub: shipment?.destinationHub ?? null,
+    paymentGuaranteed: orderFlags?.paymentGuaranteed ?? false,
+    invoiceIssued: (orderFlags?.invoices.length ?? 0) > 0,
     checkpoints: carrierCheckpoints({
       assignmentStatus: assignment.status,
       shipmentStatus: shipment?.status ?? null,

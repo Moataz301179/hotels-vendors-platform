@@ -32,7 +32,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = useState<ThemeMode>("light");
 
   useEffect(() => {
-    let active = true;
     const saved = localStorage.getItem("hv-accent-mode") as AccentMode | null;
     const initialAccent: AccentMode = saved === "lime" || saved === "orange" ? saved : "orange";
     document.documentElement.setAttribute("data-accent", initialAccent);
@@ -43,13 +42,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", initialMode);
     document.documentElement.style.colorScheme = initialMode;
-
-    Promise.resolve().then(() => {
-      if (!active) return;
-      setAccentState(initialAccent);
-      setModeState(initialMode);
-    });
-    return () => { active = false; };
+    setAccentState(initialAccent);
+    setModeState(initialMode);
   }, []);
 
   const setAccent = (mode: AccentMode) => {
@@ -71,7 +65,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   const toggleMode = () => {
-    setMode(mode === "light" ? "dark" : "light");
+    const documentMode = document.documentElement.getAttribute("data-theme");
+    const currentMode: ThemeMode = documentMode === "dark" || documentMode === "light" ? documentMode : mode;
+    setMode(currentMode === "light" ? "dark" : "light");
   };
 
   return (

@@ -4,7 +4,16 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
-import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acceptance";
+import { validateReceipt } from "@/lib/logistics/grn-acceptance";
+import {
+  buildGrnFingerprintForCanonicalRequest,
+  evaluateGrnStoredReplay,
+  grnReplayInclude,
+  isGrnIdempotencyUniqueViolation,
+  publicGrnReplay,
+  type GrnCanonicalFingerprintRequest,
+  type GrnReplayRecord,
+} from "@/lib/logistics/grn-idempotency";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
@@ -35,11 +44,8 @@ function receiptEvidenceFileIds(value: unknown) {
 
 const receiptIdempotencyKey = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,191}$/;
 
-function publicGrn<T extends { supplierId?: string; order?: unknown }>(grn: T) {
-  const copy = { ...grn } as Record<string, unknown>;
-  delete copy.supplierId;
-  delete copy.order;
-  return copy;
+function grnConflictResponse(error: string) {
+  return NextResponse.json({ error }, { status: 409 });
 }
 
 export async function POST(req: Request) {
@@ -55,9 +61,13 @@ export async function POST(req: Request) {
     throw error;
   }
   const body = await req.json().catch(() => null);
-  if (typeof body?.orderId !== "string" || !Array.isArray(body?.lines)) {
+  if (
+    !body || typeof body !== "object" || typeof body.orderId !== "string" || !Array.isArray(body.lines)
+  ) {
     return NextResponse.json({ error: "Order ID and receipt lines are required." }, { status: 400 });
   }
+  // Identifiers are used exactly as supplied — no trimming.
+  const orderId = body.orderId;
   const evidenceUrls = receiptEvidenceUrls(body.evidenceUrls);
   if (!evidenceUrls) return NextResponse.json({ error: "Receipt evidence must contain up to eight secure HTTPS URLs." }, { status: 400 });
   const evidenceFileIds = receiptEvidenceFileIds(body.evidenceFileIds);
@@ -66,36 +76,62 @@ export async function POST(req: Request) {
   if (idempotencyKey && !receiptIdempotencyKey.test(idempotencyKey)) {
     return NextResponse.json({ error: "RECEIPT_IDEMPOTENCY_KEY_INVALID" }, { status: 400 });
   }
+  // Original contract: a *supplied* shipmentId must be a non-empty string.
+  // An empty string is an error, not absence; null is supplied and invalid too.
   if (body.shipmentId !== undefined && (typeof body.shipmentId !== "string" || body.shipmentId.length === 0)) {
     return NextResponse.json({ error: "shipmentId must be a non-empty string when provided." }, { status: 400 });
   }
+  // Raw request lines go to validateReceipt (unknown object properties are
+  // ignored there) and to fingerprint derivation. Only fingerprint derivation
+  // maps values to their persisted form; acceptance and storage stay verbatim.
+  const canonicalRequest: GrnCanonicalFingerprintRequest = {
+    orderId,
+    shipmentId: typeof body.shipmentId === "string" ? body.shipmentId : null,
+    lines: body.lines,
+    evidenceUrls,
+    evidenceFileIds,
+  };
 
   try {
     const result = await prisma.$transaction(async (tx) => {
       // Serialize receipts for this order so simultaneous requests cannot over-receive.
       // pg_advisory_xact_lock returns void; execute it as a command rather
       // than asking Prisma to deserialize a result row.
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${body.orderId}, 0))`;
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${orderId}, 0))`;
       const order = await tx.order.findFirst({
-        where: { id: body.orderId, tenantId: actor.tenantId, deletedAt: null },
+        where: { id: orderId, tenantId: actor.tenantId, deletedAt: null },
         include: { items: { where: { deletedAt: null }, select: { id: true, productId: true, quantity: true, receivedQuantity: true } } },
       });
       if (!order) return { error: "ORDER_NOT_FOUND", status: 404 as const };
-      if (idempotencyKey) {
-        const existing = await tx.goodsReceiptNote.findFirst({
+
+      const findExisting = () => {
+        if (!idempotencyKey) return Promise.resolve(null);
+        return tx.goodsReceiptNote.findFirst({
           where: { tenantId: actor.tenantId, idempotencyKey, deletedAt: null },
-          include: { order: { select: { status: true } } },
+          include: grnReplayInclude,
         });
-        if (existing) return { grn: existing, orderStatus: existing.order.status, idempotent: true as const };
+      };
+      // Replay is checked before the order-status/remaining-quantity gates and
+      // uses the receipt's stored line snapshot (see evaluateGrnStoredReplay),
+      // never the live order lines. Exact retries therefore still replay after
+      // a final delivery or a later order edit.
+      if (idempotencyKey) {
+        const existing = await findExisting();
+        if (existing) {
+          const replay = evaluateGrnStoredReplay(existing as unknown as GrnReplayRecord, canonicalRequest);
+          if (replay.type === "replay") return { grn: replay.grn, orderStatus: replay.orderStatus, idempotent: true as const };
+          return { error: replay.error, status: replay.status };
+        }
       }
+
       if (!order.paymentGuaranteed || !["IN_TRANSIT", "PARTIALLY_DELIVERED"].includes(order.status)) {
         return { error: "ORDER_NOT_RECEIVABLE", status: 409 as const };
       }
       let shipmentId: string | null = null;
-      if (body.shipmentId) {
+      if (canonicalRequest.shipmentId) {
         const shipment = await tx.shipment.findFirst({
           where: {
-            id: body.shipmentId,
+            id: canonicalRequest.shipmentId,
             deletedAt: null,
             status: "DELIVERED",
             orderIds: { has: order.id },
@@ -108,7 +144,7 @@ export async function POST(req: Request) {
           select: { id: true },
         });
         if (!shipment) return { error: "DELIVERED_SHIPMENT_REQUIRED", status: 409 as const };
-        shipmentId = shipment.id;
+        shipmentId = canonicalRequest.shipmentId;
       }
 
       const priorRows = await tx.grnLineItem.findMany({
@@ -119,8 +155,23 @@ export async function POST(req: Request) {
       for (const row of priorRows) prior[row.orderItemId] = (prior[row.orderItemId] || 0) + row.acceptedQuantity;
       for (const item of order.items) prior[item.id] = Math.max(prior[item.id] || 0, item.receivedQuantity || 0);
 
-      const checked = validateReceipt(order.items, prior, body.lines as ReceiptLineInput[]);
+      const checked = validateReceipt(order.items, prior, body.lines);
       if (!checked.ok) return { error: checked.error, status: 400 as const };
+
+      // Derive the fingerprint from the values the validator accepted and the
+      // storage below persists (the helper applies the original `|| null` and
+      // `new Date()` mapping plus the validator's rejectionReason trim).
+      const built = buildGrnFingerprintForCanonicalRequest({ ...canonicalRequest, shipmentId }, order.items);
+      if (!built.ok) return { error: built.error, status: 400 as const };
+      const requestFingerprint = built.fingerprint;
+      if (idempotencyKey) {
+        const existing = await findExisting();
+        if (existing) {
+          const replay = evaluateGrnStoredReplay(existing as unknown as GrnReplayRecord, canonicalRequest);
+          if (replay.type === "replay") return { grn: replay.grn, orderStatus: replay.orderStatus, idempotent: true as const };
+          return { error: replay.error, status: replay.status };
+        }
+      }
 
       // A final receipt changes the commercial order to DELIVERED.  That
       // boundary must never be crossed on a self-declared or sandbox ETA value.
@@ -165,6 +216,7 @@ export async function POST(req: Request) {
           acceptedAt: checked.grnStatus === "REJECTED" ? null : now,
           shipmentId,
           idempotencyKey,
+          requestFingerprint,
           lineItems: { create: checked.lines.map((line) => ({
             orderItemId: line.orderItemId,
             productId: line.productId,
@@ -172,7 +224,7 @@ export async function POST(req: Request) {
             receivedQuantity: line.receivedQuantity,
             acceptedQuantity: line.acceptedQuantity,
             rejectedQuantity: line.rejectedQuantity,
-            rejectionReason: line.rejectionReason,
+            rejectionReason: line.rejectionReason || null,
             batchNumber: line.batchNumber || null,
             expiryDate: line.expiryDate ? new Date(line.expiryDate) : null,
             conditionNotes: line.conditionNotes || null,
@@ -251,23 +303,28 @@ export async function POST(req: Request) {
     });
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.status });
     return NextResponse.json({
-      grn: publicGrn(result.grn),
+      grn: publicGrnReplay(result.grn),
       orderStatus: result.orderStatus,
       idempotent: "idempotent" in result && result.idempotent === true,
     }, { status: "idempotent" in result && result.idempotent ? 200 : 201 });
   } catch (error) {
-    const code = typeof error === "object" && error && "code" in error ? String((error as { code: string }).code) : "";
-    if (code === "P2002" && idempotencyKey) {
+    if (idempotencyKey && isGrnIdempotencyUniqueViolation(error)) {
       const existing = await prisma.goodsReceiptNote.findFirst({
         where: { tenantId: actor.tenantId, idempotencyKey, deletedAt: null },
-        include: { order: { select: { status: true } } },
+        include: grnReplayInclude,
       });
       if (existing) {
-        return NextResponse.json({
-          grn: publicGrn(existing),
-          orderStatus: existing.order.status,
-          idempotent: true,
-        });
+        // Recompute from the persisted receipt snapshot, not from live order
+        // lines or a fingerprint captured earlier in the transaction.
+        const replay = evaluateGrnStoredReplay(existing as unknown as GrnReplayRecord, canonicalRequest);
+        if (replay.type === "replay") {
+          return NextResponse.json({
+            grn: publicGrnReplay(replay.grn),
+            orderStatus: replay.orderStatus,
+            idempotent: true,
+          });
+        }
+        return grnConflictResponse(replay.error);
       }
     }
     return NextResponse.json({ error: "RECEIPT_COULD_NOT_BE_RECORDED" }, { status: 500 });

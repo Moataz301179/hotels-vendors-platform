@@ -1,0 +1,4614 @@
+{
+  "generatedAt": "2026-11-24T12:32:09.566Z",
+  "base": "http://localhost:3060/",
+  "viewports": {
+    "light-1440-light": {
+      "title": "HOTELSVENDORS — Hotel Procurement in Egypt | HOTELSVENDORS",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "overflowing": [
+        {
+          "tag": "figure",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierFigure homepage-editorial-module__z-Fc-W__atelie",
+          "left": 94,
+          "right": 1534
+        },
+        {
+          "tag": "div",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierPhotoFrame",
+          "left": 94,
+          "right": 1534
+        },
+        {
+          "tag": "img",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierPhoto",
+          "left": 94,
+          "right": 1534
+        },
+        {
+          "tag": "figcaption",
+          "cls": "",
+          "left": 94,
+          "right": 1534
+        },
+        {
+          "tag": "figure",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierFigure undefined",
+          "left": 1018,
+          "right": 1534
+        },
+        {
+          "tag": "div",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierPhotoFrame",
+          "left": 1018,
+          "right": 1534
+        },
+        {
+          "tag": "img",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierPhoto",
+          "left": 1018,
+          "right": 1534
+        },
+        {
+          "tag": "figcaption",
+          "cls": "",
+          "left": 1018,
+          "right": 1534
+        }
+      ],
+      "areaCount": 9,
+      "areaTitles": [
+        {
+          "label": "Open Area: Restaurants & Bars · 183 suppliers",
+          "href": "/marketplace?category=Restaurants%20%26%20bars",
+          "image": "/_next/image?url=%2Fcategory-food-beverage-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Housekeeping & Laundry · 80 suppliers",
+          "href": "/marketplace?category=Housekeeping%20%26%20laundry",
+          "image": "/_next/image?url=%2Fcategory-housekeeping.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Guest Rooms & Amenities · 8 suppliers",
+          "href": "/marketplace?category=Guest%20rooms%20%26%20amenities",
+          "image": "/_next/image?url=%2Fcategory-guest-supplies.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Engineering & Maintenance · 0 suppliers",
+          "href": "/marketplace?category=Engineering%20%26%20maintenance",
+          "image": "/_next/image?url=%2Fcategory-engineering-ffe.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Furniture, Fixtures & Outdoor · 45 suppliers",
+          "href": "/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor",
+          "image": "/_next/image?url=%2Fcategory-furniture-fixtures-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Hotel Services · 0 suppliers",
+          "href": "/marketplace?category=Hotel%20services",
+          "image": "/_next/image?url=%2Fcatalog%2Ffacility-service.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Safety & Compliance · 0 suppliers",
+          "href": "/marketplace?category=Safety%20%26%20compliance",
+          "image": "/_next/image?url=%2Fcatalog%2Fsafety.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Hotel Technology · 1 supplier",
+          "href": "/marketplace?category=Hotel%20technology",
+          "image": "/_next/image?url=%2Fcategory-hotel-technology.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Uniforms & Workwear · 9 suppliers",
+          "href": "/marketplace?category=Uniforms%20%26%20workwear",
+          "image": "/_next/image?url=%2Fcatalog%2Funiforms.jpg&w=3840&q=75"
+        }
+      ],
+      "areaThumb": {
+        "x": 61,
+        "y": -1381,
+        "width": 431,
+        "height": 124
+      },
+      "productCount": 8,
+      "productFrames": [
+        {
+          "x": 61,
+          "y": -335,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 394,
+          "y": -335,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 726,
+          "y": -335,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 1059,
+          "y": -335,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 61,
+          "y": 3,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 394,
+          "y": 3,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 726,
+          "y": 3,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 1059,
+          "y": 3,
+          "width": 321,
+          "height": 136
+        }
+      ],
+      "productImages": [
+        {
+          "src": "/suppliers/products/reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping-febd6d6b2c7ae0.png",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-bubbly-housekeeping-d8aa61e73491bb.webp",
+          "complete": true,
+          "naturalWidth": 1200,
+          "naturalHeight": 1200,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-jacquard-dina-textile-linen-textil-2669aec461fd75.webp",
+          "complete": true,
+          "naturalWidth": 1024,
+          "naturalHeight": 1024,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-arabia-tea-food-beverag-9759452715ee51.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-el-nour-for-restaurant-hotel-equipment-commercial-k-faf78d68a9d85d.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-cuppacks-packaging-di-0cbb06054ba4a1.webp",
+          "complete": true,
+          "naturalWidth": 1100,
+          "naturalHeight": 977,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-homepro-professional-b2b-horeca-tableware-bu-715475ec76ed24.webp",
+          "complete": true,
+          "naturalWidth": 800,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-smart-furniture-s-a-i-solutions-ffe-furnitur-d583c25f1b38f7.webp",
+          "complete": true,
+          "naturalWidth": 1800,
+          "naturalHeight": 1798,
+          "objectFit": "contain"
+        }
+      ],
+      "productTexts": [
+        {
+          "title": "Esteem® DRY ALL | Rinse Aid and Dryer for Ecolab Dishwashers",
+          "meta": null
+        },
+        {
+          "title": "مناديل",
+          "meta": null
+        },
+        {
+          "title": "Premium Bathrobe",
+          "meta": null
+        },
+        {
+          "title": "Classic Tea",
+          "meta": null
+        },
+        {
+          "title": "Refrigerator 2 doors TECNODOM refrigerator",
+          "meta": null
+        },
+        {
+          "title": "700 ml PP cup for hot and cold drinks",
+          "meta": null
+        },
+        {
+          "title": "Porcelain plate with a custom decorative pattern",
+          "meta": null
+        },
+        {
+          "title": "DT5 Dining Table",
+          "meta": null
+        }
+      ],
+      "totalsText": "326Registry suppliers (local snapshot)51Suppliers with catalogue records51Catalogue product recordsRegistry and catalogue totals come from separate local snapshots (catalogue records updated 21 Nov 2026). The product figure counts eligible records, not the cards shown, distinct SKUs or overlapping category memberships; the full product total is not available locally.",
+      "logoCount": 24,
+      "logos": [
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Farabia-tea.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 27,
+          "rendered": {
+            "x": 104,
+            "y": -2025,
+            "width": 132,
+            "height": 24
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffoodex.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 73,
+          "rendered": {
+            "x": 344,
+            "y": -2035,
+            "width": 90,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-rawda-company-for-pest-control-cleaning-hotel-supplies.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 42,
+          "rendered": {
+            "x": 544,
+            "y": -2031,
+            "width": 132,
+            "height": 38
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Feco-kitchen-ecoffee.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 66,
+          "rendered": {
+            "x": 780,
+            "y": -2035,
+            "width": 99,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-laith-group-for-trading-food-supplies.webp&w=3840&q=75",
+          "naturalWidth": 87,
+          "naturalHeight": 82,
+          "rendered": {
+            "x": 1026,
+            "y": -2035,
+            "width": 47,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Falhayl.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 61,
+          "rendered": {
+            "x": 1216,
+            "y": -2035,
+            "width": 107,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fa2z-for-furniture.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 148,
+            "y": -1953,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcotton-more.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 123,
+          "rendered": {
+            "x": 363,
+            "y": -1953,
+            "width": 53,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fema-creation.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 588,
+            "y": -1953,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fbubbly.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 71,
+          "rendered": {
+            "x": 783,
+            "y": -1953,
+            "width": 92,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fegypt-glass-hub.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 96,
+          "rendered": {
+            "x": 1015,
+            "y": -1953,
+            "width": 68,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Felrabeh-food-industry.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 54,
+          "rendered": {
+            "x": 1209,
+            "y": -1953,
+            "width": 121,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffrozy-point.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 76,
+          "rendered": {
+            "x": 129,
+            "y": -1871,
+            "width": 81,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Frt-entrepreneurs.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 368,
+            "y": -1871,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fel-nour-for-restaurant-hotel-equipment.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 69,
+          "rendered": {
+            "x": 562,
+            "y": -1871,
+            "width": 95,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fmig-food-industries.jpg&w=3840&q=75",
+          "naturalWidth": 99,
+          "naturalHeight": 103,
+          "rendered": {
+            "x": 808,
+            "y": -1871,
+            "width": 42,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcuppacks.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 222,
+          "rendered": {
+            "x": 1035,
+            "y": -1871,
+            "width": 30,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fchairs-co.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 29,
+          "rendered": {
+            "x": 1204,
+            "y": -1862,
+            "width": 132,
+            "height": 26
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fsuppliers%2Freg-egyptex%2Flogo-d7a3b13bfe49.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 148,
+            "y": -1789,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fwater-feature-technology.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 84,
+          "rendered": {
+            "x": 350,
+            "y": -1789,
+            "width": 78,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fsoft-rose-international.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 70,
+          "rendered": {
+            "x": 566,
+            "y": -1789,
+            "width": 88,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fhomepro-professional-b2b-horeca.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 28,
+          "rendered": {
+            "x": 764,
+            "y": -1779,
+            "width": 132,
+            "height": 25
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fglobal-beans-cairo.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 112,
+          "rendered": {
+            "x": 1020,
+            "y": -1789,
+            "width": 59,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fgold-foods-egypt.png&w=3840&q=75",
+          "naturalWidth": 56,
+          "naturalHeight": 56,
+          "rendered": {
+            "x": 1248,
+            "y": -1789,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        }
+      ],
+      "logoWell": {
+        "x": 60,
+        "y": -2053,
+        "width": 220,
+        "height": 82
+      },
+      "logoWellBackground": "rgb(255, 255, 255)",
+      "marqueeTrackTransform": "none",
+      "marqueeTrackAnimation": "none",
+      "pageBackground": "rgb(233, 232, 236)",
+      "rootBackground": "rgb(233, 232, 236)",
+      "footerBackground": "rgb(76, 64, 78)",
+      "footerLinkColor": "rgb(255, 255, 255)",
+      "seal": {
+        "src": "/eta-seal.png",
+        "alt": "Egyptian Tax Authority seal",
+        "naturalWidth": 145,
+        "naturalHeight": 146,
+        "rendered": {
+          "x": 60,
+          "y": 705,
+          "width": 48,
+          "height": 48
+        },
+        "display": "block",
+        "filter": "none",
+        "enclosedInLink": false
+      },
+      "homepageVars": {
+        "--home-paper": "#e9e8ec",
+        "--home-ink": "#4c404e",
+        "--home-stone": "#d8d5db",
+        "--home-olive": "#6b5d6b",
+        "--home-brass": "#4c404e",
+        "--hv-bg-canvas": "#e9e8ec",
+        "--hv-bg-surface": "#fff",
+        "--hv-text-primary": "#4c404e",
+        "--hv-text-secondary": "#6b5d6b",
+        "--hv-border-subtle": "#d8d5db",
+        "--hv-accent-focus": "#4c404e"
+      },
+      "applied": {
+        "pageBackground": "rgb(233, 232, 236)",
+        "pageText": "rgb(76, 64, 78)",
+        "insetSurface": "rgb(255, 255, 255)",
+        "insetText": "rgb(76, 64, 78)",
+        "secondaryText": "rgb(107, 93, 107)",
+        "rule": "rgb(216, 213, 219)",
+        "logoWellBackground": "rgb(255, 255, 255)"
+      },
+      "upperPanels": {
+        "roles": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        },
+        "flow": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        }
+      },
+      "chat": {
+        "surface": "#202027",
+        "text": "#f2f2f2",
+        "canvas": "#262027",
+        "buttonBackground": "rgba(0, 0, 0, 0)"
+      },
+      "browseLinks": [
+        {
+          "href": "/marketplace",
+          "text": "Browse catalogue"
+        }
+      ]
+    },
+    "light-390-light": {
+      "title": "HOTELSVENDORS — Hotel Procurement in Egypt | HOTELSVENDORS",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 1,
+      "overflowing": [],
+      "areaCount": 9,
+      "areaTitles": [
+        {
+          "label": "Open Area: Restaurants & Bars · 183 suppliers",
+          "href": "/marketplace?category=Restaurants%20%26%20bars",
+          "image": "/_next/image?url=%2Fcategory-food-beverage-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Housekeeping & Laundry · 80 suppliers",
+          "href": "/marketplace?category=Housekeeping%20%26%20laundry",
+          "image": "/_next/image?url=%2Fcategory-housekeeping.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Guest Rooms & Amenities · 8 suppliers",
+          "href": "/marketplace?category=Guest%20rooms%20%26%20amenities",
+          "image": "/_next/image?url=%2Fcategory-guest-supplies.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Engineering & Maintenance · 0 suppliers",
+          "href": "/marketplace?category=Engineering%20%26%20maintenance",
+          "image": "/_next/image?url=%2Fcategory-engineering-ffe.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Furniture, Fixtures & Outdoor · 45 suppliers",
+          "href": "/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor",
+          "image": "/_next/image?url=%2Fcategory-furniture-fixtures-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Hotel Services · 0 suppliers",
+          "href": "/marketplace?category=Hotel%20services",
+          "image": "/_next/image?url=%2Fcatalog%2Ffacility-service.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Safety & Compliance · 0 suppliers",
+          "href": "/marketplace?category=Safety%20%26%20compliance",
+          "image": "/_next/image?url=%2Fcatalog%2Fsafety.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Hotel Technology · 1 supplier",
+          "href": "/marketplace?category=Hotel%20technology",
+          "image": "/_next/image?url=%2Fcategory-hotel-technology.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Uniforms & Workwear · 9 suppliers",
+          "href": "/marketplace?category=Uniforms%20%26%20workwear",
+          "image": "/_next/image?url=%2Fcatalog%2Funiforms.jpg&w=3840&q=75"
+        }
+      ],
+      "areaThumb": {
+        "x": 17,
+        "y": -2718,
+        "width": 173,
+        "height": 104
+      },
+      "productCount": 8,
+      "productFrames": [
+        {
+          "x": 17,
+          "y": -1216,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 200,
+          "y": -1216,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 17,
+          "y": -867,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 200,
+          "y": -867,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 17,
+          "y": -561,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 200,
+          "y": -561,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 17,
+          "y": -213,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 200,
+          "y": -213,
+          "width": 173,
+          "height": 104
+        }
+      ],
+      "productImages": [
+        {
+          "src": "/suppliers/products/reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping-febd6d6b2c7ae0.png",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-bubbly-housekeeping-d8aa61e73491bb.webp",
+          "complete": true,
+          "naturalWidth": 1200,
+          "naturalHeight": 1200,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-jacquard-dina-textile-linen-textil-2669aec461fd75.webp",
+          "complete": true,
+          "naturalWidth": 1024,
+          "naturalHeight": 1024,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-arabia-tea-food-beverag-9759452715ee51.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-el-nour-for-restaurant-hotel-equipment-commercial-k-faf78d68a9d85d.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-cuppacks-packaging-di-0cbb06054ba4a1.webp",
+          "complete": true,
+          "naturalWidth": 1100,
+          "naturalHeight": 977,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-homepro-professional-b2b-horeca-tableware-bu-715475ec76ed24.webp",
+          "complete": true,
+          "naturalWidth": 800,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-smart-furniture-s-a-i-solutions-ffe-furnitur-d583c25f1b38f7.webp",
+          "complete": true,
+          "naturalWidth": 1800,
+          "naturalHeight": 1798,
+          "objectFit": "contain"
+        }
+      ],
+      "productTexts": [
+        {
+          "title": "Esteem® DRY ALL | Rinse Aid and Dryer for Ecolab Dishwashers",
+          "meta": null
+        },
+        {
+          "title": "مناديل",
+          "meta": null
+        },
+        {
+          "title": "Premium Bathrobe",
+          "meta": null
+        },
+        {
+          "title": "Classic Tea",
+          "meta": null
+        },
+        {
+          "title": "Refrigerator 2 doors TECNODOM refrigerator",
+          "meta": null
+        },
+        {
+          "title": "700 ml PP cup for hot and cold drinks",
+          "meta": null
+        },
+        {
+          "title": "Porcelain plate with a custom decorative pattern",
+          "meta": null
+        },
+        {
+          "title": "DT5 Dining Table",
+          "meta": null
+        }
+      ],
+      "totalsText": "326Registry suppliers (local snapshot)51Suppliers with catalogue records51Catalogue product recordsRegistry and catalogue totals come from separate local snapshots (catalogue records updated 21 Nov 2026). The product figure counts eligible records, not the cards shown, distinct SKUs or overlapping category memberships; the full product total is not available locally.",
+      "logoCount": 24,
+      "logos": [
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Farabia-tea.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 27,
+          "rendered": {
+            "x": 28,
+            "y": -3588,
+            "width": 94,
+            "height": 17
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffoodex.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 73,
+          "rendered": {
+            "x": 149,
+            "y": -3602,
+            "width": 90,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-rawda-company-for-pest-control-cleaning-hotel-supplies.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 42,
+          "rendered": {
+            "x": 267,
+            "y": -3593,
+            "width": 94,
+            "height": 27
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Feco-kitchen-ecoffee.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 66,
+          "rendered": {
+            "x": 28,
+            "y": -3525,
+            "width": 94,
+            "height": 42
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-laith-group-for-trading-food-supplies.webp&w=3840&q=75",
+          "naturalWidth": 87,
+          "naturalHeight": 82,
+          "rendered": {
+            "x": 171,
+            "y": -3526,
+            "width": 47,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Falhayl.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 61,
+          "rendered": {
+            "x": 267,
+            "y": -3523,
+            "width": 94,
+            "height": 39
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fa2z-for-furniture.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 53,
+            "y": -3450,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcotton-more.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 123,
+          "rendered": {
+            "x": 168,
+            "y": -3450,
+            "width": 53,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fema-creation.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 292,
+            "y": -3450,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fbubbly.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 71,
+          "rendered": {
+            "x": 29,
+            "y": -3374,
+            "width": 92,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fegypt-glass-hub.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 96,
+          "rendered": {
+            "x": 160,
+            "y": -3374,
+            "width": 68,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Felrabeh-food-industry.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 54,
+          "rendered": {
+            "x": 267,
+            "y": -3369,
+            "width": 94,
+            "height": 34
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffrozy-point.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 76,
+          "rendered": {
+            "x": 35,
+            "y": -3298,
+            "width": 81,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Frt-entrepreneurs.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 172,
+            "y": -3298,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fel-nour-for-restaurant-hotel-equipment.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 69,
+          "rendered": {
+            "x": 267,
+            "y": -3298,
+            "width": 94,
+            "height": 43
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fmig-food-industries.jpg&w=3840&q=75",
+          "naturalWidth": 99,
+          "naturalHeight": 103,
+          "rendered": {
+            "x": 54,
+            "y": -3222,
+            "width": 42,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcuppacks.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 222,
+          "rendered": {
+            "x": 180,
+            "y": -3222,
+            "width": 30,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fchairs-co.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 29,
+          "rendered": {
+            "x": 267,
+            "y": -3209,
+            "width": 94,
+            "height": 18
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fsuppliers%2Freg-egyptex%2Flogo-d7a3b13bfe49.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 53,
+            "y": -3146,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fwater-feature-technology.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 84,
+          "rendered": {
+            "x": 155,
+            "y": -3146,
+            "width": 78,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fsoft-rose-international.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 70,
+          "rendered": {
+            "x": 270,
+            "y": -3146,
+            "width": 88,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fhomepro-professional-b2b-horeca.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 28,
+          "rendered": {
+            "x": 28,
+            "y": -3057,
+            "width": 94,
+            "height": 18
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fglobal-beans-cairo.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 112,
+          "rendered": {
+            "x": 165,
+            "y": -3070,
+            "width": 59,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fgold-foods-egypt.png&w=3840&q=75",
+          "naturalWidth": 56,
+          "naturalHeight": 56,
+          "rendered": {
+            "x": 292,
+            "y": -3070,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        }
+      ],
+      "logoWell": {
+        "x": 16,
+        "y": -3617,
+        "width": 119,
+        "height": 76
+      },
+      "logoWellBackground": "rgb(255, 255, 255)",
+      "marqueeTrackTransform": "none",
+      "marqueeTrackAnimation": "none",
+      "pageBackground": "rgb(233, 232, 236)",
+      "rootBackground": "rgb(233, 232, 236)",
+      "footerBackground": "rgb(76, 64, 78)",
+      "footerLinkColor": "rgb(255, 255, 255)",
+      "seal": {
+        "src": "/eta-seal.png",
+        "alt": "Egyptian Tax Authority seal",
+        "naturalWidth": 145,
+        "naturalHeight": 146,
+        "rendered": {
+          "x": 16,
+          "y": 628,
+          "width": 48,
+          "height": 48
+        },
+        "display": "block",
+        "filter": "none",
+        "enclosedInLink": false
+      },
+      "homepageVars": {
+        "--home-paper": "#e9e8ec",
+        "--home-ink": "#4c404e",
+        "--home-stone": "#d8d5db",
+        "--home-olive": "#6b5d6b",
+        "--home-brass": "#4c404e",
+        "--hv-bg-canvas": "#e9e8ec",
+        "--hv-bg-surface": "#fff",
+        "--hv-text-primary": "#4c404e",
+        "--hv-text-secondary": "#6b5d6b",
+        "--hv-border-subtle": "#d8d5db",
+        "--hv-accent-focus": "#4c404e"
+      },
+      "applied": {
+        "pageBackground": "rgb(233, 232, 236)",
+        "pageText": "rgb(76, 64, 78)",
+        "insetSurface": "rgb(255, 255, 255)",
+        "insetText": "rgb(76, 64, 78)",
+        "secondaryText": "rgb(107, 93, 107)",
+        "rule": "rgb(216, 213, 219)",
+        "logoWellBackground": "rgb(255, 255, 255)"
+      },
+      "upperPanels": {
+        "roles": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        },
+        "flow": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        }
+      },
+      "chat": {
+        "surface": "#202027",
+        "text": "#f2f2f2",
+        "canvas": "#262027",
+        "buttonBackground": "rgba(0, 0, 0, 0)"
+      },
+      "browseLinks": [
+        {
+          "href": "/marketplace",
+          "text": "Browse catalogue"
+        }
+      ]
+    },
+    "light-320-light": {
+      "title": "HOTELSVENDORS — Hotel Procurement in Egypt | HOTELSVENDORS",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": {
+        "width": 320,
+        "height": 720
+      },
+      "overflowPx": 0,
+      "overflowing": [],
+      "areaCount": 9,
+      "areaTitles": [
+        {
+          "label": "Open Area: Restaurants & Bars · 183 suppliers",
+          "href": "/marketplace?category=Restaurants%20%26%20bars",
+          "image": "/_next/image?url=%2Fcategory-food-beverage-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Housekeeping & Laundry · 80 suppliers",
+          "href": "/marketplace?category=Housekeeping%20%26%20laundry",
+          "image": "/_next/image?url=%2Fcategory-housekeeping.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Guest Rooms & Amenities · 8 suppliers",
+          "href": "/marketplace?category=Guest%20rooms%20%26%20amenities",
+          "image": "/_next/image?url=%2Fcategory-guest-supplies.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Engineering & Maintenance · 0 suppliers",
+          "href": "/marketplace?category=Engineering%20%26%20maintenance",
+          "image": "/_next/image?url=%2Fcategory-engineering-ffe.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Furniture, Fixtures & Outdoor · 45 suppliers",
+          "href": "/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor",
+          "image": "/_next/image?url=%2Fcategory-furniture-fixtures-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Hotel Services · 0 suppliers",
+          "href": "/marketplace?category=Hotel%20services",
+          "image": "/_next/image?url=%2Fcatalog%2Ffacility-service.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Safety & Compliance · 0 suppliers",
+          "href": "/marketplace?category=Safety%20%26%20compliance",
+          "image": "/_next/image?url=%2Fcatalog%2Fsafety.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Hotel Technology · 1 supplier",
+          "href": "/marketplace?category=Hotel%20technology",
+          "image": "/_next/image?url=%2Fcategory-hotel-technology.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Uniforms & Workwear · 9 suppliers",
+          "href": "/marketplace?category=Uniforms%20%26%20workwear",
+          "image": "/_next/image?url=%2Fcatalog%2Funiforms.jpg&w=3840&q=75"
+        }
+      ],
+      "areaThumb": {
+        "x": 17,
+        "y": -2898,
+        "width": 138,
+        "height": 88
+      },
+      "productCount": 8,
+      "productFrames": [
+        {
+          "x": 17,
+          "y": -1345,
+          "width": 138,
+          "height": 96
+        },
+        {
+          "x": 165,
+          "y": -1345,
+          "width": 138,
+          "height": 96
+        },
+        {
+          "x": 17,
+          "y": -973,
+          "width": 138,
+          "height": 96
+        },
+        {
+          "x": 165,
+          "y": -973,
+          "width": 138,
+          "height": 96
+        },
+        {
+          "x": 17,
+          "y": -661,
+          "width": 138,
+          "height": 96
+        },
+        {
+          "x": 165,
+          "y": -661,
+          "width": 138,
+          "height": 96
+        },
+        {
+          "x": 17,
+          "y": -303,
+          "width": 138,
+          "height": 96
+        },
+        {
+          "x": 165,
+          "y": -303,
+          "width": 138,
+          "height": 96
+        }
+      ],
+      "productImages": [
+        {
+          "src": "/suppliers/products/reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping-febd6d6b2c7ae0.png",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-bubbly-housekeeping-d8aa61e73491bb.webp",
+          "complete": true,
+          "naturalWidth": 1200,
+          "naturalHeight": 1200,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-jacquard-dina-textile-linen-textil-2669aec461fd75.webp",
+          "complete": true,
+          "naturalWidth": 1024,
+          "naturalHeight": 1024,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-arabia-tea-food-beverag-9759452715ee51.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-el-nour-for-restaurant-hotel-equipment-commercial-k-faf78d68a9d85d.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-cuppacks-packaging-di-0cbb06054ba4a1.webp",
+          "complete": true,
+          "naturalWidth": 1100,
+          "naturalHeight": 977,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-homepro-professional-b2b-horeca-tableware-bu-715475ec76ed24.webp",
+          "complete": true,
+          "naturalWidth": 800,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-smart-furniture-s-a-i-solutions-ffe-furnitur-d583c25f1b38f7.webp",
+          "complete": true,
+          "naturalWidth": 1800,
+          "naturalHeight": 1798,
+          "objectFit": "contain"
+        }
+      ],
+      "productTexts": [
+        {
+          "title": "Esteem® DRY ALL | Rinse Aid and Dryer for Ecolab Dishwashers",
+          "meta": null
+        },
+        {
+          "title": "مناديل",
+          "meta": null
+        },
+        {
+          "title": "Premium Bathrobe",
+          "meta": null
+        },
+        {
+          "title": "Classic Tea",
+          "meta": null
+        },
+        {
+          "title": "Refrigerator 2 doors TECNODOM refrigerator",
+          "meta": null
+        },
+        {
+          "title": "700 ml PP cup for hot and cold drinks",
+          "meta": null
+        },
+        {
+          "title": "Porcelain plate with a custom decorative pattern",
+          "meta": null
+        },
+        {
+          "title": "DT5 Dining Table",
+          "meta": null
+        }
+      ],
+      "totalsText": "326Registry suppliers (local snapshot)51Suppliers with catalogue records51Catalogue product recordsRegistry and catalogue totals come from separate local snapshots (catalogue records updated 21 Nov 2026). The product figure counts eligible records, not the cards shown, distinct SKUs or overlapping category memberships; the full product total is not available locally.",
+      "logoCount": 24,
+      "logos": [
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Farabia-tea.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 27,
+          "rendered": {
+            "x": 26,
+            "y": -4029,
+            "width": 123,
+            "height": 23
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffoodex.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 73,
+          "rendered": {
+            "x": 186,
+            "y": -4040,
+            "width": 90,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-rawda-company-for-pest-control-cleaning-hotel-supplies.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 42,
+          "rendered": {
+            "x": 26,
+            "y": -3963,
+            "width": 123,
+            "height": 35
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Feco-kitchen-ecoffee.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 66,
+          "rendered": {
+            "x": 182,
+            "y": -3968,
+            "width": 99,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-laith-group-for-trading-food-supplies.webp&w=3840&q=75",
+          "naturalWidth": 87,
+          "naturalHeight": 82,
+          "rendered": {
+            "x": 64,
+            "y": -3896,
+            "width": 47,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Falhayl.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 61,
+          "rendered": {
+            "x": 178,
+            "y": -3896,
+            "width": 107,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fa2z-for-furniture.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 66,
+            "y": -3824,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcotton-more.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 123,
+          "rendered": {
+            "x": 205,
+            "y": -3824,
+            "width": 53,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fema-creation.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 66,
+            "y": -3752,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fbubbly.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 71,
+          "rendered": {
+            "x": 185,
+            "y": -3752,
+            "width": 92,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fegypt-glass-hub.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 96,
+          "rendered": {
+            "x": 53,
+            "y": -3680,
+            "width": 68,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Felrabeh-food-industry.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 54,
+          "rendered": {
+            "x": 171,
+            "y": -3680,
+            "width": 121,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffrozy-point.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 76,
+          "rendered": {
+            "x": 47,
+            "y": -3608,
+            "width": 81,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Frt-entrepreneurs.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 210,
+            "y": -3608,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fel-nour-for-restaurant-hotel-equipment.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 69,
+          "rendered": {
+            "x": 40,
+            "y": -3536,
+            "width": 95,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fmig-food-industries.jpg&w=3840&q=75",
+          "naturalWidth": 99,
+          "naturalHeight": 103,
+          "rendered": {
+            "x": 210,
+            "y": -3536,
+            "width": 42,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcuppacks.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 222,
+          "rendered": {
+            "x": 73,
+            "y": -3464,
+            "width": 30,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fchairs-co.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 29,
+          "rendered": {
+            "x": 170,
+            "y": -3454,
+            "width": 123,
+            "height": 24
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fsuppliers%2Freg-egyptex%2Flogo-d7a3b13bfe49.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 66,
+            "y": -3392,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fwater-feature-technology.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 84,
+          "rendered": {
+            "x": 192,
+            "y": -3392,
+            "width": 78,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fsoft-rose-international.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 70,
+          "rendered": {
+            "x": 44,
+            "y": -3320,
+            "width": 88,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fhomepro-professional-b2b-horeca.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 28,
+          "rendered": {
+            "x": 170,
+            "y": -3309,
+            "width": 123,
+            "height": 23
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fglobal-beans-cairo.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 112,
+          "rendered": {
+            "x": 58,
+            "y": -3248,
+            "width": 59,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fgold-foods-egypt.png&w=3840&q=75",
+          "naturalWidth": 56,
+          "naturalHeight": 56,
+          "rendered": {
+            "x": 210,
+            "y": -3248,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        }
+      ],
+      "logoWell": {
+        "x": 16,
+        "y": -4053,
+        "width": 144,
+        "height": 72
+      },
+      "logoWellBackground": "rgb(255, 255, 255)",
+      "marqueeTrackTransform": "none",
+      "marqueeTrackAnimation": "none",
+      "pageBackground": "rgb(233, 232, 236)",
+      "rootBackground": "rgb(233, 232, 236)",
+      "footerBackground": "rgb(76, 64, 78)",
+      "footerLinkColor": "rgb(255, 255, 255)",
+      "seal": {
+        "src": "/eta-seal.png",
+        "alt": "Egyptian Tax Authority seal",
+        "naturalWidth": 145,
+        "naturalHeight": 146,
+        "rendered": {
+          "x": 16,
+          "y": 571,
+          "width": 48,
+          "height": 48
+        },
+        "display": "block",
+        "filter": "none",
+        "enclosedInLink": false
+      },
+      "homepageVars": {
+        "--home-paper": "#e9e8ec",
+        "--home-ink": "#4c404e",
+        "--home-stone": "#d8d5db",
+        "--home-olive": "#6b5d6b",
+        "--home-brass": "#4c404e",
+        "--hv-bg-canvas": "#e9e8ec",
+        "--hv-bg-surface": "#fff",
+        "--hv-text-primary": "#4c404e",
+        "--hv-text-secondary": "#6b5d6b",
+        "--hv-border-subtle": "#d8d5db",
+        "--hv-accent-focus": "#4c404e"
+      },
+      "applied": {
+        "pageBackground": "rgb(233, 232, 236)",
+        "pageText": "rgb(76, 64, 78)",
+        "insetSurface": "rgb(255, 255, 255)",
+        "insetText": "rgb(76, 64, 78)",
+        "secondaryText": "rgb(107, 93, 107)",
+        "rule": "rgb(216, 213, 219)",
+        "logoWellBackground": "rgb(255, 255, 255)"
+      },
+      "upperPanels": {
+        "roles": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        },
+        "flow": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        }
+      },
+      "chat": {
+        "surface": "#202027",
+        "text": "#f2f2f2",
+        "canvas": "#262027",
+        "buttonBackground": "rgba(0, 0, 0, 0)"
+      },
+      "browseLinks": [
+        {
+          "href": "/marketplace",
+          "text": "Browse catalogue"
+        }
+      ]
+    },
+    "arabic-390-light": {
+      "title": "HOTELSVENDORS — Hotel Procurement in Egypt | HOTELSVENDORS",
+      "lang": "ar",
+      "dir": "rtl",
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "overflowPx": 1,
+      "overflowing": [],
+      "areaCount": 9,
+      "areaTitles": [
+        {
+          "label": "فتح القطاع: المطاعم والبارات · 183 مورد",
+          "href": "/marketplace?category=Restaurants%20%26%20bars",
+          "image": "/_next/image?url=%2Fcategory-food-beverage-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "فتح القطاع: التدبير المنزلي والمغسلة · 80 مورد",
+          "href": "/marketplace?category=Housekeeping%20%26%20laundry",
+          "image": "/_next/image?url=%2Fcategory-housekeeping.png&w=3840&q=75"
+        },
+        {
+          "label": "فتح القطاع: غرف الضيوف ومستلزماتها · 8 مورد",
+          "href": "/marketplace?category=Guest%20rooms%20%26%20amenities",
+          "image": "/_next/image?url=%2Fcategory-guest-supplies.png&w=3840&q=75"
+        },
+        {
+          "label": "فتح القطاع: الهندسة والصيانة · 0 مورد",
+          "href": "/marketplace?category=Engineering%20%26%20maintenance",
+          "image": "/_next/image?url=%2Fcategory-engineering-ffe.png&w=3840&q=75"
+        },
+        {
+          "label": "فتح القطاع: الأثاث والتجهيزات والمساحات الخارجية · 45 مورد",
+          "href": "/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor",
+          "image": "/_next/image?url=%2Fcategory-furniture-fixtures-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "فتح القطاع: الخدمات الفندقية · 0 مورد",
+          "href": "/marketplace?category=Hotel%20services",
+          "image": "/_next/image?url=%2Fcatalog%2Ffacility-service.jpg&w=3840&q=75"
+        },
+        {
+          "label": "فتح القطاع: السلامة والامتثال · 0 مورد",
+          "href": "/marketplace?category=Safety%20%26%20compliance",
+          "image": "/_next/image?url=%2Fcatalog%2Fsafety.jpg&w=3840&q=75"
+        },
+        {
+          "label": "فتح القطاع: تكنولوجيا الفنادق · 1 مورد",
+          "href": "/marketplace?category=Hotel%20technology",
+          "image": "/_next/image?url=%2Fcategory-hotel-technology.jpg&w=3840&q=75"
+        },
+        {
+          "label": "فتح القطاع: الزي الرسمي وملابس العمل · 9 مورد",
+          "href": "/marketplace?category=Uniforms%20%26%20workwear",
+          "image": "/_next/image?url=%2Fcatalog%2Funiforms.jpg&w=3840&q=75"
+        }
+      ],
+      "areaThumb": {
+        "x": 200,
+        "y": -2533,
+        "width": 173,
+        "height": 104
+      },
+      "productCount": 8,
+      "productFrames": [
+        {
+          "x": 200,
+          "y": -1207,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 17,
+          "y": -1207,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 200,
+          "y": -859,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 17,
+          "y": -859,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 200,
+          "y": -553,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 17,
+          "y": -553,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 200,
+          "y": -205,
+          "width": 173,
+          "height": 104
+        },
+        {
+          "x": 17,
+          "y": -205,
+          "width": 173,
+          "height": 104
+        }
+      ],
+      "productImages": [
+        {
+          "src": "/suppliers/products/reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping-febd6d6b2c7ae0.png",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-bubbly-housekeeping-d8aa61e73491bb.webp",
+          "complete": true,
+          "naturalWidth": 1200,
+          "naturalHeight": 1200,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-jacquard-dina-textile-linen-textil-2669aec461fd75.webp",
+          "complete": true,
+          "naturalWidth": 1024,
+          "naturalHeight": 1024,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-arabia-tea-food-beverag-9759452715ee51.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-el-nour-for-restaurant-hotel-equipment-commercial-k-faf78d68a9d85d.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-cuppacks-packaging-di-0cbb06054ba4a1.webp",
+          "complete": true,
+          "naturalWidth": 1100,
+          "naturalHeight": 977,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-homepro-professional-b2b-horeca-tableware-bu-715475ec76ed24.webp",
+          "complete": true,
+          "naturalWidth": 800,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-smart-furniture-s-a-i-solutions-ffe-furnitur-d583c25f1b38f7.webp",
+          "complete": true,
+          "naturalWidth": 1800,
+          "naturalHeight": 1798,
+          "objectFit": "contain"
+        }
+      ],
+      "productTexts": [
+        {
+          "title": "Esteem® DRY ALL | Rinse Aid and Dryer for Ecolab Dishwashers",
+          "meta": null
+        },
+        {
+          "title": "مناديل",
+          "meta": null
+        },
+        {
+          "title": "Premium Bathrobe",
+          "meta": null
+        },
+        {
+          "title": "Classic Tea",
+          "meta": null
+        },
+        {
+          "title": "Refrigerator 2 doors TECNODOM refrigerator",
+          "meta": null
+        },
+        {
+          "title": "700 ml PP cup for hot and cold drinks",
+          "meta": null
+        },
+        {
+          "title": "Porcelain plate with a custom decorative pattern",
+          "meta": null
+        },
+        {
+          "title": "DT5 Dining Table",
+          "meta": null
+        }
+      ],
+      "totalsText": "326موردون في السجل (لقطة محلية)51موردون لديهم سجلات كتالوج51سجلات منتجات الكتالوجتأتي أرقام السجل والكتالوج من لقطتين محليتين منفصلتين (آخر تحديث لسجلات الكتالوج 21 Nov 2026). يحصي رقم المنتجات السجلات المؤهلة، لا البطاقات المعروضة ولا رموز المنتجات المستقلة ولا عضويات الفئات المتداخلة؛ وإجمالي المنتجات الكامل غير متاح محلياً.",
+      "logoCount": 24,
+      "logos": [
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Farabia-tea.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 27,
+          "rendered": {
+            "x": 267,
+            "y": -3354,
+            "width": 94,
+            "height": 17
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffoodex.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 73,
+          "rendered": {
+            "x": 149,
+            "y": -3368,
+            "width": 90,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-rawda-company-for-pest-control-cleaning-hotel-supplies.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 42,
+          "rendered": {
+            "x": 28,
+            "y": -3359,
+            "width": 94,
+            "height": 27
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Feco-kitchen-ecoffee.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 66,
+          "rendered": {
+            "x": 267,
+            "y": -3291,
+            "width": 94,
+            "height": 42
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-laith-group-for-trading-food-supplies.webp&w=3840&q=75",
+          "naturalWidth": 87,
+          "naturalHeight": 82,
+          "rendered": {
+            "x": 171,
+            "y": -3292,
+            "width": 47,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Falhayl.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 61,
+          "rendered": {
+            "x": 28,
+            "y": -3289,
+            "width": 94,
+            "height": 39
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fa2z-for-furniture.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 292,
+            "y": -3216,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcotton-more.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 123,
+          "rendered": {
+            "x": 168,
+            "y": -3216,
+            "width": 53,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fema-creation.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 53,
+            "y": -3216,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fbubbly.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 71,
+          "rendered": {
+            "x": 268,
+            "y": -3140,
+            "width": 92,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fegypt-glass-hub.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 96,
+          "rendered": {
+            "x": 160,
+            "y": -3140,
+            "width": 68,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Felrabeh-food-industry.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 54,
+          "rendered": {
+            "x": 28,
+            "y": -3135,
+            "width": 94,
+            "height": 34
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffrozy-point.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 76,
+          "rendered": {
+            "x": 274,
+            "y": -3064,
+            "width": 81,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Frt-entrepreneurs.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 173,
+            "y": -3064,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fel-nour-for-restaurant-hotel-equipment.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 69,
+          "rendered": {
+            "x": 28,
+            "y": -3063,
+            "width": 94,
+            "height": 43
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fmig-food-industries.jpg&w=3840&q=75",
+          "naturalWidth": 99,
+          "naturalHeight": 103,
+          "rendered": {
+            "x": 293,
+            "y": -2988,
+            "width": 42,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcuppacks.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 222,
+          "rendered": {
+            "x": 180,
+            "y": -2988,
+            "width": 30,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fchairs-co.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 29,
+          "rendered": {
+            "x": 28,
+            "y": -2975,
+            "width": 94,
+            "height": 18
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fsuppliers%2Freg-egyptex%2Flogo-d7a3b13bfe49.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 292,
+            "y": -2912,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fwater-feature-technology.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 84,
+          "rendered": {
+            "x": 155,
+            "y": -2912,
+            "width": 78,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fsoft-rose-international.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 70,
+          "rendered": {
+            "x": 31,
+            "y": -2912,
+            "width": 88,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fhomepro-professional-b2b-horeca.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 28,
+          "rendered": {
+            "x": 267,
+            "y": -2823,
+            "width": 94,
+            "height": 18
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fglobal-beans-cairo.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 112,
+          "rendered": {
+            "x": 165,
+            "y": -2836,
+            "width": 59,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fgold-foods-egypt.png&w=3840&q=75",
+          "naturalWidth": 56,
+          "naturalHeight": 56,
+          "rendered": {
+            "x": 53,
+            "y": -2836,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        }
+      ],
+      "logoWell": {
+        "x": 255,
+        "y": -3383,
+        "width": 119,
+        "height": 76
+      },
+      "logoWellBackground": "rgb(255, 255, 255)",
+      "marqueeTrackTransform": "none",
+      "marqueeTrackAnimation": "none",
+      "pageBackground": "rgb(233, 232, 236)",
+      "rootBackground": "rgb(233, 232, 236)",
+      "footerBackground": "rgb(76, 64, 78)",
+      "footerLinkColor": "rgb(255, 255, 255)",
+      "seal": {
+        "src": "/eta-seal.png",
+        "alt": "Egyptian Tax Authority seal",
+        "naturalWidth": 145,
+        "naturalHeight": 146,
+        "rendered": {
+          "x": 326,
+          "y": 613,
+          "width": 48,
+          "height": 48
+        },
+        "display": "block",
+        "filter": "none",
+        "enclosedInLink": false
+      },
+      "homepageVars": {
+        "--home-paper": "#e9e8ec",
+        "--home-ink": "#4c404e",
+        "--home-stone": "#d8d5db",
+        "--home-olive": "#6b5d6b",
+        "--home-brass": "#4c404e",
+        "--hv-bg-canvas": "#e9e8ec",
+        "--hv-bg-surface": "#fff",
+        "--hv-text-primary": "#4c404e",
+        "--hv-text-secondary": "#6b5d6b",
+        "--hv-border-subtle": "#d8d5db",
+        "--hv-accent-focus": "#4c404e"
+      },
+      "applied": {
+        "pageBackground": "rgb(233, 232, 236)",
+        "pageText": "rgb(76, 64, 78)",
+        "insetSurface": "rgb(255, 255, 255)",
+        "insetText": "rgb(76, 64, 78)",
+        "secondaryText": "rgb(107, 93, 107)",
+        "rule": "rgb(216, 213, 219)",
+        "logoWellBackground": "rgb(255, 255, 255)"
+      },
+      "upperPanels": {
+        "roles": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        },
+        "flow": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        }
+      },
+      "chat": {
+        "surface": "#202027",
+        "text": "#f2f2f2",
+        "canvas": "#262027",
+        "buttonBackground": "rgba(0, 0, 0, 0)"
+      },
+      "browseLinks": [
+        {
+          "href": "/marketplace",
+          "text": "تصفح الكتالوج"
+        }
+      ]
+    },
+    "reduced-1440-light": {
+      "title": "HOTELSVENDORS — Hotel Procurement in Egypt | HOTELSVENDORS",
+      "lang": "en",
+      "dir": "ltr",
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflowPx": 0,
+      "overflowing": [
+        {
+          "tag": "figure",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierFigure homepage-editorial-module__z-Fc-W__atelie",
+          "left": 94,
+          "right": 1534
+        },
+        {
+          "tag": "div",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierPhotoFrame",
+          "left": 94,
+          "right": 1534
+        },
+        {
+          "tag": "img",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierPhoto",
+          "left": 94,
+          "right": 1534
+        },
+        {
+          "tag": "figcaption",
+          "cls": "",
+          "left": 94,
+          "right": 1534
+        },
+        {
+          "tag": "figure",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierFigure undefined",
+          "left": 1018,
+          "right": 1534
+        },
+        {
+          "tag": "div",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierPhotoFrame",
+          "left": 1018,
+          "right": 1534
+        },
+        {
+          "tag": "img",
+          "cls": "homepage-editorial-module__z-Fc-W__atelierPhoto",
+          "left": 1018,
+          "right": 1534
+        },
+        {
+          "tag": "figcaption",
+          "cls": "",
+          "left": 1018,
+          "right": 1534
+        }
+      ],
+      "areaCount": 9,
+      "areaTitles": [
+        {
+          "label": "Open Area: Restaurants & Bars · 183 suppliers",
+          "href": "/marketplace?category=Restaurants%20%26%20bars",
+          "image": "/_next/image?url=%2Fcategory-food-beverage-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Housekeeping & Laundry · 80 suppliers",
+          "href": "/marketplace?category=Housekeeping%20%26%20laundry",
+          "image": "/_next/image?url=%2Fcategory-housekeeping.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Guest Rooms & Amenities · 8 suppliers",
+          "href": "/marketplace?category=Guest%20rooms%20%26%20amenities",
+          "image": "/_next/image?url=%2Fcategory-guest-supplies.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Engineering & Maintenance · 0 suppliers",
+          "href": "/marketplace?category=Engineering%20%26%20maintenance",
+          "image": "/_next/image?url=%2Fcategory-engineering-ffe.png&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Furniture, Fixtures & Outdoor · 45 suppliers",
+          "href": "/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor",
+          "image": "/_next/image?url=%2Fcategory-furniture-fixtures-v2.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Hotel Services · 0 suppliers",
+          "href": "/marketplace?category=Hotel%20services",
+          "image": "/_next/image?url=%2Fcatalog%2Ffacility-service.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Safety & Compliance · 0 suppliers",
+          "href": "/marketplace?category=Safety%20%26%20compliance",
+          "image": "/_next/image?url=%2Fcatalog%2Fsafety.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Hotel Technology · 1 supplier",
+          "href": "/marketplace?category=Hotel%20technology",
+          "image": "/_next/image?url=%2Fcategory-hotel-technology.jpg&w=3840&q=75"
+        },
+        {
+          "label": "Open Area: Uniforms & Workwear · 9 suppliers",
+          "href": "/marketplace?category=Uniforms%20%26%20workwear",
+          "image": "/_next/image?url=%2Fcatalog%2Funiforms.jpg&w=3840&q=75"
+        }
+      ],
+      "areaThumb": {
+        "x": 61,
+        "y": 3235,
+        "width": 431,
+        "height": 124
+      },
+      "productCount": 8,
+      "productFrames": [
+        {
+          "x": 61,
+          "y": 4281,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 394,
+          "y": 4281,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 726,
+          "y": 4281,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 1059,
+          "y": 4281,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 61,
+          "y": 4619,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 394,
+          "y": 4619,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 726,
+          "y": 4619,
+          "width": 321,
+          "height": 136
+        },
+        {
+          "x": 1059,
+          "y": 4619,
+          "width": 321,
+          "height": 136
+        }
+      ],
+      "productImages": [
+        {
+          "src": "/suppliers/products/reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping-febd6d6b2c7ae0.png",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-bubbly-housekeeping-d8aa61e73491bb.webp",
+          "complete": true,
+          "naturalWidth": 1200,
+          "naturalHeight": 1200,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-jacquard-dina-textile-linen-textil-2669aec461fd75.webp",
+          "complete": true,
+          "naturalWidth": 1024,
+          "naturalHeight": 1024,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-arabia-tea-food-beverag-9759452715ee51.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-el-nour-for-restaurant-hotel-equipment-commercial-k-faf78d68a9d85d.webp",
+          "complete": true,
+          "naturalWidth": 1000,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-cuppacks-packaging-di-0cbb06054ba4a1.webp",
+          "complete": true,
+          "naturalWidth": 1100,
+          "naturalHeight": 977,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-homepro-professional-b2b-horeca-tableware-bu-715475ec76ed24.webp",
+          "complete": true,
+          "naturalWidth": 800,
+          "naturalHeight": 1000,
+          "objectFit": "contain"
+        },
+        {
+          "src": "/suppliers/products/reg-smart-furniture-s-a-i-solutions-ffe-furnitur-d583c25f1b38f7.webp",
+          "complete": true,
+          "naturalWidth": 1800,
+          "naturalHeight": 1798,
+          "objectFit": "contain"
+        }
+      ],
+      "productTexts": [
+        {
+          "title": "Esteem® DRY ALL | Rinse Aid and Dryer for Ecolab Dishwashers",
+          "meta": null
+        },
+        {
+          "title": "مناديل",
+          "meta": null
+        },
+        {
+          "title": "Premium Bathrobe",
+          "meta": null
+        },
+        {
+          "title": "Classic Tea",
+          "meta": null
+        },
+        {
+          "title": "Refrigerator 2 doors TECNODOM refrigerator",
+          "meta": null
+        },
+        {
+          "title": "700 ml PP cup for hot and cold drinks",
+          "meta": null
+        },
+        {
+          "title": "Porcelain plate with a custom decorative pattern",
+          "meta": null
+        },
+        {
+          "title": "DT5 Dining Table",
+          "meta": null
+        }
+      ],
+      "totalsText": "326Registry suppliers (local snapshot)51Suppliers with catalogue records51Catalogue product recordsRegistry and catalogue totals come from separate local snapshots (catalogue records updated 21 Nov 2026). The product figure counts eligible records, not the cards shown, distinct SKUs or overlapping category memberships; the full product total is not available locally.",
+      "logoCount": 24,
+      "logos": [
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Farabia-tea.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 27,
+          "rendered": {
+            "x": 104,
+            "y": 2591,
+            "width": 132,
+            "height": 24
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffoodex.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 73,
+          "rendered": {
+            "x": 344,
+            "y": 2581,
+            "width": 90,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-rawda-company-for-pest-control-cleaning-hotel-supplies.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 42,
+          "rendered": {
+            "x": 544,
+            "y": 2585,
+            "width": 132,
+            "height": 38
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Feco-kitchen-ecoffee.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 66,
+          "rendered": {
+            "x": 780,
+            "y": 2581,
+            "width": 99,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-laith-group-for-trading-food-supplies.webp&w=3840&q=75",
+          "naturalWidth": 87,
+          "naturalHeight": 82,
+          "rendered": {
+            "x": 1026,
+            "y": 2581,
+            "width": 47,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Falhayl.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 61,
+          "rendered": {
+            "x": 1216,
+            "y": 2581,
+            "width": 107,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fa2z-for-furniture.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 148,
+            "y": 2663,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcotton-more.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 123,
+          "rendered": {
+            "x": 363,
+            "y": 2663,
+            "width": 53,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fema-creation.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 588,
+            "y": 2663,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fbubbly.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 71,
+          "rendered": {
+            "x": 783,
+            "y": 2663,
+            "width": 92,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fegypt-glass-hub.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 96,
+          "rendered": {
+            "x": 1015,
+            "y": 2663,
+            "width": 68,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Felrabeh-food-industry.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 54,
+          "rendered": {
+            "x": 1209,
+            "y": 2663,
+            "width": 121,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffrozy-point.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 76,
+          "rendered": {
+            "x": 129,
+            "y": 2745,
+            "width": 81,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Frt-entrepreneurs.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 368,
+            "y": 2745,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fel-nour-for-restaurant-hotel-equipment.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 69,
+          "rendered": {
+            "x": 562,
+            "y": 2745,
+            "width": 95,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fmig-food-industries.jpg&w=3840&q=75",
+          "naturalWidth": 99,
+          "naturalHeight": 103,
+          "rendered": {
+            "x": 808,
+            "y": 2745,
+            "width": 42,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcuppacks.jpg&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 222,
+          "rendered": {
+            "x": 1035,
+            "y": 2745,
+            "width": 30,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fchairs-co.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 29,
+          "rendered": {
+            "x": 1204,
+            "y": 2754,
+            "width": 132,
+            "height": 26
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fsuppliers%2Freg-egyptex%2Flogo-d7a3b13bfe49.webp&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "rendered": {
+            "x": 148,
+            "y": 2827,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fwater-feature-technology.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 84,
+          "rendered": {
+            "x": 350,
+            "y": 2827,
+            "width": 78,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fsoft-rose-international.png&w=3840&q=75",
+          "naturalWidth": 140,
+          "naturalHeight": 70,
+          "rendered": {
+            "x": 566,
+            "y": 2827,
+            "width": 88,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fhomepro-professional-b2b-horeca.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 28,
+          "rendered": {
+            "x": 764,
+            "y": 2837,
+            "width": 132,
+            "height": 25
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fglobal-beans-cairo.png&w=3840&q=75",
+          "naturalWidth": 150,
+          "naturalHeight": 112,
+          "rendered": {
+            "x": 1020,
+            "y": 2827,
+            "width": 59,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        },
+        {
+          "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fgold-foods-egypt.png&w=3840&q=75",
+          "naturalWidth": 56,
+          "naturalHeight": 56,
+          "rendered": {
+            "x": 1248,
+            "y": 2827,
+            "width": 44,
+            "height": 44
+          },
+          "filter": "none",
+          "objectFit": "contain",
+          "opacity": "1"
+        }
+      ],
+      "logoWell": {
+        "x": 60,
+        "y": 2563,
+        "width": 220,
+        "height": 82
+      },
+      "logoWellBackground": "rgb(255, 255, 255)",
+      "marqueeTrackTransform": "none",
+      "marqueeTrackAnimation": "none",
+      "pageBackground": "rgb(233, 232, 236)",
+      "rootBackground": "rgb(233, 232, 236)",
+      "footerBackground": "rgb(76, 64, 78)",
+      "footerLinkColor": "rgb(255, 255, 255)",
+      "seal": {
+        "src": "/eta-seal.png",
+        "alt": "Egyptian Tax Authority seal",
+        "naturalWidth": 145,
+        "naturalHeight": 146,
+        "rendered": {
+          "x": 60,
+          "y": 5321,
+          "width": 48,
+          "height": 48
+        },
+        "display": "block",
+        "filter": "none",
+        "enclosedInLink": false
+      },
+      "homepageVars": {
+        "--home-paper": "#e9e8ec",
+        "--home-ink": "#4c404e",
+        "--home-stone": "#d8d5db",
+        "--home-olive": "#6b5d6b",
+        "--home-brass": "#4c404e",
+        "--hv-bg-canvas": "#e9e8ec",
+        "--hv-bg-surface": "#fff",
+        "--hv-text-primary": "#4c404e",
+        "--hv-text-secondary": "#6b5d6b",
+        "--hv-border-subtle": "#d8d5db",
+        "--hv-accent-focus": "#4c404e"
+      },
+      "applied": {
+        "pageBackground": "rgb(233, 232, 236)",
+        "pageText": "rgb(76, 64, 78)",
+        "insetSurface": "rgb(255, 255, 255)",
+        "insetText": "rgb(76, 64, 78)",
+        "secondaryText": "rgb(107, 93, 107)",
+        "rule": "rgb(216, 213, 219)",
+        "logoWellBackground": "rgb(255, 255, 255)"
+      },
+      "upperPanels": {
+        "roles": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        },
+        "flow": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(76, 64, 78)",
+          "border": "rgb(216, 213, 219)",
+          "borderWidth": "1px",
+          "headingColor": "rgb(76, 64, 78)",
+          "bodyColor": "rgb(107, 93, 107)",
+          "selectedTabBackground": "rgb(76, 64, 78)",
+          "selectedTabColor": "rgb(255, 255, 255)"
+        }
+      },
+      "chat": {
+        "surface": "#202027",
+        "text": "#f2f2f2",
+        "canvas": "#262027",
+        "buttonBackground": "rgba(0, 0, 0, 0)"
+      },
+      "browseLinks": [
+        {
+          "href": "/marketplace",
+          "text": "Browse catalogue"
+        }
+      ]
+    }
+  },
+  "pageErrors": [],
+  "notes": [],
+  "focus": {
+    "tag": "A",
+    "href": "/marketplace?category=Restaurants%20%26%20bars",
+    "outline": "2px solid rgb(76, 64, 78)",
+    "outlineOffset": "-2px"
+  },
+  "keyboard": {
+    "activeTag": "A",
+    "activeLabel": "Open Area: Housekeeping & Laundry · 80 suppliers",
+    "inAreas": true
+  },
+  "arabicChecks": {
+    "title": "HOTELSVENDORS — Hotel Procurement in Egypt | HOTELSVENDORS",
+    "totalsText": "326موردون في السجل (لقطة محلية)51موردون لديهم سجلات كتالوج51سجلات منتجات الكتالوجتأتي أرقام السجل والكتالوج من لقطتين محليتين منفصلتين (آخر تحديث لسجلات الكتالوج 21 Nov 2026). يحصي رقم المنتجات السجلات المؤهلة، لا البطاقات المعروضة ولا رموز المنتجات المستقلة ولا عضويات الفئات المتداخلة؛ وإجمالي المنتجات الكامل غير متاح محلياً.",
+    "areaCount": 9,
+    "firstAreaLabel": "فتح القطاع: المطاعم والبارات · 183 مورد",
+    "browseLinks": [
+      {
+        "href": "/marketplace",
+        "text": "تصفح الكتالوج"
+      }
+    ],
+    "dir": "rtl"
+  },
+  "reducedMotionChecks": {
+    "transform": "none",
+    "animation": "none"
+  },
+  "dark": {
+    "title": "HOTELSVENDORS — Hotel Procurement in Egypt | HOTELSVENDORS",
+    "lang": "en",
+    "dir": "ltr",
+    "theme": "dark",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflowPx": 0,
+    "overflowing": [
+      {
+        "tag": "figure",
+        "cls": "homepage-editorial-module__z-Fc-W__atelierFigure homepage-editorial-module__z-Fc-W__atelie",
+        "left": 94,
+        "right": 1534
+      },
+      {
+        "tag": "div",
+        "cls": "homepage-editorial-module__z-Fc-W__atelierPhotoFrame",
+        "left": 94,
+        "right": 1534
+      },
+      {
+        "tag": "img",
+        "cls": "homepage-editorial-module__z-Fc-W__atelierPhoto",
+        "left": 94,
+        "right": 1534
+      },
+      {
+        "tag": "figcaption",
+        "cls": "",
+        "left": 94,
+        "right": 1534
+      },
+      {
+        "tag": "figure",
+        "cls": "homepage-editorial-module__z-Fc-W__atelierFigure undefined",
+        "left": 1018,
+        "right": 1534
+      },
+      {
+        "tag": "div",
+        "cls": "homepage-editorial-module__z-Fc-W__atelierPhotoFrame",
+        "left": 1018,
+        "right": 1534
+      },
+      {
+        "tag": "img",
+        "cls": "homepage-editorial-module__z-Fc-W__atelierPhoto",
+        "left": 1018,
+        "right": 1534
+      },
+      {
+        "tag": "figcaption",
+        "cls": "",
+        "left": 1018,
+        "right": 1534
+      }
+    ],
+    "areaCount": 9,
+    "areaTitles": [
+      {
+        "label": "Open Area: Restaurants & Bars · 183 suppliers",
+        "href": "/marketplace?category=Restaurants%20%26%20bars",
+        "image": "/_next/image?url=%2Fcategory-food-beverage-v2.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Housekeeping & Laundry · 80 suppliers",
+        "href": "/marketplace?category=Housekeeping%20%26%20laundry",
+        "image": "/_next/image?url=%2Fcategory-housekeeping.png&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Guest Rooms & Amenities · 8 suppliers",
+        "href": "/marketplace?category=Guest%20rooms%20%26%20amenities",
+        "image": "/_next/image?url=%2Fcategory-guest-supplies.png&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Engineering & Maintenance · 0 suppliers",
+        "href": "/marketplace?category=Engineering%20%26%20maintenance",
+        "image": "/_next/image?url=%2Fcategory-engineering-ffe.png&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Furniture, Fixtures & Outdoor · 45 suppliers",
+        "href": "/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor",
+        "image": "/_next/image?url=%2Fcategory-furniture-fixtures-v2.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Hotel Services · 0 suppliers",
+        "href": "/marketplace?category=Hotel%20services",
+        "image": "/_next/image?url=%2Fcatalog%2Ffacility-service.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Safety & Compliance · 0 suppliers",
+        "href": "/marketplace?category=Safety%20%26%20compliance",
+        "image": "/_next/image?url=%2Fcatalog%2Fsafety.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Hotel Technology · 1 supplier",
+        "href": "/marketplace?category=Hotel%20technology",
+        "image": "/_next/image?url=%2Fcategory-hotel-technology.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Uniforms & Workwear · 9 suppliers",
+        "href": "/marketplace?category=Uniforms%20%26%20workwear",
+        "image": "/_next/image?url=%2Fcatalog%2Funiforms.jpg&w=3840&q=75"
+      }
+    ],
+    "areaThumb": {
+      "x": 61,
+      "y": -1327,
+      "width": 431,
+      "height": 124
+    },
+    "productCount": 8,
+    "productFrames": [
+      {
+        "x": 61,
+        "y": -281,
+        "width": 321,
+        "height": 136
+      },
+      {
+        "x": 394,
+        "y": -281,
+        "width": 321,
+        "height": 136
+      },
+      {
+        "x": 726,
+        "y": -281,
+        "width": 321,
+        "height": 136
+      },
+      {
+        "x": 1059,
+        "y": -281,
+        "width": 321,
+        "height": 136
+      },
+      {
+        "x": 61,
+        "y": 57,
+        "width": 321,
+        "height": 136
+      },
+      {
+        "x": 394,
+        "y": 57,
+        "width": 321,
+        "height": 136
+      },
+      {
+        "x": 726,
+        "y": 57,
+        "width": 321,
+        "height": 136
+      },
+      {
+        "x": 1059,
+        "y": 57,
+        "width": 321,
+        "height": 136
+      }
+    ],
+    "productImages": [
+      {
+        "src": "/suppliers/products/reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping-febd6d6b2c7ae0.png",
+        "complete": true,
+        "naturalWidth": 1000,
+        "naturalHeight": 1000,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-bubbly-housekeeping-d8aa61e73491bb.webp",
+        "complete": true,
+        "naturalWidth": 1200,
+        "naturalHeight": 1200,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-jacquard-dina-textile-linen-textil-2669aec461fd75.webp",
+        "complete": true,
+        "naturalWidth": 1024,
+        "naturalHeight": 1024,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-arabia-tea-food-beverag-9759452715ee51.webp",
+        "complete": true,
+        "naturalWidth": 1000,
+        "naturalHeight": 1000,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-el-nour-for-restaurant-hotel-equipment-commercial-k-faf78d68a9d85d.webp",
+        "complete": true,
+        "naturalWidth": 1000,
+        "naturalHeight": 1000,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-cuppacks-packaging-di-0cbb06054ba4a1.webp",
+        "complete": true,
+        "naturalWidth": 1100,
+        "naturalHeight": 977,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-homepro-professional-b2b-horeca-tableware-bu-715475ec76ed24.webp",
+        "complete": true,
+        "naturalWidth": 800,
+        "naturalHeight": 1000,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-smart-furniture-s-a-i-solutions-ffe-furnitur-d583c25f1b38f7.webp",
+        "complete": true,
+        "naturalWidth": 1800,
+        "naturalHeight": 1798,
+        "objectFit": "contain"
+      }
+    ],
+    "productTexts": [
+      {
+        "title": "Esteem® DRY ALL | Rinse Aid and Dryer for Ecolab Dishwashers",
+        "meta": null
+      },
+      {
+        "title": "مناديل",
+        "meta": null
+      },
+      {
+        "title": "Premium Bathrobe",
+        "meta": null
+      },
+      {
+        "title": "Classic Tea",
+        "meta": null
+      },
+      {
+        "title": "Refrigerator 2 doors TECNODOM refrigerator",
+        "meta": null
+      },
+      {
+        "title": "700 ml PP cup for hot and cold drinks",
+        "meta": null
+      },
+      {
+        "title": "Porcelain plate with a custom decorative pattern",
+        "meta": null
+      },
+      {
+        "title": "DT5 Dining Table",
+        "meta": null
+      }
+    ],
+    "totalsText": "326Registry suppliers (local snapshot)51Suppliers with catalogue records51Catalogue product recordsRegistry and catalogue totals come from separate local snapshots (catalogue records updated 21 Nov 2026). The product figure counts eligible records, not the cards shown, distinct SKUs or overlapping category memberships; the full product total is not available locally.",
+    "logoCount": 24,
+    "logos": [
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Farabia-tea.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 27,
+        "rendered": {
+          "x": 104,
+          "y": -1971,
+          "width": 132,
+          "height": 24
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffoodex.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 73,
+        "rendered": {
+          "x": 344,
+          "y": -1981,
+          "width": 90,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-rawda-company-for-pest-control-cleaning-hotel-supplies.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 42,
+        "rendered": {
+          "x": 544,
+          "y": -1977,
+          "width": 132,
+          "height": 38
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Feco-kitchen-ecoffee.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 66,
+        "rendered": {
+          "x": 780,
+          "y": -1981,
+          "width": 99,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-laith-group-for-trading-food-supplies.webp&w=3840&q=75",
+        "naturalWidth": 87,
+        "naturalHeight": 82,
+        "rendered": {
+          "x": 1026,
+          "y": -1981,
+          "width": 47,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Falhayl.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 61,
+        "rendered": {
+          "x": 1216,
+          "y": -1981,
+          "width": 107,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fa2z-for-furniture.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 150,
+        "rendered": {
+          "x": 148,
+          "y": -1899,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcotton-more.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 123,
+        "rendered": {
+          "x": 363,
+          "y": -1899,
+          "width": 53,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fema-creation.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 150,
+        "rendered": {
+          "x": 588,
+          "y": -1899,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fbubbly.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 71,
+        "rendered": {
+          "x": 783,
+          "y": -1899,
+          "width": 92,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fegypt-glass-hub.jpg&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 96,
+        "rendered": {
+          "x": 1015,
+          "y": -1899,
+          "width": 68,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Felrabeh-food-industry.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 54,
+        "rendered": {
+          "x": 1209,
+          "y": -1899,
+          "width": 121,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffrozy-point.png&w=3840&q=75",
+        "naturalWidth": 140,
+        "naturalHeight": 76,
+        "rendered": {
+          "x": 129,
+          "y": -1817,
+          "width": 81,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Frt-entrepreneurs.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 150,
+        "rendered": {
+          "x": 368,
+          "y": -1817,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fel-nour-for-restaurant-hotel-equipment.jpg&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 69,
+        "rendered": {
+          "x": 562,
+          "y": -1817,
+          "width": 95,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fmig-food-industries.jpg&w=3840&q=75",
+        "naturalWidth": 99,
+        "naturalHeight": 103,
+        "rendered": {
+          "x": 808,
+          "y": -1817,
+          "width": 42,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcuppacks.jpg&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 222,
+        "rendered": {
+          "x": 1035,
+          "y": -1817,
+          "width": 30,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fchairs-co.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 29,
+        "rendered": {
+          "x": 1204,
+          "y": -1808,
+          "width": 132,
+          "height": 26
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fsuppliers%2Freg-egyptex%2Flogo-d7a3b13bfe49.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 150,
+        "rendered": {
+          "x": 148,
+          "y": -1735,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fwater-feature-technology.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 84,
+        "rendered": {
+          "x": 350,
+          "y": -1735,
+          "width": 78,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fsoft-rose-international.png&w=3840&q=75",
+        "naturalWidth": 140,
+        "naturalHeight": 70,
+        "rendered": {
+          "x": 566,
+          "y": -1735,
+          "width": 88,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fhomepro-professional-b2b-horeca.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 28,
+        "rendered": {
+          "x": 764,
+          "y": -1725,
+          "width": 132,
+          "height": 25
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fglobal-beans-cairo.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 112,
+        "rendered": {
+          "x": 1020,
+          "y": -1735,
+          "width": 59,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fgold-foods-egypt.png&w=3840&q=75",
+        "naturalWidth": 56,
+        "naturalHeight": 56,
+        "rendered": {
+          "x": 1248,
+          "y": -1735,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      }
+    ],
+    "logoWell": {
+      "x": 60,
+      "y": -1999,
+      "width": 220,
+      "height": 82
+    },
+    "logoWellBackground": "rgb(255, 255, 255)",
+    "marqueeTrackTransform": "none",
+    "marqueeTrackAnimation": "none",
+    "pageBackground": "rgb(32, 32, 39)",
+    "rootBackground": "rgb(32, 32, 39)",
+    "footerBackground": "rgb(76, 64, 78)",
+    "footerLinkColor": "rgb(255, 255, 255)",
+    "seal": {
+      "src": "/eta-seal.png",
+      "alt": "Egyptian Tax Authority seal",
+      "naturalWidth": 145,
+      "naturalHeight": 146,
+      "rendered": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "display": "block",
+      "filter": "none",
+      "enclosedInLink": false
+    },
+    "homepageVars": {
+      "--home-paper": "#202027",
+      "--home-ink": "#f2f2f2",
+      "--home-stone": "#c4c4c4",
+      "--home-olive": "#c4c4c4",
+      "--home-brass": "#c8beca",
+      "--hv-bg-canvas": "#202027",
+      "--hv-bg-surface": "#262027",
+      "--hv-text-primary": "#f2f2f2",
+      "--hv-text-secondary": "#c4c4c4",
+      "--hv-border-subtle": "#c4c4c46b",
+      "--hv-accent-focus": "#c8beca"
+    },
+    "applied": {
+      "pageBackground": "rgb(32, 32, 39)",
+      "pageText": "rgb(242, 242, 242)",
+      "insetSurface": "rgb(32, 32, 39)",
+      "insetText": "rgb(242, 242, 242)",
+      "secondaryText": "rgb(196, 196, 196)",
+      "rule": "rgb(196, 196, 196)",
+      "logoWellBackground": "rgb(255, 255, 255)"
+    },
+    "upperPanels": {
+      "roles": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(76, 64, 78)",
+        "border": "rgb(76, 64, 78)",
+        "borderWidth": "1px",
+        "headingColor": "rgb(76, 64, 78)",
+        "bodyColor": "rgb(76, 64, 78)",
+        "selectedTabBackground": "rgb(76, 64, 78)",
+        "selectedTabColor": "rgb(255, 255, 255)"
+      },
+      "flow": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(76, 64, 78)",
+        "border": "rgb(76, 64, 78)",
+        "borderWidth": "1px",
+        "headingColor": "rgb(76, 64, 78)",
+        "bodyColor": "rgb(76, 64, 78)",
+        "selectedTabBackground": "rgb(76, 64, 78)",
+        "selectedTabColor": "rgb(255, 255, 255)"
+      }
+    },
+    "chat": {
+      "surface": "#fff",
+      "text": "#4c404e",
+      "canvas": "#e9e8ec",
+      "buttonBackground": "rgba(0, 0, 0, 0)"
+    },
+    "browseLinks": [
+      {
+        "href": "/marketplace",
+        "text": "Browse catalogue"
+      }
+    ]
+  },
+  "darkMobile": {
+    "title": "HOTELSVENDORS — Hotel Procurement in Egypt | HOTELSVENDORS",
+    "lang": "en",
+    "dir": "ltr",
+    "theme": "dark",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "overflowPx": 1,
+    "overflowing": [],
+    "areaCount": 9,
+    "areaTitles": [
+      {
+        "label": "Open Area: Restaurants & Bars · 183 suppliers",
+        "href": "/marketplace?category=Restaurants%20%26%20bars",
+        "image": "/_next/image?url=%2Fcategory-food-beverage-v2.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Housekeeping & Laundry · 80 suppliers",
+        "href": "/marketplace?category=Housekeeping%20%26%20laundry",
+        "image": "/_next/image?url=%2Fcategory-housekeeping.png&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Guest Rooms & Amenities · 8 suppliers",
+        "href": "/marketplace?category=Guest%20rooms%20%26%20amenities",
+        "image": "/_next/image?url=%2Fcategory-guest-supplies.png&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Engineering & Maintenance · 0 suppliers",
+        "href": "/marketplace?category=Engineering%20%26%20maintenance",
+        "image": "/_next/image?url=%2Fcategory-engineering-ffe.png&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Furniture, Fixtures & Outdoor · 45 suppliers",
+        "href": "/marketplace?category=Furniture%2C%20fixtures%20%26%20outdoor",
+        "image": "/_next/image?url=%2Fcategory-furniture-fixtures-v2.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Hotel Services · 0 suppliers",
+        "href": "/marketplace?category=Hotel%20services",
+        "image": "/_next/image?url=%2Fcatalog%2Ffacility-service.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Safety & Compliance · 0 suppliers",
+        "href": "/marketplace?category=Safety%20%26%20compliance",
+        "image": "/_next/image?url=%2Fcatalog%2Fsafety.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Hotel Technology · 1 supplier",
+        "href": "/marketplace?category=Hotel%20technology",
+        "image": "/_next/image?url=%2Fcategory-hotel-technology.jpg&w=3840&q=75"
+      },
+      {
+        "label": "Open Area: Uniforms & Workwear · 9 suppliers",
+        "href": "/marketplace?category=Uniforms%20%26%20workwear",
+        "image": "/_next/image?url=%2Fcatalog%2Funiforms.jpg&w=3840&q=75"
+      }
+    ],
+    "areaThumb": {
+      "x": 17,
+      "y": -2720,
+      "width": 173,
+      "height": 104
+    },
+    "productCount": 8,
+    "productFrames": [
+      {
+        "x": 17,
+        "y": -1218,
+        "width": 173,
+        "height": 104
+      },
+      {
+        "x": 200,
+        "y": -1218,
+        "width": 173,
+        "height": 104
+      },
+      {
+        "x": 17,
+        "y": -869,
+        "width": 173,
+        "height": 104
+      },
+      {
+        "x": 200,
+        "y": -869,
+        "width": 173,
+        "height": 104
+      },
+      {
+        "x": 17,
+        "y": -563,
+        "width": 173,
+        "height": 104
+      },
+      {
+        "x": 200,
+        "y": -563,
+        "width": 173,
+        "height": 104
+      },
+      {
+        "x": 17,
+        "y": -215,
+        "width": 173,
+        "height": 104
+      },
+      {
+        "x": 200,
+        "y": -215,
+        "width": 173,
+        "height": 104
+      }
+    ],
+    "productImages": [
+      {
+        "src": "/suppliers/products/reg-al-rawda-company-for-pest-control-cleaning-hotel-supplies-housekeeping-febd6d6b2c7ae0.png",
+        "complete": true,
+        "naturalWidth": 1000,
+        "naturalHeight": 1000,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-bubbly-housekeeping-d8aa61e73491bb.webp",
+        "complete": true,
+        "naturalWidth": 1200,
+        "naturalHeight": 1200,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-jacquard-dina-textile-linen-textil-2669aec461fd75.webp",
+        "complete": true,
+        "naturalWidth": 1024,
+        "naturalHeight": 1024,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-arabia-tea-food-beverag-9759452715ee51.webp",
+        "complete": true,
+        "naturalWidth": 1000,
+        "naturalHeight": 1000,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-el-nour-for-restaurant-hotel-equipment-commercial-k-faf78d68a9d85d.webp",
+        "complete": true,
+        "naturalWidth": 1000,
+        "naturalHeight": 1000,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-cuppacks-packaging-di-0cbb06054ba4a1.webp",
+        "complete": true,
+        "naturalWidth": 1100,
+        "naturalHeight": 977,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-homepro-professional-b2b-horeca-tableware-bu-715475ec76ed24.webp",
+        "complete": true,
+        "naturalWidth": 800,
+        "naturalHeight": 1000,
+        "objectFit": "contain"
+      },
+      {
+        "src": "/suppliers/products/reg-smart-furniture-s-a-i-solutions-ffe-furnitur-d583c25f1b38f7.webp",
+        "complete": true,
+        "naturalWidth": 1800,
+        "naturalHeight": 1798,
+        "objectFit": "contain"
+      }
+    ],
+    "productTexts": [
+      {
+        "title": "Esteem® DRY ALL | Rinse Aid and Dryer for Ecolab Dishwashers",
+        "meta": null
+      },
+      {
+        "title": "مناديل",
+        "meta": null
+      },
+      {
+        "title": "Premium Bathrobe",
+        "meta": null
+      },
+      {
+        "title": "Classic Tea",
+        "meta": null
+      },
+      {
+        "title": "Refrigerator 2 doors TECNODOM refrigerator",
+        "meta": null
+      },
+      {
+        "title": "700 ml PP cup for hot and cold drinks",
+        "meta": null
+      },
+      {
+        "title": "Porcelain plate with a custom decorative pattern",
+        "meta": null
+      },
+      {
+        "title": "DT5 Dining Table",
+        "meta": null
+      }
+    ],
+    "totalsText": "326Registry suppliers (local snapshot)51Suppliers with catalogue records51Catalogue product recordsRegistry and catalogue totals come from separate local snapshots (catalogue records updated 21 Nov 2026). The product figure counts eligible records, not the cards shown, distinct SKUs or overlapping category memberships; the full product total is not available locally.",
+    "logoCount": 24,
+    "logos": [
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Farabia-tea.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 27,
+        "rendered": {
+          "x": 28,
+          "y": -3590,
+          "width": 94,
+          "height": 17
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffoodex.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 73,
+        "rendered": {
+          "x": 149,
+          "y": -3604,
+          "width": 90,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-rawda-company-for-pest-control-cleaning-hotel-supplies.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 42,
+        "rendered": {
+          "x": 267,
+          "y": -3595,
+          "width": 94,
+          "height": 27
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Feco-kitchen-ecoffee.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 66,
+        "rendered": {
+          "x": 28,
+          "y": -3527,
+          "width": 94,
+          "height": 42
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fal-laith-group-for-trading-food-supplies.webp&w=3840&q=75",
+        "naturalWidth": 87,
+        "naturalHeight": 82,
+        "rendered": {
+          "x": 171,
+          "y": -3528,
+          "width": 47,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Falhayl.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 61,
+        "rendered": {
+          "x": 267,
+          "y": -3525,
+          "width": 94,
+          "height": 39
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fa2z-for-furniture.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 150,
+        "rendered": {
+          "x": 53,
+          "y": -3452,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcotton-more.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 123,
+        "rendered": {
+          "x": 168,
+          "y": -3452,
+          "width": 53,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fema-creation.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 150,
+        "rendered": {
+          "x": 292,
+          "y": -3452,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fbubbly.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 71,
+        "rendered": {
+          "x": 29,
+          "y": -3376,
+          "width": 92,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fegypt-glass-hub.jpg&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 96,
+        "rendered": {
+          "x": 160,
+          "y": -3376,
+          "width": 68,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Felrabeh-food-industry.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 54,
+        "rendered": {
+          "x": 267,
+          "y": -3371,
+          "width": 94,
+          "height": 34
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Ffrozy-point.png&w=3840&q=75",
+        "naturalWidth": 140,
+        "naturalHeight": 76,
+        "rendered": {
+          "x": 35,
+          "y": -3300,
+          "width": 81,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Frt-entrepreneurs.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 150,
+        "rendered": {
+          "x": 172,
+          "y": -3300,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fel-nour-for-restaurant-hotel-equipment.jpg&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 69,
+        "rendered": {
+          "x": 267,
+          "y": -3300,
+          "width": 94,
+          "height": 43
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fmig-food-industries.jpg&w=3840&q=75",
+        "naturalWidth": 99,
+        "naturalHeight": 103,
+        "rendered": {
+          "x": 54,
+          "y": -3224,
+          "width": 42,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fcuppacks.jpg&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 222,
+        "rendered": {
+          "x": 180,
+          "y": -3224,
+          "width": 30,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fchairs-co.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 29,
+        "rendered": {
+          "x": 267,
+          "y": -3211,
+          "width": 94,
+          "height": 18
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fsuppliers%2Freg-egyptex%2Flogo-d7a3b13bfe49.webp&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 150,
+        "rendered": {
+          "x": 53,
+          "y": -3148,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fwater-feature-technology.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 84,
+        "rendered": {
+          "x": 155,
+          "y": -3148,
+          "width": 78,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fsoft-rose-international.png&w=3840&q=75",
+        "naturalWidth": 140,
+        "naturalHeight": 70,
+        "rendered": {
+          "x": 270,
+          "y": -3148,
+          "width": 88,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fhomepro-professional-b2b-horeca.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 28,
+        "rendered": {
+          "x": 28,
+          "y": -3059,
+          "width": 94,
+          "height": 18
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fglobal-beans-cairo.png&w=3840&q=75",
+        "naturalWidth": 150,
+        "naturalHeight": 112,
+        "rendered": {
+          "x": 165,
+          "y": -3072,
+          "width": 59,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      },
+      {
+        "src": "/_next/image?url=%2Fassets%2Fsuppliers%2Fgold-foods-egypt.png&w=3840&q=75",
+        "naturalWidth": 56,
+        "naturalHeight": 56,
+        "rendered": {
+          "x": 292,
+          "y": -3072,
+          "width": 44,
+          "height": 44
+        },
+        "filter": "none",
+        "objectFit": "contain",
+        "opacity": "1"
+      }
+    ],
+    "logoWell": {
+      "x": 16,
+      "y": -3619,
+      "width": 119,
+      "height": 76
+    },
+    "logoWellBackground": "rgb(255, 255, 255)",
+    "marqueeTrackTransform": "none",
+    "marqueeTrackAnimation": "none",
+    "pageBackground": "rgb(32, 32, 39)",
+    "rootBackground": "rgb(32, 32, 39)",
+    "footerBackground": "rgb(76, 64, 78)",
+    "footerLinkColor": "rgb(255, 255, 255)",
+    "seal": {
+      "src": "/eta-seal.png",
+      "alt": "Egyptian Tax Authority seal",
+      "naturalWidth": 145,
+      "naturalHeight": 146,
+      "rendered": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "display": "block",
+      "filter": "none",
+      "enclosedInLink": false
+    },
+    "homepageVars": {
+      "--home-paper": "#202027",
+      "--home-ink": "#f2f2f2",
+      "--home-stone": "#c4c4c4",
+      "--home-olive": "#c4c4c4",
+      "--home-brass": "#c8beca",
+      "--hv-bg-canvas": "#202027",
+      "--hv-bg-surface": "#262027",
+      "--hv-text-primary": "#f2f2f2",
+      "--hv-text-secondary": "#c4c4c4",
+      "--hv-border-subtle": "#c4c4c46b",
+      "--hv-accent-focus": "#c8beca"
+    },
+    "applied": {
+      "pageBackground": "rgb(32, 32, 39)",
+      "pageText": "rgb(242, 242, 242)",
+      "insetSurface": "rgb(32, 32, 39)",
+      "insetText": "rgb(242, 242, 242)",
+      "secondaryText": "rgb(196, 196, 196)",
+      "rule": "rgb(196, 196, 196)",
+      "logoWellBackground": "rgb(255, 255, 255)"
+    },
+    "upperPanels": {
+      "roles": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(76, 64, 78)",
+        "border": "rgb(76, 64, 78)",
+        "borderWidth": "1px",
+        "headingColor": "rgb(76, 64, 78)",
+        "bodyColor": "rgb(76, 64, 78)",
+        "selectedTabBackground": "rgb(76, 64, 78)",
+        "selectedTabColor": "rgb(255, 255, 255)"
+      },
+      "flow": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(76, 64, 78)",
+        "border": "rgb(76, 64, 78)",
+        "borderWidth": "1px",
+        "headingColor": "rgb(76, 64, 78)",
+        "bodyColor": "rgb(76, 64, 78)",
+        "selectedTabBackground": "rgb(76, 64, 78)",
+        "selectedTabColor": "rgb(255, 255, 255)"
+      }
+    },
+    "chat": {
+      "surface": "#fff",
+      "text": "#4c404e",
+      "canvas": "#e9e8ec",
+      "buttonBackground": "rgba(0, 0, 0, 0)"
+    },
+    "browseLinks": [
+      {
+        "href": "/marketplace",
+        "text": "Browse catalogue"
+      }
+    ]
+  }
+}

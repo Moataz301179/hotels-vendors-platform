@@ -79,15 +79,7 @@ export function MarketingFooter() {
           </div>
         </div>
 
-        {/* Legal Foundation Block */}
-        <div className="border-t border-border-invisible pt-6 pb-4">
-          <div className="rounded-xl p-4 mb-4" style={{ backgroundColor: "var(--hv-canvas)", border: "1px solid var(--hv-border)" }}>
-            <p className="text-[11px] text-foreground-muted leading-relaxed text-center">
-              Platform owned and operated by <strong className="text-foreground-tertiary">Restaurants for E-Marketing</strong><br />
-              Tax ID: <span className="text-foreground-muted">704226146</span> · Unified Commercial Registry Number: <span className="text-foreground-muted">105300900196948</span>
-            </p>
-          </div>
-        </div>
+        {/* Entity details are published only after owner/legal verification. */}
 
         {/* Data Privacy & Cookie Clause */}
         <div className="rounded-xl p-4 mb-6" style={{ backgroundColor: "var(--hv-canvas)", border: "1px solid var(--hv-border)" }}>

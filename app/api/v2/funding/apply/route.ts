@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
+import { syncApprovedFacilityToHotel } from "@/lib/finance/credit-facility-sync";
 
 const MIN_REQUEST = 50_000;
 const MAX_REQUEST = 20_000_000;
@@ -94,30 +95,67 @@ export async function PATCH(req: Request) {
   if (!facility) return NextResponse.json({ error: "PENDING_FACILITY_NOT_FOUND" }, { status: 404 });
 
   const grantedLimit = Number(body?.grantedLimit ?? facility.limit ?? 0);
-  if (decision === "APPROVE" && (!Number.isFinite(grantedLimit) || grantedLimit <= 0)) {
-    return NextResponse.json({ error: "GRANTED_LIMIT_REQUIRED" }, { status: 400 });
+  if (decision === "APPROVE" && (!Number.isFinite(grantedLimit) || grantedLimit < MIN_REQUEST || grantedLimit > MAX_REQUEST)) {
+    return NextResponse.json(
+      { error: "GRANTED_LIMIT_OUT_OF_RANGE", detail: `Grant between ${MIN_REQUEST} and ${MAX_REQUEST} EGP.` },
+      { status: 400 },
+    );
   }
 
-  const updated = await prisma.creditFacility.update({
-    where: { id: facility.id },
-    data: decision === "APPROVE"
-      ? {
-          status: "ACTIVE",
-          approvedAt: new Date(),
-          limit: grantedLimit,
-          utilized: 0,
-          ...(typeof body?.factoringCompanyId === "string" ? { factoringCompanyId: body.factoringCompanyId } : {}),
-        }
-      : { status: "REJECTED" },
+  let outcome: {
+    updated: { id: string; status: string; limit: unknown };
+    creditSync: Awaited<ReturnType<typeof syncApprovedFacilityToHotel>> | null;
+  };
+  try {
+    outcome = await prisma.$transaction(async (tx) => {
+      const updated = await tx.creditFacility.update({
+        where: { id: facility.id },
+        data: decision === "APPROVE"
+          ? {
+              status: "ACTIVE",
+              approvedAt: new Date(),
+              limit: grantedLimit,
+              utilized: 0,
+              ...(typeof body?.factoringCompanyId === "string" ? { factoringCompanyId: body.factoringCompanyId } : {}),
+            }
+          : { status: "REJECTED" },
+      });
+      let creditSync: Awaited<ReturnType<typeof syncApprovedFacilityToHotel>> | null = null;
+      if (decision === "APPROVE") {
+        // The approval is not usable until the hotel figures are synced. Doing
+        // both in one transaction prevents an approved but invisible line.
+        creditSync = await syncApprovedFacilityToHotel({ tenantId: actor.tenantId, facilityId: updated.id, db: tx });
+        if (!creditSync.ok) throw new Error(`CREDIT_SYNC_${creditSync.code}`);
+      }
+      await appendAuditEntry({
+        entityName: "CREDIT_FACILITY",
+        entityId: facility.id,
+        actionType: "STATUS_CHANGED",
+        tenantId: actor.tenantId,
+        actorId: actor.id,
+        actorRole: actor.platformRole,
+        changes: {
+          decision,
+          grantedLimit: decision === "APPROVE" ? grantedLimit : null,
+          previousLimit: Number(facility.limit ?? 0),
+          creditSync: creditSync?.ok
+            ? { limit: creditSync.limit, used: creditSync.used, available: creditSync.available, changed: creditSync.changed }
+            : null,
+        },
+      }, tx);
+      return { updated, creditSync };
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith("CREDIT_SYNC_")) {
+      return NextResponse.json({ error: "CREDIT_LINE_NOT_SYNCED", detail: error.message }, { status: 409 });
+    }
+    throw error;
+  }
+  const creditLine = outcome.creditSync?.ok
+    ? { limit: outcome.creditSync.limit, used: outcome.creditSync.used, available: outcome.creditSync.available, changed: outcome.creditSync.changed }
+    : null;
+  return NextResponse.json({
+    facility: { id: outcome.updated.id, status: outcome.updated.status, limit: Number(outcome.updated.limit ?? 0) },
+    creditLine,
   });
-  await appendAuditEntry({
-    entityName: "CREDIT_FACILITY",
-    entityId: facility.id,
-    actionType: "STATUS_CHANGED",
-    tenantId: actor.tenantId,
-    actorId: actor.id,
-    actorRole: actor.platformRole,
-    changes: { decision, grantedLimit: decision === "APPROVE" ? grantedLimit : null, previousLimit: Number(facility.limit ?? 0) },
-  });
-  return NextResponse.json({ facility: { id: updated.id, status: updated.status, limit: Number(updated.limit ?? 0) } });
 }

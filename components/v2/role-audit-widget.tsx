@@ -15,20 +15,24 @@ export function RoleAuditWidget() {
   const [data, setData] = useState<AuditSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  // 403 is an authorization boundary, not an empty result set. Keep it
+  // distinct so the widget never claims "no actions" when it could not read.
+  const [restricted, setRestricted] = useState(false);
 
   async function load() {
     setLoading(true);
     setError('');
+    setRestricted(false);
     try {
       const result = await requestJson<AuditSummary>('/api/v2/audit/delegated?limit=5');
       setData(result);
     } catch (e) {
-      // A 403 means the caller lacks audit:read. The widget is rendered on
-      // dashboards for roles that may not hold that permission; fail silently
-      // rather than surfacing an authorization error to an operator who was
-      // never expecting an audit widget.
       const status = (e as { status?: number })?.status;
-      if (status === 403) { setData(null); return; }
+      if (status === 403) {
+        setData(null);
+        setRestricted(true);
+        return;
+      }
       setError(e instanceof Error ? e.message : 'Unable to load audit records.');
     } finally {
       setLoading(false);
@@ -58,7 +62,7 @@ export function RoleAuditWidget() {
           <span className="eyebrow">Delegated team audit</span>
           <h2>Actions taken by your authorized members</h2>
         </div>
-        <Link href="/audit" className="btn btn-ghost" style={{ minWidth: 'auto' }}>Open full audit →</Link>
+        {!restricted && <Link href="/audit" className="btn btn-ghost" style={{ minWidth: 'auto' }}>Open full audit →</Link>}
       </div>
 
       {data?.verification && (
@@ -69,7 +73,9 @@ export function RoleAuditWidget() {
         </div>
       )}
 
-      {(data?.entries.length ?? 0) === 0 ? (
+      {restricted ? (
+        <p className="workspace-empty" role="status">Audit records are not available for your role. Network administration owns the full audit trail.</p>
+      ) : (data?.entries.length ?? 0) === 0 ? (
         <p className="workspace-empty">No recorded actions for your delegated team yet.</p>
       ) : (
         <table className="table">

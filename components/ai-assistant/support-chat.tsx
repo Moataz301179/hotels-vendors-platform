@@ -92,17 +92,17 @@ export function AISupportChat() {
   }
 
   return (
-    <div className="border border-[var(--hv-border)] rounded-xl overflow-hidden bg-white flex flex-col h-[460px]">
+    <div className="hv-public-chat border border-[var(--hv-border)] rounded-xl overflow-hidden bg-[var(--hv-surface)] flex flex-col h-[460px]">
       {/* Header */}
-      <div className="flex items-center gap-2.5 px-4 py-3 bg-[var(--status-verified)]">
-        <div className="w-8 h-8 rounded-full bg-[var(--hv-text-secondary)] flex items-center justify-center">
-          <Bot size={16} className="text-white" />
+      <div className="flex items-center gap-2.5 px-4 py-3 bg-[var(--hv-canvas)]">
+        <div className="w-8 h-8 rounded-full bg-[var(--hv-button-bg)] flex items-center justify-center">
+          <Bot size={16} style={{ color: "var(--hv-button-text)" }} />
         </div>
         <div className="flex-1">
-          <p className="text-sm font-semibold text-white leading-tight">AI Assistant</p>
-          <p className="text-[10px] text-white/75">Orders · Billing · Suppliers · ETA · Financing · Complaints</p>
+          <p className="text-sm font-semibold leading-tight" style={{ color: "var(--hv-text-primary)" }}>AI Assistant</p>
+          <p className="text-[10px]" style={{ color: "var(--hv-text-secondary)" }}>Orders · Billing · Suppliers · ETA · Financing · Complaints</p>
         </div>
-        <Sparkles size={15} className="text-white/60" />
+        <Sparkles size={15} style={{ color: "var(--hv-text-secondary)" }} />
       </div>
 
       {/* Messages */}
@@ -112,8 +112,13 @@ export function AISupportChat() {
             <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[13px] leading-relaxed ${
-                  m.role === "user" ? "bg-[var(--status-verified)] text-white" : "bg-white border border-[var(--hv-border)] text-[var(--hv-button-bg)]"
+                  m.role === "user" ? "" : "border border-[var(--hv-border)]"
                 }`}
+                style={
+                  m.role === "user"
+                    ? { backgroundColor: "var(--hv-button-bg)", color: "var(--hv-button-text)" }
+                    : { backgroundColor: "var(--hv-canvas)", color: "var(--hv-text-primary)" }
+                }
               >
                 {m.content}
               </div>
@@ -129,8 +134,8 @@ export function AISupportChat() {
       </div>
 
       {/* Input */}
-      <div className="px-3 py-3 border-t border-[var(--hv-border)] bg-white">
-        {error && <p className="text-[11px] text-red-600 mb-2">{error}</p>}
+      <div className="px-3 py-3 border-t border-[var(--hv-border)] bg-[var(--hv-canvas)]">
+        {error && <p className="text-[11px] mb-2" style={{ color: "var(--hv-text-primary)" }}>{error}</p>}
         <div className="flex items-center gap-2">
           <input
             type="text"
@@ -139,12 +144,14 @@ export function AISupportChat() {
             onKeyDown={(e) => e.key === "Enter" && send()}
             placeholder="How can we help?"
             disabled={loading}
-            className="flex-1 border border-[var(--hv-border)] rounded-lg px-3 py-2 text-[13px] bg-white text-[var(--hv-button-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--status-verified)]"
+            className="flex-1 border border-[var(--hv-border)] rounded-lg px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--status-verified)]"
+            style={{ backgroundColor: "var(--hv-surface)", color: "var(--hv-text-primary)" }}
           />
           <button
             onClick={send}
             disabled={loading || !input.trim()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[var(--status-verified)] text-white text-[13px] font-semibold rounded-lg hover:bg-[var(--status-verified)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-semibold rounded-lg disabled:opacity-40"
+            style={{ backgroundColor: "var(--hv-button-bg)", color: "var(--hv-button-text)" }}
           >
             <Send size={14} />
             <span className="hidden sm:inline">Send</span>

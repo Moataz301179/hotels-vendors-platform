@@ -7,6 +7,7 @@ const args = process.argv.slice(3);
 if (!command) throw new Error('Usage: node scripts/with-hv-public-env.mjs <command> [...args]');
 
 const visualReview = process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW === '1';
+const devSignIn = process.env.EXPO_PUBLIC_HOVIN_DEV_SIGNIN === '1';
 
 let publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 if (!publishableKey) {
@@ -28,12 +29,13 @@ if (!publishableKey) {
 }
 
 if (!publishableKey?.startsWith('pk_')) {
-  if (visualReview) {
-    // Watermarked gallery path — Clerk is not required for EXPO_PUBLIC_HOVIN_VISUAL_REVIEW=1.
+  if (visualReview || devSignIn) {
+    // Local authoring paths only: the watermarked gallery and the preview
+    // dev sign-in form both run without Clerk (the operator enters an origin).
     publishableKey = undefined;
   } else {
     throw new Error(
-      'A Clerk publishable key is required. Set EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY in your shell, or NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY in ../.env.local (file may be missing). For the watermarked gallery without Clerk, set EXPO_PUBLIC_HOVIN_VISUAL_REVIEW=1. See docs/hovin-simulator-runbook.md.',
+      'A Clerk publishable key is required. Set EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY in your shell, or NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY in ../.env.local (file may be missing). For the watermarked gallery set EXPO_PUBLIC_HOVIN_VISUAL_REVIEW=1; for preview dev sign-in set EXPO_PUBLIC_HOVIN_DEV_SIGNIN=1. See docs/hovin-simulator-runbook.md.',
     );
   }
 }

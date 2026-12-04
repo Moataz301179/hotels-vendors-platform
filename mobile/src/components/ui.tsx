@@ -218,7 +218,7 @@ export function Row({
   );
 }
 
-export function Status({ label, tone }: { label: string; tone: "blue" | "green" | "quiet" | "lime" }) {
+export function Status({ label, tone }: { label: string; tone: "blue" | "green" | "quiet" | "lime" | "muted" }) {
   if (tone === "lime") {
     return (
       <View style={{

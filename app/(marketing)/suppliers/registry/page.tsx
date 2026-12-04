@@ -18,7 +18,14 @@ export const metadata: Metadata = publicPageMetadata(
  * legitimacy badge only (real, operating business — not spam); it is never a
  * funding approval, a price check or an HV endorsement.
  */
-export default function SupplierRegistryPage() {
+export default async function SupplierRegistryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const rawQuery = Array.isArray(params.q) ? params.q[0] : params.q;
+  const initialQuery = typeof rawQuery === "string" ? rawQuery.slice(0, 120) : undefined;
   const entries = REGISTRY_ENTRIES.map((entry) => {
     const visual = supplierVisualFor(entry.id, entry.website);
     return {
@@ -33,7 +40,7 @@ export default function SupplierRegistryPage() {
 
   return (
     <div className={styles.page}>
-        <SupplierRegistry entries={entries} />
+        <SupplierRegistry entries={entries} initialQuery={initialQuery} />
     </div>
   );
 }

@@ -1,14 +1,15 @@
-.surface{display:grid;gap:22px;margin-top:28px}
+.surface{display:grid;gap:22px;margin-top:28px;min-width:0}
+.surface>*{min-width:0}
 .hero{display:flex;align-items:center;justify-content:space-between;padding:28px;border:1px solid var(--hv-border);background:var(--hv-surface);border-radius:0px;flex-wrap:wrap;gap:16px}
 .hero h2{font-family:var(--font-display);font-weight:700;color:var(--hv-text-primary);margin:0 0 8px}
 .hero p{color:var(--hv-text-secondary);font-size:0.95rem;line-height:1.6;margin:0}
-.search{display:flex;gap:8px;align-items:center}
+.search{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .search input{min-width:220px;padding:10px 12px;border:1px solid var(--hv-border);background:var(--hv-surface);color:var(--hv-text-primary);border-radius:0px}
 .section{padding:24px;border:1px solid var(--hv-border);background:var(--hv-surface);border-radius:0px}
 .sectionHead{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:18px}
 .sectionHead h2{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--hv-text-primary);margin:0 0 6px}
 .sectionHead p{color:var(--hv-text-secondary);font-size:0.875rem;margin:0;max-width:34ch}
-.table{width:100%;border-collapse:collapse}
+.table{width:100%;border-collapse:collapse;overflow-x:auto}
 .table th{text-align:left;padding:10px 12px;color:var(--hv-text-secondary);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--hv-surface)}
 .table td{padding:12px;border-bottom:1px solid var(--hv-border);font-size:13px;line-height:1.5;vertical-align:top}
 .table tr:last-child td{border-bottom:0}

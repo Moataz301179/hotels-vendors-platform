@@ -4,6 +4,7 @@ import { SignInButton, useAuth } from '@clerk/nextjs';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { addCatalogReferenceToBasket, persistCatalogReferenceBasket, readCatalogReferenceBasket } from '@/lib/procurement/catalog-reference-basket';
+import { authContinuePath } from '@/lib/auth/clerk-routing';
 
 type MarketplaceSelectionActionProps = {
   itemId?: string;
@@ -32,6 +33,7 @@ function selectionTarget({ itemId, category, subcategory, query }: MarketplaceSe
 export function MarketplaceSelectionAction(props: MarketplaceSelectionActionProps) {
   const { isLoaded, isSignedIn } = useAuth();
   const target = selectionTarget(props);
+  const continueUrl = authContinuePath(target);
   const label = props.label ?? 'Add to requirement';
   const content = <><span>{label}</span><ArrowRight size={17} aria-hidden="true" /></>;
   const preserveSelection = () => {
@@ -43,7 +45,7 @@ export function MarketplaceSelectionAction(props: MarketplaceSelectionActionProp
 
   return <SignInButton
     mode="modal"
-    forceRedirectUrl={target}
-    signUpForceRedirectUrl={target}
+    forceRedirectUrl={continueUrl}
+    signUpForceRedirectUrl={continueUrl}
   ><button type="button" className={props.className} onClick={preserveSelection}>{content}</button></SignInButton>;
 }

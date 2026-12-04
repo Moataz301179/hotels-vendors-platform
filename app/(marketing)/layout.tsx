@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SupplierOnboardingBot } from "@/components/ai-assistant/supplier-onboarding-chatbot";
@@ -65,7 +66,7 @@ const JSON_LD = {
       "target": {
         "@type": "EntryPoint",
         "urlTemplate":
-          "https://www.hotelsvendors.com/marketplace?q={search_term_string}",
+          "https://www.hotelsvendors.com/suppliers/registry?q={search_term_string}",
       },
       "query-input": "required name=search_term_string",
     },
@@ -73,13 +74,6 @@ const JSON_LD = {
       "@type": "Organization",
       "@id": "https://www.hotelsvendors.com/#organization",
   "name": "HOTELSVENDORS",
-  "legalName": "Restaurants for E-Marketing",
-  "taxID": "704226146",
-  "identifier": {
-    "@type": "PropertyValue",
-    "name": "Unified Commercial Registry Number",
-    "value": "105300900196948"
-  },
   "url": "https://hotelsvendors.com",
   "logo": "https://hotelsvendors.com/logo-white.svg",
   "description": "A hospitality business network connecting hotels, suppliers, carriers and external funders, with a Virtual Shadow for evidence-backed commercial opportunities.",
@@ -121,19 +115,30 @@ const JSON_LD = {
   ]
 };
 
-export default function MarketingLayout({
+export default async function MarketingLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // The strict CSP only permits inline scripts carrying the per-request nonce
+  // set by proxy.ts. Reading it here opts the public shell into dynamic
+  // rendering, which is required for the first-paint theme script to run.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <>
+      <script
+        nonce={nonce}
+        dangerouslySetInnerHTML={{
+          __html: `try{var m=localStorage.getItem("hv-theme-mode");if(m!=="light"&&m!=="dark"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",m);document.documentElement.style.colorScheme=m}catch(e){}`,
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <SiteNav />
-      <main id="main-content" className="hv-marketing-shell">{children}</main>
+      <main id="main-content" className="hv-marketing-shell" data-public-chrome>{children}</main>
       <SiteFooter />
       <SupplierOnboardingBot />
     </>

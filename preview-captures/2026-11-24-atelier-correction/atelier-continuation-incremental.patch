@@ -1,0 +1,1881 @@
+diff --git a/components/marketing/homepage-editorial.tsx b/components/marketing/homepage-editorial.tsx
+index 688e2f3d..193e0c3f 100644
+--- a/components/marketing/homepage-editorial.tsx
++++ b/components/marketing/homepage-editorial.tsx
+@@ -274,0 +236,108 @@ const operatingAreaCopy: Record<string, { title: TranslationKey; shortTitle: Tra
++const atelierRoles = [
++  {
++    id: "hotels",
++    labelEn: "Hotels",
++    labelAr: "الفنادق",
++    headingEn: "From what you need to what arrives.",
++    headingAr: "من ما تحتاجه إلى ما يصل.",
++    bodyEn:
++      "Define the requirement, review sourcing options and keep the purchase record through receiving and reconciliation.",
++    bodyAr:
++      "تحديد المتطلب، مراجعة خيارات التوريد، والاحتفاظ بسجل الشراء حتى الاستلام والتسوية.",
++  },
++  {
++    id: "suppliers",
++    labelEn: "Suppliers",
++    labelAr: "الموردون",
++    headingEn: "Respond against one record.",
++    headingAr: "الاستجابة مقابل سجل واحد.",
++    bodyEn:
++      "Respond to requirements and provide product, quote and fulfilment information against the same purchase record.",
++    bodyAr:
++      "الاستجابة للمتطلبات وتقديم معلومات المنتج والعرض والتنفيذ مقابل سجل الشراء نفسه.",
++  },
++  {
++    id: "funders",
++    labelEn: "Funders",
++    labelAr: "الممولون",
++    headingEn: "A separate funding conversation.",
++    headingAr: "حوار تمويل منفصل.",
++    bodyEn:
++      "Review a request where funding is needed. The funding conversation stays separate from the purchase record.",
++    bodyAr:
++      "مراجعة طلب عند الحاجة إلى التمويل. يبقى الحديث عن التمويل منفصلاً عن سجل الشراء.",
++  },
++] as const;
++
++const atelierSteps = [
++  {
++    id: "request",
++    number: "01",
++    labelEn: "Request",
++    labelAr: "طلب",
++    headingEn: "Request",
++    headingAr: "طلب",
++    bodyEn: "Describe the hotel's requirement and quantities.",
++    bodyAr: "وصف متطلب الفندق والكميات.",
++  },
++  {
++    id: "approve",
++    number: "02",
++    labelEn: "Approve",
++    labelAr: "موافقة",
++    headingEn: "Approve",
++    headingAr: "موافقة",
++    bodyEn: "The accountable authorized reviewer reviews the proposed purchase.",
++    bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
++  },
++  {
++    id: "order",
++    number: "03",
++    labelEn: "Order",
++    labelAr: "طلبية",
++    headingEn: "Order",
++    headingAr: "طلبية",
++    bodyEn: "Record the authorized purchase against the same purchase record.",
++    bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
++  },
++  {
++    id: "receive",
++    number: "04",
++    labelEn: "Receive",
++    labelAr: "استلام",
++    headingEn: "Receive",
++    headingAr: "استلام",
++    bodyEn: "Record quantities received and any differences against that record.",
++    bodyAr: "تسجيل الكميات المستلمة وأي فروق مقابل السجل نفسه.",
++  },
++  {
++    id: "reconcile",
++    number: "05",
++    labelEn: "Reconcile",
++    labelAr: "تسوية",
++    headingEn: "Reconcile",
++    headingAr: "تسوية",
++    bodyEn: "Compare purchase, receiving and invoice records and identify differences.",
++    bodyAr: "مقارنة سجلات الشراء والاستلام والفاتورة وتحديد الفروق.",
++  },
++] as const;
++
++function moveAtelierTabFocus(
++  event: KeyboardEvent<HTMLButtonElement>,
++  index: number,
++  count: number,
++  refs: { current: Array<HTMLButtonElement | null> },
++  select: (next: number) => void,
++) {
++  let next = index;
++  if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % count;
++  else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + count) % count;
++  else if (event.key === "Home") next = 0;
++  else if (event.key === "End") next = count - 1;
++  else return;
++
++  event.preventDefault();
++  select(next);
++  refs.current[next]?.focus();
++}
++
+@@ -285 +354 @@ export function HomepageEditorial({
+-  const { isArabic, t } = useLanguage();
++  const { isArabic } = useLanguage();
+@@ -286,0 +356,6 @@ export function HomepageEditorial({
++  const [activeRole, setActiveRole] = useState(0);
++  const [activeStep, setActiveStep] = useState(0);
++  const roleTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
++  const stepTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
++  const rolePanelId = useId();
++  const stepPanelId = useId();
+@@ -358,3 +454,61 @@ export function HomepageEditorial({
+-            <div className={styles.heroKpi}>
+-              <strong>48h</strong>
+-              <span>{t("home.kpi.settlement")}</span>
++            <p className={styles.atelierSearchStatus} id="home-hotel-need-status" role="status">
++              {isArabic
++                ? "نموذج تصميم. البحث في موقع الموردين غير متصل."
++                : "Design prototype. Supplier-site search is not connected."}
++            </p>
++          </div>
++
++          <div className={styles.atelierEngagement}>
++            <p className={styles.atelierScopeNote}>
++              {isArabic
++                ? "هذه نظرة إلى الطريقة المقصودة لترابط الخطوات، وليست دليلاً على أن جميع المسارات مفعّلة."
++                : "How the intended process fits together — not proof that every flow is live."}
++            </p>
++
++            <div className={styles.atelierRoles}>
++              <p className={styles.atelierSectionLabel}>
++                {isArabic ? "الأشخاص حول عملية الشراء" : "THE PEOPLE AROUND THE PURCHASE"}
++              </p>
++              <div
++                className={styles.atelierRoleTabs}
++                role="tablist"
++                aria-label={isArabic ? "استكشف أدوار المشاركين" : "Explore participant roles"}
++              >
++                {atelierRoles.map((role, index) => (
++                  <button
++                    key={role.id}
++                    ref={(node) => {
++                      roleTabRefs.current[index] = node;
++                    }}
++                    id={`${rolePanelId}-tab-${role.id}`}
++                    type="button"
++                    role="tab"
++                    aria-selected={index === activeRole}
++                    aria-controls={`${rolePanelId}-panel`}
++                    tabIndex={index === activeRole ? 0 : -1}
++                    className={styles.atelierRoleTab}
++                    onClick={() => setActiveRole(index)}
++                    onKeyDown={(event) =>
++                      moveAtelierTabFocus(event, index, atelierRoles.length, roleTabRefs, setActiveRole)
++                    }
++                  >
++                    {isArabic ? role.labelAr : role.labelEn} <span aria-hidden="true">↗</span>
++                  </button>
++                ))}
++              </div>
++              <div
++                className={styles.atelierRoleCopy}
++                id={`${rolePanelId}-panel`}
++                role="tabpanel"
++                aria-labelledby={`${rolePanelId}-tab-${atelierRoles[activeRole].id}`}
++                tabIndex={0}
++                aria-live="polite"
++              >
++                <h3>{isArabic ? atelierRoles[activeRole].headingAr : atelierRoles[activeRole].headingEn}</h3>
++                <p>{isArabic ? atelierRoles[activeRole].bodyAr : atelierRoles[activeRole].bodyEn}</p>
++              </div>
++              <p className={styles.atelierDelivery}>
++                {isArabic
++                  ? "يتبع التسليم احتياجات الطلب. قد يقوم المورد بالتسليم مباشرة؛ ويشارك ناقل منفصل عند الحاجة إلى الشحن."
++                  : "Delivery follows the order's needs. The supplier may deliver directly; a separate carrier participates when shipping is needed."}
++              </p>
+@@ -362,3 +516,44 @@ export function HomepageEditorial({
+-            <div className={styles.heroKpi}>
+-              <strong>ETA</strong>
+-              <span>{t("home.kpi.eta")}</span>
++
++            <div className={styles.atelierFlow}>
++              <p className={styles.atelierSectionLabel}>
++                {isArabic ? "تتبع عملية شراء واحدة" : "FOLLOW ONE PURCHASE"}
++              </p>
++              <div
++                className={styles.atelierFlowButtons}
++                role="tablist"
++                aria-label={isArabic ? "مراحل الشراء" : "Purchase stages"}
++              >
++                {atelierSteps.map((step, index) => (
++                  <button
++                    key={step.id}
++                    ref={(node) => {
++                      stepTabRefs.current[index] = node;
++                    }}
++                    id={`${stepPanelId}-tab-${step.id}`}
++                    type="button"
++                    role="tab"
++                    aria-selected={index === activeStep}
++                    aria-controls={`${stepPanelId}-panel`}
++                    tabIndex={index === activeStep ? 0 : -1}
++                    className={styles.atelierFlowButton}
++                    onClick={() => setActiveStep(index)}
++                    onKeyDown={(event) =>
++                      moveAtelierTabFocus(event, index, atelierSteps.length, stepTabRefs, setActiveStep)
++                    }
++                  >
++                    <span>{step.number}</span>{isArabic ? step.labelAr : step.labelEn}
++                  </button>
++                ))}
++              </div>
++              <div
++                className={styles.atelierFlowDetail}
++                id={`${stepPanelId}-panel`}
++                role="tabpanel"
++                aria-labelledby={`${stepPanelId}-tab-${atelierSteps[activeStep].id}`}
++                tabIndex={0}
++                aria-live="polite"
++              >
++                <span>{atelierSteps[activeStep].number}</span>
++                <h3>{isArabic ? atelierSteps[activeStep].headingAr : atelierSteps[activeStep].headingEn}</h3>
++                <p>{isArabic ? atelierSteps[activeStep].bodyAr : atelierSteps[activeStep].bodyEn}</p>
++              </div>
+diff --git a/components/marketing/homepage-editorial.module.css b/components/marketing/homepage-editorial.module.css
+index 7cee6373..7dc65f49 100644
+--- a/components/marketing/homepage-editorial.module.css
++++ b/components/marketing/homepage-editorial.module.css
+@@ -141,0 +284,130 @@
++  background: var(--hv-bg-elevated);
++}
++
++.atelierProperty .atelierPhotoFrame {
++  height: 460px;
++}
++
++.atelierPeople .atelierPhotoFrame {
++  height: 275px;
++}
++
++.atelierPhoto {
++  object-fit: cover;
++}
++
++.atelierProperty .atelierPhoto {
++  object-position: center 53%;
++}
++
++.atelierFigure figcaption {
++  padding-top: 10px;
++  color: var(--hv-text-secondary);
++  font-family: var(--font-mono);
++  font-size: 8px;
++  font-weight: 700;
++  letter-spacing: 0.12em;
++  line-height: 1.4;
++  text-transform: uppercase;
++}
++
++.atelierProperty figcaption {
++  padding-inline: var(--atelier-gutter);
++}
++
++.atelierNote {
++  padding-left: 20px;
++}
++
++.atelierNote strong {
++  display: block;
++  color: var(--hv-text-primary);
++  font-family: var(--font-editorial);
++  font-size: 40px;
++  font-weight: 400;
++  letter-spacing: -0.04em;
++  line-height: 1.1;
++}
++
++.atelierNote p {
++  margin-top: 18px;
++  color: var(--hv-text-secondary);
++  font-size: 12px;
++  font-weight: 500;
++  line-height: 1.7;
++}
++
++.atelierSearch {
++  max-width: 640px;
++  margin-top: 36px;
++}
++
++.atelierSearch label {
++  display: block;
++  margin-bottom: 10px;
++  color: var(--hv-text-primary);
++  font-size: 11px;
++  font-weight: 700;
++}
++
++.atelierSearchRow {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  padding: 8px;
++  border: 1px solid var(--hv-border-subtle);
++  border-radius: 14px;
++  background: var(--hv-bg-elevated);
++  box-shadow: 0 6px 18px color-mix(in srgb, var(--home-ink) 5%, transparent);
++}
++
++.atelierSearchRow input {
++  flex: 1;
++  min-width: 0;
++  padding: 10px;
++  border: 0;
++  background: transparent;
++  color: var(--hv-text-primary);
++  font-size: 13px;
++}
++
++.atelierSearchRow input::placeholder {
++  color: var(--hv-text-secondary);
++  opacity: 1;
++}
++
++.atelierSearchRow button {
++  min-height: 44px;
++  padding: 12px 18px;
++  border: 1px solid var(--hv-button-bg);
++  border-radius: 9px;
++  background: var(--hv-button-bg);
++  color: var(--hv-button-text);
++  font-size: 12px;
++  font-weight: 700;
++  white-space: nowrap;
++  cursor: pointer;
++}
++
++.atelierSearchStatus {
++  margin-top: 9px;
++  color: var(--hv-text-secondary);
++  font-size: 10px;
++  line-height: 1.6;
++}
++
++.atelierEngagement {
++  display: grid;
++  gap: 14px;
++  margin-top: 28px;
++}
++
++.atelierScopeNote {
++  color: var(--hv-text-secondary);
++  font-size: 11px;
++  line-height: 1.6;
++}
++
++.atelierRoles,
++.atelierFlow {
++  padding: 28px 24px;
+@@ -143,0 +417,110 @@
++  color: var(--hv-text-primary);
++}
++
++.atelierSectionLabel {
++  color: var(--hv-text-secondary);
++  font-family: var(--font-mono);
++  font-size: 10px;
++  font-weight: 700;
++  letter-spacing: 0.12em;
++  line-height: 1.6;
++  text-transform: uppercase;
++}
++
++.atelierRoleTabs {
++  display: flex;
++  gap: 8px;
++  margin-top: 18px;
++  padding: 6px;
++  border-radius: 14px;
++  background: var(--hv-bg-elevated);
++}
++
++.atelierRoleTab {
++  flex: 1;
++  display: flex;
++  min-height: 48px;
++  align-items: center;
++  justify-content: space-between;
++  gap: 10px;
++  padding: 14px 10px;
++  border: 1px solid transparent;
++  border-radius: 10px;
++  background: transparent;
++  color: var(--hv-text-secondary);
++  font-size: 14px;
++  text-align: start;
++  transition: background 0.18s ease, color 0.18s ease;
++  cursor: pointer;
++}
++
++.atelierRoleTab[aria-selected="true"] {
++  border-color: var(--hv-button-bg);
++  background: var(--hv-button-bg);
++  color: var(--hv-button-text);
++  font-weight: 700;
++}
++
++.atelierRoleCopy {
++  display: grid;
++  grid-template-columns: 1fr 1fr;
++  gap: 36px;
++  min-height: 170px;
++  padding-top: 32px;
++}
++
++.atelierRoleCopy h3 {
++  color: var(--hv-text-primary);
++  font-family: var(--font-editorial);
++  font-size: 34px;
++  font-weight: 400;
++  letter-spacing: -0.04em;
++  line-height: 1.12;
++}
++
++.atelierRoleCopy p {
++  color: var(--hv-text-secondary);
++  font-size: 14px;
++  line-height: 1.8;
++}
++
++.atelierDelivery {
++  margin-top: 4px;
++  color: var(--hv-text-secondary);
++  font-size: 13px;
++  line-height: 1.7;
++}
++
++.atelierFlowButtons {
++  display: grid;
++  grid-template-columns: repeat(5, minmax(0, 1fr));
++  gap: 6px;
++  margin-top: 18px;
++}
++
++.atelierFlowButton {
++  display: flex;
++  min-height: 62px;
++  flex-direction: column;
++  gap: 8px;
++  padding: 15px 8px;
++  border: 1px solid transparent;
++  border-radius: 11px;
++  background: transparent;
++  color: var(--hv-text-secondary);
++  font-size: 12px;
++  text-align: start;
++  transition: background 0.18s ease, color 0.18s ease;
++  cursor: pointer;
++}
++
++.atelierFlowButton span {
++  font-family: var(--font-mono);
++  font-size: 9px;
++}
++
++.atelierFlowButton[aria-selected="true"] {
++  border-color: var(--hv-button-bg);
++  background: var(--hv-button-bg);
++  color: var(--hv-button-text);
++  font-weight: 700;
+diff --git a/components/marketing/site-nav.tsx b/components/marketing/site-nav.tsx
+index fe6cac23..1e5d5334 100644
+--- a/components/marketing/site-nav.tsx
++++ b/components/marketing/site-nav.tsx
+@@ -20,0 +22,5 @@ const primaryLinks = [
++  { href: "/contact", label: "nav.contact" },
++] as const;
++
++const unavailableMoreLinks = [
++  { label: "nav.marketInsights", reason: "nav.marketInsightsUnavailable" },
+@@ -127,0 +137,14 @@ export function SiteNav() {
++  useEffect(() => {
++    function closeOpenDropdownOnEscape(event: globalThis.KeyboardEvent) {
++      if (event.key !== "Escape") return;
++      for (const dropdown of [solutionsRef.current, moreRef.current]) {
++        if (!dropdown?.open) continue;
++        dropdown.open = false;
++        dropdown.querySelector("summary")?.focus();
++        event.preventDefault();
++      }
++    }
++    document.addEventListener("keydown", closeOpenDropdownOnEscape);
++    return () => document.removeEventListener("keydown", closeOpenDropdownOnEscape);
++  }, []);
++
+@@ -136,5 +159,31 @@ export function SiteNav() {
+-          {primaryLinks.map((link) => (
+-            <Link key={link.label} href={link.href}>
+-              {t(link.label)}
+-            </Link>
+-          ))}
++          <Link href="/marketplace">{t("nav.catalogue")}</Link>
++          <details ref={solutionsRef} className={styles.dropdown}>
++            <summary>{t("nav.solutions")} <span aria-hidden="true">▾</span></summary>
++            <div className={styles.dropdownPanel}>
++              {solutionLinks.map((link) => (
++                <Link key={link.href} href={link.href}>{t(link.label)}</Link>
++              ))}
++            </div>
++          </details>
++          <Link href="/platform">{t("nav.howItWorks")}</Link>
++          <Link href="/hovin">{t("nav.hovin")}</Link>
++          <details ref={moreRef} className={styles.dropdown}>
++            <summary>{t("nav.more")} <span aria-hidden="true">▾</span></summary>
++            <div className={styles.dropdownPanel}>
++              {unavailableMoreLinks.map((item) => (
++                <span
++                  key={item.label}
++                  className={styles.unavailableMoreItem}
++                  role="note"
++                  aria-label={`${t(item.label)}: ${t(item.reason)}`}
++                  title={t(item.reason)}
++                  data-nav-item="market-insights-unavailable"
++                >
++                  {t(item.label)} <small>{t("nav.unavailable")}</small>
++                </span>
++              ))}
++              {moreLinks.map((link) => (
++                <Link key={link.href} href={link.href}>{t(link.label)}</Link>
++              ))}
++            </div>
++          </details>
+@@ -148,0 +198,2 @@ export function SiteNav() {
++            title={mode === "light" ? t("theme.switchDark") : t("theme.switchLight")}
++            data-nav-utility="theme"
+@@ -162,0 +214,2 @@ export function SiteNav() {
++            title={locale === "en" ? t("language.switchArabic") : t("language.switchEnglish")}
++            data-nav-utility="language"
+@@ -164,2 +217,2 @@ export function SiteNav() {
+-            <Globe2 size={16} aria-hidden="true" />
+-            <span>{locale === "en" ? "EN · عربي" : "عربي · EN"}</span>
++            <Globe2 className={styles.utilityIcon} size={16} />
++            <span>{locale === "en" ? "العربية" : "English"}</span>
+@@ -229,0 +283,14 @@ export function SiteNav() {
++                    {section.label === "nav.company"
++                      ? unavailableMoreLinks.map((item) => (
++                          <span
++                            key={item.label}
++                            className={styles.unavailableMoreItem}
++                            role="note"
++                            aria-label={`${t(item.label)}: ${t(item.reason)}`}
++                            title={t(item.reason)}
++                            data-nav-item="market-insights-unavailable"
++                          >
++                            {t(item.label)} <small>{t("nav.unavailable")}</small>
++                          </span>
++                        ))
++                      : null}
+diff --git a/components/marketing/public-nav.module.css b/components/marketing/public-nav.module.css
+index c24ff268..4858ae40 100644
+--- a/components/marketing/public-nav.module.css
++++ b/components/marketing/public-nav.module.css
+@@ -116,0 +120,26 @@
++.utilityIcon {
++  display: none;
++}
++
++.unavailableMoreItem {
++  display: flex;
++  min-height: 40px;
++  align-items: center;
++  justify-content: space-between;
++  gap: 8px;
++  padding: 12px;
++  color: var(--hv-text-secondary);
++  font-size: 13px;
++  font-weight: 700;
++  cursor: default;
++}
++
++.unavailableMoreItem small {
++  color: var(--hv-text-secondary);
++  font-family: var(--font-mono), monospace;
++  font-size: 9px;
++  font-weight: 700;
++  letter-spacing: 0.08em;
++  text-transform: uppercase;
++}
++
+@@ -259,0 +289,4 @@
++  .themeToggle .utilityIcon {
++    display: block;
++  }
++
+@@ -387,0 +421,11 @@
++  .drawerLinks .unavailableMoreItem {
++    min-height: 48px;
++    padding: 12px 14px;
++    background: var(--hv-bg-surface);
++    font-size: 14px;
++  }
++
++  .drawerLinks .unavailableMoreItem + a {
++    border-top: 1px solid var(--hv-border-subtle);
++  }
++
+@@ -435,0 +480,4 @@
++
++  .language .utilityIcon {
++    display: block;
++  }
+@@ -501 +549,4 @@
+-@media (min-width: 1025px) and (max-width: 1150px) { .themeToggle:not(.language) span { display: none; } }
++@media (min-width: 1025px) and (max-width: 1150px) {
++  .themeToggle:not(.language) span { display: none; }
++  .themeToggle:not(.language) .utilityIcon { display: block; }
++}
+diff --git a/lib/i18n/translations/ui.ts b/lib/i18n/translations/ui.ts
+index fbf2a719..5f8249e1 100644
+--- a/lib/i18n/translations/ui.ts
++++ b/lib/i18n/translations/ui.ts
+@@ -13,0 +14,6 @@ const en = {
++  "nav.solutions": "Solutions",
++  "nav.more": "More",
++  "nav.unavailable": "Unavailable",
++  "nav.marketInsightsUnavailable": "Market insights is not published yet",
++  "nav.hovin": "HOVIN",
++  "nav.funders": "Funders",
+@@ -272,0 +279,6 @@ const ar: Record<TranslationKey, string> = {
++  "nav.solutions": "الحلول",
++  "nav.more": "المزيد",
++  "nav.unavailable": "غير متاح",
++  "nav.marketInsightsUnavailable": "صفحة مؤشرات السوق غير منشورة بعد",
++  "nav.hovin": "هوفين",
++  "nav.funders": "جهات التمويل",
+diff --git a/app/(marketing)/hovin/page.tsx b/app/(marketing)/hovin/page.tsx
+index 99b294d4..316e9db0 100644
+--- a/app/(marketing)/hovin/page.tsx
++++ b/app/(marketing)/hovin/page.tsx
+@@ -12 +14 @@ export const metadata = {
+-  description: "HOVIN by HotelsVendors — field receiving for hospitality procurement teams.",
++  description: "HOVIN by HotelsVendors — intended mobile product scope for order placement, authorized sign-off and receiving. Illustrative product preview, not live functionality.",
+@@ -32,2 +41,2 @@ export default function HovinDownloadPage() {
+-              HOVIN is the field layer for checking delivered quantities, recording discrepancies, and attaching
+-              receipt evidence against the order. It checks the delivery. It does not place the order.
++              HOVIN is intended as the mobile companion for order placement, authorized sign-off and receiving. Each step
++              is shown against the same procurement record. This page is an illustrative product preview, not a live transaction.
+@@ -84,2 +96,3 @@ export default function HovinDownloadPage() {
+-              The web workspace creates and approves the purchase. HOVIN is the phone companion for the hotel team that
+-              meets the delivery.
++              HOVIN is intended to keep the mobile steps of an authorized purchase together: placement, sign-off and
++              receiving evidence against the same record. The exact mobile sign-off sequence is unresolved; these views
++              are illustrative and are not a live transaction flow.
+@@ -91,2 +104,2 @@ export default function HovinDownloadPage() {
+-              <strong>See the delivery</strong>
+-              <p>A receivable order appears only after it is in transit and a payment guarantee is recorded.</p>
++              <strong>Order placement · intended</strong>
++              <p>The intended scope records a purchase against the same procurement record. Mobile placement is not verified as live here.</p>
+@@ -96,2 +109,2 @@ export default function HovinDownloadPage() {
+-              <strong>Count what arrived</strong>
+-              <p>The receiver confirms quantities and records a difference against the order lines.</p>
++              <strong>Authorized sign-off · intended</strong>
++              <p>Sign-off is part of the intended scope. The precise mobile sequence is unresolved and is not presented as a live step.</p>
+@@ -101,2 +114,2 @@ export default function HovinDownloadPage() {
+-              <strong>Leave the commercial decision</strong>
+-              <p>Vendor identity, prices and invoices stay in the authorized web workspace.</p>
++              <strong>Receiving check · intended</strong>
++              <p>The intended receiving view records quantities and any differences against the same record. Actual receiving links remain in the workspace.</p>
+diff --git a/components/marketing/hovin-app-tabs-preview.tsx b/components/marketing/hovin-app-tabs-preview.tsx
+index e30c3800..3a84524a 100644
+--- a/components/marketing/hovin-app-tabs-preview.tsx
++++ b/components/marketing/hovin-app-tabs-preview.tsx
+@@ -28,2 +28,2 @@ const screens = [
+-    eyebrow: "Receiving workspace",
+-    title: "The hotel team sees the work that is ready.",
++    eyebrow: "Illustrative receiving workspace",
++    title: "The intended hotel view shows work that is ready.",
+@@ -56,2 +56,2 @@ const screens = [
+-    eyebrow: "Web + mobile",
+-    title: "The same record moves between desk and dock.",
++    eyebrow: "Illustrative web + mobile",
++    title: "The intended record moves between desk and dock.",
+@@ -90,2 +90,2 @@ export function HovinAppTabsPreview() {
+-            <p className={styles.eyebrow}>Inside the HOVIN app</p>
+-            <h2 id={`${id}-title`}>Four mobile screens. One hospitality network.</h2>
++            <p className={styles.eyebrow}>Inside the intended HOVIN app</p>
++            <h2 id={`${id}-title`}>Five illustrative product views. One intended network.</h2>
+@@ -94 +94,2 @@ export function HovinAppTabsPreview() {
+-            A product preview of the HOVIN app for hotel receiving teams, catalogue discovery, hotel controls and supplier fulfilment.
++            Illustrative product preview of the intended scope: order placement, authorized sign-off, receiving,
++            catalogue review and supplier fulfilment. No live order or supplier data.
+@@ -183,3 +184,3 @@ export function HovinAppTabsPreview() {
+-                  <span><CheckMark /> Web approves the purchase</span>
+-                  <span><CheckMark /> HOVIN records the delivery</span>
+-                  <span><CheckMark /> Both update one auditable record</span>
++                  <span><CheckMark /> Web view shows intended approval</span>
++                  <span><CheckMark /> HOVIN view shows intended receiving</span>
++                  <span><CheckMark /> One intended shared record</span>
+@@ -214,2 +215,2 @@ export function HovinAppTabsPreview() {
+-                      <h3>Receiving is ready.</h3>
+-                      <p className={styles.bodyCopy}>Open assigned handoffs, count what arrived and attach evidence to the same record.</p>
++                      <h3>Receiving view · illustrative.</h3>
++                      <p className={styles.bodyCopy}>The intended view shows assigned handoffs, counted quantities and evidence against the same record.</p>
+@@ -262 +263 @@ export function HovinAppTabsPreview() {
+-                      <div className={styles.securedNote}><CheckMark /><span>Role-protected · evidence-backed · organization-scoped</span></div>
++                      <div className={styles.securedNote}><CheckMark /><span>Intended scope · illustrative preview · organization-scoped</span></div>
+@@ -273,2 +274,2 @@ export function HovinAppTabsPreview() {
+-                        <small>Hotel identity and accepted terms are available for your authorized business.</small>
+-                        <button type="button">Review request <ArrowRight size={15} /></button>
++                        <small>Values shown are illustrative; no private hotel identity is displayed.</small>
++                        <button type="button">Preview request <ArrowRight size={15} /></button>
+diff --git a/app/(marketing)/solutions/carriers/page.tsx b/app/(marketing)/solutions/carriers/page.tsx
+index e07c8498..a01f0f2e 100644
+--- a/app/(marketing)/solutions/carriers/page.tsx
++++ b/app/(marketing)/solutions/carriers/page.tsx
+@@ -9 +9 @@ export const metadata = publicPageMetadata(
+-  "Verified transport partners use HotelsVendors to accept assigned movements, record shipment status, and refer HOVIN delivery codes. Live third-party booking APIs are not connected yet.",
++  "Intended carrier workspace for hotel-authorized movements: accept assignments, record handoffs and refer HOVIN delivery codes. Illustrative product scope; live courier APIs are not connected.",
+@@ -13 +13 @@ export const metadata = publicPageMetadata(
+-const builtToday = [
++const intendedCapabilities = [
+@@ -17 +17 @@ const builtToday = [
+-    body: "Hotels allocate verified carrier profiles to orders. Partners accept or decline on the carrier portal—there is no open marketplace of unsolicited jobs.",
++    body: "The intended scope allocates verified carrier profiles to hotel-authorized movements. Partners would accept or decline in a controlled portal; there is no open marketplace of unsolicited jobs.",
+@@ -22 +22 @@ const builtToday = [
+-    body: "After acceptance, carriers create a controlled route draft and advance HotelsVendors shipment states: planned, picked up, in transit, delivered—with evidence URLs on delivery.",
++    body: "After acceptance, the intended flow creates a controlled route draft and advances shipment states: planned, picked up, in transit, delivered—with evidence links on delivery.",
+@@ -27 +27 @@ const builtToday = [
+-    body: "Once a movement is accepted, HOVIN can surface the delivery confirmation code for the dock. Accept and decline stay on the web portal; the phone path does not place orders.",
++    body: "An illustrative handoff shows the delivery confirmation code for the dock. A separate carrier path applies only when separate shipping is needed; the phone view is for the hotel's intended order and receiving work.",
+@@ -32 +32 @@ const builtToday = [
+-    body: "Goods receipt and payment authority remain hotel responsibilities. Carrier status updates feed the same commercial record without exposing another organization's private terms.",
++    body: "Goods receipt and payment authority remain hotel responsibilities in the intended scope. Carrier status updates would feed the same commercial record without exposing another organization's private terms.",
+@@ -49 +49 @@ export default function CarrierSolutionPage() {
+-            <h1>Delivery that stays on the same purchase record.</h1>
++            <h1>Delivery intended to stay on the same purchase record.</h1>
+@@ -51,3 +51,3 @@ export default function CarrierSolutionPage() {
+-              HotelsVendors gives verified carriers a focused workspace for hotel-authorized movements—
+-              accept the assignment, record the handoff, and share a delivery code with the receiving team.
+-              Live courier booking networks are prepared in the product registry, not yet switched on.
++              HotelsVendors is designing a focused workspace for hotel-authorized movements—accept the assignment,
++              record the handoff, and share a delivery code with the receiving team. This is intended product scope,
++              not established live carrier functionality; live courier booking networks are not switched on.
+@@ -81 +81 @@ export default function CarrierSolutionPage() {
+-              These capabilities are live in the carrier portal and HOVIN referral path. They are
++              These capabilities are illustrative of the carrier portal and HOVIN referral path. They show intended
+@@ -86 +86 @@ export default function CarrierSolutionPage() {
+-            {builtToday.map(({ icon: Icon, title, body }) => (
++            {intendedCapabilities.map(({ icon: Icon, title, body }) => (
+@@ -126 +126 @@ export default function CarrierSolutionPage() {
+-              <p>Delivery confirmation codes appear for movements already accepted on the carrier portal.</p>
++              <p>Illustrative delivery confirmation codes are shown for movements accepted in the portal preview.</p>
+@@ -131 +131 @@ export default function CarrierSolutionPage() {
+-              <p>Receiving operators record acceptance against the order; carriers do not close commercial payment.</p>
++              <p>The intended receiving view records acceptance against the order; carriers do not close commercial payment.</p>
+@@ -189,2 +189,2 @@ export default function CarrierSolutionPage() {
+-              Carrier organizations are onboarded through HotelsVendors partner review. Once verified, hotels
+-              can assign you to movements that belong on their purchase record.
++              Carrier organizations are onboarded through HotelsVendors partner review. Once verified, the intended
++              workflow can assign you to movements that belong on their purchase record.
+diff --git a/HANDOVER.md b/HANDOVER.md
+index dc05aee5..75c20534 100644
+--- a/HANDOVER.md
++++ b/HANDOVER.md
+@@ -2,0 +3,66 @@
++## Atelier continuation: working controls, honest nav, scoped copy, gated synthetic panel — 2026-11-24 (not deployed)
++
++- **Source state:** branch `local-redesign-preview`, HEAD `52ba86b9fe0fab9eadfc15732c4562ad39800ad4`, dirty tree preserved. No reset, clean, stash, branch switch, install, commit, push, merge, migration, production/config change or deployment was performed. The existing port `3060` preview (wrapper PID `62784`, listener PID `62786`) was reused; no new server or port.
++- **Implemented:** homepage role/step controls are now local-state tablists with arrow/Home/End keyboard support, roving `tabIndex`, `aria-selected`, `aria-controls`, labelled tabpanels and `aria-live`, with bounded intended-process EN/AR copy and an explicit "not proof that every flow is live" scope note. Public nav keeps Catalogue / Solutions(Hotels, Suppliers, Funders) / How it works / HOVIN / More(About, Contact) and shows Market Insights as visibly unavailable (no invented destination); theme/language controls have persistent `Sun`/`Moon`/`Globe2` icons at 390/320, accessible names, clickable dropdowns/drawer, Escape close and focus return. HOVIN/carrier copy is scoped to intended product scope / illustrative preview and the next-reviewer chronology was removed; the approved phone composition and interaction were not changed. No colour, font, typography or palette token was changed.
++- **Implemented — synthetic panel:** accepted r2 buyer values were transcribed verbatim into `lib/demo/synthetic-recommendation-demo.ts` (six rows, `452.80 EGP`, supplier aliases, budgets, 12 saved rules, `0` reported violations, exact tax/delivery/unit/landed-cost basis, `REQUIRES_AUTHORIZED_REVIEW`, five `NOT_EXECUTED` statuses). `components/dashboards/hotel/synthetic-recommendation-panel.tsx` is read-only, buyer-safe, has four explicitly simulated local UI states, `SAVED SYNTHETIC` evidence labels, no transaction CTA, external request, API/store/DB write, credentials, private identity, supplier URL, hash or raw technical package. No solver/adapter code was imported, executed or recalculated.
++- **Implemented — panel boundary:** the client-only HOTEL render was removed from `app/(app)/dashboard/page.tsx`. A new server `app/(app)/dashboard/layout.tsx` mounts the panel only when `canRenderSyntheticRecommendationDemo()` (server-only, non-production `NODE_ENV` plus explicit `HV_SYNTHETIC_PANEL_DEMO=1`) and the server actor is HOTEL; the panel re-checks the gate itself. No new public preview route, sign-in bypass, hostname/badge/client-toggle gate or dev-login change.
++- **Tested:** `npx tsc --noEmit --pretty false` clean; `git diff --check` clean; `npx vitest run tests/p0/atelier-continuation-contract.spec.ts tests/p0/public-header-contract.spec.ts tests/p0/app-layer-command-surface.spec.ts` 27/27 pass. Browser checks on the existing preview at 1280/390/320 confirmed role/step content changes, one selected tab per group, keyboard and tap changes, desktop More open/Escape/focus return, mobile drawer tap/Escape/backdrop close/focus return, `aria-expanded`, visible utility icons with accessible names, no horizontal overflow (1280/1280, 390/390, 320/320), and absence of the removed HOVIN/carrier phrases.
++- **Artifacts:** targeted captures only in `preview-captures/2026-11-24-atelier-correction/` (`home-controls-1280.png`, `home-controls-390.png`, `home-controls-320.png`, `nav-more-open-1280.png`, `nav-drawer-open-390.png`, `nav-drawer-open-320.png`) and archive `preview-captures/2026-11-24-atelier-correction-continuation.zip`. The accepted Atelier hero/gallery captures from the earlier entry were not recaptured or rewritten. These are external-review evidence only; this model did not visually accept the pixels.
++- **Pending / limits:** owner external review of the Atelier opening and these targeted states is still outstanding. The authenticated HOTEL dashboard still redirects to `/login?redirect_url=%2Fdashboard` in the available browser session, so the gated panel's runtime pixels remain unverified; no credentials, dev sign-in workaround or auth weakening was used. Market Insights remains intentionally unavailable until the owner provides a genuine destination. The seven owner-protected files were not edited in this pass; they remain inherited dirty/uncommitted and are outside the incremental patch.
++- **Exact next action:** owner to select the targeted captures/archive and confirm the Atelier opening plus nav states. If panel pixels are required, provide an existing authenticated local HOTEL session with the explicit dev flag; deployment remains a separate owner-gated step.
++
++## Atelier homepage opening correction — 2026-11-24 (not deployed)
++
++- **Source state:** branch `local-redesign-preview`, HEAD `52ba86b9fe0fab9eadfc15732c4562ad39800ad4`. Working tree remains dirty and preserved (`89 modified + 21 untracked`); the new captures sit under the already-untracked `preview-captures/` path. No reset, clean, stash, branch switch, dependency change, commit, push, merge, migration, deploy or production/config change was performed.
++- **Scope:** homepage-only correction in `components/marketing/homepage-editorial.tsx` and `components/marketing/homepage-editorial.module.css`. The mismatched rotating hotel-tech hero and overlay card were replaced with the selected Atelier opening: eyebrow, `Good hospitality. / Considered purchasing.`, lead, full-width property photo, note, people photo, truthful unavailable-search status, role tabs/copy/delivery note, and the five-step purchase flow with only the reference detail copy. No other source file was edited in this pass; the seven owner-protected files, HOVIN composition, left-options/right-phone interaction, auth/tenant/access controls and Stage 2 panel were left untouched.
++- **Design fidelity boundary:** the role and flow controls reproduce the selected reference's static prototype state (Hotels and Request selected); no unapproved copy for the other tab/step states was invented, and no backend, API, DB, transaction, solver or adapter action was added. Theme/palette tokens were not changed; all new local styling uses existing `--hv-*` tokens.
++- **Preview process:** the existing port `3060` preview was reused (wrapper PID `62784`, listener PID `62786`). No new server or port was started. Browser reload confirmed the corrected h1, all three role tabs, all five flow steps, the search unavailability status and no horizontal overflow.
++- **Artifacts:** new viewport captures are in `preview-captures/2026-11-24-atelier-correction/`: `home-1280.png` (1280×800), `home-390.png` (390×844), `home-320.png` (320×720). A single archive is at `preview-captures/2026-11-24-atelier-correction.zip`. Playwright measured no horizontal overflow at all three widths, confirmed both hero images loaded, and verified light/dark panel foreground/background pairs remain distinct using existing tokens.
++- **Verification:** `npx tsc --noEmit --pretty false` clean; `git diff --check` clean. No broader audit, extra port, DB/API write, production action or permission/bypass change was performed.
++- **Unresolved risk:** the Atelier role/flow tabs are intentionally static; if owner wants state changes with distinct copy, that copy needs explicit approval before implementation. Search remains a labelled design prototype because supplier-site search is not connected.
++- **Continuation correction:** the tabs are no longer static; the continuation entry above records the implemented local-state controls and bounded copy. Hero/gallery screenshots remain pending external review; this entry is not a visual acceptance claim.
++- **Exact next action:** owner to review the three captures (or the ZIP) and confirm the Atelier opening is accepted. Deployment and any interactive tab-copy expansion remain separate owner-gated steps.
++
++## Stage 1 truthful presentation + Stage 2 isolated synthetic panel — 2026-11-24 (not deployed)
++
++- **Source state:** branch `local-redesign-preview`, HEAD `52ba86b9fe0fab9eadfc15732c4562ad39800ad4`, dirty tree preserved. Current status is 89 modified + 21 untracked files; no reset, clean, stash, branch switch, commit, push, merge, migration, deploy or production change was performed.
++- **Process replacement:** two stale `next-server` listeners on port `3060` (PIDs `2647`, `74203`) were terminated with `SIGTERM`. One replacement `next dev` was started from `/Users/Moatazi/hotels-vendors-new` with `PORT=3060 HOSTNAME=0.0.0.0`; wrapper PID `62784`, listener PID `62786`. Output is in `/tmp/hv-preview-3060.log`; no new port, server, supervisor or production command was introduced.
++- **Route-500 check:** before restart `/` 200, `/marketplace` 200, `/hovin` 500, `/solutions` 500. After restart the four requested routes were `/` 200, `/marketplace` 200, `/hovin` 200, `/solutions` 200. Extended nav-route probes were 200 for `/platform`, `/solutions/hotels`, `/solutions/suppliers`, `/solutions/funders`, `/solutions/carriers`, `/about`, `/contact`, `/eta-connect`, `/investors`, `/support`; `/carriers` and `/funders` are auth-gated redirects (307), so the public Solutions menu uses `/solutions/funders`.
++- **Stage 1 edits — nav only:** `components/marketing/site-nav.tsx` now renders Catalogue / Solutions(Hotels, Suppliers, Funders) / How it works / HOVIN / More(Market Insights, About, Contact) on desktop and mirrors that structure in the mobile drawer; pathname changes close both dropdowns. `lib/i18n/translations/ui.ts` gained EN/AR keys for `nav.solutions`, `nav.more`, `nav.hovin`, `nav.funders`. No new Market Insights page or URL was invented: the existing `/solutions` page is used.
++- **Continuation correction:** Market Insights is no longer wired to `/solutions`; it is visibly marked unavailable in both desktop More and the mobile drawer until a genuine destination is proven. The continuation entry above supersedes this line.
++- **Stage 1 edits — truthful copy:** `app/(marketing)/hovin/page.tsx`, `components/marketing/hovin-app-tabs-preview.tsx` and `app/(marketing)/solutions/carriers/page.tsx` now describe HOVIN as mobile order placement, authorized sign-off and receiving, and label product views as illustrative previews. The approved HOVIN design, phone composition, left-options/right-phone interaction and all colour/font/theme tokens were preserved. An accidental `.dropdown summary` typography/sizing edit in `public-nav.module.css` was reverted; this pass made no colour, font, typography, palette or theme change.
++- **Stage 2 edits — one isolated panel:** added `components/dashboards/hotel/synthetic-recommendation-panel.tsx` and `.module.css`, imported and rendered only for `role === 'HOTEL'` in `app/(app)/dashboard/page.tsx`. It is a server-rendered, static, read-only panel using local synthetic demo rows modelled on the verified `hv.reco_buyer_display/2` contract: non-binding headline, supplier aliases, totals, budget snapshot, NOT_EXECUTED states and REQUIRES_AUTHORIZED_REVIEW. No solver/adapter code is imported or executed; no backend, DB write, service key, live/external call, permission bypass, transaction CTA, identity, source URL or binding offer is present.
++- **Continuation correction:** the client-only `role === 'HOTEL'` render was replaced by a server-enforced dev-only mount; the panel was not runtime-verified in this earlier pass and is still not pixel-verified. Exact accepted values, cost basis, four simulated states and boundary are recorded in the continuation entry above.
++- **Protected diffs:** the seven owner-protected files (`app/api/v2/marketplace/compare/route.ts`, `components/marketing/marketplace-directory.module.css`, `components/marketing/marketplace-directory.tsx`, `components/marketing/marketplace-selection-action.tsx`, `components/marketing/suppliers-directory.tsx`, `components/registry/supplier-card.module.css`, `components/registry/supplier-registry.module.css`) were not edited; all remain modified/uncommitted and their mtimes predate this pass. Where a comparison point exists in the backup patch, the current diff section is byte-identical to the backup.
++- **Verification:** `npx tsc --noEmit --pretty false` clean; `git diff --check` clean; `npx vitest run tests/p0/public-header-contract.spec.ts` 2/2 pass; targeted ESLint 0 errors (one pre-existing `menuButtonRef` cleanup warning). Browser evaluation confirmed the new nav href groups and that rejected “does not place the order” copy is absent on `/`, `/hovin`, `/solutions` and `/solutions/carriers`.
++- **Screenshot evidence:** actual viewport captures were written to `preview-captures/2026-11-24-stage1-stage2/`: `home-1280.png`, `home-390.png`, `home-320.png`, `marketplace-1280.png`, `marketplace-390.png`, `hovin-1280.png`, `hovin-390.png`, `hovin-320.png`, `solutions-1280.png`, `solutions-390.png`, `carriers-1280.png`, `carriers-390.png`. Dimensions were verified as 1280×800, 390×844 or 320×720 respectively. A single attachable archive is also at `preview-captures/2026-11-24-stage1-stage2.zip` (2.5 MB). The current model did not visually inspect the images; they are captured evidence for owner review, not a visual acceptance claim. The earlier `/tmp/hv-capture` files were 2000×1400 and are not represented as mobile captures.
++- **Isolated limitation:** the HOTEL dashboard redirect (`/dashboard` → `/login?redirect_url=%2Fdashboard`) in the available browser session prevented a browser capture of the Stage 2 panel. No credential use, auth bypass or dev-sign-in workaround was attempted. The panel is code- and type-verified only.
++- **Exact next action:** owner to attach/select the PNGs from `preview-captures/2026-11-24-stage1-stage2/`; if a browser capture of the Stage 2 panel is required, provide an existing authenticated local HOTEL session or explicitly authorize a dev-only preview route. Deployment remains a separate owner-gated step.
++
++## Media-frame refinement and spacing comments — 2026-11-22 (not deployed)
++
++- **Source:** exact owner brief recovered from the Codex rollout (`~/.codex/sessions/2026/11/21/rollout-...jsonl`, user messages 17 and 36), applied on `local-redesign-preview` at `52ba86b9` with the existing dirty tree preserved.
++- **Applied — product media frames:** `components/marketing/real-supplier-product-gallery.module.css` and `components/marketing/marketplace-directory.module.css` now use the specified tight `aspect-ratio: 4 / 3` frame (including the previous 16/10 mobile override), with `width/height: 100%`, `object-fit: cover`, `object-position: center` on the image. Verified in-browser: all 38 measured frames on `/marketplace` compute to exactly 1.333 at both 1440px and 390px.
++- **Applied — logo plates:** registry `.mark.has-logo` and gallery `.logoPlate` use `aspect-ratio: 3 / 2`, `object-fit: contain`, `padding: 12px` (was 6px). Verified: registry (24 plates) and marketplace (9 plates) compute to 12px padding, 1.5 ratio and `contain` at both widths; the detail-sheet mark already matched.
++- **Verified — no clipped actions:** 228 marketplace and 24 registry card action buttons measured; 0 clipped, all `white-space: nowrap`, `min-width: 0`, in stacked/wrapped containers. No horizontal overflow on any measured route.
++- **Applied — registry spacing comment:** browser Comment 2 ("reduce the white spacing padding for the gallery cards") was placed on the registry page wrapper; reduced `.page` padding from `48px 20px` to `32px 20px` (mobile `36px 16px` → `24px 16px`) in `supplier-registry.module.css`. The marker screenshot was **not** present in the recovered attachments, so this is a deliberately conservative interpretation of the outer whitespace, not an invented visual direction. Trivially reversible if the owner meant card-internal padding instead.
++- **Blocked — footer background colour:** browser Comment 1 says "change the footer background color" but supplies **no target value**, and no marker screenshot/token exists in the recovered evidence. No colour was guessed or changed; the locked `--hv-*` palette and all colour tokens are untouched. Standing rule: inference or benchmark is not permission.
++- **Already clean, no change needed:** `data/verified-supplier-products.json` already stores `productTitle: "Hotel Furniture"` with `supplierName: "Gloria Furniture"` (no duplicated title), and `RealSupplierProductGallery` already dedupes by image + normalised supplier/title and renders each title once. The 7-item high-resolution re-fetch from supplier websites was not attempted: it needs external asset retrieval and image-file writes beyond this code-only pass.
++- **Note:** `RealSupplierProductShowcase` (homepage wrapper) is currently unused; the verified gallery mounts on `/marketplace` through `MarketplaceDirectory`, which is why browser measurements were taken there.
++- **Verification:** `npx tsc --noEmit` exit 0; `git diff --check` exit 0; p0 disclosure/media suite 10/10 pass; public render gates 16/16 pass (`/tmp/hv-render-gates-media`), including `/marketplace` at all four widths; direct computed-style measurements recorded above.
++- **Not performed:** no colour/font/theme/palette change, no DB write, no commit, no push, no deploy, no PM2, no Playwright screenshot committed. No approval or target value was fabricated.
++
++## Dashboard development / optimization and verification gates — 2026-11-22 (not deployed)
++
++- **Source state:** branch `local-redesign-preview`, HEAD `52ba86b9`, working tree dirty and preserved. The pre-existing 36 modified + 7 untracked files were left intact; this pass added only the scoped edits below and two new verification scripts. The earlier "reset to clean `main`" note at the top of this file was superseded by the owner's correction that the target is the Codex redesign handover, not pre-redesign `main`.
++- **Honest failure states:** `components/v2/action-queue.tsx` now keeps a distinct `unavailable` state so a failed fetch is never shown as "Nothing is waiting on you". `components/v2/role-audit-widget.tsx` treats a 403 as an explicit "not available for your role" boundary instead of "No recorded actions", and hides the full-audit link for restricted callers.
++- **Role routing correctness:** `app/(app)/dashboard/page.tsx` no longer silently falls back to the HOTEL model for an unknown role (explicit "Role workspace unavailable" state). SHIPPING and FACTORING KPI cards now link to `/carrier` and `/funding`, matching `lib/dashboard/role-navigation.ts` and `tests/p0/role-navigation.spec.ts` instead of the forbidden `/orders`.
++- **PO journey correctness:** `components/v2/po-journey-client.tsx` no longer falls back to an unrelated first order, reads ETA UUID / driver code / temperature from any event in the chain rather than only `events[0]`, and is labelled "7-step timeline" to match its seven steps.
++- **Buyer-facing disclosure / fake metrics removed:** `components/v2/cashflow-client.tsx`, `components/v2/invoices-client.tsx` and `components/v2/ai-wizard-client.tsx` no longer display hard-coded commercial terms (`88 in 48h`, `100 in 90 @ 0%`, `180 = 107.5`, `HV fee 2%`) or a raw `factoringCompanyId`; these routes are reachable by HOTEL accounts and the figures were invented, not recorded. Payment terms now read "Per recorded terms" / "Not recorded" rather than being derived from order status.
++- **Accessibility / mobile layout (no visual token change):** added a visually hidden `sr-only` h1 to the five role screens that had no h1 at all (PO journey, cashflow, invoices, carrier tasks, supplier stock), preserving the visible heading and all typography. Fixed 390px horizontal overflow in PO journey (`min-width:0` grid children, wrapping search, scrollable table wrapper), supplier workbench (`min-width:0` grid children) and the admin audit tenant selector (`width:100%`). No colour, font, palette or theme value was changed.
++- **New verification aids (untracked):** `scripts/render-gates.mjs` renders the four public routes at 1440/1024/768/390 with h1, overflow, HTTP and negation-aware disclosure probes; `scripts/dashboard-gates.mjs` signs in through the local dev endpoint and renders 23 authenticated role/screen combinations at 1440/390, recording runtime errors and horizontal overflow. Both write JSON + screenshot evidence to `/tmp` and perform no writes to the app.
++- **Verification evidence:** root `npx tsc --noEmit` exit 0; `git diff --check` exit 0; targeted p0 suite 20/20 pass (dashboard role context, role workspace/navigation, disclosure and buyer-safe media); public render gates **16/16** pass (`/tmp/hv-render-gates-final3`); authenticated dashboard gates **46/46** pass (`/tmp/hv-dashboard-evidence-final3`); mobile `npm run typecheck` exit 0 and `npm test -- --run` **80/80** pass; client-bundle scan found no fake commercial terms or banned secret/disclosure strings.
++- **Unresolved risks:** (1) The approved Version C primary screens in `docs/designs/role-dashboard-design-brief.md` are **not implemented** — plan versions, L0–L3 confidence, budget states, six KPIs, schedule-line evidence controls and what-if simulator (HOTEL); cold-chain / qualification state / anonymous demand (SUPPLIER); consolidation opportunities, HOVIN receipt events and delivery exceptions (SHIPPING); facility holder, reservation→drawn→repayment, ETA UUID and 48-hour tracking (FACTORING). That is a larger build needing new models, APIs and a schema decision, not a safe code-only pass. (2) Local dev audit identities are under-provisioned (SUPPLIER has no `supplierId`, SHIPPING no carrier profile, FACTORING no `factoringCompanyId`/permissions), so their own APIs return intentional 403s; the gate reports these separately as provisioning gaps and the RBAC boundaries were deliberately left intact — fixing them needs a forbidden database write. (3) Stub/fake flows remain in several v2 clients (alert-only confirmations, missing `/assign` and `/photo-map` endpoints, synthetic GPS/BLE values); they need backend/data-model decisions. (4) Audit-flagged RBAC/tenant gaps (dashboard API has no `requirePermission`, supplier metric omits `tenantId`, funding returns funder names to all roles) were not changed because they touch auth/tenant isolation. (5) Owner dashboard reference images were not found in the recovered attachments; only the media-frame brief was recovered.
++- **Not performed:** no colour/font/theme change, no commit, no push, no deploy, no PM2, no database write or migration. No signature, approval or backup confirmation was fabricated.
++- **Exact next action:** owner to decide scope and provide schema/design sign-off for the full Version C build, and authorize provisioning of the local dev role identities. Re-run both gate scripts after any further change. Any deploy remains a separate owner-gated step with green CI, backup and explicit approval.
++
+diff --git a/lib/demo/synthetic-panel-boundary.ts b/lib/demo/synthetic-panel-boundary.ts
+new file mode 100644
+index 00000000..48b9f8a8
+--- /dev/null
++++ b/lib/demo/synthetic-panel-boundary.ts
+@@ -0,0 +1,13 @@
++import "server-only";
++
++/**
++ * Server-enforced boundary for the local synthetic recommendation UI demo.
++ * The panel is inert unless the runtime is non-production AND an operator has
++ * explicitly enabled this demo with `HV_SYNTHETIC_PANEL_DEMO=1`.
++ *
++ * Role, client state, hostname, and visible badges are deliberately NOT used
++ * as gates. This module cannot be imported into a Client Component.
++ */
++export function canRenderSyntheticRecommendationDemo(): boolean {
++  return process.env.NODE_ENV !== "production" && process.env.HV_SYNTHETIC_PANEL_DEMO === "1";
++}
+diff --git a/lib/demo/synthetic-recommendation-demo.ts b/lib/demo/synthetic-recommendation-demo.ts
+new file mode 100644
+index 00000000..dc753469
+--- /dev/null
++++ b/lib/demo/synthetic-recommendation-demo.ts
+@@ -0,0 +1,191 @@
++/**
++ * Static local UI demo content transcribed from the accepted
++ * buyer_display.json (schema hv.reco_buyer_display/2). Nothing here is fetched,
++ * recalculated, signed, submitted or executed. Values are preserved as saved
++ * synthetic evidence; do not derive new totals from them.
++ */
++export const SYNTHETIC_RECOMMENDATION_DEMO = {
++  schema: "hv.reco_buyer_display/2",
++  status: "NON_BINDING_SYNTHETIC_RECOMMENDATION",
++  headline:
++    "Non-binding synthetic recommendation: 3 supplier(s), total 452.80 EGP. Nothing has been approved, ordered or paid.",
++  currency: "EGP",
++  totalEgp: "452.80",
++  totalPiastres: 45280,
++  recommendedItems: [
++    {
++      product: "Synthetic bath towel (1 piece)",
++      category: "HOUSEKEEPING",
++      period: 1,
++      supplier: "Supplier 1",
++      quantity: 2,
++      unit: "piece",
++      unitNote: "quoted per piece; 1:1 per stocked piece",
++      unitPriceEgp: "12.50",
++      unitPricePiastres: 1250,
++      lineTotalEgp: "25.00",
++      lineTotalPiastres: 2500,
++      paymentTerms: "due on receipt, 0 days",
++    },
++    {
++      product: "Synthetic bath towel (1 piece)",
++      category: "HOUSEKEEPING",
++      period: 1,
++      supplier: "Supplier 2",
++      quantity: 12,
++      unit: "piece",
++      unitNote: "quoted per piece; 1:1 per stocked piece",
++      unitPriceEgp: "11.75",
++      unitPricePiastres: 1175,
++      lineTotalEgp: "141.00",
++      lineTotalPiastres: 14100,
++      paymentTerms: "due on receipt, 0 days",
++    },
++    {
++      product: "Synthetic bath towel (1 piece)",
++      category: "HOUSEKEEPING",
++      period: 2,
++      supplier: "Supplier 2",
++      quantity: 12,
++      unit: "piece",
++      unitNote: "quoted per piece; 1:1 per stocked piece",
++      unitPriceEgp: "11.75",
++      unitPricePiastres: 1175,
++      lineTotalEgp: "141.00",
++      lineTotalPiastres: 14100,
++      paymentTerms: "due on receipt, 0 days",
++    },
++    {
++      product: "Synthetic water glass (1 piece)",
++      category: "STEWARDING",
++      period: 1,
++      supplier: "Supplier 1",
++      quantity: 6,
++      unit: "piece",
++      unitNote: "quoted per piece; 1:1 per stocked piece",
++      unitPriceEgp: "8.40",
++      unitPricePiastres: 840,
++      lineTotalEgp: "50.40",
++      lineTotalPiastres: 5040,
++      paymentTerms: "due on receipt, 0 days",
++    },
++    {
++      product: "Synthetic water glass (1 piece)",
++      category: "STEWARDING",
++      period: 1,
++      supplier: "Supplier 3",
++      quantity: 6,
++      unit: "piece",
++      unitNote: "quoted per piece; 1:1 per stocked piece",
++      unitPriceEgp: "7.95",
++      unitPricePiastres: 795,
++      lineTotalEgp: "47.70",
++      lineTotalPiastres: 4770,
++      paymentTerms: "due on receipt, 0 days",
++    },
++    {
++      product: "Synthetic water glass (1 piece)",
++      category: "STEWARDING",
++      period: 2,
++      supplier: "Supplier 3",
++      quantity: 6,
++      unit: "piece",
++      unitNote: "quoted per piece; 1:1 per stocked piece",
++      unitPriceEgp: "7.95",
++      unitPricePiastres: 795,
++      lineTotalEgp: "47.70",
++      lineTotalPiastres: 4770,
++      paymentTerms: "due on receipt, 0 days",
++    },
++  ],
++  explanation: [
++    "This plan is a calculation over synthetic quotes only and is not binding.",
++    "The engine reported its result as optimal for its modeled cost and constraints; its own check reported PASS with an optimality gap of 0.000000. That check is not a guarantee beyond those modeled inputs, and other equally cheap plans may exist.",
++    "Supplier approval status in the data and a passing check do not authorize any purchase.",
++  ],
++  budgets: [
++    {
++      category: "HOUSEKEEPING",
++      budgetEgp: "400.00",
++      recommendedSpendEgp: "307.00",
++      withinBudget: true,
++    },
++    {
++      category: "STEWARDING",
++      budgetEgp: "200.00",
++      recommendedSpendEgp: "145.80",
++      withinBudget: true,
++    },
++  ],
++  rulesCheckedByEngine: [
++    "budget",
++    "drops_consistent",
++    "eligibility",
++    "moq",
++    "mov",
++    "offer_max",
++    "par_min",
++    "split",
++    "storage_max",
++    "supplier_capacity",
++    "tier_min",
++    "tier_single",
++  ],
++  violationsReported: 0,
++  costBasis: {
++    included: "Quoted unit price x quantity.",
++    taxEgp: "0.00",
++    tax: "0.00 EGP, as declared on every synthetic quote; tax is not modeled by the engine.",
++    deliveryEgp: "0.00",
++    delivery: "0.00 EGP, declared consistently on every synthetic quote and supplier record.",
++    unknownRealCosts: "Unknown real tax or delivery costs are never set to zero in this demo.",
++    units: "Only piece-for-piece units are supported; no pack conversion.",
++  },
++  exclusions: [
++    "Financing, fees, risk and time value of money are not covered.",
++    "This is not a landed-cost optimization.",
++    "Prices and terms may have changed; any change requires recalculation.",
++  ],
++  quoteRequestSuggestions: {
++    items: [],
++    note: "Separate from the recommendation above. None generated.",
++  },
++  nextStep: "REQUIRES_AUTHORIZED_REVIEW",
++  nextStepText: "An authorized reviewer must review this recommendation outside this payload.",
++  executionStatus: {
++    approval: "NOT_EXECUTED",
++    signOff: "NOT_EXECUTED",
++    ordering: "NOT_EXECUTED",
++    release: "NOT_EXECUTED",
++    receiving: "NOT_EXECUTED",
++  },
++} as const;
++
++export const SYNTHETIC_DEMO_STATES = [
++  {
++    id: "ready",
++    label: "Ready saved result",
++    short: "READY",
++    note: "Shows the saved synthetic result only.",
++  },
++  {
++    id: "stale",
++    label: "Stale · recalculation required",
++    short: "STALE",
++    note: "Simulated stale state. No current recommendation is shown.",
++  },
++  {
++    id: "incomplete",
++    label: "Incomplete · blocked",
++    short: "BLOCKED",
++    note: "Simulated blocked state. No allocation or total is available.",
++  },
++  {
++    id: "empty",
++    label: "Empty",
++    short: "EMPTY",
++    note: "Simulated empty state. No saved result is present.",
++  },
++] as const;
++
++export type SyntheticDemoStateId = (typeof SYNTHETIC_DEMO_STATES)[number]["id"];
+diff --git a/app/(app)/dashboard/layout.tsx b/app/(app)/dashboard/layout.tsx
+new file mode 100644
+index 00000000..db9b2b30
+--- /dev/null
++++ b/app/(app)/dashboard/layout.tsx
+@@ -0,0 +1,20 @@
++import { SyntheticRecommendationPanel } from "@/components/dashboards/hotel/synthetic-recommendation-panel";
++import { canRenderSyntheticRecommendationDemo } from "@/lib/demo/synthetic-panel-boundary";
++import { getActor } from "@/lib/v2-auth";
++
++/**
++ * Server-only mount point for the static synthetic UI demo. No client role
++ * state, hostname check, public route, auth bypass or config change is used.
++ */
++export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
++  const actor = await getActor();
++  const showSyntheticDemo =
++    canRenderSyntheticRecommendationDemo() && actor?.platformRole === "HOTEL";
++
++  return (
++    <>
++      {children}
++      {showSyntheticDemo ? <SyntheticRecommendationPanel /> : null}
++    </>
++  );
++}
+diff --git a/tests/p0/atelier-continuation-contract.spec.ts b/tests/p0/atelier-continuation-contract.spec.ts
+new file mode 100644
+index 00000000..6a7f419e
+--- /dev/null
++++ b/tests/p0/atelier-continuation-contract.spec.ts
+@@ -0,0 +1,214 @@
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import {
++  SYNTHETIC_DEMO_STATES,
++  SYNTHETIC_RECOMMENDATION_DEMO,
++} from "@/lib/demo/synthetic-recommendation-demo";
++
++vi.mock("server-only", () => ({}));
++
++const root = process.cwd();
++const read = (relativePath: string) => readFileSync(resolve(root, relativePath), "utf8");
++
++const originalNodeEnv = process.env.NODE_ENV;
++const originalDemoFlag = process.env.HV_SYNTHETIC_PANEL_DEMO;
++
++afterEach(() => {
++  process.env.NODE_ENV = originalNodeEnv;
++  if (originalDemoFlag === undefined) delete process.env.HV_SYNTHETIC_PANEL_DEMO;
++  else process.env.HV_SYNTHETIC_PANEL_DEMO = originalDemoFlag;
++  vi.unstubAllEnvs();
++});
++
++async function loadGate() {
++  vi.resetModules();
++  return import("@/lib/demo/synthetic-panel-boundary");
++}
++
++describe("atelier homepage controls", () => {
++  const homepage = read("components/marketing/homepage-editorial.tsx");
++
++  it("uses local state and tab semantics for the role and step controls", () => {
++    expect(homepage).toContain("useState(0)");
++    expect(homepage).toContain('role="tablist"');
++    expect(homepage).toContain('role="tab"');
++    expect(homepage).toContain('aria-selected={index === activeRole}');
++    expect(homepage).toContain('aria-selected={index === activeStep}');
++    expect(homepage).toContain("aria-controls");
++    expect(homepage).toContain("moveAtelierTabFocus");
++    expect(homepage).toContain('aria-live="polite"');
++  });
++
++  it("shows only bounded intended-process copy for the new states", () => {
++    for (const phrase of [
++      "From what you need to what arrives.",
++      "Respond against one record.",
++      "Review a request where funding is needed.",
++      "The accountable authorized reviewer reviews the proposed purchase.",
++      "Record quantities received and any differences against that record.",
++      "Compare purchase, receiving and invoice records and identify differences.",
++      "not proof that every flow is live",
++    ]) {
++      expect(homepage).toContain(phrase);
++    }
++    expect(homepage).not.toContain("guaranteed settlement");
++    expect(homepage).not.toContain("Save");
++    expect(homepage).not.toContain("fees");
++  });
++});
++
++describe("honest public navigation and scoped HOVIN copy", () => {
++  const nav = read("components/marketing/site-nav.tsx");
++  const css = read("components/marketing/public-nav.module.css");
++  const translations = read("lib/i18n/translations/ui.ts");
++  const hovinPage = read("app/(marketing)/hovin/page.tsx");
++  const hovinPreview = read("components/marketing/hovin-app-tabs-preview.tsx");
++  const carriers = read("app/(marketing)/solutions/carriers/page.tsx");
++
++  it("keeps Market Insights visible but unavailable without inventing a destination", () => {
++    expect(nav).toContain('label: "nav.marketInsights"');
++    expect(nav).toContain("unavailableMoreLinks");
++    expect(nav).toContain('data-nav-item="market-insights-unavailable"');
++    expect(nav).not.toContain('{ href: "/solutions", label: "nav.marketInsights" }');
++    expect(translations).toContain('"nav.marketInsightsUnavailable": "Market insights is not published yet"');
++    expect(translations).toContain('"nav.unavailable": "غير متاح"');
++  });
++
++  it("gives theme and language controls persistent icons plus accessible names", () => {
++    expect(nav).toContain("Globe2");
++    expect(nav).toContain("Moon");
++    expect(nav).toContain("Sun");
++    expect(nav).toContain('data-nav-utility="theme"');
++    expect(nav).toContain('data-nav-utility="language"');
++    expect(nav).toContain("theme.switchDark");
++    expect(nav).toContain("language.switchEnglish");
++    expect(css).toContain(".utilityIcon {");
++    expect(css).toContain(".language .utilityIcon {");
++    expect(nav).toContain("closeOpenDropdownOnEscape");
++  });
++
++  it("frames HOVIN and carrier views as intended scope, not a live sign-off sequence", () => {
++    for (const source of [hovinPage, hovinPreview, carriers]) {
++      expect(source).toMatch(/intended|Intended/);
++      expect(source).toMatch(/illustrative|Illustrative/);
++    }
++    expect(hovinPage).not.toContain("The next accountable reviewer records an authorized sign-off");
++    expect(hovinPreview).not.toContain("LIVE HANDOFF");
++    expect(carriers).not.toContain("Built today");
++  });
++});
++
++describe("synthetic recommendation UI demo boundary", () => {
++  it("is server-enforced and disabled unless the explicit non-production flag is set", async () => {
++    const source = read("lib/demo/synthetic-panel-boundary.ts");
++    expect(source).toContain('import "server-only"');
++    expect(source).toContain('process.env.HV_SYNTHETIC_PANEL_DEMO === "1"');
++
++    process.env.NODE_ENV = "production";
++    process.env.HV_SYNTHETIC_PANEL_DEMO = "1";
++    expect((await loadGate()).canRenderSyntheticRecommendationDemo()).toBe(false);
++
++    process.env.NODE_ENV = "development";
++    delete process.env.HV_SYNTHETIC_PANEL_DEMO;
++    expect((await loadGate()).canRenderSyntheticRecommendationDemo()).toBe(false);
++
++    process.env.NODE_ENV = "development";
++    process.env.HV_SYNTHETIC_PANEL_DEMO = "1";
++    expect((await loadGate()).canRenderSyntheticRecommendationDemo()).toBe(true);
++  });
++
++  it("is mounted only from a server dashboard layout behind the gate", () => {
++    expect(read("app/(app)/dashboard/page.tsx")).not.toContain("SyntheticRecommendationPanel");
++    const layout = read("app/(app)/dashboard/layout.tsx");
++    expect(layout).toContain('import { SyntheticRecommendationPanel }');
++    expect(layout).toContain("canRenderSyntheticRecommendationDemo()");
++    expect(layout).toContain('actor?.platformRole === "HOTEL"');
++    expect(layout).not.toContain('"use client"');
++    expect(layout).not.toContain("window.location");
++  });
++
++  it("preserves the accepted synthetic payload values", () => {
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.schema).toBe("hv.reco_buyer_display/2");
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.status).toBe("NON_BINDING_SYNTHETIC_RECOMMENDATION");
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.totalEgp).toBe("452.80");
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.totalPiastres).toBe(45280);
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.recommendedItems).toHaveLength(6);
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.recommendedItems.map((item) => item.supplier)).toEqual([
++      "Supplier 1",
++      "Supplier 2",
++      "Supplier 2",
++      "Supplier 1",
++      "Supplier 3",
++      "Supplier 3",
++    ]);
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.recommendedItems.map((item) => item.quantity)).toEqual([
++      2, 12, 12, 6, 6, 6,
++    ]);
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.recommendedItems.map((item) => item.period)).toEqual([
++      1, 1, 2, 1, 1, 2,
++    ]);
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.budgets).toEqual([
++      { category: "HOUSEKEEPING", budgetEgp: "400.00", recommendedSpendEgp: "307.00", withinBudget: true },
++      { category: "STEWARDING", budgetEgp: "200.00", recommendedSpendEgp: "145.80", withinBudget: true },
++    ]);
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.violationsReported).toBe(0);
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.rulesCheckedByEngine).toHaveLength(12);
++    expect(SYNTHETIC_RECOMMENDATION_DEMO.nextStep).toBe("REQUIRES_AUTHORIZED_REVIEW");
++    expect(Object.values(SYNTHETIC_RECOMMENDATION_DEMO.executionStatus)).toEqual([
++      "NOT_EXECUTED",
++      "NOT_EXECUTED",
++      "NOT_EXECUTED",
++      "NOT_EXECUTED",
++      "NOT_EXECUTED",
++    ]);
++  });
++
++  it("restores the cost basis and provides four labelled local UI states", () => {
++    const data = read("lib/demo/synthetic-recommendation-demo.ts");
++    const panel = read("components/dashboards/hotel/synthetic-recommendation-panel.tsx");
++
++    expect(data).toContain('taxEgp: "0.00"');
++    expect(data).toContain('deliveryEgp: "0.00"');
++    expect(data).toContain("tax is not modeled by the engine");
++    expect(data).toContain("no pack conversion");
++    expect(data).toContain("not a landed-cost optimization");
++    expect(data).toContain("any change requires recalculation");
++    expect(data).toContain("Unknown real tax or delivery costs are never set to zero");
++    expect(SYNTHETIC_DEMO_STATES.map((state) => state.id)).toEqual([
++      "ready",
++      "stale",
++      "incomplete",
++      "empty",
++    ]);
++    expect(panel).toContain("Local UI demos");
++    expect(panel).toContain("not adapter checks");
++    expect(panel).toContain("SAVED SYNTHETIC");
++    expect(panel).toContain("not live validation, an authority decision, or a");
++    expect(panel).toContain("current-price guarantee");
++    expect(panel).toContain("Recalculation required");
++    expect(panel).toContain("Incomplete · blocked");
++    expect(panel).toContain("Empty");
++  });
++
++  it("has no buyer-facing transaction action or external integration surface", () => {
++    const panel = read("components/dashboards/hotel/synthetic-recommendation-panel.tsx");
++    for (const forbidden of [
++      "fetch(",
++      "axios",
++      "localStorage",
++      "sessionStorage",
++      "indexedDB",
++      "<button",
++      "<a ",
++      "href=",
++      "onClick",
++      "process.env",
++      "sourceUrl",
++      "hash",
++      "technical_package",
++    ]) {
++      expect(panel).not.toContain(forbidden);
++    }
++  });
++});
+diff --git a/components/dashboards/hotel/synthetic-recommendation-panel.tsx b/components/dashboards/hotel/synthetic-recommendation-panel.tsx
+new file mode 100644
+index 00000000..f547f38c
+--- /dev/null
++++ b/components/dashboards/hotel/synthetic-recommendation-panel.tsx
+@@ -0,0 +1,218 @@
++import "server-only";
++
++import { Fragment } from "react";
++import {
++  SYNTHETIC_DEMO_STATES,
++  SYNTHETIC_RECOMMENDATION_DEMO,
++} from "@/lib/demo/synthetic-recommendation-demo";
++import { canRenderSyntheticRecommendationDemo } from "@/lib/demo/synthetic-panel-boundary";
++import styles from "./synthetic-recommendation-panel.module.css";
++
++/**
++ * Static, read-only buyer UI demo. It is mounted only by a caller that has
++ * already passed the server-side gate below; it performs no validation,
++ * recalculation, approval, order, release, payment, or external request.
++ */
++export function SyntheticRecommendationPanel() {
++  if (!canRenderSyntheticRecommendationDemo()) return null;
++
++  const demo = SYNTHETIC_RECOMMENDATION_DEMO;
++  const executionStatus = Object.entries(demo.executionStatus) as Array<[string, string]>;
++
++  return (
++    <section className={styles.panel} aria-labelledby="synthetic-recommendation-title">
++      <header className={styles.header}>
++        <div>
++          <span className="eyebrow">Development-only UI demo · synthetic evidence</span>
++          <h2 id="synthetic-recommendation-title">Synthetic recommendation preview</h2>
++          <p>{demo.headline}</p>
++        </div>
++        <div className={styles.states} aria-label="Demo status">
++          <span className={styles.state}>NON-BINDING</span>
++          <span className={styles.state}>SYNTHETIC DATA</span>
++          <span className={styles.state}>{demo.nextStep}</span>
++        </div>
++      </header>
++
++      <fieldset className={styles.demo}>
++        <legend>Local UI demos · simulated states, not adapter checks</legend>
++        {SYNTHETIC_DEMO_STATES.map((state, index) => (
++          <Fragment key={state.id}>
++            <input
++              className={styles.demoRadio}
++              type="radio"
++              name="synthetic-recommendation-demo-state"
++              id={`synthetic-recommendation-demo-${state.id}`}
++              defaultChecked={index === 0}
++            />
++            <label className={styles.demoLabel} htmlFor={`synthetic-recommendation-demo-${state.id}`}>
++              {state.label}
++            </label>
++          </Fragment>
++        ))}
++
++        <div className={styles.demoStates}>
++          <div className={`${styles.demoState} ${styles.stateReady}`}>
++            <p className={styles.simulatedNote}>
++              Simulated ready state. Shows the saved synthetic result only; no recalculation was run.
++            </p>
++
++            <dl className={styles.summary} aria-label="Synthetic summary">
++              <div><dt>Total</dt><dd>{demo.totalEgp} {demo.currency}</dd></div>
++              <div><dt>Line items</dt><dd>{demo.recommendedItems.length}</dd></div>
++              <div><dt>Supplier aliases</dt><dd>3</dd></div>
++              <div><dt>Budget check</dt><dd>2 within budget</dd></div>
++            </dl>
++
++            <div className={styles.tableScroll}>
++              <table className={styles.table}>
++                <caption className={styles.caption}>
++                  Saved allocation over synthetic quotes · no current-price guarantee
++                </caption>
++                <thead>
++                  <tr>
++                    <th scope="col">Product</th>
++                    <th scope="col">Category</th>
++                    <th scope="col">Supplier alias</th>
++                    <th scope="col">Period</th>
++                    <th scope="col">Qty</th>
++                    <th scope="col">Unit</th>
++                    <th scope="col">Unit note</th>
++                    <th scope="col">Synthetic unit price (EGP)</th>
++                    <th scope="col">Synthetic line total (EGP)</th>
++                    <th scope="col">Terms</th>
++                  </tr>
++                </thead>
++                <tbody>
++                  {demo.recommendedItems.map((item, index) => (
++                    <tr key={`${item.supplier}-${item.product}-${item.period}-${index}`}>
++                      <td>{item.product}</td>
++                      <td>{item.category}</td>
++                      <td>{item.supplier}</td>
++                      <td>{item.period}</td>
++                      <td>{item.quantity}</td>
++                      <td>{item.unit}</td>
++                      <td>{item.unitNote}</td>
++                      <td className={styles.numeric}>{item.unitPriceEgp}</td>
++                      <td className={styles.numeric}>{item.lineTotalEgp}</td>
++                      <td>{item.paymentTerms}</td>
++                    </tr>
++                  ))}
++                </tbody>
++                <tfoot>
++                  <tr>
++                    <th scope="row" colSpan={8}>Synthetic total (EGP)</th>
++                    <td className={styles.numeric}>{demo.totalEgp}</td>
++                    <td />
++                  </tr>
++                </tfoot>
++              </table>
++            </div>
++
++            <div className={styles.lowerGrid}>
++              <div>
++                <h3>Budget use in the saved snapshot</h3>
++                <div className={styles.tableScroll}>
++                  <table className={styles.table}>
++                    <thead>
++                      <tr>
++                        <th scope="col">Category</th>
++                        <th scope="col">Budget (EGP)</th>
++                        <th scope="col">Recommended (EGP)</th>
++                        <th scope="col">Result</th>
++                      </tr>
++                    </thead>
++                    <tbody>
++                      {demo.budgets.map((budget) => (
++                        <tr key={budget.category}>
++                          <td>{budget.category}</td>
++                          <td className={styles.numeric}>{budget.budgetEgp}</td>
++                          <td className={styles.numeric}>{budget.recommendedSpendEgp}</td>
++                          <td>{budget.withinBudget ? "Within budget" : "Over budget"}</td>
++                        </tr>
++                      ))}
++                    </tbody>
++                  </table>
++                </div>
++              </div>
++
++              <div>
++                <h3>Saved synthetic constraint evidence</h3>
++                <p className={styles.savedBadge}>SAVED SYNTHETIC</p>
++                <p className={styles.ruleList}>{demo.rulesCheckedByEngine.join(" · ")}</p>
++                <p className={styles.violations}>
++                  Violations reported: <strong>{demo.violationsReported}</strong>
++                </p>
++                <p className={styles.boundaryNote}>
++                  This is saved synthetic evidence. It is not live validation, an authority decision, or a
++                  current-price guarantee.
++                </p>
++              </div>
++            </div>
++
++            <div className={styles.lowerGrid}>
++              <div>
++                <h3>Cost basis in the saved synthetic quotes</h3>
++                <ul className={styles.notes}>
++                  <li>{demo.costBasis.included.replace(" x ", " × ")}</li>
++                  <li>{demo.costBasis.tax} {demo.costBasis.unknownRealCosts}</li>
++                  <li>{demo.costBasis.delivery}</li>
++                  <li>{demo.costBasis.units}</li>
++                </ul>
++              </div>
++              <div>
++                <h3>Excluded from this calculation</h3>
++                <ul className={styles.notes}>
++                  {demo.exclusions.map((exclusion) => <li key={exclusion}>{exclusion}</li>)}
++                </ul>
++                <p className={styles.boundaryNote}>This is not landed-cost optimization.</p>
++              </div>
++            </div>
++
++            <div>
++              <h3>Saved synthetic explanation</h3>
++              <ul className={styles.notes}>
++                {demo.explanation.map((line) => <li key={line}>{line}</li>)}
++              </ul>
++            </div>
++
++            <footer className={styles.footer}>
++              <div>
++                <strong>Next step: {demo.nextStep}</strong>
++                <p>{demo.nextStepText}</p>
++              </div>
++              <ul className={styles.execution} aria-label="Execution status">
++                {executionStatus.map(([label, status]) => (
++                  <li key={label}>{label}: {status}</li>
++                ))}
++              </ul>
++            </footer>
++          </div>
++
++          <div className={`${styles.demoState} ${styles.stateStale}`}>
++            <h3>Recalculation required</h3>
++            <p className={styles.simulatedNote}>Simulated stale state. No adapter check was run.</p>
++            <p>No current recommendation, allocation, total, or budget result is presented as ready.</p>
++          </div>
++
++          <div className={`${styles.demoState} ${styles.stateIncomplete}`}>
++            <h3>Incomplete · blocked</h3>
++            <p className={styles.simulatedNote}>Simulated blocked state. No adapter check was run.</p>
++            <p>No allocation or total is available. Nothing is presented as a ready saved result.</p>
++          </div>
++
++          <div className={`${styles.demoState} ${styles.stateEmpty}`}>
++            <h3>Empty</h3>
++            <p className={styles.simulatedNote}>Simulated empty state. No adapter check was run.</p>
++            <p>No saved result is present. There is no allocation or total to show.</p>
++          </div>
++        </div>
++      </fieldset>
++
++      <p className={styles.disclaimer}>
++        Static buyer-display shape: <code>{demo.schema}</code>. This panel contains no live checks, transaction
++        actions, supplier identities or source links, and it does not execute the solver or adapter.
++      </p>
++    </section>
++  );
++}
+diff --git a/components/dashboards/hotel/synthetic-recommendation-panel.module.css b/components/dashboards/hotel/synthetic-recommendation-panel.module.css
+new file mode 100644
+index 00000000..52f30ea4
+--- /dev/null
++++ b/components/dashboards/hotel/synthetic-recommendation-panel.module.css
+@@ -0,0 +1,346 @@
++.panel {
++  margin-block: 24px;
++  padding: 20px;
++  border: 1px solid var(--hv-border-subtle);
++  background: var(--hv-bg-surface);
++  color: var(--hv-text-primary);
++}
++
++.header {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: flex-start;
++  justify-content: space-between;
++  gap: 16px;
++  padding-block-end: 16px;
++  border-bottom: 1px solid var(--hv-border-subtle);
++}
++
++.header h2 {
++  margin: 6px 0 8px;
++  font-size: 20px;
++  line-height: 1.25;
++}
++
++.header p {
++  max-width: 68ch;
++  margin: 0;
++  color: var(--hv-text-muted);
++  line-height: 1.55;
++}
++
++.states {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 8px;
++}
++
++.state {
++  padding: 6px 9px;
++  border: 1px solid var(--hv-border-subtle);
++  background: var(--hv-bg-elevated);
++  color: var(--hv-text-primary);
++  font-family: var(--font-mono), monospace;
++  font-size: 10px;
++  letter-spacing: 0.08em;
++}
++
++.demo {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 8px;
++  margin: 18px 0 0;
++  padding: 14px;
++  border: 1px solid var(--hv-border-subtle);
++}
++
++.demo legend {
++  padding-inline: 6px;
++  color: var(--hv-text-secondary);
++  font-family: var(--font-mono), monospace;
++  font-size: 10px;
++  font-weight: 700;
++  letter-spacing: 0.08em;
++  text-transform: uppercase;
++}
++
++.demoRadio {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  padding: 0;
++  margin: -1px;
++  overflow: hidden;
++  clip: rect(0 0 0 0);
++  white-space: nowrap;
++  border: 0;
++}
++
++.demoLabel {
++  display: flex;
++  min-height: 40px;
++  align-items: center;
++  justify-content: center;
++  padding: 8px;
++  border: 1px solid var(--hv-border-subtle);
++  background: var(--hv-bg-elevated);
++  color: var(--hv-text-primary);
++  font-family: var(--font-mono), monospace;
++  font-size: 10px;
++  font-weight: 700;
++  letter-spacing: 0.06em;
++  text-align: center;
++  text-transform: uppercase;
++  cursor: pointer;
++}
++
++.demoRadio:checked + .demoLabel {
++  border-color: var(--hv-button-bg);
++  background: var(--hv-button-bg);
++  color: var(--hv-button-text);
++}
++
++.demoRadio:focus-visible + .demoLabel {
++  outline: 2px solid var(--hv-button-bg);
++  outline-offset: 3px;
++}
++
++.demoStates {
++  grid-column: 1 / -1;
++  margin-block-start: 6px;
++}
++
++.demoState {
++  display: none;
++  padding-block-start: 14px;
++  border-top: 1px solid var(--hv-border-subtle);
++}
++
++.demoState h3 {
++  margin: 0 0 8px;
++  font-size: 16px;
++}
++
++.demoState p {
++  margin: 6px 0;
++  color: var(--hv-text-muted);
++  font-size: 13px;
++  line-height: 1.6;
++}
++
++#synthetic-recommendation-demo-ready:checked ~ .demoStates .stateReady,
++#synthetic-recommendation-demo-stale:checked ~ .demoStates .stateStale,
++#synthetic-recommendation-demo-incomplete:checked ~ .demoStates .stateIncomplete,
++#synthetic-recommendation-demo-empty:checked ~ .demoStates .stateEmpty {
++  display: block;
++}
++
++.simulatedNote {
++  color: var(--hv-text-secondary) !important;
++  font-family: var(--font-mono), monospace;
++  font-size: 10px !important;
++  letter-spacing: 0.06em;
++  text-transform: uppercase;
++}
++
++.summary {
++  display: grid;
++  grid-template-columns: repeat(4, minmax(0, 1fr));
++  gap: 1px;
++  margin: 16px 0;
++  border: 1px solid var(--hv-border-subtle);
++  background: var(--hv-border-subtle);
++}
++
++.summary > div {
++  padding: 12px 14px;
++  background: var(--hv-bg-elevated);
++}
++
++.summary dt {
++  color: var(--hv-text-muted);
++  font-family: var(--font-mono), monospace;
++  font-size: 10px;
++  letter-spacing: 0.08em;
++  text-transform: uppercase;
++}
++
++.summary dd {
++  margin: 6px 0 0;
++  font-size: 16px;
++  font-weight: 700;
++}
++
++.tableScroll {
++  width: 100%;
++  overflow-x: auto;
++  border: 1px solid var(--hv-border-subtle);
++}
++
++.table {
++  width: 100%;
++  border-collapse: collapse;
++  min-width: 980px;
++  font-size: 12px;
++}
++
++.caption {
++  padding: 10px 12px;
++  color: var(--hv-text-muted);
++  text-align: start;
++}
++
++.table th,
++.table td {
++  padding: 9px 10px;
++  border-top: 1px solid var(--hv-border-subtle);
++  text-align: start;
++  vertical-align: top;
++}
++
++.table thead th {
++  color: var(--hv-text-muted);
++  font-family: var(--font-mono), monospace;
++  font-size: 10px;
++  font-weight: 700;
++  letter-spacing: 0.06em;
++  text-transform: uppercase;
++}
++
++.table tfoot th,
++.table tfoot td {
++  font-weight: 700;
++}
++
++.numeric {
++  font-variant-numeric: tabular-nums;
++  white-space: nowrap;
++}
++
++.lowerGrid {
++  display: grid;
++  grid-template-columns: 1fr 1fr;
++  gap: 20px;
++  margin-block-start: 20px;
++}
++
++.lowerGrid h3,
++.demoState > div > h3 {
++  margin: 0 0 10px;
++  font-size: 14px;
++}
++
++.lowerGrid .table {
++  min-width: 420px;
++}
++
++.savedBadge {
++  display: inline-block;
++  margin: 0 0 8px;
++  padding: 5px 8px;
++  border: 1px solid var(--hv-border-subtle);
++  color: var(--hv-text-primary);
++  font-family: var(--font-mono), monospace;
++  font-size: 10px;
++  font-weight: 700;
++  letter-spacing: 0.08em;
++}
++
++.ruleList,
++.violations,
++.boundaryNote {
++  margin: 6px 0;
++  color: var(--hv-text-muted);
++  font-size: 12px;
++  line-height: 1.6;
++}
++
++.ruleList {
++  font-family: var(--font-mono), monospace;
++  overflow-wrap: anywhere;
++}
++
++.notes {
++  margin: 0;
++  padding-inline-start: 18px;
++  color: var(--hv-text-muted);
++  font-size: 12px;
++  line-height: 1.6;
++}
++
++.footer {
++  display: grid;
++  grid-template-columns: 1fr auto;
++  gap: 16px;
++  margin-block-start: 20px;
++  padding-block-start: 16px;
++  border-top: 1px solid var(--hv-border-subtle);
++}
++
++.footer strong {
++  font-size: 13px;
++}
++
++.footer p {
++  margin: 6px 0 0;
++  color: var(--hv-text-muted);
++  font-size: 12px;
++}
++
++.execution {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 8px;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.execution li {
++  padding: 6px 9px;
++  border: 1px solid var(--hv-border-subtle);
++  font-family: var(--font-mono), monospace;
++  font-size: 10px;
++}
++
++.disclaimer {
++  margin: 16px 0 0;
++  color: var(--hv-text-muted);
++  font-size: 11px;
++  line-height: 1.55;
++}
++
++.disclaimer code {
++  font-family: var(--font-mono), monospace;
++}
++
++@media (max-width: 900px) {
++  .summary {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++
++  .lowerGrid,
++  .footer {
++    grid-template-columns: minmax(0, 1fr);
++  }
++}
++
++@media (max-width: 620px) {
++  .demo {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++}
++
++@media (max-width: 480px) {
++  .panel {
++    padding: 14px;
++  }
++
++  .summary {
++    grid-template-columns: minmax(0, 1fr);
++  }
++
++  .header h2 {
++    font-size: 18px;
++  }
++}

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Modal, Pressable, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { useAuth } from "@clerk/expo";
 import * as Crypto from "expo-crypto";
 import { useRouter } from "expo-router";
 import { HovinApiError, isRetryableReceiptFailure, type CatalogProduct } from "../../src/api/hovin";
 import { useLocale } from "../../src/i18n";
+import { useAppSession } from "../../src/session/appSession";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { CatalogSurface } from "../../src/screens/surfaces";
 import { Button, ScreenState, T } from "../../src/components/ui";
@@ -15,7 +15,7 @@ export default function Catalog() {
   const phone = usePhoneContext();
   const { t } = useLocale();
   const router = useRouter();
-  const { getToken } = useAuth();
+  const { getToken } = useAppSession();
   const [query, setQuery] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [products, setProducts] = useState<CatalogProduct[] | null>(null);

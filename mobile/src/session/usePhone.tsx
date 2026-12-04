@@ -1,7 +1,7 @@
-import { useAuth, useClerk, useUser } from "@clerk/expo";
 import * as SQLite from "expo-sqlite";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { createHovinClient, HovinApiError, isRetryableReceiptFailure, resolveOrigin, type PhoneHome } from "../api/hovin";
+import { createHovinClient, HovinApiError, isRetryableReceiptFailure, resolveOrigin, validateDevOrigin, type OriginConfigState, type PhoneHome } from "../api/hovin";
+import { useAppSession } from "./appSession";
 import { fieldStateAction } from "./accountField";
 import {
   clearAccountFieldState,
@@ -18,16 +18,27 @@ import type { PhonePhase } from "./phonePhase";
 const ACCOUNT_KEY = "signed-in-account";
 
 export function usePhone() {
-  const { isLoaded, isSignedIn, getToken } = useAuth();
-  const { user } = useUser();
-  const { signOut } = useClerk();
-  const origin = useMemo(() => resolveOrigin(), []);
+  const session = useAppSession();
+  const origin = useMemo<OriginConfigState>(() => {
+    if (session.mode === "dev") {
+      if (!session.apiOrigin) {
+        return {
+          ok: false,
+          code: "DEV_ORIGIN_REQUIRED",
+          message: "Open review sign-in and enter an API origin.",
+        };
+      }
+      return validateDevOrigin(session.apiOrigin, { allowPrivateHttp: true });
+    }
+    return resolveOrigin();
+  }, [session.mode, session.apiOrigin]);
+  const apiOrigin = origin.ok ? origin.origin : null;
   const [database, setDatabase] = useState<SQLite.SQLiteDatabase | null>(null);
   const [home, setHome] = useState<PhoneHome | null>(null);
   const [phase, setPhase] = useState<PhonePhase>("loading");
   const [refreshing, setRefreshing] = useState(false);
   const [queued, setQueued] = useState(0);
-  const accountId = user?.id ?? null;
+  const accountId = session.accountId;
 
   useEffect(() => {
     let cancelled = false;
@@ -59,14 +70,14 @@ export function usePhone() {
   }, [database, accountId]);
 
   const refresh = useCallback(async () => {
-    if (!isSignedIn) return;
-    if (!origin.ok) {
+    if (!session.isSignedIn) return;
+    if (!apiOrigin) {
       setPhase("config");
       return;
     }
     setRefreshing(true);
     try {
-      const api = createHovinClient(getToken);
+      const api = createHovinClient(session.getToken, apiOrigin);
       const next = await api.home();
       setHome(next);
       setPhase("ready");
@@ -98,17 +109,20 @@ export function usePhone() {
     } finally {
       setRefreshing(false);
     }
-  }, [database, getToken, isSignedIn, origin.ok]);
+  }, [database, session.getToken, session.isSignedIn, apiOrigin]);
 
   useEffect(() => {
-    if (isLoaded && isSignedIn && database) void refresh();
-  }, [database, isLoaded, isSignedIn, refresh]);
+    if (session.isLoaded && session.isSignedIn && database) void refresh();
+  }, [database, session.isLoaded, session.isSignedIn, refresh]);
 
-  const client = useCallback(() => createHovinClient(getToken), [getToken]);
+  const client = useCallback(
+    () => createHovinClient(session.getToken, apiOrigin ?? undefined),
+    [session.getToken, apiOrigin],
+  );
 
   return {
-    isLoaded,
-    isSignedIn,
+    isLoaded: session.isLoaded,
+    isSignedIn: session.isSignedIn,
     home,
     phase,
     refreshing,
@@ -118,7 +132,7 @@ export function usePhone() {
     database,
     accountId,
     client,
-    signOut,
+    signOut: session.signOut,
   };
 }
 

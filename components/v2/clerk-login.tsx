@@ -1,20 +1,24 @@
 'use client';
 
 import { SignIn, useAuth } from '@clerk/nextjs';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useLanguage } from '@/lib/i18n/language-context';
+import { clerkSignInPath } from '@/lib/auth/clerk-routing';
 
 export function ClerkLogin({ continueUrl }: { continueUrl: string }) {
   const { t } = useLanguage();
   const { isLoaded, isSignedIn } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
   useEffect(() => {
     if (isLoaded && isSignedIn) router.replace(continueUrl);
   }, [continueUrl, isLoaded, isSignedIn, router]);
-  if (!isLoaded || isSignedIn) return <div className="hv-clerk-loading" role="status"><span />{t('auth.openWorkspace')}</div>;
+  // Do not wait for useAuth() before mounting Clerk's own sign-in widget. The
+  // previous loading gate created a circular wait where the form never mounted.
+  if (isLoaded && isSignedIn) return <div className="hv-clerk-loading" role="status"><span />{t('auth.openWorkspace')}</div>;
   return <SignIn
-    path="/login"
+    path={clerkSignInPath(pathname)}
     routing="path"
     forceRedirectUrl={continueUrl}
     signUpUrl="/register"

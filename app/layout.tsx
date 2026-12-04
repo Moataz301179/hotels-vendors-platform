@@ -21,16 +21,16 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
     siteName: 'HOTELSVENDORS',
-    images: [{ url: '/hero-clean.jpeg', width: 1920, height: 1080, alt: 'Hotel suite representing the HOTELSVENDORS hospitality network' }],
+    images: [{ url: '/category-hotel-technology.jpg', width: 1920, height: 1080, alt: 'Connected hotel room representing the HOTELSVENDORS hospitality network' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'HOTELSVENDORS | Hospitality Procurement Network',
     description: 'Bring hotel demand together, source suppliers and review procurement opportunities.',
-    images: ['/hero-clean.jpeg'],
+    images: ['/category-hotel-technology.jpg'],
   },
 };
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
-  return <html lang="en" data-theme="light"><body><ClerkProvider dynamic localization={{signIn:{start:{title:"Sign in to HOTELSVENDORS",titleCombined:"Sign in to HOTELSVENDORS"}},signUp:{start:{title:"Join HOTELSVENDORS",titleCombined:"Join HOTELSVENDORS"}}}}><ThemeProvider><LanguageProvider>{children}</LanguageProvider></ThemeProvider></ClerkProvider></body></html>
+  return <html lang="en" suppressHydrationWarning><body><ClerkProvider dynamic localization={{signIn:{start:{title:"Sign in to HOTELSVENDORS",titleCombined:"Sign in to HOTELSVENDORS"}},signUp:{start:{title:"Join HOTELSVENDORS",titleCombined:"Join HOTELSVENDORS"}}}}><ThemeProvider><LanguageProvider>{children}</LanguageProvider></ThemeProvider></ClerkProvider></body></html>
 }

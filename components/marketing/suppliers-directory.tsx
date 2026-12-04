@@ -6,7 +6,6 @@ import {
   Building2,
   MapPin,
   Factory,
-  TrendingUp,
   Search,
   Filter,
   CheckCircle2,
@@ -20,11 +19,25 @@ interface Supplier {
   governorate: string;
   category: string;
   industrial_zone: string;
-  tax_id: string;
-  monthly_capacity_egp: number;
 }
 
-const SUPPLIERS: Supplier[] = (marketData as any).suppliers || [];
+type MarketSupplier = Supplier & {
+  tax_id?: string;
+  monthly_capacity_egp?: number;
+};
+
+// Only the public discovery fields are copied into this component. Tax IDs and
+// monthly capacity are private commercial identifiers and never reach the DOM.
+const SUPPLIERS: Supplier[] = (((marketData as { suppliers?: MarketSupplier[] }).suppliers) ?? []).map(
+  ({ id, name, city, governorate, category, industrial_zone }) => ({
+    id,
+    name,
+    city,
+    governorate,
+    category,
+    industrial_zone,
+  }),
+);
 
 const CATEGORY_LABELS: Record<string, string> = {
   chemicals: "Chemicals",
@@ -88,25 +101,20 @@ export function SuppliersDirectory() {
     return matchesSearch && matchesCategory;
   });
 
-  const totalCapacity = SUPPLIERS.reduce(
-    (sum, s) => sum + s.monthly_capacity_egp,
-    0
-  );
-
   return (
     <div className="max-w-7xl mx-auto px-6 py-10">
       {/* Header */}
       <div className="mb-10">
         <p className="text-[11px] font-semibold text-accent-base tracking-[0.18em] uppercase mb-3">
-          Verified Supplier Network
+          Public Supplier References
         </p>
         <h1 className="text-[28px] md:text-[32px] font-bold text-white tracking-[-0.02em]">
           Egyptian Industrial Suppliers
         </h1>
         <p className="mt-2 text-[14px] text-[var(--hv-text-secondary)] max-w-xl">
-          {SUPPLIERS.length}+ verified suppliers from industrial clusters across
-          Egypt. 6th of October, 10th of Ramadan, Damietta, Port Said, and
-          Alexandria.
+          Public reference entries from industrial clusters across Egypt.
+          {` 6th of October, 10th of Ramadan, Damietta, Port Said, and Alexandria.`}
+          {` Identity and commercial terms are confirmed only through the authorized sourcing workflow.`}
         </p>
       </div>
 
@@ -117,11 +125,6 @@ export function SuppliersDirectory() {
             label: "Suppliers",
             value: String(SUPPLIERS.length),
             icon: Building2,
-          },
-          {
-            label: "Monthly Capacity",
-            value: `EGP ${(totalCapacity / 1000000000).toFixed(1)}B`,
-            icon: TrendingUp,
           },
           {
             label: "Industrial Zones",
@@ -207,7 +210,7 @@ export function SuppliersDirectory() {
               </div>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-100 text-[9px] font-semibold text-emerald-600 uppercase tracking-wider">
                 <CheckCircle2 className="w-2.5 h-2.5" />
-                Verified
+                Reference
               </span>
             </div>
 
@@ -228,17 +231,6 @@ export function SuppliersDirectory() {
                 <Factory className="w-3 h-3 text-[var(--hv-text-secondary)]" />
                 {supplier.industrial_zone}
               </div>
-              <div className="flex items-center gap-1.5">
-                <TrendingUp className="w-3 h-3 text-[var(--hv-text-secondary)]" />
-                EGP {(supplier.monthly_capacity_egp / 1000000).toFixed(1)}M/mo
-                capacity
-              </div>
-            </div>
-
-            <div className="mt-3 pt-3 border-t border-white/[0.06]">
-              <span className="text-[10px] font-mono text-[var(--hv-text-secondary)]">
-                Tax ID: {supplier.tax_id}
-              </span>
             </div>
           </motion.div>
         ))}

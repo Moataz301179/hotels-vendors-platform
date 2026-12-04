@@ -15,9 +15,10 @@ export const metadata = publicPageMetadata(
 // Public listings must reflect verified live records at request time, not build-time database access.
 export const dynamic = 'force-dynamic';
 
-export default async function MarketplacePage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
+export default async function MarketplacePage({ searchParams }: { searchParams: Promise<{ category?: string | string[]; productId?: string | string[] }> }) {
   const query = await searchParams;
   const selectedCategory = typeof query.category === 'string' ? query.category : undefined;
+  const selectedProductId = typeof query.productId === 'string' ? query.productId : undefined;
   const directoryProfiles = await prisma.directoryProfile.findMany({
     where: publicMarketplaceDirectoryProfileWhere,
     select: { id: true, itemType: true, name: true, nameAr: true, category: true, subcategory: true, unitOfMeasure: true, purchaseUnit: true, images: true, description: true, attributes: true },
@@ -30,12 +31,15 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
     return fields ? [{ id: profile.id, itemType: profile.itemType, ...fields, category, image, description: publicDirectoryText(profile.description) }] : [];
   }) ?? [];
   const unavailable = directoryProfiles === null;
-  const refreshedProducts = getRealSupplierProductsByIds([
-    '9b062488ecac2fa415fd8aab222250ee', '34167b5886de2bd5fd18f78218cf56b1',
-    'b894957acf012a5d45bbbfc33c966c96', '04014845e926d7a3e499cba3ebaaca41',
-    '6228b9ff227126d918e3948daad04420', 'c7236d7d95534097e17489fecae45adb',
-    '9048caddf1ee323343ad6573680016e3',
-  ]);
+  const selectedProduct = selectedProductId ? getRealSupplierProductsByIds([selectedProductId]) : [];
+  const refreshedProducts = selectedProduct.length
+    ? selectedProduct
+    : getRealSupplierProductsByIds([
+        '9b062488ecac2fa415fd8aab222250ee', '34167b5886de2bd5fd18f78218cf56b1',
+        'b894957acf012a5d45bbbfc33c966c96', '04014845e926d7a3e499cba3ebaaca41',
+        '6228b9ff227126d918e3948daad04420', 'c7236d7d95534097e17489fecae45adb',
+        '9048caddf1ee323343ad6573680016e3',
+      ]);
   const featuredIds = new Set(refreshedProducts.map(product => product.id));
   const realSupplierProducts = [...refreshedProducts, ...getRealSupplierProducts(36, 3).filter(product => !featuredIds.has(product.id))];
   return <main className="hv-public-page hv-marketplace">

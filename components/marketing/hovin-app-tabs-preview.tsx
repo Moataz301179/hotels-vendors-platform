@@ -25,36 +25,36 @@ const screens = [
   {
     code: "01",
     tab: "Hotel",
-    eyebrow: "Receiving workspace",
-    title: "The hotel team sees the work that is ready.",
+    eyebrow: "Illustrative receiving workspace",
+    title: "The intended hotel view shows work that is ready.",
     nav: ["Inbound", "Scan", "Exceptions", "Handoff"],
   },
   {
     code: "02",
     tab: "Products",
-    eyebrow: "Hospitality catalogue",
-    title: "Browse verified product references.",
+    eyebrow: "Illustrative hospitality catalogue",
+    title: "Review product-reference examples.",
     nav: ["Catalogue", "Search", "Requests", "Account"],
   },
   {
     code: "03",
     tab: "Features",
-    eyebrow: "Hotel controls",
-    title: "Every receiving control stays visible.",
+    eyebrow: "Illustrative hotel controls",
+    title: "Intended receiving controls stay visible.",
     nav: ["Overview", "Benefits", "Controls", "Support"],
   },
   {
     code: "04",
     tab: "Supplier",
-    eyebrow: "Supplier workspace",
-    title: "Respond, prepare and hand off delivery.",
+    eyebrow: "Illustrative supplier workspace",
+    title: "Intended response, preparation and handoff views.",
     nav: ["Today", "Requests", "Track", "Updates"],
   },
   {
     code: "05",
     tab: "Integration",
-    eyebrow: "Web + mobile",
-    title: "The same record moves between desk and dock.",
+    eyebrow: "Illustrative web + mobile",
+    title: "The intended record moves between desk and dock.",
     nav: ["Web desk", "HOVIN", "Shared", "Audit"],
   },
 ] as const;
@@ -87,11 +87,12 @@ export function HovinAppTabsPreview() {
       <div className={styles.shell}>
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>Inside the HOVIN app</p>
-            <h2 id={`${id}-title`}>Four mobile screens. One hospitality network.</h2>
+            <p className={styles.eyebrow}>Inside the intended HOVIN app</p>
+            <h2 id={`${id}-title`}>Five illustrative product views. One intended network.</h2>
           </div>
           <p>
-            A product preview of the HOVIN app for hotel receiving teams, catalogue discovery, hotel controls and supplier fulfilment.
+            Illustrative product preview of the intended scope: order placement, authorized sign-off, receiving,
+            catalogue review and supplier fulfilment. No live order or supplier data.
           </p>
         </header>
 
@@ -155,8 +156,8 @@ export function HovinAppTabsPreview() {
                   </div>
                 </div>
 
-                <div className={styles.syncBridge} aria-label="Synchronized shared record">
-                  <span>LIVE HANDOFF</span>
+                <div className={styles.syncBridge} aria-label="Illustrative shared record">
+                  <span>ILLUSTRATIVE HANDOFF</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </div>
 
@@ -167,22 +168,22 @@ export function HovinAppTabsPreview() {
                     <span className={styles.integratedWordmark}>
                       <Image src="/brand/hovin/wordmark.jpg" alt="HOVIN" width={100} height={35} />
                     </span>
-                    <span>CONNECTED</span>
+                    <span>PREVIEW</span>
                   </div>
                   <div className={styles.integratedBody}>
                     <p>WEB + MOBILE</p>
-                    <h3>Same purchase record.</h3>
-                    <div className={styles.integratedFact}><span>PO-EG-0421</span><strong>Synced</strong></div>
-                    <div className={styles.integratedFact}><span>Receiving</span><strong>In progress</strong></div>
-                    <div className={styles.integratedFact}><span>Evidence</span><strong>Attached</strong></div>
-                    <button type="button">Complete handoff <ArrowRight size={13} /></button>
+                    <h3>Intended shared record.</h3>
+                    <div className={styles.integratedFact}><span>PO-EG-0421</span><strong>Illustrative</strong></div>
+                    <div className={styles.integratedFact}><span>Receiving</span><strong>Example</strong></div>
+                    <div className={styles.integratedFact}><span>Evidence</span><strong>Example</strong></div>
+                    <button type="button">Preview only <ArrowRight size={13} /></button>
                   </div>
                 </div>
 
                 <div className={styles.integrationNotes}>
-                  <span><CheckMark /> Web approves the purchase</span>
-                  <span><CheckMark /> HOVIN records the delivery</span>
-                  <span><CheckMark /> Both update one auditable record</span>
+                  <span><CheckMark /> Web view shows intended approval</span>
+                  <span><CheckMark /> HOVIN view shows intended receiving</span>
+                  <span><CheckMark /> One intended shared record</span>
                 </div>
               </div>
             ) : (
@@ -211,18 +212,18 @@ export function HovinAppTabsPreview() {
                   {active === 0 ? (
                     <div className={styles.hotelScreen}>
                       <p className={styles.stage}>GOOD MORNING · CAIRO</p>
-                      <h3>Receiving is ready.</h3>
-                      <p className={styles.bodyCopy}>Open assigned handoffs, count what arrived and attach evidence to the same record.</p>
+                      <h3>Receiving view · illustrative.</h3>
+                      <p className={styles.bodyCopy}>The intended view shows assigned handoffs, counted quantities and evidence against the same record.</p>
                       <div className={styles.metricRow}>
                         <div><strong>03</strong><span>Ready</span></div>
                         <div><strong>01</strong><span>Exception</span></div>
-                        <div><strong>48h</strong><span>Settlement</span></div>
+                        <div><strong>02</strong><span>Evidence</span></div>
                       </div>
                       <div className={styles.receiptCard}>
                         <span>NEXT HANDOFF</span>
                         <strong>Food & beverage delivery</strong>
-                        <small>Assigned to your property · Payment guaranteed</small>
-                        <button type="button">Open receipt <ArrowRight size={15} /></button>
+                        <small>Illustrative · same record</small>
+                        <button type="button">Preview receipt <ArrowRight size={15} /></button>
                       </div>
                       <div className={styles.activityRow}><span>Dock receiving</span><strong>09:30</strong></div>
                       <div className={styles.activityRow}><span>Temperature check</span><strong>Required</strong></div>
@@ -245,33 +246,33 @@ export function HovinAppTabsPreview() {
                           </article>
                         ))}
                       </div>
-                      <button type="button" className={styles.primaryAction}>Browse catalogue <ArrowRight size={15} /></button>
+                      <button type="button" className={styles.primaryAction}>Preview catalogue <ArrowRight size={15} /></button>
                     </div>
                   ) : null}
 
                   {active === 2 ? (
                     <div className={styles.featuresScreen}>
-                      <p className={styles.stage}>HOTEL RECEIVING CONTROLS</p>
-                      <h3>Everything the hotel needs.</h3>
-                      <p className={styles.bodyCopy}>Purpose-built controls for the receiving team, with purchasing and private terms kept in the authorized workspace.</p>
+                      <p className={styles.stage}>INTENDED MOBILE ORDER + RECEIVING CONTROLS</p>
+                      <h3>Intended controls for the hotel.</h3>
+                      <p className={styles.bodyCopy}>Illustrative scope for order placement, authorized sign-off and receiving, with private commercial terms kept in the protected workspace.</p>
                       <div className={styles.featureList}>
                         {features.map((feature) => (
                           <div key={feature}><span className={styles.check}><CheckMark /></span><strong>{feature}</strong></div>
                         ))}
                       </div>
-                      <div className={styles.securedNote}><CheckMark /><span>Role-protected · evidence-backed · organization-scoped</span></div>
+                      <div className={styles.securedNote}><CheckMark /><span>Intended scope · illustrative preview · organization-scoped</span></div>
                     </div>
                   ) : null}
 
                   {active === 3 ? (
                     <div className={styles.supplierScreen}>
-                      <p className={styles.stage}>SUPPLIER FULFILMENT</p>
-                      <h3>Supplier work, in one handoff.</h3>
+                      <p className={styles.stage}>ILLUSTRATIVE SUPPLIER FULFILMENT</p>
+                      <h3>Intended supplier work, in one handoff.</h3>
                       <div className={styles.supplierHero}>
                         <span>OPEN REQUEST</span>
                         <strong>Linen & guest amenities</strong>
-                        <small>Hotel identity and accepted terms are available for your authorized business.</small>
-                        <button type="button">Review request <ArrowRight size={15} /></button>
+                        <small>Values shown are illustrative; no private hotel identity is displayed.</small>
+                        <button type="button">Preview request <ArrowRight size={15} /></button>
                       </div>
                       <div className={styles.supplierStats}>
                         <div><strong>02</strong><span>Requests</span></div>

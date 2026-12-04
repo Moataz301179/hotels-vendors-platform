@@ -3,6 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useEffect, type ComponentProps } from "react";
 import { Pressable, type ColorValue } from "react-native";
 import { useLocale } from "../../src/i18n";
+import { useAppSession } from "../../src/session/appSession";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { phoneBlockingSurface } from "../../src/session/phonePhase";
 import { ConfigSurface } from "../../src/screens/surfaces";
@@ -26,6 +27,7 @@ import { receivingTabs } from "../../src/navigation/receiving-tabs";
  */
 export default function PhoneLayout() {
   const phone = usePhoneContext();
+  const session = useAppSession();
   const { t } = useLocale();
   const router = useRouter();
 
@@ -34,7 +36,7 @@ export default function PhoneLayout() {
   }, [phone.home, router]);
 
   if (!phone.isLoaded) return <BootSplash />;
-  if (!phone.isSignedIn) return <Redirect href="/sign-in" />;
+  if (!phone.isSignedIn) return <Redirect href={session.mode === "dev" ? "/dev-sign-in" : "/sign-in"} />;
   const blocking = phoneBlockingSurface(phone.phase);
   // An API-origin failure is a build/configuration defect. Show it plainly;
   // never hold the receiver on the boot splash waiting for a fix that cannot

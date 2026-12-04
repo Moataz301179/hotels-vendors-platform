@@ -68,7 +68,7 @@ const REGISTRY_GROUP: Record<RegistryCategory, string> = {
   FFE_FURNITURE: 'Furniture, fixtures & outdoor',
   STAFF_UNIFORMS: 'Uniforms & workwear',
   OUTDOOR_POOL: 'Furniture, fixtures & outdoor',
-  IN_ROOM_EQUIPMENT: 'Hotel technology',
+  IN_ROOM_EQUIPMENT: 'Guest rooms & amenities',
 };
 
 export function supplierVisualOperatingGroup(supplier: SupplierVisual) {

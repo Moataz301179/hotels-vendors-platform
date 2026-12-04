@@ -81,8 +81,9 @@ export function InvoicesClient() {
     <header className={styles.hero}>
       <div>
         <span className="eyebrow">Invoices · ETA compliance</span>
+        <h1 className="sr-only">Invoices</h1>
         <h2>Every invoice, its ETA identity, its factoring status.</h2>
-        <p>1 ETA UUID = 1 factoring. No double-financing. Hotel pays 100 in 90 @ 0% / 180 = 107.5. Supplier gets 88 in 48h via licensed funder.</p>
+        <p>One ETA UUID = one factoring request. No double-financing. Payment and funding terms are recorded on the transaction, not assumed here.</p>
       </div>
       <div className={styles.metrics} aria-label="Invoices summary">
         <div className={styles.metric}><span>Total invoices</span><strong>{invoices.length}</strong></div>
@@ -98,7 +99,7 @@ export function InvoicesClient() {
         <div>
           <span className="eyebrow">Invoice records</span>
           <h2 id="invoices-table-title">ETA UUID and factoring status</h2>
-          <p>Invoice 100 in 90 @ 0% · Extend 180 = 107.5 · Supplier 88 in 48h via funder.</p>
+          <p>ETA identity and factoring state are shown as recorded. Commercial terms are withheld from buyer-facing views.</p>
         </div>
         <FileText size={24} aria-hidden="true" />
       </div>
@@ -125,7 +126,7 @@ export function InvoicesClient() {
                   <td><span className={`chip ${etaTone(invoice.etaStatus)}`}>{invoice.etaStatus}</span></td>
                   <td><span className={`chip ${factoringTone(invoice.factoringStatus)}`}>{invoice.factoringStatus}</span></td>
                   <td className={styles.numeric}>{fmt(invoice.total).toLocaleString('en-EG')} EGP</td>
-                  <td>{invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString('en-EG') : '90 days'}</td>
+                  <td>{invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString('en-EG') : 'Not recorded'}</td>
                 </tr>
               ))}
             </tbody>
@@ -141,7 +142,7 @@ export function InvoicesClient() {
         <div>
           <span className="eyebrow">Factoring status</span>
           <h2 id="invoices-factoring-title">Factoring requests</h2>
-          <p>One ETA UUID = one factoring. Cash 88 in 48h via licensed funder.</p>
+          <p>One ETA UUID = one factoring request. Partner identity and terms are released only at the authorized stage.</p>
         </div>
         <Landmark size={24} aria-hidden="true" />
       </div>
@@ -152,7 +153,7 @@ export function InvoicesClient() {
               <tr>
                 <th>Status</th>
                 <th>Requested</th>
-                <th>Company</th>
+                <th>Partner</th>
                 <th>Disbursed</th>
                 <th>Settled</th>
               </tr>
@@ -162,7 +163,7 @@ export function InvoicesClient() {
                 <tr key={r.id}>
                   <td><span className={`chip ${factoringTone(r.status)}`}>{r.status}</span></td>
                   <td className={styles.numeric}>{fmt(r.requestedAmount).toLocaleString('en-EG')} EGP</td>
-                  <td>{r.factoringCompanyId ?? '—'}</td>
+                  <td>Partner reference withheld</td>
                   <td>{r.disbursedAt ? new Date(r.disbursedAt).toLocaleDateString('en-EG') : '—'}</td>
                   <td>{r.settledAt ? new Date(r.settledAt).toLocaleDateString('en-EG') : '—'}</td>
                 </tr>
@@ -176,7 +177,7 @@ export function InvoicesClient() {
     </section>
 
     <p className={styles.disclaimer}>
-      Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
+      HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.
     </p>
   </div>;
 }

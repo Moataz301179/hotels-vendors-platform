@@ -31,7 +31,7 @@ import {
 } from "@/lib/fintech/dual-price-engine";
 
 export const LIABILITY_DISCLAIMER =
-  "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
+  "HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.";
 
 export interface FactoringGateResult {
   decision: AutomationDecision;

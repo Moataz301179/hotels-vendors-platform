@@ -14,6 +14,7 @@ import { addCatalogReferenceToBasket, persistCatalogReferenceBasket, readCatalog
 import { BuyingPath } from '@/components/procurement/buying-path';
 import { useLanguage } from '@/lib/i18n/language-context';
 import type { TranslationKey } from '@/lib/i18n/translations';
+import { authContinuePath } from '@/lib/auth/clerk-routing';
 
 export type MarketplaceDirectoryEntry = {
   id: string;
@@ -32,9 +33,10 @@ function HotelListLink({ count }: { count: number }) {
   const { t } = useLanguage();
   const { isLoaded, isSignedIn } = useAuth();
   const href = '/workspace/marketplace/basket';
+  const continueUrl = authContinuePath(href);
   const label = count ? `${t("market.hotelListCount")} (${count})` : t("market.hotelList");
   if (isLoaded && isSignedIn) return <Link className={styles.listContinue} href={href}>{label}</Link>;
-  return <SignInButton mode="modal" forceRedirectUrl={href} signUpForceRedirectUrl={href}><button type="button" className={styles.listContinue}>{label}</button></SignInButton>;
+  return <SignInButton mode="modal" forceRedirectUrl={continueUrl} signUpForceRedirectUrl={continueUrl}><button type="button" className={styles.listContinue}>{label}</button></SignInButton>;
 }
 
 type Taxonomy = { group: string; subcategory: string };

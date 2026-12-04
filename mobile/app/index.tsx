@@ -1,8 +1,8 @@
-import { useAuth, useClerk } from "@clerk/expo";
 import { Redirect, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ScreenState } from "../src/components/ui";
 import { useLocale } from "../src/i18n";
+import { useAppSession } from "../src/session/appSession";
 import { visualReviewEnabled } from "../src/release/visualReview";
 
 const visualReview = visualReviewEnabled({
@@ -13,42 +13,40 @@ const AUTH_STARTUP_TIMEOUT_MS = 8_000;
 
 export default function Index() {
   if (visualReview) return <Redirect href="/review" />;
-  return <SignedGate />;
+  return <SessionGate />;
 }
 
-function SignedGate() {
-  const { isLoaded, isSignedIn } = useAuth();
+function SessionGate() {
+  const session = useAppSession();
+  const isDev = session.mode === "dev";
+  const signInPath = isDev ? "/dev-sign-in" : "/sign-in";
   const { t } = useLocale();
   const router = useRouter();
-  const clerk = useClerk();
   const [authStalled, setAuthStalled] = useState(false);
 
   useEffect(() => {
-    if (isLoaded) {
+    if (session.isLoaded) {
       setAuthStalled(false);
       return;
     }
-    // Clerk can stall on Expo Go or a weak connection. Never leave the
-    // receiver on an indefinite spinner.
+    // A hosted session can stall on Expo Go or a weak connection; the preview
+    // dev session loads locally. Never leave the receiver on a spinner.
     const timer = setTimeout(() => setAuthStalled(true), AUTH_STARTUP_TIMEOUT_MS);
     return () => clearTimeout(timer);
-  }, [isLoaded]);
+  }, [session.isLoaded]);
 
   async function recoverSession() {
-    const reload = (
-      clerk as unknown as { __internal_reloadInitialResources?: () => Promise<void> }
-    ).__internal_reloadInitialResources;
-    if (typeof reload === "function") {
+    if (session.recoverSession) {
       try {
-        await reload();
+        await session.recoverSession();
       } catch {
-        // Fall through to the hosted sign-in surface.
+        // Fall through to the matching sign-in surface.
       }
     }
-    router.replace("/sign-in");
+    router.replace(signInPath);
   }
 
-  if (!isLoaded) {
+  if (!session.isLoaded) {
     return authStalled ? (
       <ScreenState
         title={t("state.loading")}
@@ -59,6 +57,6 @@ function SignedGate() {
       <ScreenState title={t("state.loading")} />
     );
   }
-  if (!isSignedIn) return <Redirect href="/sign-in" />;
+  if (!session.isSignedIn) return <Redirect href={signInPath} />;
   return <Redirect href="/(phone)" />;
 }

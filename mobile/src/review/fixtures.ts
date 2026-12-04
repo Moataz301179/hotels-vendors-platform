@@ -27,6 +27,7 @@ export const hotelHome: PhoneHome = {
     { id: "quotes-open", module: "quotes", title: "Recorded responses", detail: "2 requests", status: "QUOTED", targetId: "quotes", amount: 2 },
   ],
   unread: 1,
+  credit: { limit: 250000, used: 86500, available: 163500, facilityId: "review-facility" },
 };
 
 export const supplierHome: PhoneHome = {
@@ -99,8 +100,9 @@ export const emptyHome: PhoneHome = {
 };
 
 export const reviewOrders: PhoneOrder[] = [
-  { id: "order-14", orderNumber: "PO-1042", status: "IN_TRANSIT", invoiceIssued: false, supplierName: null, items: [] },
-  { id: "order-3", orderNumber: "PO-1008", status: "DELIVERED", invoiceIssued: true, supplierName: "Nile Linens", items: [] },
+  { id: "order-14", orderNumber: "PO-1042", status: "IN_TRANSIT", estimatedDelivery: "2026-11-22T14:00:00.000Z", paymentGuaranteed: true, invoiceIssued: false, supplierName: null, items: [] },
+  { id: "order-3", orderNumber: "PO-1008", status: "DELIVERED", estimatedDelivery: "2026-11-20T10:00:00.000Z", paymentGuaranteed: true, invoiceIssued: true, supplierName: "Nile Linens", items: [] },
+  { id: "order-9", orderNumber: "PO-1019", status: "PENDING_APPROVAL", paymentGuaranteed: false, invoiceIssued: false, supplierName: null, items: [] },
 ];
 
 export const reviewTracking: PhoneOrderDetail = {
@@ -112,6 +114,12 @@ export const reviewTracking: PhoneOrderDetail = {
   assignmentStatus: "ACCEPTED",
   originHub: "Cairo",
   destinationHub: "Hurghada",
+  paymentGuaranteed: true,
+  invoiceIssued: true,
+  items: [
+    { id: "li-1", quantity: 20, receivedQuantity: 12, product: { id: "p1", name: "Jasmine rice 5kg", sku: "RICE-5", unitOfMeasure: "bag" } },
+    { id: "li-2", quantity: 10, receivedQuantity: 10, product: { id: "p2", name: "Sunflower oil 5L", sku: "OIL-5", unitOfMeasure: "bottle" } },
+  ],
   checkpoints: [
     { key: "assigned", at: "2026-11-12T08:00:00.000Z", state: "done" },
     { key: "accepted", at: "2026-11-12T09:00:00.000Z", state: "done" },

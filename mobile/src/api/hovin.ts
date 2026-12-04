@@ -103,6 +103,13 @@ export type ReorderSuggestion = {
   basis: string;
 };
 
+export type PhoneCredit = {
+  limit: number;
+  used: number;
+  available: number;
+  facilityId: string | null;
+};
+
 export type PhoneHome = {
   plan: PhonePlan;
   account: PhoneAccount;
@@ -110,6 +117,7 @@ export type PhoneHome = {
   proposal: PhoneProposal;
   tasks: PhoneTask[];
   unread: number;
+  credit?: PhoneCredit | null;
 };
 
 export type PhoneOrderItem = {
@@ -147,6 +155,9 @@ export type PhoneOrderDetail = {
   originHub: string | null;
   destinationHub: string | null;
   checkpoints: PhoneCheckpoint[];
+  paymentGuaranteed?: boolean;
+  invoiceIssued?: boolean;
+  items?: PhoneOrderItem[];
   deliveryCode: { available: false; reason: string } | { available: true; code: string; confirmedAt: string | null; orderNumber: string };
 };
 
@@ -218,10 +229,77 @@ export class HovinApiError extends Error {
 
 export type OriginConfigState =
   | { ok: true; origin: string }
-  | { ok: false; code: 'HOVIN_API_ORIGIN_NOT_CONFIGURED' | 'HOVIN_API_ORIGIN_INVALID' | 'HOVIN_API_ORIGIN_INSECURE'; message: string };
+  | {
+      ok: false;
+      code:
+        | 'HOVIN_API_ORIGIN_NOT_CONFIGURED'
+        | 'HOVIN_API_ORIGIN_INVALID'
+        | 'HOVIN_API_ORIGIN_INSECURE'
+        | 'DEV_ORIGIN_REQUIRED'
+        | 'DEV_ORIGIN_INVALID'
+        | 'DEV_ORIGIN_INSECURE';
+      message: string;
+    };
+
+export type DevOriginState =
+  | { ok: true; origin: string }
+  | { ok: false; code: 'DEV_ORIGIN_REQUIRED' | 'DEV_ORIGIN_INVALID' | 'DEV_ORIGIN_INSECURE'; message: string };
 
 function isPrivateHost(hostname: string) {
   return /^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(hostname);
+}
+
+/** RFC1918 plus loopback, with IPv6 loopback normalised by URL.hostname. */
+export function isPrivateLanHost(hostname: string): boolean {
+  const host = hostname.replace(/^\[|\]$/g, '').toLowerCase();
+  if (host === 'localhost' || host === '127.0.0.1' || host === '::1') return true;
+  if (host.endsWith('.localhost') || host.endsWith('.local')) return true;
+  if (/^10\./.test(host) || /^192\.168\./.test(host)) return true;
+  const secondOctet = /^172\.(\d{1,3})\./.exec(host);
+  if (secondOctet) {
+    const value = Number(secondOctet[1]);
+    return value >= 16 && value <= 31;
+  }
+  return false;
+}
+
+/**
+ * Operator-entered origin for the preview-only dev sign-in. Fail closed: no
+ * default host, HTTPS required, and plain HTTP only for an explicit private
+ * LAN/loopback address while this preview flag is enabled. Public HTTP and
+ * malformed URLs never produce a usable origin.
+ */
+export function validateDevOrigin(
+  raw: string | null | undefined,
+  options: { allowPrivateHttp: boolean },
+): DevOriginState {
+  const candidate = raw?.trim();
+  if (!candidate) {
+    return {
+      ok: false,
+      code: 'DEV_ORIGIN_REQUIRED',
+      message: 'Enter the API origin for this review session.',
+    };
+  }
+  let url: URL;
+  try {
+    url = new URL(candidate);
+  } catch {
+    return {
+      ok: false,
+      code: 'DEV_ORIGIN_INVALID',
+      message: 'That API origin is not a valid URL. Nothing was sent.',
+    };
+  }
+  if (url.protocol === 'https:') return { ok: true, origin: url.origin };
+  if (url.protocol === 'http:' && options.allowPrivateHttp && isPrivateLanHost(url.hostname)) {
+    return { ok: true, origin: url.origin };
+  }
+  return {
+    ok: false,
+    code: 'DEV_ORIGIN_INSECURE',
+    message: 'Use an HTTPS origin, or an explicit private-network address on this device.',
+  };
 }
 
 /**
@@ -270,9 +348,19 @@ async function parseResponse<T>(response: Response): Promise<T> {
   return body as T;
 }
 
-export function createHovinClient(getToken: () => Promise<string | null>) {
-  // Resolve once so a misconfigured build fails before any request is sent.
-  const origin = resolveOrigin();
+/**
+ * `originOverride` is only for the already-validated preview dev-session
+ * origin. Clerk mode passes nothing and keeps the strict `resolveOrigin()`
+ * gate. The override is re-validated here so a tampered stored origin cannot
+ * silently redirect requests to a public HTTP host.
+ */
+export function createHovinClient(
+  getToken: () => Promise<string | null>,
+  originOverride?: string,
+) {
+  const origin = originOverride
+    ? validateDevOrigin(originOverride, { allowPrivateHttp: true })
+    : resolveOrigin();
   if (!origin.ok) throw new HovinApiError(0, origin.code);
   const apiOrigin = origin.origin;
 

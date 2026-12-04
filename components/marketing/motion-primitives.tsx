@@ -1,46 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type HTMLMotionProps,
-  type Variants,
-} from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
 const editorialEase = [0.16, 1, 0.3, 1] as const;
 
-type EditorialRevealProps = Omit<
-  HTMLMotionProps<"div">,
-  "initial" | "transition" | "whileInView"
-> & {
+type EditorialRevealProps = {
   children: ReactNode;
   delay?: number;
+  className?: string;
 };
 
 export function EditorialReveal({
   children,
-  delay = 0,
   className,
-  ...rest
 }: EditorialRevealProps) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      {...rest}
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: reduceMotion ? 0 : 0.75, delay, ease: editorialEase }}
-    >
-      {children}
-    </motion.div>
-  );
+  // Content must never depend on the animation runtime to become visible.
+  return <div className={className}>{children}</div>;
 }
 
 type ParallaxMediaFrameProps = {
@@ -94,50 +71,18 @@ export function ParallaxMediaFrame({
   );
 }
 
-type HairlineExpandProps = HTMLMotionProps<"div"> & {
+type HairlineExpandProps = {
+  children?: ReactNode;
+  className?: string;
   delay?: number;
 };
 
 export function HairlineExpand({
   children,
   className,
-  delay = 0,
-  ...rest
 }: HairlineExpandProps) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      {...rest}
-      className={className}
-      initial={reduceMotion ? false : { scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: reduceMotion ? 0 : 1.05, delay, ease: editorialEase }}
-      style={{ transformOrigin: "left" }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
-
-const staggerContainer: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.06,
-    },
-  },
-};
-
-const staggerItem: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: editorialEase },
-  },
-};
 
 type StaggerIndexProps = {
   children: ReactNode;
@@ -145,25 +90,9 @@ type StaggerIndexProps = {
 };
 
 export function StaggerIndex({ children, className }: StaggerIndexProps) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : "hidden"}
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
-      variants={staggerContainer}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function StaggerIndexItem({ children, className }: StaggerIndexProps) {
-  return (
-    <motion.div className={className} variants={staggerItem}>
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }

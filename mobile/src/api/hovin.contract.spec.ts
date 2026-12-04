@@ -44,6 +44,17 @@ function expectNoForbiddenBodyFields(calls: FetchCall[]) {
   }
 }
 
+/** Origin failures are thrown during client construction, before `home()`. */
+async function homeError(override?: string) {
+  try {
+    const client = createHovinClient(async () => 'dev-token', override);
+    await client.home();
+    return null;
+  } catch (caught: unknown) {
+    return caught;
+  }
+}
+
 describe('HOVIN mobile client contract', () => {
   it('uses the exact v2 GET paths for mobile reads', async () => {
     const fetchReply = stubFetch({ ok: true });
@@ -120,5 +131,53 @@ describe('HOVIN mobile client contract', () => {
 
     expect(error).toBeInstanceOf(HovinApiError);
     expect(error).toMatchObject({ status: 401, code: 'ASSISTANT_ACCOUNT_NOT_RESOLVED' });
+  });
+
+  it('uses an explicit origin override instead of the env origin for dev sessions', async () => {
+    const fetchReply = stubFetch({ ok: true });
+    const client = createHovinClient(async () => 'dev-token', 'https://review.example.com');
+
+    await client.home();
+
+    const calls = fetchReply.mock.calls as FetchCall[];
+    expect(calls[0][0]).toBe('https://review.example.com/api/v2/mobile/home');
+    expect(new Headers(calls[0][1]?.headers).get('Authorization')).toBe('Bearer dev-token');
+    expectNoForbiddenBodyFields(calls);
+  });
+
+  it('allows a private LAN override and uses it for uploads as well', async () => {
+    const fetchReply = stubFetch({ id: 'file-1' });
+    const client = createHovinClient(async () => 'dev-token', 'http://192.168.1.20:3000');
+
+    await client.session();
+    await client.uploadReceiptPhoto({ uri: 'file://receipt.jpg', name: 'receipt.jpg', type: 'image/jpeg' });
+
+    const calls = fetchReply.mock.calls as FetchCall[];
+    expect(calls[0][0]).toBe('http://192.168.1.20:3000/api/v2/mobile/session');
+    expect(String(calls[1][0])).toBe('http://192.168.1.20:3000/api/v2/evidence/files');
+  });
+
+  it('rejects unsafe overrides before any request is sent', async () => {
+    const fetchReply = stubFetch();
+
+    for (const [override, code] of [
+      ['http://hotelsvendors.com', 'DEV_ORIGIN_INSECURE'],
+      ['not-a-url', 'DEV_ORIGIN_INVALID'],
+    ] as const) {
+      const error = await homeError(override);
+      expect(error).toMatchObject({ status: 0, code });
+    }
+    expect(fetchReply).not.toHaveBeenCalled();
+  });
+
+  it('keeps the strict env-only origin gate when no override is supplied', async () => {
+    process.env.EXPO_PUBLIC_HOVIN_API_ORIGIN = 'http://hotelsvendors.com';
+    const fetchReply = stubFetch();
+
+    const error = await homeError();
+
+    expect(error).toMatchObject({ status: 0, code: 'HOVIN_API_ORIGIN_INSECURE' });
+    expect(fetchReply).not.toHaveBeenCalled();
+    process.env.EXPO_PUBLIC_HOVIN_API_ORIGIN = ORIGIN;
   });
 });

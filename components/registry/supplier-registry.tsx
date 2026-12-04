@@ -44,6 +44,7 @@ function searchableText(entry: RegistryEntry): string {
 type Props = {
   entries: RegistryEntry[];
   initialCategory?: RegistryCategory | null;
+  initialQuery?: string;
 };
 
 /**
@@ -55,18 +56,22 @@ type Props = {
  * Verification is a legitimacy badge only (real business, not spam). It is not
  * a funding approval, a price check or an HV endorsement.
  */
-export function SupplierRegistry({ entries, initialCategory }: Props) {
+export function SupplierRegistry({ entries, initialCategory, initialQuery }: Props) {
   const { t, tx } = useLanguage();
   const categories = registryCategoriesSorted();
   const [activeCategory, setActiveCategory] = useState<RegistryCategory | null>(
     initialCategory ?? null,
   );
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery ?? '');
   const [openId, setOpenId] = useState<string | null>(null);
   // Render in pages so the grid stays fast at registry scale (680+ entries).
   const [page, setPage] = useState(1);
   const [galleryRotation, setGalleryRotation] = useState(0);
   const PAGE_SIZE = 24;
+
+  useEffect(() => {
+    setQuery(initialQuery ?? '');
+  }, [initialQuery]);
 
   useEffect(() => {
     if (!entries.length) return;

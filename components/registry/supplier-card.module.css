@@ -1,6 +1,6 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
   padding: 0;
@@ -13,11 +13,10 @@
 }
 
 .card {
-  max-height: 400px;
-  overflow-y: auto;
   display: flex;
   width: 100%;
   min-width: 0;
+  height: auto;
   flex-direction: column;
   border: 1px solid var(--hv-border);
   border-radius:0px;
@@ -69,7 +68,7 @@
 }
 
 .stripSingle .stripCell {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
 }
 
 .stripCell {
@@ -99,7 +98,7 @@
 .specification {
   display: flex;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2 / 1;
   flex-direction: column;
   justify-content: flex-end;
   gap: 8px;
@@ -160,7 +159,7 @@
 }
 
 .mark.has-logo {
-  padding: 6px;
+  padding: 12px;
   background: var(--hv-surface);
 }
 

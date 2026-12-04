@@ -122,7 +122,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-6 right-6 z-50 group"
+          className="hv-public-chat fixed bottom-6 right-6 z-50 group"
           title={config.tooltip}
           aria-label="Open HOTELSVENDORS AI Assistant"
         >
@@ -138,7 +138,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
               <Icon size={24} color="var(--hv-text-primary)" strokeWidth={2} />
             </div>
             <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--hv-button-bg)] border-2 border-[var(--hv-text-secondary)] animate-pulse" />
-            <div className="absolute -top-12 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg border text-[11px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" style={{ background: "var(--hv-surface)", borderColor: "var(--hv-border)", color: "var(--hv-text-primary)" }}>
+            <div className="absolute -top-12 right-0 max-w-[calc(100vw-3rem)] px-3 py-1.5 rounded-lg border text-[11px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" style={{ background: "var(--hv-surface)", borderColor: "var(--hv-border)", color: "var(--hv-text-primary)" }}>
               {config.tooltip}
             </div>
           </div>
@@ -147,7 +147,7 @@ export function BaseOnboardingBot({ config }: { config: BotConfig }) {
 
       {open && (
         <div
-          className="fixed bottom-6 right-6 z-50 w-[400px] max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-4rem)] rounded-2xl flex flex-col overflow-hidden transition-all duration-300"
+          className="hv-public-chat fixed bottom-6 right-6 z-50 w-[400px] max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-4rem)] rounded-2xl flex flex-col overflow-hidden transition-all duration-300"
           style={{
             backgroundColor: "var(--hv-surface)",
             border: "1px solid var(--hv-border)",

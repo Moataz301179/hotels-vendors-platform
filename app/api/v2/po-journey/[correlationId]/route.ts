@@ -34,7 +34,7 @@ export async function GET(
     return NextResponse.json({ error: "JOURNEY_NOT_FOUND" }, { status: 404 });
   }
   const signals = await poJourneyOrchestrator.getRoleNextActions(correlationId, actor.platformRole, actor.tenantId);
-  return NextResponse.json({ role: actor.platformRole, correlationId, signals, disclaimer: "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults." });
+  return NextResponse.json({ role: actor.platformRole, correlationId, signals, disclaimer: "HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations." });
 }
 
 export async function POST(

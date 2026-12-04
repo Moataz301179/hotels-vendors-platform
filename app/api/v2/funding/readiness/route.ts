@@ -11,6 +11,7 @@ import {
   type Verdict,
 } from "@/lib/funding/readiness-wizard";
 import { buildHandoff, credentialState, type FunderRoute } from "@/lib/funding/funder-handoff";
+import { getOlivConnectionStatus } from "@/lib/funding/funder-connection";
 
 /**
  * Referral-only readiness wizard API.
@@ -167,9 +168,17 @@ export async function GET() {
     select: { email: true, name: true, companyName: true },
   });
 
+  const connection = getOlivConnectionStatus(verified);
+
   return NextResponse.json({
     checks: checks.map(serialise),
     credential: credentialState(verified),
+    integration: {
+      mode: connection.liveApiReady ? "LIVE_READY" : connection.configured ? "CONFIGURED" : "REFERRAL_ONLY",
+      credentialGateSatisfied: connection.credentialGateSatisfied,
+      liveApiReady: connection.liveApiReady,
+      // No secrets, no raw credential values.
+    },
     contact: {
       email: contact?.email ?? "",
       name: contact?.name ?? "",

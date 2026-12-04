@@ -1,12 +1,11 @@
 import Image from "next/image";
 import styles from "./hovin-hero-phones.module.css";
 
-const productTiles = [
-  { image: "/catalog/tea.jpg", label: "Arabia Tea" },
-  { image: "/catalog/bath-towel.jpg", label: "Cotton Towels" },
-  { image: "/catalog/coffee.jpg", label: "Coffee Service" },
-  { image: "/catalog/guest-amenities.jpg", label: "Guest Amenities" },
-] as const;
+type CatalogProduct = {
+  image: string;
+  label: string;
+  supplier: string;
+};
 
 function CheckMark() {
   return (
@@ -40,27 +39,37 @@ function PhoneShell({ children, label }: { children: React.ReactNode; label: str
   );
 }
 
-export function HovinHeroPhones() {
+export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogProduct[] }) {
   return (
     <div className={styles.stage}>
       <div className={styles.phoneBack}>
-        <PhoneShell label="HOVIN supplier workspace preview">
-          <div className={styles.body}>
-            <p className={styles.kicker}>SUPPLIER WORKSPACE</p>
-            <h3>Respond and prepare.</h3>
-            <div className={styles.requestCard}>
-              <span>OPEN REQUEST</span>
-              <strong>Linen & guest amenities</strong>
-              <small>Authorized hotel context</small>
+        <PhoneShell label="HOVIN receiving camera scanning a delivered item">
+          <div className={styles.cameraBody}>
+            <div className={styles.cameraTopline}>
+              <span>RECEIVING CAMERA</span>
+              <strong>PO-0421</strong>
             </div>
-            <div className={styles.statRow}>
-              <div><strong>02</strong><span>Requests</span></div>
-              <div><strong>01</strong><span>Preparing</span></div>
+            <div className={styles.cameraView}>
+              <div className={styles.liveCameraScene} aria-hidden="true">
+                <span className={styles.loadingBay} />
+                <span className={styles.receivingCarton}><i /></span>
+                <span className={styles.barcode} />
+                <span className={styles.itemBottle} />
+                <span className={styles.itemBox} />
+              </div>
+              <span className={styles.scanShade} aria-hidden="true" />
+              <span className={styles.scanFrame} aria-hidden="true"><i /><i /><i /><i /></span>
+              <span className={styles.scanLine} aria-hidden="true" />
+              <p>Hold barcode inside frame</p>
             </div>
-            <div className={styles.checkRow}><CheckMark /><span>Dispatch record ready</span></div>
-            <div className={styles.checkRow}><CheckMark /><span>Delivery handoff linked</span></div>
+            <div className={styles.scanResult}>
+              <span>ITEM IDENTIFIED</span>
+              <strong>Guest-room amenities</strong>
+              <small>Delivery line matched · Confirm quantity next</small>
+            </div>
+            <button type="button" className={styles.shutter} aria-label="Capture receiving evidence"><span /></button>
           </div>
-          <div className={styles.nav}><span>Today</span><span>Requests</span><span>Track</span></div>
+          <div className={styles.nav}><span>Receipt</span><span>Camera</span><span>Evidence</span></div>
         </PhoneShell>
       </div>
 
@@ -94,7 +103,7 @@ export function HovinHeroPhones() {
             <h3>Verified products.</h3>
             <div className={styles.search}>Search tea, linen, amenities…</div>
             <div className={styles.productGrid}>
-              {productTiles.map((product) => (
+              {catalogProducts.map((product) => (
                 <div key={product.label} className={styles.productTile}>
                   <span><Image src={product.image} alt="" width={120} height={80} /></span>
                   <strong>{product.label}</strong>

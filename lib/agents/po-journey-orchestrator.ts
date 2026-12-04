@@ -21,7 +21,7 @@ import { prisma } from "@/lib/prisma";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 
 export const LIABILITY_DISCLAIMER =
-  "Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
+  "HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.";
 
 export type Pillar = "PROCUREMENT" | "APPROVAL" | "LOGISTICS" | "PAYMENT";
 

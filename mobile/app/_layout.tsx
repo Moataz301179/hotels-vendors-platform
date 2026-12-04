@@ -13,8 +13,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Animated, Easing, Image, Text, View } from "react-native";
 import { LocaleProvider, useLocale } from "../src/i18n";
 import { useReduceMotion } from "../src/motion";
+import { ClerkAppSessionProvider, DevAppSessionProvider } from "../src/session/appSession";
 import { PhoneProvider } from "../src/session/usePhone";
 import { ConfigSurface } from "../src/screens/surfaces";
+import { runtimeDevSignInEnabled } from "../src/release/devSignInRuntime";
 import { visualReviewEnabled } from "../src/release/visualReview";
 import { colors, fonts } from "../src/theme";
 
@@ -28,6 +30,8 @@ const visualReview = visualReviewEnabled({
   isDev: typeof __DEV__ !== "undefined" && __DEV__,
   flag: process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW,
 });
+// Gallery wins; the two bypasses are never active in the same build.
+const devSignIn = runtimeDevSignInEnabled();
 
 function Direction({ children }: { children: ReactNode }) {
   const { isRtl } = useLocale();
@@ -50,6 +54,7 @@ function AppStack() {
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="(phone)" options={{ headerShown: false }} />
       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+      <Stack.Screen name="dev-sign-in" options={{ headerShown: false }} />
       <Stack.Screen name="review" options={{ headerShown: false, animation: "none" }} />
       <Stack.Screen name="catalog" options={{ title: t("catalog.title") }} />
       <Stack.Screen name="rfqs" options={{ title: t("work.rfqs") }} />
@@ -180,6 +185,15 @@ export default function RootLayout() {
     </LocaleProvider>
   );
   if (visualReview) return tree;
+  if (devSignIn) {
+    // Preview-only: no ClerkProvider and no publishable key needed. The
+    // operator supplies the non-production origin on the device.
+    return (
+      <DevAppSessionProvider>
+        <PhoneProvider>{tree}</PhoneProvider>
+      </DevAppSessionProvider>
+    );
+  }
   if (!publishableKey) {
     return (
       <LocaleProvider>
@@ -189,7 +203,9 @@ export default function RootLayout() {
   }
   return (
     <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
-      <PhoneProvider>{tree}</PhoneProvider>
+      <ClerkAppSessionProvider>
+        <PhoneProvider>{tree}</PhoneProvider>
+      </ClerkAppSessionProvider>
     </ClerkProvider>
   );
 }

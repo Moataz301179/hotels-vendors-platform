@@ -556,7 +556,7 @@
 .sheetActions svg { flex: none; }
 .eyebrow, .sheetEyebrow, .sheetMeta dt, .bannerFamilies span { color: var(--hv-text-secondary); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
 
-.page { padding: 48px 20px; background: var(--hv-bg-canvas); }
+.page { padding: 32px 20px; background: var(--hv-bg-canvas); }
 .railIcon { font: 700 11px var(--font-mono); color: currentColor; }
 .masthead, .banner, .sheetPanel { --hv-text-secondary: var(--hv-surface-secondary); --hv-text-muted: var(--hv-surface-muted); }
-@media (max-width: 720px) { .page { padding: 36px 16px; } }
+@media (max-width: 720px) { .page { padding: 24px 16px; } }

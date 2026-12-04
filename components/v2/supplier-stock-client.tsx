@@ -129,6 +129,7 @@ export function SupplierStockClient() {
     <header className={styles.hero}>
       <div>
         <span className="eyebrow">Supplier Stock Upload</span>
+        <h1 className="sr-only">Supplier stock upload</h1>
         <h2>Upload Excel or photos. Buffer {'<'} 8% = BLOCKED row.</h2>
         <p>Excel: sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice. Photos: invoice / price list → human confirm before catalog. Buffer = (credit - cash) / credit.</p>
       </div>
@@ -220,7 +221,7 @@ export function SupplierStockClient() {
     </section>
 
     <p className={styles.disclaimer}>
-      Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
+      HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.
     </p>
   </div>;
 }

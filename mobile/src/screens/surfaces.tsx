@@ -257,6 +257,16 @@ export function HomeSurface({
           </View>
         </View>
       ) : null}
+      {home.credit ? (
+        <Pan style={{ gap: space.sm }}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+            <T kind="caption" tone="muted">{t("home.credit.title")}</T>
+            <Status label={t("home.credit.approved")} tone="green" />
+          </View>
+          <T kind="headline">{`${home.credit.available.toLocaleString()} EGP`}</T>
+          <T kind="caption" tone="muted">{`${t("home.credit.available")} · ${t("home.credit.limit")} ${home.credit.limit.toLocaleString()} EGP · ${t("home.credit.used")} ${home.credit.used.toLocaleString()} EGP`}</T>
+        </Pan>
+      ) : null}
       {home.proposal.action === "wait" ? (
         <View style={{ gap: space.sm }}>
           <Notice>{t("proposal.wait.reason")}</Notice>
@@ -456,19 +466,15 @@ export function AccountSurface({
   const { t, language, setLanguage } = useLocale();
   return (
     <Page testID={testID}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-        <View style={{ width: 60, height: 60, borderRadius: 0, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
-          <T kind="headline" style={{ color: colors.onBlue }}>{initialsFor(account.name || account.email || "HV")}</T>
+      <SurfaceHeader icon="person-circle-outline" title={account.name || account.email || t("nav.account")} subtitle={account.email || undefined} />
+      <Pan style={{ gap: space.sm }}>
+        <T kind="caption" tone="muted">{t("account.workspace")}</T>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Ionicons name="shield-checkmark-outline" size={18} color={colors.blue} />
+          <T kind="label">{account.role}</T>
         </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <T kind="headline">{account.name || account.email || t("nav.account")}</T>
-          <T kind="caption" tone="muted">{account.email || ""}</T>
-        </View>
-      </View>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 0, borderWidth: 1, borderColor: colors.frame, backgroundColor: colors.paperRaised, paddingHorizontal: 14, paddingVertical: 12 }}>
-        <Ionicons name="shield-checkmark-outline" size={18} color={colors.blue} />
-        <T kind="caption" tone="muted">{`${t("account.role")}: ${account.role}`}</T>
-      </View>
+        <T kind="caption" tone="muted">{t("account.workspaceHint")}</T>
+      </Pan>
       <View style={{ gap: space.sm }}>
         <T kind="caption" tone="muted">{t("account.language")}</T>
         <View style={{ flexDirection: "row", gap: space.sm }}>
@@ -637,6 +643,16 @@ export function QuotesSurface({ quotes, requestName, testID = "screen-quotes" }:
   );
 }
 
+function orderOperationalLabel(order: PhoneOrder, t: (key: MessageKey) => string) {
+  if (order.invoiceIssued && order.paymentGuaranteed) return t("orders.state.invoiceReady");
+  if (order.paymentGuaranteed) return t("orders.state.guaranteed");
+  if (order.status === "DELIVERED" || order.status === "PARTIALLY_DELIVERED") return t("orders.state.deliveryRecorded");
+  if (order.status === "IN_TRANSIT") return t("orders.state.inTransit");
+  if (order.status === "CONFIRMED") return t("orders.state.confirmed");
+  if (order.status === "PENDING_APPROVAL") return t("orders.state.pendingApproval");
+  return order.status;
+}
+
 export function OrdersSurface({
   orders,
   onOpen,
@@ -650,24 +666,44 @@ export function OrdersSurface({
   return (
     <Page testID={testID}>
       <T kind="title">{t("orders.title")}</T>
+      <T kind="caption" tone="muted">{t("orders.subtitle")}</T>
       {orders.length === 0 ? (
         <MotionEnter>
-          <Notice>{t("orders.empty")}</Notice>
+          <EmptyCard icon="receipt-outline" title={t("orders.empty")} />
         </MotionEnter>
       ) : (
-        <Group>
-          {orders.map((order, index) => (
-            <MotionEnter key={order.id} index={index}>
-              <Row
-                title={order.orderNumber}
-                detail={order.supplierName ? `${order.status} · ${order.supplierName}` : order.status}
-                onPress={() => onOpen(order.id)}
-                hairline={index < orders.length - 1}
-                testID={`order-${order.id}`}
-              />
-            </MotionEnter>
-          ))}
-        </Group>
+        <View style={{ gap: space.sm }}>
+          {orders.map((order, index) => {
+            const op = orderOperationalLabel(order, t);
+            return (
+              <MotionEnter key={order.id} index={index}>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => onOpen(order.id)}
+                  testID={`order-${order.id}`}
+                  style={({ pressed }) => ({
+                    borderRadius: 0, borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame,
+                    backgroundColor: colors.paperRaised, padding: space.md, gap: space.sm,
+                  })}
+                >
+                  <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.sm }}>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <T kind="headline">{order.orderNumber}</T>
+                      <T kind="caption" tone="muted">{order.supplierName ? `${order.status} · ${order.supplierName}` : order.status}</T>
+                    </View>
+                    <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+                  </View>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+                    <Status label={op} tone={order.invoiceIssued ? "green" : order.paymentGuaranteed ? "blue" : "muted"} />
+                    {order.paymentGuaranteed === true ? <Status label={t("orders.guaranteed")} tone="blue" /> : null}
+                    {order.invoiceIssued === true ? <Status label={t("orders.invoiced")} tone="green" /> : null}
+                  </View>
+                  <T kind="caption" tone="muted">{t("orders.tapDetail")}</T>
+                </Pressable>
+              </MotionEnter>
+            );
+          })}
+        </View>
       )}
       <Notice>{orders.some((order) => order.supplierName) ? t("orders.identity") : t("orders.sealed")}</Notice>
     </Page>
@@ -702,6 +738,33 @@ export function TrackingSurface({
       <Pan>
         <CheckpointRail checkpoints={detail.checkpoints} orderStatus={detail.status} />
       </Pan>
+      <Pan style={{ gap: 8 }}>
+        <T kind="caption" tone="muted">{t("tracking.paymentProof")}</T>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Ionicons name={detail.paymentGuaranteed ? "shield-checkmark-outline" : "time-outline"} size={18} color={detail.paymentGuaranteed ? colors.blue : colors.muted} />
+          <T kind="label">{detail.paymentGuaranteed ? t("orders.guaranteed") : t("tracking.paymentPending")}</T>
+        </View>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Ionicons name={detail.invoiceIssued ? "document-text-outline" : "document-outline"} size={18} color={detail.invoiceIssued ? colors.blue : colors.muted} />
+          <T kind="label">{detail.invoiceIssued ? t("orders.invoiced") : t("tracking.invoicePending")}</T>
+        </View>
+        <T kind="caption" tone="muted">{t("tracking.grnNote")}</T>
+      </Pan>
+      {(detail.items?.length ?? 0) > 0 ? (
+        <Pan style={{ gap: space.sm }}>
+          <T kind="caption" tone="muted">{t("orders.items")}</T>
+          <Group>
+            {(detail.items ?? []).map((item, index) => (
+              <Row
+                key={item.id}
+                title={item.product.name}
+                detail={`${item.receivedQuantity}/${item.quantity} ${item.product.unitOfMeasure || ""}`.trim()}
+                hairline={index < (detail.items?.length ?? 0) - 1}
+              />
+            ))}
+          </Group>
+        </Pan>
+      ) : null}
       <Notice>{t("tracking.portal")}</Notice>
       {detail.deliveryCode.available ? (
         <Pan style={{ gap: space.md }}>
@@ -774,7 +837,8 @@ export function ReceiveSurface({
     <Page testID={testID}>
       <T kind="caption" tone="muted">{t("receive.title")}</T>
       <T kind="title">{orderNumber}</T>
-      <ProcurementStageRail stage="delivery" />
+      <ReceivingStageRail />
+      <Notice>{t("receive.paymentRule")}</Notice>
       {lines.map((line, index) => (
         <MotionEnter key={line.id} index={index}>
           <View style={{ gap: space.sm }}>

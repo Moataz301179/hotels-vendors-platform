@@ -43,6 +43,7 @@ export function CarrierPageClient() {
     <header className={styles.hero}>
       <div>
         <span className="eyebrow">Carrier Workspace</span>
+        <h1 className="sr-only">Delivery tasks</h1>
         <h2>Trips, drivers, delivery codes</h2>
         <p>Carrier sees only assigned movements. Driver sends CODE from carrier platform. Hotel confirms code in HOVIN. Code must match Order ID + Trip ID, else BLOCK + audit.</p>
       </div>
@@ -120,7 +121,7 @@ export function CarrierPageClient() {
     )}
 
     <p className={styles.disclaimer}>
-      Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
+      HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.
     </p>
   </div>;
 }

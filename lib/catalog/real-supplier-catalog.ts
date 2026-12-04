@@ -18,6 +18,10 @@ type HarvestedItem = {
 };
 
 type CatalogFile = {
+  version: number;
+  generatedAt: string;
+  source: string;
+  suppliersScanned: number;
   items: HarvestedItem[];
 };
 
@@ -80,6 +84,35 @@ const allProducts = catalog.items
   })
   .sort((left, right) => left.categoryLabel.localeCompare(right.categoryLabel) || left.supplierName.localeCompare(right.supplierName));
 
+export type PublicCatalogueTotals = {
+  supplierCount: number;
+  productCount: number;
+  updatedLabel: string;
+};
+
+/**
+ * Counts the same eligible records that feed the public catalogue preview.
+ * Supplier uniqueness is by trimmed supplier name, so overlapping product
+ * categories never inflate the supplier total.
+ */
+export function getPublicCatalogueTotals(): PublicCatalogueTotals {
+  const suppliers = new Set(
+    allProducts.map((product) => product.supplierName.trim().toLocaleLowerCase("en")),
+  );
+  const updatedLabel = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(catalog.generatedAt));
+
+  return {
+    supplierCount: suppliers.size,
+    productCount: allProducts.length,
+    updatedLabel,
+  };
+}
+
 /** Returns a balanced, category-diverse set without exposing source URLs to the browser. */
 export function getRealSupplierProducts(limit = allProducts.length, productsPerCategory = 3) {
   const buckets = new Map<string, RealSupplierProduct[]>();
@@ -114,17 +147,39 @@ export function getRealSupplierProductsByIds(ids: readonly string[]) {
   });
 }
 
-/** Returns supplier wordmarks only; websites and source pages stay server-side. */
+/**
+ * Returns supplier wordmarks only; websites and source pages stay server-side.
+ * Round-robin across category labels so the stable strip represents several
+ * hotel needs instead of the first alphabetical block. No registry data is
+ * reordered or mutated.
+ */
 export function getVerifiedSupplierMarks(limit = 24): VerifiedSupplierMark[] {
   const seen = new Set<string>();
-  const marks: VerifiedSupplierMark[] = [];
+  const buckets = new Map<string, VerifiedSupplierMark[]>();
 
   for (const product of allProducts) {
     const key = product.supplierName.trim().toLocaleLowerCase("en");
     if (!product.supplierLogo || seen.has(key)) continue;
     seen.add(key);
-    marks.push({ name: product.supplierName, logo: product.supplierLogo });
-    if (marks.length === limit) break;
+    const mark = { name: product.supplierName, logo: product.supplierLogo };
+    const bucket = buckets.get(product.categoryLabel) ?? [];
+    bucket.push(mark);
+    buckets.set(product.categoryLabel, bucket);
+  }
+
+  const marks: VerifiedSupplierMark[] = [];
+  let round = 0;
+  while (marks.length < limit) {
+    let added = false;
+    for (const bucket of buckets.values()) {
+      const mark = bucket[round];
+      if (!mark) continue;
+      marks.push(mark);
+      added = true;
+      if (marks.length === limit) break;
+    }
+    if (!added) break;
+    round += 1;
   }
 
   return marks;

@@ -7,6 +7,7 @@ import { costBreakdown } from '@/lib/procurement/pre-spend';
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { FinancialAccessDeniedError, requireFinancialAccess } from '@/lib/auth/financial-access';
 import { hasResolvedProductEvidence } from '@/lib/catalog/resolved-product-evidence';
+import { getHotelCreditAvailability } from '@/lib/finance/credit-availability';
 import { z } from 'zod';
 
 const acceptQuoteInput = z.object({ quoteId: z.string().min(1), exceptionReason: z.string().trim().min(10).max(500).optional() });
@@ -29,6 +30,11 @@ export async function POST(req:Request){
  const [hotel,product]=await Promise.all([prisma.hotel.findFirst({where:{tenantId:user.tenantId,status:'ACTIVE',deletedAt:null},select:{id:true}}),prisma.product.findFirst({where:{id:productId,supplierId:quote.supplierId,status:'ACTIVE',deletedAt:null,source:{not:'FIXTURE'}},select:{id:true,sourceKey:true}})]);
  if(!hotel||!product)return NextResponse.json({error:'An active hotel profile and product are required'},{status:409});
  if(!await hasResolvedProductEvidence(prisma,product))return NextResponse.json({error:'RESOLVED_PRODUCT_EVIDENCE_REQUIRED'},{status:409});
+ const credit=getHotelCreditAvailability?await getHotelCreditAvailability({tenantId:user.tenantId,hotelId:hotel.id}):null;
+ if (credit && credit.source === 'APPROVED_FACILITY' && costs.totalCost !== null && costs.totalCost > credit.available) {
+  await appendAuditEntry({entityName:'ORDER',entityId:quote.id,actionType:'PO_BLOCKED',tenantId:user.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{reason:'CREDIT_LINE_EXCEEDED',hotelId:hotel.id,quoteId:quote.id,poAmount:costs.totalCost,available:credit.available,limit:credit.limit,used:credit.used,facilityId:credit.facilityId}});
+  return NextResponse.json({error:'CREDIT_LINE_EXCEEDED',detail:`Order total ${costs.totalCost} EGP exceeds available approved credit ${credit.available} EGP.`,credit:{limit:credit.limit,used:credit.used,available:credit.available,facilityId:credit.facilityId}},{status:409});
+ }
  const policyCandidates=user.departmentId?await prisma.procurementApprovalPolicy.findMany({where:{tenantId:user.tenantId,isActive:true,deletedAt:null,OR:[{departmentId:user.departmentId},{departmentId:null}],AND:[{OR:[{minAmount:null},{minAmount:{lte:costs.totalCost}}]},{OR:[{maxAmount:null},{maxAmount:{gte:costs.totalCost}}]}]},orderBy:{createdAt:'asc'},select:{id:true,departmentId:true,minAmount:true,maxAmount:true,primaryApproverId:true,secondaryApproverId:true}}):[];
  const policy=policyCandidates.sort((a,b)=>Number(Boolean(b.departmentId))-Number(Boolean(a.departmentId)))[0];
  if(user.departmentId&&!policy)return NextResponse.json({error:'APPROVAL_POLICY_REQUIRED'},{status:409});

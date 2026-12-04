@@ -65,7 +65,15 @@ export async function GET(request: Request) {
     creditPrice: orderItem?.creditPrice != null ? Number(orderItem.creditPrice) : null,
     cashPrice: orderItem?.cashPrice != null ? Number(orderItem.cashPrice) : null,
     requestedAt: factoringRequest.requestedAt,
-    externalReference: factoringRequest.partnerResponse ? JSON.parse(factoringRequest.partnerResponse)?.externalReference : null,
+    externalReference: (() => {
+      if (!factoringRequest.partnerResponse) return null;
+      try {
+        const parsed = JSON.parse(factoringRequest.partnerResponse) as { externalReference?: unknown };
+        return typeof parsed.externalReference === "string" ? parsed.externalReference : null;
+      } catch {
+        return null;
+      }
+    })(),
   };
 
   return NextResponse.json({ evaluation, message: "Funder check complete. Read-only evaluation. No state change performed." });

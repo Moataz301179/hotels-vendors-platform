@@ -3000,6 +3000,14 @@ model GoodsReceiptNote {
   /// Client-supplied retry key for a single receiving submission. Optional so
   /// existing browser receipts remain compatible; HOVIN always supplies one.
   idempotencyKey               String?
+  /// Versioned deterministic fingerprint of the receipt request. Only the
+  /// fingerprint derivation maps values to their persisted form: falsy
+  /// optional strings become null, expiryDate becomes a Date/ISO timestamp,
+  /// and validation-trimmed rejectionReason is used as accepted. Stored
+  /// metadata/identifiers keep their exact supplied value (no trimming).
+  /// Old rows remain null and fail closed because they cannot prove exact
+  /// original request equivalence.
+  requestFingerprint           String?
 
   order     Order         @relation(fields: [orderId], references: [id])
   hotel     Hotel         @relation(fields: [hotelId], references: [id])

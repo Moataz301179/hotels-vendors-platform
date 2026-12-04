@@ -1,9 +1,19 @@
 .footer {
-  padding: 48px 20px;
+  --hv-footer-bg: #4C404E;
+  --hv-footer-text: #FFFFFF;
+  --hv-footer-muted: #C8BECA;
+  --hv-footer-border: #6B5D6B;
+  --footer-social-facebook: #1877F2;
+  --footer-social-instagram: #EE2A7B;
+  --footer-social-instagram-gold: #F9CE34;
+  --footer-social-instagram-purple: #6228D7;
+  --footer-social-linkedin: #0A66C2;
 
-  border-top: 1px solid var(--hv-border-subtle);
-  background: var(--hv-bg-surface);
-  color: var(--hv-text-primary);
+  padding: 56px 20px 24px;
+
+  border-top: 1px solid var(--hv-footer-border);
+  background: var(--hv-footer-bg);
+  color: var(--hv-footer-text);
 }
 
 .inner {
@@ -19,36 +29,63 @@
 }
 
 .brandCol :global(.hv-brand-lockup) {
-  color: var(--hv-text-primary);
+  color: var(--hv-footer-text);
 }
 
 .brandCol :global(.hv-brand-lockup > img) {
-  filter: brightness(0) saturate(100%);
+  filter: brightness(0) invert(1);
 }
 
-:global(html[data-theme="dark"]) .brandCol :global(.hv-brand-lockup > img) {
-  filter: brightness(0) invert(1);
+:global(html body:has([data-public-chrome]) footer .hv-brand-lockup > .hv-brand-logo-ink) {
+  display: block !important;
+}
+
+:global(html body:has([data-public-chrome]) footer .hv-brand-lockup > .hv-brand-logo-paper) {
+  display: none !important;
+}
+
+:global(html body:has([data-public-chrome]) footer .hv-brand-lockup > img) {
+  filter: brightness(0) invert(1) !important;
 }
 
 .brandText {
   max-width: 390px;
   margin-block: 18px 0;
   margin-inline: 0;
-  color: var(--hv-text-secondary);
+  color: var(--hv-footer-muted);
   font-size: 13px;
   line-height: 1.75;
+}
+
+.etaSealFigure {
+  display: none;
+  margin: 14px 0 0;
+  line-height: 0;
+}
+
+:global(html[data-theme="light"]) .etaSealFigure,
+:global(html:not([data-theme])) .etaSealFigure {
+  display: block;
+}
+
+.etaSeal {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: none;
 }
 
 .socialRow {
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-block-start: 22px;
+  margin-block-start: 16px;
 }
 
 .socialLabel,
 .heading {
-  color: var(--hv-text-secondary);
+  color: var(--hv-footer-text);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .14em;
@@ -64,16 +101,16 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border: 1px solid var(--hv-border-subtle);
+  border: 1px solid var(--hv-footer-border);
   border-radius:0px;
-  color: var(--hv-text-primary);
+  color: var(--hv-footer-text);
   transition: border-color .16s, color .16s, background .16s;
 }
 
 .socialLink:hover {
-  border-color: var(--hv-border-subtle);
-  background: var(--hv-bg-elevated);
-  color: var(--hv-text-primary);
+  border-color: var(--hv-footer-text);
+  background: color-mix(in srgb, var(--hv-footer-text) 9%, transparent);
+  color: var(--hv-footer-text);
 }
 
 .socialIcon {
@@ -86,6 +123,30 @@
   height: 16px;
   fill: none;
   stroke: currentColor;
+}
+
+.socialFacebook {
+  color: var(--footer-social-facebook);
+}
+
+.socialInstagram {
+  color: var(--footer-social-instagram);
+}
+
+.socialLinkedin {
+  color: var(--footer-social-linkedin);
+}
+
+.instagramStopGold {
+  stop-color: var(--footer-social-instagram-gold);
+}
+
+.instagramStopPink {
+  stop-color: var(--footer-social-instagram);
+}
+
+.instagramStopPurple {
+  stop-color: var(--footer-social-instagram-purple);
 }
 
 .linksCol {
@@ -105,7 +166,7 @@
 }
 
 .link {
-  color: var(--hv-text-secondary);
+  color: var(--hv-footer-text);
   font-size: 12.5px;
   line-height: 1.45;
   text-decoration: none;
@@ -113,19 +174,19 @@
 }
 
 .link:hover {
-  color: var(--hv-text-primary);
+  color: var(--hv-footer-text);
   text-decoration: underline;
 }
 
 .bottom {
   padding-block-start: 20px;
-  border-block-start: 1px solid var(--hv-border-subtle);
-  color: var(--hv-text-secondary);
+  border-block-start: 1px solid var(--hv-footer-border);
+  color: var(--hv-footer-muted);
   font-size: 10.5px;
 }
 
 .footer a:focus-visible {
-  outline: 2px solid var(--hv-button-bg);
+  outline: 2px solid var(--hv-footer-text);
   outline-offset: 3px;
 }
 

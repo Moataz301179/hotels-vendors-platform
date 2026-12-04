@@ -1,28 +1,28 @@
 import { Platform, type TextStyle, type ViewStyle } from "react-native";
 
 /**
- * HOVIN mobile uses the same owner tokens as the web application's dark theme.
- * Existing receiving screens keep their semantic aliases during migration.
- * Geometry is intentionally square to match the website's architectural UI.
+ * HOVIN mobile uses the owner-approved dark presentation tokens already used
+ * by the public dark surfaces. Existing receiving screens keep their semantic
+ * aliases. Geometry is intentionally square to match the architectural UI.
  */
 export const themeTokens = {
-  bgCanvas: "#716E6A",
-  bgSurface: "#1F1F1F",
-  bgElevated: "#1F1F1F",
-  bgHeader: "#1E1A15",
-  borderSubtle: "#81899C",
-  textPrimary: "#FFFFFF",
-  textSecondary: "#E5E7EB",
-  textMuted: "#94A3B8",
-  buttonBg: "#FFFFFF",
-  buttonText: "#0D0F12",
-  statusVerified: "#22C55E",
+  bgCanvas: "#202027",
+  bgSurface: "#262027",
+  bgElevated: "#262027",
+  bgHeader: "#202027",
+  borderSubtle: "#C4C4C4",
+  textPrimary: "#F2F2F2",
+  textSecondary: "#C4C4C4",
+  textMuted: "#C4C4C4",
+  buttonBg: "#C8BECA",
+  buttonText: "#262027",
+  statusVerified: "#C8BECA",
   danger: "#B0432F",
-  badgeBg: "#E8D8A6",
-  badgeText: "#000000",
+  badgeBg: "#C8BECA",
+  badgeText: "#262027",
   overlay: "rgba(0, 0, 0, 0.64)",
-  accentWash: "rgba(255, 255, 255, 0.08)",
-  verifiedWash: "rgba(34, 197, 94, 0.12)",
+  accentWash: "rgba(200, 190, 202, 0.12)",
+  verifiedWash: "rgba(200, 190, 202, 0.12)",
   dangerWash: "rgba(176, 67, 47, 0.16)",
 } as const;
 
@@ -61,9 +61,9 @@ export const colors = {
   verifiedWash: themeTokens.verifiedWash,
   dangerWash: themeTokens.dangerWash,
   overlay: themeTokens.overlay,
-  scrimTop: "rgba(31, 31, 31, 0.05)",
-  scrimMid: "rgba(31, 31, 31, 0.88)",
-  scrimBottom: "rgba(31, 31, 31, 0.98)",
+  scrimTop: "rgba(32, 32, 39, 0.05)",
+  scrimMid: "rgba(32, 32, 39, 0.88)",
+  scrimBottom: "rgba(32, 32, 39, 0.98)",
 } as const;
 
 /** Layered website surfaces; no unrelated charcoal hue is introduced. */
