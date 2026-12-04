@@ -1,0 +1,35 @@
+AGENCY: agency-agents ui-designer+content-creator+frontend-developer+brand-guardian+ui-finish-gate-reviewer; skill cro-optimization
+
+TASK: Front-page redesign of HotelsVendors (hotelsvendors.com), cohesive pass. LOCAL RENDER ONLY: no deploy, no merge, no push, only front page files. Work in this worktree (branch hv-fp2-20261202).
+TEAM via Task tool. Subagent names are DISPLAY names: "UI Designer", "Content Creator", "Frontend Developer", "Brand Guardian", "UI Finish Gate Reviewer". Do not do their jobs yourself; if a call fails or hangs, retry once then record it in REPORT.md. Give each a bounded job and write its output to a file. Brand Guardian gates every output.
+SKILLS: load with your skill tool: cro-optimization (only to inform hypotheses), multi-step-form-design not needed. Mozi's rules override any skill.
+MOZI'S 03:51 BRIEF (verbatim, original message phonemsg-01M8T75ZMHRWSMP5SEBPD4MNRR):
+Dino check this prompt if it is optimizing the frontage then give it tot he agent agency to do it all quick 
+Update the front page of HotelsVendors (hotelsvendors.com) in one cohesive pass so it showcases our core software intelligence—Solver as the decision engine, HOVIN dock receiving, and ETA e-invoicing / 14% VAT variance control—through crisp, executive-grade UI/UX instead of walls of generic card text or repeated sample disclaimers.
+
+Follow these exact rules:
+
+1. **Preserve the Existing Hero Frame & Start Vertical Flipping on Scroll:**
+   - Do NOT alter or replace the existing hero image or opening hero composition at rest.
+   - Start the vertical scroll-flip motion as the user scrolls down from the hero image.
+   - Use vertical scroll flips (e.g., Framer Motion scroll-linked stage transitions / `rotateX` / vertical slide flips with `useReducedMotion` support and non-clipping outer containers) instead of a horizontal slide carousel. Ensure flips settle cleanly into readable states rather than getting stuck mid-tilt at 90 degrees or clipping on laptop, mobile, or narrow viewports.
+
+2. **First Scroll-Flip = Executive CFO & Management Decision/Approval View:**
+   - When the first vertical scroll-flip triggers below the hero image, transition into a distinct, high-contrast executive finance/management view designed to hook CFOs and GMs.
+   - Surface concrete decision and control telemetry rather than generic marketing copy:
+     * How Solver turns demand, stock, calendars, budgets, credit limits, and supplier offers into the cheapest valid purchase plan, explains why it won, and hands it off for approval (decides and explains; agents execute only after approval, with primary/deputy approver readiness).
+     * Explicit fee placement: supplier, funder, and carrier fees sit on their respective sides—never loaded onto the hotel.
+     * Variance & VAT protection: held amounts for short/damaged dock lines (`GRN` vs `PO` vs `INV`), net + proportional 14% Egyptian VAT, and ETA e-invoice / Tax UUID reconciliation before settlement.
+     * Interactive inspection (clicking a property, line item, or exception updates the decision rationale, variance breakdown, or approval status cleanly).
+
+3. **Cut Repetitive Disclaimers & Generic Card Prose:**
+   - Remove repeated "Sample data · not a live screen" banners and scattered `PARTIAL` / `PLANNED` / `Scope review` tags from inside individual UI widgets.
+   - Consolidate readiness/demo context into a single clean scope toggle or footer note, and keep modules still in scope review or not yet integrated (such as `SAP`, `Odoo`, `Accounting`, `API`, and unintegrated Solver engine scope) clearly separated rather than presented as live built-in features.
+   - Replace dense prose inside cards with tight structured numbers, status badges (`Ready for approval`, `Short 2 · Held for review`, `Matched · ETA`), and concise one-line explanations.
+
+4. **Keep the Front Page High-Signal & Focused:**
+   - Streamline the vertical flow so visitors quickly grasp the end-to-end purchase record (`Request` -> `Approve` -> `Order` -> `Receive` -> `Reconcile`), HOVIN mobile dock evidence (`Barcode` / `Camera` / `Exception` / `Ready`), and executive approval controls, while keeping secondary directory/connector/detail views clean and easy to navigate without crowding the front page.
+   - Keep top navigation clear and accessible with direct paths for Hotels and Suppliers.
+
+BINDING RULINGS ADDED (from Mozi, via main): (a) REMOVE the "Explicit fee placement" bullet in rule 2 and show or mention no fee, commission or charge anywhere. (b) Remove the title "A plan the CFO can sign". (c) Slide cards must be consistent in size and layout. (d) The dashboard's main first card must change. (e) Apply his palette (dark mauve #262027/#4C404E/#202027, gold #A67C1E, text #EFEAE1/#C9C0B2, taken from the HOVIN section tokens in this code, never from memory), not the shiny repeated pattern; no green/blue/indigo. (f) Savings numbers only from real solver output or marked illustrative; never promise results. (g) Keep the existing sample-data disclosure but consolidated once.
+DELIVER: build/typecheck/lint results with real counts; captures with Playwright channel:'chrome' at 1280, 390, and Arabic RTL (locale key hv_locale, app hardcodes lang=en so verify by pixels), hero at rest, first flip and each stage, in docs/design/frontpage/shots/. docs/design/frontpage/REPORT.md: each of the 4 brief rules plus rulings a-g as PASS/FAIL with evidence, which agent produced and which reviewed each output, skills loaded, number of task calls and errors, anything unverified marked OPEN. Do not commit or push.

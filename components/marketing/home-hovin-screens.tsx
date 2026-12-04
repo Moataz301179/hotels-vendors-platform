@@ -69,7 +69,7 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
   const ready = 3;
   const exc = 1;
   return (
-    <PhoneShell dark={dark} set={set} label={t("HOVIN hotel receiving, illustrative animation", "استلام الفندق في HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} set={set} label={t("HOVIN hotel receiving, animation", "استلام الفندق في HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body}>
         <Header title={t("Hotel receiving", "استلام الفندق")} />
         <div className={s.stats}>
@@ -118,7 +118,7 @@ export function HovinCatalogueDemo({ play, dark = false }: { play: boolean; dark
   const typed = step >= 5 ? WORD : WORD.slice(0, Math.max(0, step));
   const filtered = step >= 5;
   return (
-    <PhoneShell dark={dark} label={t("HOVIN catalogue, illustrative animation", "كتالوج HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} label={t("HOVIN catalogue, animation", "كتالوج HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body}>
         <Header title={t("Product references", "مراجع المنتجات")} />
         <div className={s.search}><span>{typed || t("Search tea, linen, amenities", "ابحث عن شاي، مفروشات، مستلزمات")}</span>{step < 5 && step > 0 && <i />}</div>
@@ -129,14 +129,14 @@ export function HovinCatalogueDemo({ play, dark = false }: { play: boolean; dark
               <div key={k} className={s.tile} data-hide={filtered && !hit ? "1" : "0"} data-sel={step >= 7 && k === 0 ? "1" : "0"}>
                 <span className={s.frame} aria-hidden="true"><Image src={x[2]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: x[3] }} /></span>
                 <strong>{x[0][i]}</strong>
-                <small>{t("Example item", "صنف توضيحي")}</small>
+                <small>{t("Product reference", "مرجع المنتج")}</small>
               </div>
             );
           })}
         </div>
         <div className={s.cta}>
           {step >= 8 ? (
-            <div className={s.doneRow}><i>✓</i><div><strong>{t("Request started", "بدأ الطلب")}</strong><span>{t("Bed linen, sample", "مفروشات، عينة")}</span></div></div>
+            <div className={s.doneRow}><i>✓</i><div><strong>{t("Request started", "بدأ الطلب")}</strong><span>{t("Bed linen", "مفروشات")}</span></div></div>
           ) : (
             <button type="button" tabIndex={-1} data-press={step === 7 ? "1" : "0"}>{t("Start a request", "ابدأ طلبًا")}</button>
           )}
@@ -156,7 +156,7 @@ export function HovinSettingsDemo({ play, dark = false, onTheme }: { play: boole
   }, [step, play]);
   const isDark = step === 2 || step === 3;
   return (
-    <PhoneShell dark={dark} label={t("HOVIN settings, illustrative animation", "إعدادات HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} label={t("HOVIN settings, animation", "إعدادات HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body}>
         <Header title={t("Settings", "الإعدادات")} />
         <div className={s.list}>
