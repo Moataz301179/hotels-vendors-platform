@@ -1,0 +1,83 @@
+{
+  "departments": [
+    {
+      "name": "Product and Build",
+      "head": "Manager / CTO",
+      "members": [
+        {"name": "Manager / CTO", "role": "Department head; owns product direction, technical decisions, and build prioritization", "reports_to": "Mozi", "status": "active"},
+        {"name": "Jarvis Monitor", "role": "Builder-lane orchestrator; runs OpenCode and fans out parallel build/review subagents", "reports_to": "Manager / CTO", "status": "active"},
+        {"name": "OpenCode Builder", "role": "Primary build agent executing implementation tasks in worktree", "reports_to": "Jarvis Monitor", "status": "active"},
+        {"name": "brand-guardian", "role": "Brand consistency and identity review (existing agency agent)", "reports_to": "Jarvis Monitor", "status": "active"},
+        {"name": "code-reviewer", "role": "Code quality, security, and maintainability review (existing agency agent)", "reports_to": "Jarvis Monitor", "status": "active"},
+        {"name": "evidence-collector", "role": "Verification evidence capture for claims and outputs (existing agency agent)", "reports_to": "Jarvis Monitor", "status": "active"},
+        {"name": "accessibility-auditor", "role": "Accessibility review for UI/output (existing agency agent)", "reports_to": "Jarvis Monitor", "status": "active"},
+        {"name": "frontend-developer", "role": "Frontend implementation specialist (existing agency agent)", "reports_to": "Manager / CTO", "status": "reserve"},
+        {"name": "backend-architect", "role": "Backend architecture specialist (existing agency agent)", "reports_to": "Manager / CTO", "status": "reserve"},
+        {"name": "ui-designer", "role": "UI design specialist (existing agency agent)", "reports_to": "Manager / CTO", "status": "reserve"},
+        {"name": "ux-architect", "role": "UX structure and flow specialist (existing agency agent)", "reports_to": "Manager / CTO", "status": "reserve"},
+        {"name": "test-automation-engineer", "role": "Test automation specialist (existing agency agent)", "reports_to": "Manager / CTO", "status": "reserve"},
+        {"name": "software-architect", "role": "Software architecture specialist (existing agency agent)", "reports_to": "Manager / CTO", "status": "reserve"}
+      ]
+    },
+    {
+      "name": "Sourcing and Catalogue",
+      "head": "Sourcing and Catalogue Lead",
+      "members": [
+        {"name": "Sourcing and Catalogue Lead", "role": "Department head; owns sourcing lanes, catalogue quality, and vendor-data hygiene", "reports_to": "Mozi", "status": "active"},
+        {"name": "Housekeeping Sourcing Agent", "role": "Sourcing lane for housekeeping category", "reports_to": "Sourcing and Catalogue Lead", "status": "active"},
+        {"name": "Linen Sourcing Agent", "role": "Sourcing lane for linen category", "reports_to": "Sourcing and Catalogue Lead", "status": "active"},
+        {"name": "Food Sourcing Agent A", "role": "Sourcing lane for food category segment A", "reports_to": "Sourcing and Catalogue Lead", "status": "active"},
+        {"name": "Food Sourcing Agent B", "role": "Sourcing lane for food category segment B", "reports_to": "Sourcing and Catalogue Lead", "status": "active"},
+        {"name": "Food Sourcing Agent C", "role": "Sourcing lane for food category segment C", "reports_to": "Sourcing and Catalogue Lead", "status": "active"},
+        {"name": "Amenities Sourcing Agent", "role": "Sourcing lane for amenities category", "reports_to": "Sourcing and Catalogue Lead", "status": "active"},
+        {"name": "Validator", "role": "Validates sourced/catalogue data against evidence and rules", "reports_to": "Sourcing and Catalogue Lead", "status": "active"}
+      ]
+    },
+    {
+      "name": "Funding and Compliance",
+      "head": "Funding and Compliance Lead",
+      "members": [
+        {"name": "Funding and Compliance Lead", "role": "Department head; owns funder readiness, compliance gating, and outreach readiness", "reports_to": "Mozi", "status": "active"},
+        {"name": "Funder Task Agent", "role": "Coordinates funder-lane tasks and deliverables", "reports_to": "Funding and Compliance Lead", "status": "active"},
+        {"name": "Funder Copywriter", "role": "Drafts founder-reviewed funder correspondence and materials", "reports_to": "Funding and Compliance Lead", "status": "active"},
+        {"name": "FRA Licence Watch (FRA Specialist)", "role": "Monitors FRA licence status from primary sources; compliance gate (existing agency agent: fra-compliance-specialist)", "reports_to": "Funding and Compliance Lead", "status": "active"},
+        {"name": "Data Auditor", "role": "Audits funder-facing data claims and evidence (existing agency agent: data-auditor)", "reports_to": "Funding and Compliance Lead", "status": "active"},
+        {"name": "Oliv Research", "role": "Research support for funder and market intelligence", "reports_to": "Funding and Compliance Lead", "status": "active"},
+        {"name": "funding-factoring-specialist", "role": "Funding/factoring domain specialist (existing agency agent)", "reports_to": "Funding and Compliance Lead", "status": "reserve"}
+      ]
+    },
+    {
+      "name": "Growth and Outreach",
+      "head": "Growth and Outreach Lead",
+      "members": [
+        {"name": "Growth and Outreach Lead", "role": "Department head; owns outreach strategy, demand signals, and founder-approved external messaging", "reports_to": "Mozi", "status": "active"},
+        {"name": "Demand Research", "role": "Researches demand signals and market opportunities", "reports_to": "Growth and Outreach Lead", "status": "active"},
+        {"name": "Pitch Agent", "role": "Prepares pitch materials and narratives for founder review", "reports_to": "Growth and Outreach Lead", "status": "active"},
+        {"name": "sales-outbound-strategist", "role": "Outbound strategy specialist (existing agency agent)", "reports_to": "Growth and Outreach Lead", "status": "reserve"},
+        {"name": "marketing-content-creator", "role": "Content creation specialist (existing agency agent)", "reports_to": "Growth and Outreach Lead", "status": "reserve"},
+        {"name": "marketing-email-strategist", "role": "Email strategy specialist (existing agency agent)", "reports_to": "Growth and Outreach Lead", "status": "reserve"}
+      ]
+    },
+    {
+      "name": "Operations and Infrastructure",
+      "head": "Operations and Infrastructure Lead",
+      "members": [
+        {"name": "Operations and Infrastructure Lead", "role": "Department head; owns infra health, diagnostics, optimization, and operational tooling", "reports_to": "Mozi", "status": "active"},
+        {"name": "VPS Diagnose", "role": "Diagnoses VPS/infrastructure issues and reports evidence", "reports_to": "Operations and Infrastructure Lead", "status": "active"},
+        {"name": "Optimiser", "role": "Proposes and executes approved performance/cost optimizations", "reports_to": "Operations and Infrastructure Lead", "status": "active"},
+        {"name": "ADM", "role": "Administrative/operations support for workflows and records", "reports_to": "Operations and Infrastructure Lead", "status": "active"},
+        {"name": "Solver", "role": "Cross-cutting problem solver for operational blockers", "reports_to": "Operations and Infrastructure Lead", "status": "active"},
+        {"name": "devops-automator", "role": "DevOps automation specialist (existing agency agent)", "reports_to": "Operations and Infrastructure Lead", "status": "reserve"},
+        {"name": "sre-site-reliability-engineer", "role": "SRE specialist (existing agency agent)", "reports_to": "Operations and Infrastructure Lead", "status": "reserve"}
+      ]
+    },
+    {
+      "name": "Agent Resources",
+      "head": "Lauren (AR Manager)",
+      "members": [
+        {"name": "Lauren (AR Manager)", "role": "AR Manager; owns roster, role cards, performance log, corrections, and agent gate", "reports_to": "Mozi", "status": "active"},
+        {"name": "Portrait Agent", "role": "Image generation specialist for approved visual assets", "reports_to": "Lauren (AR Manager)", "status": "idle: reuse on approved visual tasks only; no autonomous external publishing"}
+      ]
+    }
+  ]
+}

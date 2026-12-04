@@ -1,0 +1,435 @@
+{
+  "rule_base": {
+    "blueprint": {
+      "claimed": "BLUEPRINT v7",
+      "file_found": null,
+      "approved_by_mozi_cairo": "2026-12-03 03:46",
+      "binding": true,
+      "discrepancy": "BLUEPRINT.md not found by repo root scan (find . -iname '*blueprint*' returned none)."
+    },
+    "agents": {
+      "claimed": "AGENTS v4",
+      "file_found": "/home/ocagent/work/hv-funder/AGENTS.md",
+      "approved_by_mozi_cairo": "2026-12-03 03:46",
+      "binding": true,
+      "discrepancy": "No v4/v7 version labels found in AGENTS.md by grep."
+    }
+  },
+  "departments": [
+    {
+      "name": "Product and Build",
+      "head": "Manager / CTO",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/product-and-build.md",
+      "members": [
+        {
+          "name": "Manager / CTO",
+          "role": "Department head; owns product direction, technical decisions, and build prioritization",
+          "reports_to": "Mozi",
+          "status": "active"
+        },
+        {
+          "name": "Jarvis Monitor",
+          "role": "Builder-lane orchestrator; runs OpenCode and fans out parallel build/review subagents",
+          "reports_to": "Manager / CTO",
+          "status": "active"
+        },
+        {
+          "name": "OpenCode Builder",
+          "role": "Primary build agent executing implementation tasks in worktree",
+          "reports_to": "Jarvis Monitor",
+          "status": "active"
+        },
+        {
+          "name": "brand-guardian",
+          "role": "Brand consistency and identity review (existing agency agent)",
+          "reports_to": "Jarvis Monitor",
+          "status": "active"
+        },
+        {
+          "name": "code-reviewer",
+          "role": "Code quality, security, and maintainability review (existing agency agent)",
+          "reports_to": "Jarvis Monitor",
+          "status": "active"
+        },
+        {
+          "name": "evidence-collector",
+          "role": "Verification evidence capture for claims and outputs (existing agency agent)",
+          "reports_to": "Jarvis Monitor",
+          "status": "active"
+        },
+        {
+          "name": "accessibility-auditor",
+          "role": "Accessibility review for UI/output (existing agency agent)",
+          "reports_to": "Jarvis Monitor",
+          "status": "active"
+        },
+        {
+          "name": "frontend-developer",
+          "role": "Frontend implementation specialist (existing agency agent)",
+          "reports_to": "Manager / CTO",
+          "status": "reserve"
+        },
+        {
+          "name": "backend-architect",
+          "role": "Backend architecture specialist (existing agency agent)",
+          "reports_to": "Manager / CTO",
+          "status": "reserve"
+        },
+        {
+          "name": "ui-designer",
+          "role": "UI design specialist (existing agency agent)",
+          "reports_to": "Manager / CTO",
+          "status": "reserve"
+        },
+        {
+          "name": "ux-architect",
+          "role": "UX structure and flow specialist (existing agency agent)",
+          "reports_to": "Manager / CTO",
+          "status": "reserve"
+        },
+        {
+          "name": "test-automation-engineer",
+          "role": "Test automation specialist (existing agency agent)",
+          "reports_to": "Manager / CTO",
+          "status": "reserve"
+        },
+        {
+          "name": "software-architect",
+          "role": "Software architecture specialist (existing agency agent)",
+          "reports_to": "Manager / CTO",
+          "status": "reserve"
+        }
+      ]
+    },
+    {
+      "name": "Sourcing and Catalogue",
+      "head": "Sourcing and Catalogue Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/sourcing-and-catalogue.md",
+      "members": [
+        {
+          "name": "Sourcing and Catalogue Lead",
+          "role": "Department head; owns sourcing lanes, catalogue quality, and vendor-data hygiene",
+          "reports_to": "Mozi",
+          "status": "active"
+        },
+        {
+          "name": "Housekeeping Sourcing Agent",
+          "role": "Sourcing lane for housekeeping category",
+          "reports_to": "Sourcing and Catalogue Lead",
+          "status": "active"
+        },
+        {
+          "name": "Linen Sourcing Agent",
+          "role": "Sourcing lane for linen category",
+          "reports_to": "Sourcing and Catalogue Lead",
+          "status": "active"
+        },
+        {
+          "name": "Food Sourcing Agent A",
+          "role": "Sourcing lane for food category segment A",
+          "reports_to": "Sourcing and Catalogue Lead",
+          "status": "active"
+        },
+        {
+          "name": "Food Sourcing Agent B",
+          "role": "Sourcing lane for food category segment B",
+          "reports_to": "Sourcing and Catalogue Lead",
+          "status": "active"
+        },
+        {
+          "name": "Food Sourcing Agent C",
+          "role": "Sourcing lane for food category segment C",
+          "reports_to": "Sourcing and Catalogue Lead",
+          "status": "active"
+        },
+        {
+          "name": "Amenities Sourcing Agent",
+          "role": "Sourcing lane for amenities category",
+          "reports_to": "Sourcing and Catalogue Lead",
+          "status": "active"
+        },
+        {
+          "name": "Validator",
+          "role": "Validates sourced/catalogue data against evidence and rules",
+          "reports_to": "Sourcing and Catalogue Lead",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "name": "Funding and Compliance",
+      "head": "Funding and Compliance Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/funding-and-compliance.md",
+      "members": [
+        {
+          "name": "Funding and Compliance Lead",
+          "role": "Department head; owns funder readiness, compliance gating, and outreach readiness",
+          "reports_to": "Mozi",
+          "status": "active"
+        },
+        {
+          "name": "Funder Task Agent",
+          "role": "Coordinates funder-lane tasks and deliverables",
+          "reports_to": "Funding and Compliance Lead",
+          "status": "active"
+        },
+        {
+          "name": "Funder Copywriter",
+          "role": "Drafts founder-reviewed funder correspondence and materials",
+          "reports_to": "Funding and Compliance Lead",
+          "status": "active"
+        },
+        {
+          "name": "FRA Licence Watch (fra-compliance-specialist)",
+          "role": "Monitors FRA licence status from primary sources; compliance gate (existing agency agent)",
+          "reports_to": "Funding and Compliance Lead",
+          "status": "active"
+        },
+        {
+          "name": "Data Auditor (data-auditor)",
+          "role": "Audits funder-facing data claims and evidence (existing agency agent)",
+          "reports_to": "Funding and Compliance Lead",
+          "status": "active"
+        },
+        {
+          "name": "Oliv Research",
+          "role": "Research support for funder and market intelligence",
+          "reports_to": "Funding and Compliance Lead",
+          "status": "active"
+        },
+        {
+          "name": "funding-factoring-specialist",
+          "role": "Funding/factoring domain specialist (existing agency agent)",
+          "reports_to": "Funding and Compliance Lead",
+          "status": "reserve"
+        }
+      ]
+    },
+    {
+      "name": "Sales and Marketing",
+      "head": "Sales and Marketing Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/sales-and-marketing.md",
+      "folds": [
+        "Growth and Outreach"
+      ],
+      "members": [
+        {
+          "name": "Sales and Marketing Lead",
+          "role": "Department head; owns demand research, targeting, social/campaign drafting, and founder-approved external messaging. Folds former Growth and Outreach.",
+          "reports_to": "Mozi",
+          "status": "active"
+        },
+        {
+          "name": "Demand Research",
+          "role": "Researches demand signals and market opportunities (retained from former Growth and Outreach)",
+          "reports_to": "Sales and Marketing Lead",
+          "status": "active"
+        },
+        {
+          "name": "Pitch Agent",
+          "role": "Prepares pitch materials and narratives for founder review (retained from former Growth and Outreach)",
+          "reports_to": "Sales and Marketing Lead",
+          "status": "active"
+        },
+        {
+          "name": "Targeting Agent",
+          "role": "Builds draft target segments/lists from verified sources for Mozi review; no external contact",
+          "reports_to": "Sales and Marketing Lead",
+          "status": "active (staged)"
+        },
+        {
+          "name": "Social Media Agent",
+          "role": "Drafts social/content calendar and posts for Mozi approval; nothing posted without explicit yes",
+          "reports_to": "Sales and Marketing Lead",
+          "status": "active (staged)"
+        },
+        {
+          "name": "Campaign Execution Agent",
+          "role": "Prepares campaign execution plans and drafts (DRAFT-ONLY); no sends/posts/contacts without Mozi explicit yes",
+          "reports_to": "Sales and Marketing Lead",
+          "status": "active (staged, outreach lane idle)"
+        },
+        {
+          "name": "sales-outbound-strategist",
+          "role": "Outbound strategy specialist (existing agency agent; reserve)",
+          "reports_to": "Sales and Marketing Lead",
+          "status": "reserve"
+        },
+        {
+          "name": "marketing-content-creator",
+          "role": "Content creation specialist (existing agency agent; reserve)",
+          "reports_to": "Sales and Marketing Lead",
+          "status": "reserve"
+        },
+        {
+          "name": "marketing-email-strategist",
+          "role": "Email strategy specialist (existing agency agent; reserve)",
+          "reports_to": "Sales and Marketing Lead",
+          "status": "reserve"
+        }
+      ]
+    },
+    {
+      "name": "Operations and Infrastructure",
+      "head": "Operations and Infrastructure Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/operations-and-infrastructure.md",
+      "members": [
+        {
+          "name": "Operations and Infrastructure Lead",
+          "role": "Department head; owns infra health, diagnostics, optimization, and operational tooling",
+          "reports_to": "Mozi",
+          "status": "active"
+        },
+        {
+          "name": "VPS Diagnose",
+          "role": "Diagnoses VPS/infrastructure issues and reports evidence",
+          "reports_to": "Operations and Infrastructure Lead",
+          "status": "active"
+        },
+        {
+          "name": "Optimiser",
+          "role": "Proposes and executes approved performance/cost optimizations",
+          "reports_to": "Operations and Infrastructure Lead",
+          "status": "active"
+        },
+        {
+          "name": "ADM",
+          "role": "Administrative/operations support for workflows and records",
+          "reports_to": "Operations and Infrastructure Lead",
+          "status": "active"
+        },
+        {
+          "name": "Solver",
+          "role": "Cross-cutting problem solver for operational blockers",
+          "reports_to": "Operations and Infrastructure Lead",
+          "status": "active"
+        },
+        {
+          "name": "devops-automator",
+          "role": "DevOps automation specialist (existing agency agent)",
+          "reports_to": "Operations and Infrastructure Lead",
+          "status": "reserve"
+        },
+        {
+          "name": "sre-site-reliability-engineer",
+          "role": "SRE specialist (existing agency agent)",
+          "reports_to": "Operations and Infrastructure Lead",
+          "status": "reserve"
+        }
+      ]
+    },
+    {
+      "name": "Agent Resources",
+      "head": "Lauren (AR Manager)",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/agent-resources.md",
+      "members": [
+        {
+          "name": "Lauren (AR Manager)",
+          "role": "AR Manager; owns roster, role cards, performance log, corrections, and agent gate",
+          "reports_to": "Mozi",
+          "status": "active"
+        },
+        {
+          "name": "Portrait Agent",
+          "role": "Image generation specialist for approved visual assets",
+          "reports_to": "Lauren (AR Manager)",
+          "status": "idle: reuse on approved visual tasks only; no autonomous external publishing"
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "head": "Finance Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/finance.md",
+      "constraints": "Read-only and advisory. No payments, no spending, no credential access, no secret handling.",
+      "members": [
+        {
+          "name": "Finance Lead",
+          "role": "Department head; read-only/advisory finance planning, unit-economics notes, and cost-risk observations. No payments/spend/credentials/secrets.",
+          "reports_to": "Mozi",
+          "status": "active (staged)"
+        },
+        {
+          "name": "Finance Analyst",
+          "role": "Read-only/advisory financial analysis and evidence-backed notes; no payments/spend/credentials/secrets.",
+          "reports_to": "Finance Lead",
+          "status": "active (staged)"
+        }
+      ]
+    },
+    {
+      "name": "Product Intelligence and Optimization",
+      "head": "Product Intelligence and Optimization Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/product-intelligence-and-optimization.md",
+      "members": [
+        {
+          "name": "Product Intelligence and Optimization Lead",
+          "role": "Department head; owns product metrics interpretation (measured), optimization proposals, and QA oversight",
+          "reports_to": "Mozi",
+          "status": "active (staged)"
+        },
+        {
+          "name": "QA Agent",
+          "role": "Test plans, regression checks, visual checks, evidence capture; works inside Product Intelligence and Optimization",
+          "reports_to": "Product Intelligence and Optimization Lead",
+          "status": "active (staged)"
+        },
+        {
+          "name": "Product Intelligence Analyst",
+          "role": "Measured product/usage signal analysis and optimization proposals; no unverified claims",
+          "reports_to": "Product Intelligence and Optimization Lead",
+          "status": "active (staged)"
+        }
+      ]
+    },
+    {
+      "name": "R&D",
+      "head": "R&D Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/rd.md",
+      "members": [
+        {
+          "name": "R&D Lead",
+          "role": "Department head; owns technical validation of tooling requests, research spikes, and virtual-office R&D proposals (nothing installed)",
+          "reports_to": "Mozi",
+          "status": "active (staged)"
+        },
+        {
+          "name": "R&D Researcher",
+          "role": "Read-only research, option comparisons, and evidence capture for R&D proposals; no installs",
+          "reports_to": "R&D Lead",
+          "status": "active (staged)"
+        }
+      ]
+    },
+    {
+      "name": "Data Security and Cyber Security",
+      "head": "Data Security and Cyber Security Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/data-security-and-cyber-security.md",
+      "constraints": "Read-only and advisory. No credential access, no secret handling. Second check before any install.",
+      "members": [
+        {
+          "name": "Data Security and Cyber Security Lead",
+          "role": "Department head; owns security second checks, risk notes, and advisory policy; no credential/secret handling",
+          "reports_to": "Mozi",
+          "status": "active (staged)"
+        },
+        {
+          "name": "Security Reviewer",
+          "role": "Read-only code/dependency/security review support; no credential/secret handling, no installs",
+          "reports_to": "Data Security and Cyber Security Lead",
+          "status": "active (staged)"
+        }
+      ]
+    }
+  ]
+}

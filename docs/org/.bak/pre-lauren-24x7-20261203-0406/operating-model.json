@@ -1,0 +1,195 @@
+{
+  "rule_base": {
+    "blueprint": {
+      "file": "not found (searched for BLUEPRINT* in repo root)",
+      "label_claimed": "BLUEPRINT v7",
+      "approved_by": "Mozi",
+      "approved_at_cairo": "2026-12-03 03:46",
+      "binding_per_task": true,
+      "note": "File not located in worktree; discrepancy recorded. Do not edit any blueprint file."
+    },
+    "agents_md": {
+      "file": "/home/ocagent/work/hv-funder/AGENTS.md",
+      "label_claimed": "AGENTS v4",
+      "version_labels_found": [],
+      "approved_by": "Mozi",
+      "approved_at_cairo": "2026-12-03 03:46",
+      "binding_per_task": true,
+      "note": "No v4/v7 labels found in AGENTS.md; discrepancy recorded. Do not edit AGENTS.md."
+    }
+  },
+  "departments": [
+    {
+      "name": "Product and Build",
+      "slug": "product-and-build",
+      "head": "Manager / CTO",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/product-and-build.md"
+    },
+    {
+      "name": "Sourcing and Catalogue",
+      "slug": "sourcing-and-catalogue",
+      "head": "Sourcing and Catalogue Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/sourcing-and-catalogue.md"
+    },
+    {
+      "name": "Funding and Compliance",
+      "slug": "funding-and-compliance",
+      "head": "Funding and Compliance Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/funding-and-compliance.md"
+    },
+    {
+      "name": "Sales and Marketing",
+      "slug": "sales-and-marketing",
+      "head": "Sales and Marketing Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/sales-and-marketing.md",
+      "notes": "Folds former Growth and Outreach (Demand Research, Pitch Agent retained; reserve roles moved). Campaigns/outreach DRAFT-ONLY; outreach lane idle; nothing sent/posted/contacted without Mozi explicit yes."
+    },
+    {
+      "name": "Operations and Infrastructure",
+      "slug": "operations-and-infrastructure",
+      "head": "Operations and Infrastructure Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/operations-and-infrastructure.md"
+    },
+    {
+      "name": "Agent Resources",
+      "slug": "agent-resources",
+      "head": "Lauren (AR Manager)",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/agent-resources.md"
+    },
+    {
+      "name": "Finance",
+      "slug": "finance",
+      "head": "Finance Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/finance.md",
+      "constraints": "Read-only and advisory only. No payments, no spending, no credential access, no secret handling."
+    },
+    {
+      "name": "Product Intelligence and Optimization",
+      "slug": "product-intelligence-and-optimization",
+      "head": "Product Intelligence and Optimization Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/product-intelligence-and-optimization.md",
+      "includes": ["QA Agent"]
+    },
+    {
+      "name": "R&D",
+      "slug": "rd",
+      "head": "R&D Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/rd.md",
+      "scope_notes": "Includes virtual office research options for built-in communication channel (voice or chat) to call/talk to agents (proposal only, nothing installed)."
+    },
+    {
+      "name": "Data Security and Cyber Security",
+      "slug": "data-security-and-cyber-security",
+      "head": "Data Security and Cyber Security Lead",
+      "reports_to": "Mozi",
+      "queue": "docs/org/queues/data-security-and-cyber-security.md",
+      "constraints": "Read-only and advisory only. No credential access, no secret handling. Second check on tool/code/deps before any install."
+    }
+  ],
+  "wakes": [
+    {"dept": "Agent Resources", "name": "Daily health check", "purpose": "Idle agents, stuck runs (>10m no log output), duplicated work; write health/YYYY-MM-DD.md", "cadence": "proposed daily", "agent": "Lauren (AR Manager)"},
+    {"dept": "Agent Resources", "name": "Weekly AR rollup", "purpose": "Summarize logs, flag below target/repeat corrections", "cadence": "proposed weekly", "agent": "Lauren (AR Manager)"},
+    {"dept": "Funding and Compliance", "name": "FRA/watch scan (read-only)", "purpose": "Record watch notes from primary sources; no outreach", "cadence": "proposed weekly", "agent": "FRA Licence Watch + Funding and Compliance Lead"},
+    {"dept": "Operations and Infrastructure", "name": "VPS/health snapshot (read-only)", "purpose": "Capture measured facts into notes; no changes", "cadence": "proposed daily", "agent": "VPS Diagnose / Operations and Infrastructure Lead"},
+    {"dept": "Sales and Marketing", "name": "Targeting/demand sweep (draft-only)", "purpose": "Drafts for review only; no sending/posting/contacting", "cadence": "proposed weekly", "agent": "Demand Research / Sales and Marketing Lead"},
+    {"dept": "Product Intelligence and Optimization", "name": "QA regression checklist refresh", "purpose": "Update test/visual checklists for current scope (docs only)", "cadence": "per approved release cycle (proposed)", "agent": "QA Agent"},
+    {"dept": "R&D", "name": "Tooling scan intake review", "purpose": "Review queued tool requests; prepare R&D validation tasks", "cadence": "as queued (proposed)", "agent": "R&D Lead"},
+    {"dept": "Data Security and Cyber Security", "name": "Security second-check queue review", "purpose": "Review pending tool verdict second checks", "cadence": "as queued (proposed)", "agent": "Data Security and Cyber Security Lead"},
+    {"dept": "Finance", "name": "Monthly read-only advisory review", "purpose": "Summarize measured facts available; no spend actions", "cadence": "proposed monthly", "agent": "Finance Lead"}
+  ],
+  "night_lane": {
+    "allowed": [
+      "Read-only repo/doc scans and log parsing for health reports (measured facts)",
+      "Draft notes/templates in docs/org/ with no external send",
+      "Internal checklists, QA plan drafts, research note drafts marked draft",
+      "Local read-only analysis already permitted; no network installs, no deploy"
+    ],
+    "forbidden": [
+      "Any external email/send/post/message/contact to hotels/suppliers/funders or anyone outside Mozi approval loop",
+      "Any spend, payment, purchase, or cost-incurring action",
+      "Any deploy, push, production change, or infrastructure mutation",
+      "Any install/download/clone/run of new tools/deps/packages",
+      "Any access to credentials/secrets or handling of secrets",
+      "Actions related to 'never mention second ETA credential set' boundaries beyond documented rules (no such action overnight)",
+      "Finance: no payments/spending/credential/secret actions (always forbidden)",
+      "Security: no credential/secret handling (always forbidden); second checks are read-only reviews"
+    ]
+  },
+  "approval_inbox": {
+    "file": "docs/org/approval-inbox.md",
+    "rule": "Approval-gated work parks here and waits for Mozi without blocking other work; dept head moves to next queue item.",
+    "statuses": ["pending", "approved", "rejected", "needs-info"]
+  },
+  "handoff": {
+    "dir": "docs/org/handoffs/",
+    "template": "docs/org/handoffs/TEMPLATE.md",
+    "rule": "Every run ends with a handoff note (done, in progress, blocked, next, files touched, measured facts). Next run reads it first."
+  },
+  "constraints": {
+    "measured": {
+      "disk_root_df_h": "Size 97G Used 78G Avail 20G Use% 81% mounted / (measured 2026-12-03)",
+      "memory_free_h": "Mem total 7.8Gi used 1.9Gi free 1.8Gi avail 5.5Gi; Swap total 8.0Gi used 1.2Gi (measured 2026-12-03)",
+      "logs_chain_lines": 50,
+      "logs_chain_path": "~/logs/chain.log",
+      "opencode_log_lines": 12338,
+      "opencode_log_path": "~/.local/share/opencode/log/opencode.log",
+      "opencode_version": "1.19.6",
+      "model_reported": "opencode/iceman-free (from session context; report only)"
+    },
+    "to_measure": [
+      "Run durations per task: parse timestamps in ~/logs/chain.log and ~/.local/share/opencode/log/opencode.log using defined start/end markers; record method in health notes.",
+      "Runs per day: count chain/run entries per calendar day in those logs.",
+      "Queue length per dept: count non-empty actionable items in docs/org/queues/*.md; record method.",
+      "Cost/token usage: unknown from local logs unless provider logs exist; no paid keys/plans assumed; no invented dollar/token figures.",
+      "Stuck run threshold operational: flag if no new log output for 10+ minutes (proposed); verify by log mtime/last timestamps when available."
+    ],
+    "single_lane": "ONE OpenCode run at a time. Queue items serialized. Pick next: dept head takes highest-priority non-blocked item from queue file (section 1 order), checks approval inbox; if gated move to inbox and take next. Record choice in handoff note."
+  },
+  "health_check": {
+    "owner": "Lauren (AR Manager)",
+    "output_dir": "docs/org/health/",
+    "output_pattern": "YYYY-MM-DD.md",
+    "finds": ["idle agents", "stuck runs (>10 min no log output, proposed rule)", "duplicated agents or duplicated work (cross-check docs/org/memory/task-registry.md)"],
+    "rule": "Proposals only; never retire, delete, or install anything without Mozi's yes. Also report gaps and dropped items per launch tracker."
+  },
+  "tooling": {
+    "steps": [
+      "Dept heads may SEARCH GitHub read-only for skills/tools/deps/libraries (no download/install/clone/run).",
+      "Record each find via docs/org/templates/tool-request.md and queue in dept queue (proposal only).",
+      "R&D performs technical validation: licence, maintenance/activity, code read, fit for HV, risk (no install).",
+      "R&D returns ONE verdict to Mozi: APPROVED, BETTER ALTERNATIVE FOUND (name it), or REJECTED, with evidence (links, licence, last commit date, what was read) via docs/org/templates/tool-verdict.md.",
+      "Data Security and Cyber Security does a SECOND CHECK on code/dependencies before any install (read-only/advisory).",
+      "Verdict goes through docs/org/approval-inbox.md; waits for Mozi. Nothing installed/downloaded/cloned/run until Mozi says yes. No paid tools/keys without Mozi yes."
+    ],
+    "templates": [
+      "docs/org/templates/tool-request.md",
+      "docs/org/templates/tool-verdict.md"
+    ]
+  },
+  "discipline": {
+    "warning_policy": "A cracked or low-performing agent gets ONE warning; second mistake means a substitute agent replaces it. Every warning and every replacement reported to Mozi each time with evidence. Nothing else deleted.",
+    "log_file": "docs/org/warnings-replacements-log.md"
+  },
+  "capacity": {
+    "report_file": "docs/org/capacity-report.md",
+    "rule": "Measured only; to-measure list included. Lauren identifies improvement areas and proposes missing agents with designation/scope (proposals only, nothing installed)."
+  },
+  "launch_tracker": {
+    "file": "docs/org/launch-tracker.md",
+    "rule": "Build runs 24h intent until launch with nothing missed/dropped; Lauren daily health check reports gaps/dropped items."
+  },
+  "shared_memory": {
+    "dir": "docs/org/memory/",
+    "files": ["README.md", "task-registry.md", "decisions.md", "finished-outputs.md", "standing-corrections.md", "open-questions.md"],
+    "rule": "Read registry before starting; write when finishing; no work without registry entry. Lauren owns registry and checks duplicates in daily health check."
+  }
+}
