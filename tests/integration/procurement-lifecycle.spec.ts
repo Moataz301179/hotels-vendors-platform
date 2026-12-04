@@ -367,7 +367,7 @@ describe('procurement lifecycle against the isolated database', () => {
     const { assignment: funderAssignment } = await secondAssignmentResponse.json() as { assignment: { id: string } };
     await expect(prisma.invoice.count({ where: { orderId: order.id } })).resolves.toBe(0);
     asActor({ id: ids.funderUser, tenantId: ids.funderTenant, platformRole: 'FACTORING', role: 'OWNER', factoringCompanyId });
-    const guaranteeReference = `FUNDER-GUARANTEE-${run.slice(0, 8)}`;
+    const guaranteeReference = 'FND-2026-0001';
     expect((await decideOrderFunder(request('https://hotelsvendors.test/api/v2/funding/order-assignment', { assignmentId: funderAssignment.id, decision: 'ACCEPT', reference: guaranteeReference }, 'PATCH'))).status).toBe(200);
     await expect(prisma.order.findUniqueOrThrow({ where: { id: order.id }, select: { status: true, paymentGuaranteed: true, paymentGuaranteeReference: true } })).resolves.toEqual({ status: 'CONFIRMED', paymentGuaranteed: true, paymentGuaranteeReference: guaranteeReference });
     await expect(prisma.invoice.count({ where: { orderId: order.id } })).resolves.toBe(0);
@@ -540,7 +540,7 @@ describe('procurement lifecycle against the isolated database', () => {
     expect(funderSelection.status).toBe(201);
     const { assignment: funderAssignment } = await funderSelection.json() as { assignment: { id: string } };
     asActor({ id: ids.funderUser, tenantId: ids.funderTenant, platformRole: 'FACTORING', role: 'OWNER', factoringCompanyId });
-    expect((await decideOrderFunder(request('https://hotelsvendors.test/api/v2/funding/order-assignment', { assignmentId: funderAssignment.id, decision: 'ACCEPT', reference: `FUNDER-MATCHED-${run.slice(0, 8)}` }, 'PATCH'))).status).toBe(200);
+    expect((await decideOrderFunder(request('https://hotelsvendors.test/api/v2/funding/order-assignment', { assignmentId: funderAssignment.id, decision: 'ACCEPT', reference: 'FND-2026-0002' }, 'PATCH'))).status).toBe(200);
     const matchedMoney = await prisma.order.findUniqueOrThrow({ where: { id: order.id }, select: { subtotal: true, shippingCost: true, vatAmount: true, total: true } });
     asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
     const matchedInvoiceResponse = await submitInvoice(request('https://hotelsvendors.test/api/v2/invoices', { invoiceNumber: `IT-MATCHED-INV-${run.slice(0, 12)}`, orderId: order.id,

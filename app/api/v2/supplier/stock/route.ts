@@ -52,7 +52,7 @@ function validateRows(items:z.infer<typeof stockUploadItemSchema>[]) {
     const errors:string[]=[];
     if(seen.has(item.supplierSku)) errors.push('DUPLICATE_SUPPLIER_SKU_IN_UPLOAD');
     seen.add(item.supplierSku);
-    if(bufferBps<MINIMUM_BUFFER_BPS) errors.push(`BUFFER_BELOW_MINIMUM:${bufferBps}`);
+    if(bufferBps<MINIMUM_BUFFER_BPS) errors.push(`Cash price is ${(bufferBps/100).toFixed(bufferBps%100===0?0:1)}% below credit price, needs at least 8%`);
     return {row:index+2,sku:item.sku,supplierSku:item.supplierSku,quantity:item.quantity,bufferBps,valid:errors.length===0,errors};
   });
 }

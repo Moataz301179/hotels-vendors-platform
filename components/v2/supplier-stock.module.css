@@ -21,6 +21,8 @@
 .chipOk{background:#e4f1e9;color:#25624a}
 .chipBlocked{background:#fff1f0;color:#b0432f}
 .uploadArea{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.uploadArea label{display:grid;gap:8px;min-width:220px;color:var(--ink);font-size:12px;font-weight:700;align-content:start}
+.uploadArea label input{margin-top:2px;min-height:42px}
 .btnUpload{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .btnUpload:hover{border-color:var(--muted)}
 .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:14px;cursor:pointer;border:1px solid transparent;background:var(--blue);color:#DAD8D8}
@@ -32,4 +34,4 @@
 .preview{max-width:100%;max-height:200px;border:1px solid var(--line);border-radius:6px;margin-top:12px}
 .blockReason{display:block;font-size:11px;color:#b0432f;margin-top:2px}
 .disclaimer{padding-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
-@media(max-width:760px){.hero{flex-direction:column;align-items:flex-start}.table{font-size:11px}}
+@media(max-width:760px){.hero{flex-direction:column;align-items:flex-start}.table{font-size:11px}.uploadArea{flex-direction:column;align-items:stretch}.uploadArea label{min-width:0;width:100%}}

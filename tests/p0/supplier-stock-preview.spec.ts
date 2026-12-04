@@ -34,7 +34,7 @@ describe('supplier stock preview confirmation',()=>{
   });
   it('returns row-level duplicate and buffer errors',async()=>{
     const body=await (await POST(request({source:'EXCEL',mode:'PREVIEW',items:[row,{...row,sku:'SAMPLE-LOW',supplierSku:'SAMPLE-LOW',cashPrice:9.5}]}))).json();
-    expect(body.invalid).toBe(1);expect(body.rows[1].errors[0]).toContain('BUFFER_BELOW_MINIMUM');
+    expect(body.invalid).toBe(1);expect(body.rows[1].errors[0]).toContain('at least 8%');
     expect(m.createStock).not.toHaveBeenCalled();
   });
   it('allows a confirmed phone manual update without a desk preview',async()=>{

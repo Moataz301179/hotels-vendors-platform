@@ -58,6 +58,7 @@ export function SupplierStockClient() {
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i];
       const sku = String(r.sku ?? r.SKU ?? '').trim();
+      const productName = String(r.productName ?? r['Product Name'] ?? r.name ?? r.Name ?? '').trim() || null;
       const barcode = String(r.barcode ?? r.Barcode ?? '').trim();
       const size = String(r.size ?? r.Size ?? '').trim() || null;
       const batch = String(r.batch ?? r.Batch ?? '').trim() || null;
@@ -74,9 +75,9 @@ export function SupplierStockClient() {
       const bufferBps = creditPrice > 0 ? Math.round(((creditPrice - cashPrice) / creditPrice) * 10000) : 0;
       const bufferPct = `${(bufferBps / 100).toFixed(1)}%`;
       const blocked = bufferBps < 800;
-      const blockReason = blocked ? `Buffer ${bufferBps} bps < 800 bps minimum` : null;
+      const blockReason = blocked ? `Cash price is ${bufferPct.replace('.0','')} below credit price, needs at least 8%` : null;
 
-      stockRows.push({ sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice, bufferBps, bufferPct, blocked, blockReason, matched: false });
+      stockRows.push({ productName, sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice, bufferBps, bufferPct, blocked, blockReason, matched: false });
     }
     return { rows: stockRows, errors: errs };
   }, []);
@@ -144,7 +145,7 @@ export function SupplierStockClient() {
       const preview=await requestJson<{previewHash:string;rows:Array<{supplierSku:string;valid:boolean;errors:string[]}>;errors:Array<{row:number;sku:string;errors:string[]}>}>('/api/v2/supplier/stock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({source:'EXCEL',mode:'PREVIEW',items,notes:'Desktop Excel stock preview'})});
       const bySku=new Map(preview.rows.map(row=>[row.supplierSku,row]));
       setResults(res.rows.map(row=>{const server=bySku.get(row.sku);return {...row,blocked:server?!server.valid:row.blocked,blockReason:server?.errors.join(', ')||row.blockReason}}));
-      setErrors([...res.errors,...preview.errors.map(error=>`Row ${error.row} (${error.sku}): ${error.errors.join(', ')}`)]);
+      setErrors([...res.errors,...preview.errors.map(error=>`Row ${error.row}: ${error.errors.join(', ')}`)]);
       setPreviewHash(preview.previewHash);
     } catch (e) {
       setErrors([e instanceof Error ? e.message : 'Excel parse failed']);
@@ -159,8 +160,8 @@ export function SupplierStockClient() {
     <header className={styles.hero}>
       <div>
         <span className="eyebrow">Supplier Stock Upload</span>
-        <h2>Upload Excel. Buffer {'<'} 8% = BLOCKED row.</h2>
-        <p>Excel: sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice. Buffer = (credit - cash) / credit.</p>
+        <h2>Review stock before saving.</h2>
+        <p>Use an Excel file with sku, barcode, size, batch, expiry, qty, creditPrice and cashPrice. Rows that need correction are shown before anything is saved.</p>
       </div>
       <div className={styles.metrics} aria-label="Stock upload summary">
         <div className={styles.metric}><span>Rows</span><strong>{results.length}</strong></div>
@@ -168,7 +169,7 @@ export function SupplierStockClient() {
       </div>
     </header>
 
-    {inventory.length>0 ? <section className={styles.section} aria-labelledby="stored-stock-title"><div className={styles.sectionHead}><div><span className="eyebrow">Stored stock</span><h2 id="stored-stock-title">Current supplier stock</h2><p>Product names come from your catalogue records.</p></div><CheckCircle2 size={24} aria-hidden="true" /></div><div className={styles.table}><table className="table"><thead><tr><th>Product</th><th>Quantity</th><th>Credit</th><th>Cash</th><th>Location</th></tr></thead><tbody>{inventory.slice(0,8).map(row=><tr key={row.stockId}><td><strong>{row.productName||'Catalogue item'}</strong><small className={styles.uuid}>{row.sku}</small></td><td>{row.quantity} {row.unitOfMeasure}</td><td>{row.creditPrice==null?'—':`${row.creditPrice.toLocaleString()} EGP`}</td><td>{row.cashPrice==null?'—':`${row.cashPrice.toLocaleString()} EGP`}</td><td>{row.location}</td></tr>)}</tbody></table></div></section>:null}
+    {inventory.length>0 ? <section className={styles.section} aria-labelledby="stored-stock-title"><div className={styles.sectionHead}><div><span className="eyebrow">Stored stock</span><h2 id="stored-stock-title">Current supplier stock</h2><p>Product names come from your catalogue records.</p></div><CheckCircle2 size={24} aria-hidden="true" /></div><div className={styles.table}><table className="table"><thead><tr><th>Product</th><th>Quantity</th><th>Credit</th><th>Cash</th><th>Location</th></tr></thead><tbody>{inventory.slice(0,8).map(row=><tr key={row.stockId}><td><strong>{row.productName||'Catalogue item'}</strong></td><td>{row.quantity} {row.unitOfMeasure}</td><td>{row.creditPrice==null?'—':`${row.creditPrice.toLocaleString()} EGP`}</td><td>{row.cashPrice==null?'—':`${row.cashPrice.toLocaleString()} EGP`}</td><td>{row.location}</td></tr>)}</tbody></table></div></section>:null}
 
     {errors.length > 0 && <div className={`${styles.notice} ${styles.noticeError}`} role="alert"><ul>{errors.map((e, i) => <li key={i}>{e}</li>)}</ul></div>}
 
@@ -177,7 +178,7 @@ export function SupplierStockClient() {
         <div>
           <span className="eyebrow">Excel upload</span>
           <h2 id="excel-upload-title">Upload stock via Excel</h2>
-          <p>Headers: sku, barcode, size, batch, expiry, qty, creditPrice, cashPrice. Buffer {'<'} 8% → BLOCKED row.</p>
+          <p>Required columns: sku, barcode, size, batch, expiry, qty, creditPrice and cashPrice. The cash price must be at least 8% below the credit price.</p>
         </div>
         <FileSpreadsheet size={24} aria-hidden="true" />
       </div>
@@ -196,8 +197,8 @@ export function SupplierStockClient() {
       <div className={styles.sectionHead}>
         <div>
           <span className="eyebrow">Validated rows</span>
-          <h2 id="results-title">Buffer check results</h2>
-          <p>GREEN = buffer ≥ 8%. RED = BLOCKED (buffer {'<'} 8%).</p>
+          <h2 id="results-title">Upload preview</h2>
+          <p>Ready rows can be saved. Rows needing correction stay unsaved until fixed.</p>
         </div>
         <CheckCircle2 size={24} aria-hidden="true" />
       </div>
@@ -207,19 +208,19 @@ export function SupplierStockClient() {
             <thead>
               <tr>
                 <th>Product</th><th>Barcode</th><th>Size</th><th>Batch</th><th>Expiry</th>
-                <th>Qty</th><th>Credit</th><th>Cash</th><th>Buffer</th><th>Status</th>
+                <th>Qty</th><th>Credit</th><th>Cash</th><th>Price gap</th><th>Check</th>
               </tr>
             </thead>
             <tbody>
               {results.map((r, i) => (
                 <tr key={r.sku + i} className={r.blocked ? styles.rowBlocked : ''}>
-                  <td><strong>{r.productName || r.sku}</strong>{r.productName?<small className={styles.uuid}>{r.sku}</small>:null}</td><td className={styles.uuid}>{r.barcode}</td>
+                  <td><strong>{r.productName || r.sku}</strong></td><td className={styles.uuid}>{r.barcode}</td>
                   <td>{r.size ?? '—'}</td><td>{r.batch ?? '—'}</td><td>{r.expiry ?? '—'}</td>
                   <td className={styles.numeric}>{r.qty}</td>
                   <td className={styles.numeric}>{r.creditPrice.toLocaleString('en-EG')} EGP</td>
                   <td className={styles.numeric}>{r.cashPrice.toLocaleString('en-EG')} EGP</td>
                   <td className={styles.numeric}>{r.bufferPct}</td>
-                  <td><span className={`chip ${r.blocked ? styles.chipBlocked : styles.chipOk}`}>{r.blocked ? 'BLOCKED' : 'OK'}</span>
+                  <td><span className={`chip ${r.blocked ? styles.chipBlocked : styles.chipOk}`}>{r.blocked ? 'Needs correction' : 'Ready'}</span>
                     {r.blocked && <span className={styles.blockReason}>{r.blockReason}</span>}</td>
                 </tr>
               ))}
@@ -234,7 +235,7 @@ export function SupplierStockClient() {
         <div>
           <span className="eyebrow">Save to stock</span>
           <h2 id="save-title">Store the validated rows</h2>
-          <p>Only rows with a buffer of at least 8% are stored, with both prices. Re-uploading the same SKU updates that row instead of duplicating it.</p>
+          <p>Nothing is saved until you confirm this preview. Only ready rows are saved; re-uploading the same SKU updates that row.</p>
         </div>
         <CheckCircle2 size={24} aria-hidden="true" />
       </div>
@@ -246,11 +247,11 @@ export function SupplierStockClient() {
           <input value={stockLocation} onChange={(event) => {setStockLocation(event.target.value);setPreviewHash('');}} maxLength={100} />
         </label>
         <button className="btn btn-blue" onClick={handleSave} disabled={saving || results.length === 0 || !previewHash}>
-          {saving ? 'Saving…' : `Save ${results.filter((row) => !row.blocked).length} rows to stock`}
+          {saving ? 'Saving…' : `Confirm and save ${results.filter((row) => !row.blocked).length} ${results.filter((row) => !row.blocked).length === 1 ? 'row' : 'rows'}`}
         </button>
       </div>
       {saved && <p role="status">{saved}</p>}
-      <p className="muted">{inventoryCount === null ? 'Stored stock could not be read for this account.' : `${inventoryCount} stock rows are stored for this Vendor account.`}</p>
+      <p className="muted">{inventoryCount === null ? 'Stored stock could not be read for this account.' : inventoryCount === 1 ? '1 stock row is stored for this Vendor account.' : `${inventoryCount} stock rows are stored for this Vendor account.`}</p>
     </section>
 
     <p className={styles.disclaimer}>
