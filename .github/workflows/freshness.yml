@@ -1,0 +1,32 @@
+name: Freshness
+
+on:
+  push:
+    branches-ignore:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Make origin/main available
+        run: git fetch --no-tags origin main:refs/remotes/origin/main
+
+      - name: Check branch freshness
+        run: node scripts/freshness-check.mjs
+        env:
+          FRESHNESS_MAX_COMMITS_BEHIND: "30"
