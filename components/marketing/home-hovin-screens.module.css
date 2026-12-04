@@ -66,9 +66,9 @@
 :global([data-hovin-theme="dark"]) .sheet small { color: #A99DAC; }
 :global([data-hovin-theme="dark"]) .sheet strong { color: #F4EFF5; }
 :global([data-hovin-theme="dark"]) .sheet em,:global([data-hovin-theme="dark"]) .cta em { color: #A99DAC; }
-:global([data-hovin-theme="dark"]) .sheet button,:global([data-hovin-theme="dark"]) .cta button { background: #7B5C90; }
+:global([data-hovin-theme="dark"]) .sheet button,:global([data-hovin-theme="dark"]) .cta button { background: #0A7517; }
 :global([data-hovin-theme="dark"]) .sheet button[data-press="1"],:global([data-hovin-theme="dark"]) .cta button[data-press="1"] { background: #D9CFDB; color: #151215; }
-:global([data-hovin-theme="dark"]) .doneRow i { background: #7B5C90; }
+:global([data-hovin-theme="dark"]) .doneRow i { background: #0A7517; }
 :global([data-hovin-theme="dark"]) .doneRow strong { color: #F4EFF5; }
 :global([data-hovin-theme="dark"]) .doneRow span { color: #A99DAC; }
 :global([data-hovin-theme="dark"]) .search { background: #1B171E; border: 1px solid #2E2832; color: #F4EFF5; }
@@ -87,7 +87,7 @@
 :global([data-hovin-theme="dark"]) .themeBox p { color: #A99DAC; }
 :global([data-hovin-theme="dark"]) .seg { border: 1px solid #2E2832; }
 :global([data-hovin-theme="dark"]) .seg span { color: #F4EFF5; }
-:global([data-hovin-theme="dark"]) .seg i { background: #7B5C90; }
+:global([data-hovin-theme="dark"]) .seg i { background: #0A7517; }
 :global([data-hovin-theme="dark"]) .seg[data-dark="1"] span:first-of-type { color: #F4EFF5; }
 
 /* Final set overrides, tokens defined on .screen in hovin-hero-phones.module.css */

@@ -52,10 +52,10 @@
 :global([data-hovin-theme="dark"]) .card strong { color: #F4EFF5; }
 :global([data-hovin-theme="dark"]) .card p { border-top: 1px solid #2E2832; color: #A99DAC; }
 :global([data-hovin-theme="dark"]) .card p b { color: #F4EFF5; }
-:global([data-hovin-theme="dark"]) .card button { background: #7B5C90; }
+:global([data-hovin-theme="dark"]) .card button { background: #0A7517; }
 :global([data-hovin-theme="dark"]) .card button[data-press="1"] { background: #D9CFDB; color: #151215; }
 :global([data-hovin-theme="dark"]) .card em { color: #A99DAC; }
-:global([data-hovin-theme="dark"]) .done i { background: #7B5C90; }
+:global([data-hovin-theme="dark"]) .done i { background: #0A7517; }
 :global([data-hovin-theme="dark"]) .done span { color: #A99DAC; }
 :global([data-hovin-theme="dark"]) .nav { color: #A99DAC; background: #1B171E; border-top: 1px solid #2E2832; }
 :global([data-hovin-theme="dark"]) .nav span:nth-child(2) { color: #F4EFF5; }
