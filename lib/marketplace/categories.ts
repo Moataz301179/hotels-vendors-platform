@@ -57,7 +57,7 @@ export const HOTEL_CATEGORIES: HotelCategory[] = [
     labelAr: "المستلزمات التشغيلية",
     description: "Operating Supplies & Equipment — uniforms, stationery, key cards, daily consumables",
     icon: "Briefcase",
-    color: "bg-violet-500/15 text-violet-400 border-violet-500/30",
+    color: "bg-[#473F50]/15 text-[#473F50] border-[#473F50]/30",
     examples: ["Staff Uniforms", "Key Cards", "Stationery", "Office Supplies", "Name Badges"],
     keywords: ["uniform", "supply", "stationery", "office", "key card", "consumable", "operation"],
   },
