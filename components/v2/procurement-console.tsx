@@ -7,7 +7,6 @@ import { requestJson } from '@/lib/v2-http';
 import { addProductToRequestList, removeRecordedRequestListItems, setRequestListQuantity, type RequestListItem } from '@/lib/procurement/request-list';
 import { OPERATING_GROUPS, operatingCategory } from '@/lib/directory/operating-category';
 import { ProcurementAssistant } from './procurement-assistant';
-import { FeeCalculator } from './fee-calculator';
 
 type Product = { id: string; name: string; sku: string; category: string; images: string[]; unitOfMeasure: string; requestForQuote: boolean };
 type Quote = { id: string; reference: string; quantity: number; currency: string; validUntil: string | null; rfq: { id: string; requestedQty: number; status: string; responseDeadline?: string | null; supplierGrantCount?: number; product: { id: string; name: string; sku: string; unitOfMeasure: string } | null }; cost: { productCost: number | null; deliveryCost: number | null; taxCost: number | null; totalCost: number | null; totalCostState: 'KNOWN' | 'INCOMPLETE' } };
@@ -236,7 +235,6 @@ export function ProcurementConsole() {
 
   return <section style={{ marginTop: 28 }}>
     <ProcurementAssistant />
-    <FeeCalculator />
     <div className="workbench-statusrow">
       <Link className="workbench-status-pill" href="/orders?view=receiving"><strong>Receiving queue</strong><span>Confirm quantities and attach evidence</span></Link>
       <button type="button" className="workbench-status-pill" onClick={() => setActivePanel('catalogue')}><strong>Sourcing queue</strong><span>{queuedRequirements} in controlled sourcing</span></button>
