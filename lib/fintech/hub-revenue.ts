@@ -248,7 +248,11 @@ export async function calculateHubRevenue(params: HubRevenueParams): Promise<Hub
   });
   const grossAmount = Number(invoice?.total ?? 0);
 
-  const platformFeeRate = 0.025;
+  const feeSettings = await prisma.platformSettings.findFirst({ select: { platformFeeRate: true }, orderBy: { updatedAt: "desc" } });
+  if (!feeSettings || feeSettings.platformFeeRate === null || feeSettings.platformFeeRate === undefined) {
+    throw new Error("PLATFORM_FEE_RATE_NOT_SET");
+  }
+  const platformFeeRate = Number(feeSettings.platformFeeRate) / 100;
   const factoringFee = grossAmount * partnerDiscountRate;
   const netPlatformFee = grossAmount * platformFeeRate;
 

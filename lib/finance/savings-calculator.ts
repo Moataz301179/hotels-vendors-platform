@@ -169,28 +169,6 @@ export async function generateDynamicTcpReport(orderId: string): Promise<Dynamic
     explanation: `Offline orders lack digital audit trails. ~${(market.disputeLossRate * 100).toFixed(0)}% of offline orders result in unresolved disputes (wrong quantity, damaged goods, missing items). Our platform captures every step with photos, signatures, and timestamps.`,
   });
 
-  // 7. Platform Fee (on platform side only)
-  const platformFeeRate = 0.025;
-  const platformFee = orderTotal * platformFeeRate;
-  lineItems.push({
-    label: "Platform Service Fee",
-    offlineCost: 0,
-    platformCost: platformFee,
-    savings: -platformFee,
-    explanation: `Our platform fee is ${(platformFeeRate * 100).toFixed(1)}% of order value. This covers ETA compliance, factoring facilitation, logistics optimization, and AI insights.`,
-  });
-
-  // 8. Factoring Fee (on platform side only, if applicable)
-  const factoringFeeRate = 0.02;
-  const factoringFee = orderTotal * factoringFeeRate;
-  lineItems.push({
-    label: "Factoring Service Fee",
-    offlineCost: 0,
-    platformCost: factoringFee,
-    savings: -factoringFee,
-    explanation: `Factoring partner charges ${(factoringFeeRate * 100).toFixed(1)}% to guarantee supplier payment within 48 hours. This eliminates your supplier's cost of capital and strengthens your negotiation position.`,
-  });
-
   // Totals
   const totalOfflineCost = lineItems.reduce((s, item) => s + item.offlineCost, 0);
   const totalPlatformCost = lineItems.reduce((s, item) => s + item.platformCost, 0);
