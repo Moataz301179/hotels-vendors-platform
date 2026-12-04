@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, AlertTriangle, RefreshCw, FileText, TrendingUp } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
 
@@ -33,6 +33,10 @@ export function EtaConnectPanel() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    void load();
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
