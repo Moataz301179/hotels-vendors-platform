@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return s}});var u=r(d[0]),n=r(d[1]),t=r(d[2]),o=r(d[3]);function s(){const s=(0,n.usePhoneContext)(),f=(0,u.useRouter)();return(0,o.jsx)(t.HandoffSurface,{queued:s.queued,onOpenDesk:()=>f.push("/desk")})}},765,[781,784,790,6]);

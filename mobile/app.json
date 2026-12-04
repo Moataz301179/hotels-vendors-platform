@@ -7,8 +7,8 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#303234",
-    "primaryColor": "#5B92FE",
+    "backgroundColor": "#0A090C",
+    "primaryColor": "#0A7517",
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -50,7 +50,7 @@
           "image": "./assets/splash-lockup.png",
           "imageWidth": 240,
           "resizeMode": "contain",
-          "backgroundColor": "#303234"
+          "backgroundColor": "#0A090C"
         }
       ],
       "@clerk/expo-native-components"
@@ -74,7 +74,7 @@
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#2b2d2f"
+        "backgroundColor": "#0A090C"
       },
       "permissions": [
         "android.permission.CAMERA"

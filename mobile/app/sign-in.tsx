@@ -9,6 +9,25 @@ import { colors, space } from "../src/theme";
 
 type SignInStep = "email" | "code";
 
+const SEND_TIMEOUT_MS = 15000;
+const TIMED_OUT = Symbol("signin-timeout");
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(TIMED_OUT), ms);
+    work.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error) => { clearTimeout(timer); reject(error); },
+    );
+  });
+}
+
+function clerkErrorCode(error: unknown) {
+  if (!error || typeof error !== "object") return null;
+  const candidate = error as { code?: string; errors?: Array<{ code?: string }> };
+  return candidate.code ?? candidate.errors?.[0]?.code ?? null;
+}
+
 function clerkErrorMessage(error: unknown) {
   if (!error || typeof error !== "object") return null;
   const candidate = error as {
@@ -39,16 +58,19 @@ export default function SignIn() {
       setError(t("signin.emailRequired"));
       return;
     }
-    if (!signIn) return;
+    if (!signIn) {
+      setError(t("signin.cannotStart"));
+      return;
+    }
 
     setBusy(true);
     setError(null);
     try {
       if (signIn.id) {
-        const { error: resetError } = await signIn.reset();
+        const { error: resetError } = await withTimeout(signIn.reset(), SEND_TIMEOUT_MS);
         if (resetError) throw resetError;
       }
-      const { error: createError } = await signIn.create({ identifier });
+      const { error: createError } = await withTimeout(signIn.create({ identifier }), SEND_TIMEOUT_MS);
       if (createError) throw createError;
       const emailCodeFactors = signIn.supportedFirstFactors.filter(
         (factor): factor is Extract<(typeof signIn.supportedFirstFactors)[number], { strategy: "email_code" }> =>
@@ -59,14 +81,19 @@ export default function SignIn() {
         setError(t("signin.emailCodeUnavailable"));
         return;
       }
-      const { error: sendError } = await signIn.emailCode.sendCode({
-        emailAddressId: emailFactor.emailAddressId,
-      });
+      const { error: sendError } = await withTimeout(
+        signIn.emailCode.sendCode({ emailAddressId: emailFactor.emailAddressId }),
+        SEND_TIMEOUT_MS,
+      );
       if (sendError) throw sendError;
       setCode("");
       setStep("code");
     } catch (caught) {
-      setError(clerkErrorMessage(caught) ?? t("signin.failed"));
+      setError(
+        caught === TIMED_OUT || clerkErrorCode(caught) === "origin_invalid"
+          ? t("signin.cannotStart")
+          : clerkErrorMessage(caught) ?? t("signin.failed"),
+      );
     } finally {
       setBusy(false);
     }
@@ -77,18 +104,24 @@ export default function SignIn() {
       setError(t("signin.codeRequired"));
       return;
     }
-    if (!signIn) return;
+    if (!signIn) {
+      setError(t("signin.cannotStart"));
+      return;
+    }
 
     setBusy(true);
     setError(null);
     try {
-      const { error: verifyError } = await signIn.emailCode.verifyCode({ code: code.trim() });
+      const { error: verifyError } = await withTimeout(
+        signIn.emailCode.verifyCode({ code: code.trim() }),
+        SEND_TIMEOUT_MS,
+      );
       if (verifyError) throw verifyError;
       if (signIn.status !== "complete") {
         setError(t("signin.failed"));
         return;
       }
-      const { error: finalizeError } = await signIn.finalize();
+      const { error: finalizeError } = await withTimeout(signIn.finalize(), SEND_TIMEOUT_MS);
       if (finalizeError) throw finalizeError;
       router.replace("/");
     } catch (caught) {
