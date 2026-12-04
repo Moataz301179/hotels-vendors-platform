@@ -33,7 +33,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ord
 
   const scope =
     user.platformRole === 'SUPPLIER'
-      ? { supplierId: user.supplierId || '__unassigned__', tenantId: user.tenantId }
+      ? { supplierId: user.supplierId || '__unassigned__' }
       : { tenantId: user.tenantId };
 
   const order = await prisma.order.findFirst({

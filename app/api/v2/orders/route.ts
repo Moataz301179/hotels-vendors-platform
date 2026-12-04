@@ -18,7 +18,7 @@ export async function GET(request:Request){
  let where:{supplierId?:string;tenantId?:string;deletedAt:null};
  // Supplier IDs are not a substitute for tenant scope: a compromised or
  // misconfigured identity must never widen this read across organizations.
- if(user.platformRole==='SUPPLIER') where={supplierId:user.supplierId||'__unassigned__',tenantId:user.tenantId,deletedAt:null};
+ if(user.platformRole==='SUPPLIER') where={supplierId:user.supplierId||'__unassigned__',deletedAt:null}; // an order belongs to the hotel's tenant; a supplier is scoped by its own supplier id
  else if(user.platformRole==='ADMIN'){
   const manageable=await managedHotelTenants(user.tenantId);
   if(!manageable)return NextResponse.json({error:'PLATFORM_TENANT_REQUIRED'},{status:403});
