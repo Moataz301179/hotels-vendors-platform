@@ -1286,6 +1286,36 @@ model FactoringCompany {
   factoringRequests FactoringRequest[]
   invoices          Invoice[]
   users             User[]
+  networkLicence FunderNetworkLicence?
+}
+
+enum HvFunderVerificationStatus {
+  UNVERIFIED
+  VERIFIED
+  REVOKED_BY_HV
+}
+
+model FunderNetworkLicence {
+  // FRA-sourced fields. Values come from the official FRA factoring register.
+  funderId           String @id
+  funder             FactoringCompany @relation(fields: [funderId], references: [id], onDelete: Restrict)
+  fraLegalNameAr     String
+  fraLegalNameEn     String?
+  fraLicenceNumber   Int?
+  fraLicensedActivity String
+  fraLicenceDate     DateTime?
+  fraCompanyNumber   String?
+  fraSourceUrl       String?
+  fraDecisionNumber  String?
+  fraDecisionYear    Int?
+
+  // HotelsVendors internal controls. These are never labelled as FRA data.
+  hvVerifiedBy       String?
+  hvVerifiedOn       DateTime?
+  hvRecheckDue       DateTime?
+  hvStatus           HvFunderVerificationStatus @default(UNVERIFIED)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 }
 
 model CreditTransaction {

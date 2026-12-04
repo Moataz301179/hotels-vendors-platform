@@ -12,6 +12,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
+import { networkLicenceEligibility } from '@/lib/funding/network-licence';
 
 // ─────────────────────────────────────────
 // TYPES
@@ -138,6 +139,7 @@ export async function validateFactoringPartner(
   // Check partner exists and is active
   const partner = await prisma.factoringCompany.findUnique({
     where: { id: partnerId },
+    include: { networkLicence: true },
   });
 
   if (!partner) {
@@ -148,7 +150,8 @@ export async function validateFactoringPartner(
     return { valid: false, error: `Factoring partner is not active: ${partnerId} (status: ${partner.status})` };
   }
 
-  // Log the compliance check
+  const eligibility = networkLicenceEligibility(partner.networkLicence);
+  // Record the actual evidence result, never infer licensing from ACTIVE.
   await appendAuditEntry({
     entityName: "FACTORING_COMPANY",
     entityId: partnerId,
@@ -159,12 +162,14 @@ export async function validateFactoringPartner(
       partnerId,
       partnerName: partner.name,
       partnerStatus: partner.status,
-      checkType: "FRA_LICENSE_VALIDATION",
-      result: "PASSED",
+      checkType: "NETWORK_LICENCE_EVIDENCE_CHECK",
+      selectable: eligibility.selectable,
+      reason: eligibility.reason,
+      hvVerifiedOn: eligibility.hvVerifiedOn,
     },
   });
 
-  return { valid: true };
+  return eligibility.selectable ? { valid: true } : { valid: false, error: eligibility.reason ?? 'LICENCE_UNVERIFIED' };
 }
 
 /**
