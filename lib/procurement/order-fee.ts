@@ -4,6 +4,17 @@
  * moment of placement; the order keeps the rate and the amount for good.
  */
 export type OrderFeeSettings = { platformFeeRate: number | null; minOrderFee: number | null; maxOrderFee: number | null };
+export const SUPPLIER_PLATFORM_FEE_PERCENT = 1;
+
+/** Fixed supplier-paid fee. The hotel total is never increased by this amount. */
+export function supplierFeeFromMerchandise(base: number | string | null | undefined) {
+  if (base === null || base === undefined || base === '') throw new Error('MERCHANDISE_SUBTOTAL_REQUIRED');
+  const merchandise = Number(base);
+  if (!Number.isFinite(merchandise) || merchandise < 0) throw new Error('MERCHANDISE_SUBTOTAL_REQUIRED');
+  const baseMinor = Math.round(merchandise * 100);
+  const feeMinor = Math.round(baseMinor * SUPPLIER_PLATFORM_FEE_PERCENT / 100);
+  return { base: baseMinor / 100, rate: SUPPLIER_PLATFORM_FEE_PERCENT, amount: feeMinor / 100 };
+}
 
 export function orderFeeFromSetting(base: number | null, settings: OrderFeeSettings | null) {
   if (base === null || !Number.isFinite(base)) return { base: null, rate: 0, amount: 0 };

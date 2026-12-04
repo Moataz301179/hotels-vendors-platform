@@ -9,6 +9,7 @@ import { hasPermission } from "@/lib/auth/rbac";
 import { scrubMessages, scrubPii } from "@/lib/ai/pii-scrubber";
 import { sanitizeMessages } from "@/lib/ai/sanitization";
 import { scrubAssistantOutput } from "@/lib/ai/assistant-output-scrubber";
+import { concernsPlatformRemuneration, HOTEL_PLATFORM_RESPONSE, hotelSafeAssistantOutput } from '@/lib/ai/hotel-fee-boundary';
 
 /** Minimum read access required before the assistant will run at all. */
 const ASSISTANT_ENTRY_PERMISSIONS = [
@@ -320,6 +321,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "You do not have permission to use the procurement assistant.", code: "ASSISTANT_PERMISSION_DENIED" }, { status: 403 });
   }
 
+  if (actor.platformRole === 'HOTEL' && concernsPlatformRemuneration(parsed.data.question)) {
+    return NextResponse.json({ text: HOTEL_PLATFORM_RESPONSE, content: HOTEL_PLATFORM_RESPONSE, toolsUsed: [], actions: [] },
+      { headers: { 'Cache-Control': 'private, no-store' } });
+  }
+
   // Client-supplied roles are untrusted. Only "user" turns are accepted;
   // system/assistant turns are discarded and never reach the model.
   const clientTurns = parsed.data.messages
@@ -346,7 +352,7 @@ export async function POST(req: Request) {
   const safeQuestion = scrubbedQuestion.messages[0]?.content ?? parsed.data.question;
 
   const tools = await collectProcurementTools(actor.tenantId, actor);
-  const feeTool = await feeCalculationTool(safeQuestion);
+  const feeTool = actor.platformRole === 'HOTEL' ? null : await feeCalculationTool(safeQuestion);
   if (feeTool && (await canUseTool(actor, "fee_calculation"))) tools.push(feeTool);
   const toolContext = tools.map((tool) => `${tool.name} [source=${tool.evidence.source}; scope=${tool.evidence.scope}; observedAt=${tool.evidence.observedAt}]: ${JSON.stringify(tool.result)}`).join("\n");
   const system: LLMMessage = {
@@ -386,7 +392,7 @@ export async function POST(req: Request) {
     { role: "assistant", content: result.content },
   ]);
   const leakChecked = scrubAssistantOutput(scrubbed.messages[scrubbed.messages.length - 1]?.content ?? result.content);
-  const content = leakChecked.text;
+  const content = actor.platformRole === 'HOTEL' ? hotelSafeAssistantOutput(leakChecked.text) : leakChecked.text;
   const storedQuestion = scrubbed.messages[0]?.content ?? safeQuestion;
   const safeTitle = scrubPii(storedQuestion.slice(0, 80)).scrubbed;
 
