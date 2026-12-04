@@ -1,0 +1,633 @@
+{
+  "generatedAt": "2026-12-02T18:05:11.219Z",
+  "shots": [
+    "shots/desktop-supplier-1-hook.png",
+    "shots/desktop-supplier-2-name.png",
+    "shots/desktop-supplier-3-role.png",
+    "shots/desktop-supplier-4-approve-no.png",
+    "shots/desktop-supplier-5-account.png",
+    "shots/desktop-supplier-6-sms.png",
+    "shots/desktop-supplier-7-verified.png",
+    "shots/desktop-hotel-1-hook.png",
+    "shots/desktop-hotel-2-name.png",
+    "shots/desktop-hotel-3-role.png",
+    "shots/desktop-hotel-4-approve-no.png",
+    "shots/desktop-hotel-5-account.png",
+    "shots/desktop-hotel-6-sms.png",
+    "shots/desktop-hotel-7-verified.png",
+    "shots/mobile-supplier-1-hook.png",
+    "shots/mobile-supplier-2-name.png",
+    "shots/mobile-supplier-3-role.png",
+    "shots/mobile-supplier-4-approve-no.png",
+    "shots/mobile-supplier-5-account.png",
+    "shots/mobile-supplier-6-sms.png",
+    "shots/mobile-supplier-7-verified.png",
+    "shots/mobile-hotel-1-hook.png",
+    "shots/mobile-hotel-2-name.png",
+    "shots/mobile-hotel-3-role.png",
+    "shots/mobile-hotel-4-approve-no.png",
+    "shots/mobile-hotel-5-account.png",
+    "shots/mobile-hotel-6-sms.png",
+    "shots/mobile-hotel-7-verified.png",
+    "shots/rtl-mobile-supplier-1-hook.png",
+    "shots/rtl-mobile-supplier-2-name.png",
+    "shots/rtl-mobile-supplier-3-role.png",
+    "shots/rtl-mobile-supplier-4-approve-no.png",
+    "shots/rtl-mobile-supplier-5-account.png",
+    "shots/rtl-mobile-supplier-6-sms.png",
+    "shots/rtl-mobile-supplier-7-verified.png",
+    "shots/rtl-mobile-hotel-1-hook.png",
+    "shots/rtl-mobile-hotel-2-name.png",
+    "shots/rtl-mobile-hotel-3-role.png",
+    "shots/rtl-mobile-hotel-4-approve-no.png",
+    "shots/rtl-mobile-hotel-5-account.png",
+    "shots/rtl-mobile-hotel-6-sms.png",
+    "shots/rtl-mobile-hotel-7-verified.png"
+  ],
+  "problems": [],
+  "perScreen": [
+    {
+      "track": "supplier",
+      "screen": "hook",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Sell to hotels that already know what they need.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "name",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "What's your company called?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "name"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "role",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "What's your role?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "role",
+        "role",
+        "role",
+        "role",
+        "otherRole"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "approve",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Can you sign for the company?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "approve",
+        "approve",
+        "signName",
+        "signMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "account",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Create your account.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "mobile",
+        "password",
+        "confirm"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "sms",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Enter the code.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "code",
+        "changeMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "verified",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Your account is ready",
+      "h1count": 1,
+      "chvCount": 1,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "hook",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "One basket. Every supplier. The best total.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "name",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "What's your hotel or group called?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "name"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "role",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "What's your role?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "role",
+        "role",
+        "role",
+        "role",
+        "otherRole"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "approve",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Can you approve spend?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "approve",
+        "approve",
+        "signName",
+        "signMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "account",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Create your account.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "mobile",
+        "password",
+        "confirm"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "sms",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Enter the code.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "code",
+        "changeMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "verified",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Your account is ready",
+      "h1count": 1,
+      "chvCount": 1,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "hook",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Sell to hotels that already know what they need.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "name",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "What's your company called?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "name"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "role",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "What's your role?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "role",
+        "role",
+        "role",
+        "role",
+        "otherRole"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "approve",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Can you sign for the company?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "approve",
+        "approve",
+        "signName",
+        "signMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "account",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Create your account.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "mobile",
+        "password",
+        "confirm"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "sms",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Enter the code.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "code",
+        "changeMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "verified",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Your account is ready",
+      "h1count": 1,
+      "chvCount": 1,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "hook",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "One basket. Every supplier. The best total.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "name",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "What's your hotel or group called?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "name"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "role",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "What's your role?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "role",
+        "role",
+        "role",
+        "role",
+        "otherRole"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "approve",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Can you approve spend?",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "approve",
+        "approve",
+        "signName",
+        "signMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "account",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Create your account.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "mobile",
+        "password",
+        "confirm"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "sms",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Enter the code.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "code",
+        "changeMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "verified",
+      "lang": "en",
+      "dir": "ltr",
+      "heading": "Your account is ready",
+      "h1count": 1,
+      "chvCount": 1,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "hook",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "بِع للفنادق التي تعرف ما تحتاجه بالفعل.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "name",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "ما اسم شركتك؟",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "name"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "role",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "ما دورك؟",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "role",
+        "role",
+        "role",
+        "role",
+        "otherRole"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "approve",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "هل يمكنك التوقيع عن الشركة؟",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "approve",
+        "approve",
+        "signName",
+        "signMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "account",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "أنشئ حسابك.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "mobile",
+        "password",
+        "confirm"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "sms",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "أدخل الرمز.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "code",
+        "changeMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "supplier",
+      "screen": "verified",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "حسابك جاهز",
+      "h1count": 1,
+      "chvCount": 1,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "hook",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "سلة واحدة. كل الموردين. أفضل إجمالي.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "name",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "ما اسم فندقك أو مجموعتك؟",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "name"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "role",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "ما دورك؟",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "role",
+        "role",
+        "role",
+        "role",
+        "otherRole"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "approve",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "هل يمكنك اعتماد المصروفات؟",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "approve",
+        "approve",
+        "signName",
+        "signMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "account",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "أنشئ حسابك.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "mobile",
+        "password",
+        "confirm"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "sms",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "أدخل الرمز.",
+      "h1count": 1,
+      "chvCount": 0,
+      "inputNames": [
+        "code",
+        "changeMobile"
+      ],
+      "tinyTargets": []
+    },
+    {
+      "track": "hotel",
+      "screen": "verified",
+      "lang": "ar",
+      "dir": "rtl",
+      "heading": "حسابك جاهز",
+      "h1count": 1,
+      "chvCount": 1,
+      "inputNames": [],
+      "tinyTargets": []
+    }
+  ],
+  "consoleErrors": []
+}

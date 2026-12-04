@@ -1,0 +1,411 @@
+{
+  "checks": [
+    {
+      "track": "supplier",
+      "screen": "hook",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 14242,
+      "arInk": 8676,
+      "enColors": 868,
+      "arColors": 960,
+      "enH1Ink": 5242,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 68,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 2525,
+      "arH1LeftMargin": 84,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0975
+    },
+    {
+      "track": "supplier",
+      "screen": "name",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 7990,
+      "arInk": 5848,
+      "enColors": 786,
+      "arColors": 802,
+      "enH1Ink": 2283,
+      "enH1LeftMargin": 24,
+      "enH1RightMargin": 82,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 656,
+      "arH1LeftMargin": 211,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0487
+    },
+    {
+      "track": "supplier",
+      "screen": "role",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 7779,
+      "arInk": 5115,
+      "enColors": 1372,
+      "arColors": 1376,
+      "enH1Ink": 1305,
+      "enH1LeftMargin": 24,
+      "enH1RightMargin": 141,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 366,
+      "arH1LeftMargin": 277,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.058
+    },
+    {
+      "track": "supplier",
+      "screen": "approve",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 14002,
+      "arInk": 11321,
+      "enColors": 1458,
+      "arColors": 1571,
+      "enH1Ink": 2309,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 104,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 1396,
+      "arH1LeftMargin": 67,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.1023
+    },
+    {
+      "track": "supplier",
+      "screen": "account",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 10642,
+      "arInk": 8311,
+      "enColors": 872,
+      "arColors": 908,
+      "enH1Ink": 1479,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 94,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 536,
+      "arH1LeftMargin": 228,
+      "arH1RightMargin": 26,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0792
+    },
+    {
+      "track": "supplier",
+      "screen": "sms",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 5117,
+      "arInk": 4096,
+      "enColors": 728,
+      "arColors": 757,
+      "enH1Ink": 1134,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 171,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 479,
+      "arH1LeftMargin": 252,
+      "arH1RightMargin": 26,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0405
+    },
+    {
+      "track": "supplier",
+      "screen": "verified",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 8437,
+      "arInk": 6241,
+      "enColors": 1139,
+      "arColors": 1231,
+      "enH1Ink": 1591,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 83,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 524,
+      "arH1LeftMargin": 237,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0555
+    },
+    {
+      "track": "hotel",
+      "screen": "hook",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 10936,
+      "arInk": 7325,
+      "enColors": 839,
+      "arColors": 939,
+      "enH1Ink": 4580,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 84,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 2454,
+      "arH1LeftMargin": 66,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.078
+    },
+    {
+      "track": "hotel",
+      "screen": "name",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 8597,
+      "arInk": 6941,
+      "enColors": 777,
+      "arColors": 805,
+      "enH1Ink": 2629,
+      "enH1LeftMargin": 24,
+      "enH1RightMargin": 102,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 1235,
+      "arH1LeftMargin": 83,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0543
+    },
+    {
+      "track": "hotel",
+      "screen": "role",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 8695,
+      "arInk": 6296,
+      "enColors": 1396,
+      "arColors": 1402,
+      "enH1Ink": 1305,
+      "enH1LeftMargin": 24,
+      "enH1RightMargin": 141,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 366,
+      "arH1LeftMargin": 277,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0659
+    },
+    {
+      "track": "hotel",
+      "screen": "approve",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 13720,
+      "arInk": 11282,
+      "enColors": 1438,
+      "arColors": 1584,
+      "enH1Ink": 1866,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 51,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 1315,
+      "arH1LeftMargin": 68,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0988
+    },
+    {
+      "track": "hotel",
+      "screen": "account",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 10580,
+      "arInk": 8326,
+      "enColors": 872,
+      "arColors": 910,
+      "enH1Ink": 1479,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 94,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 536,
+      "arH1LeftMargin": 228,
+      "arH1RightMargin": 26,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.079
+    },
+    {
+      "track": "hotel",
+      "screen": "sms",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 5055,
+      "arInk": 4111,
+      "enColors": 728,
+      "arColors": 759,
+      "enH1Ink": 1134,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 171,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 479,
+      "arH1LeftMargin": 252,
+      "arH1RightMargin": 26,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0402
+    },
+    {
+      "track": "hotel",
+      "screen": "verified",
+      "enSize": [
+        390,
+        844
+      ],
+      "arSize": [
+        390,
+        844
+      ],
+      "enInk": 8909,
+      "arInk": 6436,
+      "enColors": 1128,
+      "arColors": 1240,
+      "enH1Ink": 1591,
+      "enH1LeftMargin": 25,
+      "enH1RightMargin": 83,
+      "enH1Align": "start",
+      "enH1Direction": "ltr",
+      "enH1Font": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+      "arH1Ink": 524,
+      "arH1LeftMargin": 237,
+      "arH1RightMargin": 25,
+      "arH1Align": "start",
+      "arH1Direction": "rtl",
+      "arH1Font": "\"Noto Naskh Arabic\", \"Source Serif 4\", Georgia, serif",
+      "enArDiffFraction": 0.0584
+    }
+  ],
+  "issues": []
+}
