@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import styles from './network-licence-register.module.css';
 
 type Evidence={
   fraLegalNameAr:string;fraLegalNameEn:string|null;fraLicenceNumber:number|null;fraLicensedActivity:string;
@@ -56,26 +57,25 @@ export function NetworkLicenceRegister({administrator}:{administrator:boolean}) 
     const value=evidence?.[key];
     return value === null || value === undefined ? '' : String(value);
   };
-  return <section><header className="workspace-page-header"><div><h1>Network funder register</h1><p>Eligibility is based on recorded licence evidence. Evidence verification does not assign a funder to an order.</p></div></header>
-    <p role="status" aria-live="polite">{state}</p>
-    {funders.map(funder=><article key={funder.id} className="card" style={{padding:20,marginBlock:16}}>
-      <h2>{funder.name}</h2>
-      <p>{funder.eligibility.selectable && funder.eligibility.hvVerifiedOn
-        ? <>Verified by HV on {new Date(funder.eligibility.hvVerifiedOn).toLocaleDateString('en-GB',{timeZone:'UTC'})} · <a href={funder.evidence?.fraSourceUrl ?? undefined} target="_blank" rel="noreferrer">FRA source</a></>
-        : `Selection blocked: ${reasons[funder.eligibility.reason||''] || 'Evidence requires review.'}`}</p>
-      {administrator && <form onSubmit={event=>void save(event,funder)} style={{display:'grid',gap:12,maxWidth:640}}>
-        <fieldset><legend>FRA register evidence</legend><p>Authority: Egypt’s Financial Regulatory Authority · Licensed activity: factoring</p>
-        {fraFields.map(([key,label])=><label key={key} style={{display:'grid',gap:4}}>
+  return <section className={styles.register}><header className="workspace-page-header"><div><h1>Network funder register</h1><p>Eligibility is based on recorded licence evidence. Evidence verification does not assign a funder to an order.</p></div></header>
+    <p className={styles.summary} data-tone={state.toLowerCase().includes('unable')||state.toLowerCase().includes('not saved')?'error':undefined} role="status" aria-live="polite">{state}</p>
+    <div className={styles.funders}>{funders.map(funder=><article key={funder.id} className={`card ${styles.card}`}>
+      <div className={styles.cardHead}><div><h2>{funder.name}</h2><p>{funder.eligibility.selectable && funder.eligibility.hvVerifiedOn
+        ? <>Verified by HV on {new Date(funder.eligibility.hvVerifiedOn).toLocaleDateString('en-GB',{timeZone:'UTC'})}</>
+        : `Selection blocked: ${reasons[funder.eligibility.reason||''] || 'Evidence requires review.'}`}</p>{funder.evidence?.fraSourceUrl&&<p className={styles.source}><a href={funder.evidence.fraSourceUrl} target="_blank" rel="noreferrer">Open official FRA source</a></p>}</div><span className={`workspace-status-chip ${funder.eligibility.selectable?'':'is-warning'}`}>{funder.eligibility.selectable?'Verified':'Blocked'}</span></div>
+      {administrator && <form className={styles.form} onSubmit={event=>void save(event,funder)}>
+        <fieldset className={styles.fieldset}><legend>FRA register evidence</legend><p>Authority: Egypt’s Financial Regulatory Authority · Licensed activity: factoring</p><div className={styles.fields}>
+        {fraFields.map(([key,label])=><label key={key} className={`${styles.field} ${key==='fraSourceUrl'?styles.fieldWide:''}`}>
           {label}
-          <input name={key} required={key==='fraLegalNameAr'} type={key.endsWith('Date')?'date':'text'} defaultValue={key.endsWith('Date')?storedValue(funder.evidence,key).slice(0,10):storedValue(funder.evidence,key)||(key==='fraLegalNameAr'?funder.name:'')} />
-        </label>)}</fieldset>
-        <fieldset><legend>HV internal control — not FRA data</legend>
-        <label style={{display:'grid',gap:4}}>HV recheck due date<input name="hvRecheckDue" type="date" defaultValue={funder.evidence?.hvRecheckDue?.slice(0,10)||''} /></label>
-        <label style={{display:'grid',gap:4}}>HV verification status<select name="hvStatus" defaultValue={funder.evidence?.hvStatus||'UNVERIFIED'}><option value="UNVERIFIED">Unverified</option><option value="VERIFIED">Verified by HV — I checked the FRA evidence</option><option value="REVOKED_BY_HV">Revoked by HV</option></select></label>
-        <p>Saving “Verified by HV” records your identity and current date. It requires complete FRA fields, an official FRA link, and a future HV recheck date.</p>
+          <input name={key} required={key==='fraLegalNameAr'} type={key.endsWith('Date')?'date':'text'} defaultValue={key.endsWith('Date')?storedValue(funder.evidence,key).slice(0,10):storedValue(funder.evidence,key)} />
+        </label>)}</div></fieldset>
+        <fieldset className={styles.fieldset}><legend>HV internal control — not FRA data</legend><div className={styles.fields}>
+        <label className={styles.field}>HV recheck due date<input name="hvRecheckDue" type="date" defaultValue={funder.evidence?.hvRecheckDue?.slice(0,10)||''} /></label>
+        <label className={styles.field}>HV verification status<select name="hvStatus" defaultValue={funder.evidence?.hvStatus||'UNVERIFIED'}><option value="UNVERIFIED">Unverified</option><option value="VERIFIED">Verified by HV — I checked the FRA evidence</option><option value="REVOKED_BY_HV">Revoked by HV</option></select></label></div>
+        <p className={styles.note}>Saving “Verified by HV” records your identity and current date. It requires complete FRA fields, an official FRA link, and a future HV recheck date.</p>
         </fieldset>
-        <button type="submit" disabled={busy}>Save evidence</button>
+        <div className={styles.actions}><button className="btn btn-blue" type="submit" disabled={busy}>{busy?'Saving evidence…':'Save evidence'}</button></div>
       </form>}
-    </article>)}
+    </article>)}</div>
   </section>;
 }
