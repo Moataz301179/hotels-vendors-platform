@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 /**
  * Order Forwarding Webhook Engine
  * POST /api/v1/orders/forward
@@ -8,7 +9,8 @@
 
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { apiRoute, authenticate, success, error } from "@/lib/api-utils";
+import { apiRoute, authenticate, requirePermission, success, error } from "@/lib/api-utils";
+import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { z } from "zod";
 
 const ForwardSchema = z.object({
@@ -18,6 +20,8 @@ const ForwardSchema = z.object({
 
 export const POST = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
+  await requirePermission(auth, "order:update");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
   const body = await request.json();
   const { orderId, force } = ForwardSchema.parse(body);
 
@@ -72,20 +76,19 @@ export const POST = apiRoute(async (request: NextRequest) => {
     };
 
     try {
-      // Log dispatch to audit trail
-      await prisma.auditLog.create({
-        data: {
-          tenantId: auth.tenantId,
-          entityId: order.id,
-          actorId: "ORDER_FORWARDER",
-          actionType: "UPDATE",
-          changes: {
-            orderId: order.id,
-            supplierId,
-            itemCount: items.length,
-            payload: JSON.stringify(payload),
-            status: "dispatched",
-          },
+      // Log dispatch to audit trail (tamper-proof)
+      await appendAuditEntry({
+        tenantId: auth.tenantId,
+        entityId: order.id,
+        entityName: "ORDER",
+        actorId: auth.userId,
+        actionType: "UPDATE",
+        changes: {
+          event: "ORDER_FORWARDED",
+          orderId: order.id,
+          supplierId,
+          itemCount: items.length,
+          status: "dispatched",
         },
       });
 
@@ -110,7 +113,7 @@ export const POST = apiRoute(async (request: NextRequest) => {
   const allDispatched = results.every((r) => r.status === "dispatched");
   if (allDispatched) {
     await prisma.order.update({
-      where: { id: order.id },
+      where: { id: order.id, tenantId: auth.tenantId },
       data: { status: "IN_TRANSIT", updatedAt: new Date() },
     });
   }
@@ -121,4 +124,4 @@ export const POST = apiRoute(async (request: NextRequest) => {
     failed: results.filter((r) => r.status === "failed").length,
     results,
   });
-});
+}, { rateLimit: "api" });

@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 import { NextRequest } from "next/server";
 import { evaluateAuthority } from "@/lib/auth/authority-matrix";
 import { prisma } from "@/lib/prisma";
@@ -6,6 +7,7 @@ import { apiRoute, authenticate, success, error, audit, requirePermission } from
 export const POST = apiRoute(async (request: NextRequest, { params }: { params?: Promise<{ id: string }> }) => {
   const auth = await authenticate(request);
   await requirePermission(auth, "order:read");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
   const resolved = await params;
   if (!resolved) return error("Missing parameter", 400);
   const { id } = resolved;

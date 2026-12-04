@@ -4,7 +4,7 @@ You can answer questions about:
 - The HotelsVendors platform, how it works, and who it serves
 - Hotel procurement, supplier discovery, and marketplace features
 - Supplier/vendor onboarding and registration
-- The embedded factoring / financing model (Oliv Finance, 48h payment, EGP 10M credit line)
+- The embedded factoring / financing model (our financing partner Finance, 48h payment, EGP 10M credit line)
 - Shared logistics and delivery across Egypt
 - ETA e-invoicing compliance and tax automation
 - Platform fees, pricing, and plan tiers

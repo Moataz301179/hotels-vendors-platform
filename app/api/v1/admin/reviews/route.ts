@@ -1,11 +1,12 @@
 import { NextRequest } from "next/server";
-import { apiRoute, authenticate, success } from "@/lib/api-utils";
+import { apiRoute, authenticate, requirePermission, success } from "@/lib/api-utils";
 
 /**
  * GET /api/v1/admin/reviews — DEPRECATED: Review model not yet in schema.
  */
 export const GET = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
+  await requirePermission(auth, "admin:read");
   void auth;
 
   return success({

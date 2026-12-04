@@ -80,8 +80,8 @@ export async function generateEtaWaybill(
     version: "1.1",
     waybillId,
     transporterId,
-    supplierGstin: "382-910-112", // HotelsVendors placeholder
-    buyerGstin: "382-910-113", // Hotel's tax ID placeholder
+    supplierGstin: supplierGstin || "UNKNOWN", // Supplier GSTIN from order
+    buyerGstin: buyerGstin, // From order
     vehicleNumber,
     driverName,
     driverMobile,
@@ -122,3 +122,4 @@ export async function generateEtaWaybill(
 export function getHsnCode(category: string): string {
   return HSN_CODES[category] || HSN_CODES.DEFAULT;
 }
+

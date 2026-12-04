@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { OrderCreateSchema, PaginationSchema } from "@/lib/zod";
@@ -30,6 +31,7 @@ export const GET = apiRoute(async (request: NextRequest) => {
 export const POST = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
   await requirePermission(auth, "order:create");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
   const body = await request.json();
   const data = validateBody(OrderCreateSchema, body);
   const user = await prisma.user.findUnique({

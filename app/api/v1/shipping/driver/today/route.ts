@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { apiRoute, authenticate, success } from "@/lib/api-utils";
+import { apiRoute, authenticate, requirePermission, success } from "@/lib/api-utils";
 
 /**
  * Driver's "today" dispatch — used by the INVO DriverDeliveryScreen.

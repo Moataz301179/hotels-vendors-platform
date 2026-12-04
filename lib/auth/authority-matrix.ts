@@ -643,12 +643,13 @@ export async function setPaymentGuarantee(
   });
 }
 
-export async function logAudit(actorId: string, actorRole: string, action: string, entityPath: string, reason?: string) {
-  const { prisma } = await import("@/lib/prisma");
-  await prisma.auditLog.create({
-    data: { actorId, actorRole, actionType: action, entityName: entityPath.split("/")[0] || "authority", entityId: entityPath.split("/").pop() || "unknown", changes: { reason: reason || "" }, timestamp: new Date(), tenantId: "default" },
-  }).catch(() => {});
+/**
+ * Legacy stubs intentionally disabled.
+ * Use evaluateAuthority() + appendAuditEntry() with explicit tenantId.
+ */
+export async function logAudit(): Promise<never> {
+  throw new Error("logAudit stub removed: use appendAuditEntry with tenantId");
 }
-export async function evaluateAuthorityMatrix(orderId: number, actorId: string, actorRole: string, orderValue: number): Promise<{ allowed: boolean; reason?: string; requiredApprovers?: string[] }> {
-  return { allowed: true, reason: "" };
+export async function evaluateAuthorityMatrix(): Promise<never> {
+  throw new Error("evaluateAuthorityMatrix stub removed: use evaluateAuthority");
 }

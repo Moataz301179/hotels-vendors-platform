@@ -69,22 +69,29 @@ const PUBLIC_PREFIXES = [
 ];
 
 const ROLE_ROUTES: Record<string, string[]> = {
-  ADMIN: ["/admin", "/hotel", "/supplier", "/factoring", "/shipping", "/marketing", "/analytics", "/ai-agents", "/procurement", "/orders", "/payments", "/scheduler", "/security", "/dispute", "/settings", "/eta", "/admin/page", "/hotel/page", "/supplier/page", "/factoring/page", "/shipping/page", "/marketing/page"],
-  HOTEL: ["/hotel", "/hotel/page"],
-  SUPPLIER: ["/supplier", "/supplier/page"],
-  FACTORING: ["/factoring", "/factoring/page"],
-  SHIPPING: ["/shipping", "/shipping/page"],
-  MARKETING: ["/marketing", "/marketing/page"],
+  ADMIN: ["/admin", "/hotel", "/supplier", "/factoring", "/shipping", "/marketing", "/analytics", "/ai-agents", "/procurement", "/orders", "/payments", "/scheduler", "/security", "/dispute", "/settings", "/eta", "/onboarding", "/platform"],
+  HOTEL: ["/hotel", "/orders", "/payments", "/procurement", "/analytics", "/settings", "/onboarding"],
+  SUPPLIER: ["/supplier", "/orders", "/payments", "/analytics", "/settings", "/onboarding"],
+  FACTORING: ["/factoring", "/payments", "/analytics", "/settings", "/onboarding"],
+  SHIPPING: ["/shipping", "/orders", "/analytics", "/settings", "/onboarding"],
+  MARKETING: ["/marketing", "/analytics", "/settings", "/onboarding"],
 };
 
 const ROLE_DEFAULT_PATH: Record<string, string> = {
-  ADMIN: "/admin/page",
-  HOTEL: "/hotel/page",
-  SUPPLIER: "/supplier/page",
-  FACTORING: "/factoring/page",
-  SHIPPING: "/shipping/page",
-  MARKETING: "/marketing/page",
+  ADMIN: "/admin",
+  HOTEL: "/hotel",
+  SUPPLIER: "/supplier",
+  FACTORING: "/factoring",
+  SHIPPING: "/shipping",
+  MARKETING: "/marketing",
 };
+
+function isRoleAllowed(path: string, platformRole: string | null): boolean {
+  if (!platformRole) return false;
+  if (platformRole === "ADMIN") return true;
+  const allowed = ROLE_ROUTES[platformRole] || [];
+  return allowed.some((prefix: string) => path === prefix || path.startsWith(prefix + "/"));
+}
 
 /* ── Helpers ── */
 
@@ -185,25 +192,22 @@ export default clerkMiddleware(async (auth, request: NextRequest) => {
 
   // Clerk is the only application identity source. Legacy hv_session cookies are ignored.
   const { userId, sessionClaims } = await auth();
-  const platformRole = String((sessionClaims as any)?.platformRole || "");
-  const tenantId = String((sessionClaims as any)?.tenantId || "");
+  const claims = (sessionClaims || {}) as Record<string, unknown>;
+  const platformRole = String(claims.platformRole || "");
+  String(claims.tenantId || "");
 
   if (isApiPath(pathname)) {
     if (!userId) {
       return addSecurityHeaders(NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 }));
     }
-    const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-user-id", userId);
-    if (tenantId && tenantId !== "undefined" && tenantId !== "null") requestHeaders.set("x-tenant-id", tenantId);
-    if (platformRole && platformRole !== "undefined") requestHeaders.set("x-platform-role", platformRole);
-
     const isStateChanging = ["POST", "PUT", "DELETE", "PATCH"].includes(request.method);
     const isExemptPath = pathname === "/api/v1/auth/login" || pathname === "/api/v1/auth/register" || pathname === "/api/v1/oliv/webhook" || pathname.startsWith("/api/webhooks");
     if (isStateChanging && !isExemptPath) {
       const csrfResult = await csrfMiddleware(request);
       if (csrfResult) return addSecurityHeaders(csrfResult);
     }
-    return addSecurityHeaders(NextResponse.next({ request: { headers: requestHeaders } }));
+    // Do not forward identity headers; API auth resolves from verified session.
+    return addSecurityHeaders(NextResponse.next());
   }
 
   if (isProtectedPath(pathname) && !userId) {
@@ -212,12 +216,14 @@ export default clerkMiddleware(async (auth, request: NextRequest) => {
     return addSecurityHeaders(NextResponse.redirect(loginUrl));
   }
 
-  const requestHeaders = new Headers(request.headers);
-  if (userId) requestHeaders.set("x-user-id", userId);
-  if (tenantId && tenantId !== "undefined" && tenantId !== "null") requestHeaders.set("x-tenant-id", tenantId);
-  if (platformRole && platformRole !== "undefined") requestHeaders.set("x-platform-role", platformRole);
+  // Role-segment gating for protected dashboard pages
+  if (isProtectedPath(pathname) && !isRoleAllowed(pathname, platformRole)) {
+    const dest = ROLE_DEFAULT_PATH[platformRole || ""] || "/login";
+    return addSecurityHeaders(NextResponse.redirect(new URL(dest, request.url)));
+  }
 
-  const response = addSecurityHeaders(NextResponse.next({ request: { headers: requestHeaders } }));
+  // Do not forward identity via client-trusted headers. Server auth resolves from verified session.
+  const response = addSecurityHeaders(NextResponse.next());
   if (!isApiPath(pathname) && !request.cookies.get(CSRF_COOKIE)?.value) {
     const { generateCsrfToken } = await import("@/lib/security/csrf");
     const csrfToken = await generateCsrfToken();

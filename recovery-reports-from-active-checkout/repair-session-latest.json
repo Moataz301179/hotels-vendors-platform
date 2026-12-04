@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-11-02T17:42:43.444316+00:00",
+  "sourceBaseline": "2c1aa95262c45de6495ee621f36a460ef6a12596",
+  "branch": "release/nov02-verified",
+  "checks": {
+    "p0Regression": {
+      "status": "passed",
+      "files": 126,
+      "tests": 508
+    },
+    "typescript": {
+      "status": "passed"
+    },
+    "changedFileEslint": {
+      "status": "passed"
+    },
+    "diffCheck": {
+      "status": "passed"
+    },
+    "integration": {
+      "status": "blocked",
+      "reason": "DATABASE_URL absent; suite refused before test execution"
+    },
+    "authenticatedE2E": {
+      "status": "blocked",
+      "reason": "HV_AUTH_ENV and five approved Clerk storage states absent"
+    },
+    "publicRouteRuntime": {
+      "status": "unverified",
+      "reason": "Missing isolated Clerk publishableKey in existing dev evidence; no fresh current-source server acceptance"
+    },
+    "neonRestore": {
+      "status": "blocked",
+      "reason": "No approved backup/isolated target supplied; no restore or migration executed"
+    },
+    "predeployGate": {
+      "status": "failed",
+      "exit": 1,
+      "openTasks": 15
+    },
+    "build": {
+      "status": "not-run",
+      "reason": "Avoid redundant large build; no current build claim"
+    }
+  },
+  "productionWrites": false,
+  "pushed": false,
+  "deployed": false,
+  "deploymentReady": false,
+  "handover": "HANDOVER-RECOVERY-2026-11-02.md",
+  "repairCommit": "a756248630b7725f9fddae34867a82e32565b278"
+}

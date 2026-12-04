@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 /**
  * Factoring Marketplace — Submit an offer on an invoice
  *
@@ -28,6 +29,7 @@ const OfferSchema = z.object({
 export const POST = apiRoute(async (request: NextRequest, ctx: { params: Promise<{ invoiceId: string }> }) => {
   const auth = await authenticate(request);
   await requirePermission(auth, "factoring:inquire");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
 
   const { invoiceId } = await ctx.params;
   const body = await request.json();

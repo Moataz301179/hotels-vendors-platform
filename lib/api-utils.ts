@@ -33,19 +33,6 @@ function hashIpAddress(ip: string | null): string | null {
 // 1. TENANT ISOLATION
 // ─────────────────────────────────────────
 
-export function getTenantId(request: NextRequest): string | null {
-  // DEPRECATED: Do not use. Tenant ID must come from the JWT session.
-  return request.headers.get("x-tenant-id");
-}
-
-export function requireTenantId(request: NextRequest): string {
-  const tenantId = getTenantId(request);
-  if (!tenantId) {
-    throw new ApiError("Missing x-tenant-id header", 400);
-  }
-  return tenantId;
-}
-
 export function getBearerToken(request: NextRequest): string | null {
   const header = request.headers.get("authorization")?.trim();
   if (!header || !header.toLowerCase().startsWith("bearer ")) {
@@ -76,21 +63,21 @@ export interface AuthContext {
   tenantId: string;
 }
 
-export async function authenticate(request: NextRequest): Promise<AuthContext> {
-  // Primary: read from session cookie
-  let token = await getSessionToken();
-
-  if (!token) {
-    throw new ApiError("Unauthorized", 401);
+export async function authenticate(_request?: NextRequest): Promise<AuthContext> { void _request;
+  // Unified server identity: verified hv_session first, Clerk-mapped internal user fallback.
+  const token = await getSessionToken();
+  if (token) {
+    const session = await verifySession(token);
+    if (session) return { userId: session.userId, platformRole: session.platformRole, tenantId: session.tenantId };
   }
-
-  const session = await verifySession(token);
-  if (!session) {
-    throw new ApiError("Invalid or expired session", 401);
+  try {
+    const { resolveIdentity } = await import("@/lib/auth/identity");
+    const identity = await resolveIdentity();
+    if (identity) return { userId: identity.userId, platformRole: identity.platformRole, tenantId: identity.tenantId };
+  } catch {
+    // ignore and fall through to unauthorized
   }
-
-  // Tenant ID comes from the JWT session — NEVER trust client-sent headers
-  return { userId: session.userId, platformRole: session.platformRole, tenantId: session.tenantId };
+  throw new ApiError("Unauthorized", 401);
 }
 
 export async function optionalAuth(request: NextRequest): Promise<AuthContext | null> {
@@ -197,9 +184,22 @@ export async function audit(
       ipAddress: hashIpAddress(params.ipAddress ?? null),
       userAgent: params.userAgent,
     });
-  } catch {
-    // Audit failure should not break the request, but log it somewhere
-    console.error("Audit log failed:", params);
+  } catch (err) {
+    // Audit failure must not break the request but must be visible.
+    // Log structured for SIEM ingestion and alert critical failures.
+    const ip = params.ipAddress ?? "unknown";
+    console.error(JSON.stringify({
+      event: "audit_write_failed",
+      severity: "critical",
+      timestamp: new Date().toISOString(),
+      entityId: params.entityId,
+      tenantId: params.tenantId,
+      actorId: params.actorId,
+      actionType: params.actionType || params.action,
+      ip,
+      userAgent: params.userAgent,
+      error: err instanceof Error ? err.message : String(err),
+    }));
   }
 }
 

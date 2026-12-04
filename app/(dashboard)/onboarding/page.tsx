@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -45,6 +45,7 @@ const ROLE_CONFIG: Record<string, { steps: Omit<OnboardingStep, "completed">[]; 
       { stepKey: "phone_verified", label: "Verify Phone Number", description: "We've sent a verification code to your phone", required: true, icon: Phone },
       { stepKey: "kyc_level1", label: "Submit KYC Documents", description: "Upload your Commercial Registry and Tax ID for verification", required: true, icon: FileText },
       { stepKey: "property_added", label: "Add Your First Property", description: "Add your hotel or property details to start ordering", required: true, icon: Hotel },
+      { stepKey: "authority_signoff", label: "Review & Sign Authority", description: "Review and sign the platform authority receipt to become eligible", required: true, icon: FileText },
       { stepKey: "eta_setup", label: "Connect ETA Credentials", description: "Connect your Egyptian Tax Authority token for compliant invoicing", required: false, icon: CreditCard, action: "Connect ETA", actionHref: "/hotel/settings" },
       { stepKey: "first_order", label: "Place Your First Order", description: "Browse the catalog and place your first procurement order", required: false, icon: ShoppingCart, action: "Browse Catalog", actionHref: "/hotel/catalog" },
     ],
@@ -57,7 +58,8 @@ const ROLE_CONFIG: Record<string, { steps: Omit<OnboardingStep, "completed">[]; 
       { stepKey: "phone_verified", label: "Verify Phone Number", description: "We've sent a verification code to your phone", required: true, icon: Phone },
       { stepKey: "kyc_level1", label: "Submit KYC Documents", description: "Upload your Commercial Registry and Tax ID for verification", required: true, icon: FileText },
       { stepKey: "product_listed", label: "List Your First Product", description: "Add your first product to the marketplace catalog", required: true, icon: Package, action: "Add Product", actionHref: "/supplier/catalog" },
-      { stepKey: "oliv_activated", label: "Activate Oliv Financing", description: "Activate Oliv financing to get paid in 48 hours", required: false, icon: CreditCard, action: "Activate Oliv", actionHref: "/supplier/finance" },
+      { stepKey: "authority_signoff", label: "Review & Sign Authority", description: "Review and sign the platform authority receipt to become eligible", required: true, icon: FileText },
+      { stepKey: "oliv_activated", label: "Activate Financing", description: "Activate financing to get paid in 48 hours", required: false, icon: CreditCard, action: "Activate", actionHref: "/supplier/finance" },
     ],
   },
   SHIPPING: {
@@ -68,6 +70,7 @@ const ROLE_CONFIG: Record<string, { steps: Omit<OnboardingStep, "completed">[]; 
       { stepKey: "phone_verified", label: "Verify Phone Number", description: "We've sent a verification code to your phone", required: true, icon: Phone },
       { stepKey: "zones_selected", label: "Select Delivery Zones", description: "Choose the governorates you deliver to", required: true, icon: MapPin },
       { stepKey: "documents_uploaded", label: "Upload Fleet Documents", description: "Upload vehicle registration and insurance documents", required: false, icon: Upload },
+      { stepKey: "authority_signoff", label: "Review & Sign Authority", description: "Review and sign the platform authority receipt to become eligible", required: true, icon: FileText },
     ],
   },
   FACTORING: {
@@ -77,6 +80,7 @@ const ROLE_CONFIG: Record<string, { steps: Omit<OnboardingStep, "completed">[]; 
       { stepKey: "profile_complete", label: "Complete Your Profile", description: "Add your company name, address, and contact details", required: true, icon: Building },
       { stepKey: "phone_verified", label: "Verify Phone Number", description: "We've sent a verification code to your phone", required: true, icon: Phone },
       { stepKey: "kyc_level2", label: "Submit Financial Documents", description: "Upload bank statements and financial documents", required: true, icon: FileText },
+      { stepKey: "authority_signoff", label: "Review & Sign Authority", description: "Review and sign the platform authority receipt to become eligible", required: true, icon: FileText },
     ],
   },
 };
@@ -88,24 +92,28 @@ export default function OnboardingPage() {
   const [steps, setSteps] = useState<OnboardingStep[]>([]);
   const [loading, setLoading] = useState(true);
   const [completing, setCompleting] = useState(false);
+  const [eligibilityStatus, setEligibilityStatus] = useState<string | null>(null);
+  const [authorityReceiptId, setAuthorityReceiptId] = useState<string | null>(null);
+  const [signName, setSignName] = useState("");
+  const [signing, setSigning] = useState(false);
+  const [receiptOpen, setReceiptOpen] = useState(false);
+  const [receipt, setReceipt] = useState<Record<string, unknown> | null>(null);
 
-  useEffect(() => {
-    fetchProgress();
-  }, []);
-
-  const fetchProgress = async () => {
+  const fetchProgress = useCallback(async () => {
     try {
       const res = await fetch("/api/v1/onboarding/progress");
       const data = await res.json();
 
       if (data.success && data.data) {
-        const { platformRole, steps: apiSteps } = data.data;
+        const { platformRole, steps: apiSteps, eligibilityStatus: elig, authorityReceiptId: receiptId } = data.data;
         setRole(platformRole);
+        setEligibilityStatus(elig ?? null);
+        setAuthorityReceiptId(receiptId ?? null);
 
         const config = ROLE_CONFIG[platformRole];
         if (config) {
           const mergedSteps = config.steps.map((step) => {
-            const apiStep = apiSteps?.find((s: any) => s.stepKey === step.stepKey);
+            const apiStep = apiSteps?.find((s: { stepKey: string; completed?: boolean }) => s.stepKey === step.stepKey);
             return {
               ...step,
               completed: apiStep?.completed || false,
@@ -123,7 +131,12 @@ export default function OnboardingPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    const t = setTimeout(() => { void fetchProgress(); }, 0);
+    return () => clearTimeout(t);
+  }, [fetchProgress]);
 
   const handleMarkComplete = async (stepKey: string) => {
     setCompleting(true);
@@ -133,20 +146,40 @@ export default function OnboardingPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ stepKey, completed: true }),
       });
-
-      setSteps((prev) =>
-        prev.map((s) => (s.stepKey === stepKey ? { ...s, completed: true } : s))
-      );
-
-      // Auto-advance to next incomplete step
-      const nextIncomplete = steps.findIndex((s, i) => i > currentStep && !s.completed);
-      if (nextIncomplete >= 0) {
-        setCurrentStep(nextIncomplete);
-      }
+      await fetchProgress();
     } catch (err) {
       console.error("Failed to mark step complete:", err);
     } finally {
       setCompleting(false);
+    }
+  };
+
+  const handleAuthoritySignoff = async () => {
+    if (!signName.trim()) return;
+    setSigning(true);
+    try {
+      const res = await fetch("/api/v1/onboarding/authority-signoff", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accepted: true, signedByName: signName.trim(), documentVersion: "v1" }),
+      });
+      const data = await res.json();
+      if (data?.success) await fetchProgress();
+    } catch (err) {
+      console.error("Failed to sign authority receipt:", err);
+    } finally {
+      setSigning(false);
+    }
+  };
+
+  const openReceipt = async () => {
+    try {
+      const res = await fetch("/api/v1/onboarding/receipt");
+      const data = await res.json();
+      setReceipt(data?.data?.receipt ?? null);
+      setReceiptOpen(true);
+    } catch (err) {
+      console.error("Failed to load receipt:", err);
     }
   };
 
@@ -211,7 +244,7 @@ export default function OnboardingPage() {
               {completedCount} of {steps.length} steps completed
             </span>
             <span className="text-[12px] font-medium" style={{ color: config.color }}>
-              {progressPercent}%
+              {progressPercent}% {eligibilityStatus ? `• ${eligibilityStatus}` : ""}
             </span>
           </div>
           <div className="h-2 rounded-full" style={{ backgroundColor: "rgba(255,255,255,0.06)" }}>
@@ -302,7 +335,31 @@ export default function OnboardingPage() {
                       </div>
                     )}
 
-                    {!step.completed && !step.action && (
+                    {!step.completed && step.stepKey === "authority_signoff" && (
+                      <div className="mt-3 space-y-2 rounded-lg border border-white/[0.08] bg-black/20 p-3">
+                        <p className="text-[12px] text-foreground-muted">
+                          Review & Sign: I confirm I am authorized to act for this tenant and accept the platform authority/compliance terms. A signed receipt is required before ACTIVE_ELIGIBLE status.
+                        </p>
+                        <input
+                          value={signName}
+                          onChange={(e) => setSignName(e.target.value)}
+                          placeholder="Type your full legal name"
+                          className="w-full rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[12px] text-foreground"
+                        />
+                        <button
+                          onClick={handleAuthoritySignoff}
+                          disabled={signing || !signName.trim()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium text-white disabled:opacity-50"
+                          style={{ backgroundColor: config.color }}
+                        >
+                          {signing ? <Loader2 size={11} className="animate-spin" /> : <FileText size={11} />}
+                          Sign Authority Receipt
+                        </button>
+                        {authorityReceiptId && <button onClick={openReceipt} className="text-[11px] text-green-400 underline">View/Download Receipt: {authorityReceiptId}</button>}
+                      </div>
+                    )}
+
+                    {!step.completed && !step.action && step.stepKey !== "authority_signoff" && (
                       <button
                         onClick={() => handleMarkComplete(step.stepKey)}
                         disabled={completing}
@@ -350,6 +407,20 @@ export default function OnboardingPage() {
           </p>
         </div>
       </div>
+      {receiptOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onClick={() => setReceiptOpen(false)}>
+          <div className="max-w-2xl w-full rounded-xl border border-white/[0.08] bg-background p-5" onClick={(e)=>e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-semibold text-foreground">Authority Receipt</h3>
+              <div className="flex gap-2">
+                <button onClick={() => { const blob=new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`authority-receipt-${String(receipt?.id||'receipt')}.json`; a.click(); }} className="text-[11px] px-2 py-1 rounded bg-white/[0.06]">Download JSON</button>
+                <button onClick={() => setReceiptOpen(false)} className="text-[11px] px-2 py-1 rounded bg-white/[0.06]">Close</button>
+              </div>
+            </div>
+            <pre className="text-[11px] overflow-auto max-h-[60vh] text-foreground-muted">{JSON.stringify(receipt, null, 2)}</pre>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAICreditsBalance, createSubscription, getUsageHistory, SUBSCRIPTION_TIERS } from "@/lib/ai/credits";
+import { apiRoute, authenticate, requirePermission } from "@/lib/api-utils";
 
-export async function GET(request: NextRequest) {
+export const GET = apiRoute(async (request: NextRequest) => {
   try {
-    const userId = request.headers.get("x-user-id") || "anonymous";
-    const tenantId = request.headers.get("x-tenant-id") || "default";
+    const auth = await authenticate(request);
+    await requirePermission(auth, "admin:read");
+    const userId = auth.userId;
+    const tenantId = auth.tenantId;
 
     const balance = await getAICreditsBalance(userId, tenantId);
     const history = await getUsageHistory(userId, tenantId, 30);
@@ -24,16 +27,18 @@ export async function GET(request: NextRequest) {
         },
       },
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to fetch subscription info" }, { status: 500 });
   }
-}
+}, { rateLimit: "api" });
 
-export async function POST(request: NextRequest) {
+export const POST = apiRoute(async (request: NextRequest) => {
   try {
+    const auth = await authenticate(request);
+    await requirePermission(auth, "admin:manage_platform");
     const { tier, paymentReference } = await request.json();
-    const userId = request.headers.get("x-user-id") || "anonymous";
-    const tenantId = request.headers.get("x-tenant-id") || "default";
+    const userId = auth.userId;
+    const tenantId = auth.tenantId;
 
     if (!tier || !SUBSCRIPTION_TIERS[tier as keyof typeof SUBSCRIPTION_TIERS]) {
       return NextResponse.json({ error: "Invalid tier" }, { status: 400 });
@@ -55,7 +60,7 @@ export async function POST(request: NextRequest) {
       data: result,
       message: `Successfully subscribed to ${tier} tier`,
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to create subscription" }, { status: 500 });
   }
-}
+}, { rateLimit: "api" });

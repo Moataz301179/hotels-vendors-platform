@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
@@ -46,6 +47,7 @@ const CreditLineApplicationSchema = z.object({
 export const POST = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
   await requirePermission(auth, "factoring:manage");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
 
   try {
     const body = await request.json();

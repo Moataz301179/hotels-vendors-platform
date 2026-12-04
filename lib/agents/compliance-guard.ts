@@ -35,7 +35,7 @@ export const ComplianceGuardAgent = {
     // Generate ETA-compliant e-invoice JSON
     const invoice: EtaInvoicePayload = {
       uuid: order.etaSubmissionId || `ETA-${Date.now().toString(36).toUpperCase()}`,
-      seller: { taxId: "382-910-112", name: "HotelsVendors Marketplace" },
+      seller: { taxId: order.sellerTaxId || "UNKNOWN", name: order.sellerName || "Marketplace" },
       buyer: { taxId: order.hotel?.taxId || "UNKNOWN", name: order.hotel?.name || "Unknown Hotel" },
       items: order.items.map((i) => ({
         name: i.product?.name || "Unknown",
@@ -70,4 +70,5 @@ export const ComplianceGuardAgent = {
 
     return { success: true, output: { invoice } };
   },
-};
+} as const;
+

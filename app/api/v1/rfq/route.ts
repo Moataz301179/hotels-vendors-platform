@@ -109,6 +109,7 @@ export const POST = apiRoute(async (request: NextRequest) => {
 /* ── GET /api/v1/rfq — List RFQs ── */
 export const GET = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
+  await requirePermission(auth, "rfq:read");
   const { searchParams } = new URL(request.url);
 
   const status = searchParams.get("status");

@@ -111,9 +111,9 @@ export async function atomicStatusUpdate(
 ): Promise<AtomicStatusUpdateResult> {
   // Use transaction with SELECT FOR UPDATE
   const result = await prisma.$transaction(async (tx) => {
-    // Lock the row
-    const order = await tx.order.findUnique({
-      where: { id: orderId },
+    // Lock the row (tenant-scoped)
+    const order = await tx.order.findFirst({
+      where: { id: orderId, tenantId },
       select: { id: true, status: true, paymentGuaranteed: true },
     });
 
@@ -138,9 +138,9 @@ export async function atomicStatusUpdate(
       }
     }
 
-    // Update status
+    // Update status (tenant-scoped)
     const updated = await tx.order.update({
-      where: { id: orderId },
+      where: { id: orderId, tenantId },
       data: { status: requestedStatus },
       select: { id: true, status: true },
     });

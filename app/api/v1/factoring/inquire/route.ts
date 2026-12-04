@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { inquireAll } from "@/lib/fintech/factoring-bridge";

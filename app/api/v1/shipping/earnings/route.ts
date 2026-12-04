@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { apiRoute, authenticate, success } from "@/lib/api-utils";
+import { apiRoute, authenticate, requirePermission, success } from "@/lib/api-utils";
 
 /**
  * GET /api/v1/shipping/earnings — Earnings summary for the logistics provider.
@@ -8,6 +8,7 @@ import { apiRoute, authenticate, success } from "@/lib/api-utils";
  */
 export const GET = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
+  await requirePermission(auth, "shipping:read");
   const { searchParams } = new URL(request.url);
   const period = searchParams.get("period") || "30d"; // 7d, 30d, 90d, all
 

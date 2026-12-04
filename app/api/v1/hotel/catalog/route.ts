@@ -8,8 +8,8 @@ export const GET = apiRoute(async (request: NextRequest) => {
   await requirePermission(auth, "product:read");
   const query = validateQuery(PaginationSchema, request.nextUrl.searchParams);
 
-  // Marketplace catalog: all active products from all suppliers
-  const where: Record<string, unknown> = { status: "ACTIVE" };
+  // Marketplace catalog: only ACTIVE + public-ready products
+  const where: Record<string, unknown> = { status: "ACTIVE", isPublicReady: true };
 
   const search = request.nextUrl.searchParams.get("category");
   if (search) {

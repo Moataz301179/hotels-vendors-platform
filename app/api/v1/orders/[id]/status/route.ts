@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -31,6 +32,7 @@ export const POST = apiRoute(
     const { id } = await params;
     const auth = await authenticate(request);
     await requirePermission(auth, "order:update");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
     const body = await request.json();
     const data = validateBody(StatusTransitionSchema, body);
     const requestedStatus = data.status as OrderStatus;

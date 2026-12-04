@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { apiRoute, authenticate, success, error, audit, requirePermission } from "@/lib/api-utils";
@@ -14,6 +15,7 @@ type ApprovalAction = "APPROVED" | "REJECTED" | "ESCALATED" | "ADMIN_OVERRIDE";
 export const POST = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
   await requirePermission(auth, "order:approve");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
 
   const body = await request.json();
   const data = BulkOrderSchema.parse(body);

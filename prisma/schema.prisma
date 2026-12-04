@@ -97,6 +97,7 @@ model Tenant {
   consumptionForecasts   ConsumptionForecast[]
   inventoryReconciliations InventoryReconciliation[]
   onboardingProgresses   OnboardingProgress[]
+  authorityReceipts      AuthorityReceipt[]
   pushTokens             PushToken[]
   scheduledOrders        ScheduledOrder[]
   supportTickets         SupportTicket[]
@@ -107,6 +108,10 @@ model Tenant {
   @@index([parentTenantId], map: "Tenant_parent_idx")
   @@index([uuid])
   @@index([verificationStatus], map: "Tenant_verification_idx")
+  erpOutboxes             ErpOutbox[]
+  funderConnectorConfigs  FunderConnectorConfig[]
+  funderOnboardingSessions FunderOnboardingSession[]
+  financingRequests       FinancingRequest[]
 }
 
 model Role {
@@ -285,6 +290,7 @@ model User {
   pairingCodes           PairingCode[]
   carrierProfile         CarrierProfile?
   onboardingProgress     OnboardingProgress?
+  authorityReceipts      AuthorityReceipt[]
   pushTokens             PushToken[]
   supportTickets         SupportTicket[]
   opportunities          Opportunity[]
@@ -300,6 +306,8 @@ model User {
   @@index([platformRole])
   @@index([deletedAt], map: "User_deleted_idx")
   @@index([uuid])
+  funderOnboardingSessions FunderOnboardingSession[]
+  financingRequests       FinancingRequest[]
 }
 
 model OtpVerification {
@@ -432,7 +440,10 @@ model Product {
   temperatureReq     String?
   images             String?
   specs              String?
-  status             ProductStatus        @default(ACTIVE)
+  status             ProductStatus        @default(DRAFT)
+  publicationStatus  String               @default("PRIVATE_DRAFT")
+  publishedAt        DateTime?
+  isPublicReady      Boolean              @default(false)
   supplierId         String
   tenantId           String
   createdAt          DateTime             @default(now())
@@ -2680,6 +2691,8 @@ enum ProductCategory {
 }
 
 enum ProductStatus {
+  DRAFT
+  PENDING_REVIEW
   ACTIVE
   INACTIVE
   OUT_OF_STOCK
@@ -3529,22 +3542,55 @@ model RfqRequest {
 }
 
 model OnboardingProgress {
-  id            String           @id @default(cuid())
-  userId        String           @unique
-  tenantId      String
-  platformRole  PlatformRole
-  overallStatus OnboardingStatus @default(IN_PROGRESS)
-  completedAt   DateTime?
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
-  uuid          String?          @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  deletedAt     DateTime?
-  tenant        Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                 String           @id @default(cuid())
+  userId             String           @unique
+  tenantId           String
+  platformRole       PlatformRole
+  overallStatus      OnboardingStatus @default(IN_PROGRESS)
+  stepState          Json?            // durable per-step completion/evidence map
+  authoritySignedAt  DateTime?
+  authoritySignedBy  String?
+  authorityReceiptId String?
+  eligibilityStatus  String?          // DOCS_PENDING_SIGN_OFF | ACTIVE_ELIGIBLE | BLOCKED
+  completedAt        DateTime?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  uuid               String?          @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt          DateTime?
+  tenant             Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user               User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  authorityReceipts  AuthorityReceipt[]
 
   @@index([deletedAt])
   @@index([tenantId])
   @@index([userId])
+}
+
+model AuthorityReceipt {
+  id                String   @id @default(cuid())
+  tenantId          String
+  userId            String
+  onboardingId      String
+  platformRole      PlatformRole
+  status            String   @default("SIGNED") // SIGNED | REVOKED
+  documentVersion   String   @default("v1")
+  documentHash      String
+  signedByName      String
+  signedByEmail     String?
+  signedAt          DateTime @default(now())
+  signatureEvidence Json?
+  ipAddress         String?
+  userAgent         String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  tenant      Tenant             @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  onboarding  OnboardingProgress @relation(fields: [onboardingId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([onboardingId])
 }
 
 model CarrierProfile {
@@ -3721,6 +3767,8 @@ enum CarrierStatus {
 enum OnboardingStatus {
   NOT_STARTED
   IN_PROGRESS
+  DOCS_PENDING_SIGN_OFF
+  ACTIVE_ELIGIBLE
   COMPLETED
   BLOCKED
 }
@@ -3918,3 +3966,75 @@ model SpendUploadRecord {
   @@index([category])
 }
 
+
+model ErpOutbox {
+  id        String   @id @default(cuid())
+  outboxId  String   @unique
+  tenantId  String
+  entity    String
+  entityId  String
+  payload   Json
+  status    String   @default("PENDING") // PENDING|SENT|FAILED|DEAD_LETTER
+  attempts  Int      @default(0)
+  lastError String?
+  nextRetryAt DateTime?
+  sentAt    DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  @@index([tenantId, status])
+  @@index([entity, entityId])
+}
+
+model FunderConnectorConfig {
+  id          String   @id @default(cuid())
+  tenantId    String
+  funderId    String
+  displayName String
+  apiKeyRef   String?
+  enabled     Boolean  @default(false)
+  sandbox     Boolean  @default(true)
+  metadata    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  tenant      Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  @@unique([tenantId, funderId])
+}
+
+model FunderOnboardingSession {
+  id             String   @id @default(cuid())
+  tenantId       String
+  userId         String
+  funderId       String
+  status         String   @default("NOT_STARTED") // NOT_STARTED|KYC_PENDING|DOCS_PENDING_SIGN_OFF|ACTIVE_ELIGIBLE|REJECTED
+  kycState       Json?
+  agreementId    String?
+  agreementSignedAt DateTime?
+  eligibility    Json?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([tenantId, funderId, status])
+}
+
+model FinancingRequest {
+  id            String   @id @default(cuid())
+  tenantId      String
+  userId        String
+  funderId      String
+  invoiceId     String?
+  orderId       String?
+  amount        Decimal  @db.Decimal(18, 2)
+  currency      String   @default("EGP")
+  status        String   @default("PENDING") // PENDING|APPROVED|DISBURSED|REJECTED|CANCELLED
+  idempotencyKey String?
+  externalRef   String?
+  payload       Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  tenant        Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([tenantId, idempotencyKey])
+  @@index([tenantId, funderId, status])
+}

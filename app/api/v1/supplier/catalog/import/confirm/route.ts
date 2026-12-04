@@ -85,7 +85,7 @@ export const POST = apiRoute(async (request: NextRequest) => {
         throw new Error(`SKU "${row.sku}" already exists (row ${row.rowIndex})`);
       }
 
-      // Create product
+      // Create product (controlled publication state; no direct public bypass)
       const product = await tx.product.create({
         data: {
           tenantId: auth.tenantId,
@@ -109,7 +109,10 @@ export const POST = apiRoute(async (request: NextRequest) => {
                 ? "AMBIENT"
                 : (row.temperatureReq ?? null),
           images: row.images ? JSON.stringify(row.images) : null,
-          status: "ACTIVE",
+          status: "PENDING_REVIEW",
+          isPublicReady: false,
+          publicationStatus: "PENDING_REVIEW",
+          publishedAt: null,
         },
       });
 

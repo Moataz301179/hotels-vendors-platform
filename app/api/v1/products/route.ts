@@ -10,20 +10,35 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { transformManyToMarketplace, toPrismaCategory } from "@/lib/marketplace/category-mapper";
 import { z } from "zod";
-import { authenticate, requirePermission } from "@/lib/api-utils";
+import { authenticate, optionalAuth, requirePermission } from "@/lib/api-utils";
+import { rateLimitResponse } from "@/lib/security/rate-limiter";
 
 // ── GET: Public Catalog ───────────────────────────────────────
 
 export async function GET(request: NextRequest) {
   try {
+    const auth = await optionalAuth(request);
+    if (!auth) {
+      const limited = await rateLimitResponse(request, "api");
+      if (limited) return limited;
+    } else {
+      await requirePermission(auth, "product:read");
+    }
     const { searchParams } = new URL(request.url);
     const search = searchParams.get("search") || "";
     const category = searchParams.get("category") || undefined;
-    const status = searchParams.get("status") || "ACTIVE";
-    const limit = Math.min(100, parseInt(searchParams.get("limit") || "24", 10));
+    const requestedStatus = searchParams.get("status") || undefined;
+    const requestedLimit = parseInt(searchParams.get("limit") || "24", 10);
+    // Public discovery: strict cap 24-50/page (policy). Authenticated: up to 100.
+    const limit = Math.min(auth ? 100 : 24, Math.max(1, requestedLimit || 24));
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
     const productId = searchParams.get("productId") || undefined;
     const supplierId = searchParams.get("supplierId") || undefined;
+    const isAdmin = auth?.platformRole === "ADMIN";
+
+    const requester = auth
+      ? await prisma.user.findUnique({ where: { id: auth.userId }, select: { supplierId: true } })
+      : null;
 
     if (productId) {
       const product = await prisma.product.findUnique({
@@ -37,6 +52,7 @@ export async function GET(request: NextRequest) {
               rating: true,
               reviewCount: true,
               city: true,
+              tenantId: true,
             },
           },
         },
@@ -46,15 +62,61 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ success: false, error: "Product not found" }, { status: 404 });
       }
 
-      const marketplaceProduct = transformManyToMarketplace([product as unknown as Parameters<typeof transformManyToMarketplace>[0][0]])[0];
-      return NextResponse.json({ success: true, data: { data: marketplaceProduct } });
+      const canViewNonActive = Boolean(
+        auth &&
+          (isAdmin ||
+            (requester?.supplierId && requester.supplierId === product.supplierId) ||
+            auth.tenantId === product.tenantId)
+      );
+      const productRecord = product as typeof product & { isPublicReady?: boolean };
+      const isPublicReady = product.status === "ACTIVE" && productRecord.isPublicReady === true;
+      if (!auth && !isPublicReady) {
+        return NextResponse.json({ success: false, error: "Product not found" }, { status: 404 });
+      }
+      if (auth && product.status !== "ACTIVE" && !canViewNonActive) {
+        return NextResponse.json({ success: false, error: "Product not found" }, { status: 404 });
+      }
+
+      const publicDiscovery = !auth;
+      const marketplaceProduct = transformManyToMarketplace(
+        [product as unknown as Parameters<typeof transformManyToMarketplace>[0][0]],
+        { publicDiscovery }
+      )[0];
+      return NextResponse.json({
+        success: true,
+        data: {
+          data: marketplaceProduct,
+          ...(publicDiscovery ? { pricing: "Sign in to view pricing, live stock, and supplier details" } : {}),
+        },
+      });
     }
 
     const where: Record<string, unknown> = {};
 
-    // Always filter by ACTIVE for public catalog unless explicitly overridden
-    if (status) {
-      where.status = status;
+    // Public Discovery Tier: unauthenticated can only see ACTIVE + public-ready items.
+    // Authenticated Buyer/Supplier Tier: full commercial fields, server-side RBAC/tenant scoped.
+    if (!auth) {
+      where.status = "ACTIVE";
+      where.isPublicReady = true;
+    } else if (requestedStatus) {
+      if (isAdmin) {
+        where.status = requestedStatus;
+      } else if (requester?.supplierId) {
+        where.status = requestedStatus;
+        where.supplierId = requester.supplierId;
+      } else {
+        where.status = "ACTIVE";
+        where.isPublicReady = true;
+      }
+    } else if (isAdmin) {
+      // Admin may browse all; keep unfiltered unless explicit status requested.
+    } else if (requester?.supplierId) {
+      // Supplier sees own catalog across statuses by default.
+      where.supplierId = requester.supplierId;
+    } else {
+      // Authenticated buyer/other roles see public marketplace-ready active catalog.
+      where.status = "ACTIVE";
+      where.isPublicReady = true;
     }
 
     if (search) {
@@ -65,14 +127,23 @@ export async function GET(request: NextRequest) {
       ];
     }
 
-    // Category filter: accepts marketplace short codes (fb, hk, etc.)
     if (category) {
       const prismaCat = toPrismaCategory(category);
       where.category = prismaCat;
     }
 
     if (supplierId) {
-      where.supplierId = supplierId;
+      if (!auth) {
+        where.supplierId = supplierId;
+        where.status = "ACTIVE";
+        where.isPublicReady = true;
+      } else if (isAdmin || requester?.supplierId === supplierId) {
+        where.supplierId = supplierId;
+      } else {
+        where.supplierId = supplierId;
+        where.status = "ACTIVE";
+        where.isPublicReady = true;
+      }
     }
 
     const [products, total] = await Promise.all([
@@ -97,7 +168,11 @@ export async function GET(request: NextRequest) {
       prisma.product.count({ where }),
     ]);
 
-    const marketplaceProducts = transformManyToMarketplace(products as unknown as Parameters<typeof transformManyToMarketplace>[0]);
+    const publicDiscovery = !auth;
+    const marketplaceProducts = transformManyToMarketplace(
+      products as unknown as Parameters<typeof transformManyToMarketplace>[0],
+      { publicDiscovery }
+    );
 
     return NextResponse.json({
       success: true,
@@ -109,6 +184,13 @@ export async function GET(request: NextRequest) {
           total,
           totalPages: Math.ceil(total / limit),
         },
+        ...(publicDiscovery
+          ? {
+              access: "PUBLIC_DISCOVERY",
+              notice: "Sign in to view pricing, live stock, supplier details, and place RFQ/order actions.",
+              maskedFields: ["unitPrice", "stockQuantity", "supplierId", "supplierName", "supplierTier", "supplierRating", "supplierReviewCount", "supplierCity"],
+            }
+          : { access: "AUTHENTICATED" }),
       },
     });
   } catch (error) {
@@ -227,7 +309,11 @@ export async function POST(request: NextRequest) {
         temperatureReq: data.temperatureReq,
         images: data.images ? JSON.stringify(data.images) : null,
         specs: data.specs ? JSON.stringify(data.specs) : null,
-        status: "ACTIVE",
+        // Publication safeguard: new supplier-created items enter controlled review.
+        status: "PENDING_REVIEW",
+        isPublicReady: false,
+        publicationStatus: "PENDING_REVIEW",
+        publishedAt: null,
         supplierId: supplierId,
         tenantId: supplier.tenantId,
       },

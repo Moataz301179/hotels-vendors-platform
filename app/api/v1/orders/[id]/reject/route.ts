@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { recordApproval } from "@/lib/auth/authority-matrix";
@@ -13,6 +14,7 @@ type ApprovalAction = "APPROVED" | "REJECTED" | "ESCALATED" | "ADMIN_OVERRIDE";
 export const POST = apiRoute(async (request: NextRequest, { params }: { params?: Promise<{ id: string }> }) => {
   const auth = await authenticate(request);
   await requirePermission(auth, "order:approve");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
 
   const resolved = await params;
   if (!resolved) return error("Missing parameter", 400);

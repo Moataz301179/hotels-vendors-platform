@@ -1,0 +1,210 @@
+{
+  "generatedAt": "2026-11-02T16:50:31.184Z",
+  "mode": "inventory",
+  "head": "12217210d5c562811977a333b0132a8693c24f1e",
+  "blockers": [
+    {
+      "id": "P0-CLERK",
+      "priority": "P0-AUTHENTICATED-E2E",
+      "title": "Create isolated test identities and verify correct Clerk tenant and role provisioning",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-ROLES",
+      "priority": "P0-AUTHENTICATED-E2E",
+      "title": "Browser E2E for Hotel, Supplier, Shipping, Factoring and Admin, including role isolation",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-LIFECYCLE",
+      "priority": "P0-AUTHENTICATED-E2E",
+      "title": "Browser E2E RFQ to quote to PO to delivery to GRN to invoice to funding to settlement",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-NEON",
+      "priority": "P0-DATABASE-RESTORE",
+      "title": "Validate restorable production Neon backup branch and migration rehearsal",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P1-OPS",
+      "priority": "P0-SECURITY-INTEGRITY",
+      "title": "Audit logs, authority matrix, shipping, funding, security and SEO acceptance",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-INTEGRATIONS",
+      "priority": "P0-SECURITY-INTEGRITY",
+      "title": "Verify and repair Oracle/ERP CSV fallback, supplier/carrier/funder integrations and operational workflows",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P1-CATALOG",
+      "priority": "P0-SECURITY-INTEGRITY",
+      "title": "Supplier provenance, product truth and catalog verification",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-UX",
+      "priority": "P0-UX-DEVICE",
+      "title": "Click-first application UX, onboarding, dashboards and visual regression approval",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-REDESIGN",
+      "priority": "P0-UX-DEVICE",
+      "title": "Implement full click-first interactive UI, premium non-brochure layout, grey header/footer, responsive five-role dashboards",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-ONBOARDING",
+      "priority": "P0-UX-DEVICE",
+      "title": "Complete guided onboarding and Virtual Shadow, minimize keyboard entry outside identity and required numeric data",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P1-MOBILE",
+      "priority": "P0-UX-DEVICE",
+      "title": "Device-level mobile and offline GRN synchronization E2E",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-PR46-50",
+      "priority": "P0-RELEASE-RECONCILIATION",
+      "title": "Reconcile PR 46 through 50 and preserve all overlapping changes; 47-50 not found in current repository",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-GROK",
+      "priority": "P0-RELEASE-RECONCILIATION",
+      "title": "Recover and reconcile Grok bot session backlog and acceptance requirements without guessing missing instructions",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P1-LEGACY",
+      "priority": "P0-RELEASE-RECONCILIATION",
+      "title": "Reconcile six earlier pending tasks and previous P0/P1/P2 audit findings with evidence",
+      "state": "pending",
+      "evidence": null
+    },
+    {
+      "id": "P0-DEPLOY",
+      "priority": "P0-DEPLOYMENT",
+      "title": "Merge approved release and deploy to production with rollback and live smoke verification",
+      "state": "pending",
+      "evidence": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "typescript",
+      "command": [
+        "npx",
+        "tsc",
+        "--noEmit",
+        "--pretty",
+        "false"
+      ],
+      "status": "not_run",
+      "exitCode": null,
+      "missing": [],
+      "output": ""
+    },
+    {
+      "name": "regression",
+      "command": [
+        "npx",
+        "vitest",
+        "run",
+        "tests/p0",
+        "--reporter=dot"
+      ],
+      "status": "not_run",
+      "exitCode": null,
+      "missing": [],
+      "output": ""
+    },
+    {
+      "name": "integration",
+      "command": [
+        "npm",
+        "run",
+        "test:integration"
+      ],
+      "status": "blocked_missing_environment",
+      "exitCode": null,
+      "missing": [
+        "DATABASE_URL"
+      ],
+      "output": ""
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "not_run",
+      "exitCode": null,
+      "missing": [],
+      "output": ""
+    },
+    {
+      "name": "browser-smoke",
+      "command": [
+        "npx",
+        "playwright",
+        "test",
+        "--project=chromium"
+      ],
+      "status": "not_run",
+      "exitCode": null,
+      "missing": [],
+      "output": ""
+    },
+    {
+      "name": "authenticated-e2e",
+      "command": [
+        "npx",
+        "playwright",
+        "test",
+        "--project=chromium-authenticated"
+      ],
+      "status": "blocked_missing_environment",
+      "exitCode": null,
+      "missing": [
+        "HV_AUTH_E2E",
+        "HV_AUTH_STATE_DIR"
+      ],
+      "output": ""
+    },
+    {
+      "name": "predeploy-gate",
+      "command": [
+        "node",
+        "scripts/recovery-gate.mjs",
+        "--require-predeploy-ready"
+      ],
+      "status": "not_run",
+      "exitCode": null,
+      "missing": [],
+      "output": ""
+    }
+  ],
+  "productionReady": false
+}

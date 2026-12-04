@@ -1,0 +1,20 @@
+import { NextRequest } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { apiRoute, authenticate, requirePermission, success, error } from "@/lib/api-utils";
+import { z } from "zod";
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
+import { funderFeatureEnabled } from "@/lib/funder/registry";
+const Schema = z.object({ funderId: z.string().min(1), amount: z.number().positive(), currency: z.string().default("EGP"), invoiceId: z.string().optional(), orderId: z.string().optional(), idempotencyKey: z.string().min(8).max(128) });
+export const POST = apiRoute(async (request: NextRequest) => {
+  if (!funderFeatureEnabled()) return error("Embedded funder feature disabled", 403);
+  const auth = await authenticate(request);
+  await requirePermission(auth, "financing:manage");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
+  const body = Schema.parse(await request.json());
+  const existing = await prisma.financingRequest.findFirst({ where: { tenantId: auth.tenantId, idempotencyKey: body.idempotencyKey } as any });
+  if (existing) return success({ request: existing, idempotent: true });
+  const session = await prisma.funderOnboardingSession.findFirst({ where: { tenantId: auth.tenantId, userId: auth.userId, funderId: body.funderId, status: "ACTIVE_ELIGIBLE" as any } });
+  if (!session) return error("Funder onboarding not ACTIVE_ELIGIBLE", 403);
+  const fr = await prisma.financingRequest.create({ data: { tenantId: auth.tenantId, userId: auth.userId, funderId: body.funderId, amount: body.amount as any, currency: body.currency, invoiceId: body.invoiceId, orderId: body.orderId, idempotencyKey: body.idempotencyKey, status: "PENDING" } as any });
+  return success({ request: fr }, 201);
+}, { rateLimit: "api" });

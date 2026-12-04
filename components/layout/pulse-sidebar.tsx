@@ -64,39 +64,32 @@ const ROLE_NAV: Record<
 > = {
   hotel: [
     {
-      section: "INTELLIGENCE",
-      items: [
-        { icon: BrainCircuit, label: "Overview", href: "/intelligence" },
-        { icon: Eye, label: "Discovery", href: "/intelligence/discovery" },
-        { icon: Network, label: "Graph", href: "/intelligence/graph" },
-        { icon: AlertTriangle, label: "Findings", href: "/intelligence/findings" },
-      ],
-    },
-    {
       section: "OPERATIONS",
       items: [
         { icon: LayoutDashboard, label: "Dashboard", href: "/hotel" },
-        { icon: Building2, label: "Properties", href: "/hotel/properties" },
+        { icon: Brain, label: "Solver", href: "/hotel/solver" },
         { icon: PackageSearch, label: "Catalog", href: "/hotel/catalog" },
+        { icon: FileSearch, label: "Quotes & Compare", href: "/hotel/quotes" },
+        { icon: ShoppingBag, label: "RFQ Basket", href: "/hotel/rfq-basket" },
         { icon: ClipboardList, label: "Orders", href: "/hotel/order" },
+        { icon: Truck, label: "PO Journey", href: "/hotel/po-journey" },
         { icon: FileText, label: "Invoices", href: "/hotel/invoices" },
-        { icon: Calculator, label: "Accounting", href: "/hotel/accounting" },
-        { icon: ShoppingBag, label: "Checkout", href: "/hotel/checkout" },
-        { icon: TrendingUp, label: "Opportunities", href: "/hotel/opportunities" },
-      ],
-    },
-    {
-      section: "FINANCE",
-      items: [
         { icon: CreditCard, label: "Cashflow", href: "/hotel/cashflow" },
-        { icon: Wallet, label: "Credit Facility", href: "/hotel/credit" },
+        { icon: Network, label: "Demand Aggregation", href: "/hotel/demand-aggregation" },
+        { icon: BrainCircuit, label: "Intelligence", href: "/hotel/intelligence" },
+        { icon: Link2, label: "Connections", href: "/hotel/connections" },
+        { icon: Bot, label: "AI Wizard", href: "/hotel/ai-wizard" },
       ],
     },
     {
-      section: "COMMERCIAL",
+      section: "PLANNING",
       items: [
-        { icon: Eye, label: "Discovery", href: "/intelligence/discovery" },
-        { icon: History, label: "Monitoring", href: "/intelligence/monitoring" },
+        { icon: BarChart3, label: "Spend & Savings", href: "/hotel/spend-savings" },
+        { icon: AlertTriangle, label: "Wastage & Forecast", href: "/hotel/wastage-forecast" },
+        { icon: Calendar, label: "Scheduled Ordering", href: "/hotel/scheduled-ordering" },
+        { icon: PackageSearch, label: "Fresh Daily", href: "/hotel/fresh-daily" },
+        { icon: Building2, label: "Multi-Property", href: "/hotel/multi-property" },
+        { icon: Calculator, label: "Accounting Sync", href: "/hotel/accounting-sync" },
       ],
     },
     {
@@ -182,17 +175,10 @@ const ROLE_NAV: Record<
       section: "OPERATIONS",
       items: [
         { icon: LayoutDashboard, label: "Dashboard", href: "/supplier" },
-        { icon: Store, label: "Products", href: "/supplier/products" },
-        { icon: FileEdit, label: "New Product", href: "/supplier/products/new" },
+        { icon: Store, label: "Catalog / Stock", href: "/supplier/catalog" },
         { icon: ClipboardList, label: "Orders", href: "/supplier/orders" },
+        { icon: Truck, label: "Delivery Handoff", href: "/supplier/handoff" },
         { icon: BarChart3, label: "Analytics", href: "/supplier/analytics" },
-      ],
-    },
-    {
-      section: "COMMERCIAL",
-      items: [
-        { icon: TrendingUp, label: "Opportunities", href: "/intelligence/opportunities" },
-        { icon: History, label: "Monitoring", href: "/intelligence/monitoring" },
       ],
     },
     {
@@ -201,6 +187,7 @@ const ROLE_NAV: Record<
         { icon: CreditCard, label: "Cashflow", href: "/supplier/cashflow" },
         { icon: Wallet, label: "Credit Facility", href: "/supplier/credit" },
         { icon: FileText, label: "Upload Invoice", href: "/supplier/financing" },
+        { icon: Landmark, label: "Embedded Funding", href: "/supplier/financing" },
       ],
     },
     {
@@ -216,15 +203,9 @@ const ROLE_NAV: Record<
       section: "PORTFOLIO",
       items: [
         { icon: LayoutDashboard, label: "Dashboard", href: "/factoring" },
-        { icon: FileText, label: "Credit Lines", href: "/factoring/credit-lines" },
-        { icon: FileCheck, label: "Review", href: "/factoring/credit-lines/review" },
-      ],
-    },
-    {
-      section: "COMMERCIAL",
-      items: [
-        { icon: TrendingUp, label: "Opportunities", href: "/intelligence/opportunities" },
-        { icon: History, label: "Monitoring", href: "/intelligence/monitoring" },
+        { icon: Users, label: "Referrals", href: "/factoring/referrals" },
+        { icon: BarChart3, label: "Portfolio", href: "/factoring/portfolio" },
+        { icon: FileSearch, label: "PO→GRN→Invoice Evidence", href: "/factoring/evidence-trail" },
       ],
     },
     {
@@ -240,8 +221,8 @@ const ROLE_NAV: Record<
       section: "LOGISTICS",
       items: [
         { icon: LayoutDashboard, label: "Dashboard", href: "/shipping" },
-        { icon: Truck, label: "Fleet", href: "/shipping" },
-        { icon: CreditCard, label: "Earnings", href: "/shipping" },
+        { icon: Truck, label: "Delivery Handoff", href: "/shipping/handoff" },
+        { icon: FileCheck, label: "POD / Exceptions", href: "/shipping/pod" },
       ],
     },
     {

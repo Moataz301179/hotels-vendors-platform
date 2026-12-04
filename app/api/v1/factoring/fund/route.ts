@@ -1,3 +1,4 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 /**
  * Factoring Disbursement Handler
  *

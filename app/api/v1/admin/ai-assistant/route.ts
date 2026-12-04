@@ -1,19 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { executeLLM } from "@/lib/ai/llm";
-import { hasEnoughCredits, deductAICredits, getAICreditsBalance } from "@/lib/ai/credits";
+import { hasEnoughCredits, deductAICredits } from "@/lib/ai/credits";
 import { sanitizeUserInput } from "@/lib/ai/sanitization";
-// PII scrubbing is handled internally by executeLLM for external providers (Ollama is local, no scrub needed)
+import { apiRoute, authenticate, requirePermission } from "@/lib/api-utils";
 
-export async function POST(request: NextRequest) {
+export const POST = apiRoute(async (request: NextRequest) => {
   try {
+    const auth = await authenticate(request);
+    await requirePermission(auth, "admin:read");
     const { message, context } = await request.json();
-
-    // Extract user info from session (middleware already verified)
-    const userId = request.headers.get("x-user-id") || "anonymous";
-    const tenantId = request.headers.get("x-tenant-id") || "default";
+    const userId = auth.userId;
+    const tenantId = auth.tenantId;
 
     // Check AI credits
-    const { allowed, balance, requiredCredits } = await hasEnoughCredits(userId, tenantId, "ai_assistant");
+    const { allowed, balance } = await hasEnoughCredits(userId, tenantId, "ai_assistant");
 
     if (!allowed) {
       return NextResponse.json({
@@ -89,7 +89,7 @@ Respond concisely with bullet points and markdown. Always provide actionable nex
     console.error("[AI-Assistant]", error);
     return NextResponse.json({ error: "Failed to process request" }, { status: 500 });
   }
-}
+}, { rateLimit: "api" });
 
 function generateFollowUpSuggestions(message: string): string[] {
   const lower = message.toLowerCase();

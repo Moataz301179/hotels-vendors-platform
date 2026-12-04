@@ -53,7 +53,7 @@ interface PaymentSummary {
   pendingCount: number;
 }
 
-export default function OlivCreditFacilityDashboard() {
+export default function CreditFacilityDashboard() {
   const [facility, setFacility] = useState<CreditFacility | null>(null);
   const [schedule, setSchedule] = useState<{ payments: Array<Record<string, unknown>>; summary: PaymentSummary } | null>(null);
   const [loading, setLoading] = useState(true);
@@ -138,12 +138,12 @@ export default function OlivCreditFacilityDashboard() {
     return (
       <Card className="bg-surface-1 border-border-subtle">
         <CardContent className="p-8 text-center">
-          <h3 className="text-xl font-semibold text-white mb-2">No Oliv Credit Facility</h3>
+          <h3 className="text-xl font-semibold text-white mb-2">No  Credit Facility</h3>
           <p className="text-gray-400 mb-6">
-            Activate Oliv financing to access working capital for your business.
+            Activate  financing to access working capital for your business.
           </p>
           <Button className="bg-[var(--success)] hover:bg-[var(--success)]/80 text-white">
-            Activate Oliv Financing
+            Activate  Financing
           </Button>
         </CardContent>
       </Card>
@@ -162,7 +162,7 @@ export default function OlivCreditFacilityDashboard() {
       <Card className="bg-surface-1 border-border-subtle">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="text-white text-lg">Oliv Credit Facility</CardTitle>
+            <CardTitle className="text-white text-lg"> Credit Facility</CardTitle>
             {getStatusBadge(data.status)}
           </div>
         </CardHeader>

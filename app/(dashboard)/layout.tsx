@@ -23,9 +23,20 @@ export default async function DashboardLayout({
   const clerkUser = userId ? await currentUser() : null;
   const email = clerkUser?.emailAddresses[0]?.emailAddress || null;
   if (!userId || !email) redirect("/login");
-  const dbUser = email ? await prisma.user.findUnique({ where: { email }, select: { platformRole: true, role: true } }) : null;
+  const dbUser = email ? await prisma.user.findUnique({ where: { email }, select: { id: true, platformRole: true, role: true } }) : null;
   if (!dbUser) redirect("/onboarding");
+  const progress = await prisma.onboardingProgress.findUnique({ where: { userId: dbUser.id }, select: { overallStatus: true, eligibilityStatus: true } });
+  const eligible = progress?.eligibilityStatus === "ACTIVE_ELIGIBLE" || progress?.overallStatus === "ACTIVE_ELIGIBLE";
+  if (!eligible) redirect("/onboarding");
   const role = dbUser.platformRole;
+  const segment = (await import("next/headers")).headers().get("x-pathname") || "";
+  // Role segment gating fallback: middleware enforces; layout enforces known role roots.
+  const roleRoots: Record<string,string[]> = { HOTEL:["/hotel","/orders","/payments","/procurement","/analytics","/settings","/onboarding"], SUPPLIER:["/supplier","/orders","/payments","/analytics","/settings","/onboarding"], FACTORING:["/factoring","/payments","/analytics","/settings","/onboarding"], SHIPPING:["/shipping","/orders","/analytics","/settings","/onboarding"], ADMIN:["/"] };
+  if (segment && role !== "ADMIN") {
+    const allowed = roleRoots[role] || [];
+    const ok = allowed.some((r)=> segment===r || segment.startsWith(r+"/"));
+    if (!ok) redirect(allowed[0] || "/login");
+  }
 
   let userData = null;
   try {

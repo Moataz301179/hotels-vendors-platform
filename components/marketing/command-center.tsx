@@ -8,18 +8,18 @@ import { useEffect, useRef, useState } from "react";
 import { Building2, Download, ShieldCheck, BadgeCheck, Cpu } from "lucide-react";
 
 const PROPERTIES = [
-  { id: "cairo", name: "Meridian Cairo", pin: "Cairo", budget: 5.4e6, spent: 4.1e6 },
-  { id: "hurghada", name: "Meridian Hurghada (Red Sea)", pin: "Hurghada", budget: 3.8e6, spent: 2.2e6 },
-  { id: "sharm", name: "Meridian Sharm El Sheikh", pin: "Sharm El Sheikh", budget: 4.6e6, spent: 3.9e6 },
+  { id: "cairo", name: "Hotel Cairo", pin: "Cairo", budget: 5.4e6, spent: 4.1e6 },
+  { id: "hurghada", name: "Hotel Hurghada", pin: "Hurghada", budget: 3.8e6, spent: 2.2e6 },
+  { id: "sharm", name: "Hotel Sharm", pin: "Sharm El Sheikh", budget: 4.6e6, spent: 3.9e6 },
 ];
 
 const AGENT_EVENTS: { tag: string; txt: string; ok?: boolean }[] = [
   { tag: "marketpulse", txt: "EGP cotton index +12% projected — LockInAlert raised", ok: false },
-  { tag: "dockinspector", txt: "Camera GRN scan #GRN-4417: 2 short → auto credit note EGP 504", ok: false },
+  { tag: "dockinspector", txt: "Camera GRN scan #GRN-XXXX: 2 short → auto credit note EGP X,XXX", ok: false },
   { tag: "compliance", txt: "ETA invoice #ETA-1004-88231 JSON validated · RSA-2048 signed" },
-  { tag: "cashflow", txt: "Oliv reverse-factoring payout EGP 14,098 approved (48h, CHV000)" },
+  { tag: "cashflow", txt: "Financing partner payout EGP X,XXX,098 approved (48h, partner referral)" },
   { tag: "catalog", txt: "AI ingestion: 1,203 products auto-enriched · tax compliant", ok: true },
-  { tag: "dispatch", txt: "Order #HV-9033 accepted by supplier in 3m · dispatch queued", ok: true },
+  { tag: "dispatch", txt: "Order #HV-XXXX accepted by supplier in 3m · dispatch queued", ok: true },
   { tag: "quality", txt: "Egyptian alternative substitution for Fluke thermocouple −23%", ok: true },
 ];
 
@@ -116,7 +116,7 @@ export function CommandCenter() {
                 </div>
                 <ul className="space-y-2 text-xs text-slate-600">
                   <li className="flex items-center gap-2"><BadgeCheck size={13} className="text-emerald-600" /> Supplier execution & dock GRN camera scan</li>
-                  <li className="flex items-center gap-2"><BadgeCheck size={13} className="text-emerald-600" /> 48h reverse-factoring cash-out (Oliv CHV000)</li>
+                  <li className="flex items-center gap-2"><BadgeCheck size={13} className="text-emerald-600" /> 48h reverse-factoring cash-out (financing partner)</li>
                   <li className="flex items-center gap-2"><BadgeCheck size={13} className="text-emerald-600" /> Carrier job queue & live e-Waybill QR</li>
                 </ul>
               </div>
@@ -157,3 +157,4 @@ export function CommandCenter() {
     </section>
   );
 }
+

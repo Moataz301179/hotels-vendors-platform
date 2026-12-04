@@ -39,6 +39,7 @@ export interface ScraperEngine {
 export class BaseScraper implements ScraperEngine {
   constructor(public readonly source: ScraperSource) {}
   async scrape(_target: string): Promise<ScrapedProduct[]> {
+    void _target;
     // Real implementations (Playwright/HTTP) override this.
     return [];
   }
@@ -112,7 +113,8 @@ export interface EnrichedProduct {
   supplierName: string;
 }
 
-export function enrichProduct(raw: EnrichmentInput, supplierTenantId: string): EnrichedProduct {
+export function enrichProduct(raw: EnrichmentInput, _supplierTenantId: string): EnrichedProduct {
+  void _supplierTenantId;
   // Clean title (trim, collapse spaces, strip noise)
   const title = raw.title.replace(/\s+/g, " ").trim();
   const category = (raw.category || autoMapCategory(title)).toUpperCase();
@@ -138,19 +140,38 @@ export async function upsertCatalog(products: EnrichedProduct[], supplierTenantI
       const existing = await prisma.product.findFirst({
         where: { sku: p.sku, tenantId: supplierTenantId },
       });
+      const category = p.category as "F_AND_B" | "CONSUMABLES" | "GUEST_SUPPLIES" | "FFE" | "SERVICES";
       if (existing) {
         await prisma.product.update({
           where: { id: existing.id },
-          data: { name: p.title, description: p.description, category: p.category as any, unitOfMeasure: p.unit, unitPrice: p.unitPrice, images: p.imageURL ? JSON.stringify([p.imageURL]) : undefined },
+          data: {
+            name: p.title,
+            description: p.description,
+            category,
+            unitOfMeasure: p.unit,
+            unitPrice: p.unitPrice,
+            images: p.imageURL ? JSON.stringify([p.imageURL]) : undefined,
+          },
         });
         updated++;
       } else {
         await prisma.product.create({
           data: {
-            sku: p.sku, name: p.title, description: p.description, category: p.category as any,
-            unitOfMeasure: p.unit, unitPrice: p.unitPrice, images: p.imageURL ? JSON.stringify([p.imageURL]) : undefined,
+            sku: p.sku,
+            name: p.title,
+            description: p.description,
+            category,
+            unitOfMeasure: p.unit,
+            unitPrice: p.unitPrice,
+            images: p.imageURL ? JSON.stringify([p.imageURL]) : undefined,
             stockQuantity: 100,
-            tenantId: supplierTenantId, supplierId,
+            tenantId: supplierTenantId,
+            supplierId,
+            // Publication safeguard: synced/ingested items require review before public exposure.
+            status: "PENDING_REVIEW",
+            isPublicReady: false,
+            publicationStatus: "PENDING_REVIEW",
+            publishedAt: null,
           },
         });
         created++;

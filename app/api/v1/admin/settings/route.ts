@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { apiRoute, authenticate, success } from "@/lib/api-utils";
+import { apiRoute, authenticate, requirePermission, success } from "@/lib/api-utils";
 import { z } from "zod";
 
 /**
@@ -49,9 +49,7 @@ function serialize(settings: z.infer<typeof SettingsSchema>): NonNullable<Settin
 
 export const GET = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
-  if (auth.platformRole !== "ADMIN") {
-    return new NextResponse("Forbidden", { status: 403 });
-  }
+  await requirePermission(auth, "admin:manage_platform");
 
   const row = await prisma.platformSettings.findFirst();
 
@@ -76,9 +74,7 @@ export const GET = apiRoute(async (request: NextRequest) => {
 
 export const POST = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
-  if (auth.platformRole !== "ADMIN") {
-    return new NextResponse("Forbidden", { status: 403 });
-  }
+  await requirePermission(auth, "admin:manage_platform");
 
   const body = await request.json();
   const parsed = SettingsSchema.safeParse(body);

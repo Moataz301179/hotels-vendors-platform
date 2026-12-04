@@ -1,85 +1,115 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { apiRoute, authenticate, success, error, handleApiError } from "@/lib/api-utils";
+import { apiRoute, authenticate, success, error } from "@/lib/api-utils";
+import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { z } from "zod";
 
+type StepState = { completed: boolean; completedAt?: string; data?: Record<string, unknown> };
+
 const STEPS_BY_ROLE: Record<string, string[]> = {
-  HOTEL: ["profile_complete", "phone_verified", "kyc_level1", "property_added", "eta_setup", "first_order"],
-  SUPPLIER: ["profile_complete", "phone_verified", "kyc_level1", "product_listed", "oliv_activated"],
-  SHIPPING: ["profile_complete", "phone_verified", "zones_selected", "documents_uploaded"],
-  FACTORING: ["profile_complete", "phone_verified", "kyc_level2"],
-  ADMIN: ["profile_complete"],
+  HOTEL: ["profile_complete", "phone_verified", "kyc_level1", "property_added", "authority_signoff", "eta_setup", "first_order"],
+  SUPPLIER: ["profile_complete", "phone_verified", "kyc_level1", "product_listed", "authority_signoff", "oliv_activated"],
+  SHIPPING: ["profile_complete", "phone_verified", "zones_selected", "documents_uploaded", "authority_signoff"],
+  FACTORING: ["profile_complete", "phone_verified", "kyc_level2", "authority_signoff"],
+  ADMIN: ["profile_complete", "authority_signoff"],
 };
 
 const updateStepSchema = z.object({
-  stepKey: z.string(),
+  stepKey: z.string().min(1),
   completed: z.boolean(),
   data: z.record(z.string(), z.unknown()).optional(),
 });
 
-// GET — fetch onboarding progress for the current user
-export const GET = apiRoute(async (_request: NextRequest) => {
-  const ctx = await authenticate(_request);
+function asStepState(value: unknown): Record<string, StepState> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return value as Record<string, StepState>;
+}
+
+function computeEligibility(steps: string[], state: Record<string, StepState>) {
+  const required = steps.filter((s) => s !== "eta_setup" && s !== "first_order" && s !== "oliv_activated");
+  const allRequiredComplete = required.every((s) => state[s]?.completed === true);
+  const authoritySigned = state["authority_signoff"]?.completed === true;
+  if (authoritySigned && allRequiredComplete) return "ACTIVE_ELIGIBLE" as const;
+  if (allRequiredComplete && !authoritySigned) return "DOCS_PENDING_SIGN_OFF" as const;
+  return "IN_PROGRESS" as const;
+}
+
+export const GET = apiRoute(async (request: NextRequest) => {
+  const ctx = await authenticate(request);
 
   const user = await prisma.user.findUnique({
     where: { id: ctx.userId },
-    select: { id: true, platformRole: true, phoneVerifiedAt: true, kycLevel: true, name: true, email: true, phone: true },
+    select: { id: true, platformRole: true, phoneVerifiedAt: true, name: true, email: true, tenantId: true },
   });
-
   if (!user) return error("User not found", 404);
 
-  const role = user.platformRole;
+  const role = user.platformRole as string;
   const steps = STEPS_BY_ROLE[role] || STEPS_BY_ROLE.HOTEL;
 
-  // Check auto-completed steps
-  const autoSteps: Record<string, boolean> = {};
-  if (user.phoneVerifiedAt) autoSteps.phone_verified = true;
-
-  // Fetch or create progress record
-  let progress = await prisma.onboardingProgress.findUnique({
-    where: { userId: ctx.userId },
+  const progress = await prisma.onboardingProgress.upsert({
+    where: { userId: user.id },
+    create: {
+      userId: user.id,
+      tenantId: user.tenantId,
+      platformRole: user.platformRole,
+      overallStatus: "IN_PROGRESS",
+      stepState: {},
+    },
+    update: {},
   });
 
-  if (!progress) {
-    progress = await prisma.onboardingProgress.create({
+  const state = asStepState(progress.stepState);
+  const autoCompleted: Record<string, boolean> = {
+    profile_complete: !!(user.name && user.email),
+    phone_verified: !!user.phoneVerifiedAt,
+  };
+  let changed = false;
+  for (const [step, done] of Object.entries(autoCompleted)) {
+    if (steps.includes(step) && done && !state[step]?.completed) {
+      state[step] = { ...(state[step] || {}), completed: true, completedAt: new Date().toISOString(), data: { auto: true } };
+      changed = true;
+    }
+  }
+
+  const eligibility = computeEligibility(steps, state);
+  const overallStatus =
+    eligibility === "ACTIVE_ELIGIBLE" ? "ACTIVE_ELIGIBLE" :
+    eligibility === "DOCS_PENDING_SIGN_OFF" ? "DOCS_PENDING_SIGN_OFF" :
+    "IN_PROGRESS";
+
+  const p = progress as unknown as { eligibilityStatus?: string | null; authorityReceiptId?: string | null };
+  if (changed || progress.overallStatus !== overallStatus || p.eligibilityStatus !== eligibility) {
+    await prisma.onboardingProgress.update({
+      where: { userId: user.id },
       data: {
-        userId: ctx.userId,
-        tenantId: ctx.tenantId,
-        platformRole: role as any,
-        overallStatus: "IN_PROGRESS",
+        stepState: state,
+        overallStatus: overallStatus as "ACTIVE_ELIGIBLE" | "DOCS_PENDING_SIGN_OFF" | "IN_PROGRESS",
+        eligibilityStatus: eligibility,
+        completedAt: overallStatus === "ACTIVE_ELIGIBLE" ? (progress.completedAt ?? new Date()) : null,
       },
     });
   }
 
-  // Build step statuses from stored JSON + auto-detected
-  const stepStatuses = steps.map((stepKey) => {
-    const isAutoCompleted = autoSteps[stepKey] || false;
-    return {
-      stepKey,
-      completed: isAutoCompleted,
-      label: getStepLabel(stepKey),
-      description: getStepDescription(stepKey, role),
-      required: isRequiredStep(stepKey, role),
-    };
-  });
-
+  const stepStatuses = steps.map((step) => ({
+    stepKey: step,
+    completed: state[step]?.completed === true,
+    completedAt: state[step]?.completedAt ?? null,
+    auto: step in autoCompleted,
+  }));
   const completedCount = stepStatuses.filter((s) => s.completed).length;
-  const totalRequired = stepStatuses.filter((s) => s.required).length;
-  const progressPercent = totalRequired > 0 ? Math.round((completedCount / totalRequired) * 100) : 0;
 
   return success({
-    userId: ctx.userId,
-    platformRole: role,
-    overallStatus: progress.overallStatus,
-    progressPercent,
-    completedCount,
-    totalSteps: steps.length,
+    userId: user.id,
+    role,
+    overallStatus,
+    eligibilityStatus: eligibility,
+    authorityReceiptId: p.authorityReceiptId ?? null,
+    completedAt: overallStatus === "ACTIVE_ELIGIBLE" ? (progress.completedAt ?? new Date()) : null,
+    progress: { completed: completedCount, total: steps.length, percent: Math.round((completedCount / steps.length) * 100) },
     steps: stepStatuses,
-    completedAt: progress.completedAt,
   });
 });
 
-// POST — mark a step as completed or update step data
 export const POST = apiRoute(async (request: NextRequest) => {
   const ctx = await authenticate(request);
   const body = await request.json();
@@ -87,104 +117,65 @@ export const POST = apiRoute(async (request: NextRequest) => {
 
   const user = await prisma.user.findUnique({
     where: { id: ctx.userId },
-    select: { platformRole: true },
+    select: { id: true, platformRole: true, tenantId: true },
   });
-
   if (!user) return error("User not found", 404);
 
-  const role = user.platformRole;
+  const role = user.platformRole as string;
   const steps = STEPS_BY_ROLE[role] || STEPS_BY_ROLE.HOTEL;
-
-  if (!steps.includes(parsed.stepKey)) {
-    return error(`Invalid step key "${parsed.stepKey}" for role ${role}`, 400);
+  if (!steps.includes(parsed.stepKey)) return error(`Invalid step key: ${parsed.stepKey}`, 400);
+  if (parsed.stepKey === "authority_signoff" && parsed.completed) {
+    return error("authority_signoff must be completed via /api/v1/onboarding/authority-signoff", 400);
   }
 
-  // Upsert progress record
-  let progress = await prisma.onboardingProgress.findUnique({
-    where: { userId: ctx.userId },
+  const progress = await prisma.onboardingProgress.upsert({
+    where: { userId: user.id },
+    create: {
+      userId: user.id,
+      tenantId: user.tenantId,
+      platformRole: user.platformRole,
+      overallStatus: "IN_PROGRESS",
+      stepState: {},
+    },
+    update: {},
   });
 
-  if (!progress) {
-    progress = await prisma.onboardingProgress.create({
-      data: {
-        userId: ctx.userId,
-        tenantId: ctx.tenantId,
-        platformRole: role as any,
-        overallStatus: "IN_PROGRESS",
-      },
-    });
-  }
+  const state = asStepState(progress.stepState);
+  state[parsed.stepKey] = {
+    completed: parsed.completed,
+    completedAt: parsed.completed ? new Date().toISOString() : undefined,
+    ...(parsed.data ? { data: parsed.data } : {}),
+  };
 
-  // Check if all required steps are now complete
-  const autoSteps: Record<string, boolean> = {};
-  const userFull = await prisma.user.findUnique({
-    where: { id: ctx.userId },
-    select: { phoneVerifiedAt: true },
-  });
-  if (userFull?.phoneVerifiedAt) autoSteps.phone_verified = true;
-
-  // For now, we track completion via the overall status
-  // The actual step data will be derived from entity existence (hotel, supplier, etc.)
-  const allComplete = steps.every((step) => autoSteps[step] || step === parsed.stepKey ? parsed.completed : false);
-
-  const newStatus = allComplete ? "COMPLETED" : "IN_PROGRESS";
+  const eligibility = computeEligibility(steps, state);
+  const overallStatus =
+    eligibility === "ACTIVE_ELIGIBLE" ? "ACTIVE_ELIGIBLE" :
+    eligibility === "DOCS_PENDING_SIGN_OFF" ? "DOCS_PENDING_SIGN_OFF" :
+    "IN_PROGRESS";
 
   await prisma.onboardingProgress.update({
-    where: { id: progress.id },
+    where: { userId: user.id },
     data: {
-      overallStatus: newStatus as any,
-      completedAt: allComplete ? new Date() : null,
+      stepState: state,
+      overallStatus: overallStatus as "ACTIVE_ELIGIBLE" | "DOCS_PENDING_SIGN_OFF" | "IN_PROGRESS",
+      eligibilityStatus: eligibility,
+      completedAt: overallStatus === "ACTIVE_ELIGIBLE" ? new Date() : null,
     },
+  });
+
+  await appendAuditEntry({
+    tenantId: user.tenantId,
+    entityName: "ONBOARDING_PROGRESS",
+    entityId: user.id,
+    actionType: "UPDATE",
+    actorId: ctx.userId,
+    changes: { stepKey: parsed.stepKey, completed: parsed.completed, overallStatus, eligibilityStatus: eligibility },
   });
 
   return success({
     stepKey: parsed.stepKey,
     completed: parsed.completed,
-    overallStatus: newStatus,
+    overallStatus,
+    eligibilityStatus: eligibility,
   });
 });
-
-function getStepLabel(stepKey: string): string {
-  const labels: Record<string, string> = {
-    profile_complete: "Complete Your Profile",
-    phone_verified: "Verify Phone Number",
-    kyc_level1: "Submit KYC Documents",
-    kyc_level2: "Submit Financial Documents",
-    property_added: "Add Your First Property",
-    eta_setup: "Connect ETA Credentials",
-    first_order: "Place Your First Order",
-    product_listed: "List Your First Product",
-    oliv_activated: "Activate Oliv Financing",
-    zones_selected: "Select Delivery Zones",
-    documents_uploaded: "Upload Fleet Documents",
-  };
-  return labels[stepKey] || stepKey;
-}
-
-function getStepDescription(stepKey: string, role: string): string {
-  const descriptions: Record<string, string> = {
-    profile_complete: "Add your company name, address, and contact details",
-    phone_verified: "We've sent a verification code to your phone",
-    kyc_level1: "Upload your Commercial Registry and Tax ID for verification",
-    kyc_level2: "Upload bank statements and financial documents",
-    property_added: "Add your hotel or property details to start ordering",
-    eta_setup: "Connect your Egyptian Tax Authority token for compliant invoicing",
-    first_order: "Browse the catalog and place your first procurement order",
-    product_listed: "Add your first product to the marketplace catalog",
-    oliv_activated: "Activate Oliv financing to get paid in 48 hours",
-    zones_selected: "Choose the governorates you deliver to",
-    documents_uploaded: "Upload vehicle registration and insurance documents",
-  };
-  return descriptions[stepKey] || "";
-}
-
-function isRequiredStep(stepKey: string, role: string): boolean {
-  // Phone verification and profile are always required
-  if (["profile_complete", "phone_verified"].includes(stepKey)) return true;
-  // Role-specific required steps
-  if (role === "HOTEL") return ["kyc_level1", "property_added"].includes(stepKey);
-  if (role === "SUPPLIER") return ["kyc_level1", "product_listed"].includes(stepKey);
-  if (role === "SHIPPING") return ["zones_selected"].includes(stepKey);
-  if (role === "FACTORING") return ["kyc_level2"].includes(stepKey);
-  return false;
-}

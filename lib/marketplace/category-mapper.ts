@@ -66,9 +66,9 @@ export interface MarketplaceProduct {
   category: string; // marketplace short code: fb, hk, etc.
   prismaCategory: ProductCategory; // original prisma enum
   subcategory: string | null;
-  unitPrice: number;
+  unitPrice?: number | null;
   currency: string;
-  stockQuantity: number;
+  stockQuantity?: number | null;
   minOrderQty: number;
   unitOfMeasure: string;
   leadTimeDays: number;
@@ -76,12 +76,15 @@ export interface MarketplaceProduct {
   temperatureReq: string | null;
   images: string[] | null;
   status: string;
-  supplierId: string;
-  supplierName: string;
-  supplierTier: string;
-  supplierRating: number;
-  supplierReviewCount: number;
-  supplierCity: string;
+  isPublicReady?: boolean;
+  publicationStatus?: string | null;
+  requiresAuthForCommercial?: boolean;
+  supplierId?: string | null;
+  supplierName?: string | null;
+  supplierTier?: string | null;
+  supplierRating?: number | null;
+  supplierReviewCount?: number | null;
+  supplierCity?: string | null;
 }
 
 /** Transform a Prisma Product (with supplier) into a marketplace-compatible product */
@@ -93,7 +96,7 @@ export function transformToMarketplaceProduct(
     description: string | null;
     category: ProductCategory;
     subcategory: string | null;
-    unitPrice: number | { valueOf(): number };
+    unitPrice: number | { valueOf(): number } | null;
     currency: string;
     stockQuantity: number;
     minOrderQty: number;
@@ -103,6 +106,8 @@ export function transformToMarketplaceProduct(
     temperatureReq: string | null;
     images: string | null;
     status: string;
+    isPublicReady?: boolean;
+    publicationStatus?: string | null;
     supplierId: string;
     supplier: {
       id?: string;
@@ -112,11 +117,13 @@ export function transformToMarketplaceProduct(
       reviewCount: number | null;
       city: string;
     } | null;
-  }
+  },
+  options?: { publicDiscovery?: boolean }
 ): MarketplaceProduct {
   const imagesParsed = product.images
     ? (JSON.parse(product.images) as string[])
     : null;
+  const publicDiscovery = options?.publicDiscovery ?? false;
 
   return {
     id: product.id,
@@ -126,9 +133,9 @@ export function transformToMarketplaceProduct(
     category: toMarketplaceCategory(product.category),
     prismaCategory: product.category,
     subcategory: product.subcategory,
-    unitPrice: Number(product.unitPrice),
+    unitPrice: publicDiscovery ? null : Number(product.unitPrice ?? 0),
     currency: product.currency,
-    stockQuantity: product.stockQuantity,
+    stockQuantity: publicDiscovery ? null : product.stockQuantity,
     minOrderQty: product.minOrderQty,
     unitOfMeasure: product.unitOfMeasure,
     leadTimeDays: product.leadTimeDays,
@@ -136,18 +143,22 @@ export function transformToMarketplaceProduct(
     temperatureReq: product.temperatureReq,
     images: imagesParsed,
     status: product.status,
-    supplierId: product.supplierId,
-    supplierName: product.supplier?.name || "Unknown Supplier",
-    supplierTier: String(product.supplier?.tier ?? "CORE"),
-    supplierRating: product.supplier?.rating ?? 4.0,
-    supplierReviewCount: product.supplier?.reviewCount ?? 0,
-    supplierCity: product.supplier?.city || "Cairo",
+    isPublicReady: product.isPublicReady,
+    publicationStatus: product.publicationStatus,
+    requiresAuthForCommercial: publicDiscovery,
+    supplierId: publicDiscovery ? null : product.supplierId,
+    supplierName: publicDiscovery ? "Verified Supplier" : (product.supplier?.name || "Unknown Supplier"),
+    supplierTier: publicDiscovery ? null : String(product.supplier?.tier ?? "CORE"),
+    supplierRating: publicDiscovery ? null : (product.supplier?.rating ?? 4.0),
+    supplierReviewCount: publicDiscovery ? null : (product.supplier?.reviewCount ?? 0),
+    supplierCity: publicDiscovery ? null : (product.supplier?.city || "Cairo"),
   };
 }
 
 /** Batch transform products */
 export function transformManyToMarketplace(
-  products: Parameters<typeof transformToMarketplaceProduct>[0][]
+  products: Parameters<typeof transformToMarketplaceProduct>[0][],
+  options?: { publicDiscovery?: boolean }
 ): MarketplaceProduct[] {
-  return products.map(transformToMarketplaceProduct);
+  return products.map((p) => transformToMarketplaceProduct(p, options));
 }

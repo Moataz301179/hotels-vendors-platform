@@ -26,8 +26,8 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
 
   const etaPayload = {
     uuid: order.etaInvoiceUuid || `ETA-${Date.now().toString(36).toUpperCase()}`,
-    seller: { taxId: "382-910-112", name: order.supplier },
-    buyer: { taxId: "382-910-113", name: order.hotel },
+    seller: { taxId: order.supplierTaxId || "UNKNOWN", name: order.supplier },
+    buyer: { taxId: order.hotelTaxId || "UNKNOWN", name: order.hotel },
     items: order.items.map((i) => ({ ...i, total: i.qty * i.price })),
     totalAmount: order.total,
     currency: "EGP",
@@ -156,7 +156,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
                     <Landmark size={14} className="text-emerald-700" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-slate-900">48-Hour Factoring via Oliv</div>
+                    <div className="text-sm font-semibold text-slate-900">48-Hour Factoring via Partner</div>
                     <div className="text-[11px] text-slate-500">FRA compliant · Non-recourse</div>
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
                 </div>
 
                 <button className="w-full mt-3 py-2.5 rounded-md bg-[#314B43] text-white text-xs font-semibold hover:bg-[#3a544a] transition-colors flex items-center justify-center gap-2">
-                  Trigger 48h Cash-Out via Oliv
+                  Trigger 48h Cash-Out via Partner
                   <ChevronRight size={14} />
                 </button>
               </div>
@@ -196,3 +196,4 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
     </>
   );
 }
+

@@ -127,7 +127,7 @@ export default function InviteSupplierPage() {
                   name="hotelOrgName"
                   value={formData.hotelOrgName}
                   onChange={handleChange}
-                  placeholder="e.g., Meridian Hospitality Group"
+                  placeholder="e.g., Your Hotel Group Name"
                   className={errors.hotelOrgName ? "border-red-300 focus:border-red-500 focus:ring-red-500" : ""}
                   disabled={isSubmitting}
                 />
@@ -260,7 +260,7 @@ export default function InviteSupplierPage() {
         {/* Benefits reminder */}
         <div className="mt-10 grid md:grid-cols-3 gap-5">
           {[
-            { icon: Zap, title: "48-Hour Payout", desc: "Reverse factoring via Oliv Finance" },
+            { icon: Zap, title: "48-Hour Payout", desc: "Reverse factoring via our external financing partner" },
             { icon: ShieldCheck, title: "ETA Compliant", desc: "Phase 2 e-invoicing ready" },
             { icon: Smartphone, title: "Mobile-First", desc: "HOVIN app for field operations" },
           ].map((b, i) => (
@@ -277,3 +277,4 @@ export default function InviteSupplierPage() {
     </main>
   );
 }
+

@@ -1,3 +1,4 @@
+import { AuthorityReceiptCard } from "./authority-receipt-card";
 "use client";
 import { Settings, CreditCard, FileText, Bell, Shield, Users, Building2, Mail, Globe, Palette, ChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -47,6 +48,7 @@ export default function SettingsPage() {
           </Link>
         ))}
       </div>
+    <div className="mt-6"><AuthorityReceiptCard /></div>
     </div>
   );
 }

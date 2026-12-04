@@ -36,14 +36,15 @@ export async function GET(request: NextRequest) {
     // ── BullMQ Queues ──
     let queues: any[] = [];
     try {
-      const { redis } = await import("@/lib/redis");
-      if (redis) {
+      const { getRedis } = await import("@/lib/redis");
+      const r = getRedis();
+      if (r) {
         const queueNames = ["swarm_execution", "swarm_intelligence", "eta_submission", "email"];
         for (const name of queueNames) {
-          const waiting = await redis.llen(`bull:${name}:wait`).catch(() => 0);
-          const active = await redis.llen(`bull:${name}:active`).catch(() => 0);
-          const completed = await redis.get(`bull:${name}:id`).catch(() => 0);
-          const failed = await redis.llen(`bull:${name}:failed`).catch(() => 0);
+          const waiting = await r.llen(`bull:${name}:wait`).catch(() => 0);
+          const active = await r.llen(`bull:${name}:active`).catch(() => 0);
+          const completed = await r.get(`bull:${name}:id`).catch(() => 0);
+          const failed = await r.llen(`bull:${name}:failed`).catch(() => 0);
           queues.push({ name, waiting, active, completed: Number(completed) || 0, failed });
         }
       }

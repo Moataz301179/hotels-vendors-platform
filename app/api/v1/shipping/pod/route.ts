@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { apiRoute, authenticate, success, ApiError } from "@/lib/api-utils";
+import { apiRoute, authenticate, requirePermission, success, ApiError } from "@/lib/api-utils";
 import { z } from "zod";
 
 const PodSchema = z.object({
@@ -16,6 +16,7 @@ const PodSchema = z.object({
  */
 export const POST = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
+  await requirePermission(auth, "shipping:read");
   const body = await request.json();
   const validated = PodSchema.parse(body);
 

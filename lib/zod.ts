@@ -315,12 +315,12 @@ export const BusinessRegisterSchema = z.object({
 });
 
 export const LoginSchema = z.object({
-  email: z.string().email("Valid email is required").or(
-    z.string().min(1).refine(val => val.toLowerCase() === "admin", {
-      message: "Valid email or 'admin' is required"
-    })
-  ),
+  email: z.string().email("Valid email is required").optional(),
+  phone: z.string().min(1, "Phone or email is required").optional(),
   password: z.string().min(1, "Password is required"),
+}).refine((data) => data.email || data.phone, {
+  message: "Either email or phone is required",
+  path: [],
 });
 
 /* ── OTP / Phone Auth Schemas ── */
@@ -530,4 +530,5 @@ export const PaginationSchema = z.object({
   sortBy: z.string().optional(),
   sortOrder: z.enum(["asc", "desc"]).default("desc"),
 });
+
 

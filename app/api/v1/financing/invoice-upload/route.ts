@@ -1,6 +1,7 @@
+import { requireActiveEligibility } from "@/lib/auth/eligibility";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { apiRoute, success, error, authenticate, audit } from "@/lib/api-utils";
+import { apiRoute, success, error, authenticate, requirePermission, audit } from "@/lib/api-utils";
 import { validateForFactoring } from "@/lib/eta/validator";
 import { z } from "zod";
 
@@ -55,6 +56,8 @@ const InvoiceUploadSchema = z.object({
 
 export const POST = apiRoute(async (request: NextRequest) => {
   const auth = await authenticate(request);
+  await requirePermission(auth, "financing:manage");
+  if (auth.platformRole !== "ADMIN") await requireActiveEligibility(auth.userId);
   if (!auth) return error("Unauthorized", 401);
 
   const body = await request.json();

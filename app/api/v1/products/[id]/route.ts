@@ -6,7 +6,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { authenticate, requirePermission, error } from "@/lib/api-utils";
+import { authenticate, requirePermission } from "@/lib/api-utils";
 import { toPrismaCategory } from "@/lib/marketplace/category-mapper";
 import { z } from "zod";
 
@@ -25,7 +25,9 @@ const UpdateProductSchema = z.object({
   temperatureReq: z.string().optional(),
   images: z.array(z.string().url()).optional(),
   specs: z.record(z.string(), z.string()).optional(),
-  status: z.enum(["ACTIVE", "INACTIVE", "OUT_OF_STOCK", "DISCONTINUED"]).optional(),
+  status: z.enum(["DRAFT", "PENDING_REVIEW", "ACTIVE", "INACTIVE", "OUT_OF_STOCK", "DISCONTINUED"]).optional(),
+  isPublicReady: z.boolean().optional(),
+  publicationStatus: z.string().max(64).optional(),
 });
 
 export async function PUT(
@@ -91,6 +93,34 @@ export async function PUT(
     // Handle specs
     if (data.specs !== undefined) {
       updateData.specs = JSON.stringify(data.specs);
+    }
+
+    // Publication safeguards: only ADMIN can publish to public marketplace.
+    if (data.status !== undefined || data.isPublicReady !== undefined || data.publicationStatus !== undefined) {
+      if (auth.platformRole !== "ADMIN") {
+        // Suppliers can submit for review/unpublish, but cannot set public-ready ACTIVE.
+        if (data.status === "ACTIVE" || data.isPublicReady === true) {
+          return NextResponse.json(
+            { success: false, error: "Only ADMIN can publish products to public marketplace" },
+            { status: 403 }
+          );
+        }
+        if (data.status === "PENDING_REVIEW") {
+          updateData.isPublicReady = false;
+          updateData.publicationStatus = "PENDING_REVIEW";
+          updateData.publishedAt = null;
+        }
+      } else {
+        if (data.status === "ACTIVE" && data.isPublicReady === true) {
+          updateData.publicationStatus = data.publicationStatus ?? "PUBLISHED";
+          updateData.publishedAt = new Date();
+        }
+        if (data.status && data.status !== "ACTIVE") {
+          updateData.isPublicReady = false;
+          if (!data.publicationStatus) updateData.publicationStatus = data.status;
+          updateData.publishedAt = null;
+        }
+      }
     }
 
     const product = await prisma.product.update({
