@@ -1,0 +1,51 @@
+HotelsVendors
+Hotel workspace
+Search or jump to…
+⌘K
+Open catalog
+Hotel operations
+Catalog
+RFQ requests
+Approvals
+Receiving
+Plan and control
+Market Compass
+Connections & Data
+Volume planning
+Funding records
+Organization
+Organization profile
+Financing readiness
+Security & access
+MOBILE FLOW
+Hotel mobile flow
+Read-only workflow guidance
+1
+Create order request
+Raise requirement from mobile with quantity and delivery context.
+Done
+2
+Approve PO
+Authorized approver confirms order; audit trail preserved.
+Active
+3
+Track delivery
+Live status from carrier assignment to in-transit milestones.
+Next
+4
+Confirm receipt
+Record goods received and trigger invoice match.
+Next
+Requisitions
+
+Hotel procurement requisitions (HOVIN).
+
+Department
+Cost center
+Item name
+Qty
+Unit
+Notes
+Create requisition
+Recent requisitions
+[]

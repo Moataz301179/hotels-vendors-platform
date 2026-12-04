@@ -1,0 +1,13 @@
+{
+  "role": "FINANCE",
+  "name": "finance",
+  "requested": "http://localhost:3118/invoices",
+  "finalUrl": "http://localhost:3118/invoices",
+  "status": 200,
+  "heading": "Every invoice, its ETA identity, its factoring status.",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "suffix": "mobile"
+  }
+}

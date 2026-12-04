@@ -1,0 +1,9 @@
+status=200
+url=http://localhost:3118/invoices
+
+Search or jump to…
+Menu
+Access restricted
+Invoices not available for receiving clerk.
+
+Receiving clerks can confirm quantities and receipt evidence, but cannot view invoice prices or financial invoice records.

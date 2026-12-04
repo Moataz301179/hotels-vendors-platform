@@ -1,0 +1,54 @@
+HotelsVendors
+Administrator workspace
+Search or jump to…
+⌘K
+Review access
+Network controls
+Control overview
+Access & governance
+Contracting register
+Audit trail
+Organization
+Security & access
+HV ADMIN CONTROL TOWER
+Operations, carriers, tracking, alerts
+
+Read-only operational view. No commercial action, no fund movement, no external funder decision.
+
+Generated 12/1/2026, 12:22:41 AM
+Orders in progress
+
+Active orders requiring operational attention.
+
+Order	Status	Hotel	Supplier	Carrier
+OC-DEMO-ORD-105	IN_TRANSIT	OC Demo Hotel Cairo	OC Demo Supplier 1	Unassigned
+OC-DEMO-ORD-104	CONFIRMED	OC Demo Hotel Cairo	OC Demo Supplier 1	Unassigned
+OC-DEMO-ORD-103	APPROVED	OC Demo Hotel Cairo	OC Demo Supplier 1	Unassigned
+OC-DEMO-ORD-102	PENDING_APPROVAL	OC Demo Hotel Cairo	OC Demo Supplier 1	Unassigned
+Delivered orders
+
+Recently delivered orders, read-only confirmation.
+
+Order	Status	Hotel	Carrier	Updated
+OC-DEMO-ORD-106	DELIVERED	OC Demo Hotel Cairo	—	11/29/2026
+Carriers
+
+Carrier profiles and active assignment load.
+
+Carrier	Status	City	Active assignments
+OC Demo Carrier	ACTIVE	Cairo	0
+Tracking
+
+Latest tracked in-progress/delivered orders.
+
+Order	Status	Carrier	Updated
+OC-DEMO-ORD-106	DELIVERED	Unassigned	11/29/2026, 1:13:08 AM
+OC-DEMO-ORD-105	IN_TRANSIT	Unassigned	11/29/2026, 1:13:08 AM
+OC-DEMO-ORD-104	CONFIRMED	Unassigned	11/29/2026, 1:13:08 AM
+OC-DEMO-ORD-103	APPROVED	Unassigned	11/29/2026, 1:13:08 AM
+OC-DEMO-ORD-102	PENDING_APPROVAL	Unassigned	11/29/2026, 1:13:08 AM
+Alerts
+
+Operational and deadline signals. Read-only.
+
+No active alerts.

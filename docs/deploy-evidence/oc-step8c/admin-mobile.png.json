@@ -1,0 +1,13 @@
+{
+  "role": "ADMIN",
+  "name": "admin",
+  "requested": "http://localhost:3118/admin/control-tower",
+  "finalUrl": "http://localhost:3118/admin/control-tower",
+  "status": 200,
+  "heading": "Operations, carriers, tracking, alerts",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "suffix": "mobile"
+  }
+}

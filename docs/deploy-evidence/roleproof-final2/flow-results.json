@@ -1,0 +1,43 @@
+[
+  {
+    "name": "hotel-catalog-cards",
+    "ok": true,
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "network": [],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final2/hotel-catalog-cards.png",
+    "text": "HotelsVendors\nHotel workspace\nSearch or jump to…\n⌘K\nOpen catalog\nDev\nHotel operations\nCatalog\nRFQ requests\nApprovals\nReceiving\nPlan and control\nMarket Compass\nConnections & Data\nVolume planning\nFunding records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nCategories\nBrowse by department\nAll categories\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nSafety & compliance\nHotel technology\nUniforms & workwear\nControlled sourcing\nSearch supplies. Buy listed items or request quotes.\n\nFind verified hotel supplies by name, SKU, photo, or barcode. Buy vendor-listed prices immediately through the controlled order flow, or add items to an RFQ list for sealed quotes.\n\nSearch\nPhoto\nScan code\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nCategory\nAll categories\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nSafety & compliance\nHotel technology\nUniforms & workwear\nSubcategory\nSelect category first\nListed price = controlled direct purchase. RFQ = sealed vendor quotes. Photo/barcode upload supported; live HOVIN mobile scanning can add items directly.\nRFQ list\nItems ready for controlled request\n\nListed-price items can be bought now directly. RFQ items, or listed items you want negotiated at volume, can be collected here.\n\nNo RFQ items yet. Use “Buy now” for listed prices, or add items to RFQ for sealed quotes.\n\nCatalog\nAll operating areas\n1 item\nListed price\nProof Bath Towel\n\nPROOF-SKU-001 · piece\n\n125.5 EGP\n/ piece\n−\n1\n+\nBuy now\nAdd to RFQ"
+  },
+  {
+    "name": "buy-now-flow",
+    "ok": true,
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "network": [],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final2/buy-now-flow.png",
+    "text": "HotelsVendors\nHotel workspace\nSearch or jump to…\n⌘K\nOpen catalog\nDev\nHotel operations\nCatalog\nRFQ requests\nApprovals\nReceiving\nPlan and control\nMarket Compass\nConnections & Data\nVolume planning\nFunding records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nCategories\nBrowse by department\nAll categories\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nSafety & compliance\nHotel technology\nUniforms & workwear\nControlled sourcing\nSearch supplies. Buy listed items or request quotes.\n\nFind verified hotel supplies by name, SKU, photo, or barcode. Buy vendor-listed prices immediately through the controlled order flow, or add items to an RFQ list for sealed quotes.\n\nSearch\nPhoto\nScan code\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nCategory\nAll categories\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nSafety & compliance\nHotel technology\nUniforms & workwear\nSubcategory\nSelect category first\nListed price = controlled direct purchase. RFQ = sealed vendor quotes. Photo/barcode upload supported; live HOVIN mobile scanning can add items directly.\nFixed-price order HV-51547E60-9E8 created and sent for approval.\nRFQ list\nItems ready for controlled request\n\nListed-price items can be bought now directly. RFQ items, or listed items you want negotiated at volume, can be collected here.\n\nNo RFQ items yet. Use “Buy now” for listed prices, or add items to RFQ for sealed quotes.\n\nCatalog\nAll operating areas\n1 item\nListed price\nProof Bath Towel\n\nPROOF-SKU-001 · piece\n\n125.5 EGP\n/ piece\n−\n1\n+\nBuy now\nAdd to RFQ"
+  },
+  {
+    "name": "rfq-flow",
+    "ok": true,
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "network": [],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final2/rfq-flow.png",
+    "text": "HotelsVendors\nHotel workspace\nSearch or jump to…\n⌘K\nOpen catalog\nDev\nHotel operations\nCatalog\nRFQ requests\nApprovals\nReceiving\nPlan and control\nMarket Compass\nConnections & Data\nVolume planning\nFunding records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nCategories\nBrowse by department\nAll categories\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nSafety & compliance\nHotel technology\nUniforms & workwear\nControlled sourcing\nSearch supplies. Buy listed items or request quotes.\n\nFind verified hotel supplies by name, SKU, photo, or barcode. Buy vendor-listed prices immediately through the controlled order flow, or add items to an RFQ list for sealed quotes.\n\nSearch\nPhoto\nScan code\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nCategory\nAll categories\nRestaurants & bars\nHousekeeping & laundry\nGuest rooms & amenities\nEngineering & maintenance\nFurniture, fixtures & outdoor\nHotel services\nSafety & compliance\nHotel technology\nUniforms & workwear\nSubcategory\nSelect category first\nListed price = controlled direct purchase. RFQ = sealed vendor quotes. Photo/barcode upload supported; live HOVIN mobile scanning can add items directly.\n1 RFQ request recorded.\nRFQ list\nItems ready for controlled request\n\nListed-price items can be bought now directly. RFQ items, or listed items you want negotiated at volume, can be collected here.\n\nNo RFQ items yet. Use “Buy now” for listed prices, or add items to RFQ for sealed quotes.\n\nCatalog\nAll operating areas\n1 item\nListed price\nProof Bath Towel\n\nPROOF-SKU-001 · piece\n\n125.5 EGP\n/ piece\n−\n1\n+\nBuy now\nAdd to RFQ"
+  }
+]

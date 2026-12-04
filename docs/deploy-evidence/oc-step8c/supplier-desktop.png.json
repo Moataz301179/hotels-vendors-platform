@@ -1,0 +1,13 @@
+{
+  "role": "SUPPLIER",
+  "name": "supplier",
+  "requested": "http://localhost:3118/dashboard",
+  "finalUrl": "http://localhost:3118/dashboard",
+  "status": 200,
+  "heading": "Catalog and fulfillment",
+  "viewport": {
+    "w": 1440,
+    "h": 900,
+    "suffix": "desktop"
+  }
+}

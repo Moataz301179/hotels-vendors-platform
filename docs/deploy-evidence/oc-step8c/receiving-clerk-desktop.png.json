@@ -1,0 +1,13 @@
+{
+  "role": "RECEIVING_CLERK",
+  "name": "receiving-clerk",
+  "requested": "http://localhost:3118/hotel/requisitions",
+  "finalUrl": "http://localhost:3118/hotel/requisitions",
+  "status": 200,
+  "heading": "Hotel mobile flow",
+  "viewport": {
+    "w": 1440,
+    "h": 900,
+    "suffix": "desktop"
+  }
+}

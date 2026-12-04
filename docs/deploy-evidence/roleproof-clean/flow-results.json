@@ -1,0 +1,53 @@
+[
+  {
+    "name": "hotel-catalog-cards",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/dev-auth/login?email=hotel.proof%40local.hv"
+      }
+    ],
+    "url": "http://localhost:3212/login?redirect_url=%2Fdashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-clean/hotel-catalog-cards.png",
+    "text": "Welcome back to HOTELSVENDORS.\n\nReturn to your workspace to review procurement activity, evidence-backed signals and the next action assigned to your organization.\n\nAccess follows your HotelsVendors organization role.\n\nAfter sign in, the workspace checks your assigned organization and role before showing purchasing records.\n\nSign in to your workspace\n\nUse the account associated with your organization.\n\nDev sign-in stub\n\nNew to the network?\nCreate an account\n\nIf your organization is a carrier or funding partner, use the invitation or verification route provided by HOTELSVENDORS.\n\nThe operating network for hotel requirements, reviewed supply capacity, controlled decisions and accountable receiving evidence.\n\nFOLLOW US\nPLATFORM\nHow it works\nCatalogue\nMarket insights\nE-invoicing\nSign in\nPARTNERS\nVendors\nLogistics\nFinance\nPartner enquiries\nCOMPANY\nAbout\nInvestors\nSupport\nContact\nLEGAL\nPrivacy policy\nTerms of use\n© 2026 Restaurants for E-Marketing. All rights reserved."
+  },
+  {
+    "name": "buy-now-flow",
+    "ok": false,
+    "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Buy now/i }).first() to be visible\u001b[22m\n\n    at /private/tmp/hv-capture-flows2.mjs:34:13\n    at async snap (/private/tmp/hv-capture-flows2.mjs:15:8)\n    at async file:///private/tmp/hv-capture-flows2.mjs:29:1",
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/dev-auth/login?email=hotel.proof%40local.hv"
+      }
+    ],
+    "url": "http://localhost:3212/login?redirect_url=%2Fdashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-clean/buy-now-flow.png",
+    "text": "Welcome back to HOTELSVENDORS.\n\nReturn to your workspace to review procurement activity, evidence-backed signals and the next action assigned to your organization.\n\nAccess follows your HotelsVendors organization role.\n\nAfter sign in, the workspace checks your assigned organization and role before showing purchasing records.\n\nSign in to your workspace\n\nUse the account associated with your organization.\n\nDev sign-in stub\n\nNew to the network?\nCreate an account\n\nIf your organization is a carrier or funding partner, use the invitation or verification route provided by HOTELSVENDORS.\n\nThe operating network for hotel requirements, reviewed supply capacity, controlled decisions and accountable receiving evidence.\n\nFOLLOW US\nPLATFORM\nHow it works\nCatalogue\nMarket insights\nE-invoicing\nSign in\nPARTNERS\nVendors\nLogistics\nFinance\nPartner enquiries\nCOMPANY\nAbout\nInvestors\nSupport\nContact\nLEGAL\nPrivacy policy\nTerms of use\n© 2026 Restaurants for E-Marketing. All rights reserved."
+  },
+  {
+    "name": "rfq-flow",
+    "ok": false,
+    "error": "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /Add to RFQ|Request quote/i }).first() to be visible\u001b[22m\n\n    at /private/tmp/hv-capture-flows2.mjs:44:13\n    at async snap (/private/tmp/hv-capture-flows2.mjs:15:8)\n    at async file:///private/tmp/hv-capture-flows2.mjs:39:1",
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/dev-auth/login?email=hotel.proof%40local.hv"
+      }
+    ],
+    "url": "http://localhost:3212/login?redirect_url=%2Fdashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-clean/rfq-flow.png",
+    "text": "Welcome back to HOTELSVENDORS.\n\nReturn to your workspace to review procurement activity, evidence-backed signals and the next action assigned to your organization.\n\nAccess follows your HotelsVendors organization role.\n\nAfter sign in, the workspace checks your assigned organization and role before showing purchasing records.\n\nSign in to your workspace\n\nUse the account associated with your organization.\n\nDev sign-in stub\n\nNew to the network?\nCreate an account\n\nIf your organization is a carrier or funding partner, use the invitation or verification route provided by HOTELSVENDORS.\n\nThe operating network for hotel requirements, reviewed supply capacity, controlled decisions and accountable receiving evidence.\n\nFOLLOW US\nPLATFORM\nHow it works\nCatalogue\nMarket insights\nE-invoicing\nSign in\nPARTNERS\nVendors\nLogistics\nFinance\nPartner enquiries\nCOMPANY\nAbout\nInvestors\nSupport\nContact\nLEGAL\nPrivacy policy\nTerms of use\n© 2026 Restaurants for E-Marketing. All rights reserved."
+  }
+]

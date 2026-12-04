@@ -1,0 +1,13 @@
+{
+  "role": "HOTEL_APPROVER",
+  "name": "hotel-approver",
+  "requested": "http://localhost:3118/dashboard",
+  "finalUrl": "http://localhost:3118/dashboard",
+  "status": 200,
+  "heading": "Browse by department",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "suffix": "mobile"
+  }
+}

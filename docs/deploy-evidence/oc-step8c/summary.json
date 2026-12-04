@@ -1,0 +1,26 @@
+[
+  {
+    "role": "ADMIN",
+    "pass": true
+  },
+  {
+    "role": "HOTEL_APPROVER",
+    "pass": true
+  },
+  {
+    "role": "RECEIVING_CLERK",
+    "pass": true
+  },
+  {
+    "role": "FINANCE",
+    "pass": true
+  },
+  {
+    "role": "SUPPLIER",
+    "pass": true
+  },
+  {
+    "role": "CARRIER",
+    "pass": true
+  }
+]

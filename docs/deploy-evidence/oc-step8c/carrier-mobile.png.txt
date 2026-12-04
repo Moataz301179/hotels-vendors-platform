@@ -1,0 +1,21 @@
+Search or jump to…
+Delivery tasks
+Carrier Workspace
+Trips, drivers, delivery codes
+
+Carrier sees only assigned movements. Driver sends CODE from carrier platform. Hotel confirms code in HOVIN. Code must match Order ID + Trip ID, else BLOCK + audit.
+
+TRIPS
+0
+ASSIGNED
+0
+COMPLETED
+0
+Trips
+Assigned trips
+
+Status: PLANNED → SCHEDULED → IN_TRANSIT → DELIVERED. Driver + plate shown once assigned.
+
+No trips assigned. Carrier receives assignments when hotel places PO.
+
+Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.

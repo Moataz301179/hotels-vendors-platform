@@ -1,0 +1,13 @@
+{
+  "role": "CARRIER",
+  "name": "carrier",
+  "requested": "http://localhost:3118/carrier",
+  "finalUrl": "http://localhost:3118/carrier",
+  "status": 200,
+  "heading": "Trips, drivers, delivery codes",
+  "viewport": {
+    "w": 390,
+    "h": 844,
+    "suffix": "mobile"
+  }
+}

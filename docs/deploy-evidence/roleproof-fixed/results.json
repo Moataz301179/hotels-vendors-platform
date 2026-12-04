@@ -1,0 +1,451 @@
+[
+  {
+    "name": "hotel-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "network": [
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      }
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/hotel-dashboard.png",
+    "text": "HotelsVendors\nHotel workspace\nSearch or jump to…\n⌘K\nOpen catalog\nDev\nHotel operations\nCatalog\nRFQ requests\nApprovals\nReceiving\nPlan and control\nMarket Compass\nConnections & Data\nVolume planning\nFunding records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nComplete your organization profile.\n\nYour role workspace activates after the required organization details are recorded.\n\nComplete profile\nHotel workspace\nSourcing control\n\nMove a requirement from catalog discovery to a controlled RFQ and approval decision.\n\nNEXT ACTION\nSource catalog items\nSearch verified catalog records and request a quote without supplier disclosure.\nRestaurants & bars\nHousekeeping\nGuest rooms\nEngineering\nFurniture\nServices\nStart a requirement\nHotel buying list\nNo references selected yet\n\nChoose specifications in the directory. They stay on this list until you send them.\n\nOpen directory\n1\nHotel: Select quantities\nThe list stores a specification and a quantity. It has no price, vendor, or payment.\n2\nHotel: Send sealed requests\nEach line becomes its own request. Vendors do not see each other or the hotel’s other demand.\n3\nVendor: Answer an allocated request\nA vendor can respond only to a request allocated to that vendor.\n4\nAdministrator: Record the payment guarantee\nAn independent administrator records the guarantee. The hotel cannot certify its own payment.\n5\nHotel approver: Approve the order\nApproval stays closed until that guarantee exists. A department user cannot approve.\n6\nAssigned vendor: Confirm and dispatch\nOnly the assigned vendor can confirm. Dispatch stays closed without the guarantee.\n7\nReceiving clerk: Record the receipt\nThe receipt records what arrived. It does not create a payment.\n8\nVendor: Request funder payment (48-hour pathway, subject to funder approval)\nA funder may pay the vendor after delivery, an accepted receipt, a payment guarantee, and an ETA-accepted signed invoice. The hotel’s own payment term does not change.\n9\nFunder: Decide and settle\nThe funder decides and, if it approves, disburses and settles. HotelsVendors records the report and does not move the money.\nToday’s operating picture\nWhere the hotel’s work stands\nAll records\nYour operating rail is clear.\n\nApprovals, deliveries and disputes appear here only as recorded events—nothing is estimated or invented.\n\nFrame a requirement\nPlan recurring demand\nOpen sourcing requests\n0\nRequests moving through the sealed sourcing workflow.\nOrders to follow\n0\nAuthorized purchase records and receipt status.\nRecorded opportunity signals\n0\nSignals require review before a commercial action.\nNeeds your action\nDecisions waiting on you\n\nNothing is waiting on you. New requirements, responses and delivery milestones appear here.\n\nRole-owned action queue\nToday’s purchasing control\nReview comparable terms\n\nCompare recorded commercial terms before selecting a response for approval.\n\nOpen\nFollow approvals\n\nTrack purchase orders and their recorded approval state.\n\nOpen\nControlled sequence\n01\nSource catalog items\n02\nReview comparable terms\n03\nFollow approvals\n\nEach stage preserves its own organization-scoped evidence."
+  },
+  {
+    "name": "hotel-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "network": [
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/rfq"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/quotes"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/rfq"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/quotes"
+      }
+    ],
+    "url": "http://localhost:3212/workspace/marketplace",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/hotel-main.png",
+    "text": "HotelsVendors\nHotel workspace\nSearch or jump to…\n⌘K\nOpen catalog\nDev\nHotel operations\nCatalog\nRFQ requests\nApprovals\nReceiving\nPlan and control\nMarket Compass\nConnections & Data\nVolume planning\nFunding records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nHospitality sourcing network\nFrame demand. Coordinate the network. Keep the decision accountable.\n\nReviewed references help a hotel specify its need; they are not public inventory or commercial offers. Supplier capacity, terms, delivery and receipt evidence connect only through the authorized sourcing record.\n\nProcurement intelligence\nAI AGENT\nTENANT-SCOPED\n\nAsk in plain language — no SKU or code needed. HOVIN reads your tenant's catalog, sourcing queue, inventory and cash-flow records, then suggests the shortest path to a decision.\n\nFind guest-room supplies for 20 rooms\nWhat is running low in my inventory?\nWhich of my RFQs are ready to decide?\nAsk\nPlatform fee calculator\nHypothetical scenario — not a payable commitment\nINVOICE TOTAL (EGP)\nHOTEL TIER\nCORE\nPREMIER\nCOASTAL\nETA-COMPLIANT DOCUMENTS\n\nEnter an invoice total to see the breakdown.\n\nFormula: integer-cent arithmetic × basis-point rates (2.5% / 2.0% / 1.5%). These rates are illustrative and not final; factoring referral and document fees are hypothetical until confirmed. Calculating a fee is not an approval and does not post anything.\n\nReceiving queue\nConfirm quantities and attach evidence\nSourcing queue\n0 in controlled sourcing\nApproval review\nNo responses ready yet\nCatalogue\nFind the product. Add it once. Send one request.\n\nBrowse by operating area or search by name. Commercial terms and Vendor identity stay sealed until vendors respond.\n\nSearch\nACTIVE_ELIGIBILITY_REQUIRED Retry\nShop by area\nWhere is the product going?\nAll areas\nEverything reviewed\nRestaurants & bars\nBrowse\nHousekeeping & laundry\nBrowse\nGuest rooms & amenities\nBrowse\nEngineering & maintenance\nBrowse\nFurniture, fixtures & outdoor\nBrowse\nHotel services\nBrowse\nSafety & compliance\nBrowse\nHotel technology\nBrowse\nUniforms & workwear\nBrowse\nYour sourcing list\nChoose products, then send one clear request list.\n\nSelections create sealed RFQs. Vendors cannot see each other’s terms; nothing creates a purchase order until your approval.\n\nNo products selected yet.\n\nUse “Add” on a catalog card, then fine-tune the quantities here once — no retyping, one sealed request per item.\n\nCan’t find it in the catalogue?\nRecord the need once — it goes to the sealed sourcing queue, not the public list.\nNo verified supplier products are published yet\n\nThe catalogue only shows products from verified suppliers with cleared provenance and publishable images. Nothing has met that bar yet, so there is nothing to present — this is not a loading problem. Product sourcing is in progress separately."
+  },
+  {
+    "name": "supplier-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "network": [
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      }
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/supplier-dashboard.png",
+    "text": "HotelsVendors\nVendor workspace\nSearch or jump to…\n⌘K\nCatalogue action\nDev\nVendor operations\nToday\nCatalogue & stock\nOrder fulfilment\nDocuments\nETA records\nFunding records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nComplete your organization profile.\n\nYour role workspace activates after the required organization details are recorded.\n\nComplete profile\nVendor workspace\nCatalog and fulfillment\n\nKeep product evidence ready, respond only to assigned RFQs, and follow confirmed operational work.\n\nNEXT ACTION\nComplete catalog readiness\nSubmit structured product records and supplier-owned media for review.\nCatalogue readiness\nFulfilment\nETA records\nOpen assigned RFQs\n0\nAllocated to your organization and still open. Includes ones you have already answered.\nActive catalogue records\n1\nVendor-owned records with their own publication status.\nOrders to fulfil\n0\nConfirmed work requiring a controlled handoff.\nNeeds your action\nDecisions waiting on you\n\nNothing is waiting on you. New requirements, responses and delivery milestones appear here.\n\nRole-owned action queue\nToday’s commercial work\nRespond to assigned RFQs\n\nPrepare fixed commercial terms only for requests assigned to your organization.\n\nOpen\nFollow fulfillment work\n\nReview confirmed order work and recorded exceptions.\n\nOpen\nControlled sequence\n01\nComplete catalog readiness\n02\nRespond to assigned RFQs\n03\nFollow fulfillment work\n\nEach stage preserves its own organization-scoped evidence."
+  },
+  {
+    "name": "supplier-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "network": [
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/rfq"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/quotes"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/rfq"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/quotes"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/catalog"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/catalog"
+      }
+    ],
+    "url": "http://localhost:3212/suppliers",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/supplier-main.png",
+    "text": "HotelsVendors\nVendor workspace\nSearch or jump to…\n⌘K\nCatalogue action\nDev\nVendor operations\nToday\nCatalogue & stock\nOrder fulfilment\nDocuments\nETA records\nFunding records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nVendor workspace\nControlled requirements. Defensible terms. Accountable fulfilment.\n\nOnly requirements assigned to your Vendor account are actionable. Each response is sealed to its authorised buyer workflow and retained as an auditable commercial record.\n\nVendor commercial desk\nPrepare terms. Protect the response.\n\nOnly requirements assigned to your Vendor account appear here. Buyer identity and competing commercial responses remain protected throughout the sealed RFQ process.\n\nOPEN RFQS\n—\nAWAITING YOUR RESPONSE\n—\nRESPONSES RECORDED\n—\nAssigned requirements\nRFQ response queue\n\nReview the matched product reference and requested quantity before providing commercial terms.\n\nThis account cannot view assigned RFQs (ACTIVE_ELIGIBILITY_REQUIRED). Reload\nResponse record\nCommercial response history\n\nResponses are retained against the authorized buyer workflow. This view does not expose competitor terms or buyer commercial context.\n\nResponse history is not available for this account (ACTIVE_ELIGIBILITY_REQUIRED). Your RFQs above are not affected.\nVendor catalogue readiness\nPublish evidence-backed references.\n\nCatalogue records are not a public storefront. Entries remain controlled until the Vendor profile and source evidence pass review; internal availability is never represented as public stock.\n\nRECORDS\n—\nPUBLISHED\n—\nREVIEW QUEUE\n—\nACTIVE_ELIGIBILITY_REQUIRED \nRetry\nCatalogue controls\nOwned product references\n\nProfile verification is required before a product record can be accepted for publication review.\n\nRefresh\nAdd product reference\n\nLoading Vendor catalogue…\n\nWhat review checks\n\nA submission must use a unique Vendor SKU and a product image and source page owned by the verified supplier. The record stays inactive until review.\n\nBUYER DISCLOSURE\n\nBuyers see only permitted, reviewed product context. Private stock and evidence remain controlled."
+  },
+  {
+    "name": "shipping-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "network": [
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      }
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/shipping-dashboard.png",
+    "text": "HotelsVendors\nCarrier workspace\nSearch or jump to…\n⌘K\nDelivery tasks\nDev\nCarrier operations\nToday\nDelivery tasks\nHandoff records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nComplete your organization profile.\n\nYour role workspace activates after the required organization details are recorded.\n\nComplete profile\nCarrier workspace\nDelivery tasks\n\nReview assigned movements, record pickup and delivery evidence, and escalate exceptions.\n\nNEXT ACTION\nOpen delivery tasks\nReview the movement and delivery instructions assigned to your organization.\nDelivery tasks\nHandoff records\nDelivery tasks\n0\nAssigned movements and recorded handoffs.\nOrder handoffs\n0\nAuthorized order context for carrier actions.\nNeeds your action\nDecisions waiting on you\n\nNothing is waiting on you. New requirements, responses and delivery milestones appear here.\n\nRole-owned action queue\nToday’s assigned handoffs\nConfirm controlled handoff\n\nOpen the authorized shipment record before recording a milestone.\n\nOpen\nManage carrier access\n\nReview the people authorized to record carrier activity.\n\nOpen\nControlled sequence\n01\nOpen delivery tasks\n02\nConfirm controlled handoff\n03\nManage carrier access\n\nEach stage preserves its own organization-scoped evidence."
+  },
+  {
+    "name": "shipping-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "network": [
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/carrier/trips"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/carrier/trips"
+      }
+    ],
+    "url": "http://localhost:3212/carrier",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/shipping-main.png",
+    "text": "HotelsVendors\nCarrier workspace\nSearch or jump to…\n⌘K\nDelivery tasks\nDev\nCarrier operations\nToday\nDelivery tasks\nHandoff records\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nCarrier Workspace\nTrips, drivers, delivery codes\n\nCarrier sees only assigned movements. Driver sends CODE from carrier platform. Hotel confirms code in HOVIN. Code must match Order ID + Trip ID, else BLOCK + audit.\n\nTRIPS\n0\nASSIGNED\n0\nCOMPLETED\n0\nACTIVE_ELIGIBILITY_REQUIRED\nTrips\nAssigned trips\n\nStatus: PLANNED → SCHEDULED → IN_TRANSIT → DELIVERED. Driver + plate shown once assigned.\n\nNo trips assigned. Carrier receives assignments when hotel places PO.\n\nRestaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults."
+  },
+  {
+    "name": "factoring-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "network": [
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/audit/delegated?limit=5"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/action-queue"
+      }
+    ],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/factoring-dashboard.png",
+    "text": "HotelsVendors\nFunder workspace\nSearch or jump to…\n⌘K\nReview referrals\nDev\nFunder operations\nToday\nFunding records\nEvidence\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nComplete your organization profile.\n\nYour role workspace activates after the required organization details are recorded.\n\nComplete profile\nFunder workspace\nFunding records\n\nReview released evidence and record independent funding decisions.\n\nNEXT ACTION\nReview funding referrals\nOpen authorized receivable and invoice evidence for assessment.\nFunding records\nEvidence\nFunding records\n0\nRecords released for your independent review.\nAuthorized orders\n0\nCommercial evidence available to your organization.\nNeeds your action\nDecisions waiting on you\n\nNothing is waiting on you. New requirements, responses and delivery milestones appear here.\n\nRole-owned action queue\nToday’s referral review\nInspect protected evidence\n\nReview the authorized purchase, receipt and invoice context.\n\nOpen\nManage funder access\n\nReview your organization's controlled access.\n\nOpen\nControlled sequence\n01\nReview funding referrals\n02\nInspect protected evidence\n03\nManage funder access\n\nEach stage preserves its own organization-scoped evidence."
+  },
+  {
+    "name": "factoring-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "error:Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    ],
+    "network": [
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/funding"
+      },
+      {
+        "status": 403,
+        "url": "http://localhost:3212/api/v2/funding"
+      }
+    ],
+    "url": "http://localhost:3212/funding",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/factoring-main.png",
+    "text": "HotelsVendors\nFunder workspace\nSearch or jump to…\n⌘K\nReview referrals\nDev\nFunder operations\nToday\nFunding records\nEvidence\nOrganization\nOrganization profile\nFinancing readiness\nSecurity & access\nFunder workspace\nMake the provider decision visible—without moving money.\n\nRecord a provider-controlled review, decision and reconciliation reference for referrals released to your organization.\n\nReview released evidence\nExternal-provider boundary\nProvider facility records—not lending by HotelsVendors.\n\nFacility availability, transaction eligibility and any payment-protection status must come from a provisioned provider record. HotelsVendors does not underwrite, approve credit, disburse or settle funds.\n\nAuthorized evidence only\nProvider decision only\nReconciliation reference required\nREGULATORY & PROVIDER CONTROLS\nActivation is organization-specific.\nEgyptian Tax Authority e-invoicing\n\nHotelsVendors supports an organization-authorized connection to the Egyptian Tax Authority e-invoicing ecosystem. Activation requires the relevant taxpayer credentials and authorization to be verified for that organization. The issuer's e-seal belongs to the party that signs the vendor invoice; a hotel buyer needs authorized invoice ingest, not an issuer e-seal.\n\nProvider-controlled factoring facilities\n\nWhen a licensed factoring provider has approved a facility and its agreed conditions are active, HotelsVendors can display the provider-recorded facility availability, transaction eligibility and payment-protection status. Underwriting, credit decisions, disbursement and payment obligations remain with that provider.\n\nThis reference does not constitute ETA endorsement, confirmation of registration for every organization, FRA licensing, a credit offer, or a HotelsVendors payment guarantee.\n\nACTIVE_ELIGIBILITY_REQUIRED Retry\nReferral queue\nProvider review queue\n\nOnly your assigned external-provider referrals are visible.\n\nNo authorized funding referral is recorded for this workspace.\n\nExternal funders approve, disburse and settle financing. HotelsVendors records the referral and provider-reported status only."
+  },
+  {
+    "name": "admin-dashboard",
+    "ok": true,
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"
+    ],
+    "network": [],
+    "url": "http://localhost:3212/dashboard",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/admin-dashboard.png",
+    "text": "HotelsVendors\nAdministrator workspace\nSearch or jump to…\n⌘K\nReview access\nDev\nNetwork controls\nControl overview\nAccess & governance\nContracting register\nAudit trail\nOrganization\nSecurity & access\nComplete your organization profile.\n\nYour role workspace activates after the required organization details are recorded.\n\nComplete profile\nAdministrator workspace\nNetwork controls\n\nGovern access, provenance, policy and audit evidence across the network.\n\nNEXT ACTION\nOpen network health\nReview operational queues and release identity before acting.\nContracting register\nCatalogue review\nPublic directory\nAudit trail\nReview queue\n0\nGovernance indicators—not marketplace tasks.\nAudit-ready orders\n0\nRecorded transaction lifecycle activity.\nNeeds your action\nDecisions waiting on you\n\nNothing is waiting on you. New requirements, responses and delivery milestones appear here.\n\nRole-owned action queue\nToday’s network controls\nReview trust & access\n\nReview organization onboarding, Vendor verification and scoped access.\n\nOpen\nGovern catalogue evidence\n\nReview source permissions, candidates and unmatched requirements.\n\nOpen\nControlled sequence\n01\nOpen network health\n02\nReview trust & access\n03\nGovern catalogue evidence\n\nEach stage preserves its own organization-scoped evidence.\n\nDelegated team audit\nActions taken by your authorized members\nOpen full audit →\n\nNo recorded actions for your delegated team yet."
+  },
+  {
+    "name": "admin-main",
+    "ok": true,
+    "error": null,
+    "console": [
+      "error:Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "error:Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "network": [
+      {
+        "status": 503,
+        "url": "http://localhost:3212/api/health"
+      },
+      {
+        "status": 503,
+        "url": "http://localhost:3212/api/health"
+      }
+    ],
+    "url": "http://localhost:3212/admin",
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-fixed/admin-main.png",
+    "text": "HotelsVendors\nAdministrator workspace\nSearch or jump to…\n⌘K\nReview access\nDev\nNetwork controls\nControl overview\nAccess & governance\nContracting register\nAudit trail\nOrganization\nSecurity & access\nHotelsVendors operations\nGovern the network without becoming the transaction.\n\nUse this workspace to protect access, source quality, policy boundaries and audit evidence. It is not a generic registration form and it never creates a hotel purchase, Vendor offer or funder decision.\n\nTenant boundaries stay enforced\nCatalogue publication needs provenance\nFunder decisions remain external\nNetwork health\nReview queues, recorded settlement status and the running release identity.\nTrust & access\nReview organizations, Vendor verification and activity records.\nCatalogue governance\nApprove permitted sources, review private candidates and route uncovered demand.\nContracting register\nReview target organizations by operating area before any commercial relationship exists.\nPolicy controls\nDefine scoped hotel controls only when policy changes are deliberate and auditable.\nOperational overview\nNetwork health\n\nReview queues and recorded settlement status across the network. These are operational indicators, not financial statements or automated funding decisions.\n\nRegistration review\n0\nPending user registrations\nSource governance\n0\nData sources requiring governance attention\nVendor verification\n0\nVendor evidence and catalogue eligibility\nOpen invoice face value\nEGP 0\n0 unpaid, partial, or overdue invoice records. Partial-payment balances require settlement reconciliation.\nPaid invoice records\nEGP 0\n0 paid invoices · 0 paid payment records\nCash-basis platform fee basis\nEGP 0\nDerived only from invoices recorded as paid; not financial statements\nDeployed release\n\nThe commit reported by this running process. It does not show funder status or database drift.\n\nNot recorded in this process.\n\nCurrent work mode: Network health. Review queues, recorded settlement status and the running release identity."
+  }
+]

@@ -1,0 +1,375 @@
+[
+  {
+    "name": "hotel-dashboard",
+    "email": "hotel.proof@local.hv",
+    "path": "/dashboard",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/dashboard",
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      }
+    ],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/hotel-dashboard.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "hotel-main",
+    "email": "hotel.proof@local.hv",
+    "path": "/workspace/marketplace",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/login",
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      }
+    ],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/hotel-main.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "supplier-dashboard",
+    "email": "supplier.proof@local.hv",
+    "path": "/dashboard",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/dashboard",
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      }
+    ],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/supplier-dashboard.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "supplier-main",
+    "email": "supplier.proof@local.hv",
+    "path": "/suppliers",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/login",
+    "error": null,
+    "console": [],
+    "network": [],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/supplier-main.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "shipping-dashboard",
+    "email": "carrier.proof@local.hv",
+    "path": "/dashboard",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/dashboard",
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      }
+    ],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/shipping-dashboard.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "shipping-main",
+    "email": "carrier.proof@local.hv",
+    "path": "/carrier",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/login",
+    "error": null,
+    "console": [],
+    "network": [],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/shipping-main.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "factoring-dashboard",
+    "email": "factoring.proof@local.hv",
+    "path": "/dashboard",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/dashboard",
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      }
+    ],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/factoring-dashboard.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "factoring-main",
+    "email": "factoring.proof@local.hv",
+    "path": "/funding",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/login",
+    "error": null,
+    "console": [],
+    "network": [],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/factoring-main.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "admin-dashboard",
+    "email": "admin.proof@local.hv",
+    "path": "/dashboard",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/dashboard",
+    "error": null,
+    "console": [
+      "warning:Image with src \"/logo-nav-ink.svg\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "error:Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "warning:The resource http://localhost:3212/_next/static/chunks/components_marketing_site-footer_module_1jgqijw.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+    ],
+    "network": [
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/dashboard/trends"
+      },
+      {
+        "status": 401,
+        "url": "http://localhost:3212/api/v2/onboarding"
+      }
+    ],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/admin-dashboard.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  },
+  {
+    "name": "admin-main",
+    "email": "admin.proof@local.hv",
+    "path": "/admin",
+    "ok": true,
+    "status": 200,
+    "url": "http://localhost:3212/login",
+    "error": null,
+    "console": [],
+    "network": [],
+    "screenshot": "/Users/Moatazi/hv-work/hv-port/docs/deploy-evidence/roleproof-final/admin-main.png",
+    "title": "HOTELSVENDORS | Hospitality Procurement Network",
+    "loginStatus": 200
+  }
+]
