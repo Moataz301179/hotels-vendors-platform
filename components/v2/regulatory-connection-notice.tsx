@@ -46,11 +46,11 @@ export function RegulatoryConnectionNotice({ compact = false }: RegulatoryConnec
       style={{
         marginTop: compact ? 16 : 24,
         padding: compact ? 20 : 24,
-        borderColor: "#DAD8D8",
-        background: "linear-gradient(135deg, #f8fbfc 0%, #edf5f9 100%)",
+        borderColor: "#D8D0C2",
+        background: "linear-gradient(135deg, #F6F2EA 0%, #EFEAE1 100%)",
       }}
     >
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5 md:flex-row md:items-start">
         <div className="flex shrink-0 items-center gap-3">
           <Image
             src="/eta-seal.png"
@@ -77,7 +77,7 @@ export function RegulatoryConnectionNotice({ compact = false }: RegulatoryConnec
         </div>
       </div>
       <p className="flex items-start gap-2" style={{ margin: "18px 0 0", fontSize: 12, color: "#5f6b73", lineHeight: 1.55 }}>
-        <ShieldCheck size={15} aria-hidden="true" style={{ marginTop: 2, flex: "0 0 auto", color: "#473F50" }} />
+        <ShieldCheck size={15} aria-hidden="true" style={{ marginTop: 2, flex: "0 0 auto", color: "#6B5D6B" }} />
         {text.boundary}
       </p>
     </section>
