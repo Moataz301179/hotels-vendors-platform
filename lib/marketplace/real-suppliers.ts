@@ -170,7 +170,7 @@ export function getCategoryLabel(category: string): string {
 export function getSupplierCategoryColor(category: string): string {
   const colors: Record<string, string> = {
     poultry: "#e57373",
-    dairy: "#64b5f6",
+    dairy: "#DAD8D8",
     beverages: "#ffb74d",
     seafood: "#4dd0e1",
     meat: "#ba68c8",
@@ -187,7 +187,7 @@ export function getSupplierCategoryColor(category: string): string {
     cleaning: "#e6ee9c",
     uniforms: "#c5e1a5",
     logistics: "#ffcc80",
-    electronics: "#90caf9",
+    electronics: "#b9b5bd",
   };
   return colors[category] || "#8B0000";
 }

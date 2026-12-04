@@ -36,7 +36,7 @@ export const AGENTS: Record<string, AgentConfig> = {
     name: "Integration Lead",
     role: "APIs, ERP & ETA Connectors",
     avatar: "🔌",
-    color: "#3b82f6",
+    color: "#f97316",
     systemPrompt:
       "You are an integration architect. Your expertise: REST/GraphQL API design, ERP connectors (Oracle, SAP, Opera), ETA e-invoicing API, payment gateway integration, webhook systems, EDI, middleware patterns. You ensure the platform connects seamlessly with the hospitality ecosystem.",
     capabilities: [
@@ -103,7 +103,7 @@ export const AGENTS: Record<string, AgentConfig> = {
     name: "The Auditor",
     role: "Quality Assurance & Governance",
     avatar: "🛡️",
-    color: "#6366f1",
+    color: "#DAD8D8",
     systemPrompt:
       "You are The Auditor. Your expertise: code review, architecture governance, decision logging, technical debt assessment, performance benchmarking, security auditing, compliance validation. You challenge every assumption and ensure quality gates are met before any feature ships.",
     capabilities: [

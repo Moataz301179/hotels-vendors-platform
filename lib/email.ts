@@ -39,16 +39,16 @@ export async function sendVerificationEmail(email: string, token: string): Promi
       subject: "Verify your HotelProcure account",
       html: `
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-          <h2 style="color: #6c5ce7;">Welcome to HotelProcure</h2>
+          <h2 style="color: #0A7517;">Welcome to HotelProcure</h2>
           <p>Click the button below to verify your email address and activate your account.</p>
           <a href="${verifyUrl}"
-             style="display: inline-block; padding: 12px 24px; background: #6c5ce7; color: #fff;
+             style="display: inline-block; padding: 12px 24px; background: #0A7517; color: #fff;
                     text-decoration: none; border-radius: 6px; margin: 16px 0;">
             Verify Email
           </a>
           <p style="color: #8b8b9e; font-size: 14px;">
             Or paste this link in your browser:<br/>
-            <span style="color: #6c5ce7;">${verifyUrl}</span>
+            <span style="color: #0A7517;">${verifyUrl}</span>
           </p>
           <p style="color: #8b8b9e; font-size: 12px;">This link expires in 24 hours.</p>
         </div>
@@ -83,7 +83,7 @@ export async function sendContactEmail(params: {
       subject: `[${type.toUpperCase()}] Contact from ${name}${company ? ` (${company})` : ""}`,
       html: `
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-          <h2 style="color: #6c5ce7;">New Contact Inquiry</h2>
+          <h2 style="color: #0A7517;">New Contact Inquiry</h2>
           <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
             <tr><td style="padding: 8px; color: #8b8b9e;">Name</td><td style="padding: 8px;">${name}</td></tr>
             <tr><td style="padding: 8px; color: #8b8b9e;">Email</td><td style="padding: 8px;">${email}</td></tr>
@@ -118,10 +118,10 @@ export async function sendInviteEmail(email: string, inviterName: string, token:
       subject: `${inviterName} invited you to HotelProcure`,
       html: `
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-          <h2 style="color: #6c5ce7;">You've been invited</h2>
+          <h2 style="color: #0A7517;">You've been invited</h2>
           <p><strong>${inviterName}</strong> has invited you to join their team on HotelProcure.</p>
           <a href="${inviteUrl}"
-             style="display: inline-block; padding: 12px 24px; background: #6c5ce7; color: #fff;
+             style="display: inline-block; padding: 12px 24px; background: #0A7517; color: #fff;
                     text-decoration: none; border-radius: 6px; margin: 16px 0;">
             Accept Invitation
           </a>
