@@ -6,6 +6,7 @@ import { requestJson } from '@/lib/v2-http';
 import styles from './supplier-stock.module.css';
 
 type StockRow = {
+  productName?: string | null;
   sku: string;
   barcode: string;
   size: string | null;
@@ -22,6 +23,7 @@ type StockRow = {
 };
 
 type UploadResult = { rows: StockRow[]; errors: string[] };
+type StoredStock = { stockId:string; productName:string|null; sku:string; quantity:number; unitOfMeasure:string; creditPrice:number|null; cashPrice:number|null; location:string; capturedAt:string };
 
 export function SupplierStockClient() {
   const [file, setFile] = useState<File | null>(null);
@@ -34,6 +36,7 @@ export function SupplierStockClient() {
   const [saved, setSaved] = useState('');
   const [previewHash, setPreviewHash] = useState('');
   const [inventoryCount, setInventoryCount] = useState<number | null>(null);
+  const [inventory, setInventory] = useState<StoredStock[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -80,8 +83,9 @@ export function SupplierStockClient() {
 
   const loadInventory = useCallback(async () => {
     try {
-      const data = await requestJson<{ count: number }>('/api/v2/supplier/stock');
+      const data = await requestJson<{ count: number; inventory: StoredStock[] }>('/api/v2/supplier/stock');
       setInventoryCount(data.count);
+      setInventory(data.inventory ?? []);
     } catch {
       setInventoryCount(null);
     }
@@ -164,6 +168,8 @@ export function SupplierStockClient() {
       </div>
     </header>
 
+    {inventory.length>0 ? <section className={styles.section} aria-labelledby="stored-stock-title"><div className={styles.sectionHead}><div><span className="eyebrow">Stored stock</span><h2 id="stored-stock-title">Current supplier stock</h2><p>Product names come from your catalogue records.</p></div><CheckCircle2 size={24} aria-hidden="true" /></div><div className={styles.table}><table className="table"><thead><tr><th>Product</th><th>Quantity</th><th>Credit</th><th>Cash</th><th>Location</th></tr></thead><tbody>{inventory.slice(0,8).map(row=><tr key={row.stockId}><td><strong>{row.productName||'Catalogue item'}</strong><small className={styles.uuid}>{row.sku}</small></td><td>{row.quantity} {row.unitOfMeasure}</td><td>{row.creditPrice==null?'—':`${row.creditPrice.toLocaleString()} EGP`}</td><td>{row.cashPrice==null?'—':`${row.cashPrice.toLocaleString()} EGP`}</td><td>{row.location}</td></tr>)}</tbody></table></div></section>:null}
+
     {errors.length > 0 && <div className={`${styles.notice} ${styles.noticeError}`} role="alert"><ul>{errors.map((e, i) => <li key={i}>{e}</li>)}</ul></div>}
 
     <section className={styles.section} aria-labelledby="excel-upload-title">
@@ -200,14 +206,14 @@ export function SupplierStockClient() {
           <table className="table">
             <thead>
               <tr>
-                <th>SKU</th><th>Barcode</th><th>Size</th><th>Batch</th><th>Expiry</th>
+                <th>Product</th><th>Barcode</th><th>Size</th><th>Batch</th><th>Expiry</th>
                 <th>Qty</th><th>Credit</th><th>Cash</th><th>Buffer</th><th>Status</th>
               </tr>
             </thead>
             <tbody>
               {results.map((r, i) => (
                 <tr key={r.sku + i} className={r.blocked ? styles.rowBlocked : ''}>
-                  <td>{r.sku}</td><td className={styles.uuid}>{r.barcode}</td>
+                  <td><strong>{r.productName || r.sku}</strong>{r.productName?<small className={styles.uuid}>{r.sku}</small>:null}</td><td className={styles.uuid}>{r.barcode}</td>
                   <td>{r.size ?? '—'}</td><td>{r.batch ?? '—'}</td><td>{r.expiry ?? '—'}</td>
                   <td className={styles.numeric}>{r.qty}</td>
                   <td className={styles.numeric}>{r.creditPrice.toLocaleString('en-EG')} EGP</td>

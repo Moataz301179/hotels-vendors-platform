@@ -18,6 +18,9 @@ import { GET, PATCH } from '@/app/api/v2/admin/catalog-reviews/route';
 
 const admin = { id: 'admin-1', tenantId: 'platform', platformRole: 'ADMIN' };
 const pendingProduct = { id: 'product-1', tenantId: 'supplier-tenant', status: 'INACTIVE', sourceKey: 'https://supplier.example/catalog/towels', images: JSON.stringify(['https://supplier.example/media/towels.jpg']), supplier: { isVerified: true, status: 'ACTIVE', website: 'https://supplier.example' } };
+const verification = { productId:'product-1', checkedAt:new Date().toISOString(), ok:true, error:null,
+  source:{url:pendingProduct.sourceKey,status:200,finalUrl:pendingProduct.sourceKey,contentType:'text/html',bytes:1024,referenceFound:true,matchedOn:'sku'},
+  image:{url:'https://supplier.example/media/towels.jpg',status:200,finalUrl:'https://supplier.example/media/towels.jpg',contentType:'image/jpeg',bytes:1024} };
 const request = (body: object) => new Request('https://hotelsvendors.com/api/v2/admin/catalog-reviews', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 
 describe('catalog publication review', () => {
@@ -41,7 +44,7 @@ describe('catalog publication review', () => {
   });
 
   it('publishes only a reviewable pending product and resolves its evidence atomically', async () => {
-    const response = await PATCH(request({ productId: 'product-1', decision: 'APPROVE', reviewNote: 'Verified supplier product and source page.' }));
+    const response = await PATCH(request({ productId: 'product-1', decision: 'APPROVE', reviewNote: 'Verified supplier product and source page.', verification }));
     expect(response.status).toBe(200);
     expect(m.productUpdate).toHaveBeenCalledWith({ where: { id: 'product-1' }, data: { status: 'ACTIVE' } });
     expect(m.evidenceUpdate).toHaveBeenCalledWith({ where: { id: 'evidence-1' }, data: { status: 'RESOLVED' } });
@@ -50,7 +53,7 @@ describe('catalog publication review', () => {
 
   it('refuses publication if the evidence source is no longer tied to the submitted product', async () => {
     m.evidenceFindFirst.mockResolvedValue({ id: 'evidence-1', sourceUrl: 'https://different.example/item' });
-    const response = await PATCH(request({ productId: 'product-1', decision: 'APPROVE', reviewNote: 'Verified supplier product and source page.' }));
+    const response = await PATCH(request({ productId: 'product-1', decision: 'APPROVE', reviewNote: 'Verified supplier product and source page.', verification }));
     expect(response.status).toBe(409);
     expect(await response.json()).toEqual({ error: 'PRODUCT_EVIDENCE_NOT_REVIEWABLE' });
     expect(m.transaction).not.toHaveBeenCalled();

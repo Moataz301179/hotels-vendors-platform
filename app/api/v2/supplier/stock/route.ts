@@ -168,12 +168,16 @@ export async function GET() {
       creditPrice: true, cashPrice: true, bufferBps: true, remarks: true, source: true, status: true, capturedAt: true,
     },
   });
+  const skus=[...new Set(inventory.map(entry=>entry.sku))];
+  const products=skus.length?await prisma.product.findMany({where:{supplierId:supplier.id,sku:{in:skus},deletedAt:null},select:{sku:true,name:true}}):[];
+  const productNameBySku=new Map(products.map(product=>[product.sku,product.name]));
 
   return NextResponse.json({
     supplierId: supplier.id,
     count: inventory.length,
     inventory: inventory.map((entry) => ({
       stockId: entry.id,
+      productName: productNameBySku.get(entry.sku) ?? null,
       sku: entry.sku,
       supplierSku: entry.supplierSku,
       barcode: entry.barcode,

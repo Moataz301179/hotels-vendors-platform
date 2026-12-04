@@ -1,6 +1,6 @@
 /**
  * HotelsVendors Design System tokens — per DESIGN.md
- * Warm paper & cool mist surfaces against charcoal; ice blue/cobalt signals; 4pt grid.
+ * Warm paper and neutral surfaces against charcoal; green signal accent; 4pt grid.
  * Plus Jakarta Sans locked (user override). Arabic: Cairo fallback.
  */
 
@@ -18,12 +18,12 @@ export const HV_THEME = {
     border: {
       subtle: "rgba(0, 0, 0, 0.08)",
       visible: "rgba(0, 0, 0, 0.12)",
-      accent: "rgba(96, 165, 250, 0.35)",   // ice-400
+      accent: "rgba(10, 117, 23, 0.35)",
     },
     accent: {
-      base: "#06B6D4",             // ice-400
-      hover: "#0891B2",            // ice-500
-      muted: "rgba(96, 165, 250, 0.12)",
+      base: "#0A7517",
+      hover: "#473F50",
+      muted: "rgba(10, 117, 23, 0.12)",
     },
     // ─── Status ramps per DESIGN.md ───
     status: {
@@ -46,12 +46,12 @@ export const HV_THEME = {
     border: {
       subtle: "rgba(0, 0, 0, 0.06)",
       visible: "rgba(0, 0, 0, 0.10)",
-      accent: "rgba(96, 165, 250, 0.35)",
+      accent: "rgba(10, 117, 23, 0.35)",
     },
     accent: {
-      base: "#06B6D4",             // ice-400
-      hover: "#0891B2",            // ice-500
-      muted: "rgba(96, 165, 250, 0.12)",
+      base: "#0A7517",
+      hover: "#473F50",
+      muted: "rgba(10, 117, 23, 0.12)",
     },
     // ─── Status ramps per DESIGN.md ───
     status: {

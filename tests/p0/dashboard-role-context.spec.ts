@@ -46,7 +46,7 @@ describe("dashboard role context", () => {
       if (args.where?.status === "PENDING_APPROVAL") return Promise.resolve([{ orderNumber: "HV-1001", createdAt: new Date() }]);
       return Promise.resolve([]);
     });
-    m.spendGroupBy.mockResolvedValue([{ year: 2026, month: 10, _sum: { amount: 125000 } }, { year: 2026, month: 11, _sum: { amount: 48000 } }]);
+    m.spendGroupBy.mockResolvedValue([{ year: 2026, month: 10, category: 'GUEST_SUPPLIES', _sum: { amount: 125000 } }, { year: 2026, month: 11, category: 'GUEST_SUPPLIES', _sum: { amount: 48000 } }]);
     m.hotelFindUnique.mockResolvedValue({ creditLimit: "500000", creditUsed: "120000" });
 
     const payload = await (await GET()).json();

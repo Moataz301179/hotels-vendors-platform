@@ -41,7 +41,7 @@ interface OrderDetailPanelProps {
 
 const statusConfig: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   PENDING_APPROVAL: { bg: "bg-amber-500/10", text: "text-amber-400", dot: "bg-amber-400", label: "Pending Approval" },
-  APPROVED: { bg: "bg-blue-500/10", text: "text-blue-400", dot: "bg-blue-400", label: "Approved" },
+  APPROVED: { bg: "bg-accent-base/10", text: "text-accent-base", dot: "bg-accent-base", label: "Approved" },
   SUPPLIER_ACCEPTED: { bg: "bg-accent-base/10", text: "text-accent-base", dot: "bg-accent-base", label: "Supplier Accepted" },
   CONFIRMED: { bg: "bg-accent-base/10", text: "text-accent-base", dot: "bg-accent-base", label: "Confirmed" },
   IN_TRANSIT: { bg: "bg-accent-base/10", text: "text-accent-base", dot: "bg-accent-base", label: "In Transit" },

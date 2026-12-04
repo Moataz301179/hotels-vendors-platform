@@ -87,7 +87,7 @@ export const AGENTS: Record<string, AgentConfig> = {
     name: "Data Harvester",
     role: "Intelligence & Market Signals",
     avatar: "🌐",
-    color: "#06b6d4",
+    color: "#0A7517",
     systemPrompt:
       "You are a market intelligence analyst. Your expertise: web scraping, competitor monitoring, pricing intelligence, funding news tracking, patent analysis, social listening, trend detection. You continuously scan the market for signals that matter to HotelsVendors.",
     capabilities: [

@@ -8,7 +8,7 @@
    marketing sections but never defined, so those surfaces rendered with no
    background and no contrast boundary. The palette is the exact owner-supplied
    Dribbble reference sample: #101010 near-black frame, #303030 charcoal planes,
-   #F0F0F0 off-white type, #0A7517 action blue with regular black type on the
+   #F0F0F0 off-white type, #0A7517 action green with #DAD8D8 type on the
    fill, and #F0F0D0 pale-cream reserved for special notices. Neutral greys are
    derived from that charcoal ramp; no new hues are introduced. */
 @theme {
@@ -28,7 +28,7 @@
   --color-border-subtle: rgba(255, 255, 255, 0.12);
   --color-border-invisible: rgba(255, 255, 255, 0.06);
   --color-border-visible: rgba(255, 255, 255, 0.22);
-  /* Owner reference accents. Blue is a fill only; black type rides on it. */
+  /* Owner reference accents. Green is a fill only; light type rides on it. */
   --color-accent-base: #0A7517;
   --color-accent-light: #0A7517;
   --color-accent-dark: #0A7517;
@@ -56,7 +56,7 @@
   --border-strong: var(--color-border-visible);
   --border-accent: var(--color-accent-base);
   --accent-base: var(--color-accent-base);
-  --accent-base-rgb: 80, 144, 240;
+  --accent-base-rgb: 10, 117, 23;
   --accent-400: #0A7517;
   --accent-500: var(--color-accent-base);
   --accent-600: #0A7517;
@@ -94,7 +94,7 @@
   --paper-50:#f7f7f0;
   --paper-100:#f1f0e8;
   --paper-200:#e6e7de;
-  /* Neutrals remain neutral. Ice blue is reserved for signals and action, never
+  /* Neutrals remain neutral. Green is reserved for signals and action, never
      used as a dark page surface. */
   --slate-950:oklch(25.5% .004 250);
   --slate-800:oklch(32% .005 250);
@@ -105,7 +105,7 @@
   --slate-200:oklch(86.8% .007 250);
   --ice-100:#DAD8D8;
   --ice-300:#473F50;
-  /* Action blue matches the approved website / HOVIN CTA sample. */
+  /* Action green matches the approved website / HOVIN CTA sample. */
   --cobalt-600:#0A7517;
   --amber:#9a6a12;
   --amber-soft:#f5ecd9;
@@ -135,7 +135,7 @@
   --space-5:20px;--space-6:24px;--space-7:28px;--space-8:32px;--space-10:40px;
   --space-12:48px;--space-14:56px;
   --blue-title:#1a222b;
-  /* Apple raw-material colors (brand blue is not the fill of panels). */
+  /* Apple raw-material colors (green is not the fill of content panels). */
   --apple-blue:#0A7517;
   color-scheme:light
 }

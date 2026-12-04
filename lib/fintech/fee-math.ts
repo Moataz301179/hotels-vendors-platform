@@ -5,8 +5,8 @@
  * integer cents and all rates as integer basis points, so every result is exact
  * and reproducible. No binary floating-point rounding is used for payable figures.
  *
- * No rate is held in this module. Rates are PlatformSettings only; any
- * calculation here refuses until a rate is supplied by the caller.
+ * The owner-authorized supplier platform fee is fixed at one percent of the
+ * merchandise subtotal. It is never added to the hotel total.
  *
  * ⚠️  HotelsVendors does NOT hold cash. Calculating a fee is never an approval.
  */
@@ -58,8 +58,12 @@ export class FeeInputError extends Error {
 // RATE TABLE (basis points, integer)
 // ─────────────────────────────────────────
 
-// Intentionally empty: no hardcoded rate. Calculations refuse until set.
-const TRANSACTION_RATES_BPS: Partial<Record<HotelTier, number>> = {};
+const SUPPLIER_PLATFORM_FEE_BPS = 100;
+const TRANSACTION_RATES_BPS: Partial<Record<HotelTier, number>> = {
+  CORE: SUPPLIER_PLATFORM_FEE_BPS,
+  PREMIER: SUPPLIER_PLATFORM_FEE_BPS,
+  COASTAL: SUPPLIER_PLATFORM_FEE_BPS,
+};
 
 const FACTORING_REFERRAL_BPS = 0;
 const DOCUMENT_PROCESSING_FEE_CENTS = BigInt(0);

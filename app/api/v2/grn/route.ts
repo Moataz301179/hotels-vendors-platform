@@ -234,7 +234,7 @@ export async function POST(req: Request) {
             appliedRate: fee.rate,
             feeAmount: fee.amount,
           }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
-          await appendAuditEntry({ entityName: 'SUPPLIER_FEE_INVOICE', entityId: feeDocument.id, actionType: 'CREATED', tenantId: order.tenantId,
+          await appendAuditEntry({ entityName: 'INVOICE', entityId: feeDocument.id, actionType: 'CREATED', tenantId: order.tenantId,
             actorId: actor.id, actorRole: actor.platformRole, changes: { event: 'SUPPLIER_FEE_DOCUMENT_ISSUED_AFTER_DELIVERY',
               orderId: order.id, deliveryGrnId: grn.id, feeBase: fee.base, appliedRate: fee.rate, feeAmount: fee.amount } }, tx);
         }

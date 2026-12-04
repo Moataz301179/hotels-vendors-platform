@@ -6,14 +6,14 @@ import { Platform, type TextStyle, type ViewStyle } from "react-native";
  *   the chrome/sidebar so every page keeps a permanent contrast boundary
  * - Grey pans/fields with a fine thin outline frame
  * - When a screen has two pans, the other (secondary) pan is white fill
- * - `#5090F0` for CTA fills only — regular (non-bold) black type on the fill
+ * - `#0A7517` for CTA fills only — `#DAD8D8` type on the fill
  * - Pale cream `#F0F0D0` is reserved for special notices only (minimal use)
- * - Blue is never used for text on grey, and never as a full content pan fill
+ * - The green accent is never used as a text substitute or full content pan
  * - Yellow type / yellow backfill rejected
  * - Large widgets stay short — title / facts / action
  *
  * Reference palette: #F0F0F0 off-white · #303030 charcoal · #101010 frame ·
- * #5090F0 action blue · #F0F0D0 pale cream. No new hues are introduced.
+ * #0A7517 action green · #DAD8D8 light type · #473F50 secondary. No new hues.
  *
  * Typeface (owner rule): Plus Jakarta Sans for the whole app.
  * Titles use medium (500) and bold (700).
@@ -38,11 +38,11 @@ export const colors = {
   /** Fine thin outline frame on pans (reference sample). */
   frame: "rgba(255,255,255,0.12)",
   frameOnWhite: "rgba(0,0,0,0.18)",
-  blue: "#5090f0",
-  blueStrong: "#5090f0",
-  blueBright: "#5090f0",
-  onBlue: "#000000",
-  ice: "#5090f0",
+  blue: "#0A7517",
+  blueStrong: "#0A7517",
+  blueBright: "#0A7517",
+  onBlue: "#DAD8D8",
+  ice: "#0A7517",
   iceWash: "#3a3a3a",
   /** Secondary accent — special notifications only (unchanged owner rule). */
   lime: "#C6F34D",
@@ -168,7 +168,7 @@ export const pillCtaStyle: ViewStyle = {
   borderWidth: 0,
 };
 
-/** Regular (non-bold) black type on light-blue CTA fills. */
+/** Light type on green CTA fills. */
 export const onBlueType: TextStyle = {
   fontFamily: fonts.bodyRegular,
   fontSize: 16,

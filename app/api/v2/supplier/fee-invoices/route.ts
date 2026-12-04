@@ -12,7 +12,7 @@ export async function GET() {
     where: { supplierId: actor.supplierId, deletedAt: null },
     orderBy: { createdAt: 'desc' },
     take: 100,
-    include: { order: { select: { orderNumber: true } } },
+    include: { order: { select: { orderNumber: true, hotel: { select: { name: true } } } } },
   });
-  return NextResponse.json({ invoices: invoices.map(({ order, ...row }) => ({ ...row, orderNumber: order?.orderNumber ?? null })) });
+  return NextResponse.json({ invoices: invoices.map(({ order, ...row }) => ({ ...row, orderNumber: order?.orderNumber ?? null, hotelName: order?.hotel?.name ?? null })) });
 }

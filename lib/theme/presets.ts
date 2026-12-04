@@ -63,7 +63,7 @@ export const PRESETS: ThemePreset[] = [
     density: "default",
   },
   {
-    id: "indigo-fintech",
+    id: "plum-fintech",
     name: "Plum Fintech",
     description: "Muted plum on deep charcoal. Modern institutional feel.",
     accent: {
@@ -156,13 +156,13 @@ export const PRESETS: ThemePreset[] = [
     density: "spacious",
   },
   {
-    id: "cyan-tech",
-    name: "Cyan Tech",
-    description: "Bright cyan on near-black. AI-first, startup energy.",
+    id: "forest-tech",
+    name: "Forest Tech",
+    description: "Institutional green and charcoal. AI-first, controlled energy.",
     accent: {
-      50: "#ecfeff", 100: "#cffafe", 200: "#a5f3fc", 300: "#67e8f9",
-      400: "#22d3ee", 500: "#06b6d4", 600: "#0891b2", 700: "#0e7490",
-      800: "#155e75", 900: "#164e63",
+      50: "#f0f0f0", 100: "#dad8d8", 200: "#c4c4c4", 300: "#9c9c9c",
+      400: "#6a6373", 500: "#473F50", 600: "#3a3a3a", 700: "#242126",
+      800: "#141315", 900: "#0A090C",
     },
     bg: {
       background: "#050a0c",
@@ -180,7 +180,7 @@ export const PRESETS: ThemePreset[] = [
       success: "#34d399",
       warning: "#fbbf24",
       error: "#f87171",
-      info: "#22d3ee",
+      info: "#DAD8D8",
     },
     fontFamily: '"JetBrains Mono", "SF Mono", ui-monospace, monospace',
     fontSizeScale: 0.95,

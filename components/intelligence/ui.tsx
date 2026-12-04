@@ -8,7 +8,7 @@ const TONE_CLS: Record<Tone, string> = {
   ok: "bg-emerald-600/10 text-emerald-300 border-emerald-600/25",
   warn: "bg-amber-500/10 text-amber-300 border-amber-500/30",
   bad: "bg-red-600/10 text-red-300 border-red-600/25",
-  info: "bg-blue-700/10 text-blue-300 border-blue-700/25",
+  info: "bg-accent-base/10 text-accent-base border-accent-base/25",
   sky: "bg-sky-600/10 text-sky-300 border-sky-600/25",
   mute: "bg-white/5 text-foreground-muted border-white/10",
 };
@@ -17,7 +17,7 @@ const TONE_DOT: Record<Tone, string> = {
   ok: "bg-emerald-400",
   warn: "bg-amber-400",
   bad: "bg-red-400",
-  info: "bg-blue-400",
+  info: "bg-accent-base",
   sky: "bg-sky-400",
   mute: "bg-foreground-muted",
 };
