@@ -1,0 +1,56 @@
+import { describe,it,expect,vi } from 'vitest';
+import { randomUUID } from 'node:crypto';
+const session=vi.hoisted(()=>({id:'',email:''}));
+vi.mock('@clerk/nextjs/server',()=>({auth:async()=>({userId:session.id}),currentUser:async()=>({primaryEmailAddressId:'primary',emailAddresses:[{id:'primary',emailAddress:session.email,verification:{status:'verified'}}]})}));
+vi.mock('@/lib/orders/notify',()=>({notifyOrderTransition:vi.fn()}));
+import {prisma} from '@/lib/prisma';
+import {POST as onboard, GET as onboardingState} from '@/app/api/v2/onboarding/route';
+import {PATCH as verify} from '@/app/api/v2/admin/pending-users/route';
+import {PATCH as approve} from '@/app/api/v2/orders/route';
+import {POST as selectFunder} from '@/app/api/v2/funding/order-assignment/route';
+import {getActor} from '@/lib/v2-auth';
+
+const url=new URL(process.env.DATABASE_URL||'http://invalid');
+if(process.env.HV_RUN_DB_INTEGRATION!=='1'||!['127.0.0.1','localhost'].includes(url.hostname)||!url.pathname.includes('scratch'))throw Error('Local scratch database required');
+const req=(body:unknown)=>new Request('http://localhost/api/test',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+
+describe('new hotel owner approval and readiness (real database, simulated Clerk identity)',()=>{
+ it('denies the unverified owner, permits the verified first approval, and gates funder selection',async()=>{
+  const suffix=randomUUID();
+  const tenant=await prisma.tenant.create({data:{name:'Sample new hotel',slug:`owner-test-${suffix}`,type:'HOTEL_GROUP'}});
+  const role=await prisma.role.create({data:{tenantId:tenant.id,name:'HOTEL_USER',isGlobal:false}});
+  const creator=await prisma.user.create({data:{tenantId:tenant.id,roleId:role.id,email:`owner-${suffix}@example.test`,name:'Sample hotel owner',platformRole:'HOTEL',clerkUserId:`owner-${suffix}`,status:'PENDING_VERIFICATION'}});
+  session.id=creator.clerkUserId!;session.email=creator.email;
+  const response=await onboard(req({name:'Sample new hotel',taxId:`sample-${suffix}`,city:'Cairo',governorate:'Cairo'}));
+  expect(response.status).toBe(201);
+  const {resource}=await response.json();
+  const owner=await prisma.user.findUniqueOrThrow({where:{id:creator.id}});
+  expect(owner.role).toBe('OWNER');expect(owner.status).toBe('PENDING_VERIFICATION');
+  expect(await getActor()).toBeNull();
+  expect(await prisma.funderReadinessCheck.count({where:{tenantId:tenant.id}})).toBe(0);
+  expect((await (await onboardingState()).json()).financingReadiness).toBe('NOT_STARTED');
+  const policy=await prisma.procurementApprovalPolicy.findFirstOrThrow({where:{tenantId:tenant.id}});
+  expect(policy.primaryApproverId).toBe(owner.id);expect(policy.maxAmount).toBeNull();
+  const supplier=await prisma.supplier.create({data:{tenantId:tenant.id,name:'Sample supplier',city:'Cairo',governorate:'Cairo',taxId:`supplier-${suffix}`,email:`supplier-${suffix}@example.test`}});
+  const order=await prisma.order.create({data:{tenantId:tenant.id,hotelId:resource.id,supplierId:supplier.id,requesterId:owner.id,orderNumber:`SAMPLE-${suffix}`,status:'PENDING_APPROVAL',total:550,procurementApprovalPolicyId:policy.id,approvalPolicySnapshot:{requiredApproverIds:[owner.id]}}});
+  expect((await approve(req({id:order.id,status:'APPROVED'}))).status).toBe(401);
+  expect((await prisma.order.findUniqueOrThrow({where:{id:order.id}})).status).toBe('PENDING_APPROVAL');
+  const admin=await prisma.user.create({data:{tenantId:tenant.id,roleId:role.id,email:`admin-${suffix}@example.test`,name:'Sample reviewer',platformRole:'ADMIN',clerkUserId:`admin-${suffix}`,status:'ACTIVE'}});
+  session.id=admin.clerkUserId!;session.email=admin.email;
+  expect((await verify(req({userId:owner.id,decision:'APPROVE',taxVerification:'VERIFY',reviewNote:'Scratch test account verification'}))).status).toBe(200);
+  session.id=owner.clerkUserId!;session.email=owner.email;
+  expect((await approve(req({id:order.id,status:'APPROVED'}))).status).toBe(200);
+  expect((await prisma.order.findUniqueOrThrow({where:{id:order.id}})).status).toBe('APPROVED');
+  expect(await prisma.orderApproval.count({where:{orderId:order.id,approverId:owner.id}})).toBe(1);
+  await prisma.order.update({where:{id:order.id},data:{status:'SUPPLIER_ACCEPTED',supplierAcceptedAt:new Date()}});
+  const funder=await prisma.factoringCompany.create({data:{tenantId:tenant.id,name:'Sample funder',taxId:`funder-${suffix}`,status:'ACTIVE',networkLicence:{create:{fraLegalNameAr:'جهة تمويل تجريبية',fraLicenceNumber:1,fraLicensedActivity:'FACTORING',fraLicenceDate:new Date('2020-01-01'),fraSourceUrl:'https://fra.gov.eg/sample-test-only',hvStatus:'VERIFIED',hvVerifiedBy:admin.id,hvVerifiedOn:new Date(),hvRecheckDue:new Date(Date.now()+86400000)}}}});
+  expect((await selectFunder(req({orderId:order.id,funderId:funder.id}))).status).toBe(409);
+  expect(await prisma.orderFunderAssignment.count({where:{orderId:order.id}})).toBe(0);
+  const readiness=await prisma.funderReadinessCheck.create({data:{tenantId:tenant.id,userId:owner.id,platformRole:'HOTEL',route:'PURCHASE_FINANCING',egyptianBusiness:false,etaEnrolled:false,verdict:'NOT_YET'}});
+  expect((await selectFunder(req({orderId:order.id,funderId:funder.id}))).status).toBe(409);
+  await prisma.funderReadinessCheck.update({where:{id:readiness.id},data:{egyptianBusiness:true,etaEnrolled:true,verdict:'READY_TO_APPLY'}});
+  expect((await selectFunder(req({orderId:order.id,funderId:funder.id}))).status).toBe(201);
+  expect(await prisma.orderFunderAssignment.count({where:{orderId:order.id}})).toBe(1);
+  console.log('PASS: pending owner denied; verified owner first approval recorded; missing/incomplete readiness denied; complete readiness permits assignment.');
+ });
+});

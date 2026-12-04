@@ -5,6 +5,7 @@ import { orderMatchesWorkspaceView, type OrderWorkspaceView } from '@/lib/procur
 import { WorkflowChain } from '@/components/v2/workflow-chain';
 import { OrderDrawer } from '@/components/v2/order-drawer';
 import { SavedViews } from '@/components/v2/saved-views';
+import { HotelReadinessStep } from '@/components/v2/hotel-readiness-step';
 
 type Item={id:string;quantity:number;receivedQuantity:number|null;product:{name:string;sku:string}};
 type ReceiptLine={orderItemId:string;receivedQuantity:number;acceptedQuantity:number;rejectionReason:string;conditionNotes:string};
@@ -34,6 +35,7 @@ export function OrdersClient({initialView='all'}:{initialView?:OrderWorkspaceVie
   <>
    <header className="workspace-page-header"><div className="workspace-page-header-copy"><div className="eyebrow">Commercial activity</div><h1>Orders</h1><p className="workspace-page-lead muted">Track recorded purchase orders and confirm delivery against each order line.</p></div></header>
    {notice&&<div className="workspace-status" role="status">{notice}</div>}
+   <HotelReadinessStep orders />
    {hotelTenants.length>0&&<label style={{display:'block',maxWidth:420,marginTop:20}}>Hotel organization<select value={hotelTenantId} onChange={e=>setHotelTenantId(e.target.value)} style={{display:'block',width:'100%',marginTop:6}}>{hotelTenants.map(tenant=><option key={tenant.id} value={tenant.id}>{tenant.name}</option>)}</select></label>}
    <div className="card" style={{marginTop:28,overflow:'auto'}}>
     <div className="workspace-tabs" role="tablist" aria-label="Order views"><button type="button" role="tab" aria-selected={view==='all'} onClick={()=>chooseView('all')}>All</button><button type="button" role="tab" aria-selected={view==='approval'} onClick={()=>chooseView('approval')}>Approvals</button><button type="button" role="tab" aria-selected={view==='receiving'} onClick={()=>chooseView('receiving')}>Receiving</button></div>
