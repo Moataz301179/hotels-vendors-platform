@@ -1013,3 +1013,11 @@ html[data-theme="dark"] .btn-blue{color:#DAD8D8;background:var(--blue);border-co
 
 /* Wide workspace tables scroll inside their own frame instead of widening the page, so a fixed drawer still aligns to the phone. */
 .table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* The workspace header and the page under it must never widen past the phone, or a fixed drawer aligns to the wider box and runs off the screen. */
+html,body{max-width:100%;overflow-x:hidden}
+@media(max-width:640px){
+  .app-top{grid-template-columns:auto minmax(0,1fr) auto;height:auto;min-height:60px;row-gap:6px;padding:8px 12px}
+  .app-top-search{min-width:0}
+  .app-top-links{grid-row:2;grid-column:1/-1;justify-content:flex-end;flex-wrap:wrap;row-gap:6px}
+}
