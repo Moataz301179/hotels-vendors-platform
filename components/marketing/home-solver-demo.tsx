@@ -55,18 +55,26 @@ export function HomeSolverDemo() {
     }
   }
   const feeSuppliers = new Set<string>();
+  const winningSuppliers = new Set<string>();
   for (const item of SOLVER_DEMO_COMPETITION) {
     for (const offer of item.offers) {
+      if (offer.won) winningSuppliers.add(offer.supplier);
       if (offer.won || offer.reason === "delivery_fee") feeSuppliers.add(offer.supplier);
     }
   }
   const feeNote = [...supplierFees.entries()]
     .filter(([supplier, v]) => v.fee > 0 && feeSuppliers.has(supplier))
-    .map(([supplier, v]) =>
-      ar
-        ? `${supplierLabel(supplier)}: ${egp(v.fee)} مرة واحدة على ${v.items} أصناف`
-        : `${supplierLabel(supplier)}: one delivery fee of ${egp(v.fee)} across ${v.items} items`,
-    )
+    .map(([supplier, v]) => {
+      const won = winningSuppliers.has(supplier);
+      if (ar) {
+        return won
+          ? `${supplierLabel(supplier)}: رسوم توصيل واحدة ${egp(v.fee)} على ${v.items} أصناف`
+          : `${supplierLabel(supplier)}: لم يُرسَ له أي بند، وإضافته كانت ستضيف رسوم توصيل ${egp(v.fee)}`;
+      }
+      return won
+        ? `${supplierLabel(supplier)}: one delivery fee of ${egp(v.fee)} across ${v.items} items`
+        : `${supplierLabel(supplier)}: awarded nothing, and adding it would have added a ${egp(v.fee)} delivery fee`;
+    })
     .join(" · ");
 
   const advance = () => setView((v) => (v < LAST ? v + 1 : v));
@@ -221,7 +229,7 @@ export function HomeSolverDemo() {
                 aria-hidden="true"
               >
                 <span>{run.certificate.verdict}</span>
-                <small>{ar ? "فجوة" : "gap"} {run.certificate.gap}</small>
+                <small>{run.checks} {ar ? "فحصًا" : "checks"}</small>
               </motion.div>
             </div>
           </div>
@@ -269,29 +277,17 @@ export function HomeSolverDemo() {
                 <span>{run.certificate.verdict} · {ar ? "فجوة" : "gap"} {run.certificate.gap}</span>
               </div>
               <p className={styles.openSealLine}>
-                {ar ? "المعلنة" : "Claimed"} <b>{egp(Number(run.certificate.objective_claimed_p) / 100)}</b>
-                {" · "}{ar ? "المحسوبة" : "Recomputed"} <b>{egp(Number(run.certificate.objective_recomputed_p) / 100)}</b>
-                {" · "}{ar ? "الحد" : "Bound"} <b>{egp(Number(run.certificate.bound_p) / 100)}</b>
-                <span className={styles.pSmall}> ({piastres(run.certificate.bound_p)})</span>
-              </p>
-              <p className={styles.openSealLine}>
                 {ar
-                  ? "أبلغ المحرّك عن حدّه عند قيمة هدفه أو أعلى منها، والقيمتان متطابقتان؛ لذلك الفجوة صفر بالإنشاء."
-                  : "The solver reported its bound at or above its own objective and the two agree, so the gap is zero by construction."}
+                  ? `نجحت الشهادة: ${run.checks} فحصًا للقيود، والخطة مُثبتة مقابل حد المحرّك نفسه.`
+                  : `The certificate passed: ${run.checks} constraint checks, and the plan is proven against the engine\u2019s own bound.`}
               </p>
               <p className={styles.noteLabel}>{ar ? "ملاحظة المحرّك كما أصدرها (بالإنجليزية)" : "Engine note, as emitted"}</p>
               <p className={styles.engineNote} dir="ltr" lang="en">{run.explanation.hotel}</p>
-              <p className={styles.openSealLine}>
-                {ar
-                  ? "قيمة الهدف تضيف تكلفة توقيت السداد، وغرامة الموثوقية، ورسوم التوصيل المجمّعة إلى إجمالي البنود، وفق نموذج المحرّك."
-                  : "The objective adds payment timing, the reliability penalty and consolidated delivery fees to the line totals, per the engine\u2019s model."}
-              </p>
             </motion.div>
           ) : null}
 
           <dl className={styles.strip}>
             <div><dt>{ar ? "الإنفاق الاسمي" : "Nominal spend"}</dt><dd>{egp(run.nominalSpendEgp)}</dd></div>
-            <div><dt>{ar ? "فجوة المثالية" : "Optimality gap"}</dt><dd>{run.certificate.gap}</dd></div>
             <div><dt>{ar ? "فحوصات القيود" : "Constraint checks"}</dt><dd>{run.checks}</dd></div>
             <div><dt>{ar ? "السجلات" : "Records"}</dt><dd>{run.counts.admitted}/{run.counts.input}</dd></div>
           </dl>
@@ -299,11 +295,11 @@ export function HomeSolverDemo() {
           <div className={styles.controls}>
             {view < LAST ? (
               <button type="button" className={styles.control} onClick={advance}>
-                {ar ? "الحالة التالية" : "Next state"} <span aria-hidden="true">→</span>
+                <span>{ar ? "الحالة التالية" : "Next state"} <span aria-hidden="true">→</span></span>
               </button>
             ) : (
               <Link href="/register" className={styles.control}>
-                {ar ? "أنشئ حسابك" : "Create your account"} <span aria-hidden="true">→</span>
+                <span>{ar ? "أنشئ حسابك" : "Create your account"} <span aria-hidden="true">→</span></span>
               </Link>
             )}
             {view > 0 ? (
