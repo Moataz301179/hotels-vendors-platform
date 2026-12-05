@@ -112,7 +112,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
       <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio data-hero-variant={variant}>
         <div className={styles.vstage}>
           <Image
-            src="/atelier-lobby.jpg"
+            src="/hero/hotel-sign-night.jpg"
             alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")}
             fill
             priority
