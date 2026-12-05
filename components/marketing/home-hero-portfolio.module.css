@@ -615,3 +615,13 @@
   .hero[data-hero-variant] .vlead { margin-top: 8px; font-size: 13px; max-width: 30ch; }
   .hero[data-hero-variant] .vctas { margin-top: 14px; }
 }
+
+/* clearance: the control row must sit inside the first screen with air under it */
+@media (min-width: 900px) {
+  .hero[data-hero-variant="c"] .vhead,
+  .hero[data-hero-variant="d"] .vhead { padding-bottom: clamp(88px, 12vh, 140px); }
+  .hero[data-hero-variant="c"] .vhead h1 { font-size: clamp(42px, 5vw, 70px); }
+}
+@media (max-width: 899px) {
+  .hero[data-hero-variant] .vhead { padding-bottom: 118px; }
+}
