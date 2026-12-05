@@ -26,13 +26,16 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
 
   // The hero subject is a named slot, not a committed image: whatever the visuals
   // lane assigns lands in public/hero/hero-slot.json and appears without a rebuild.
-  const [slot, setSlot] = useState<{ src: string; alt?: string } | null>(null);
+  // A photograph only renders when the assignment carries both alt strings.
+  const [slot, setSlot] = useState<{ src: string; alt_en: string; alt_ar: string } | null>(null);
   useEffect(() => {
     let alive = true;
     fetch("/hero/hero-slot.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (alive && d && typeof d.src === "string") setSlot(d);
+        if (alive && d && typeof d.src === "string" && typeof d.alt_en === "string" && typeof d.alt_ar === "string") {
+          setSlot(d);
+        }
       })
       .catch(() => {});
     return () => {
@@ -130,7 +133,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
           {slot ? (
             // The assigned photograph drops in from public/hero/hero-slot.json:
             // it goes in whole, at its own aspect ratio, never cropped.
-            <img src={slot.src} alt={slot.alt ?? ""} className={styles.vphoto} />
+            <img src={slot.src} alt={ar ? slot.alt_ar : slot.alt_en} className={styles.vphoto} />
           ) : (
             <div className={styles.vslot} aria-hidden="true">
               <span>subject slot</span>
