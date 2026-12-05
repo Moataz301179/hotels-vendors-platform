@@ -253,7 +253,7 @@ function InvoiceVisual(ar: boolean) {
       </div>
       <div className={`${styles.card} ${styles.invoice}`}>
         <div className={styles.invoiceHead}>
-          <b>Original invoice</b>
+          <b>{ar ? "الفاتورة الأصلية" : "Original invoice"}</b>
           <span className={styles.etaPill}>ETA FIELDS</span>
         </div>
         <p className={styles.invoiceMeta} dir="ltr">INV-2481 · PO-2481 · GRN-0412</p>
