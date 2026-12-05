@@ -14,7 +14,7 @@
 import { prisma } from "@/lib/prisma";
 import { verifyTOTP, generateTOTPSecret } from "./mfa";
 import { fingerprintSession, compareFingerprints } from "./session-fingerprint";
-import { validateIdempotencyKey, generateIdempotencyKey } from "./idempotency";
+import { validateIdempotencyKey, generateIdempotencyKey, releaseIdempotencyKey } from "./idempotency";
 import { verifyHMAC, generateHMAC } from "./api-guard";
 
 // ─────────────────────────────────────────
@@ -139,6 +139,8 @@ export async function evaluateTransactionGuardrails(params: {
   // 5. Anomaly check
   const anomalyScore = await calculateAnomalyScore(userId, action, amount, metadata);
   if (anomalyScore > CONFIG.anomalyScoreThreshold) {
+    // The mutation does not happen, so the key must not stay claimed.
+    if (idempotencyKey) await releaseIdempotencyKey(idempotencyKey, { userId, action, amount });
     await triggerAdminLockdown(userId, `Anomaly score ${anomalyScore.toFixed(2)} exceeds threshold`);
     return {
       approved: false,

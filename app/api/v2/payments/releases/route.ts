@@ -5,9 +5,10 @@ import { PrismaReleaseStore } from "@/lib/payments/release/store-prisma";
 import { olivReleaseFunder } from "@/lib/payments/release/funder-oliv";
 import { loadReleaseInvoice } from "@/lib/payments/release/load-invoice";
 import { createReleaseRateLimiter, releaseInvoice } from "@/lib/payments/release";
+import { redisBacking } from "@/lib/payments/release/rate-limit-redis";
 import type { ReleaseApproval } from "@/lib/payments/release/authorisation";
 
-const limiter = createReleaseRateLimiter();
+const limiter = createReleaseRateLimiter({ backing: redisBacking() });
 
 export async function GET() {
   const actor = await getActor();
