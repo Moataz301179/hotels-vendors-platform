@@ -8,7 +8,7 @@ vi.mock('@/lib/audit/tamper-proof',()=>({appendAuditEntry:m.audit}));
 vi.mock('@/lib/procurement/network-transaction-ledger',()=>({appendNetworkTransactionEvent:vi.fn()}));
 vi.mock('@/lib/auth/rbac',()=>({requirePermission:m.permission,PermissionDeniedError}));
 vi.mock('@/lib/auth/financial-access',()=>({requireFinancialAccess:m.financial,FinancialAccessDeniedError}));
-vi.mock('@/lib/prisma',()=>({prisma:{product:{findFirst:m.product,create:m.createProduct,findMany:m.products},evidenceRecord:{create:m.evidenceCreate,findFirst:m.evidenceFind},supplier:{findFirst:m.supplier},hotel:{findFirst:m.hotel},order:{create:m.createOrder,findMany:m.orders},procurementQuote:{findFirst:m.quote},procurementApprovalPolicy:{findMany:m.policyFindMany},platformSettings:{findFirst:m.settingsFindFirst},$transaction:m.transaction}}));
+vi.mock('@/lib/prisma',()=>({prisma:{product:{findFirst:m.product,create:m.createProduct,findMany:m.products},evidenceRecord:{create:m.evidenceCreate,findFirst:m.evidenceFind},supplier:{findFirst:m.supplier},hotel:{findFirst:m.hotel},order:{create:m.createOrder,findMany:m.orders},procurementQuote:{findFirst:m.quote},procurementApprovalPolicy:{findMany:m.policyFindMany},platformSettings:{findFirst:m.settingsFindFirst},$transaction:m.transaction,auditLog:{findMany:async()=>[]}}}));
 import {POST as createOrder,GET as getOrders} from '@/app/api/v2/orders/route';
 import {POST as acceptQuote} from '@/app/api/v2/quotes/accept/route';
 import {POST as publishCatalog} from '@/app/api/v2/catalog/route';

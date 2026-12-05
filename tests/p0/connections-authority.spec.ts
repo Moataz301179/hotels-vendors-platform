@@ -5,7 +5,7 @@ import { join } from "node:path";
 const read = (relative: string) => readFileSync(join(process.cwd(), relative), "utf8");
 
 describe("connection-management authority", () => {
-  const seed = read("prisma/seed.ts");
+  const seed = read("prisma/rbac.ts");
   const route = read("app/api/v2/hotel/connectors/route.ts");
   const center = read("components/v2/connections-center.tsx");
   const hotels = read("app/api/v2/hotels/route.ts");
