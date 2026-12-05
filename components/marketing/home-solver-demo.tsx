@@ -8,6 +8,23 @@ import { SOLVER_DEMO_RUN } from "./solver-demo-run";
 import { SOLVER_DEMO_COMPETITION, COMPETITION_REASONS, RECORD_BREAKDOWN, RECORD_TOTAL } from "./solver-demo-competition";
 import styles from "./home-solver-demo.module.css";
 
+// Arabic labels for the twelve input record types. A type with no honest Arabic
+// label is left out of the Arabic render rather than printed in English.
+const RECORD_TYPE_AR: Record<string, string> = {
+  offer_tier: "شرائح العرض",
+  demand: "طلب",
+  offer: "عرض",
+  inventory: "مخزون",
+  sku: "صنف",
+  approval: "موافقة",
+  supplier: "مورّد",
+  supplier_score: "تقييم المورّد",
+  budget: "موازنة",
+  funder: "ممول",
+  horizon: "أفق زمني",
+  hotel: "فندق",
+};
+
 const egp = (value: string | number) => {
   const n = typeof value === "number" ? value : Number(value);
   return Number.isFinite(n) ? `EGP ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : String(value);
@@ -286,7 +303,7 @@ export function HomeSolverDemo() {
               </p>
               <p className={styles.zoneFoot}>
                 {ar
-                  ? `السجلات المُدخلة ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.map((row) => `${row.type} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`
+                  ? `السجلات المُدخلة ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.filter((row) => RECORD_TYPE_AR[row.type]).map((row) => `${RECORD_TYPE_AR[row.type]} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`
                   : `Input records ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.map((row) => `${row.type} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`}
               </p>
             </motion.div>
