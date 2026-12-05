@@ -39,6 +39,15 @@
    read these local tokens, so they are declared here rather than inherited
    from a wrapper that no longer exists. */
 .frame {
+  /* Mozi/main 2026-12-05: the card frame is the slide. At desktop it is a 16:9
+     box at 78vw (capped 1240) and the panel internals are laid out at 1/1.35 of
+     that width then zoomed 1.35, so type, rows and padding all read at slide
+     scale instead of UI scale. Rendered box stays exactly 16:9. */
+  zoom: 1.55;
+  width: calc(min(78vw, 1240px) / 1.55);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
   --ink: #251F27;
   --muted: #6B5D6B;
   --soft: #6B5D6B;
@@ -49,8 +58,8 @@
   background: #f6f2ea;
   color: var(--ink);
   border-radius: 16px;
-  padding: clamp(16px, 2.2vw, 30px);
-  max-height: calc(100svh - 2 * clamp(16px, 3vw, 40px));
+  padding: clamp(18px, 1.9vw, 34px);
+  max-height: calc((100svh - 2 * clamp(16px, 3vw, 40px)) / 1.55);
   overflow: auto;
   box-shadow: 0 24px 60px rgba(20, 16, 22, .35);
 }
@@ -69,6 +78,48 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Desktop: the slide must be filled. The card root stretches to the frame, its
+   panels stretch with it, and table rows share the height that is left, so the
+   plan lines read at slide size instead of sitting in a strip at the top. */
+@media (min-width: 561px) {
+  .frame > * {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  /* Card 1: the dark header block grows to fill the slide so the title block
+     reads at slide scale rather than leaving a dead band above the buttons. */
+  .frame :global([class*="execTop"]) { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; }
+  /* Short panels (why this plan) centre their content in the slide instead of
+     leaving the lower half empty. */
+  .frame :global(section[class*="panel"]) { justify-content: center; }
+  .frame :global(section[class*="panel"]) {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column;
+  }
+  .frame :global([class*="planRow"]),
+  .frame :global([class*="ledgerRow"]) {
+    flex: 1 1 auto !important;
+    min-height: 44px !important;
+    align-content: center;
+  }
+  .frame :global([class*="detailsWrap"]) {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    grid-template-rows: 1fr auto auto !important;
+  }
+  .frame :global([class*="detailsApproval"]) { align-self: end; }
+  .frame :global([class*="planLine"]) { font-size: 13px; }
+  .frame :global([class*="planRow"]) { font-size: 13px; }
+  .frame :global([class*="badge"]) { font-size: 10.5px; }
+  .frame :global([class*="panelTitle"]) { font-size: 19px; }
+  .frame :global([class*="panelMeta"]) { font-size: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .track { height: auto !important; }
   .stage { position: static; height: auto; overflow: visible; }
@@ -83,6 +134,18 @@
 /* Narrow screens: the plan row keeps its data but drops the middle columns and
    puts the status badge on its own line, so nothing overlaps at 390. */
 @media (max-width: 560px) {
+  .frame {
+    zoom: 1;
+    width: 100%;
+    aspect-ratio: auto;
+    /* Sits a little taller in the band than the content needs, with the panel
+       centred so the card does not read as a short block at the top. */
+    min-height: 62svh;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
   .frame :global([class*="planHead"]) { display: none; }
   .frame :global([class*="planRow"]) {
     grid-template-columns: minmax(0, 1fr) auto;
