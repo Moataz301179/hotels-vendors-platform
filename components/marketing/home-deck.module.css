@@ -110,7 +110,7 @@
   .frame :global([class*="detailsWrap"]) {
     flex: 1 1 auto !important;
     min-height: 0;
-    grid-template-rows: 1fr auto auto !important;
+    grid-template-rows: 1fr 1fr auto !important;
   }
   .frame :global([class*="detailsApproval"]) { align-self: end; }
   .frame :global([class*="planLine"]) { font-size: 13px; }
@@ -135,16 +135,41 @@
    puts the status badge on its own line, so nothing overlaps at 390. */
 @media (max-width: 560px) {
   .frame {
-    zoom: 1;
-    width: 100%;
+    /* Same scale-up as desktop, so the figures and the property label read at
+       card size instead of UI size. */
+    zoom: 1.18;
+    width: calc(100% / 1.18);
     aspect-ratio: auto;
-    /* Sits a little taller in the band than the content needs, with the panel
-       centred so the card does not read as a short block at the top. */
     min-height: 62svh;
     max-height: none;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    padding: 12px;
+  }
+  /* The panel fills the card edge to edge inside that padding, top and bottom
+     equal, and its rows share the height left under the head. */
+  .frame > * {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column;
+  }
+  .frame :global(section[class*="panel"]) {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: column;
+  }
+  .frame :global([class*="planRow"]),
+  .frame :global([class*="ledgerRow"]) {
+    flex: 1 1 auto !important;
+    min-height: 40px !important;
+    align-content: center;
+  }
+  .frame :global([class*="detailsWrap"]) {
+    flex: 1 1 auto !important;
+    min-height: 0;
+    grid-template-rows: 1fr 1fr auto !important;
   }
   .frame :global([class*="planHead"]) { display: none; }
   .frame :global([class*="planRow"]) {
