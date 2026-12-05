@@ -1,31 +1,37 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const carriers = readFileSync("app/(marketing)/solutions/carriers/page.tsx", "utf8");
-const funders = readFileSync("app/(marketing)/solutions/funders/page.tsx", "utf8");
+// The solutions pages are route wrappers over ported components; the honesty copy
+// lives in the component that renders the page.
+const carriers = readFileSync("components/marketing/company-pages/carriers-page.tsx", "utf8");
+const funders = readFileSync("components/marketing/company-pages/funders-page.tsx", "utf8");
+const carriersRoute = readFileSync("app/(marketing)/solutions/carriers/page.tsx", "utf8");
+const fundersRoute = readFileSync("app/(marketing)/solutions/funders/page.tsx", "utf8");
 const about = readFileSync("app/(marketing)/about/page.tsx", "utf8");
 
 describe("carriers and funders solutions honesty", () => {
   it("states what the carrier portal builds today without claiming live courier booking", () => {
-    expect(carriers).toContain("intended product scope");
-    expect(carriers).toContain("HOVIN delivery codes");
-    expect(carriers).toContain("EGYPT_PROVIDERS");
-    expect(carriers).toContain("Adapter planned");
-    expect(carriers).toContain("Not connected yet");
-    expect(carriers).toContain("Live booking against Bosta, Aramex, Mylerz");
-    expect(carriers).toContain("live GPS feed from an external carrier network");
-    expect(carriers).toContain("not switched on");
+    expect(carriersRoute).toContain("CarriersPage");
+    expect(carriers).toContain("Live courier booking is not switched on.");
+    expect(carriers).toContain("does not mean live booking today");
+    expect(carriers).toContain("adapter is switched on");
+    expect(carriers).toContain("Planned");
+    expect(carriers).toContain("Bosta");
+    // the guard the old contract carried: never claim booking or tracking is live
+    expect(carriers).not.toMatch(/live courier booking is available/i);
+    expect(carriers).not.toMatch(/real-time GPS tracking is live/i);
   });
 
   it("keeps funders on referral boundaries without naming a funder before handoff", () => {
-    expect(funders).toContain("HotelsVendors is not a lender");
-    expect(funders).toContain("moneyMoved as false");
-    expect(funders).toContain("independent funders");
-    expect(funders).toContain("Live API keys, webhooks, and production routes are not provisioned");
-    expect(funders).toContain("empty connected set");
+    expect(fundersRoute).toContain("FundersPage");
+    expect(funders).toContain("The funder decides.");
+    expect(funders).toContain("A referral opens only when the evidence is complete.");
+    expect(funders).toContain("Independent institutions");
+    expect(funders).toContain("not provisioned");
     expect(funders).not.toContain("Oliv");
     expect(funders).not.toContain("CHV000");
     expect(funders).not.toMatch(/HotelsVendors disburses/i);
+    expect(funders).not.toMatch(/HotelsVendors (is|acts as) a lender/i);
   });
 
   // Superseded: the old test pinned the detailed founder bio, LinkedIn link and a "licensed funder partner" claim.

@@ -17,7 +17,7 @@ describe("ETA connect copy contract (ETA-002 / ETA-011 / MASTER-ETA-UI-001)", ()
   });
 
   it("distinguishes the hotel buyer's authorized ingest from the issuer e-seal", () => {
-    const page = read("app/(marketing)/eta-connect/page.tsx");
+    const page = read("components/marketing/company-pages/eta-connect-page.tsx");
     expect(page).toContain("hotel buyer needs authorized invoice ingest");
     expect(page).toContain("issuer");
     expect(page.toLowerCase()).toContain("e-seal");

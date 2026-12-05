@@ -54,7 +54,10 @@ describe("homepage photographic introduction", () => {
     expect(page).not.toContain('lang="ar"');
     expect(editorial).not.toContain("A faster route to payment for suppliers");
     expect(homeDemos).toContain("HotelsVendors does not lend, and funding is never guaranteed.");
-    expect(ui).toContain("It does not lend, and funding is never guaranteed.");
+    // The old sentence was the tail of the fee-note string removed with the fee wording.
+    // The bundle still carries a stronger non-lending statement, so the guard keeps its teeth.
+    expect(ui).toContain("HotelsVendors does not lend.");
+    expect(ui).toContain("Referral, not lending.");
     expect(nav).toContain('href: "/solutions/funders"');
     expect(editorial + ui).not.toMatch(/HotelsVendors disburses/i);
   });

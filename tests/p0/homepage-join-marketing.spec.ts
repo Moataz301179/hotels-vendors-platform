@@ -50,7 +50,7 @@ describe("homepage network entry (legacy unmounted component)", () => {
   });
 
   it("keeps self-serve destinations and controlled partner language", () => {
-    expect(network).toContain('href: "/hotels/signup"');
+    expect(network).toContain('href: "/hotels/join"');
     expect(network).toContain('href: "/suppliers/signup"');
     expect(network).toContain('href: "/hovin"');
     expect(network).toContain("Carriers and funders enter through controlled partner onboarding.");

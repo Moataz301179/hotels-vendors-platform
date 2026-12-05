@@ -11,14 +11,14 @@ describe("hero carousel imagery", () => {
     expect(carousel).not.toContain("/hovin-delivery-verification.png");
     expect(carousel).toContain("/category-food-beverage.png");
     expect(carousel).toContain("/category-housekeeping.png");
-    expect(carousel).toContain("/category-engineering-ffe.png");
+    expect(carousel).toContain("/category-engineering-ffe.webp");
     expect(carousel).toContain("/hovin-receiving-field.jpg");
   });
 
   it("keeps each slide image aligned to its journey copy", () => {
     expect(carousel).toMatch(/Restaurants & bars[\s\S]*?category-food-beverage\.png/);
     expect(carousel).toMatch(/Housekeeping & guest rooms[\s\S]*?category-housekeeping\.png/);
-    expect(carousel).toMatch(/Engineering & furniture[\s\S]*?category-engineering-ffe\.png/);
+    expect(carousel).toMatch(/Engineering & furniture[\s\S]*?category-engineering-ffe\.webp/);
     expect(carousel).toMatch(/HOVIN receiving[\s\S]*?hovin-receiving-field\.jpg/);
   });
 });
