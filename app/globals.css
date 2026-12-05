@@ -6015,11 +6015,18 @@ button:disabled {
   margin: 0;
   font-size: 13px;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 .drawer-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
+}
+/* A grid item's min-width defaults to auto, so this section would grow to the
+   table's min-content width, the scroll wrapper would never scroll and the
+   drawer would clip the money columns. */
+.drawer-section {
+  min-width: 0;
 }
 .drawer-totals {
   display: grid;
