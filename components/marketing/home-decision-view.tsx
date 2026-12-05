@@ -28,7 +28,7 @@ type Property = {
 const PROPERTIES: readonly Property[] = [
   {
     id: "hurghada",
-    nameEn: "Hurghada Resort",
+    nameEn: "Property 01",
     nameAr: "منتجع الغردقة",
     qty: { towels: 200, linen: 135, shampoo: 2000 },
     approverEn: "Finance Director",
@@ -36,7 +36,7 @@ const PROPERTIES: readonly Property[] = [
   },
   {
     id: "sharm",
-    nameEn: "Sharm Bay Hotel",
+    nameEn: "Property 02",
     nameAr: "فندق خليج شرم",
     qty: { towels: 120, linen: 80, shampoo: 900 },
     approverEn: "Group CFO",
@@ -44,7 +44,7 @@ const PROPERTIES: readonly Property[] = [
   },
   {
     id: "cairo",
-    nameEn: "Cairo Nile Suites",
+    nameEn: "Property 03",
     nameAr: "أجنحة النيل بالقاهرة",
     qty: { towels: 90, linen: 60, shampoo: 600 },
     approverEn: "Finance Director",
@@ -128,7 +128,7 @@ export function HomeDecisionView() {
   const rationale = RATIONALE[selected.id];
   const hasHeld = heldTotal > 0;
   const deputyStatus = hasHeld
-    ? T("Held — 1 exception", "معلق — استثناء واحد")
+    ? T("Held · 1 exception", "معلق · استثناء واحد")
     : T("Ready", "جاهز");
   const gate = hasHeld
     ? T("Exception review", "مراجعة الاستثناء")
@@ -280,10 +280,7 @@ export function HomeDecisionView() {
               </div>
               <header className={styles.execTop}>
                 <div>
-                  <p className={styles.execKicker}>{T("DECISION VIEW", "عرض القرار")}</p>
-                  <h2 id="exec-decision-title" className={styles.execTitle} tabIndex={-1}>
-                    {T("The plan before spend.", "الخطة قبل الإنفاق.")}
-                  </h2>
+                  <p id="exec-decision-title" tabIndex={-1} className={styles.execKicker}>{T("DECISION VIEW", "عرض القرار")}</p>
                   <p className={styles.execSub}>
                     {T(
                       "Demand, stock, calendars, budgets, credit and supplier offers resolve into one valid plan. Agents execute only after approval.",
@@ -485,16 +482,6 @@ export function HomeDecisionView() {
                   <p className={styles.vatNote}>
                     {T("VAT is 14% of the net after hold.", "ضريبة القيمة المضافة 14% من الصافي بعد التعليق.")}
                   </p>
-                  <div className={styles.etaRow}>
-                    <div className={styles.etaMain}>
-                      <span className={styles.etaLabel}>
-                        {T("Tax UUID", "معرّف الضريبة")}
-                        <span className={styles.sampleTag}>{T("Illustrative sample", "عينة توضيحية")}</span>
-                      </span>
-                      <bdi dir="ltr" className={styles.etaValue}>ETA-2481-XXXX-0412</bdi>
-                    </div>
-                    <span className={`${styles.badge} ${styles.badgeNeutral}`}>{T("Sample record", "سجل توضيحي")}</span>
-                  </div>
                   {hasHeld ? (
                     <p className={styles.heldLine}>{T("Settlement held · 1 exception.", "التسوية معلقة · استثناء واحد.")}</p>
                   ) : null}
