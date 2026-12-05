@@ -54,12 +54,20 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
           phone.current.style.transform = "translateY(0) scale(1)";
         }
       };
-      if (!el || typeof IntersectionObserver === "undefined") { crossFade(); return; }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { crossFade(); io.disconnect(); } });
-      }, { threshold: 0.2 });
-      io.observe(el);
-      return () => io.disconnect();
+      if (!el) { crossFade(); return; }
+      // Trigger the cross-fade at the point where the flip would begin, so the photo still
+      // holds the top of the hero and the dashboard arrives without a blank stage.
+      let done = false;
+      const tick = () => {
+        if (done) return;
+        const r = el.getBoundingClientRect();
+        const span = Math.max(1, r.height - window.innerHeight);
+        if (-r.top / span > 0.25) { done = true; crossFade(); }
+      };
+      tick();
+      window.addEventListener("scroll", tick, { passive: true });
+      window.addEventListener("resize", tick);
+      return () => { window.removeEventListener("scroll", tick); window.removeEventListener("resize", tick); };
     }
     const el = wrap.current;
     if (!el) return;
