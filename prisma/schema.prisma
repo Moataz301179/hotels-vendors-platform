@@ -777,6 +777,12 @@ model Order {
   vatAmount                   Decimal?                   @db.Decimal(12, 2)
   total                       Decimal?                   @db.Decimal(12, 2)
   shippingCost                Decimal?                   @db.Decimal(12, 2)
+  platformFeeRate             Decimal?                   @db.Decimal(6, 4)
+  platformFeeAmount           Decimal?                   @db.Decimal(12, 2)
+  deliveryFeeRate             Decimal?                   @db.Decimal(6, 4)
+  deliveryFeeAmount           Decimal?                   @db.Decimal(12, 2)
+  deliveryCurrency            String?
+  deliveryFeeSource           String?
   scheduledOrderId            String?
   creditTransactions          CreditTransaction[]
   disputes                    Dispute[]
