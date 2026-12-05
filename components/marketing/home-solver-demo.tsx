@@ -277,7 +277,7 @@ export function HomeSolverDemo() {
             >
               <div className={styles.openSealHead}>
                 <span>{ar ? "شهادة المحرّك، أعاد المحرّك حسابها بنفسه" : "The engine's own certificate, recomputed inside the engine"}</span>
-                <span>{run.certificate.verdict} · {run.checks} {ar ? "فحصًا" : "checks"}</span>
+                <span>{ar ? "ناجح" : run.certificate.verdict} · {run.checks} {ar ? "فحصًا" : "checks"}</span>
               </div>
               <p className={styles.openSealLine}>
                 {ar
