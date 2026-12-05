@@ -31,7 +31,7 @@ export async function GET(request:Request){
   if(!tenants.some(tenant=>tenant.id===tenantId))return NextResponse.json({error:'HOTEL_TENANT_NOT_FOUND'},{status:404});
   where={tenantId,deletedAt:null};
  }else where={tenantId:user.tenantId,deletedAt:null};
- const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},funderAssignments:{orderBy:{selectedAt:'desc'},take:1,include:{factoringCompany:{select:{name:true}}}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
+ const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true,etaStatus:true,etaUuid:true,digitalSignature:true}},funderAssignments:{orderBy:{selectedAt:'desc'},take:1,include:{factoringCompany:{select:{name:true}}}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
  const clearanceBypassed=await ordersMovedWithoutClearance(prisma,orders.map(order=>order.id));
  return NextResponse.json({orders:orders.map(order=>{
   const invoiceIssued=(order.invoices?.length??0)>0;
