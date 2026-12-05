@@ -574,3 +574,44 @@
   .hero[data-hero-variant] .vctas { margin-top: 16px; }
   .hero[data-hero-variant="d"] .vctas { margin-top: 16px; }
 }
+
+/* ===== Desktop split, phone overlay (Mozi 2026-12-05, 14:23) =====
+   Every source image is portrait at about 800px wide, so a 1440x900 overlay
+   cannot hold one whole. At >=900px the photograph gets its own panel at close
+   to its native ratio on the right and the type sits on the #18181B ground
+   beside it, with no overlay on the photo. Below 900px the full-bleed overlay
+   stays, because a portrait source fills a phone screen natively. */
+@media (min-width: 900px) {
+  .hero[data-hero-variant] .vstage {
+    inset: 0 0 0 auto;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 736 / 1104;
+    background: #18181B;
+  }
+  .hero[data-hero-variant] .vphoto { object-position: 50% 50%; }
+  .hero[data-hero-variant] .vscrim { display: none; }
+  .hero[data-hero-variant] .vhead {
+    right: calc(min(100svh, 990px) * 736 / 1104);
+    padding-inline: clamp(28px, 5vw, 84px);
+  }
+  .hero[data-hero-variant="b"] .vhead { align-items: flex-start; text-align: left; justify-content: center; padding-top: 0; }
+  .hero[data-hero-variant="b"] .vhead h1 { max-width: 640px; }
+  .hero[data-hero-variant="b"] .vhead .vlead { max-width: 34ch; }
+  .hero[data-hero-variant="b"] .vctas { justify-content: flex-start; }
+  .hero[data-hero-variant="c"] .vhead h1 { font-size: clamp(44px, 5.4vw, 76px); }
+  .hero[data-hero-variant="d"] .vctas { position: static; margin-top: 30px; }
+  .hero[data-hero-variant="d"] .vhead { justify-content: flex-end; }
+}
+
+/* 390: the single control and the second link stay inside the first screen,
+   clear of the accessibility widget in the bottom right corner */
+@media (max-width: 899px) {
+  .hero[data-hero-variant] .vhead { padding-bottom: 92px; }
+  .hero[data-hero-variant="a"] .vhead h1,
+  .hero[data-hero-variant="d"] .vhead h1 { font-size: clamp(26px, 7.2vw, 31px); }
+  .hero[data-hero-variant="c"] .vhead h1 { font-size: clamp(30px, 8.8vw, 36px); }
+  .hero[data-hero-variant="b"] .vhead h1 { font-size: clamp(26px, 7.4vw, 32px); }
+  .hero[data-hero-variant] .vlead { margin-top: 8px; font-size: 13px; max-width: 30ch; }
+  .hero[data-hero-variant] .vctas { margin-top: 14px; }
+}
