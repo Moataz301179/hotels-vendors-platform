@@ -95,61 +95,19 @@
   .hero h1 { font-size: 46px; line-height: 1.04; letter-spacing: -0.04em; }
 }
 
-/* Main 14:53, four shell fixes.
-   1. One header: the site's own header floats over this section, cream ink, cream ground back on scroll.
-   2. The gold button keeps the 999px pill of the button system (a global square-corner rule was winning).
-   3. 26px between the headline's last line and the support line (a global p margin reset was winning). */
+/* Main 15:05: the four-item nav in this section is the homepage header (the accepted still).
+   The site's full header is suppressed on this page only; inner pages keep it.
+   999px pill and the 26px support gap are part of the settled hero. */
 .hero a.btn { border-radius: 999px !important; }
 .hero p.sub { margin-top: 26px !important; }
 @media (max-width: 520px) {
   .hero p.sub { margin-top: 18px !important; }
 }
-
+.logoMark { height: 26px; width: auto; display: block; }
+@media (max-width: 520px) {
+  .logoMark { height: 19px; }
+}
+:global(body:has(#home-hero)) :global(nav[data-public-chrome]),
 :global(body[data-hero-overlay="true"]) :global(nav[data-public-chrome]) {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  transition: background-color .18s linear;
-}
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) {
-  background: transparent !important;
-  border-bottom: 1px solid transparent !important;
-  color: #F6F2EA !important;
-}
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) :global(a),
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) :global(summary),
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) :global(button),
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) :global(svg) {
-  color: #F6F2EA !important;
-}
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome] a[href="/login"]),
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome] button) {
-  border-color: rgba(246, 242, 234, .38) !important;
-}
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome] a[href="/register"]) {
-  background: transparent !important;
-  border: 1px solid rgba(246, 242, 234, .45) !important;
-  border-radius: 999px !important;
-  color: #F6F2EA !important;
-}
-/* The header reads as one dark surface: the search field stops being a cream block. */
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) :global(form) {
-  background: rgba(246, 242, 234, .07) !important;
-  border-color: rgba(246, 242, 234, .22) !important;
-}
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) :global(form) :global(input) {
-  background: transparent !important;
-  color: #F6F2EA !important;
-}
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) :global(form) :global(input)::placeholder {
-  color: rgba(246, 242, 234, .55) !important;
-}
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome]) :global(form) :global(button) {
-  background: rgba(246, 242, 234, .16) !important;
-  color: #F6F2EA !important;
-  border-color: transparent !important;
-}
-:global(body[data-hero-overlay="true"]:not([data-hero-scrolled="true"])) :global(nav[data-public-chrome] a[href="/register"]) :global(*) {
-  color: #18181B !important;
+  display: none !important;
 }

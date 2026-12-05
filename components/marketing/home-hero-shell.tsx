@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { BrandMark } from "@/components/v2/brand-mark";
 import styles from "./home-hero-shell.module.css";
 
 /* Hero shell, ported from the reference implementation Main built at 14:42.
@@ -10,34 +10,26 @@ import styles from "./home-hero-shell.module.css";
    no eyebrow, no gradient. The logo is one SVG with fill="currentColor", so it takes
    the ink of whatever surface it sits on. Fonts come from the site's own pipeline. */
 export function HomeHeroShell() {
-  const { isArabic: ar } = useLanguage();
+  const { isArabic: ar, toggleLocale } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
 
-  /* One header (Main, 14:53). The site's own header floats over this section in cream ink
-     while the hero is in view, and goes back to its cream ground once it is not. The flag
-     lives on <body> so the header's own stylesheet can see it, and is removed on unmount. */
-  useEffect(() => {
-    const root = document.body;
-    root.dataset.heroOverlay = "true";
-    const header = document.querySelector<HTMLElement>("nav[data-public-chrome]");
-    const onScroll = () => {
-      const headerHeight = header?.offsetHeight ?? 64;
-      const section = document.getElementById("home-hero");
-      const limit = (section?.offsetHeight ?? 900) - headerHeight;
-      if (window.scrollY > limit) root.dataset.heroScrolled = "true";
-      else delete root.dataset.heroScrolled;
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      delete root.dataset.heroOverlay;
-      delete root.dataset.heroScrolled;
-    };
-  }, []);
 
   return (
     <section className={styles.hero} id="home-hero" aria-labelledby="home-hero-title">
+      <div className={styles.top}>
+        <Link href="/" className={styles.logo} aria-label="HOTELSVENDORS home" data-i18n-skip>
+          <BrandMark className={styles.logoMark} />
+        </Link>
+        <nav className={styles.nav} aria-label={T("Primary", "التنقل الرئيسي")}>
+          <Link href="/solutions/hotels">{T("Hotels", "الفنادق")}</Link>
+          <Link href="/solutions/suppliers">{T("Suppliers", "الموردون")}</Link>
+          <Link href="/how-it-works" className={styles.hideSmall}>{T("How it works", "كيف يعمل")}</Link>
+          <button type="button" className={styles.navAr} onClick={toggleLocale}>
+            {T("العربية", "English")}
+          </button>
+        </nav>
+      </div>
+
       <div className={styles.body}>
         <h1 id="home-hero-title">
           {T(
