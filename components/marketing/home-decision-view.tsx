@@ -63,8 +63,8 @@ const LINES: readonly Line[] = [
 
 const RATIONALE: Record<LineId, { en: string; ar: string; tokensEn: string[]; tokensAr: string[] }> = {
   towels: {
-    en: "Lowest valid total among the compared sample offers inside the 5-day window. No receiving exception on this line.",
-    ar: "أقل إجمالي صالح بين العروض التوضيحية المقارنة داخل نافذة 5 أيام. لا استثناء استلام في هذا البند.",
+    en: "Lowest valid total among the compared offers inside the 5-day window. No receiving exception on this line.",
+    ar: "أقل إجمالي صالح بين العروض المقارنة داخل نافذة 5 أيام. لا استثناء استلام في هذا البند.",
     tokensEn: ["Valid plan", "5-day lead", "No exception"],
     tokensAr: ["خطة صالحة", "تسليم 5 أيام", "لا استثناء"],
   },
@@ -75,8 +75,8 @@ const RATIONALE: Record<LineId, { en: string; ar: string; tokensEn: string[]; to
     tokensAr: ["ناقص وحدتين", "598 جنيهًا معلقة", "في انتظار الاعتماد"],
   },
   shampoo: {
-    en: "Matched across purchase order, receipt and invoice in this sample record. No variance on this line.",
-    ar: "مطابق بين أمر الشراء والاستلام والفاتورة في هذا السجل التوضيحي. لا فروق في هذا البند.",
+    en: "Matched across purchase order, receipt and invoice on this record. No variance on this line.",
+    ar: "مطابق بين أمر الشراء والاستلام والفاتورة في هذا السجل. لا فروق في هذا البند.",
     tokensEn: ["PO = GRN = INV", "No variance"],
     tokensAr: ["الطلب = الاستلام = الفاتورة", "لا فروق"],
   },
