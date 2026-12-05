@@ -172,7 +172,7 @@ export function HovinAppTabsPreview() {
                   <div className={styles.integratedBody}>
                     <p>WEB + MOBILE</p>
                     <h3>Intended shared record.</h3>
-                    <div className={styles.integratedFact}><span>PO-EG-0421</span><strong>Illustrative</strong></div>
+                    <div className={styles.integratedFact}><span>PO-EG-0421</span></div>
                     <div className={styles.integratedFact}><span>Receiving</span><strong>Example</strong></div>
                     <div className={styles.integratedFact}><span>Evidence</span><strong>Example</strong></div>
                     <button type="button">Preview only <ArrowRight size={13} /></button>
@@ -253,13 +253,13 @@ export function HovinAppTabsPreview() {
                     <div className={styles.featuresScreen}>
                       <p className={styles.stage}>INTENDED MOBILE ORDER + RECEIVING CONTROLS</p>
                       <h3>Intended controls for the hotel.</h3>
-                      <p className={styles.bodyCopy}>Illustrative scope for order placement, authorized sign-off and receiving, with private commercial terms kept in the protected workspace.</p>
+                      <p className={styles.bodyCopy}>Order placement, authorized sign-off and receiving, with private commercial terms kept in the protected workspace.</p>
                       <div className={styles.featureList}>
                         {features.map((feature) => (
                           <div key={feature}><span className={styles.check}><CheckMark /></span><strong>{feature}</strong></div>
                         ))}
                       </div>
-                      <div className={styles.securedNote}><CheckMark /><span>Intended scope · illustrative preview · organization-scoped</span></div>
+                      <div className={styles.securedNote}><CheckMark /><span>Intended scope · organization-scoped</span></div>
                     </div>
                   ) : null}
 
@@ -270,7 +270,7 @@ export function HovinAppTabsPreview() {
                       <div className={styles.supplierHero}>
                         <span>OPEN REQUEST</span>
                         <strong>Linen & guest amenities</strong>
-                        <small>Values shown are illustrative; no private hotel identity is displayed.</small>
+                        <small>No private hotel identity is displayed.</small>
                         <button type="button">Preview request <ArrowRight size={15} /></button>
                       </div>
                       <div className={styles.supplierStats}>
