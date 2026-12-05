@@ -46,6 +46,30 @@ function ProductVisual({ product }: { product: Product }) {
     borderBottom: '1px solid #e2e8ea',
     overflow: 'hidden',
   };
+  // A supplier can publish a file that carries no picture at all: a flat colour or a
+  // blank frame. Showing that as the product image reads as a broken asset, so the
+  // card falls back to the same honest label it uses when no image exists.
+  function inspect(loaded: HTMLImageElement) {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 32;
+      canvas.height = 32;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      if (!context) return;
+      context.drawImage(loaded, 0, 0, 32, 32);
+      const { data } = context.getImageData(0, 0, 32, 32);
+      let min = 255;
+      let max = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const luma = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        if (luma < min) min = luma;
+        if (luma > max) max = luma;
+      }
+      if (max - min < 6) setFailed(true);
+    } catch {
+      // A cross-origin or unreadable image is left as it is.
+    }
+  }
   if (!image || failed) return <div aria-label="Product image unavailable" style={{ ...frame, color: '#5f6b73', fontSize: 11, lineHeight: 1.5, padding: 12, textAlign: 'center' }}>Image pending review</div>;
   return (
     <div style={frame}>
@@ -55,6 +79,7 @@ function ProductVisual({ product }: { product: Product }) {
         loading="lazy"
         decoding="async"
         onError={() => setFailed(true)}
+        onLoad={(event) => inspect(event.currentTarget)}
         style={{ width: '100%', height: '100%', display: 'block', objectFit: 'contain', padding: 8 }}
       />
     </div>
