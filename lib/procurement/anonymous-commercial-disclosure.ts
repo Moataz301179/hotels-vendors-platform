@@ -75,6 +75,7 @@ export function toAnonymousCatalogProduct(product: {
   name: string;
   description: string | null;
   category: string;
+  subcategory?: string | null;
   unitOfMeasure: string;
   images?: string | null;
 }) {
@@ -85,6 +86,7 @@ export function toAnonymousCatalogProduct(product: {
     name: product.name,
     description: product.description,
     category: product.category,
+    subcategory: product.subcategory ?? null,
     unitOfMeasure: product.unitOfMeasure,
     requestForQuote: true,
   };

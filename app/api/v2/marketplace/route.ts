@@ -17,7 +17,7 @@ export async function GET(req: Request) {
       status: "ACTIVE", deletedAt: null, source:{not:"FIXTURE"},
       ...(q ? { OR: [{ name:{contains:q,mode:"insensitive"} }, { sku:{contains:q,mode:"insensitive"} }] } : {})
     },
-    select: { id:true,uuid:true,sku:true,name:true,description:true,category:true,unitOfMeasure:true,images:true,sourceKey:true,supplier:{select:{website:true,name:true}} },
+    select: { id:true,uuid:true,sku:true,name:true,description:true,category:true,subcategory:true,unitOfMeasure:true,images:true,sourceKey:true,supplier:{select:{website:true,name:true}} },
     orderBy:{createdAt:"desc"}, take:100
   });
   const eligibleProductIds = await resolvedProductEvidenceIds(prisma, products);

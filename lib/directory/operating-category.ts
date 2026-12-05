@@ -83,6 +83,26 @@ export function operatingCategory(code: string | null | undefined, _name = ""): 
   };
 }
 
+const LINEN_SUBCATEGORY = /linen|towel|textile|bedding|sheet|duvet|pillow|bathrobe|bath mat/i;
+
+/**
+ * A product's operating area.
+ *
+ * The recorded category on a product is a fixed enum, so linen arrives recorded
+ * as CONSUMABLES or GUEST_SUPPLIES and the recorded subcategory is what says it
+ * is linen. Those products belong to Housekeeping & laundry, not to the area
+ * their category code would otherwise send them to. The rule lives here so every
+ * linen-ish product moves at once instead of one record at a time.
+ */
+export function productOperatingCategory(product: { category?: string | null; subcategory?: string | null; name?: string | null }): OperatingArea {
+  const code = (product.category ?? "").trim().toUpperCase().replace(/[\s-]+/g, "_");
+  const subcategory = product.subcategory ?? "";
+  if ((code === "CONSUMABLES" || code === "GUEST_SUPPLIES") && LINEN_SUBCATEGORY.test(subcategory)) {
+    return operatingCategory("LINEN_TOWELS");
+  }
+  return operatingCategory(code, product.name ?? "");
+}
+
 export function operatingCategories(codes: unknown): OperatingArea[] {
   const values = Array.isArray(codes) ? codes : [];
   const seen = new Set<string>();
