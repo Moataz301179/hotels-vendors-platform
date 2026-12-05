@@ -9,8 +9,9 @@ import { HotelReadinessStep } from '@/components/v2/hotel-readiness-step';
 
 type Item={id:string;quantity:number;receivedQuantity:number|null;product:{name:string;sku:string}};
 function plainRefusal(message:string){
-  if(message.includes('ETA_CLEARANCE_REQUIRED'))return 'This order cannot be dispatched until its tax clearance is accepted.';
-  if(message.includes('PAYMENT_NOT_GUARANTEED'))return 'This order cannot move until its payment guarantee is recorded.';
+  if(message.includes('ETA_CLEARANCE_REQUIRED'))return 'This order cannot be dispatched until the supplier invoice for it carries an accepted ETA. Issue the invoice, record the ETA acceptance, then dispatch.';
+  if(message.includes('PAYMENT_NOT_GUARANTEED'))return 'This order cannot move until a funder accepts its payment guarantee. The hotel selects the funder, the funder accepts, then the order proceeds.';
+  if(message.includes('APPROVAL_DELEGATE_REQUIRED'))return 'This order can only be approved by a named approver on its approval policy. Ask one of them to approve it.';
   const code=message.trim();if(/^[A-Z0-9_]+$/.test(code)){const plain=code.replaceAll('_',' ').toLowerCase();return plain.replace(/^./,letter=>letter.toUpperCase())+'.';}return /[.!?]$/.test(code)?code:code+'.';
 }
 type ReceiptLine={orderItemId:string;receivedQuantity:number;acceptedQuantity:number;rejectionReason:string;conditionNotes:string};
