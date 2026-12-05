@@ -37,6 +37,7 @@ import {
 } from "./home-hero-portfolio";
 import { HomeWorkspace } from "./home-workspace";
 import { HomeSolverMotion } from "./home-solver-motion";
+import { HomeAdvantagePanels } from "./home-advantage-panels";
 import { HomeDecisionView } from "./home-decision-view";
 import { HomeHovinSection } from "./home-hovin";
 
@@ -369,6 +370,7 @@ export function HomepageEditorial({
 
       <HomeWorkspace locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
 
       <HomeDecisionView />
 

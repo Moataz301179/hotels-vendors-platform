@@ -20,7 +20,63 @@
   border-block-start: 1px solid var(--stone);
 }
 
+/* The deck alternates as it moves down the page: dark, paper, dark, paper, dark.
+   On each slide the card that carries the point sits on the opposite ground to
+   the slide, so one thing stands out and everything secondary stays quiet. */
 .panel {
+  --ground: var(--paper);
+  --ground-ink: var(--ink);
+  --ground-quiet: var(--quiet);
+  --ground-stone: var(--stone);
+  --card-bg: var(--surface);
+  --card-ink: var(--ink);
+  --card-quiet: var(--quiet);
+  --card-line: var(--stone);
+  --card-hair: rgb(216 208 194 / 55%);
+  --card-track: rgb(216 208 194 / 55%);
+  --card-bar: var(--quiet);
+  --card-held: rgb(200 190 202 / 32%);
+  --card-accent-bg: var(--ink);
+  --card-accent-ink: var(--paper);
+  --card-accent-quiet: rgb(239 234 225 / 58%);
+
+  background: var(--ground);
+  color: var(--ground-ink);
+}
+
+.panel[data-tone="dark"] {
+  --ground: var(--ink);
+  --ground-ink: var(--paper);
+  --ground-quiet: rgb(239 234 225 / 64%);
+  --ground-stone: rgb(239 234 225 / 26%);
+  --card-bg: var(--paper);
+  --card-ink: var(--ink);
+  --card-quiet: var(--quiet);
+  --card-line: var(--stone);
+  --card-hair: rgb(216 208 194 / 55%);
+  --card-track: rgb(216 208 194 / 55%);
+  --card-bar: var(--quiet);
+  --card-held: rgb(200 190 202 / 32%);
+  --card-accent-bg: var(--ink);
+  --card-accent-ink: var(--paper);
+  --card-accent-quiet: rgb(239 234 225 / 58%);
+}
+
+.panel[data-tone="paper"] {
+  --card-bg: var(--ink);
+  --card-ink: var(--paper);
+  --card-quiet: rgb(239 234 225 / 64%);
+  --card-line: rgb(239 234 225 / 22%);
+  --card-hair: rgb(239 234 225 / 18%);
+  --card-track: rgb(239 234 225 / 16%);
+  --card-bar: rgb(239 234 225 / 55%);
+  --card-held: rgb(239 234 225 / 10%);
+  --card-accent-bg: var(--paper);
+  --card-accent-ink: var(--ink);
+  --card-accent-quiet: rgb(38 32 39 / 62%);
+}
+
+.panelInner {
   width: min(1320px, 100%);
   margin-inline: auto;
   padding-inline: clamp(20px, 4.5vw, 64px);
@@ -33,7 +89,7 @@
 }
 
 .panel + .panel {
-  border-block-start: 1px solid var(--stone);
+  border-block-start: 1px solid rgb(38 32 39 / 16%);
 }
 
 /* ---------- text column ---------- */
@@ -47,7 +103,7 @@
   font-family: var(--serif);
   font-size: clamp(34px, 3.6vw, 54px);
   line-height: 1;
-  color: var(--stone);
+  color: var(--ground-stone);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
@@ -66,7 +122,7 @@
   margin: 14px 0 0;
   font-size: 15px;
   line-height: 1.5;
-  color: var(--quiet);
+  color: var(--ground-quiet);
   max-width: 42ch;
 }
 
@@ -77,8 +133,9 @@
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--stone);
+  background: var(--card-bg);
+  color: var(--card-ink);
+  border: 1px solid var(--card-line);
 }
 
 .cardHead {
@@ -86,7 +143,7 @@
   align-items: baseline;
   gap: 12px;
   padding: 16px 20px;
-  border-block-end: 1px solid var(--stone);
+  border-block-end: 1px solid var(--card-line);
 }
 
 .cardTitle {
@@ -98,21 +155,21 @@
 .cardMeta {
   margin-inline-start: auto;
   font-size: 11.5px;
-  color: var(--quiet);
+  color: var(--card-quiet);
 }
 
 .cardFoot {
   padding: 12px 20px;
-  border-block-start: 1px solid var(--stone);
+  background: var(--card-accent-bg);
   font-size: 12px;
   line-height: 1.45;
-  color: var(--quiet);
+  color: var(--card-accent-quiet);
 }
 
 .cardState {
   padding: 13px 20px;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--card-accent-bg);
+  color: var(--card-accent-ink);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -127,26 +184,69 @@
 /* ---------- 01 offers ---------- */
 
 .offerStack {
-  padding-inline: 20px;
+  padding-inline: 0;
+}
+
+/* the requirement sits in the header as one set of items; the rows below are
+   three suppliers pricing that same set, with the delivered total on the dark */
+.offerHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px 100px 168px;
+  align-items: stretch;
+  gap: 0;
+  padding-inline: 0;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--card-quiet);
+}
+
+.offerHead > span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 12px 8px;
+}
+
+.offerHead > span:nth-child(4) {
+  padding-inline: 16px 20px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-quiet);
 }
 
 .offerRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px 16px;
-  padding-block: 16px;
-  border-block-end: 1px solid rgb(216 208 194 / 55%);
+  grid-template-columns: minmax(0, 1fr) 112px 100px 168px;
+  align-items: stretch;
+  gap: 0;
 }
 
-.offerRow:last-child {
-  border-block-end: 0;
+.offerGoods,
+.offerDelivery {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  border-block-end: 1px solid var(--card-hair);
+}
+
+.offerDelivery {
+  color: var(--card-quiet);
 }
 
 .offerWho {
   display: grid;
+  align-content: center;
   gap: 3px;
   min-width: 0;
+  padding: 16px 20px;
+  border-block-end: 1px solid var(--card-hair);
+}
+
+.offerRow:last-child .offerWho {
+  border-block-end: 0;
 }
 
 .offerName {
@@ -162,13 +262,22 @@
 
 .offerMoney {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: flex-end;
   gap: 7px;
+  padding-inline: 16px 20px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-ink);
+  border-block-end: 1px solid var(--card-hair);
+}
+
+.offerRow:last-child .offerMoney {
+  border-block-end: 0;
 }
 
 .offerMoney b {
   font-family: var(--serif);
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(20px, 1.7vw, 26px);
   font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -178,79 +287,146 @@
   font-size: 9.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--quiet);
+  color: var(--card-accent-quiet);
 }
 
 .offerState {
-  grid-column: 1 / -1;
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--quiet);
+  color: var(--card-quiet);
   min-block-size: 1em;
 }
 
 /* the awarded row carries the whole card */
 .offerRow[data-state="awarded"] {
-  background: var(--ink);
-  color: var(--surface);
-  padding-inline: 14px;
-  margin-inline: -14px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-ink);
+}
+
+.offerRow[data-state="awarded"] .offerWho,
+.offerRow[data-state="awarded"] .offerGoods,
+.offerRow[data-state="awarded"] .offerDelivery,
+.offerRow[data-state="awarded"] .offerMoney {
   border-block-end-color: transparent;
+}
+
+.offerRow[data-state="awarded"] .offerGoods {
+  color: var(--card-accent-ink);
+}
+
+.offerRow[data-state="awarded"] .offerDelivery {
+  color: var(--card-accent-quiet);
 }
 
 .offerRow[data-state="awarded"] .offerMoney span,
 .offerRow[data-state="awarded"] .offerState {
-  color: var(--tint);
+  color: var(--card-accent-quiet);
+}
+
+.offerRow[data-state="awarded"] .offerNote {
+  color: var(--card-accent-quiet);
 }
 
 .offerRow[data-state="awarded"] .offerState {
   letter-spacing: 0.1em;
 }
 
-.offerRow[data-state="cheapest"] .offerState {
-  color: var(--ink);
+.offerRow[data-state="lowest"] .offerState {
+  color: var(--card-ink);
   font-weight: 600;
 }
 
 /* ---------- 02 cost ---------- */
 
 .costBody {
-  padding: 20px;
+  padding: 0;
+}
+
+.costRows {
+  display: grid;
+}
+
+.costRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px;
+  align-items: stretch;
+  border-block-end: 1px solid var(--card-hair);
+}
+
+.costRow:last-child {
+  border-block-end: 0;
+}
+
+.costLabel {
+  display: flex;
+  align-items: center;
+  padding: 13px 20px;
+  font-size: 12.5px;
+  color: var(--card-quiet);
+}
+
+.costValue {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 16px 20px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-ink);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.costRow[data-tone="flag"] .costValue {
+  font-weight: 700;
 }
 
 .barRow {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr) 58px;
-  align-items: center;
-  gap: 14px;
-  padding-block: 9px;
+  grid-template-columns: 104px minmax(0, 1fr) 96px;
+  align-items: stretch;
+  gap: 0;
   font-size: 12.5px;
 }
 
 .barLabel {
-  color: var(--quiet);
+  display: flex;
+  align-items: center;
+  padding: 10px 0 10px 20px;
+  color: var(--card-quiet);
 }
 
 .barTrack {
   display: block;
+  align-self: center;
   block-size: 18px;
-  background: rgb(216 208 194 / 55%);
+  margin-inline: 14px;
+  background: var(--card-track);
 }
 
 .barTrack > i {
   display: block;
   block-size: 100%;
-  background: var(--quiet);
+  background: var(--card-bar);
 }
 
 .barRow[data-tone="flag"] .barTrack > i {
-  background: var(--ink);
+  background: var(--card-accent-bg);
 }
 
 .barValue {
-  text-align: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 12px 20px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-ink);
   font-variant-numeric: tabular-nums;
+  border-block-end: 1px solid var(--card-hair);
+}
+
+.barRow:last-of-type .barValue {
+  border-block-end: 0;
 }
 
 .barRow[data-tone="flag"] .barValue {
@@ -261,9 +437,9 @@
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin-block-start: 18px;
-  padding-block-start: 16px;
-  border-block-start: 1px solid var(--stone);
+  padding: 16px 20px 18px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-ink);
 }
 
 .delta b,
@@ -283,7 +459,7 @@
 .delta span {
   font-size: 12px;
   line-height: 1.35;
-  color: var(--quiet);
+  color: var(--card-accent-quiet);
   max-width: 18ch;
 }
 
@@ -301,7 +477,7 @@
 .doc {
   font-size: 11px;
   letter-spacing: 0.05em;
-  color: var(--quiet);
+  color: var(--card-quiet);
   font-variant-numeric: tabular-nums;
 }
 
@@ -310,36 +486,46 @@
   margin-inline: 0.22em;
 }
 
-.doc + .doc::before {
+.doc:not(:last-child)::after {
   content: "·";
   margin-inline: 8px;
-  color: var(--stone);
+  color: var(--card-line);
 }
 
 .matchHead,
 .matchRow {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 46px)) minmax(0, 1fr);
-  gap: 10px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 52px)) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
   padding-inline: 20px;
 }
 
 .matchHead {
-  padding-block: 10px 8px;
-  font-size: 9.5px;
-  letter-spacing: 0.09em;
+  padding-block: 0;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--quiet);
+  color: var(--card-quiet);
+}
+
+.matchHead > span {
+  display: flex;
+  align-items: center;
+  padding-block: 10px 8px;
 }
 
 .matchHead > span:not(:first-child):not(:last-child) {
+  justify-content: flex-end;
+  padding-inline: 4px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-quiet);
   text-align: end;
 }
 
 .matchRow {
-  padding-block: 13px;
-  border-block-end: 1px solid rgb(216 208 194 / 55%);
+  padding-block: 0;
+  border-block-end: 1px solid var(--card-hair);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -349,33 +535,64 @@
 }
 
 .matchItem {
+  display: flex;
+  align-items: center;
+  padding: 13px 10px 13px 0;
   font-weight: 500;
 }
 
 .matchQty {
-  text-align: end;
-  color: var(--quiet);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 6px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .matchState {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 13px 0 13px 10px;
   text-align: end;
   font-size: 11.5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--quiet);
+  color: var(--card-quiet);
 }
 
+/* The held row's tint is a band drawn inside the card, so it never meets the
+   card's edge: the row keeps its rules full width and the tint sits 6px in. */
 .matchRow[data-state="held"] {
-  background: rgb(200 190 202 / 32%);
+  position: relative;
+  isolation: isolate;
+}
+
+.matchRow[data-state="held"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 6px;
+  background: var(--card-held);
+  z-index: -1;
 }
 
 .matchRow[data-state="held"] .matchState {
-  color: var(--ink);
+  color: var(--card-ink);
   font-weight: 700;
 }
 
-.matchRow[data-state="held"] .matchQty:nth-of-type(2) {
-  color: var(--ink);
+/* In the held row the three quantities read as one group, and the invoice
+   figure that does not match the order and the receipt is the only one at full
+   strength, so the value the panel is about is the value that stands out. */
+.matchRow[data-state="held"] .matchQty {
+  color: var(--card-accent-quiet);
+}
+
+.matchRow[data-state="held"] .matchQty[data-mismatch="true"] {
+  color: var(--card-accent-ink);
   font-weight: 700;
 }
 
@@ -390,7 +607,7 @@
   align-items: center;
   gap: 10px;
   padding-block: 12px;
-  border-block-end: 1px solid rgb(216 208 194 / 55%);
+  border-block-end: 1px solid var(--card-hair);
   font-size: 13px;
 }
 
@@ -400,7 +617,7 @@
 
 .checkMark {
   display: inline-flex;
-  color: var(--ink);
+  color: var(--card-ink);
 }
 
 /* ---------- 05 funding ---------- */
@@ -427,7 +644,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  border: 1px solid var(--stone);
+  border: 1px solid var(--card-line);
   font-size: 11.5px;
   /* same narrow word space as the money strings: the Arabic label and the
      Latin id would otherwise touch */
@@ -438,13 +655,13 @@
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--quiet);
+  color: var(--card-quiet);
 }
 
 /* ---------- 390 ---------- */
 
 @media (max-width: 900px) {
-  .panel {
+  .panelInner {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     padding-block: 40px;
@@ -460,21 +677,72 @@
   }
 
   .barRow {
-    grid-template-columns: 84px minmax(0, 1fr) 52px;
-    gap: 8px;
+    grid-template-columns: 78px minmax(0, 1fr) 66px;
+    gap: 6px;
     font-size: 11.5px;
+  }
+
+  .barValue {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+
+  .offerRow,
+  .offerHead {
+    grid-template-columns: minmax(0, 1fr) 74px 66px 92px;
+  }
+
+  .offerHead > span {
+    padding-inline: 6px;
+    font-size: 7.5px;
+  }
+
+  .offerHead > span:nth-child(4) {
+    padding-inline: 10px;
+  }
+
+  .offerGoods,
+  .offerDelivery {
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+
+  .costRow {
+    grid-template-columns: minmax(0, 1fr) 110px;
+  }
+
+  .costLabel {
+    padding: 11px 14px;
+    font-size: 11.5px;
+  }
+
+  .costValue {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .offerMoney {
+    padding-inline: 10px;
+  }
+
+  .offerMoney b {
+    font-size: 20px;
   }
 
   .matchHead,
   .matchRow {
-    grid-template-columns: minmax(0, 1fr) repeat(3, 36px) minmax(0, 0.9fr);
-    gap: 6px;
-    padding-inline: 14px;
+    grid-template-columns: minmax(0, 1fr) repeat(3, 40px) minmax(0, 0.9fr);
+    gap: 5px;
+    padding-inline: 12px;
   }
 
   .matchHead {
-    font-size: 8px;
+    font-size: 6.5px;
     letter-spacing: 0.01em;
+  }
+
+  .matchHead > span:not(:first-child):not(:last-child) {
+    padding-inline: 1px;
   }
 
   .matchState {
@@ -482,7 +750,6 @@
   }
 
   .cardHead,
-  .offerStack,
   .costBody,
   .checkList,
   .attachRow,
@@ -490,11 +757,73 @@
     padding-inline: 14px;
   }
 
+  /* the head carries an item name and its unit line: let them stack at 390
+     instead of squeezing the unit line into the last 60px */
+  .cardHead {
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+
+  .cardMeta {
+    margin-inline-start: 0;
+  }
+
+  /* the requirement line is the proof that all three suppliers priced the same
+     basket, so at 390 it gets a readable size and two lines instead of one
+     line of 11px that nobody can read */
+  .cardHead .doc {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  .cardHead .docSet {
+    row-gap: 4px;
+  }
+
+  /* the offer rows run to the card edge so the money column reads as one
+     dark block down the card, not as a floating panel */
+  .offerStack {
+    padding-inline: 0;
+  }
+
   .fundingAmount {
     padding-inline: 14px;
   }
 
+  /* the delta is the accent block of this card: it runs to both card edges and
+     the money line gets the full width so it never breaks mid-figure */
+  .costBody {
+    padding-inline: 0;
+  }
+
+  .barLabel {
+    padding-inline-start: 14px;
+  }
+
+  .delta {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 14px 14px 16px;
+  }
+
+  .delta b {
+    flex: 1 0 100%;
+    font-size: 26px;
+  }
+
+  .delta span {
+    max-width: none;
+  }
+
   .doc {
     font-size: 10px;
+  }
+
+  /* at 390 the label would drop onto a line of its own under the chips, so it
+     becomes a small label above the chips row instead */
+  .attachLabel {
+    order: -1;
+    flex: 0 0 100%;
+    margin-block-end: 2px;
   }
 }

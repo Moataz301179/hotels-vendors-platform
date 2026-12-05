@@ -71,38 +71,41 @@ const COPY = {
     ] as Panel[],
 
     offers: {
-      item: "200 bath towels · 70×140",
+      requirement: [
+        "Canned tomatoes 24×400g",
+        "Tuna in oil 1.88kg",
+        "Canola oil 5L",
+        "Mayonnaise 3kg",
+        "Bouillon cubes",
+      ],
+      columns: { goods: "Goods", delivery: "Delivery", delivered: "Delivered" },
       awarded: "Awarded",
       rows: [
-        { supplier: "Supplier A", total: "19,200", note: "", state: "awarded" },
-        { supplier: "Supplier B", total: "19,800", note: "", state: "plain" },
-        {
-          supplier: "Supplier C",
-          total: "20,400",
-          note: "18,900 goods + 1,500 delivery",
-          state: "cheapest",
-        },
+        { supplier: "Supplier A", goods: "10,620.00", delivery: "120.00", delivered: "10,740.00", state: "awarded" },
+        { supplier: "Supplier B", goods: "10,480.00", delivery: "340.00", delivered: "10,820.00", state: "lowest" },
+        { supplier: "Supplier C", goods: "10,750.00", delivery: "260.00", delivered: "11,010.00", state: "plain" },
       ],
-      cheapestLabel: "Lowest goods price, lost on the delivered total",
-      deliveredLabel: "delivered",
+      lowestLabel: "Lowest goods line, lost on delivery",
     },
 
     cost: {
-      item: "Bed linen, king · 120 pieces",
-      contract: { label: "Contract rate", value: "33,600", width: 88 },
-      quoted: { label: "Quoted", value: "35,880", width: 94 },
-      delta: "+ EGP 2,280",
-      deltaLabel: "above contract, flagged before approval",
+      item: "Heinz Classic Mayonnaise 3kg",
+      meta: "6 jars · EGP per jar",
+      contract: { label: "Contract rate", value: "375.00" },
+      quoted: { label: "Quoted", value: "387.00" },
+      delta: "+ EGP 72.00",
+      deltaLabel: "12.00 a jar on 6 jars, flagged before approval",
     },
 
     matching: {
       documents: ["INV-2481", "PO-2481", "GRN-0412"],
       columns: ["Invoice", "Order", "Receipt"],
       rows: [
-        { item: "Bath towels", qty: ["200", "200", "200"], state: "released", note: "Released" },
-        { item: "Bed linen", qty: ["135", "133", "135"], state: "held", note: "EGP 598 held" },
+        { item: "Canned tomatoes 24×400g", qty: ["5", "5", "5"], state: "released", note: "Released" },
+        { item: "Tuna in oil 1.88kg", qty: ["14", "12", "12"], state: "held", note: "2 cans held" },
+        { item: "Mayonnaise 3kg", qty: ["6", "6", "6"], state: "released", note: "Released" },
       ],
-      foot: "EGP 598 is held until the missing two units are resolved.",
+      foot: "EGP 370.00 of this invoice is held until the two cans are resolved.",
     },
 
     eta: {
@@ -115,7 +118,7 @@ const COPY = {
 
     funding: {
       invoice: "INV-2481",
-      amount: "84,320",
+      amount: "10,990.00",
       attached: ["Order", "Receipt", "E-invoice"],
       attachedLabel: "attached",
       unit: "EGP",
@@ -155,38 +158,41 @@ const COPY = {
     ],
 
     offers: {
-      item: "200 منشفة حمام · 70×140",
+      requirement: [
+        "طماطم معلبة 24×400 جم",
+        "تونة في الزيت 1.88 كجم",
+        "زيت كانولا 5 لتر",
+        "مايونيز 3 كجم",
+        "مكعبات مرقة",
+      ],
+      columns: { goods: "بضاعة", delivery: "توصيل", delivered: "شامل التوصيل" },
       awarded: "مرسى",
       rows: [
-        { supplier: "المورد أ", total: "19,200", note: "", state: "awarded" },
-        { supplier: "المورد ب", total: "19,800", note: "", state: "plain" },
-        {
-          supplier: "المورد ج",
-          total: "20,400",
-          note: "18,900 جنيه بضاعة + 1,500 جنيه توصيل",
-          state: "cheapest",
-        },
+        { supplier: "المورد أ", goods: "10,620.00", delivery: "120.00", delivered: "10,740.00", state: "awarded" },
+        { supplier: "المورد ب", goods: "10,480.00", delivery: "340.00", delivered: "10,820.00", state: "lowest" },
+        { supplier: "المورد ج", goods: "10,750.00", delivery: "260.00", delivered: "11,010.00", state: "plain" },
       ],
-      cheapestLabel: "الأرخص في البضاعة، وخسر بالتوصيل",
-      deliveredLabel: "جنيه شامل التوصيل",
+      lowestLabel: "الأرخص في البضاعة، وخسر بالتوصيل",
     },
 
     cost: {
-      item: "شراشف سرير كينغ · 120 قطعة",
-      contract: { label: "سعر العقد", value: "33,600", width: 88 },
-      quoted: { label: "المعروض", value: "35,880", width: 94 },
-      delta: "2,280 جنيهاً",
-      deltaLabel: "أعلى من العقد · يُبلَّغ قبل الاعتماد",
+      item: "مايونيز هاينز كلاسيك 3 كجم",
+      meta: "6 برطمانات · جنيه للبرطمان",
+      contract: { label: "سعر العقد", value: "375.00" },
+      quoted: { label: "المعروض", value: "387.00" },
+      delta: "72.00 جنيهاً",
+      deltaLabel: "12.00 جنيهاً للبرطمان على 6 برطمانات · يُبلَّغ قبل الاعتماد",
     },
 
     matching: {
       documents: ["INV-2481 مقابل PO-2481 وGRN-0412"],
-      columns: ["مطلوب", "مستلم", "مفوتر"],
+      columns: ["مفوتر", "مطلوب", "مستلم"],
       rows: [
-        { item: "مناشف الحمام", qty: ["200", "200", "200"], state: "released", note: "مُفرج عنها" },
-        { item: "شراشف السرير", qty: ["135", "133", "135"], state: "held", note: "598 جنيهاً محتجز" },
+        { item: "طماطم معلبة 24×400 جم", qty: ["5", "5", "5"], state: "released", note: "مُفرج عنها" },
+        { item: "تونة في الزيت 1.88 كجم", qty: ["14", "12", "12"], state: "held", note: "علبتان محتجزتان" },
+        { item: "مايونيز 3 كجم", qty: ["6", "6", "6"], state: "released", note: "مُفرج عنها" },
       ],
-      foot: "يبقى 598 جنيهاً محتجزاً حتى تُسوّى الوحدتان.",
+      foot: "يبقى 370.00 جنيهاً من هذه الفاتورة محتجزاً حتى تُسوّى العلبتان.",
     },
 
     eta: {
@@ -199,7 +205,7 @@ const COPY = {
 
     funding: {
       invoice: "طلب تمويل · INV-2481",
-      amount: "84,320",
+      amount: "10,990.00",
       attached: [
         "أمر الشراء PO-2481 مرفق",
         "محضر الاستلام GRN-0412 مرفق",
@@ -218,21 +224,32 @@ function OffersScreen({ t }: { t: Copy["offers"] }) {
   return (
     <div className={styles.card}>
       <header className={styles.cardHead}>
-        <span className={styles.cardTitle}>{t.item}</span>
+        <div className={styles.docSet} aria-hidden="true">
+          {t.requirement.map((item) => (
+            <span className={styles.doc} key={item}>
+              {item}
+            </span>
+          ))}
+        </div>
       </header>
+      <div className={styles.offerHead} aria-hidden="true">
+        <span />
+        <span>{t.columns.goods}</span>
+        <span>{t.columns.delivery}</span>
+        <span>{t.columns.delivered}</span>
+      </div>
       <div className={styles.offerStack}>
         {t.rows.map((row) => (
           <div className={styles.offerRow} key={row.supplier} data-state={row.state}>
             <div className={styles.offerWho}>
               <span className={styles.offerName}>{row.supplier}</span>
-              {row.note ? <span className={styles.offerNote}>{row.note}</span> : null}
+              {row.state === "awarded" ? <span className={styles.offerState}>{t.awarded}</span> : null}
+              {row.state === "lowest" ? <span className={styles.offerState}>{t.lowestLabel}</span> : null}
             </div>
-            <div className={styles.offerMoney}>
-              <b>{row.total}</b>
-              <span>{t.deliveredLabel}</span>
-            </div>
-            <span className={styles.offerState}>
-              {row.state === "awarded" ? t.awarded : row.state === "cheapest" ? t.cheapestLabel : ""}
+            <span className={styles.offerGoods}>{row.goods}</span>
+            <span className={styles.offerDelivery}>{row.delivery}</span>
+            <span className={styles.offerMoney}>
+              <b>{row.delivered}</b>
             </span>
           </div>
         ))}
@@ -246,26 +263,21 @@ function CostScreen({ t }: { t: Copy["cost"] }) {
     <div className={styles.card}>
       <header className={styles.cardHead}>
         <span className={styles.cardTitle}>{t.item}</span>
+        <span className={styles.cardMeta}>{t.meta}</span>
       </header>
-      <div className={styles.costBody}>
-        <div className={styles.barRow}>
-          <span className={styles.barLabel}>{t.contract.label}</span>
-          <span className={styles.barTrack}>
-            <i style={{ width: `${t.contract.width}%` }} />
-          </span>
-          <span className={styles.barValue}>{t.contract.value}</span>
+      <div className={styles.costRows}>
+        <div className={styles.costRow}>
+          <span className={styles.costLabel}>{t.contract.label}</span>
+          <span className={styles.costValue}>{t.contract.value}</span>
         </div>
-        <div className={styles.barRow} data-tone="flag">
-          <span className={styles.barLabel}>{t.quoted.label}</span>
-          <span className={styles.barTrack}>
-            <i style={{ width: `${t.quoted.width}%` }} />
-          </span>
-          <span className={styles.barValue}>{t.quoted.value}</span>
+        <div className={styles.costRow} data-tone="flag">
+          <span className={styles.costLabel}>{t.quoted.label}</span>
+          <span className={styles.costValue}>{t.quoted.value}</span>
         </div>
-        <div className={styles.delta}>
-          <b>{t.delta}</b>
-          <span>{t.deltaLabel}</span>
-        </div>
+      </div>
+      <div className={styles.delta}>
+        <b>{t.delta}</b>
+        <span>{t.deltaLabel}</span>
       </div>
     </div>
   );
@@ -315,7 +327,11 @@ function MatchingScreen({ t }: { t: Copy["matching"] }) {
         <div className={styles.matchRow} key={row.item} data-state={row.state}>
           <span className={styles.matchItem}>{row.item}</span>
           {row.qty.map((q, index) => (
-            <span className={styles.matchQty} key={`${row.item}-${index}`}>
+            <span
+              className={styles.matchQty}
+              key={`${row.item}-${index}`}
+              data-mismatch={row.state === "held" && index === 0 ? "true" : undefined}
+            >
               {q}
             </span>
           ))}
@@ -373,6 +389,10 @@ function FundingScreen({ t }: { t: Copy["funding"] }) {
   );
 }
 
+/* The deck alternates ground as it moves down the page. On each slide the card
+   that carries the point sits on the opposite ground to the slide. */
+const TONES = ["dark", "paper", "dark", "paper", "dark"] as const;
+
 export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
   const screens = [
@@ -391,15 +411,17 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
       aria-label={locale === "ar" ? "ما تحمله المنصة" : "What the record covers"}
     >
       {t.panels.map((panel, index) => (
-        <article className={styles.panel} key={panel.number}>
-          <div className={styles.copy}>
-            <span className={styles.number} aria-hidden="true">
-              {panel.number}
-            </span>
-            <h3 className={styles.h3}>{panel.h3}</h3>
-            <p className={styles.line}>{panel.line}</p>
+        <article className={styles.panel} data-tone={TONES[index]} key={panel.number}>
+          <div className={styles.panelInner}>
+            <div className={styles.copy}>
+              <span className={styles.number} aria-hidden="true">
+                {panel.number}
+              </span>
+              <h3 className={styles.h3}>{panel.h3}</h3>
+              <p className={styles.line}>{panel.line}</p>
+            </div>
+            <div className={styles.stage}>{screens[index]}</div>
           </div>
-          <div className={styles.stage}>{screens[index]}</div>
         </article>
       ))}
     </section>
