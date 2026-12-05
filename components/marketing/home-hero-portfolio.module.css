@@ -371,3 +371,34 @@
 /* top areas = sidebar colour */
 .dash, .dashMain { --d-page: #222325; background: #222325; }
 .webBar { background: #222325; }
+
+/* ===== Mozi 2026-12-05: the title block sits over the hero photo =====
+   No separate band above the image; the photo runs to the top under the header.
+   The head is an overlay layer over the sticky stage, with a soft scrim that
+   darkens toward the text and clears before the middle of the photo. */
+.hero { position: relative; }
+.head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  max-width: none;
+  margin: 0;
+  padding: clamp(26px, 4vw, 54px) clamp(18px, 4vw, 34px) clamp(150px, 22vw, 260px);
+  background: linear-gradient(180deg, rgba(14,10,16,.90) 0%, rgba(14,10,16,.74) 32%, rgba(14,10,16,.48) 60%, rgba(14,10,16,.16) 84%, rgba(14,10,16,0) 100%);
+  pointer-events: none;
+}
+.head h1 { color: #f4efe6; text-shadow: 0 2px 18px rgba(12,9,14,.55); }
+.head h1 em { color: #e2d6c4; }
+.head .leadLine { color: #f4efe6; text-shadow: 0 1px 12px rgba(12,9,14,.5); }
+.head .tagline { color: #e6dccb; text-shadow: 0 1px 12px rgba(12,9,14,.5); }
+.head .ctas { pointer-events: auto; }
+.head .ctaPrimary { background: #4c404e; border-color: rgba(244,239,230,.45); color: #f7f3ec; box-shadow: 0 2px 16px rgba(10,8,12,.45); }
+.head .ctaPrimary:hover { background: #3a313c; }
+.head .ctaSecondary { background: rgba(244,239,230,.10); border-color: rgba(244,239,230,.72); color: #f4efe6; }
+.head .ctaSecondary:hover { background: rgba(244,239,230,.22); }
+.head a:focus-visible { outline: 3px solid #a67c1e; outline-offset: 4px; }
+@media (max-width: 560px) {
+  .head { padding: 22px 16px 150px; background: linear-gradient(180deg, rgba(14,10,16,.93) 0%, rgba(14,10,16,.80) 36%, rgba(14,10,16,.52) 66%, rgba(14,10,16,.16) 87%, rgba(14,10,16,0) 100%); }
+}
