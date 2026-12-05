@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { getActor } from '@/lib/v2-auth';
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { classifyEtaCompliance } from '@/lib/logistics/eta-compliance';
+import { ordersMovedWithoutClearance } from '@/lib/eta/clearance-stamp';
 
 const paramsSchema = z.object({ orderId: z.string().min(1).max(64) });
 
@@ -59,6 +60,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ord
   });
   if (!order) return NextResponse.json({ error: 'ORDER_NOT_FOUND' }, { status: 404 });
 
+  const clearanceBypassed = await ordersMovedWithoutClearance(prisma, [order.id]);
   const receipts = await prisma.goodsReceiptNote.findMany({
     where: { orderId: order.id, deletedAt: null },
     orderBy: { createdAt: 'desc' },
@@ -80,6 +82,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ord
     order: {
       ...safeOrder,
       etaCompliance: classifyEtaCompliance(order),
+      etaClearanceBypassed: clearanceBypassed.has(order.id),
       receipts: receipts.map((receipt) => ({
         id: receipt.id,
         grnNumber: receipt.grnNumber,

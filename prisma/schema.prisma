@@ -3797,6 +3797,9 @@ enum ActionType {
   FREEZE
   UNFREEZE
   MANUAL_APPROVAL_OVERRIDE
+  /// A transition that skipped the ETA-accepted invoice gate because the
+  /// deployment runs with the clearance switch on. Never written in production.
+  ETA_CLEARANCE_BYPASSED
   PLANNED
   RESOLVE
   RETRY

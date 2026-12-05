@@ -2,6 +2,8 @@ import { restoreStockForOrder } from '@/lib/procurement/stock-link';
 import { NextResponse } from "next/server";
 import { notifyOrderTransition } from "@/lib/orders/notify";
 import { prisma } from "@/lib/prisma";
+import { etaClearanceBypassActive } from '@/lib/eta/clearance';
+import { ordersMovedWithoutClearance, stampEtaClearanceBypass } from '@/lib/eta/clearance-stamp';
 import { getActor } from "@/lib/v2-auth";
 import { evaluateV2Authority } from "@/lib/auth/v2-authority";
 import { orderActions } from "@/lib/v2-order-actions";
@@ -30,6 +32,7 @@ export async function GET(request:Request){
   where={tenantId,deletedAt:null};
  }else where={tenantId:user.tenantId,deletedAt:null};
  const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},funderAssignments:{orderBy:{selectedAt:'desc'},take:1,include:{factoringCompany:{select:{name:true}}}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
+ const clearanceBypassed=await ordersMovedWithoutClearance(prisma,orders.map(order=>order.id));
  return NextResponse.json({orders:orders.map(order=>{
   const invoiceIssued=(order.invoices?.length??0)>0;
   const {supplierId,supplier,invoices=[],funderAssignments=[],paymentGuaranteeFunderId,supplierAcceptedById,feeBase,appliedFeeRate,feeAmount,...safeOrder}=order;
@@ -40,7 +43,7 @@ export async function GET(request:Request){
   // Keep the private foreign key out of every order DTO. The explicit void
   // marks the omission as intentional for lint without weakening that boundary.
   void supplierId;
-  return {...safeOrder,...feeFields,...guarantee,...assignmentView,invoices,invoiceIssued,...(user.platformRole==='HOTEL'&&!invoiceIssued?{}:{supplier}),etaCompliance:classifyEtaCompliance(order),allowedActions:user.platformRole==='ADMIN'?[]:orderActions(user,order)};
+  return {...safeOrder,...feeFields,...guarantee,...assignmentView,invoices,invoiceIssued,...(user.platformRole==='HOTEL'&&!invoiceIssued?{}:{supplier}),etaCompliance:classifyEtaCompliance(order),etaClearanceBypassed:clearanceBypassed.has(order.id),allowedActions:user.platformRole==='ADMIN'?[]:orderActions(user,order)};
  }),tenants});
 }
 
@@ -86,9 +89,16 @@ export async function PATCH(req:Request){
  // ETA gate: dispatch and delivery transitions require an ETA-accepted,
  // digitally signed invoice for this order (state-machine TRANSITION_GATES).
  // This mirrors atomicStatusUpdate so the workspace route cannot bypass it.
+ // A declared non-production deployment can switch the requirement off; the
+ // order is then stamped as having moved without tax clearance, and the switch
+ // throws on a production deployment instead of skipping the gate.
+ let etaClearanceBypassed=false;
  if(["IN_TRANSIT","PARTIALLY_DELIVERED","DELIVERED"].includes(b.status)){
   const etaClearance=await prisma.invoice.findFirst({where:{orderId:order.id,tenantId:order.tenantId,deletedAt:null,etaStatus:"ACCEPTED",etaUuid:{not:null},digitalSignature:{not:null}},select:{id:true}});
-  if(!etaClearance)return NextResponse.json({error:'ETA_CLEARANCE_REQUIRED',message:'An ETA-accepted, digitally signed invoice is required before this transition.'},{status:409});
+  if(!etaClearance){
+   if(!etaClearanceBypassActive())return NextResponse.json({error:'ETA_CLEARANCE_REQUIRED',message:'An ETA-accepted, digitally signed invoice is required before this transition.'},{status:409});
+   etaClearanceBypassed=true;
+  }
  }
  // The binding release (APPROVED → CONFIRMED) persists the notification/outbox
  // intent in the SAME transaction as the status change, audit entry and
@@ -97,7 +107,7 @@ export async function PATCH(req:Request){
  const result=await prisma.$transaction(async tx=>{
   const acceptanceData=b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id,supplierAcceptedAt:new Date()}:{};
   const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,deletedAt:null},data:{status:b.status,...(estimatedDelivery?{estimatedDelivery}:{}),...acceptanceData}});
-  if(changed.count===1){if(b.status==='REJECTED')await restoreStockForOrder(tx,{id:order.id,tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole});const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'STATUS_CHANGED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{from:order.status,to:b.status,...(estimatedDelivery?{estimatedDelivery:estimatedDelivery.toISOString()}:{}),...(b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id}:{})}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'STATUS_CHANGED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_WORKSPACE_WRITE',payload:{from:order.status,to:b.status,estimatedDelivery:estimatedDelivery?.toISOString()??null},auditLogId});
+  if(changed.count===1){if(etaClearanceBypassed)await stampEtaClearanceBypass(tx,{orderId:order.id,tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,from:order.status,to:b.status});if(b.status==='REJECTED')await restoreStockForOrder(tx,{id:order.id,tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole});const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'STATUS_CHANGED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{from:order.status,to:b.status,...(estimatedDelivery?{estimatedDelivery:estimatedDelivery.toISOString()}:{}),...(b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id}:{})}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'STATUS_CHANGED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_WORKSPACE_WRITE',payload:{from:order.status,to:b.status,estimatedDelivery:estimatedDelivery?.toISOString()??null},auditLogId});
    // The fee is the supplier's: 1% of the merchandise subtotal, recorded on the
    // order at placement (feeBase, appliedFeeRate, feeAmount) and invoiced to the
    // supplier separately. The hotel pays nothing. No fee is charged from this

@@ -94,6 +94,8 @@ export function getTransitionGate(
 // ─────────────────────────────────────────
 
 import { prisma } from "@/lib/prisma";
+import { etaClearanceBypassActive } from "@/lib/eta/clearance";
+import { stampEtaClearanceBypass } from "@/lib/eta/clearance-stamp";
 
 export interface AtomicStatusUpdateResult {
   success: boolean;
@@ -151,10 +153,23 @@ export async function atomicStatusUpdate(
           select: { id: true },
         });
         if (!etaClearance) {
-          return {
-            success: false,
-            error: `Transition ${order.status} → ${requestedStatus} requires an ETA-accepted, digitally signed invoice record`,
-          };
+          // Non-production deployments may switch the requirement off; the
+          // order is stamped so it can never later read as cleared. On a
+          // production deployment the switch throws and the gate stands.
+          if (!etaClearanceBypassActive()) {
+            return {
+              success: false,
+              error: `Transition ${order.status} → ${requestedStatus} requires an ETA-accepted, digitally signed invoice record`,
+            };
+          }
+          await stampEtaClearanceBypass(tx, {
+            orderId,
+            tenantId,
+            actorId,
+            actorRole: null,
+            from: order.status,
+            to: requestedStatus,
+          });
         }
       }
     }

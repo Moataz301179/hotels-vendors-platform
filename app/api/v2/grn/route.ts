@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { etaClearanceBypassActive } from '@/lib/eta/clearance';
+import { stampEtaClearanceBypass } from '@/lib/eta/clearance-stamp';
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
@@ -126,6 +128,7 @@ export async function POST(req: Request) {
       // A final receipt changes the commercial order to DELIVERED.  That
       // boundary must never be crossed on a self-declared or sandbox ETA value.
       // ETA acceptance and a real signature are both persisted evidence gates.
+      let etaClearanceBypassed = false;
       if (checked.orderStatus === "DELIVERED") {
         const etaClearance = await tx.invoice.findFirst({
           where: {
@@ -138,7 +141,22 @@ export async function POST(req: Request) {
           },
           select: { id: true },
         });
-        if (!etaClearance) return { error: "ETA_CLEARANCE_REQUIRED_BEFORE_DELIVERY", status: 409 as const };
+        if (!etaClearance) {
+          // The clearance switch only exists off production; on a production
+          // deployment this call throws and the receipt is refused.
+          if (!etaClearanceBypassActive()) return { error: "ETA_CLEARANCE_REQUIRED_BEFORE_DELIVERY", status: 409 as const };
+          etaClearanceBypassed = true;
+        }
+        if (etaClearanceBypassed) {
+          await stampEtaClearanceBypass(tx, {
+            orderId: order.id,
+            tenantId: order.tenantId,
+            actorId: actor.id,
+            actorRole: actor.platformRole,
+            from: order.status,
+            to: checked.orderStatus,
+          });
+        }
       }
 
       // Missing, deleted, or other-tenant files must fail before the receipt is inserted.
