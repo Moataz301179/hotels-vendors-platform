@@ -13,6 +13,7 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import styles from "./home-record-flow.module.css";
+import { RecordArtefact } from "./record-artefacts";
 
 export type Locale = "en" | "ar";
 export type Media = { src?: string; alt?: string };
@@ -22,66 +23,12 @@ const COPY = {
     className: "From quote to payment",
     heading: "The purchase stays on one record.",
     line: "Each offer, price check, delivery match, tax invoice and funding request is recorded here.",
-    record: "INV-2481 · Supplier A · EGP",
-    awarded: "Awarded",
-    supplier: "Supplier A",
-    delivered: "Delivered",
-    unit: "EGP",
-    contract: "Contract rate",
-    quoted: "Quoted",
-    requestRole: "Invoice",
-    deltaNote: "12.00 a jar on 6 jars",
-    checkSheet: [
-      ["Item", "Heinz Classic Mayonnaise 3kg"],
-      ["Supplier", "Nile Linen Co."],
-      ["Unit", "3kg jar"],
-      ["Contract rate", "375.00 EGP"],
-    ],
-    quoteSheet: [
-      ["Item", "Heinz Classic Mayonnaise 3kg"],
-      ["Supplier", "Nile Linen Co."],
-      ["Quantity", "6 jars"],
-      ["Quoted", "387.00 EGP"],
-    ],
-    matchSheets: [
-      {
-        chip: "INV-2481",
-        role: "Invoice",
-        fields: [
-          ["Supplier", "Nile Linen Co."],
-          ["Goods", "10,620.00 EGP"],
-          ["Delivery", "120.00 EGP"],
-          ["Total", "10,990.00 EGP"],
-        ],
-      },
-      {
-        chip: "PO-2481",
-        role: "Order",
-        fields: [
-          ["Supplier", "Nile Linen Co."],
-          ["Goods", "10,620.00 EGP"],
-          ["Delivery", "120.00 EGP"],
-          ["Quantity", "5 lines"],
-        ],
-      },
-      {
-        chip: "GRN-0412",
-        role: "Receipt",
-        fields: [
-          ["Supplier", "Nile Linen Co."],
-          ["Quantity", "5 lines"],
-          ["Received", "12 cans of tuna"],
-          ["Held", "2 cans"],
-        ],
-      },
-    ],
-    heldLabel: "Held",
-    heldFigure: "370.00 EGP",
+    record: "INV-2481 \u00b7 Supplier A",
     taxSheet: [
       ["Invoice", "INV-2481"],
-      ["Supplier", "Nile Linen Co."],
-      ["Goods", "10,620.00 EGP"],
-      ["Delivery", "120.00 EGP"],
+      ["Supplier", "Supplier A"],
+      ["Order", "PO-2481"],
+      ["Receipt", "GRN-0412"],
     ],
     checks: [
       "The invoice matches the order.",
@@ -89,102 +36,24 @@ const COPY = {
       "The buyer tax number matches.",
     ],
     cleared: "Cleared for settlement",
-    requestSheet: [
-      ["Invoice", "INV-2481"],
-      ["Supplier", "Nile Linen Co."],
-      ["Total", "10,990.00 EGP"],
-    ],
-    fundDocs: [
-      ["PO-2481", "Order"],
-      ["GRN-0412", "Receipt"],
-      ["INV-2481", "Tax invoice"],
-    ],
-    decisionLabel: "Decision",
-    decisionValue: "with the funder",
   },
   ar: {
-    className: "من العرض إلى السداد",
-    heading: "تبقى عملية الشراء على سجل واحد.",
-    line: "يُسجل هنا كل عرض وفحص سعر ومطابقة تسليم وفاتورة إلكترونية وطلب تمويل.",
-    record: "INV-2481 · المورد أ · جنيهاً",
-    awarded: "مرسى",
-    supplier: "المورد أ",
-    delivered: "شامل التوصيل",
-    unit: "جنيهاً",
-    contract: "سعر العقد",
-    quoted: "المعروض",
-    requestRole: "الفاتورة",
-    deltaNote: "12.00 جنيهاً للبرطمان على 6 برطمانات",
-    checkSheet: [
-      ["الصنف", "مايونيز هاينز كلاسيك 3 كجم"],
-      ["المورد", "شركة النيل للبياضات"],
-      ["الوحدة", "برطمان 3 كجم"],
-      ["سعر العقد", "375.00 جنيهاً"],
-    ],
-    quoteSheet: [
-      ["الصنف", "مايونيز هاينز كلاسيك 3 كجم"],
-      ["المورد", "شركة النيل للبياضات"],
-      ["الكمية", "6 برطمانات"],
-      ["المعروض", "387.00 جنيهاً"],
-    ],
-    matchSheets: [
-      {
-        chip: "INV-2481",
-        role: "الفاتورة",
-        fields: [
-          ["المورد", "شركة النيل للبياضات"],
-          ["البضاعة", "10,620.00 جنيهاً"],
-          ["التوصيل", "120.00 جنيهاً"],
-          ["الإجمالي", "10,990.00 جنيهاً"],
-        ],
-      },
-      {
-        chip: "PO-2481",
-        role: "أمر الشراء",
-        fields: [
-          ["المورد", "شركة النيل للبياضات"],
-          ["البضاعة", "10,620.00 جنيهاً"],
-          ["التوصيل", "120.00 جنيهاً"],
-          ["الكمية", "5 بنود"],
-        ],
-      },
-      {
-        chip: "GRN-0412",
-        role: "محضر الاستلام",
-        fields: [
-          ["المورد", "شركة النيل للبياضات"],
-          ["الكمية", "5 بنود"],
-          ["المستلم", "12 علبة تونة"],
-          ["المحتجز", "علبتان"],
-        ],
-      },
-    ],
-    heldLabel: "المحتجز",
-    heldFigure: "370.00 جنيهاً",
+    className: "\u0645\u0646 \u0627\u0644\u0639\u0631\u0636 \u0625\u0644\u0649 \u0627\u0644\u0633\u062f\u0627\u062f",
+    heading: "\u062a\u0628\u0642\u0649 \u0639\u0645\u0644\u064a\u0629 \u0627\u0644\u0634\u0631\u0627\u0621 \u0639\u0644\u0649 \u0633\u062c\u0644 \u0648\u0627\u062d\u062f.",
+    line: "\u064a\u064f\u0633\u062c\u0644 \u0647\u0646\u0627 \u0643\u0644 \u0639\u0631\u0636 \u0648\u0641\u062d\u0635 \u0633\u0639\u0631 \u0648\u0645\u0637\u0627\u0628\u0642\u0629 \u062a\u0633\u0644\u064a\u0645 \u0648\u0641\u0627\u062a\u0648\u0631\u0629 \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a\u0629 \u0648\u0637\u0644\u0628 \u062a\u0645\u0648\u064a\u0644.",
+    record: "INV-2481 \u00b7 \u0627\u0644\u0645\u0648\u0631\u062f \u0623",
     taxSheet: [
-      ["الفاتورة", "INV-2481"],
-      ["المورد", "شركة النيل للبياضات"],
-      ["البضاعة", "10,620.00 جنيهاً"],
-      ["التوصيل", "120.00 جنيهاً"],
+      ["\u0627\u0644\u0641\u0627\u062a\u0648\u0631\u0629", "INV-2481"],
+      ["\u0627\u0644\u0645\u0648\u0631\u062f", "\u0627\u0644\u0645\u0648\u0631\u062f \u0623"],
+      ["\u0623\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621", "PO-2481"],
+      ["\u0645\u062d\u0636\u0631 \u0627\u0644\u0627\u0633\u062a\u0644\u0627\u0645", "GRN-0412"],
     ],
     checks: [
-      "الفاتورة مطابقة لأمر الشراء.",
-      "الرقم الضريبي للمورد مطابق.",
-      "الرقم الضريبي للمشتري مطابق.",
+      "\u0627\u0644\u0641\u0627\u062a\u0648\u0631\u0629 \u0645\u0637\u0627\u0628\u0642\u0629 \u0644\u0623\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621.",
+      "\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0636\u0631\u064a\u0628\u064a \u0644\u0644\u0645\u0648\u0631\u062f \u0645\u0637\u0627\u0628\u0642.",
+      "\u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0636\u0631\u064a\u0628\u064a \u0644\u0644\u0645\u0634\u062a\u0631\u064a \u0645\u0637\u0627\u0628\u0642.",
     ],
-    cleared: "مفرج عنها للتسوية",
-    requestSheet: [
-      ["الفاتورة", "INV-2481"],
-      ["المورد", "شركة النيل للبياضات"],
-      ["الإجمالي", "10,990.00 جنيهاً"],
-    ],
-    fundDocs: [
-      ["PO-2481", "أمر الشراء"],
-      ["GRN-0412", "محضر الاستلام"],
-      ["INV-2481", "الفاتورة الإلكترونية"],
-    ],
-    decisionLabel: "القرار",
-    decisionValue: "عند الممول",
+    cleared: "\u0645\u0641\u0631\u062c \u0639\u0646\u0647\u0627 \u0644\u0644\u062a\u0633\u0648\u064a\u0629",
   },
 } as const;
 
@@ -279,142 +148,59 @@ function Fields({ rows }: { rows: readonly (readonly [string, string])[] }) {
   );
 }
 
-function Visual({ state, t, media }: { state: number; t: Copy; media?: Media }) {
-  if (state === 1) {
-    return (
-      <div className={styles.visual} data-visual="photo" data-photo="true">
-        {media?.src ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className={styles.photo} src={media.src} alt={media.alt ?? ""} />
-        ) : null}
-        <div className={styles.photoBand}>
-          <span className={styles.bandLabel}>{t.awarded}</span>
-          <span className={styles.bandName}>{t.supplier}</span>
-          <span className={styles.bandFigure}>
-            10,740.00<i>{t.unit}</i>
-          </span>
-          <span className={styles.bandFoot}>{t.delivered}</span>
-        </div>
-      </div>
-    );
-  }
+const STATE_WORD = {
+  en: {
+    1: "Awarded",
+    2: "Price checked",
+    3: "Delivered",
+    4: "Invoiced",
+    5: "With the funder",
+  },
+  ar: {
+    1: "\u0645\u0631\u0633\u0649",
+    2: "\u062a\u0645 \u0641\u062d\u0635 \u0627\u0644\u0633\u0639\u0631",
+    3: "\u062a\u0645 \u0627\u0644\u062a\u0633\u0644\u064a\u0645",
+    4: "\u0645\u0641\u0648\u062a\u0631\u0629",
+    5: "\u0639\u0646\u062f \u0627\u0644\u0645\u0645\u0648\u0644",
+  },
+} as const;
 
-  if (state === 2) {
-    return (
-      <div
-        className={styles.visual}
-        data-visual="split"
-        data-media={media?.src ? "true" : "false"}
-      >
-        <div className={styles.sheetCol}>
-          <span className={styles.sheetRole}>{t.contract}</span>
-          <Fields rows={t.checkSheet} />
-          <span className={styles.sheetFigure}>
-            375.00<i>{t.unit}</i>
-          </span>
-        </div>
-        <div className={styles.deltaCol}>
-          <span className={styles.deltaFigure}>
-            + 72.00<i>{t.unit}</i>
-          </span>
-          <span className={styles.deltaNote}>{t.deltaNote}</span>
-        </div>
-        <div className={styles.sheetCol}>
-          <span className={styles.sheetRole}>{t.quoted}</span>
-          <Fields rows={t.quoteSheet} />
-          <span className={styles.sheetFigure}>
-            387.00<i>{t.unit}</i>
-          </span>
-        </div>
-        <MediaPanel src={media?.src} alt={media?.alt} />
-      </div>
-    );
-  }
-
-  if (state === 3) {
-    return (
-      <div
-        className={styles.visual}
-        data-visual="docs"
-        data-media={media?.src ? "true" : "false"}
-      >
-        <div className={styles.docCols} data-media={media?.src ? "true" : "false"}>
-          {t.matchSheets.map((sheet) => (
-            <div className={styles.docCol} key={sheet.chip}>
-              <span className={styles.docChip}>
-                <bdi>{sheet.chip}</bdi>
-              </span>
-              <span className={styles.docRole}>{sheet.role}</span>
-              <Fields rows={sheet.fields} />
-            </div>
-          ))}
-          <MediaPanel src={media?.src} alt={media?.alt} />
-        </div>
-        <div className={styles.heldBand}>
-          <span className={styles.heldLabel}>{t.heldLabel}</span>
-          <span className={styles.heldFigure}>
-            <bdi>{t.heldFigure}</bdi>
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  if (state === 4) {
-    return (
-      <div
-        className={styles.visual}
-        data-visual="invoice"
-        data-media={media?.src ? "true" : "false"}
-      >
-        <div className={styles.invoiceCol}>
-          <Fields rows={t.taxSheet} />
-          <span className={styles.fundFigure}>
-            10,990.00<i>{t.unit}</i>
-          </span>
-        </div>
-        <div className={styles.checkCol}>
-          {t.checks.map((check) => (
-            <div className={styles.checkRow} key={check}>
-              <span className={styles.checkMark}>
-                <Check />
-              </span>
-              <span className={styles.checkText}>{check}</span>
-            </div>
-          ))}
-          <span className={styles.cleared}>{t.cleared}</span>
-        </div>
-        <MediaPanel src={media?.src} alt={media?.alt} />
-      </div>
-    );
-  }
+function Visual({ state, t, media, locale }: { state: number; t: Copy; media?: Media; locale: Locale }) {
+  const kinds = { 1: "offer", 2: "priceCheck", 3: "deliveryMatch", 5: "funding" } as const;
+  const kind = kinds[state as 1 | 2 | 3 | 5];
+  const word = STATE_WORD[locale][state as 1 | 2 | 3 | 4 | 5];
 
   return (
     <div
       className={styles.visual}
-      data-visual="funding"
+      data-artefact={kind ?? "invoice"}
       data-media={media?.src ? "true" : "false"}
     >
-      <div className={styles.requestCol}>
-        <Fields rows={t.requestSheet} />
-        <span className={styles.fundFigure}>
-          10,990.00<i>{t.unit}</i>
-        </span>
-      </div>
-      <div className={styles.docsCol}>
-        {t.fundDocs.map(([chip, role]) => (
-          <div className={styles.fundDoc} key={chip}>
-            <span className={styles.docChip}>
-              <bdi>{chip}</bdi>
-            </span>
-            <span className={styles.docRole}>{role}</span>
+      <div className={styles.artefactSlot}>
+        {kind ? (
+          <RecordArtefact kind={kind} locale={locale} />
+        ) : (
+          <div className={styles.invoiceSheet}>
+            <div className={styles.invoiceCol}>
+              <Fields rows={t.taxSheet} />
+            </div>
+            <div className={styles.checkCol}>
+              {t.checks.map((check) => (
+                <div className={styles.checkRow} key={check}>
+                  <span className={styles.checkMark}>
+                    <Check />
+                  </span>
+                  <span className={styles.checkText}>{check}</span>
+                </div>
+              ))}
+              <span className={styles.cleared}>{t.cleared}</span>
+            </div>
+            <MediaPanel src={media?.src} alt={media?.alt} />
           </div>
-        ))}
+        )}
       </div>
-      <MediaPanel src={media?.src} alt={media?.alt} />
-      <div className={styles.decisionBand}>
-        <span className={styles.decisionLabel}>{t.decisionLabel}</span>
-        <span className={styles.decisionValue}>{t.decisionValue}</span>
+      <div className={styles.stateBand}>
+        <span className={styles.stateWord}>{word}</span>
       </div>
     </div>
   );
@@ -518,7 +304,7 @@ export function HomeRecordFlow({
                 </div>
               </header>
               <Strip state={n} />
-              <Visual state={n} t={t} media={media} />
+              <Visual state={n} t={t} media={media} locale={locale} />
             </div>
           </article>
         ))}
