@@ -1,51 +1,46 @@
 import { Platform, type TextStyle, type ViewStyle } from "react-native";
 
 /**
- * Color allocation (owner rules + exact Dribbble receiving reference sample):
- * - Page field `#303030` soft charcoal; near-black `#101010` is reserved for
- *   the chrome/sidebar so every page keeps a permanent contrast boundary
- * - Grey pans/fields with a fine thin outline frame
- * - When a screen has two pans, the other (secondary) pan is white fill
- * - `#5090F0` for CTA fills only — regular (non-bold) black type on the fill
- * - Pale cream `#F0F0D0` is reserved for special notices only (minimal use)
- * - Blue is never used for text on grey, and never as a full content pan fill
- * - Yellow type / yellow backfill rejected
- * - Large widgets stay short — title / facts / action
+ * HOVIN colour values, as set by the owner in his own colour picker.
  *
- * Reference palette: #F0F0F0 off-white · #303030 charcoal · #101010 frame ·
- * #5090F0 action blue · #F0F0D0 pale cream. No new hues are introduced.
+ * Dark ground #0A090C, primary CTA #0A7517.
+ * Light screen #DAD8D8 with #473F50 CTA.
  *
- * Typeface (owner rule): Plus Jakarta Sans for the whole app.
- * Titles use medium (500) and bold (700).
+ * No blue. No lime. No invented hues: a screen that needs a colour not listed
+ * here goes to the owner rather than adding one in this file.
+ *
+ * Where a pair fails contrast it is reported to the owner, never lightened here.
+ *
+ * Typeface: Plus Jakarta Sans.
  */
 export const colors = {
-  paper: "#303030",
-  paperDeep: "#303030",
-  paperMid: "#3a3a3a",
-  paperRaised: "#454545",
-  card: "#3a3a3a",
+  paper: "#0A090C",
+  paperDeep: "#0A090C",
+  paperMid: "#0A090C",
+  paperRaised: "#0A090C",
+  card: "#0A090C",
   /** Secondary pan fill when two pans share a screen. */
-  cardWhite: "#ffffff",
-  chrome: "#101010",
-  chromeText: "#f0f0f0",
-  ink: "#f0f0f0",
-  inkOnWhite: "#1a1b1c",
+  cardWhite: "#DAD8D8",
+  chrome: "#0A090C",
+  chromeText: "#DAD8D8",
+  ink: "#DAD8D8",
+  inkOnWhite: "#0A090C",
   muted: "#c4c4c4",
-  mutedOnWhite: "#5c5e60",
+  mutedOnWhite: "#473F50",
   line: "rgba(255,255,255,0.14)",
   lineSoft: "rgba(255,255,255,0.08)",
   lineOnWhite: "rgba(0,0,0,0.1)",
   /** Fine thin outline frame on pans (reference sample). */
   frame: "rgba(255,255,255,0.12)",
   frameOnWhite: "rgba(0,0,0,0.18)",
-  blue: "#5090f0",
-  blueStrong: "#5090f0",
-  blueBright: "#5090f0",
+  blue: "#0A7517",
+  blueStrong: "#0A7517",
+  blueBright: "#0A7517",
   onBlue: "#000000",
-  ice: "#5090f0",
-  iceWash: "#3a3a3a",
+  ice: "#0A7517",
+  iceWash: "#0A090C",
   /** Secondary accent — special notifications only (unchanged owner rule). */
-  lime: "#C6F34D",
+  lime: "#0A7517",
   onLime: "#000000",
   /** Pale cream from the receiving reference — special notices, minimal use. */
   cream: "#f0f0d0",
@@ -56,7 +51,7 @@ export const colors = {
 } as const;
 
 /** Soft charcoal wash only — stays around `#303030`, never into black. */
-export const paperFade = ["#3a3a3a", "#303030", "#2c2c2c", "#303030"] as const;
+export const paperFade = ["#0A090C", "#0A090C", "#2c2c2c", "#0A090C"] as const;
 
 export const space = {
   xs: 4,
