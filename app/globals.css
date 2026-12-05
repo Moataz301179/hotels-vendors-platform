@@ -6109,6 +6109,20 @@ button:disabled {
   border-radius: 9px;
 }
 .drawer-receipts strong,
+.drawer-invoices strong,
+.drawer-trail strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* A row of an unbreakable GRN id plus a pill is wider than a 390px drawer, and
+   a flex item cannot shrink below its min-content width, so the timestamp was
+   pushed outside the row box. Let the identifiers break instead. */
+.drawer-receipts li,
+.drawer-invoices li,
+.drawer-trail li {
+  min-width: 0;
+}
+.drawer-receipts strong,
 .drawer-invoices strong {
   font-size: 13px;
   color: var(--ink);
