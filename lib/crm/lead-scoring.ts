@@ -64,7 +64,7 @@ export function calculateLeadScore(lead: LeadScoreInput): number {
 
 export function formatScoreColor(score: number): string {
   if (score >= 70) return "text-emerald-400 bg-emerald-500/10";
-  if (score >= 50) return "text-blue-400 bg-blue-500/10";
+  if (score >= 50) return "text-accent-base bg-accent-base/10";
   if (score >= 30) return "text-amber-400 bg-amber-500/10";
   return "text-white/40 bg-white/5";
 }

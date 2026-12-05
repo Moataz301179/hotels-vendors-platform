@@ -67,7 +67,7 @@ describe("admin operations summary", () => {
         paidGross: 800,
         factoredInvoices: 1,
         factoredGross: 500,
-        cashBasisPlatformFees: 24,
+      cashBasisPlatformFees: 8,
         paymentTransactions: { pending: 2, paid: 1 },
       },
     });

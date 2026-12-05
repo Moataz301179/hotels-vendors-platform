@@ -4,7 +4,6 @@ import type { UserRole } from '@prisma/client';
 export async function evaluateV2Authority(orderId:string,actor:{tenantId:string;role:UserRole}){
  const order=await prisma.order.findFirst({where:{id:orderId,tenantId:actor.tenantId,deletedAt:null},include:{requester:{select:{role:true}},hotel:{select:{tier:true,riskTier:true}},supplier:{select:{tier:true}},items:{include:{product:{select:{category:true}}}}}});
  if(!order)return {allowed:false,reason:'Order is unavailable in your organization.'};
- if(!order.paymentGuaranteed)return {allowed:false,reason:'A verified payment guarantee must be recorded before this order can proceed.'};
  const value=Number(order.total||0);
  const rules=await prisma.authorityRule.findMany({where:{isActive:true,deletedAt:null,role:actor.role,OR:[{tenantId:actor.tenantId},{tenantId:null}]},orderBy:{priority:'desc'}});
  const rule=rules.find(r=>(r.requesterRole===null||r.requesterRole===order.requester.role)&&(r.hotelId===null||r.hotelId===order.hotelId)&&(r.minValue===null||value>=Number(r.minValue))&&(r.maxValue===null||value<=Number(r.maxValue))&&(r.hotelTier===null||r.hotelTier===order.hotel.tier)&&(r.hotelRiskTier===null||r.hotelRiskTier===order.hotel.riskTier)&&(r.supplierTier===null||r.supplierTier===order.supplier.tier)&&(r.category===null||order.items.every(i=>i.product.category===r.category)));

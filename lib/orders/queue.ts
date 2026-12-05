@@ -72,7 +72,6 @@ export function createOrderWorker(): Worker {
           });
 
           if (result.action === "AUTO_APPROVE") {
-            if (!order.paymentGuaranteed) throw new Error("A verified payment guarantee is required before automatic approval");
             await prisma.order.update({
               where: { id: orderId },
               data: { status: "APPROVED" },
@@ -111,16 +110,13 @@ export function createOrderWorker(): Worker {
           if (order.status !== "APPROVED") {
             throw new Error(`Cannot confirm order in status ${order.status}`);
           }
-          if (!order.paymentGuaranteed) {
-            throw new Error("Payment guarantee required before confirmation");
-          }
           if (metadata?.supplierId !== order.supplierId) {
             throw new Error("Only the assigned vendor can confirm this order");
           }
 
           await prisma.order.update({
             where: { id: orderId },
-            data: { status: "CONFIRMED" },
+            data: { status: "SUPPLIER_ACCEPTED", supplierAcceptedById: userId, supplierAcceptedAt: new Date() },
           });
 
           // Notify requester
@@ -150,7 +146,7 @@ export function createOrderWorker(): Worker {
               tenantId,
               actorId: userId,
               actorRole: (metadata?.userRole as string) || "HOTEL_MANAGER",
-              changes: { status: "CONFIRMED", action: "CONFIRM_ORDER", jobId: job.id },
+              changes: { status: "SUPPLIER_ACCEPTED", action: "SUPPLIER_ACCEPTED_ORDER", jobId: job.id },
             },
           });
           await linkProcurementAudit(auditResult.id, "VALIDATED" as ProvenanceClassification, "orders-confirm-order", {

@@ -33,6 +33,7 @@ export function checkpointVisualState(
 export function procurementStageFromStatus(status: string | null | undefined): ProcurementStage {
   const value = (status ?? "").toUpperCase();
   if (/DELIVER|RECEIV|COMPLETE|FULFILL.*DONE/.test(value)) return "delivery";
+  if (/SUPPLIER_ACCEPTED/.test(value)) return "payment-guarantee";
   // CONFIRMED is post-approval + payment guarantee (vendor accepted) — not request.
   if (/CONFIRMED|TRANSIT|SHIP|PICK|DISPATCH|FULFIL/.test(value)) return "fulfilment";
   if (/GUARANTEE|PAYMENT|FUND/.test(value)) return "payment-guarantee";

@@ -29,6 +29,7 @@ export type MobileCapability =
   | "delivery-code"
   | "confirm-delivery-code"
   | "supplier-response"
+  | "update-stock"
   | "notifications";
 
 export type MobilePlan = {
@@ -40,7 +41,7 @@ export type MobilePlan = {
   withheld: string[];
 };
 
-const PHONE_PERMISSIONS = ["order:read", "order:create", "order:update", "quote:submit"] as const;
+const PHONE_PERMISSIONS = ["order:read", "order:create", "order:update", "quote:submit", "product:update"] as const;
 
 export function phonePermissions(permissions: readonly string[]) {
   return PHONE_PERMISSIONS.filter((code) => permissions.includes(code));
@@ -86,6 +87,7 @@ export function planMobileWorkspace(
     const capabilities: MobileCapability[] = ["tracking"];
     if (can(permissions, "order:read")) capabilities.push("orders", "notifications");
     if (can(permissions, "quote:submit")) capabilities.push("supplier-response");
+    if (can(permissions, "product:update")) capabilities.push("update-stock");
     return {
       workspace: "supplier",
       title: "Supplier",

@@ -14,6 +14,11 @@ export function isWorkspaceNavigationActive(href: string, pathname: string, sear
  return target.search === '' || target.search === search;
 }
 
+export function activeWorkspaceHref(hrefs: string[], pathname: string, search: string) {
+ const matches = hrefs.filter((href) => isWorkspaceNavigationActive(href, pathname, search));
+ return matches.sort((a, b) => new URL(b, 'https://workspace.invalid').pathname.length - new URL(a, 'https://workspace.invalid').pathname.length || b.length - a.length)[0];
+}
+
 export function WorkspaceNavigation({role}:{role:string}) {
  const { t, tx } = useLanguage();
  const pathname=usePathname();

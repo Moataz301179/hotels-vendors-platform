@@ -178,7 +178,7 @@ export function AiWizardClient() {
       <div className={styles.statusCard}>
         <CheckCircle2 size={48} aria-hidden="true" />
         <strong>Approved — waiting for your payment decision.</strong>
-        <p>Credit 100 in 90 @ 0% · Extend 180 = 107.5 · Cash 88 in 48h via funder · HV fee 2%</p>
+        <p>Payment terms are yours to choose before any money moves.</p>
       </div>
     </div>;
   }

@@ -34,6 +34,7 @@ export default function Today() {
         if (href) router.push(href);
       }}
       onOpenCatalog={() => router.push("/catalog")}
+      onOpenStock={() => router.push("/stock")}
       onOpenAssistant={() => router.push("/assistant")}
     />
   );

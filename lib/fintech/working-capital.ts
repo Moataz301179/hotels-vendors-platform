@@ -4,6 +4,8 @@ export interface WorkingCapitalParams {
   supplierId: string;
   paymentTermsDays: number;
   hotelCreditScore: number;
+  /** Fraction (0.01 = 1%). Caller reads it from PlatformSettings; no default here. */
+  platformFeeRate: number;
 }
 
 export interface WorkingCapitalDecision {
@@ -45,7 +47,8 @@ export function assessWorkingCapital(params: WorkingCapitalParams): WorkingCapit
   const baseAdvanceRate = 0.80;
   const creditBonus = (profile.score - 60) * 0.005;
   const advanceRate = Math.min(0.95, baseAdvanceRate + creditBonus);
-  const platformFeeRate = 0.02;
+  const platformFeeRate = params.platformFeeRate;
+  if (!Number.isFinite(platformFeeRate) || platformFeeRate < 0) throw new Error("RATE_NOT_PROVIDED");
   const maxAdvance = params.orderValue * advanceRate;
   const platformFee = maxAdvance * platformFeeRate;
   const supplierPayout = maxAdvance - platformFee;

@@ -42,6 +42,7 @@ interface OrderDetailPanelProps {
 const statusConfig: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   PENDING_APPROVAL: { bg: "bg-amber-500/10", text: "text-amber-400", dot: "bg-amber-400", label: "Pending Approval" },
   APPROVED: { bg: "bg-stone-500/10", text: "text-stone-400", dot: "bg-stone-400", label: "Approved" },
+  SUPPLIER_ACCEPTED: { bg: "bg-accent-base/10", text: "text-accent-base", dot: "bg-accent-base", label: "Supplier Accepted" },
   CONFIRMED: { bg: "bg-accent-base/10", text: "text-accent-base", dot: "bg-accent-base", label: "Confirmed" },
   IN_TRANSIT: { bg: "bg-accent-base/10", text: "text-accent-base", dot: "bg-accent-base", label: "In Transit" },
   DELIVERED: { bg: "bg-stone-500/10", text: "text-stone-400", dot: "bg-stone-400", label: "Delivered" },
@@ -53,6 +54,7 @@ const timelineSteps = [
   { key: "DRAFT", label: "Created", icon: Package },
   { key: "PENDING_APPROVAL", label: "Pending Approval", icon: Clock },
   { key: "APPROVED", label: "Approved", icon: CheckCircle2 },
+  { key: "SUPPLIER_ACCEPTED", label: "Supplier accepted", icon: Package },
   { key: "CONFIRMED", label: "Confirmed", icon: Check },
   { key: "IN_TRANSIT", label: "In Transit", icon: Truck },
   { key: "DELIVERED", label: "Delivered", icon: CheckCircle2 },

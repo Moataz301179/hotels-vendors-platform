@@ -16,7 +16,8 @@ async function loadState() {
     prisma.onboardingProgress.findUnique({ where: { userId: u.id } }),
   ]);
   const complete = u.platformRole === 'HOTEL' ? hotel > 0 : u.platformRole === 'SUPPLIER' ? supplier > 0 : u.platformRole === 'SHIPPING' ? carrier > 0 : u.platformRole === 'FACTORING' ? funder > 0 : true;
-  return { complete, platformRole: u.platformRole, tenantId: u.tenantId, status: u.status, pendingVerification: u.status === 'PENDING_VERIFICATION', resources: { hotel, supplier, carrier, funder }, progress };
+  const readiness = u.platformRole === 'HOTEL' ? await prisma.funderReadinessCheck.findFirst({where:{tenantId:u.tenantId,platformRole:'HOTEL',route:'PURCHASE_FINANCING'},orderBy:{createdAt:'desc'},select:{verdict:true}}) : null;
+  return { complete, platformRole: u.platformRole, tenantId: u.tenantId, status: u.status, pendingVerification: u.status === 'PENDING_VERIFICATION', resources: { hotel, supplier, carrier, funder }, progress, ...(u.platformRole === 'HOTEL' ? {financingReadiness:readiness?.verdict === 'READY_TO_APPLY' ? 'COMPLETE' : readiness ? 'INCOMPLETE' : 'NOT_STARTED'} : {}) };
 }
 
 export async function GET() {
@@ -41,8 +42,20 @@ export async function POST(req: Request) {
     }
     let resource: { id: string };
     if (u.platformRole === 'HOTEL') {
+      // Serialize first-hotel creation so concurrent submissions cannot appoint two owners.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${u.tenantId}))`;
+      if (await tx.hotel.findFirst({where:{tenantId:u.tenantId,deletedAt:null},select:{id:true}})) throw new Error('HOTEL_ALREADY_CONNECTED');
       const hotel = await tx.hotel.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, address: b.address || undefined, city: b.city, governorate: b.governorate, phone: b.phone || undefined, email: u.email } });
-      await tx.user.update({ where: { id: u.id }, data: { hotelId: hotel.id } });
+      const ownerRole = await tx.role.upsert({where:{tenantId_name:{tenantId:u.tenantId,name:'HOTEL_OWNER'}},update:{},create:{tenantId:u.tenantId,name:'HOTEL_OWNER',isGlobal:false}});
+      for (const code of ['order:read','order:create','order:approve','order:reject','order:update']) {
+        const permission = await tx.permission.upsert({where:{code},update:{},create:{code,name:code}});
+        await tx.rolePermission.upsert({where:{roleId_permissionId:{roleId:ownerRole.id,permissionId:permission.id}},update:{},create:{roleId:ownerRole.id,permissionId:permission.id}});
+      }
+      // Leave account status untouched: getActor denies operational access until verification.
+      await tx.user.update({ where: { id: u.id }, data: { hotelId: hotel.id, role:'OWNER', roleId:ownerRole.id } });
+      const policy = await tx.procurementApprovalPolicy.create({data:{tenantId:u.tenantId,primaryApproverId:u.id,createdById:u.id}});
+      const authority = await tx.authorityRule.create({data:{tenantId:u.tenantId,hotelId:hotel.id,role:'OWNER',action:'APPROVE',name:'Hotel owner approves every order'}});
+      await appendAuditEntry({entityName:'PROCUREMENT_APPROVAL_POLICY',entityId:policy.id,actionType:'CREATED',tenantId:u.tenantId,actorId:u.id,actorRole:u.platformRole,changes:{primaryApproverId:u.id,authorityRuleId:authority.id,role:'OWNER',activation:'ACCOUNT_VERIFICATION_REQUIRED'}},tx);
       resource = hotel;
     } else if (u.platformRole === 'SUPPLIER') {
       const supplier = await tx.supplier.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, address: b.address || undefined, city: b.city, governorate: b.governorate, phone: b.phone || undefined, email: u.email, status: 'ACTIVE', isVerified: false } });
@@ -60,6 +73,7 @@ export async function POST(req: Request) {
   });
   return NextResponse.json({ ...result, pendingVerification: u.status === 'PENDING_VERIFICATION' }, { status: 201 });
   } catch (error) {
+    if (error instanceof Error && error.message === 'HOTEL_ALREADY_CONNECTED') return NextResponse.json({error:'Your hotel profile is already connected. Refresh the page.'},{status:409});
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
       return NextResponse.json({ error: 'An organization with this tax ID or contact identity already exists.' }, { status: 409 });
     }

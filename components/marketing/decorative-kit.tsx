@@ -23,9 +23,9 @@ export function StatChip({
         className
       }
     >
-      <span className="text-lg font-bold leading-none text-[#4b3f6b]">{value}</span>
+      <span className="text-lg font-bold leading-none text-[#0A7517]">{value}</span>
       {label ? (
-        <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-[#4b3f6b]/70">
+        <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-[#0A7517]/70">
           {label}
         </span>
       ) : null}

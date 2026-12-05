@@ -129,6 +129,7 @@ model Tenant {
   @@index([parentTenantId], map: "Tenant_parent_idx")
   @@index([uuid])
   @@index([verificationStatus], map: "Tenant_verification_idx")
+  supplierFeeInvoices SupplierFeeInvoice[]
 }
 
 model Role {
@@ -514,12 +515,16 @@ model Supplier {
   strikeCount                       Int                                @default(0)
   strikeReason                      String?
   attestation                       String?
+  verificationNote                  String?
+  verificationDecidedAt             DateTime?
+  verificationDecidedBy             String?
 
   @@index([tenantId])
   @@index([city])
   @@index([status])
   @@index([tier])
   @@index([deletedAt], map: "Supplier_deleted_idx")
+  supplierFeeInvoices SupplierFeeInvoice[]
 }
 
 /// Public-source intake only. A candidate is not a transacting Supplier until
@@ -760,6 +765,10 @@ model Order {
   paymentGuaranteed           Boolean                    @default(false)
   paymentGuaranteeMethod      String?
   paymentGuaranteeSetAt       DateTime?
+  paymentGuaranteeReference   String?
+  paymentGuaranteeFunderId    String?
+  supplierAcceptedById        String?
+  supplierAcceptedAt          DateTime?
   checkoutGroupId             String?
   shippingMethod              String?
   estimatedDelivery           DateTime?
@@ -777,8 +786,13 @@ model Order {
   vatAmount                   Decimal?                   @db.Decimal(12, 2)
   total                       Decimal?                   @db.Decimal(12, 2)
   shippingCost                Decimal?                   @db.Decimal(12, 2)
+  /// Fee locked at placement: base is the merchandise subtotal, before VAT and delivery.
+  feeBase                     Decimal?                   @db.Decimal(12, 2)
+  appliedFeeRate              Decimal?                   @db.Decimal(5, 2)
+  feeAmount                   Decimal?                   @db.Decimal(12, 2)
   scheduledOrderId            String?
   creditTransactions          CreditTransaction[]
+  supplierFeeInvoices         SupplierFeeInvoice[]
   disputes                    Dispute[]
   invoices                    Invoice[]
   hotel                       Hotel                      @relation(fields: [hotelId], references: [id])
@@ -790,6 +804,7 @@ model Order {
   procurementApprovalPolicy   ProcurementApprovalPolicy? @relation(fields: [procurementApprovalPolicyId], references: [id], onDelete: Restrict)
   tenant                      Tenant                     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   approvals                   OrderApproval[]
+  funderAssignments           OrderFunderAssignment[]
   items                       OrderItem[]
   ReturnRequest               ReturnRequest[]
   tripStops                   TripStop[]
@@ -805,6 +820,35 @@ model Order {
   @@index([status])
   @@index([createdAt])
   @@index([deletedAt], map: "Order_deleted_idx")
+}
+
+enum OrderFunderAssignmentStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+/// One explicit request from a hotel approver to a licensed network funder.
+/// The funder's acceptance is the guarantee evidence; HV never assigns one.
+model OrderFunderAssignment {
+  id                 String                      @id @default(cuid())
+  orderId            String
+  tenantId           String
+  factoringCompanyId String
+  selectedById       String
+  selectedAt         DateTime                    @default(now())
+  status             OrderFunderAssignmentStatus @default(PENDING)
+  funderReference    String?
+  decidedById        String?
+  decidedAt          DateTime?
+  declineReason      String?
+  createdAt          DateTime                    @default(now())
+  updatedAt          DateTime                    @updatedAt
+  order              Order                       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  factoringCompany   FactoringCompany            @relation(fields: [factoringCompanyId], references: [id], onDelete: Restrict)
+
+  @@index([orderId, status])
+  @@index([tenantId, factoringCompanyId, status])
 }
 
 model POJourneyEvent {
@@ -1033,10 +1077,12 @@ model Invoice {
   acceleratedCashRate   Decimal              @default(0)
   supplierDiscountRate  Decimal              @default(0)
   cashDiscountDelta     Decimal              @default(0)
+  hotelAdminFeeAmount   Decimal              @default(0)
+  // Kept in place and unused: nothing reads or writes these. They come out in a
+  // later migration once the supplier fee path is live, proven and backed up.
   platformFee           Decimal              @default(0)
   platformFeeRate       Decimal              @default(0)
   hotelAdminFeeRate     Decimal              @default(0)
-  hotelAdminFeeAmount   Decimal              @default(0)
   taxInvoiceVerified    Boolean              @default(false)  // system only approves funding on verified tax invoices
   createdAt             DateTime             @default(now())
   updatedAt             DateTime             @updatedAt
@@ -1274,6 +1320,37 @@ model FactoringCompany {
   factoringRequests FactoringRequest[]
   invoices          Invoice[]
   users             User[]
+  networkLicence FunderNetworkLicence?
+  orderAssignments OrderFunderAssignment[]
+}
+
+enum HvFunderVerificationStatus {
+  UNVERIFIED
+  VERIFIED
+  REVOKED_BY_HV
+}
+
+model FunderNetworkLicence {
+  // FRA-sourced fields. Values come from the official FRA factoring register.
+  funderId           String @id
+  funder             FactoringCompany @relation(fields: [funderId], references: [id], onDelete: Restrict)
+  fraLegalNameAr     String
+  fraLegalNameEn     String?
+  fraLicenceNumber   Int?
+  fraLicensedActivity String
+  fraLicenceDate     DateTime?
+  fraCompanyNumber   String?
+  fraSourceUrl       String?
+  fraDecisionNumber  String?
+  fraDecisionYear    Int?
+
+  // HotelsVendors internal controls. These are never labelled as FRA data.
+  hvVerifiedBy       String?
+  hvVerifiedOn       DateTime?
+  hvRecheckDue       DateTime?
+  hvStatus           HvFunderVerificationStatus @default(UNVERIFIED)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 }
 
 model CreditTransaction {
@@ -1753,6 +1830,12 @@ model SupplierStock {
   gtin            String?
   supplierSku     String
   unspsc          String?
+  size            String?
+  batch           String?
+  expiry          String?
+  creditPrice     Decimal? @db.Decimal(12, 2)
+  cashPrice       Decimal? @db.Decimal(12, 2)
+  bufferBps       Int?
   quantity        Int
   unitOfMeasure   String
   location        String?
@@ -3060,7 +3143,7 @@ model PlatformSettings {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  platformFeeRate Decimal @default(2.5) @db.Decimal(5, 2)
+  platformFeeRate Decimal @default(1) @db.Decimal(5, 2)
   minOrderFee     Decimal @default(0) @db.Decimal(12, 2)
   maxOrderFee     Decimal @default(0) @db.Decimal(12, 2)
 
@@ -3212,6 +3295,7 @@ enum OrderStatus {
   DRAFT
   PENDING_APPROVAL
   APPROVED
+  SUPPLIER_ACCEPTED
   REJECTED
   CONFIRMED
   IN_TRANSIT
@@ -6070,4 +6154,31 @@ model PublisherItem {
   @@unique([tenantId, dnaCategory, productKey])
   @@index([tenantId, publisherSlug])
   @@index([tenantId, dnaCategory])
+}
+
+/// HotelsVendors fee charged to the supplier for one order.
+/// A separate document from the goods invoice: the fee never appears on that invoice.
+model SupplierFeeInvoice {
+  id          String    @id @default(cuid())
+  feeNumber   String    @unique
+  orderId     String
+  supplierId  String
+  tenantId    String
+  currency    String    @default("EGP")
+  feeBase     Decimal   @db.Decimal(12, 2)
+  appliedRate Decimal   @db.Decimal(5, 2)
+  feeAmount   Decimal   @db.Decimal(12, 2)
+  status      String    @default("ISSUED")
+  issuedAt    DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  uuid        String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  deletedAt   DateTime?
+  order       Order     @relation(fields: [orderId], references: [id])
+  supplier    Supplier  @relation(fields: [supplierId], references: [id])
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([supplierId])
+  @@index([orderId])
 }

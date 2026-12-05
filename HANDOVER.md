@@ -1,5 +1,28 @@
 # HotelsVendors — Production-Ready Handover
 
+## HOVIN field app · 2026-12-03
+
+Local implementation based on eb4662ba8994eec9a797209677d03d45d72f2426 lives in `hovin/`. The app uses the existing hotel APIs for requests, quote acceptance, approvals, receiving and count observations. The independent Expo app includes the supplied PNGs, English and Arabic screens, a SQLite outbox and a human-confirmed repeated-package matcher.
+
+Local checks included ten passing Node tests, native project generation, SQLCipher configuration inspection and Metro exports for both platforms. Android offline assembly could not resolve the `org.gradle.toolchains.foojay-resolver-convention:1.0.0` plugin while run with Gradle offline. iOS pod installation was interrupted when local disk space became low.
+
+The offline-count follow-up keeps observations older than 24 hours on-device, prevents their submission, marks them for review and presents an English/Arabic fresh-capture action that creates a new observation. The task surface now shows explicit current/syncing/offline state, caches approval references for offline visibility, disables binding approval while offline and uses the approved cream, charcoal and purple operational hierarchy.
+
+**Unverified:** no signed or installable binary was produced; no simulator or physical-device session was run; Clerk email-code authentication and tenant/role revocation were not exercised against an isolated backend; receipt, RFQ, quote acceptance, approval and count commands were not sent to an authenticated server; the server audit chain and agent-release behavior were not observed end to end; camera permission, physical barcode scanning, VoiceOver, TalkBack, Arabic focus order, dynamic text and reduced motion were not exercised on devices; repeated-package recognition accuracy has not been measured on real hotel shelves; receipt-photo upload and push delivery are not implemented.
+
+**Exact local verification:** from the repository root run `cd hovin && npm ci --legacy-peer-deps`, then `npm test`, then `CI=1 EXPO_NO_TELEMETRY=1 npx expo export --platform ios --platform android --output-dir dist`. To regenerate native projects run `npx expo prebuild --clean --no-install`; confirm SQLCipher with `rg -n -i 'sqlcipher' ios/Podfile.properties.json android/gradle.properties`; install native dependencies with `cd ios && COCOAPODS_DISABLE_STATS=true pod install --no-repo-update`, or build Android from `android/` with `JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=/Users/Moatazi/Library/Android/sdk ./gradlew :app:assembleDebug`. For an isolated device run, set `EXPO_PUBLIC_HOVIN_API_ORIGIN` to an isolated HTTPS server and `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` to its matching Clerk test key, then run `npx expo run:ios` or `npx expo run:android`. Do not point this unverified client at production.
+
+**Exact next action:** use an isolated backend and provisioned hotel test users to run the signed-in English and Arabic flows on one iOS and one Android device, verify each resulting API response and audit entry, then measure the camera count against labelled shelf images before producing a release candidate.
+
+## Unauthorized design change reverted — 2026-11-22
+
+- **Owner finding:** the owner never instructed a dark-blue hero background in either Light or Dark theme. Background, font-colour, typography and palette changes require explicit owner instruction or acceptance; no inferred design direction or benchmark measurement grants permission.
+- **Action taken:** `local-redesign-preview` and `main` were returned to `cec8598a`; the preview commits and all preview working-tree files are no longer in the active checkout. Reversible backups are at `/private/var/folders/jq/gd9mhx1s0m7_27g6q4yn7rlc0000gp/T/hv-preview-backup-20261122/`.
+- **Interference:** another active session switched the checkout back to the preview at 07:14 and reintroduced it during this work. That reintroduction was also reverted; the other session must be closed by the owner before this state is stable.
+- **Standing rule added:** recorded in `AGENTS.md` that no background, text colour, typography or palette change may be made without explicit owner approval.
+- **Not performed:** no push, deploy, PM2, database or migration change.
+- **Next action:** owner closes the other session and lists any remaining violations; no colour/font/theme edits until explicitly instructed.
+
 ## Deployed release — 2026-11-21 (supplier registry + dark toolbar; verified live)
 
 - **Source revision deployed:** `e771033dedb19b9364adbf2d95131427d94a5c33` on `main`. It contains code commit `c2e04907` (registry/search/toolbar, workspace preview fix, nav fix, mobile surfaces) plus docs commit `e771033d`. Previous deployed SHA was `fb2ea768`.

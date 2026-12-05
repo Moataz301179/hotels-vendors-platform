@@ -5,6 +5,7 @@ import { getActor } from '@/lib/v2-auth';
 import { appendAuditEntry } from '@/lib/audit/tamper-proof';
 import { costBreakdown } from '@/lib/procurement/pre-spend';
 import { checkoutPreviewTotals } from '@/lib/procurement/checkout-preview';
+import { hotelCheckoutTotals } from '@/lib/procurement/hotel-commercial-response';
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { FinancialAccessDeniedError, requireFinancialAccess } from '@/lib/auth/financial-access';
 
@@ -35,8 +36,8 @@ export async function POST(request: Request) {
   return NextResponse.json({
     quoteId: quote.id,
     vendor: { name: quote.supplier.legalName || quote.supplier.name, city: quote.supplier.city, governorate: quote.supplier.governorate },
-    totals,
+    totals: hotelCheckoutTotals(totals),
     financing: { status: 'SUBJECT_TO_FUNDER_ELIGIBILITY', note: 'Invoice factoring is assessed by the selected licensed funder after order and invoice submission.' },
-    next: 'Confirm this fee-inclusive checkout to create the controlled order.',
+    next: 'Confirm this quoted total to create the controlled order.',
   });
 }

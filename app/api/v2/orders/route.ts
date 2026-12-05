@@ -18,7 +18,7 @@ export async function GET(request:Request){
  let where:{supplierId?:string;tenantId?:string;deletedAt:null};
  // Supplier IDs are not a substitute for tenant scope: a compromised or
  // misconfigured identity must never widen this read across organizations.
- if(user.platformRole==='SUPPLIER') where={supplierId:user.supplierId||'__unassigned__',tenantId:user.tenantId,deletedAt:null};
+ if(user.platformRole==='SUPPLIER') where={supplierId:user.supplierId||'__unassigned__',deletedAt:null}; // an order belongs to the hotel's tenant; a supplier is scoped by its own supplier id
  else if(user.platformRole==='ADMIN'){
   const manageable=await managedHotelTenants(user.tenantId);
   if(!manageable)return NextResponse.json({error:'PLATFORM_TENANT_REQUIRED'},{status:403});
@@ -28,14 +28,18 @@ export async function GET(request:Request){
   if(!tenants.some(tenant=>tenant.id===tenantId))return NextResponse.json({error:'HOTEL_TENANT_NOT_FOUND'},{status:404});
   where={tenantId,deletedAt:null};
  }else where={tenantId:user.tenantId,deletedAt:null};
- const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
+ const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},funderAssignments:{orderBy:{selectedAt:'desc'},take:1,include:{factoringCompany:{select:{name:true}}}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
  return NextResponse.json({orders:orders.map(order=>{
   const invoiceIssued=(order.invoices?.length??0)>0;
-  const {supplierId,supplier,invoices=[],...safeOrder}=order;
+  const {supplierId,supplier,invoices=[],funderAssignments=[],paymentGuaranteeFunderId,supplierAcceptedById,feeBase,appliedFeeRate,feeAmount,...safeOrder}=order;
+  const feeFields=user.platformRole==='SUPPLIER'||user.platformRole==='ADMIN'?{feeBase,appliedFeeRate,feeAmount}:{};
+  const guarantee={paymentGuaranteed:order.paymentGuaranteed,paymentGuaranteeReference:order.paymentGuaranteeReference};
+  const latestAssignment=funderAssignments[0];
+  const assignmentView=user.platformRole==='SUPPLIER'?{}:{funderAssignment:latestAssignment?{id:latestAssignment.id,name:latestAssignment.factoringCompany.name,status:latestAssignment.status,selectedAt:latestAssignment.selectedAt,decidedAt:latestAssignment.decidedAt,reference:latestAssignment.funderReference}:null};
   // Keep the private foreign key out of every order DTO. The explicit void
   // marks the omission as intentional for lint without weakening that boundary.
   void supplierId;
-  return {...safeOrder,invoices,invoiceIssued,...(user.platformRole==='HOTEL'&&!invoiceIssued?{}:{supplier}),etaCompliance:classifyEtaCompliance(order),allowedActions:user.platformRole==='ADMIN'?[]:orderActions(user,order),canRecordGuarantee:user.platformRole==='ADMIN'&&!order.paymentGuaranteed&&order.status==='PENDING_APPROVAL'};
+  return {...safeOrder,...feeFields,...guarantee,...assignmentView,invoices,invoiceIssued,...(user.platformRole==='HOTEL'&&!invoiceIssued?{}:{supplier}),etaCompliance:classifyEtaCompliance(order),allowedActions:user.platformRole==='ADMIN'?[]:orderActions(user,order)};
  }),tenants});
 }
 
@@ -57,7 +61,7 @@ export async function PATCH(req:Request){
  const order=await prisma.order.findFirst({where:{id:b.id,deletedAt:null,...(user.platformRole==='SUPPLIER'?{supplierId:user.supplierId||'__unassigned__'}:{tenantId:user.tenantId})},include:{approvals:{where:{deletedAt:null},select:{approverId:true,action:true}}}});
  if(!order)return NextResponse.json({error:'Order not found'},{status:404});
  if(!orderActions(user,order).includes(b.status))return NextResponse.json({error:'Your role cannot perform this order action'},{status:403});
- const permissionByAction:Record<string,string>={APPROVED:'order:approve',REJECTED:'order:reject',CONFIRMED:'order:confirm',IN_TRANSIT:'order:update',RECEIVE:'order:update'};
+ const permissionByAction:Record<string,string>={APPROVED:'order:approve',REJECTED:'order:reject',SUPPLIER_ACCEPTED:'order:confirm',CONFIRMED:'order:confirm',IN_TRANSIT:'order:update',RECEIVE:'order:update'};
  const permission=permissionByAction[b.status];
  if(!permission)return NextResponse.json({error:'Unsupported order action'},{status:400});
  if(b.status==='RECEIVE')return NextResponse.json({error:'GRN_RECEIPT_REQUIRED'},{status:409});
@@ -90,11 +94,13 @@ export async function PATCH(req:Request){
  // network-ledger entry. Dispatch runs only after commit.
  let releaseIntentId: string | null = null;
  const result=await prisma.$transaction(async tx=>{
-  const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,deletedAt:null},data:{status:b.status,...(estimatedDelivery?{estimatedDelivery}:{})}});
-  if(changed.count===1){const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'STATUS_CHANGED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{from:order.status,to:b.status,...(estimatedDelivery?{estimatedDelivery:estimatedDelivery.toISOString()}:{}),}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'STATUS_CHANGED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_WORKSPACE_WRITE',payload:{from:order.status,to:b.status,estimatedDelivery:estimatedDelivery?.toISOString()??null},auditLogId});
-   // Production is strictly referral-only: no marketplace commission is charged
-   // on confirmation. Historical PlatformCommission rows remain readable for
-   // audit, but no new charge is ever created from this path.
+  const acceptanceData=b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id,supplierAcceptedAt:new Date()}:{};
+  const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,deletedAt:null},data:{status:b.status,...(estimatedDelivery?{estimatedDelivery}:{}),...acceptanceData}});
+  if(changed.count===1){const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'STATUS_CHANGED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{from:order.status,to:b.status,...(estimatedDelivery?{estimatedDelivery:estimatedDelivery.toISOString()}:{}),...(b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id}:{})}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'STATUS_CHANGED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_WORKSPACE_WRITE',payload:{from:order.status,to:b.status,estimatedDelivery:estimatedDelivery?.toISOString()??null},auditLogId});
+   // The fee is the supplier's: 1% of the merchandise subtotal, recorded on the
+   // order at placement (feeBase, appliedFeeRate, feeAmount) and invoiced to the
+   // supplier separately. The hotel pays nothing. No fee is charged from this
+   // transition path, and no new PlatformCommission row is created here.
    if(b.status==='CONFIRMED'){const intent=await persistReleaseIntent(tx,{tenantId:order.tenantId,userId:order.requesterId,orderId:order.id,orderReference:order.id.slice(-8),releasedById:user.id,releasedByRole:user.platformRole,channel:'IN_APP'});releaseIntentId=intent.id;}}
   return changed;
  });

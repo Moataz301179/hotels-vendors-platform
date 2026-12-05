@@ -58,7 +58,7 @@ function ProductImage({ product }: { product: MarketplaceProduct }) {
     );
   }
 
-  const colors = resolved.type === "gradient" ? resolved.colors : ["#1a1a2e", "#2a2a4a", "#4a4a7a"];
+  const colors = resolved.type === "gradient" ? resolved.colors : ["#1a1a2e", "#2a2a4a", "#0A7517"];
   const initials = resolved.type === "gradient"
     ? resolved.initials
     : product.name.split(" ").slice(0, 2).map((w: string) => w[0]).join("").toUpperCase();

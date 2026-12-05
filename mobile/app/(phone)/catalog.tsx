@@ -70,7 +70,7 @@ export default function Catalog() {
         <Pressable style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.55)" }} onPress={() => setSelected(null)} />
         <View style={{ backgroundColor: colors.paperMid, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: space.lg, gap: space.sm, borderTopWidth: 1, borderColor: colors.frame }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)" }}>
               <Ionicons name="cube-outline" size={18} color={colors.blue} />
             </View>
             <View style={{ flex: 1 }}>

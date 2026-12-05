@@ -6,6 +6,7 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acceptance";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
+import { supplierFeeFromMerchandise } from '@/lib/procurement/order-fee';
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
@@ -216,6 +217,28 @@ export async function POST(req: Request) {
         data: { status: checked.orderStatus },
       });
       if (changed.count !== 1) throw new Error("ORDER_CHANGED");
+      let feeDocument: { id: string; feeNumber: string; feeBase: unknown; appliedRate: unknown; feeAmount: unknown } | null = null;
+      if (checked.orderStatus === 'DELIVERED') {
+        const existingFee = await tx.supplierFeeInvoice.findFirst({ where: { orderId: order.id }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
+        if (existingFee) {
+          feeDocument = existingFee;
+        } else {
+          const fee = supplierFeeFromMerchandise(order.subtotal?.toString() ?? null);
+          feeDocument = await tx.supplierFeeInvoice.create({ data: {
+            feeNumber: `HVF-${randomUUID().slice(0, 12).toUpperCase()}`,
+            orderId: order.id,
+            supplierId: order.supplierId,
+            tenantId: order.tenantId,
+            currency: order.currency,
+            feeBase: fee.base,
+            appliedRate: fee.rate,
+            feeAmount: fee.amount,
+          }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
+          await appendAuditEntry({ entityName: 'INVOICE', entityId: feeDocument.id, actionType: 'CREATED', tenantId: order.tenantId,
+            actorId: actor.id, actorRole: actor.platformRole, changes: { event: 'SUPPLIER_FEE_DOCUMENT_ISSUED_AFTER_DELIVERY',
+              orderId: order.id, deliveryGrnId: grn.id, feeBase: fee.base, appliedRate: fee.rate, feeAmount: fee.amount } }, tx);
+        }
+      }
       const grnAuditLogId=await appendAuditEntry({
         entityName: "GOODS_RECEIPT_NOTE",
         entityId: grn.id,
@@ -247,12 +270,13 @@ export async function POST(req: Request) {
         payload: { grnNumber: grn.grnNumber, grnStatus: grn.status, orderStatus: checked.orderStatus, lineItemCount: grn.lineItems.length, evidenceRecordIds: evidence.map((record) => record.id) },
         auditLogId: grnAuditLogId,
       });
-      return { grn, orderStatus: checked.orderStatus };
+      return { grn, orderStatus: checked.orderStatus, feeDocumentId: feeDocument?.id ?? null };
     });
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.status });
     return NextResponse.json({
       grn: publicGrn(result.grn),
       orderStatus: result.orderStatus,
+      // Fee document details remain supplier-only and are never returned to a hotel caller.
       idempotent: "idempotent" in result && result.idempotent === true,
     }, { status: "idempotent" in result && result.idempotent ? 200 : 201 });
   } catch (error) {

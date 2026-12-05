@@ -36,7 +36,9 @@ export async function GET(){
  const supplierIds=[...new Set(quotes.map(quote=>quote.supplierId))];
  const products=productIds.length?await prisma.product.findMany({where:{id:{in:productIds},supplierId:{in:supplierIds},deletedAt:null},select:{id:true,name:true,sku:true,unitOfMeasure:true}}):[];
  const productById=new Map(products.map(product=>[product.id,product]));
- const contextualized=quotes.map(quote=>({...quote,rfq:{...quote.rfq,product:productById.get(quote.rfq.productId??'')??null}}));
+ const grantCounts=await prisma.rfqSupplierAccess.groupBy({by:['rfqId'],where:{rfqId:{in:quotes.map(quote=>quote.rfqId)},revokedAt:null},_count:{_all:true}});
+ const grantCountByRfq=new Map(grantCounts.map(entry=>[entry.rfqId,entry._count._all]));
+ const contextualized=quotes.map(quote=>({...quote,rfq:{...quote.rfq,supplierGrantCount:grantCountByRfq.get(quote.rfqId)??0,product:productById.get(quote.rfq.productId??'')??null}}));
  if(user.platformRole==='SUPPLIER')return NextResponse.json({quotes:contextualized});
  return NextResponse.json({quotes:contextualized.map((quote,index)=>toAnonymousQuoteComparison(quote,index,costBreakdown(quote)))});
 }

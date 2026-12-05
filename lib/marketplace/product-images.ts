@@ -562,12 +562,12 @@ const CATEGORY_GRADIENTS: Record<string, string[]> = {
   fb:   ["#1a2a1a", "#2d4a2d", "#4a7c4a"],   // Food — warm green
   hk:   ["#0d2b2e", "#1a4a4e", "#2a7a80"],   // Housekeeping — teal
   lin:  ["#2a1a2a", "#4a2d4a", "#7a4a7a"],   // Linens — soft purple
-  eng:  ["#1a1a2a", "#2a2a4a", "#4a4a7a"],   // Engineering — steel blue
+  eng:  ["#1a1a22", "#2a2830", "#473F50"],   // Engineering — plum grey
   gra:  ["#2a1a1a", "#4a2d2d", "#7a4a4a"],   // Amenities — warm burgundy
   ffe:  ["#2a2a1a", "#4a4a2d", "#7a7a4a"],   // FFE — olive
   ose:  ["#1a2a2a", "#2d4a4a", "#4a7a7a"],   // Office — slate
-  spa:  ["#1a1a2a", "#2a2a4a", "#4a4a8a"],   // Pool — deep blue
-  it:   ["#0a1a2a", "#1a2a4a", "#2a4a7a"],   // IT — midnight blue
+  spa:  ["#1c1c20", "#303036", "#6a6373"],   // Pool — mid grey
+  it:   ["#0a090c", "#1a1820", "#3a3542"],   // IT — near black
   sec:  ["#2a1a0a", "#4a2d1a", "#7a4a2a"],   // Security — amber
 };
 

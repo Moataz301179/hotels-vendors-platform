@@ -10,7 +10,7 @@ const sections = [
   ["Who may open an account", "A hotel or a vendor may start a public workspace and must submit the organization that will own it. Carrier and funder accounts are provisioned. An administrator, carrier or funder role cannot be self-assigned from the public form."],
   ["The catalogue is not an offer", "A public specification is a description a hotel can request. It is not a price, a stock promise, or a contract. A purchase record exists only after the hotel approves a verified response under its own authority."],
   ["Verification comes first", "A new public account remains pending until an administrator verifies the organization. Pending access can finish setup. It cannot approve a purchase, confirm a vendor response, or record a receipt."],
-  ["Money stays with the responsible party", "HOTELSVENDORS does not hold hotel funds, extend credit, or decide a financing payout. A payment guarantee is recorded before approval. An external funder is referred only after delivery, that guarantee, an accepted receipt, and an accepted invoice."],
+  ["Money stays with the responsible party", "HOTELSVENDORS does not hold hotel funds, extend credit, or decide a financing payout. A named hotel approver selects an eligible network funder after supplier acceptance; the funder records its own guarantee decision. Later advances remain controlled by that funder."],
   ["Each organization is accountable", "The organization that submits a requirement, a quote, a receipt or an invoice is responsible for its accuracy. Access is limited to the role and the record that role is assigned. Sharing a password or another organization's commercial terms is outside these terms."],
 ];
 

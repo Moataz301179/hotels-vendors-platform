@@ -11,8 +11,11 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
+import { CURRENT_SERIES_START, splitPending } from "./migration-series.mjs";
 
 const prisma = new PrismaClient();
+
+
 
 function splitStatements(sql) {
   const statements = [];
@@ -66,7 +69,9 @@ async function main() {
     // current series, then apply only today's additions. Never replay 63
     // CREATE TABLE statements onto live tables.
     try {
-      const probe = await prisma.$queryRawUnsafe("SELECT to_regclass('\"Tenant\"') AS t");
+      // regclass cannot be deserialized by the Prisma client; cast to text or
+      // this probe throws and every existing database is treated as empty.
+      const probe = await prisma.$queryRawUnsafe("SELECT to_regclass('\"Tenant\"')::text AS t");
       tablesExist = Boolean(probe?.[0]?.t);
     } catch {
       tablesExist = false;
@@ -86,7 +91,7 @@ async function main() {
     .filter((name) => !applied.has(name));
 
   if (tablesExist) {
-    const baseline = pending.filter((name) => !name.startsWith("20261117"));
+    const { baseline } = splitPending(pending, true);
     for (const name of baseline) {
       const file = `${dir}/${name}/migration.sql`;
       if (!existsSync(file)) continue;
@@ -100,7 +105,7 @@ async function main() {
     }
     console.log(`MIGRATION_APPLIER: baselined ${baseline.length} historical migrations; only today's series will be applied.`);
   }
-  const remaining = tablesExist ? pending.filter((name) => name.startsWith("20261117")) : pending;
+  const { remaining } = splitPending(pending, tablesExist);
   console.log(`MIGRATION_APPLIER: ${remaining.length} to apply.`);
   for (const name of remaining) {
     const file = `${dir}/${name}/migration.sql`;

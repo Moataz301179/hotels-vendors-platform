@@ -11,6 +11,7 @@ const m = vi.hoisted(() => ({
   progressUpsert: vi.fn(),
   audit: vi.fn(),
   transaction: vi.fn(),
+  role: vi.fn(), permission: vi.fn(), rolePermission: vi.fn(), policy: vi.fn(), authority: vi.fn(), lock:vi.fn(),
 }));
 
 vi.mock("@/lib/v2-auth", () => ({ getOnboardingActor: m.actor }));
@@ -32,9 +33,12 @@ describe("hotel onboarding", () => {
     m.hotelFind.mockResolvedValue(null);
     m.hotelCreate.mockResolvedValue({ id: "hotel-record" });
     m.progressUpsert.mockResolvedValue({ id: "progress-record" });
+    m.role.mockResolvedValue({id:'owner-role'});m.permission.mockResolvedValue({id:'permission'});
+    m.policy.mockResolvedValue({id:'policy'});m.authority.mockResolvedValue({id:'authority'});
     m.transaction.mockImplementation((callback) => callback({
+      $executeRaw:m.lock,role:{upsert:m.role},permission:{upsert:m.permission},rolePermission:{upsert:m.rolePermission},procurementApprovalPolicy:{create:m.policy},authorityRule:{create:m.authority},
       tenant: { update: m.tenantUpdate },
-      hotel: { create: m.hotelCreate },
+      hotel: { create: m.hotelCreate, findFirst:m.hotelFind },
       factoringCompany: { create: m.factoringCreate },
       user: { update: m.userUpdate },
       onboardingProgress: { upsert: m.progressUpsert },
@@ -50,7 +54,10 @@ describe("hotel onboarding", () => {
 
     expect(response.status).toBe(201);
     expect(m.hotelCreate).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ tenantId: "hotel-tenant", taxId: "EG-123" }) }));
-    expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "hotel-user" }, data: { hotelId: "hotel-record" } });
+    expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "hotel-user" }, data: { hotelId: "hotel-record",role:'OWNER',roleId:'owner-role' } });
+    expect(m.policy).toHaveBeenCalledWith({data:{tenantId:'hotel-tenant',primaryApproverId:'hotel-user',createdById:'hotel-user'}});
+    expect(m.authority).toHaveBeenCalledWith({data:expect.objectContaining({tenantId:'hotel-tenant',hotelId:'hotel-record',role:'OWNER',action:'APPROVE'})});
+    expect(m.permission).toHaveBeenCalledWith(expect.objectContaining({where:{code:'order:approve'}}));
     expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({ entityName: "ONBOARDING", entityId: "hotel-record", tenantId: "hotel-tenant" }), expect.anything());
   });
 

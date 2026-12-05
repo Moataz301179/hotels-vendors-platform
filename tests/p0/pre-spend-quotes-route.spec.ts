@@ -19,6 +19,7 @@ const m = vi.hoisted(() => ({
   permission: vi.fn(),
   financial: vi.fn(),
   transaction: vi.fn(),
+  grantGroupBy: vi.fn(),
 }));
 
 vi.mock('@/lib/v2-auth', () => ({ getActor: m.actor }));
@@ -29,7 +30,7 @@ vi.mock('@/lib/auth/financial-access', () => ({ requireFinancialAccess: m.financ
 vi.mock('@/lib/prisma', () => ({
   prisma: {
     supplier: { findFirst: m.supplier },
-    rfqSupplierAccess: { findFirst: m.grant, findMany: m.grants },
+    rfqSupplierAccess: { findFirst: m.grant, findMany: m.grants, groupBy: m.grantGroupBy },
     rfqRequest: { findFirst: m.rfq },
     product: { findFirst: m.product, findMany: m.products }, evidenceRecord: { findFirst: m.evidence },
     procurementQuote: { findMany: m.quotes },
@@ -52,6 +53,7 @@ describe('supplier quote submission boundary', () => {
     m.supplier.mockResolvedValue({ id: 'supplier-a' });
     m.grant.mockResolvedValue({ rfqId: 'rfq-a', hotelTenantId: 'hotel-tenant', productId: 'product-a' });
     m.grants.mockResolvedValue([{ rfqId: 'rfq-a' }]);
+    m.grantGroupBy.mockResolvedValue([]);
     m.quotes.mockResolvedValue([]);
     m.rfq.mockResolvedValue({ id: 'rfq-a', productId: 'product-a', supplierId: null, buyerId: 'buyer-a', requestedQty: 2, tenantId: 'hotel-tenant', status: 'PENDING', responseDeadline: null });
     m.product.mockResolvedValue({ id: 'product-a', sourceKey: 'https://supplier.example/products/product-a' });

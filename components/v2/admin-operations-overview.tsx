@@ -33,7 +33,7 @@ export function AdminOperationsOverview() {
       <div className="grid3">
         <Link href="#registration-review" className="card workspace-metric-card"><div className="eyebrow">Registration review</div><div className="metric">{summary.reviewQueues.pendingRegistrations}</div><small>Pending user registrations</small></Link>
         <Link href="#directory-source-governance" className="card workspace-metric-card"><div className="eyebrow">Source governance</div><div className="metric">{summary.reviewQueues.pendingDirectoryCandidates}</div><small>Data sources requiring governance attention</small></Link>
-        <Link href="#supplier-review" className="card workspace-metric-card"><div className="eyebrow">Vendor verification</div><div className="metric">{summary.reviewQueues.pendingCatalogReviews}</div><small>Vendor evidence and catalogue eligibility</small></Link>
+        <Link href="/admin/suppliers/review" className="card workspace-metric-card"><div className="eyebrow">Vendor verification</div><div className="metric">{summary.reviewQueues.pendingCatalogReviews}</div><small>Vendor evidence and catalogue eligibility</small></Link>
       </div>
       <div className="grid3 workspace-section">
         <div className="card workspace-metric-card"><div className="eyebrow">Open invoice face value</div><div className="metric">{egp(summary.collections.openInvoiceFaceValue)}</div><small>{summary.collections.outstandingInvoices} unpaid, partial, or overdue invoice records. Partial-payment balances require settlement reconciliation.</small></div>

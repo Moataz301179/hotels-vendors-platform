@@ -130,7 +130,7 @@ async function hotelTasks(actor: PhoneActor, plan: MobilePlan): Promise<PhoneTas
   }
   if (plan.capabilities.includes("tracking")) {
     const moving = await prisma.order.findMany({
-      where: { tenantId: actor.tenantId, deletedAt: null, status: { in: ["CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] } },
+      where: { tenantId: actor.tenantId, deletedAt: null, status: { in: ["SUPPLIER_ACCEPTED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] } },
       select: { id: true, orderNumber: true, status: true },
       orderBy: { updatedAt: "desc" },
       take: 20,
@@ -182,7 +182,7 @@ async function supplierTasks(actor: PhoneActor, plan: MobilePlan): Promise<Phone
         supplierId: actor.supplierId,
         tenantId: actor.tenantId,
         deletedAt: null,
-        status: { in: ["APPROVED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] },
+        status: { in: ["APPROVED", "SUPPLIER_ACCEPTED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] },
       },
       select: {
         id: true,
@@ -274,6 +274,7 @@ const SAFE_ORDER_SELECT = {
   status: true,
   estimatedDelivery: true,
   paymentGuaranteed: true,
+  paymentGuaranteeReference: true,
   items: {
     where: { deletedAt: null },
     select: {
@@ -305,6 +306,7 @@ export async function listPhoneOrders(actor: PhoneActor, plan: MobilePlan) {
         status: order.status,
         estimatedDelivery: order.estimatedDelivery?.toISOString() ?? null,
         paymentGuaranteed: order.paymentGuaranteed,
+        paymentGuaranteeReference: order.paymentGuaranteed ? order.paymentGuaranteeReference : null,
         invoiceIssued,
         supplierName: invoiceIssued ? order.supplier.name : null,
         items: order.items.map(publicItem),
@@ -323,6 +325,8 @@ export async function listPhoneOrders(actor: PhoneActor, plan: MobilePlan) {
       orderNumber: order.orderNumber,
       status: order.status,
       estimatedDelivery: order.estimatedDelivery?.toISOString() ?? null,
+      paymentGuaranteed: order.paymentGuaranteed,
+      paymentGuaranteeReference: order.paymentGuaranteed ? order.paymentGuaranteeReference : null,
       items: order.items.map(publicItem),
     }));
   }

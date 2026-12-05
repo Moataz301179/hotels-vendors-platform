@@ -7,7 +7,6 @@ import { UserDropdown } from "./user-dropdown";
 import { useCart } from "@/components/cart/cart-context";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { DensityToggle } from "@/components/shared/density-toggle";
-import { ThemeModeToggle } from "@/components/theme/mode-toggle";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { getTrialStatus } from "@/lib/fintech/trial";
 import { CommandPaletteTrigger } from "@/components/shared/command-palette";
@@ -48,7 +47,7 @@ export function DashboardHeader({ role, user, onMenuClick, onCmdOpen }: Dashboar
       <div className="flex items-center gap-3 sm:gap-4 min-w-0">
         <button
           onClick={onMenuClick}
-          className="p-2 rounded-lg text-white/60 hover:text-[#60a5fa] hover:bg-surface-2 transition-colors flex-shrink-0"
+          className="p-2 rounded-lg text-white/60 hover:text-[#0A7517] hover:bg-surface-2 transition-colors flex-shrink-0"
           aria-label="Open menu"
         >
           <Menu size={20} />
@@ -104,8 +103,7 @@ export function DashboardHeader({ role, user, onMenuClick, onCmdOpen }: Dashboar
           <Settings size={18} />
         </Link>
 
-        <ThemeModeToggle variant="icon" className="hidden sm:flex min-w-[44px] min-h-[44px] items-center justify-center" />
-
+        {/* Theme toggle hidden: the dark theme is not finished (white text on white cards). Restore with the theme fix. */}
         <DensityToggle />
         <LanguageSwitcher />
 

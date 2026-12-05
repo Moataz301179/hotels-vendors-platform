@@ -35,7 +35,7 @@ interface InvoiceDetailPanelProps {
 const paymentConfig: Record<string, { bg: string; text: string; dot: string; label: string }> = {
   PAID: { bg: "bg-stone-500/10", text: "text-stone-400", dot: "bg-stone-400", label: "Paid" },
   UNPAID: { bg: "bg-amber-500/10", text: "text-amber-400", dot: "bg-amber-400", label: "Unpaid" },
-  PARTIAL: { bg: "bg-stone-500/10", text: "text-stone-400", dot: "bg-stone-400", label: "Partial" },
+  PARTIAL: { bg: "bg-accent-base/10", text: "text-accent-base", dot: "bg-accent-base", label: "Partial" },
   REFUNDED: { bg: "bg-white/10", text: "text-foreground-muted", dot: "bg-white/40", label: "Refunded" },
 };
 

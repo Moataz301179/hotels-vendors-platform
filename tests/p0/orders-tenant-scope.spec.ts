@@ -17,11 +17,11 @@ describe('orders supplier tenant boundary', () => {
     m.findMany.mockResolvedValue([]);
   });
 
-  it('always scopes supplier order reads by both supplier and authenticated tenant', async () => {
+  it('scopes supplier order reads by the globally unique supplier relationship', async () => {
     const response = await GET(new Request('https://hotelsvendors.test/api/v2/orders'));
     expect(response.status).toBe(200);
     expect(m.findMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { supplierId: 'supplier-a', tenantId: 'tenant-a', deletedAt: null },
+      where: { supplierId: 'supplier-a', deletedAt: null },
     }));
   });
 });

@@ -41,7 +41,7 @@ function patch(status: string) {
   }));
 }
 
-describe("binding release outbox intent (MASTER-RELEASE-001 / QA-003 / TST-SEC-011)", () => {
+describe("legacy direct confirmation cannot bypass the recorded funder release", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     m.permission.mockResolvedValue(undefined);
@@ -54,25 +54,15 @@ describe("binding release outbox intent (MASTER-RELEASE-001 / QA-003 / TST-SEC-0
     m.dispatch.mockResolvedValue(true);
   });
 
-  it("persists the notification intent inside the release transaction and dispatches after commit", async () => {
+  it("rejects supplier CONFIRMED after the supplier-accepted workflow replaced direct confirmation", async () => {
     m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-a", platformRole: "SUPPLIER", role: "CLERK" });
     m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", supplierId: "supplier-a", status: "APPROVED", paymentGuaranteed: true, requesterId: "buyer-1", approvalPolicySnapshot: null, approvals: [] });
 
     const response = await patch("CONFIRMED");
 
-    expect(response.status).toBe(200);
-    expect(m.persist).toHaveBeenCalledTimes(1);
-    // Same transaction client as the status change + audit + ledger writes.
-    expect(m.persist.mock.calls[0][0]).toBe(tx);
-    expect(m.persist.mock.calls[0][1]).toMatchObject({
-      tenantId: "hotel-a",
-      userId: "buyer-1",
-      orderId: "order-a",
-      channel: "IN_APP",
-    });
-    // Dispatch happens only after the transaction resolved.
-    expect(m.dispatch).toHaveBeenCalledTimes(1);
-    expect(m.dispatch).toHaveBeenCalledWith(expect.anything(), "intent-1");
+    expect(response.status).toBe(403);
+    expect(m.persist).not.toHaveBeenCalled();
+    expect(m.dispatch).not.toHaveBeenCalled();
   });
 
   it("does not persist or dispatch a release intent on internal PENDING_APPROVAL states", async () => {
@@ -87,14 +77,14 @@ describe("binding release outbox intent (MASTER-RELEASE-001 / QA-003 / TST-SEC-0
     expect(m.dispatch).not.toHaveBeenCalled();
   });
 
-  it("leaves no dispatchable intent when the release transaction does not commit", async () => {
+  it("leaves no dispatchable intent on a rejected legacy confirmation", async () => {
     m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-a", platformRole: "SUPPLIER", role: "CLERK" });
     m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", supplierId: "supplier-a", status: "APPROVED", paymentGuaranteed: true, requesterId: "buyer-1", approvalPolicySnapshot: null, approvals: [] });
     m.updateMany.mockResolvedValue({ count: 0 });
 
     const response = await patch("CONFIRMED");
 
-    expect(response.status).toBe(409);
+    expect(response.status).toBe(403);
     expect(m.persist).not.toHaveBeenCalled();
     expect(m.dispatch).not.toHaveBeenCalled();
   });

@@ -313,12 +313,12 @@ export class POJourneyOrchestrator {
         signals.push({ type: "ACTION_REQUIRED", action: "CREATE_RFQ", pillar: "PROCUREMENT", message: "Create a sealed requirement to start sourcing" });
       } else if (!phases.has("QUOTE_SUBMITTED")) {
         signals.push({ type: "WAITING", pillar: "PROCUREMENT", message: "Waiting for supplier quotes" });
-      } else if (!phases.has("ORDER_CONFIRMED")) {
-        signals.push({ type: "ACTION_REQUIRED", action: "ACCEPT_QUOTE", pillar: "PROCUREMENT", message: "Accept a supplier quote to create the order" });
-      } else if (!phases.has("PAYMENT_GUARANTEE_SET")) {
-        signals.push({ type: "ACTION_REQUIRED", action: "SET_PAYMENT_GUARANTEE", pillar: "APPROVAL", message: "Record payment guarantee to unlock approval" });
       } else if (!phases.has("APPROVAL_GRANTED")) {
         signals.push({ type: "WAITING", pillar: "APPROVAL", message: "Waiting for approval authority" });
+      } else if (!phases.has("PAYMENT_GUARANTEE_SET")) {
+        signals.push({ type: "ACTION_REQUIRED", action: "SELECT_FUNDER", pillar: "PAYMENT", message: "Supplier accepted the order; a hotel approver may select an eligible network funder" });
+      } else if (!phases.has("ORDER_CONFIRMED")) {
+        signals.push({ type: "WAITING", pillar: "APPROVAL", message: "Waiting for the funder decision to confirm the order" });
       } else if (!phases.has("RECEIPT_ACCEPTED")) {
         signals.push({ type: "ACTION_REQUIRED", action: "RECEIVE_DELIVERY", pillar: "LOGISTICS", message: "Use HOVIN to record receiving" });
       } else {

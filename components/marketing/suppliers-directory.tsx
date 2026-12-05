@@ -59,7 +59,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   food_ingredients: "#1a5d1a",
   poultry: "#b8860b",
   meat: "var(--accent-base)",
-  seafood: "#1e6091",
+  seafood: "#0A7517",
   dairy: "#4a7c59",
   beverages: "#8B4513",
   linens: "#6b4c7a",

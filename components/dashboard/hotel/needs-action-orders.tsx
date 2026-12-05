@@ -24,6 +24,7 @@ const STATUS_TONE: Record<string, string> = {
   PARTIALLY_DELIVERED: "bg-info/10 text-info border-info/30",
   IN_TRANSIT: "bg-info/10 text-info border-info/30",
   APPROVED: "bg-warning/10 text-warning border-warning/30",
+  SUPPLIER_ACCEPTED: "bg-info/10 text-info border-info/30",
   CONFIRMED: "bg-warning/10 text-warning border-warning/30",
   PENDING_APPROVAL: "bg-warning/10 text-warning border-warning/30",
   DRAFT: "bg-white/[0.04] text-foreground-muted border-border-default",

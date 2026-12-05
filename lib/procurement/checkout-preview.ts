@@ -18,6 +18,10 @@ export function checkoutPreviewTotals(costs: CostBreakdown, settings: CheckoutFe
     taxAmount: costs.taxCost,
     biddingFee: Math.round(biddingFee * 100) / 100,
     biddingFeeRate: rate,
-    orderTotal: Math.round((costs.totalCost + biddingFee) * 100) / 100,
+    // The hotel pays the goods only: merchandise, delivery and VAT. The fee is
+    // the supplier's and is invoiced to the supplier, so it never enters the
+    // hotel-facing total.
+    supplierFeeAmount: Math.round(biddingFee * 100) / 100,
+    orderTotal: Math.round(costs.totalCost * 100) / 100,
   };
 }

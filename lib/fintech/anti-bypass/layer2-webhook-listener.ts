@@ -202,6 +202,11 @@ export async function POST(request: NextRequest) {
 
     // 8. Process payout status
     const now = new Date();
+    const feeSettings = await prisma.platformSettings.findFirst({ select: { platformFeeRate: true }, orderBy: { updatedAt: "desc" } });
+    if (!feeSettings || feeSettings.platformFeeRate === null || feeSettings.platformFeeRate === undefined) {
+      return NextResponse.json({ error: "PLATFORM_FEE_RATE_NOT_SET" }, { status: 503 });
+    }
+    const feeFraction = Number(feeSettings.platformFeeRate) / 100;
     const factoringTx = await prisma.factoringTransaction.create({
       data: {
         tenantId: "SYSTEM", // Will be resolved to actual tenant
@@ -225,10 +230,10 @@ export async function POST(request: NextRequest) {
         disbursementDate: new Date(body.disbursementDate),
         expectedSettlementDate: new Date(body.expectedSettlementDate),
 
-        // HotelsVendors platform fee (2% deducted before disbursement)
-        platformFeeRate: 0.02,
-        platformFeeAmount: Math.round(body.disbursedAmount * 0.02 * 100) / 100,
-        netDisbursement: Math.round((body.disbursedAmount - body.disbursedAmount * 0.02) * 100) / 100,
+        // Platform fee at the PlatformSettings rate
+        platformFeeRate: feeFraction,
+        platformFeeAmount: Math.round(body.disbursedAmount * feeFraction * 100) / 100,
+        netDisbursement: Math.round((body.disbursedAmount - body.disbursedAmount * feeFraction) * 100) / 100,
 
         // Metadata
         processedAt: now,

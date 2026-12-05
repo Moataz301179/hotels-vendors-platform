@@ -1,18 +1,15 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { responseWindowClosed } from '@/lib/procurement/response-window';
-const ACTION_MESSAGES: Record<string, string> = { RFQ_RESPONSE_WINDOW_OPEN: 'The response window is still open. You can select a response after it closes.', RFQ_RESPONSE_WINDOW_CLOSED: 'The response window has closed for this request.' };
 import Link from 'next/link';
 import { Search, SearchX } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
-import { addProductToRequestList, removeRecordedRequestListItems, setRequestListQuantity, type RequestListItem } from '@/lib/procurement/request-list';
+import { addProductToRequestList, persistRequestList, readRequestList, removeRecordedRequestListItems, setRequestListQuantity, type RequestListItem } from '@/lib/procurement/request-list';
 import { OPERATING_GROUPS, operatingCategory } from '@/lib/directory/operating-category';
 import { ProcurementAssistant } from './procurement-assistant';
-import { FeeCalculator } from './fee-calculator';
 
 type Product = { id: string; name: string; sku: string; category: string; images: string[]; unitOfMeasure: string; requestForQuote: boolean };
-type Quote = { id: string; reference: string; quantity: number; currency: string; validUntil: string | null; rfq: { id: string; requestedQty: number; status: string; responseDeadline?: string | null; product: { id: string; name: string; sku: string; unitOfMeasure: string } | null }; cost: { productCost: number | null; deliveryCost: number | null; taxCost: number | null; totalCost: number | null; totalCostState: 'KNOWN' | 'INCOMPLETE' } };
+type Quote = { id: string; reference: string; quantity: number; currency: string; validUntil: string | null; rfq: { id: string; requestedQty: number; status: string; responseDeadline?: string | null; supplierGrantCount?: number; product: { id: string; name: string; sku: string; unitOfMeasure: string } | null }; cost: { productCost: number | null; deliveryCost: number | null; taxCost: number | null; totalCost: number | null; totalCostState: 'KNOWN' | 'INCOMPLETE' } };
 type SourcingRequirement = { id: string; itemName: string | null; unitOfMeasure: string | null; requestedQty: number; status: string; matchingStatus: string; deliveryLocation: string | null; createdAt: string };
 type MarketOffer = { reference: string; productName: string; unitPrice?: number | null; currency?: string; packSize?: string; leadTimeDays?: number | null };
 type MarketCompareResponse = { comparison: { offers: MarketOffer[] } };
@@ -75,9 +72,6 @@ function QuantityStepper({ value, onChange, label, compact }: { value: number; o
 export function ProcurementConsole() {
   const [products, setProducts] = useState<Product[] | null>(null);
   const [quotes, setQuotes] = useState<Quote[]>([]);
-  const [, setClockTick] = useState(0);
-  const [orderCreated, setOrderCreated] = useState(false);
-  useEffect(() => { const timer = window.setInterval(() => setClockTick((tick) => tick + 1), 15000); return () => window.clearInterval(timer); }, []);
   const [requirements, setRequirements] = useState<SourcingRequirement[]>([]);
   const [q, setQ] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -93,8 +87,13 @@ export function ProcurementConsole() {
   const [activePanel, setActivePanel] = useState<WorkbenchPanel>('catalogue');
   const [cardQty, setCardQty] = useState<Record<string, number>>({});
   const [needOpen, setNeedOpen] = useState(false);
+  const [windowHours, setWindowHours] = useState(24);
+  const [earlyReason, setEarlyReason] = useState('');
   const requirementSubmissionKey = useRef<string | null>(null);
   const requestListRef = useRef<HTMLElement | null>(null);
+  const requestListLoaded = useRef(false);
+  useEffect(() => { setRequestList(readRequestList()); requestListLoaded.current = true; }, []);
+  useEffect(() => { if (requestListLoaded.current) persistRequestList(requestList); }, [requestList]);
 
   async function load() {
     setBusy(true);
@@ -119,8 +118,6 @@ export function ProcurementConsole() {
     const params = new URL(window.location.href).searchParams;
     const initialProduct = params.get('product') ?? '';
     const initialCategory = params.get('category') ?? '';
-    const initialItemName = params.get('itemName')?.trim() ?? '';
-    const catalogRef = params.get('catalogRef')?.trim() ?? '';
     const catalogReferenceId = params.get('catalogReference')?.trim() ?? '';
     Promise.all([
       requestJson<{ products: Product[] }>('/api/v2/marketplace?q=' + encodeURIComponent(initialProduct)),
@@ -132,7 +129,6 @@ export function ProcurementConsole() {
     ]).then(([p, c, r, directory]) => {
       if (!active) return;
       setQ(initialProduct);
-      if (initialItemName) { setRequirement((current) => ({ ...current, itemName: initialItemName.slice(0, 240), notes: current.notes || (catalogRef ? `Catalogue reference ${catalogRef}.` : '') })); setNeedOpen(true); }
       if (initialCategory) setSelectedCategory(initialCategory);
       setProducts(p.products); setQuotes(c.quotes); setRequirements(r.rfqs);
       const reference = directory.profiles[0] ?? null;
@@ -157,12 +153,12 @@ export function ProcurementConsole() {
   }
 
   async function act(url: string, body: object, kind: 'rfq' | 'order') {
-    setBusy(true); setMsg(''); setOrderCreated(false);
+    setBusy(true); setMsg('');
     try {
       const result = await requestJson<{ order?: { orderNumber: string } }>(url, { method: 'POST', headers: kind === 'rfq' ? { 'content-type': 'application/json', 'x-idempotency-key': crypto.randomUUID() } : { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-      setMsg(kind === 'rfq' ? 'Sealed sourcing request recorded. Comparable terms appear after vendors respond or the response window closes.' : `Order ${result.order?.orderNumber} recorded for approval.`); setOrderCreated(kind === 'order');
+      setMsg(kind === 'rfq' ? 'Sealed sourcing request recorded. Comparable terms appear after vendors respond or the response window closes.' : `Order ${result.order?.orderNumber} recorded for approval.`);
       await load();
-    } catch (actionError) { setMsg(ACTION_MESSAGES[(actionError as Error).message] ?? (actionError as Error).message); await load().catch(() => undefined); } finally { setBusy(false); }
+    } catch (actionError) { setMsg((actionError as Error).message); } finally { setBusy(false); }
   }
 
   async function submitRequirement(event: React.FormEvent) {
@@ -194,7 +190,7 @@ export function ProcurementConsole() {
     try {
       for (const item of submissionItems) {
         await requestJson('/api/v2/rfq', {
-          method: 'POST', headers: { 'content-type': 'application/json', 'x-idempotency-key': item.idempotencyKey! }, body: JSON.stringify({ productId: item.id, quantity: item.quantity }),
+          method: 'POST', headers: { 'content-type': 'application/json', 'x-idempotency-key': item.idempotencyKey! }, body: JSON.stringify({ productId: item.id, quantity: item.quantity, responseWindowHours: windowHours }),
         });
         recordedProductIds.push(item.id);
       }
@@ -215,7 +211,8 @@ export function ProcurementConsole() {
   const availableCategories = useMemo(() => [...new Set((products ?? []).map((product) => product.category))].sort(), [products]);
   const visibleProducts = useMemo(() => products?.filter((product) => !selectedCategory || product.category === selectedCategory), [products, selectedCategory]);
   const queuedRequirements = requirements.filter((item) => ['PENDING', 'QUEUED', 'QUOTED'].includes(item.status)).length;
-  const approvalReady = quotes.filter((quote) => quote.rfq.status === 'QUOTED' && responseWindowClosed(quote.rfq.responseDeadline) && quote.cost.totalCost !== null).length;
+  const earlyCandidate = quotes.find((quote) => quote.rfq.status === 'QUOTED' && Boolean(quote.rfq.responseDeadline) && new Date(quote.rfq.responseDeadline as string) > new Date() && (quote.rfq.supplierGrantCount ?? 0) === 1 && quote.cost.totalCost !== null && (!quote.validUntil || new Date(quote.validUntil) > new Date())) ?? null;
+  const approvalReady = quotes.filter((quote) => quote.rfq.status === 'QUOTED' && !(quote.rfq.responseDeadline && new Date(quote.rfq.responseDeadline) > new Date()) && quote.cost.totalCost !== null).length;
 
   function chooseArea(group: string) {
     const next = selectedCategory === group ? '' : group;
@@ -241,12 +238,12 @@ export function ProcurementConsole() {
 
   return <section style={{ marginTop: 28 }}>
     <ProcurementAssistant />
-    <FeeCalculator />
     <div className="workbench-statusrow">
       <Link className="workbench-status-pill" href="/orders?view=receiving"><strong>Receiving queue</strong><span>Confirm quantities and attach evidence</span></Link>
       <button type="button" className="workbench-status-pill" onClick={() => setActivePanel('catalogue')}><strong>Sourcing queue</strong><span>{queuedRequirements} in controlled sourcing</span></button>
       <button type="button" className={`workbench-status-pill${approvalReady ? ' with-count' : ''}`} onClick={() => setActivePanel('responses')}><strong>Approval review</strong><span>{approvalReady ? `${approvalReady} ready for decision` : 'No responses ready yet'}</span></button>
     </div>
+    {(error || msg) && <div className="workspace-status" role={error ? 'alert' : 'status'}>{error || msg}{error && <button className="btn btn-ghost" onClick={() => void load()}>Retry</button>}</div>}
     {activePanel === 'catalogue' && <>
     <section className="card procurement-hero" aria-labelledby="catalog-hero-title">
       <div className="procurement-hero-copy">
@@ -262,8 +259,6 @@ export function ProcurementConsole() {
       </form>
     </section>
 
-    {error && <div className="workspace-status" role="alert">{error} <button className="btn btn-ghost" onClick={() => void load()}>Retry</button></div>}
-    {msg && (activePanel as string) !== 'responses' && <div className="workspace-status" role="status">{msg}{orderCreated && <> <Link href="/orders">View orders</Link></>}</div>}
 
     <section className="workspace-catalog-browse" aria-label="Browse the catalogue by operating area">
       <div><span className="eyebrow">Shop by area</span><h2>Where is the product going?</h2></div>
@@ -290,7 +285,7 @@ export function ProcurementConsole() {
 
     <section className="card workspace-request-list" ref={requestListRef} aria-labelledby="request-list-title">
       <div><div className="eyebrow">Your sourcing list</div><h2 id="request-list-title">Choose products, then send one clear request list.</h2><p className="muted">Selections create sealed RFQs. Vendors cannot see each other’s terms; nothing creates a purchase order until your approval.</p></div>
-      {requestList.length ? <><div className="workspace-request-list-items">{requestList.map((item) => <div key={item.id} className="workspace-request-list-item"><div><strong>{item.name}</strong><small>{item.sku} · {item.unitOfMeasure}</small></div><QuantityStepper value={item.quantity} onChange={(next) => setRequestList((current) => setRequestListQuantity(current, item.id, next))} label={item.name} compact /><button type="button" className="btn btn-ghost" onClick={() => setRequestList((current) => setRequestListQuantity(current, item.id, 0))}>Remove</button></div>)}</div><button className="btn btn-blue" disabled={busy} onClick={() => void submitRequestList()}>{busy ? 'Recording requests…' : `Send ${requestList.length} sourcing request${requestList.length === 1 ? '' : 's'}`}</button></> : <div className="workspace-empty"><strong>No products selected yet.</strong><p>Use “Add” on a catalog card, then fine-tune the quantities here once — no retyping, one sealed request per item.</p></div>}
+      {requestList.length ? <><div className="workspace-request-list-items">{requestList.map((item) => <div key={item.id} className="workspace-request-list-item"><div><strong>{item.name}</strong><small>{item.sku} · {item.unitOfMeasure}</small></div><QuantityStepper value={item.quantity} onChange={(next) => setRequestList((current) => setRequestListQuantity(current, item.id, next))} label={item.name} compact /><button type="button" className="btn btn-ghost" onClick={() => setRequestList((current) => setRequestListQuantity(current, item.id, 0))}>Remove</button></div>)}</div><label style={{ display: 'inline-flex', gap: 8, alignItems: 'center', marginRight: 12 }}>Response window<select value={windowHours} onChange={(event) => setWindowHours(Number(event.target.value))}><option value={4}>Same day — 4 hours</option><option value={24}>Planned — 1 business day</option><option value={72}>Technical / complex — 3 days</option></select></label><button className="btn btn-blue" disabled={busy} onClick={() => void submitRequestList()}>{busy ? 'Recording requests…' : `Send ${requestList.length} sourcing request${requestList.length === 1 ? '' : 's'}`}</button></> : <div className="workspace-empty"><strong>No products selected yet.</strong><p>Use “Add” on a catalog card, then fine-tune the quantities here once — no retyping, one sealed request per item.</p></div>}
     </section>
 
     <details className="card procurement-need" open={needOpen} onToggle={(event) => setNeedOpen((event.target as HTMLDetailsElement).open)}>
@@ -323,7 +318,7 @@ export function ProcurementConsole() {
     {!error && products?.length === 0 && <div className="workspace-status"><h2>No verified listings match.</h2><p>Try another area, review market references, or record a controlled sourcing requirement.</p></div>}
     {!error && products && products.length > 0 && visibleProducts?.length === 0 && <div className="workspace-status"><h2>No reviewed listings in this area yet.</h2><p>Choose another area or record a controlled sourcing requirement.</p></div>}
     </>}
-    {activePanel === 'responses' && <section className="card" style={{ padding: 24 }}><div className="eyebrow">Authorized comparison</div><h2>Sealed comparable responses</h2><p className="muted">Offers are anonymous and not ranked only by price. Review delivered total, tax, timing and specification fit; select after the response window closes.</p>{msg && <div className="workspace-status" role="status">{msg}{orderCreated && <> <Link href="/orders">View orders</Link></>}</div>}<div style={{ overflowX: 'auto' }}><table className="table responses-table"><thead><tr><th>Reference</th><th>Requested product</th><th>Quantity</th><th>Product cost</th><th>Delivery</th><th>Tax</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>{quotes.map((quote) => { const responseWindowOpen = !responseWindowClosed(quote.rfq.responseDeadline); return <tr key={quote.id}><td data-label="Reference"><strong>{quote.reference}</strong></td><td data-label="Requested product"><strong>{quote.rfq.product?.name || 'Product record unavailable'}</strong><br /><small className="muted">{quote.rfq.product?.sku || 'SKU unavailable'} · {quote.rfq.product?.unitOfMeasure || 'unit not stated'}</small></td><td data-label="Quantity">{quote.quantity}</td><td data-label="Product cost">{quote.cost.productCost === null ? 'Not stated' : quote.cost.productCost.toLocaleString()} {quote.currency}</td><td data-label="Delivery">{quote.cost.deliveryCost === null ? 'Not stated' : quote.cost.deliveryCost.toLocaleString()}</td><td data-label="Tax">{quote.cost.taxCost === null ? 'Not stated' : quote.cost.taxCost.toLocaleString()}</td><td data-label="Total">{quote.cost.totalCost === null ? 'Incomplete' : quote.cost.totalCost.toLocaleString()}</td><td data-label="Status">{responseWindowOpen ? <>Awaiting window close<br /><small className="muted">{quote.rfq.responseDeadline ? `Selectable after ${new Date(quote.rfq.responseDeadline).toLocaleString()}` : 'Selectable once the response deadline is confirmed'}</small></> : quote.rfq.status}</td><td data-label="Action">{quote.rfq.status === 'QUOTED' && !responseWindowOpen && quote.cost.totalCost !== null && (!quote.validUntil || new Date(quote.validUntil) > new Date()) && <button className="btn btn-blue" disabled={busy} onClick={() => void act('/api/v2/quotes/accept', { quoteId: quote.id }, 'order')}>Select for approval</button>}</td></tr>; })}</tbody></table>{!quotes.length && !error && <p className="muted">No commercial responses received yet. Comparable terms appear after a vendor responds.</p>}</div></section>}
+    {activePanel === 'responses' && <section className="card" style={{ padding: 24 }}><div className="eyebrow">Authorized comparison</div><h2>Sealed comparable responses</h2><p className="muted">Offers are anonymous and not ranked only by price. Review delivered total, tax, timing and specification fit; select after the response window closes.</p><div style={{ overflowX: 'auto' }}><table className="table"><thead><tr><th>Reference</th><th>Requested product</th><th>Quantity</th><th>Product cost</th><th>Delivery</th><th>Tax</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>{quotes.map((quote) => { const responseWindowOpen = Boolean(quote.rfq.responseDeadline && new Date(quote.rfq.responseDeadline) > new Date()); return <tr key={quote.id}><td><strong>{quote.reference}</strong></td><td><strong>{quote.rfq.product?.name || 'Product record unavailable'}</strong><br /><small className="muted">{quote.rfq.product?.sku || 'SKU unavailable'} · {quote.rfq.product?.unitOfMeasure || 'unit not stated'}</small></td><td>{quote.quantity}</td><td>{quote.cost.productCost === null ? 'Not stated' : quote.cost.productCost.toLocaleString()} {quote.currency}</td><td>{quote.cost.deliveryCost === null ? 'Not stated' : quote.cost.deliveryCost.toLocaleString()}</td><td>{quote.cost.taxCost === null ? 'Not stated' : quote.cost.taxCost.toLocaleString()}</td><td>{quote.cost.totalCost === null ? 'Incomplete' : quote.cost.totalCost.toLocaleString()}</td><td>{quote.rfq.status === 'QUOTED' && responseWindowOpen ? 'Responses open' : quote.rfq.status.replaceAll('_', ' ')}</td><td>{quote.rfq.status === 'QUOTED' && !responseWindowOpen && quote.cost.totalCost !== null && (!quote.validUntil || new Date(quote.validUntil) > new Date()) && <button className="btn btn-blue" disabled={busy} onClick={() => void act('/api/v2/quotes/accept', { quoteId: quote.id }, 'order')}>Select for approval</button>}</td></tr>; })}</tbody></table>{!quotes.length && !error && <p className="muted">No commercial responses received yet. Comparable terms appear after a vendor responds.</p>}{earlyCandidate && <div style={{ marginTop: 18, paddingTop: 18, borderTop: '1px solid var(--line)' }}><strong>Select now and close the supplier window early</strong><p className="muted" style={{ maxWidth: 720 }}>This ends the supplier&apos;s response window early for this request. It is recorded as a deliberate exception on the order and in the audit trail, with the reason you type below. It is only offered when a request is assigned to a single supplier; a competitive request keeps its sealed window.</p><input maxLength={500} value={earlyReason} onChange={(event) => setEarlyReason(event.target.value)} placeholder="Why is this decision being taken before the window closes? (at least 10 characters)" style={{ minWidth: 420, maxWidth: '100%' }} /><div style={{ marginTop: 10 }}><button className="btn btn-blue" disabled={busy || earlyReason.trim().length < 10} onClick={() => void act('/api/v2/quotes/accept', { quoteId: earlyCandidate.id, exceptionReason: earlyReason.trim() }, 'order')}>{busy ? 'Recording…' : 'Close the window and select this offer'}</button></div></div>}</div></section>}
     {requestList.length > 0 && activePanel === 'catalogue' && <div className="request-fab-wrap" aria-hidden={true}>
       <button type="button" className="btn btn-blue request-fab" onClick={() => requestListRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
         {requestList.length} item{requestList.length === 1 ? '' : 's'} in the sourcing list · view ⌄

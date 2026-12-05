@@ -157,7 +157,7 @@ export function explainSmartFix(fix: SmartFix): SmartFixExplanation {
       reason:
         "This order qualifies for non-recourse factoring. The supplier will be paid early, and you maintain standard payment terms.",
       whatHappens:
-        "A factoring partner will advance 90% of the invoice value to the supplier within 24-48 hours. You pay the factoring fee (2%) and platform fee (1.5%).",
+        "A licensed factoring partner decides whether to advance value to the supplier. The hotel's quoted order total does not change.",
       beforeState: "Order pending — no payment guarantee",
       afterState: "Order confirmed — supplier payment guaranteed via factoring",
     },

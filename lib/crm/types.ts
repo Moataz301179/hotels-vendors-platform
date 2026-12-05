@@ -60,7 +60,7 @@ export interface CRMDashboardStats {
 
 export const PIPELINE_STAGES: PipelineStage[] = [
   { id: 'new', name: 'New', nameAr: 'جديد', order: 0, probability: 10, color: '#6B7280' },
-  { id: 'contacted', name: 'Contacted', nameAr: 'تم التواصل', order: 1, probability: 25, color: '#3B82F6' },
+  { id: 'contacted', name: 'Contacted', nameAr: 'تم التواصل', order: 1, probability: 25, color: '#473F50' },
   { id: 'qualified', name: 'Qualified', nameAr: 'مؤهل', order: 2, probability: 40, color: '#8B5CF6' },
   { id: 'proposal', name: 'Proposal Sent', nameAr: 'تم إرسال العرض', order: 3, probability: 60, color: '#F59E0B' },
   { id: 'negotiation', name: 'Negotiation', nameAr: 'تفاوض', order: 4, probability: 75, color: '#EF4444' },

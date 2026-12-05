@@ -18,6 +18,25 @@ import { FieldShade } from "../components/FieldShade";
 import { Button, Field, Group, Notice, Pan, Row, Status, T, Wordmark, factLabel } from "../components/ui";
 import { type BundlePromotion } from "../market/commodities";
 
+const ORDER_STATUS_KEYS: Record<string, MessageKey> = {
+  DRAFT: "order.status.DRAFT",
+  PENDING_APPROVAL: "order.status.PENDING_APPROVAL",
+  APPROVED: "order.status.APPROVED",
+  SUPPLIER_ACCEPTED: "order.status.SUPPLIER_ACCEPTED",
+  CONFIRMED: "order.status.CONFIRMED",
+  IN_TRANSIT: "order.status.IN_TRANSIT",
+  PARTIALLY_DELIVERED: "order.status.PARTIALLY_DELIVERED",
+  DELIVERED: "order.status.DELIVERED",
+  REJECTED: "order.status.REJECTED",
+  DISPUTED: "order.status.DISPUTED",
+  CANCELLED: "order.status.CANCELLED",
+};
+
+function orderStatusLabel(status: string, t: (key: MessageKey) => string) {
+  const key = ORDER_STATUS_KEYS[status];
+  return key ? t(key) : status;
+}
+
 export function ChromeBar() {
   return (
     <View style={{ backgroundColor: colors.chrome }}>
@@ -63,7 +82,7 @@ function initialsFor(label: string): string {
 function SurfaceHeader({ icon, title, subtitle }: { icon: keyof typeof Ionicons.glyphMap; title: string; subtitle?: string }) {
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-      <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+      <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)", borderWidth: 1, borderColor: colors.frame }}>
         <Ionicons name={icon} size={22} color={colors.blue} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
@@ -77,7 +96,7 @@ function SurfaceHeader({ icon, title, subtitle }: { icon: keyof typeof Ionicons.
 function EmptyCard({ icon, title, hint }: { icon: keyof typeof Ionicons.glyphMap; title: string; hint?: string }) {
   return (
     <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
-      <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+      <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)", borderWidth: 1, borderColor: colors.frame }}>
         <Ionicons name={icon} size={26} color={colors.blue} />
       </View>
       <T kind="label">{title}</T>
@@ -98,7 +117,7 @@ function ActionCard({ icon, title, detail, onPress, testID, accent = false }: { 
         backgroundColor: colors.paperRaised, padding: 14,
       })}
     >
-      <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: accent ? colors.blue : "rgba(91,146,254,0.16)" }}>
+      <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: accent ? colors.blue : "rgba(10,117,23,0.16)" }}>
         <Ionicons name={icon} size={20} color={accent ? colors.onBlue : colors.blue} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
@@ -147,6 +166,7 @@ export function HomeSurface({
   onOpenProposal,
   onOpenTask,
   onOpenCatalog,
+  onOpenStock,
   onOpenAssistant,
   refreshing,
   onRefresh,
@@ -159,6 +179,7 @@ export function HomeSurface({
   onOpenProposal: (proposal: PhoneProposal) => void;
   onOpenTask: (task: PhoneTask) => void;
   onOpenCatalog?: () => void;
+  onOpenStock?: () => void;
   onOpenAssistant?: () => void;
   refreshing?: boolean;
   onRefresh?: () => void;
@@ -176,7 +197,7 @@ export function HomeSurface({
         <ImageBackground source={require("../../assets/receiving-field.jpg")} style={{ minHeight: 224, justifyContent: "flex-end" }} imageStyle={{ opacity: 0.9 }}>
           <LinearGradient colors={["rgba(48,50,52,0.05)", "rgba(48,50,52,0.88)", "rgba(48,50,52,0.98)"]} style={{ paddingHorizontal: 18, paddingTop: 40, paddingBottom: 16, gap: 6 }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.22)" }}>
+              <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.22)" }}>
                 <Ionicons name="scan-outline" size={18} color={colors.blue} />
               </View>
               <T kind="caption" tone="muted">{t("home.hero.eyebrow")}</T>
@@ -207,7 +228,7 @@ export function HomeSurface({
           style={({ pressed }) => ({
             flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 16,
             borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame,
-            backgroundColor: "rgba(91,146,254,0.12)", padding: 14,
+            backgroundColor: "rgba(10,117,23,0.12)", padding: 14,
           })}
         >
           <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: colors.blue }}>
@@ -241,7 +262,7 @@ export function HomeSurface({
                   backgroundColor: colors.paperRaised, padding: 12,
                 })}
               >
-                <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+                <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)" }}>
                   <Ionicons name="repeat-outline" size={19} color={colors.blue} />
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
@@ -263,6 +284,7 @@ export function HomeSurface({
           {home.plan.capabilities.includes("catalog") && onOpenCatalog ? <Button label={t("work.catalog")} tone="quiet" onPress={onOpenCatalog} /> : null}
         </View>
       ) : <ProposalBlock tone="white" proposal={home.proposal} onPress={() => onOpenProposal(home.proposal)} />}
+      {home.plan.capabilities.includes("update-stock") && onOpenStock ? <Button label={t("stock.open")} onPress={onOpenStock} testID="open-stock" /> : null}
       <View style={{ gap: space.sm }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <T kind="caption" tone="muted">{t("home.queue")}</T>
@@ -275,7 +297,7 @@ export function HomeSurface({
         {home.tasks.length === 0 ? (
           <MotionEnter>
             <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
-              <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+              <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)", borderWidth: 1, borderColor: colors.frame }}>
                 <Ionicons name="file-tray-outline" size={26} color={colors.blue} />
               </View>
               <T kind="label">{t("home.empty.visual")}</T>
@@ -302,7 +324,7 @@ export function HomeSurface({
                     })}
                   >
                     <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                      <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(91,146,254,0.16)" }}>
+                      <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)" }}>
                         <Ionicons name={icon} size={20} color={colors.blue} />
                       </View>
                       <View style={{ flex: 1, gap: 2 }}>
@@ -660,7 +682,7 @@ export function OrdersSurface({
             <MotionEnter key={order.id} index={index}>
               <Row
                 title={order.orderNumber}
-                detail={order.supplierName ? `${order.status} · ${order.supplierName}` : order.status}
+                detail={[orderStatusLabel(order.status, t), order.supplierName, order.paymentGuaranteeReference ? `${t("orders.guarantee")} ${order.paymentGuaranteeReference}` : null].filter(Boolean).join(" · ")}
                 onPress={() => onOpen(order.id)}
                 hairline={index < orders.length - 1}
                 testID={`order-${order.id}`}
@@ -697,7 +719,7 @@ export function TrackingSurface({
     <Page testID={testID}>
       <T kind="caption" tone="muted">{t("tracking.referred")}</T>
       <T kind="title">{detail.orderNumber}</T>
-      <Status label={detail.status} tone="blue" />
+      <Status label={orderStatusLabel(detail.status, t)} tone="blue" />
       <ProcurementStageRail stage={stage} />
       <Pan>
         <CheckpointRail checkpoints={detail.checkpoints} orderStatus={detail.status} />
@@ -848,7 +870,7 @@ export function HandoffSurface({ queued = 0, onOpenDesk, testID = "screen-handof
   return (
     <Page testID={testID}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(80,144,240,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+        <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)", borderWidth: 1, borderColor: colors.frame }}>
           <Ionicons name="swap-horizontal" size={22} color={colors.blue} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
@@ -871,7 +893,7 @@ export function HandoffSurface({ queued = 0, onOpenDesk, testID = "screen-handof
 
       <View testID="handoff-empty">
         <Pan style={{ alignItems: "center", gap: 8, paddingVertical: 26 }}>
-          <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(80,144,240,0.16)", borderWidth: 1, borderColor: colors.frame }}>
+          <View style={{ width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)", borderWidth: 1, borderColor: colors.frame }}>
             <Ionicons name="swap-horizontal-outline" size={26} color={colors.blue} />
           </View>
           <T kind="label">{t("handoff.empty")}</T>

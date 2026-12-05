@@ -6016,11 +6016,18 @@ button:disabled {
   margin: 0;
   font-size: 13px;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 .drawer-table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
+}
+/* A grid item's min-width defaults to auto, so this section would grow to the
+   table's min-content width, the scroll wrapper would never scroll and the
+   drawer would clip the money columns. */
+.drawer-section {
+  min-width: 0;
 }
 .drawer-totals {
   display: grid;
@@ -6101,6 +6108,20 @@ button:disabled {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 9px;
+}
+.drawer-receipts strong,
+.drawer-invoices strong,
+.drawer-trail strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* A row of an unbreakable GRN id plus a pill is wider than a 390px drawer, and
+   a flex item cannot shrink below its min-content width, so the timestamp was
+   pushed outside the row box. Let the identifiers break instead. */
+.drawer-receipts li,
+.drawer-invoices li,
+.drawer-trail li {
+  min-width: 0;
 }
 .drawer-receipts strong,
 .drawer-invoices strong {
