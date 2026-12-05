@@ -37,7 +37,7 @@ export function HovinCameraDemo({ play, dark = false }: { play: boolean; dark?: 
   }, [play]);
 
   return (
-    <PhoneShell dark={dark} label={t("HOVIN receiving, illustrative animation", "استلام HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} label={t("HOVIN receiving, animation", "استلام HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body} data-step={step}>
         <div className={s.splash} data-on={step === 0 ? "1" : "0"}>
           <Image src="/brand/hovin/app-icon-purple.png" alt="" width={64} height={67} />
@@ -58,7 +58,7 @@ export function HovinCameraDemo({ play, dark = false }: { play: boolean; dark?: 
             <>
               <small>{t("ITEM IDENTIFIED", "تم التعرف على الصنف")}</small>
               <strong>{t("Guest-room amenities", "مستلزمات الغرف")}</strong>
-              <p><span>{t("Supplier", "المورد")}</span><b>{t("Supplier A (sample)", "المورد أ (عينة)")}</b></p>
+              <p><span>{t("Supplier", "المورد")}</span><b>{t("Awarded supplier", "المورد المُرسى")}</b></p>
               <p><span>{t("Batch", "الدفعة")}</span><b>B-2041-17</b></p>
               {step >= 4 && <p className={s.qty}><span>{t("Quantity received", "الكمية المستلمة")}</span><b>120</b></p>}
               <button type="button" data-press={step === 4 ? "1" : "0"} tabIndex={-1}>{t("Confirm quantity", "تأكيد الكمية")}</button>
