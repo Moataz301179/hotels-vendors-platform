@@ -6071,3 +6071,106 @@ model PublisherItem {
   @@index([tenantId, publisherSlug])
   @@index([tenantId, dnaCategory])
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Payment release protections (write-ahead record, idempotency, reconciliation)
+// Additive only. The migration that creates these tables is idempotent and has
+// not been applied anywhere; it needs the reviewer and a fresh backup first.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum ReleaseStatus {
+  INTENT
+  SUBMITTING
+  UNKNOWN_OUTCOME
+  SUBMITTED
+  CONFIRMED
+  FAILED
+  VOID
+}
+
+model PaymentRelease {
+  id                  String        @id @default(cuid())
+  tenantId            String
+  funder              String
+  invoiceId           String
+  orderId             String?
+  supplierId          String?
+  amount              Decimal       @db.Decimal(12, 2)
+  currency            String        @default("EGP")
+  status              ReleaseStatus @default(INTENT)
+  idempotencyKey      String        @unique
+  payloadHash         String
+  payloadSnapshot     String
+  recordHash          String
+  attemptCount        Int           @default(0)
+  version             Int           @default(0)
+  nextAttemptAt       DateTime?
+  lastError           String?
+  funderInstructionId String?
+  funderFundingId     String?
+  submittedAt         DateTime?
+  confirmedAt         DateTime?
+  releasedByUserId    String?
+  releasedByRole      String?
+  approvedByUserId    String?
+  approvedByRole      String?
+  approvedAt          DateTime?
+  anomaly             String?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  attempts PaymentReleaseAttempt[]
+  events   PaymentReleaseEvent[]
+
+  @@index([tenantId, status])
+  @@index([status, nextAttemptAt])
+  @@index([invoiceId])
+  @@index([funder, funderInstructionId])
+}
+
+model PaymentReleaseAttempt {
+  id                  String   @id @default(cuid())
+  releaseId           String
+  attemptNo           Int
+  idempotencyKey      String
+  startedAt           DateTime @default(now())
+  finishedAt          DateTime?
+  outcome             String
+  httpStatus          Int?
+  funderInstructionId String?
+  errorClass          String?
+  errorMessage        String?
+  release             PaymentRelease @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+
+  @@unique([releaseId, attemptNo])
+  @@index([idempotencyKey])
+}
+
+model PaymentReleaseEvent {
+  id        String   @id @default(cuid())
+  releaseId String
+  seq       Int
+  type      String
+  prevHash  String?
+  hash      String
+  at        DateTime @default(now())
+  actor     String?
+  detail    String?
+  release   PaymentRelease @relation(fields: [releaseId], references: [id], onDelete: Cascade)
+
+  @@unique([releaseId, seq])
+}
+
+model FunderEventLog {
+  id          String   @id @default(cuid())
+  funder      String
+  eventId     String
+  eventType   String
+  payloadHash String
+  receivedAt  DateTime @default(now())
+  processedAt DateTime?
+  outcome     String?
+
+  @@unique([funder, eventId])
+  @@index([receivedAt])
+}

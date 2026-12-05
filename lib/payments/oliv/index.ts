@@ -330,7 +330,10 @@ export class OlivFinanceAdapter implements FactoringPartnerAdapter {
     };
   }
 
-  async submitInstruction(invoice: InvoiceDataForPartner): Promise<{
+  async submitInstruction(
+    invoice: InvoiceDataForPartner,
+    options?: { idempotencyKey?: string }
+  ): Promise<{
     success: boolean;
     instructionId: string;
     partnerFundingId: string;
@@ -343,7 +346,9 @@ export class OlivFinanceAdapter implements FactoringPartnerAdapter {
       estimated_disbursement_date: string;
     }>("/factoring-instructions", {
       method: "POST",
-      headers: { "Idempotency-Key": invoice.invoiceId },
+      // The caller owns the key so it stays stable across retries and is the
+      // same key HV recorded write-ahead. Falls back to the invoice id.
+      headers: { "Idempotency-Key": options?.idempotencyKey ?? invoice.invoiceId },
       body: JSON.stringify({
         invoice_number: invoice.invoiceNumber,
         eta_uuid: invoice.etaUuid,
@@ -358,6 +363,44 @@ export class OlivFinanceAdapter implements FactoringPartnerAdapter {
       instructionId: res.instruction_id,
       partnerFundingId: res.funding_id,
       estimatedDisbursementDate: res.estimated_disbursement_date,
+    };
+  }
+
+  /**
+   * Authoritative read used by resume: does the funder already hold an
+   * instruction for this invoice under this idempotency key?
+   *
+   * ASSUMPTION: Oliv exposes instruction lookup by invoice id with the key
+   * echoed back. Confirm the exact path and response shape against Oliv's API
+   * documentation before this is used against the live funder.
+   */
+  async findInstructionByInvoice(input: {
+    invoiceId: string;
+    idempotencyKey: string;
+  }): Promise<{ instructionId: string; fundingId: string; status: string; disbursedAt?: Date } | null> {
+    requireLiveFunderConfiguration(!!OLIV_API_KEY && !!OLIV_WEBHOOK_SECRET, USE_MOCK);
+    const res = await olivFetch<{
+      instructions?: Array<{
+        instruction_id: string;
+        funding_id: string;
+        status: string;
+        idempotency_key?: string;
+        invoice_id?: string;
+        disbursed_at?: string;
+      }>;
+    }>(
+      `/factoring-instructions?invoice_id=${encodeURIComponent(input.invoiceId)}` +
+        `&idempotency_key=${encodeURIComponent(input.idempotencyKey)}`
+    );
+    const match = (res.instructions ?? []).find(
+      row => row.idempotency_key === input.idempotencyKey || row.invoice_id === input.invoiceId
+    );
+    if (!match) return null;
+    return {
+      instructionId: match.instruction_id,
+      fundingId: match.funding_id,
+      status: match.status,
+      disbursedAt: match.disbursed_at ? new Date(match.disbursed_at) : undefined,
     };
   }
 
