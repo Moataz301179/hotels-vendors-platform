@@ -365,9 +365,9 @@ export function HomepageEditorial({
   return (
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
-      <HomeDecisionView />
 
       <HomeSlideCarousel />
+      <HomeDecisionView />
 
       <HomeAudience />
 
