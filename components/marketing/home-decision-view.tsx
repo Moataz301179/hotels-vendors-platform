@@ -354,6 +354,180 @@ export function HomeDecisionView() {
                       </span>
                     </button>
                   ))}
+                </section>
+
+                <button
+                  type="button"
+                  className={styles.detailsToggle}
+                  aria-expanded={detailsOpen}
+                  aria-controls="exec-details"
+                  onClick={() => setDetailsOpen((open) => !open)}
+                >
+                  {detailsOpen ? T("Hide details", "إخفاء التفاصيل") : T("Show details", "عرض التفاصيل")}
+                </button>
+
+                <div id="exec-details" className={styles.detailsWrap} data-open={detailsOpen ? "1" : "0"}>
+                <section className={`${styles.panel} ${styles.variancePanel}`} aria-labelledby="exec-variance-title">
+                  <div className={styles.panelHead}>
+                    <h3 id="exec-variance-title" className={styles.panelTitle}>{T("Variance ledger", "سجل الفروق")}</h3>
+                    <span className={styles.panelMeta}>{T("PO · GRN · INV", "PO · GRN · INV")}</span>
+                  </div>
+                  <div className={styles.ledgerHead} aria-hidden="true">
+                    <span>{T("Item", "الصنف")}</span>
+                    <span className={styles.ledgerNum}>PO</span>
+                    <span className={styles.ledgerNum}>GRN</span>
+                    <span className={styles.ledgerNum}>INV</span>
+                    <span className={styles.ledgerNum}>Δ</span>
+                    <span className={styles.ledgerNum}>{T("Held", "معلق")}</span>
+                  </div>
+                  {rows.map((row) => {
+                    const delta = row.grn - row.qty;
+                    const cells = (
+                      <>
+                        <span className={styles.ledgerItem}>{ar ? row.ar : row.en}</span>
+                        <span className={styles.ledgerNum}><bdi dir="ltr">{row.qty.toLocaleString("en-US")}</bdi></span>
+                        <span className={styles.ledgerNum}><bdi dir="ltr">{row.grn.toLocaleString("en-US")}</bdi></span>
+                        <span className={styles.ledgerNum}><bdi dir="ltr">{row.inv.toLocaleString("en-US")}</bdi></span>
+                        <span className={styles.ledgerNum} data-tone={delta < 0 ? "variance" : undefined}>
+                          <bdi dir="ltr">{delta}</bdi>
+                          {delta < 0 ? (
+                            <span className={styles.srOnly}>{T("short by 2 units", "نقص وحدتين")}</span>
+                          ) : null}
+                        </span>
+                        <span className={styles.ledgerNum}>
+                          <bdi dir="ltr">{row.held ? money(row.held) : "0"}</bdi>
+                        </span>
+                      </>
+                    );
+                    return row.held > 0 ? (
+                      <button
+                        key={row.id}
+                        ref={exceptionRow}
+                        type="button"
+                        className={styles.ledgerRow}
+                        data-held="1"
+                        data-selected={row.id === selected.id ? "1" : undefined}
+                        aria-expanded={exceptionOpen}
+                        aria-controls="exec-exception"
+                        onClick={toggleException}
+                      >
+                        {cells}
+                      </button>
+                    ) : (
+                      <div
+                        key={row.id}
+                        className={styles.ledgerRow}
+                        data-selected={row.id === selected.id ? "1" : undefined}
+                      >
+                        {cells}
+                      </div>
+                    );
+                  })}
+
+                  <div className={styles.exceptionSlot}>
+                    {exceptionOpen ? (
+                      <div id="exec-exception" className={styles.exceptionDrawer} role="region" aria-label={T("Dock exception", "استثناء الرصيف")}>
+                        <p>{T("GRN received 133 of 135 · short 2", "استلم GRN 133 من 135 · نقص 2")}</p>
+                        <p>{T("Unit EGP 299 · Held EGP 598", "سعر الوحدة EGP 299 · معلق EGP 598")}</p>
+                        <p>
+                          {T(
+                            "Dock exception · short 2 on bed linen; damaged units hold the same amount until GRN, PO and INV agree.",
+                            "استثناء الرصيف · نقص 2 في أطقم السرير؛ وتحتفظ الوحدات التالفة بالمبلغ نفسه حتى تتطابق GRN وPO والفاتورة.",
+                          )}
+                        </p>
+                        <button type="button" className={styles.exceptionClose} onClick={closeException}>
+                          {T("Close", "إغلاق")}
+                        </button>
+                      </div>
+                    ) : (
+                      <p className={styles.exceptionHint}>
+                        {T("Select the held line to inspect the dock exception.", "اختر البند المعلق لفحص استثناء الرصيف.")}
+                      </p>
+                    )}
+                  </div>
+                </section>
+
+                <section className={`${styles.panel} ${styles.whyPanel}`} aria-labelledby="exec-why-title">
+                  <div className={styles.panelHead}>
+                    <h3 id="exec-why-title" className={styles.panelTitle}>{T("Why this plan", "لماذا هذه الخطة")}</h3>
+                    <span className={styles.panelMeta}>{ar ? selected.ar : selected.en}</span>
+                  </div>
+                  <p className={styles.whyText}>{ar ? rationale.ar : rationale.en}</p>
+                  <div className={styles.tokens}>
+                    {(ar ? rationale.tokensAr : rationale.tokensEn).map((token) => (
+                      <span key={token} className={styles.token}>{token}</span>
+                    ))}
+                  </div>
+                  <div className={styles.evidence}>
+                    <span>{T("Offers compared", "العروض المقارنة")} <b>6</b></span>
+                    <span>{T("Inside window", "داخل النافذة")} <b>3</b></span>
+                    <span>{T("Selected", "المختار")} <b>1</b></span>
+                  </div>
+                </section>
+
+                <section className={`${styles.panel} ${styles.vatPanel}`} aria-labelledby="exec-vat-title">
+                  <div className={styles.panelHead}>
+                    <h3 id="exec-vat-title" className={styles.panelTitle}>{T("VAT and e-invoicing", "الضريبة والفاتورة الإلكترونية")}</h3>
+                    <span className={styles.panelMeta}>{T("14% · Egyptian VAT", "14% · ضريبة مصرية")}</span>
+                  </div>
+                  <dl className={styles.vatGrid}>
+                    <dt>{T("Plan net", "صافي الخطة")}</dt>
+                    <dd><bdi dir="ltr">{money(planNet)}</bdi></dd>
+                    <dt>{T("Held before settlement", "المعلّق قبل التسوية")}</dt>
+                    <dd><bdi dir="ltr">{heldTotal ? `− ${money(heldTotal)}` : money(0)}</bdi></dd>
+                    <dt>{T("Net after hold", "الصافي بعد التعليق")}</dt>
+                    <dd><bdi dir="ltr">{money(netAfterHold)}</bdi></dd>
+                    <dt>{T("VAT 14%", "ضريبة 14%")}</dt>
+                    <dd><bdi dir="ltr">{money(vat)}</bdi></dd>
+                    <dt className={styles.vatTotal}>{T("Total incl. VAT", "الإجمالي شامل الضريبة")}</dt>
+                    <dd className={styles.vatTotal}><bdi dir="ltr">{money(total)}</bdi></dd>
+                  </dl>
+                  <p className={styles.vatNote}>
+                    {T("VAT is 14% of the net after hold.", "ضريبة القيمة المضافة 14% من الصافي بعد التعليق.")}
+                  </p>
+                  <div className={styles.etaRow}>
+                    <div className={styles.etaMain}>
+                      <span className={styles.etaLabel}>
+                        {T("Tax UUID", "معرّف الضريبة")}
+                        <span className={styles.sampleTag}>{T("Illustrative sample", "عينة توضيحية")}</span>
+                      </span>
+                      <bdi dir="ltr" className={styles.etaValue}>ETA-2481-XXXX-0412</bdi>
+                    </div>
+                    <span className={`${styles.badge} ${styles.badgeNeutral}`}>{T("Sample record", "سجل توضيحي")}</span>
+                  </div>
+                  {hasHeld ? (
+                    <p className={styles.heldLine}>{T("Settlement held · 1 exception.", "التسوية معلقة · استثناء واحد.")}</p>
+                  ) : null}
+                </section>
+
+                <div className={`${styles.execApproval} ${styles.detailsApproval}`} data-open={detailsOpen ? "1" : "0"}>
+                  <div className={styles.approver}>
+                    <span>{T("Primary approver · Hotel GM", "المعتمد الأساسي · المدير العام للفندق")}</span>
+                    <b>{T("Ready", "جاهز")}</b>
+                  </div>
+                  <div className={styles.approver}>
+                    <span>{T("Deputy approver · ", "المعتمد البديل · ")}{ar ? property.approverAr : property.approverEn}</span>
+                    <b className={hasHeld ? styles.heldValue : undefined}>{deputyStatus}</b>
+                  </div>
+                  <div className={styles.gateBlock}>
+                    <span className={`${styles.gate} ${hasHeld ? styles.gateHeld : styles.gateReady}`}>{gate}</span>
+                    <small>{T("Agents execute only after both approvals are recorded.", "لا ينفذ الوكلاء إلا بعد تسجيل الاعتمادين.")}</small>
+                  </div>
+                </div>
+                </div>
+              </div>
+
+              <p className={styles.srOnly} aria-live="polite">{announce}</p>
+            </div>
+          </div>
+
+          <div className={styles.cover} ref={cover}>
+            <Image src="/atelier-lobby.jpg" alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")} fill priority sizes="100vw" className={styles.coverPhoto} />
+            <div className={styles.coverScrim} />
+            <p className={styles.scrollHint} aria-hidden="true">{T("Scroll to open the plan", "مرر لفتح الخطة")}</p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
