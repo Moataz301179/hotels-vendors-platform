@@ -1,0 +1,204 @@
+/* Section 1, the integration.
+   Approved palette only: Paper #EFEAE1 · Surface #F6F2EA · Ink #262027 ·
+   Stone #D8D0C2 · Secondary #6B5D6B · Tint #C8BECA.
+   Logical properties throughout: the Arabic layout is a real RTL layout. */
+
+.root {
+  --paper: #efeae1;
+  --surface: #f6f2ea;
+  --ink: #262027;
+  --stone: #d8d0c2;
+  --quiet: #6b5d6b;
+  --tint: #c8beca;
+  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  border-block-start: 1px solid var(--stone);
+}
+
+.shell {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+  padding-block: clamp(56px, 7vw, 104px);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 4.5vw, 72px);
+  align-items: center;
+}
+
+.copy {
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-inline-size: 20ch;
+}
+
+.line {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--quiet);
+  max-inline-size: 44ch;
+}
+
+/* ---------- the flow ---------- */
+
+.stage {
+  min-inline-size: 0;
+}
+
+.sources {
+  /* three even thirds so the drops below each chip land on the bus at 16.6%,
+     50% and 83.4% of the stage width, which is where the svg draws them */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  gap: 10px;
+}
+
+.chip {
+  padding: 7px 12px;
+  border: 1px solid var(--stone);
+  background: var(--surface);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bus {
+  display: block;
+  inline-size: 100%;
+  block-size: 30px;
+  fill: none;
+  stroke: var(--stone);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.bus path {
+  vector-effect: non-scaling-stroke;
+}
+
+.record {
+  border: 1px solid var(--stone);
+  background: var(--surface);
+}
+
+.recordHead {
+  margin: 0;
+  padding: 14px 18px;
+  border-block-end: 1px solid var(--stone);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.fields {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.field {
+  padding: 12px 18px;
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  border-block-end: 1px solid rgb(216 208 194 / 55%);
+  border-inline-end: 1px solid rgb(216 208 194 / 55%);
+}
+
+.field:nth-child(2n) {
+  border-inline-end: 0;
+}
+
+.field:nth-child(n + 3) {
+  border-block-end: 0;
+}
+
+.out {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 1px solid var(--stone);
+  border-block-start: 0;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.fileMark {
+  flex: none;
+  inline-size: 13px;
+  block-size: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+/* ---------- 900 and below ---------- */
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 48px;
+    align-items: start;
+  }
+
+  .title {
+    font-size: clamp(26px, 8vw, 34px);
+    max-inline-size: 24ch;
+  }
+
+  .line {
+    margin-block-start: 12px;
+    font-size: 13.5px;
+  }
+
+  .sources {
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 6px 10px;
+    font-size: 10.5px;
+  }
+
+  .bus {
+    block-size: 24px;
+  }
+
+  .recordHead {
+    padding: 12px 14px;
+    font-size: 12.5px;
+  }
+
+  .field {
+    padding: 10px 14px;
+    font-size: 10px;
+  }
+
+  .out {
+    padding: 13px 14px;
+    font-size: 12.5px;
+  }
+}
