@@ -373,13 +373,13 @@ function ConnectVisual(ar: boolean) {
 }
 
 const SLIDES: readonly Slide[] = [
-  { id: "compare", sample: true, titleEn: "Compare the full total before spend is approved.", titleAr: "قارن أسعار جميع الموردين في مكان واحد.", visual: OffersVisual },
-  { id: "approve", titleEn: "Stop unapproved spend before the order is issued.", titleAr: "اعتمد أي طلب بضغطة واحدة.", visual: PhoneVisual },
-  { id: "invoice", sample: true, titleEn: "Keep PO, GRN and invoice records aligned.", titleAr: "من الطلب إلى الفاتورة، كل شيء في مكان واحد.", visual: InvoiceVisual },
-  { id: "credit", dev: true, titleEn: "Illustrative cash-flow planning, not a financing offer.", titleAr: "قدّم على خط الائتمان الخاص بك برمز UUID عبر شبكتنا، حتى 10 مليون جنيه، معتمد مسبقًا لمشترياتك أو مبيعاتك.", visual: CreditVisual },
-  { id: "stock", sample: true, dev: true, titleEn: "Reorder drafts stay with the buyer for approval.", titleAr: "لن ينفد مخزونك أبدًا.", visual: StockVisual },
-  { id: "savings", sample: true, dev: true, titleEn: "Compare sample receiving differences, not savings promises.", titleAr: "توفير التكاليف قبل الإنفاق.", visual: SavingsVisual },
-  { id: "connect", dev: true, titleEn: "ERP and accounting connections remain in scope review, not live.", titleAr: "اربط نظام ERP والمحاسبة لديك.", visual: ConnectVisual },
+  { id: "compare", sample: true, titleEn: "Compare every supplier's price in one place.", titleAr: "قارن أسعار جميع الموردين في مكان واحد.", visual: OffersVisual },
+  { id: "approve", sample: true, titleEn: "Approve any order with one tap.", titleAr: "اعتمد أي طلب بضغطة واحدة.", visual: PhoneVisual },
+  { id: "invoice", sample: true, titleEn: "From order to invoice, all in one place.", titleAr: "من الطلب إلى الفاتورة، كل شيء في مكان واحد.", visual: InvoiceVisual },
+  { id: "credit", dev: true, titleEn: "Apply for your credit line with your UUID token through the network, up to 10 million EGP, pre-approved for your purchases or sales.", titleAr: "قدّم على خط الائتمان الخاص بك برمز UUID عبر شبكتنا، حتى 10 مليون جنيه، معتمد مسبقًا لمشترياتك أو مبيعاتك.", visual: CreditVisual },
+  { id: "stock", dev: true, titleEn: "You never run out of stock.", titleAr: "لن ينفد مخزونك أبدًا.", visual: StockVisual },
+  { id: "savings", dev: true, titleEn: "Save cost before you spend.", titleAr: "توفير التكاليف قبل الإنفاق.", visual: SavingsVisual },
+  { id: "connect", dev: true, titleEn: "Connect your ERP and accounting.", titleAr: "اربط نظام ERP والمحاسبة لديك.", visual: ConnectVisual },
 ];
 
 /* One shared slide-up motion for every slide: slide i enters from below over its own scroll segment. */
@@ -398,7 +398,9 @@ function SlideLayer({ slide, index, total, progress, ar, still }: { slide: Slide
         <div className={styles.slideHead}>
           <h3>{ar ? slide.titleAr : slide.titleEn}</h3>
         </div>
-        {slide.sample || slide.dev ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
+        {slide.dev
+          ? <span className={styles.sampleTag}>{ar ? "قيد التطوير" : "In development"}</span>
+          : slide.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
         <div className={styles.visual}>{slide.visual(ar)}</div>
       </div>
     </motion.article>
