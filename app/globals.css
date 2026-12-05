@@ -1010,3 +1010,6 @@ html[data-theme="dark"] .btn-blue{color:#DAD8D8;background:var(--blue);border-co
   .drawer .table td{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:3px 12px;border:0;text-align:right}
   .drawer .table td:before{content:attr(data-label);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left}
 }
+
+/* Wide workspace tables scroll inside their own frame instead of widening the page, so a fixed drawer still aligns to the phone. */
+.table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
