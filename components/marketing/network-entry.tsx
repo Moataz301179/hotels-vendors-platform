@@ -15,7 +15,7 @@ const rolesEn = [
     title: "Turn purchasing demand into one accountable operating record.",
     detail: "Bring requirements, approvals, purchase orders and receiving evidence into a workspace built for hotel teams and their properties.",
     facts: ["Control demand and approval authority", "Compare supply without publishing private terms", "Follow the record through delivery and receipt"],
-    href: "/hotels/signup",
+    href: "/hotels/join",
     action: "Register your hotel",
   },
   {
@@ -42,7 +42,7 @@ const rolesEn = [
 
 
 const rolesAr = [
-  { id: "hotel", index: "01", label: "الفنادق", title: "حوّل طلب الشراء إلى سجل تشغيلي واحد موثّق المسؤولية.", detail: "اجمع الاحتياجات والموافقات وأوامر الشراء وأدلة الاستلام في مساحة عمل مصممة لفرق الفنادق وعقاراتها.", facts: ["تحكّم في الطلب وصلاحية الموافقة", "قارن العروض دون نشر الشروط الخاصة", "تابع السجل حتى التسليم والاستلام"], href: "/hotels/signup", action: "سجّل فندقك" },
+  { id: "hotel", index: "01", label: "الفنادق", title: "حوّل طلب الشراء إلى سجل تشغيلي واحد موثّق المسؤولية.", detail: "اجمع الاحتياجات والموافقات وأوامر الشراء وأدلة الاستلام في مساحة عمل مصممة لفرق الفنادق وعقاراتها.", facts: ["تحكّم في الطلب وصلاحية الموافقة", "قارن العروض دون نشر الشروط الخاصة", "تابع السجل حتى التسليم والاستلام"], href: "/hotels/join", action: "سجّل فندقك" },
   { id: "supplier", index: "02", label: "الموردون", title: "لبِّ الطلب المؤهَّل دون كشف موقفك التجاري.", detail: "حافظ على أدلة الكتالوج وردّ عند إسناد عمل مناسب. تبقى هوية المورد محجوبة حتى المرحلة التجارية المصرّح بها.", facts: ["استقبل طلب ضيافة مؤهَّلًا", "أرفق أدلة الكتالوج والأدلة التجارية", "ردّ داخل المسار المضبوط"], href: "/suppliers/signup", action: "سجّل كمورد" },
   { id: "receiving", index: "03", label: "الاستلام", title: "أثبت ما وصل عند نقطة التسليم.", detail: "HOVIN هو مسار الميدان لرموز التسليم وأدلة استلام البضاعة. يؤكد فريق الاستلام الكمية والحالة قبل أن ينتقل السجل.", facts: ["أكّد تسليم الشحنة المسندة", "التقط دليل استلام البضاعة", "أبقِ إجراء الميدان مرتبطًا بالمكتب"], href: "/hovin", action: "تعرّف على HOVIN" },
 ] as const;
