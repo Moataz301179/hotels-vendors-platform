@@ -1,0 +1,10 @@
+.list{display:grid;gap:14px}
+.card{display:grid;gap:14px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.cell{display:grid;gap:4px;align-content:start;min-width:0}
+.cell strong{overflow-wrap:anywhere}
+.reference{overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px;border-top:1px solid var(--line,#DAD8D8)}
+.actions :global(.btn){flex:1 1 140px;min-height:44px}
+.decision{border-top:1px solid var(--line,#DAD8D8);padding-top:14px;display:grid;gap:12px}
+.decision input,.decision textarea{width:100%;box-sizing:border-box;font-size:16px}

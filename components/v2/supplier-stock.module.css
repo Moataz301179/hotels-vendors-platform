@@ -35,3 +35,11 @@
 .blockReason{display:block;font-size:11px;color:#b0432f;margin-top:2px}
 .disclaimer{padding-top:16px;color:var(--muted);font-size:12px;line-height:1.5}
 @media(max-width:760px){.hero{flex-direction:column;align-items:flex-start}.table{font-size:11px}.uploadArea{flex-direction:column;align-items:stretch}.uploadArea label{min-width:0;width:100%}}
+
+.manualForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.manualForm label{display:grid;gap:6px;font-size:13px;min-width:0}
+.manualForm input{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;padding:0 12px}
+.manualForm>p,.manualSubmit{grid-column:1/-1}
+.manualHint{margin:0;font-size:13px}
+.manualSubmit{min-height:48px}
+@media (max-width:520px){.manualForm{grid-template-columns:minmax(0,1fr)}}

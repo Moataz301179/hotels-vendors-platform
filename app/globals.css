@@ -974,3 +974,5 @@ html[data-theme="dark"] .btn-blue{color:#DAD8D8;background:var(--blue);border-co
 .hv-preview-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.7}
 .hv-preview-steps span{color:#0A090C;font-family:var(--font-mono);font-size:11px}
 .hv-preview-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px}
+
+.btn-accent,.btn-accent:hover,.btn-accent:focus-visible{background:#0A7517;color:#DAD8D8;border-color:#0A7517}.btn-accent:hover{background:#0A090C;border-color:#0A090C}

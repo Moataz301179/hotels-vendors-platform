@@ -37,6 +37,11 @@ export function SupplierStockClient() {
   const [previewHash, setPreviewHash] = useState('');
   const [inventoryCount, setInventoryCount] = useState<number | null>(null);
   const [inventory, setInventory] = useState<StoredStock[]>([]);
+  const emptyManual = { sku: '', barcode: '', size: '', batch: '', expiry: '', quantity: '', creditPrice: '', cashPrice: '' };
+  const [manual, setManual] = useState(emptyManual);
+  const [manualBusy, setManualBusy] = useState(false);
+  const [manualMessage, setManualMessage] = useState('');
+  const [manualError, setManualError] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -154,14 +159,41 @@ export function SupplierStockClient() {
     }
   };
 
+  const manualCredit = Number(manual.creditPrice);
+  const manualCash = Number(manual.cashPrice);
+  const manualGapPct = manualCredit > 0 && manual.cashPrice !== '' ? ((manualCredit - manualCash) / manualCredit) * 100 : null;
+  const manualReady = manual.sku.trim() !== '' && manual.quantity !== '' && Number.isInteger(Number(manual.quantity)) && Number(manual.quantity) >= 0
+    && manualCredit > 0 && manual.cashPrice !== '' && manualCash >= 0 && manualGapPct !== null && manualGapPct >= 8;
+
+  async function addManual(event: React.FormEvent) {
+    event.preventDefault();
+    if (!manualReady) return;
+    setManualBusy(true); setManualError(''); setManualMessage('');
+    try {
+      const sku = manual.sku.trim();
+      const data = await requestJson<{ created: number; updated: number; rejected: number; errors: { sku: string; error: string }[] }>('/api/v2/supplier/stock', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ source: 'MANUAL', mode: 'CONFIRM', notes: 'Added by hand on the stock screen', items: [{
+          sku, supplierSku: sku, barcode: manual.barcode.trim() || null, size: manual.size.trim() || null, batch: manual.batch.trim() || null,
+          expiry: manual.expiry.trim() || null, quantity: Number(manual.quantity), unitOfMeasure: unit, location: stockLocation,
+          creditPrice: manualCredit, cashPrice: manualCash,
+        }] }),
+      });
+      if (data.rejected || data.errors?.length) { setManualError('This product was not accepted. Check the SKU and that the cash price is at least 8% below the credit price.'); }
+      else { setManualMessage(data.updated ? `Stock for ${sku} updated.` : `${sku} added to your stock.`); setManual(emptyManual); await loadInventory(); }
+    } catch (error) { setManualError(error instanceof Error && !/^[A-Z0-9_]{4,}$/.test(error.message) ? error.message : 'Could not save this product. Check your details and try again.'); }
+    finally { setManualBusy(false); }
+  }
+  const setField = (key: keyof typeof emptyManual) => (event: React.ChangeEvent<HTMLInputElement>) => setManual(current => ({ ...current, [key]: event.target.value }));
+
   const blockedCount = results.filter(r => r.blocked).length;
 
   return <div className={styles.surface}>
     <header className={styles.hero}>
       <div>
-        <span className="eyebrow">Supplier Stock Upload</span>
-        <h2>Review stock before saving.</h2>
-        <p>Use an Excel file with sku, barcode, size, batch, expiry, qty, creditPrice and cashPrice. Rows that need correction are shown before anything is saved.</p>
+        <span className="eyebrow">Supplier stock</span>
+        <h2>Add stock by hand or from a spreadsheet.</h2>
+        <p>Add a product below, or use an Excel file with sku, barcode, size, batch, expiry, qty, creditPrice and cashPrice. Rows that need correction are shown before anything is saved.</p>
       </div>
       <div className={styles.metrics} aria-label="Stock upload summary">
         <div className={styles.metric}><span>Rows</span><strong>{results.length}</strong></div>
@@ -169,9 +201,35 @@ export function SupplierStockClient() {
       </div>
     </header>
 
-    {inventory.length>0 ? <section className={styles.section} aria-labelledby="stored-stock-title"><div className={styles.sectionHead}><div><span className="eyebrow">Stored stock</span><h2 id="stored-stock-title">Current supplier stock</h2><p>Product names come from your catalogue records.</p></div><CheckCircle2 size={24} aria-hidden="true" /></div><div className={styles.table}><table className="table"><thead><tr><th>Product</th><th>Quantity</th><th>Credit</th><th>Cash</th><th>Location</th></tr></thead><tbody>{inventory.slice(0,8).map(row=><tr key={row.stockId}><td><strong>{row.productName||'Catalogue item'}</strong></td><td>{row.quantity} {row.unitOfMeasure}</td><td>{row.creditPrice==null?'—':`${row.creditPrice.toLocaleString()} EGP`}</td><td>{row.cashPrice==null?'—':`${row.cashPrice.toLocaleString()} EGP`}</td><td>{row.location}</td></tr>)}</tbody></table></div></section>:null}
+    {inventory.length>0 ? <section className={styles.section} aria-labelledby="stored-stock-title"><div className={styles.sectionHead}><div><span className="eyebrow">Stored stock</span><h2 id="stored-stock-title">Current supplier stock</h2><p>Product names come from your catalogue records.</p></div><CheckCircle2 size={24} aria-hidden="true" /></div><div className={styles.table}><table className="table"><thead><tr><th>Product</th><th>Quantity</th><th>Credit</th><th>Cash</th><th>Location</th></tr></thead><tbody>{inventory.slice(0,8).map(row=><tr key={row.stockId}><td><strong>{row.productName||row.sku}</strong></td><td>{row.quantity} {row.unitOfMeasure}</td><td>{row.creditPrice==null?'—':`${row.creditPrice.toLocaleString()} EGP`}</td><td>{row.cashPrice==null?'—':`${row.cashPrice.toLocaleString()} EGP`}</td><td>{row.location}</td></tr>)}</tbody></table></div></section>:null}
 
     {errors.length > 0 && <div className={`${styles.notice} ${styles.noticeError}`} role="alert"><ul>{errors.map((e, i) => <li key={i}>{e}</li>)}</ul></div>}
+
+    <section className={styles.section} aria-labelledby="manual-title">
+      <div className={styles.sectionHead}>
+        <div>
+          <span className="eyebrow">Add by hand</span>
+          <h2 id="manual-title">Add one product</h2>
+          <p>Works from a phone. The cash price must be at least 8% below the credit price. Adding the same SKU again updates that row.</p>
+        </div>
+      </div>
+      <form className={styles.manualForm} onSubmit={addManual}>
+        <label>SKU<input required maxLength={100} value={manual.sku} onChange={setField('sku')} autoComplete="off" /></label>
+        <label>Barcode<input maxLength={50} value={manual.barcode} onChange={setField('barcode')} inputMode="numeric" autoComplete="off" /></label>
+        <label>Size<input maxLength={50} value={manual.size} onChange={setField('size')} autoComplete="off" /></label>
+        <label>Batch<input maxLength={80} value={manual.batch} onChange={setField('batch')} autoComplete="off" /></label>
+        <label>Expiry<input maxLength={40} value={manual.expiry} onChange={setField('expiry')} placeholder="YYYY-MM-DD" autoComplete="off" /></label>
+        <label>Quantity<input required value={manual.quantity} onChange={setField('quantity')} inputMode="numeric" pattern="[0-9]*" /></label>
+        <label>Unit<input required maxLength={50} value={unit} onChange={(event) => { setUnit(event.target.value); setPreviewHash(''); }} /></label>
+        <label>Location<input required maxLength={100} value={stockLocation} onChange={(event) => { setStockLocation(event.target.value); setPreviewHash(''); }} /></label>
+        <label>Credit price (EGP)<input required value={manual.creditPrice} onChange={setField('creditPrice')} inputMode="decimal" /></label>
+        <label>Cash price (EGP)<input required value={manual.cashPrice} onChange={setField('cashPrice')} inputMode="decimal" /></label>
+        {manualGapPct !== null ? <p className={styles.manualHint} role="status">{manualGapPct >= 8 ? `Cash price is ${manualGapPct.toFixed(1)}% below credit.` : `Cash price is ${manualGapPct.toFixed(1)}% below credit, needs at least 8%.`}</p> : null}
+        {manualError ? <p className={`${styles.notice} ${styles.noticeError}`} role="alert">{manualError}</p> : null}
+        {manualMessage ? <p role="status">{manualMessage}</p> : null}
+        <button className={`btn btn-accent ${styles.manualSubmit}`} disabled={manualBusy || !manualReady}>{manualBusy ? 'Saving…' : 'Add to my stock'}</button>
+      </form>
+    </section>
 
     <section className={styles.section} aria-labelledby="excel-upload-title">
       <div className={styles.sectionHead}>
@@ -187,7 +245,7 @@ export function SupplierStockClient() {
         <label htmlFor="stock-file" className={styles.btnUpload}>
           <Upload size={20} aria-hidden="true" /> Choose Excel file
         </label>
-        <button className="btn btn-blue" onClick={handleUpload} disabled={loading || !file}>
+        <button className="btn btn-accent" onClick={handleUpload} disabled={loading || !file}>
           {loading ? 'Validating…' : 'Validate & preview'}
         </button>
       </div>
@@ -202,7 +260,7 @@ export function SupplierStockClient() {
         </div>
         <CheckCircle2 size={24} aria-hidden="true" />
       </div>
-      {results.length === 0 ? <p className={styles.empty}>No rows. Upload an Excel file to validate.</p> : (
+      {results.length === 0 ? <p className={styles.empty}>No spreadsheet checked yet. Rows from an Excel file appear here before anything is saved.</p> : (
         <div className={styles.table}>
           <table className="table">
             <thead>
@@ -246,7 +304,7 @@ export function SupplierStockClient() {
         <label>Stock location
           <input value={stockLocation} onChange={(event) => {setStockLocation(event.target.value);setPreviewHash('');}} maxLength={100} />
         </label>
-        <button className="btn btn-blue" onClick={handleSave} disabled={saving || results.length === 0 || !previewHash}>
+        <button className="btn btn-accent" onClick={handleSave} disabled={saving || results.length === 0 || !previewHash}>
           {saving ? 'Saving…' : `Confirm and save ${results.filter((row) => !row.blocked).length} ${results.filter((row) => !row.blocked).length === 1 ? 'row' : 'rows'}`}
         </button>
       </div>
@@ -254,8 +312,5 @@ export function SupplierStockClient() {
       <p className="muted">{inventoryCount === null ? 'Stored stock could not be read for this account.' : inventoryCount === 1 ? '1 stock row is stored for this Vendor account.' : `${inventoryCount} stock rows are stored for this Vendor account.`}</p>
     </section>
 
-    <p className={styles.disclaimer}>
-      Restaurants for E-Marketing operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
-    </p>
   </div>;
 }

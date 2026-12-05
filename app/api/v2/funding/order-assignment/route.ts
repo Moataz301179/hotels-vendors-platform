@@ -146,13 +146,13 @@ export async function PATCH(request: Request) {
       return { decision: 'DECLINED' } as const;
     }
 
-    await tx.orderFunderAssignment.update({ where: { id: assignment.id }, data: { status: 'ACCEPTED', funderReference: parsed.data.reference, decidedById: actor.id, decidedAt: now } });
     const changed = await tx.order.updateMany({
       where: { id: assignment.order.id, status: 'SUPPLIER_ACCEPTED', paymentGuaranteed: false, supplierAcceptedAt: { not: null } },
       data: { status: 'CONFIRMED', paymentGuaranteed: true, paymentGuaranteeMethod: 'FACTORING', paymentGuaranteeSetAt: now,
         paymentGuaranteeReference: parsed.data.reference, paymentGuaranteeFunderId: assignment.factoringCompanyId },
     });
     if (changed.count !== 1) return { error: 'ORDER_CHANGED_REFRESH', status: 409 } as const;
+    await tx.orderFunderAssignment.update({ where: { id: assignment.id }, data: { status: 'ACCEPTED', funderReference: parsed.data.reference, decidedById: actor.id, decidedAt: now } });
     const auditLogId = await appendAuditEntry({ entityName: 'ORDER', entityId: assignment.order.id, actionType: 'UPDATE', tenantId: assignment.order.tenantId,
       actorId: actor.id, actorRole: actor.platformRole, changes: { event: 'FUNDER_ACCEPTED_ORDER', assignmentId: assignment.id,
         paymentGuaranteeReference: parsed.data.reference, factoringCompanyId: assignment.factoringCompanyId, status: 'CONFIRMED' } }, tx);
