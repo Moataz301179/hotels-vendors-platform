@@ -18,8 +18,8 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
   const T = (en: string, arText: string) => (ar ? arText : en);
   const wrap = useRef<HTMLDivElement>(null);
   const cover = useRef<HTMLDivElement>(null);
-  const dash = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
+  const dash = useRef<HTMLDivElement>(null);
   const [phoneOn, setPhoneOn] = useState(false);
   const [frame, setFrame] = useState(0);
 
@@ -110,81 +110,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
 
       <div className={styles.book} ref={wrap}>
         <div className={styles.stage}>
-          <div className={styles.dashLayer}>
-            <div className={styles.dash} ref={dash} data-frame={frame}>
-              <aside className={styles.appSide} aria-hidden="true">
-                <b>HotelsVendors</b>
-                <span>{T("Orders", "الطلبات")}</span><span data-on="1">{T("Approvals", "الموافقات")}</span><span>{T("Receiving", "الاستلام")}</span><span>{T("Invoices", "الفواتير")}</span><span>{T("Marketplace", "السوق")}</span>
-              </aside>
-              <div className={styles.dashMain}>
-                <div className={styles.webCard} role="img" aria-label={T("HotelsVendors web app portfolio, demo data", "لوحة تطبيق الويب HotelsVendors، بيانات تجريبية")}>
-                  <div className={styles.webBar}>
-                    <strong>{T("Portfolio", "المحفظة")}</strong>
-                    <span className={styles.pill}>{T("All hotels", "كل الفنادق")}</span>
-                    <span className={styles.pill}>{T("This month", "هذا الشهر")}</span>
-                    <span className={styles.spacer} />
-                    
-                    <span className={styles.appTag}>{T("HotelsVendors web app", "تطبيق الويب HotelsVendors")}</span>
-                  </div>
-
-                  <div className={styles.kpis}>
-                    <div><span>{T("Awaiting approval", "بانتظار الموافقة")}</span><b>EGP 75,800</b><i className={styles.kpiBar} /></div>
-                    <div><span>{T("Cost", "التكلفة")}</span><b>EGP 412k <small>{T("this month", "هذا الشهر")}</small></b></div>
-                    <div><span>{T("Wastage", "الهدر")}</span><b>2.1% <small>{T("from counts", "من الجرد")}</small></b></div>
-                  </div>
-
-                  <div className={styles.chartCard} aria-hidden="true">
-                    <span>{T("Monthly spend by hotel", "الإنفاق الشهري حسب الفندق")}</span>
-                    <svg viewBox="0 0 300 40" preserveAspectRatio="none">
-                      <line className={styles.g} x1="0" x2="300" y1="10" y2="10" /><line className={styles.g} x1="0" x2="300" y1="20" y2="20" /><line className={styles.g} x1="0" x2="300" y1="30" y2="30" />
-                      <polyline className={`${styles.l} ${styles.l1}`} points="5,30 65,20 125,24 185,10 245,14 295,3" />
-                      <polyline className={`${styles.l} ${styles.l2}`} points="5,34 65,31 125,20 185,25 245,17 295,15" />
-                      <polyline className={`${styles.l} ${styles.l3}`} points="5,38 65,35 125,36 185,31 245,32 295,26" />
-                    </svg>
-                  </div>
-
-                  <div className={styles.panels}>
-                    <div className={styles.panel}>
-                      <h3>{T("Invoice scan", "مسح الفاتورة")}</h3>
-                      <ul className={styles.rows}>
-                        <li><span>INV-8830 · PO-2411</span><b data-tone="warn">{T("ETA ID pending", "المعرّف الضريبي معلق")}</b></li>
-                        <li><span>INV-8821 · PO-2398</span><b data-ok="1" data-tone="ok">{T("Matched · ETA ID accepted", "مطابقة · المعرّف مقبول")}</b></li>
-                        <li><span>INV-8826 · PO-2407</span><b data-tone="bad">{T("Short received: 48 of 60", "استلام ناقص: 48 من 60")}</b></li>
-                      </ul>
-                      <div className={styles.scanZone}>
-                        <span>{T("Scan a paper invoice", "مسح فاتورة ورقية")}</span>
-                       
-                      </div>
-                    </div>
-
-                    <div className={styles.panelStack}>
-                      <div className={styles.panel}>
-                        <h3>{T("Cost & wastage", "التكلفة والهدر")}</h3>
-                        <ul className={styles.watch}>
-                          <li data-tone="warn">{T("Cleaning chemicals spend up 12%", "إنفاق مواد التنظيف ارتفع 12%")}</li>
-                          <li data-tone="mid">{T("Count variance: olive oil, 3 L short", "فرق جرد: زيت الزيتون ناقص 3 لتر")}</li>
-                          <li data-tone="ok">{T("Linen cost within last month's range", "تكلفة الكتان ضمن نطاق الشهر الماضي")}</li>
-                        </ul>
-                      </div>
-                      <div className={styles.panel}>
-                        <h3>{T("Predictive cost", "التكلفة التنبؤية")}</h3>
-                        <ul className={styles.rows}>
-                          <li><span>{T("Bath towels 70x140", "مناشف حمام 70x140")}</span><b>200 {T("pcs", "قطعة")}</b></li>
-                          <li><span>{T("Rice 25kg", "أرز 25 كجم")}</span><b>30 {T("bags", "كيس")}</b></li>
-                          <li><span>{T("Shampoo 30ml", "شامبو 30 مل")}</span><b>2,000</b></li>
-                        </ul>
-                        <p className={styles.foot}>{T("Suggested from your delivery history. You approve every order.", "اقتراحات من سجل توريدك. أنت توافق على كل طلب.")}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className={styles.phoneSlot} ref={phone}>
-              <HovinReceivingDemo play={phoneOn} set="final" />
-              <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")}</p>
-            </div>
-          </div>
+          
           <div className={styles.cover} ref={cover}>
             <p className={styles.scrollHint} aria-hidden="true">{T("Scroll", "مرر للأسفل")}</p>
           </div>
