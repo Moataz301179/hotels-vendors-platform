@@ -77,3 +77,20 @@
   .hero h1 { font-size: 42px; line-height: 1.06; letter-spacing: -.03em; }
   .hero a.btn { padding: 16px 26px; font-size: 15px; }
 }
+
+/* Mozi 14:46: the display type is the serif everywhere, the sans keeps the interface.
+   The stack is the site's own, tight tracking because there is no webfont behind it
+   and wide Times at display size reads as a browser default. */
+.hero h1 {
+  font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 82px;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #F6F2EA;
+  max-width: 900px;
+  margin: 0;
+}
+@media (max-width: 520px) {
+  .hero h1 { font-size: 46px; line-height: 1.04; letter-spacing: -0.04em; }
+}
