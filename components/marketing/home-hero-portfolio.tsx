@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
 import { HovinReceivingDemo } from "./home-hovin-screens";
+import { HomeHeroShell } from "./home-hero-shell";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
@@ -118,6 +119,10 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
     window.addEventListener("resize", on);
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
   }, []);
+
+  if (variant === "shell") {
+    return <HomeHeroShell />;
+  }
 
   if (variant) {
     const titleNode = ar ? (

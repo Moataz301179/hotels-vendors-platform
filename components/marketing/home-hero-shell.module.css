@@ -1,0 +1,58 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 900px;
+  padding: 40px 64px 72px;
+  display: flex;
+  flex-direction: column;
+  background: #18181B;
+  overflow: hidden;
+  font-family: var(--hv-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+  color: #F6F2EA;
+  -webkit-font-smoothing: antialiased;
+}
+.top { display: flex; align-items: center; justify-content: space-between; }
+.logo { color: #F6F2EA; height: 26px; display: block; }
+.logo svg { height: 26px; width: auto; display: block; }
+.nav {
+  display: flex; align-items: center; gap: 34px;
+  font-size: 14.5px; font-weight: 500;
+  color: rgba(246, 242, 234, .62); letter-spacing: .01em;
+}
+.nav a { color: inherit; text-decoration: none; }
+.navAr {
+  font: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  font-weight: 600; color: rgba(246, 242, 234, .85);
+}
+.body { margin-top: auto; margin-bottom: auto; max-width: 860px; }
+.hero h1 {
+  margin: 0;
+  font-size: 74px; line-height: 1.03; font-weight: 600;
+  letter-spacing: -.028em; color: #F6F2EA;
+}
+.sub {
+  margin-top: 28px; font-size: 20px; line-height: 1.5; font-weight: 400;
+  color: rgba(246, 242, 234, .66); max-width: 600px; letter-spacing: -.005em;
+}
+.acts { margin-top: 44px; display: flex; align-items: center; gap: 30px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #A67C1E; color: #18181B;
+  font-weight: 700; font-size: 16px; letter-spacing: -.01em;
+  padding: 18px 34px; border-radius: 999px; text-decoration: none;
+}
+.alt {
+  font-size: 16px; font-weight: 600; color: rgba(246, 242, 234, .8);
+  text-decoration: none; border-bottom: 1px solid rgba(246, 242, 234, .45); padding-bottom: 2px;
+}
+@media (max-width: 520px) {
+  .hero { padding: 26px 22px 40px; min-height: 844px; }
+  .logo, .logo svg { height: 19px; }
+  .nav { gap: 16px; font-size: 12.5px; }
+  .hideSmall { display: none; }
+  .hero h1 { font-size: 42px; line-height: 1.06; letter-spacing: -.03em; }
+  .sub { margin-top: 18px; font-size: 16px; line-height: 1.45; max-width: none; }
+  .acts { margin-top: 30px; gap: 20px; }
+  .btn { padding: 16px 26px; font-size: 15px; }
+  .alt { font-size: 15px; }
+}
