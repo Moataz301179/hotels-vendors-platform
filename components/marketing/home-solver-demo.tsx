@@ -22,8 +22,8 @@ export function HomeSolverDemo() {
   const run = SOLVER_DEMO_RUN;
 
   const labels = ar
-    ? ["القرار", "بنود التخصيص", "الشهادة والملاحظة"]
-    : ["The decision", "The allocation lines", "The certificate and note"];
+    ? ["القرار", "البنود التي اختارها المحرّك", "الشهادة والملاحظة"]
+    : ["The decision", "The lines it chose", "The certificate and note"];
   const announce = ar
     ? `عرض ${view + 1} من ${LAST + 1}: ${labels[view]}`
     : `View ${view + 1} of ${LAST + 1}: ${labels[view]}`;
