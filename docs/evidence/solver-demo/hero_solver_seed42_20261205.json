@@ -1,0 +1,1628 @@
+{
+ "artifact": {
+  "allocation": [
+   {
+    "category": "FNB",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-0000",
+    "hotel_unit_price_p": 20897,
+    "line_total_egp": "8985.71",
+    "line_total_p": 898571,
+    "offer_id": "OF-00014",
+    "pay_delay_days": 45,
+    "pay_period": 9,
+    "period": 2,
+    "qty": 43,
+    "route": "TERMS",
+    "sku": "FNB-CHK-KG",
+    "supplier_key": "SUP-f5e39e6f22814bce",
+    "supplier_receipt_total_p": 898571,
+    "supplier_ref": "SUP-001",
+    "supplier_unit_receipt_p": 20897,
+    "tier_min_qty": 40,
+    "unit_price_egp": "208.97"
+   },
+   {
+    "category": "FNB",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-0000",
+    "hotel_unit_price_p": 465,
+    "line_total_egp": "102.3",
+    "line_total_p": 10230,
+    "offer_id": "OF-00012",
+    "pay_delay_days": 60,
+    "pay_period": 11,
+    "period": 2,
+    "qty": 22,
+    "route": "TERMS",
+    "sku": "FNB-EGG-UNIT",
+    "supplier_key": "SUP-f5e39e6f22814bce",
+    "supplier_receipt_total_p": 10230,
+    "supplier_ref": "SUP-001",
+    "supplier_unit_receipt_p": 465,
+    "tier_min_qty": 19,
+    "unit_price_egp": "4.65"
+   },
+   {
+    "category": "FNB",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-0000",
+    "hotel_unit_price_p": 7667,
+    "line_total_egp": "1150.05",
+    "line_total_p": 115005,
+    "offer_id": "OF-00007",
+    "pay_delay_days": 60,
+    "pay_period": 11,
+    "period": 2,
+    "qty": 15,
+    "route": "TERMS",
+    "sku": "FNB-OIL-L",
+    "supplier_key": "SUP-f5e39e6f22814bce",
+    "supplier_receipt_total_p": 115005,
+    "supplier_ref": "SUP-001",
+    "supplier_unit_receipt_p": 7667,
+    "tier_min_qty": 12,
+    "unit_price_egp": "76.67"
+   },
+   {
+    "category": "FNB",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-0000",
+    "hotel_unit_price_p": 2916,
+    "line_total_egp": "1137.24",
+    "line_total_p": 113724,
+    "offer_id": "OF-00004",
+    "pay_delay_days": 45,
+    "pay_period": 9,
+    "period": 2,
+    "qty": 39,
+    "route": "TERMS",
+    "sku": "FNB-RICE-KG",
+    "supplier_key": "SUP-f5e39e6f22814bce",
+    "supplier_receipt_total_p": 113724,
+    "supplier_ref": "SUP-001",
+    "supplier_unit_receipt_p": 2916,
+    "tier_min_qty": 33,
+    "unit_price_egp": "29.16"
+   },
+   {
+    "category": "FNB",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-0000",
+    "hotel_unit_price_p": 1938,
+    "line_total_egp": "213.18",
+    "line_total_p": 21318,
+    "offer_id": "OF-00003",
+    "pay_delay_days": 45,
+    "pay_period": 9,
+    "period": 2,
+    "qty": 11,
+    "route": "TERMS",
+    "sku": "FNB-TOM-KG",
+    "supplier_key": "SUP-dabbf027892714d9",
+    "supplier_receipt_total_p": 21318,
+    "supplier_ref": "SUP-003",
+    "supplier_unit_receipt_p": 1938,
+    "tier_min_qty": 5,
+    "unit_price_egp": "19.38"
+   },
+   {
+    "category": "HOUSEKEEPING",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-0000",
+    "hotel_unit_price_p": 30096,
+    "line_total_egp": "5417.28",
+    "line_total_p": 541728,
+    "offer_id": "OF-00019",
+    "pay_delay_days": 0,
+    "pay_period": 2,
+    "period": 2,
+    "qty": 18,
+    "route": "CASH",
+    "sku": "HK-SHEET-UNIT",
+    "supplier_key": "SUP-f5e39e6f22814bce",
+    "supplier_receipt_total_p": 541728,
+    "supplier_ref": "SUP-001",
+    "supplier_unit_receipt_p": 30096,
+    "tier_min_qty": 0,
+    "unit_price_egp": "300.96"
+   },
+   {
+    "category": "HOUSEKEEPING",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-0000",
+    "hotel_unit_price_p": 664,
+    "line_total_egp": "332",
+    "line_total_p": 33200,
+    "offer_id": "OF-00022",
+    "pay_delay_days": 60,
+    "pay_period": 11,
+    "period": 2,
+    "qty": 50,
+    "route": "TERMS",
+    "sku": "HK-SOAP-UNIT",
+    "supplier_key": "SUP-f5e39e6f22814bce",
+    "supplier_receipt_total_p": 33200,
+    "supplier_ref": "SUP-001",
+    "supplier_unit_receipt_p": 664,
+    "tier_min_qty": 46,
+    "unit_price_egp": "6.64"
+   },
+   {
+    "category": "HOUSEKEEPING",
+    "conditional_on_eta_clearance": false,
+    "hotel_id": "HTL-0000",
+    "hotel_unit_price_p": 22116,
+    "line_total_egp": "2432.76",
+    "line_total_p": 243276,
+    "offer_id": "OF-00017",
+    "pay_delay_days": 60,
+    "pay_period": 11,
+    "period": 2,
+    "qty": 11,
+    "route": "TERMS",
+    "sku": "HK-TOWEL-UNIT",
+    "supplier_key": "SUP-dabbf027892714d9",
+    "supplier_receipt_total_p": 243276,
+    "supplier_ref": "SUP-003",
+    "supplier_unit_receipt_p": 22116,
+    "tier_min_qty": 5,
+    "unit_price_egp": "221.16"
+   }
+  ],
+  "ccp_version": "1.0.0-rc1",
+  "certificate": {
+   "bound_p": 2004096,
+   "families": {
+    "budget": {
+     "checked": 2,
+     "min_slack": 1296752,
+     "violations": 0
+    },
+    "drops_consistent": {
+     "checked": 1,
+     "min_slack": 0,
+     "violations": 0
+    },
+    "eligibility": {
+     "checked": 8,
+     "min_slack": 0,
+     "violations": 0
+    },
+    "moq": {
+     "checked": 8,
+     "min_slack": 5,
+     "violations": 0
+    },
+    "mov": {
+     "checked": 2,
+     "min_slack": 214594,
+     "violations": 0
+    },
+    "offer_max": {
+     "checked": 8,
+     "min_slack": 0,
+     "violations": 0
+    },
+    "par_min": {
+     "checked": 24,
+     "min_slack": 0,
+     "violations": 0
+    },
+    "split": {
+     "checked": 8,
+     "min_slack": 1,
+     "violations": 0
+    },
+    "storage_max": {
+     "checked": 24,
+     "min_slack": 28,
+     "violations": 0
+    },
+    "supplier_capacity": {
+     "checked": 2,
+     "min_slack": 13,
+     "violations": 0
+    },
+    "tier_min": {
+     "checked": 8,
+     "min_slack": 3,
+     "violations": 0
+    },
+    "tier_single": {
+     "checked": 8,
+     "min_slack": 0,
+     "violations": 0
+    }
+   },
+   "gap": "0.000000",
+   "objective_claimed_p": 2004096,
+   "objective_match": true,
+   "objective_recomputed_p": 2004096,
+   "schema": "ccp.certificate/1",
+   "verdict": "PASS",
+   "violation_count": 0,
+   "violations": []
+  },
+  "diagnostics": {
+   "exact_subproblems": true,
+   "method": "monolithic_exact",
+   "nodes": 1,
+   "notes": [
+    {
+     "code": "HV_NO_NATIVE_CREDIT",
+     "funder_id": "FND-1"
+    },
+    {
+     "code": "N_SUPPLIER_NOT_APPROVED_FOR_HOTEL",
+     "hotel_id": "HTL-0000",
+     "offer_id": "OF-00006"
+    },
+    {
+     "code": "N_SUPPLIER_NOT_APPROVED_FOR_HOTEL",
+     "hotel_id": "HTL-0000",
+     "offer_id": "OF-00013"
+    },
+    {
+     "code": "N_SUPPLIER_NOT_APPROVED_FOR_HOTEL",
+     "hotel_id": "HTL-0000",
+     "offer_id": "OF-00018"
+    },
+    {
+     "code": "N_SUPPLIER_NOT_APPROVED_FOR_HOTEL",
+     "hotel_id": "HTL-0000",
+     "offer_id": "OF-00021"
+    },
+    {
+     "code": "N_SUPPLIER_NOT_APPROVED_FOR_HOTEL",
+     "hotel_id": "HTL-0000",
+     "offer_id": "OF-00023"
+    }
+   ],
+   "subproblem_gap": "0",
+   "tie_break": "stage2_rank"
+  },
+  "drops": [
+   {
+    "period": 2,
+    "supplier_ref": "SUP-001",
+    "zone": "Z000"
+   },
+   {
+    "period": 2,
+    "supplier_ref": "SUP-003",
+    "zone": "Z000"
+   }
+  ],
+  "explanation": {
+   "funder": "No line in this decision uses the funder early-payment route.",
+   "hotel": "Recommended plan is proven optimal. It respects every budget, par level, storage limit, supplier capacity, minimum order and approved-supplier/brand rule (103 checks, 0 violations, re-checked by independent code). HTL-0000: 209 units from 2 supplier(s), total EGP 19770.52 on CASH, TERMS terms. Savings vs should-cost: insufficient history."
+  },
+  "modelVersions": [
+   "demand-ratio-1.0.0",
+   "reliability-beta-1.0.0"
+  ],
+  "nominal_spend_egp": "19770.52",
+  "objective_egp": "20040.96",
+  "objective_p": 2004096,
+  "profileVersion": "2.1.0",
+  "savings": {
+   "lines_without_baseline": 8,
+   "status": "insufficient history",
+   "vs_should_cost_p": null
+  },
+  "schema": "ccp.artifact/2",
+  "signalBundleHash": "388a54d22b4cecfb4dadce55b890b061d72d30a6ca7750238a61d11b6744b379",
+  "solver": {
+   "name": "highs",
+   "options": {
+    "mip_abs_gap": "0.999",
+    "mip_rel_gap": "0",
+    "parallel": "off",
+    "presolve": "on",
+    "random_seed": 0,
+    "threads": 1
+   },
+   "version": "1.16.0"
+  },
+  "solverSemVer": "1.0.0",
+  "status": "OPTIMAL"
+ },
+ "artifactHash": "26d0c5b809faf28739e44472f7ab34c73973e2eaff953064d48c52387d7b3f04",
+ "bundle": {
+  "admitted": [
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 3,
+    "qty": 23,
+    "qty_p90": 26,
+    "record_type": "demand",
+    "sku": "FNB-RICE-KG",
+    "source": "FORECAST"
+   },
+   {
+    "brand": "BrandC",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00007",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "FNB-OIL-L",
+    "supplier_ref": "SUP-001",
+    "terms_code": "N60",
+    "unit_price_egp": "82.45",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "cash_price_egp": "191.79",
+    "min_qty_total": 16,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00014",
+    "record_type": "offer_tier",
+    "unit_price_egp": "217.95"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 6,
+    "qty_p90": 7,
+    "record_type": "demand",
+    "sku": "HK-TOWEL-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 3,
+    "qty": 9,
+    "qty_p90": 10,
+    "record_type": "demand",
+    "sku": "FNB-TOM-KG",
+    "source": "FORECAST"
+   },
+   {
+    "min_qty_total": 19,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00020",
+    "record_type": "offer_tier",
+    "unit_price_egp": "395.8"
+   },
+   {
+    "brand": "BrandC",
+    "cash_price_egp": "5.49",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00024",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "HK-SOAP-UNIT",
+    "supplier_ref": "SUP-002",
+    "terms_code": "N45",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 9,
+    "qty_p90": 10,
+    "record_type": "demand",
+    "sku": "FNB-EGG-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "min_qty_total": 19,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00011",
+    "record_type": "offer_tier",
+    "unit_price_egp": "5.44"
+   },
+   {
+    "min_qty_total": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00002",
+    "record_type": "offer_tier",
+    "unit_price_egp": "16.58"
+   },
+   {
+    "brand": "BrandC",
+    "cash_price_egp": "28.87",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00006",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "FNB-RICE-KG",
+    "supplier_ref": "SUP-004",
+    "terms_code": "N60",
+    "unit_price_egp": "30.72",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-001"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 7,
+    "par_min": 1,
+    "record_type": "inventory",
+    "sku": "FNB-OIL-L",
+    "storage_max": 38
+   },
+   {
+    "cash_price_egp": "29.84",
+    "min_qty_total": 33,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00005",
+    "record_type": "offer_tier",
+    "unit_price_egp": "33.92"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 3,
+    "qty": 32,
+    "qty_p90": 37,
+    "record_type": "demand",
+    "sku": "HK-SOAP-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "drift_bps": 271,
+    "fill_rate_bps": 9100,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 51,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 9261,
+    "penalty_bps": 316,
+    "record_type": "supplier_score",
+    "supplier_ref": "SUP-003"
+   },
+   {
+    "min_qty_total": 12,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00016",
+    "record_type": "offer_tier",
+    "unit_price_egp": "254.44"
+   },
+   {
+    "cash_price_egp": "26.21",
+    "min_qty_total": 14,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00006",
+    "record_type": "offer_tier",
+    "unit_price_egp": "29.79"
+   },
+   {
+    "cash_price_egp": "183.89",
+    "min_qty_total": 40,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00014",
+    "record_type": "offer_tier",
+    "unit_price_egp": "208.97"
+   },
+   {
+    "cash_price_egp": "16.35",
+    "min_qty_total": 12,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00003",
+    "record_type": "offer_tier",
+    "unit_price_egp": "18.58"
+   },
+   {
+    "brand": "BrandB",
+    "cash_price_egp": "417.92",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00021",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "requires_early_payment": true,
+    "sku": "HK-SHEET-UNIT",
+    "supplier_ref": "SUP-004",
+    "terms_code": "N45",
+    "unit_price_egp": "444.6",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "cluster": "RED_SEA_5S",
+    "cost_of_capital_bps": 2200,
+    "facility_limit_egp": "48000",
+    "facility_status": "ACTIVE",
+    "hotel_id": "HTL-0000",
+    "hotel_tier": "COASTAL",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "hotel",
+    "zone": "Z000"
+   },
+   {
+    "min_qty_total": 12,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00017",
+    "record_type": "offer_tier",
+    "unit_price_egp": "212.04"
+   },
+   {
+    "min_qty_total": 8,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00020",
+    "record_type": "offer_tier",
+    "unit_price_egp": "412.83"
+   },
+   {
+    "cash_price_egp": "31.13",
+    "min_qty_total": 14,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00005",
+    "record_type": "offer_tier",
+    "unit_price_egp": "35.38"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 6,
+    "qty_p90": 7,
+    "record_type": "demand",
+    "sku": "FNB-OIL-L",
+    "source": "FORECAST"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 21,
+    "par_min": 4,
+    "record_type": "inventory",
+    "sku": "FNB-RICE-KG",
+    "storage_max": 83
+   },
+   {
+    "brand": "BrandA",
+    "cash_price_egp": "219.91",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00013",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "requires_early_payment": true,
+    "sku": "FNB-CHK-KG",
+    "supplier_ref": "SUP-004",
+    "terms_code": "N60",
+    "unit_price_egp": "249.9",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "min_qty_total": 19,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00010",
+    "record_type": "offer_tier",
+    "unit_price_egp": "4.74"
+   },
+   {
+    "cap_egp": "24365",
+    "category": "HOUSEKEEPING",
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "budget"
+   },
+   {
+    "min_qty_total": 8,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00010",
+    "record_type": "offer_tier",
+    "unit_price_egp": "4.94"
+   },
+   {
+    "brand": "BrandA",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00011",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "FNB-EGG-UNIT",
+    "supplier_ref": "SUP-000",
+    "terms_code": "N45",
+    "unit_price_egp": "5.85",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "300",
+    "min_order_value_egp": "1500",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-002"
+   },
+   {
+    "min_qty_total": 46,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00022",
+    "record_type": "offer_tier",
+    "unit_price_egp": "6.64"
+   },
+   {
+    "brand": "BrandC",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00010",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "FNB-EGG-UNIT",
+    "supplier_ref": "SUP-003",
+    "terms_code": "N60",
+    "unit_price_egp": "5.1",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 13,
+    "par_min": 2,
+    "record_type": "inventory",
+    "sku": "FNB-EGG-UNIT",
+    "storage_max": 54
+   },
+   {
+    "base_unit": "unit",
+    "category": "HOUSEKEEPING",
+    "name_ar": "ملاية سرير",
+    "name_en": "Bed sheet king",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sku": "HK-SHEET-UNIT"
+   },
+   {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_ar": "طماطم",
+    "name_en": "Tomatoes",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sku": "FNB-TOM-KG"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 3,
+    "qty": 14,
+    "qty_p90": 16,
+    "record_type": "demand",
+    "sku": "FNB-EGG-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 34,
+    "par_min": 6,
+    "record_type": "inventory",
+    "sku": "HK-SOAP-UNIT",
+    "storage_max": 112
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-000"
+   },
+   {
+    "cash_price_egp": "25.13",
+    "min_qty_total": 33,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00006",
+    "record_type": "offer_tier",
+    "unit_price_egp": "28.56"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 3,
+    "qty": 14,
+    "qty_p90": 16,
+    "record_type": "demand",
+    "sku": "HK-SHEET-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_ar": "أرز مصري",
+    "name_en": "Egyptian rice",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sku": "FNB-RICE-KG"
+   },
+   {
+    "cash_price_egp": "4.09",
+    "min_qty_total": 19,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00012",
+    "record_type": "offer_tier",
+    "unit_price_egp": "4.65"
+   },
+   {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "150",
+    "min_order_value_egp": "1500",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-004"
+   },
+   {
+    "cash_price_egp": "379.5",
+    "min_qty_total": 8,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00021",
+    "record_type": "offer_tier",
+    "unit_price_egp": "431.26"
+   },
+   {
+    "funder_id": "FND-1",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "rate_bps_annual": 2400,
+    "record_type": "funder"
+   },
+   {
+    "min_qty_total": 8,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00011",
+    "record_type": "offer_tier",
+    "unit_price_egp": "5.67"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 19,
+    "qty_p90": 22,
+    "record_type": "demand",
+    "sku": "FNB-CHK-KG",
+    "source": "FORECAST"
+   },
+   {
+    "cash_price_egp": "17.23",
+    "min_qty_total": 12,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00001",
+    "record_type": "offer_tier",
+    "unit_price_egp": "19.58"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 9,
+    "qty_p90": 10,
+    "record_type": "demand",
+    "sku": "HK-SHEET-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 6,
+    "qty_p90": 7,
+    "record_type": "demand",
+    "sku": "HK-TOWEL-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "brand": "BrandC",
+    "cash_price_egp": "300.96",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00019",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "HK-SHEET-UNIT",
+    "supplier_ref": "SUP-001",
+    "terms_code": "N45",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "base_unit": "kg",
+    "category": "FNB",
+    "name_ar": "صدور دجاج",
+    "name_en": "Chicken breast",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sku": "FNB-CHK-KG"
+   },
+   {
+    "brand": "BrandA",
+    "cash_price_egp": "31.37",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00005",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "FNB-RICE-KG",
+    "supplier_ref": "SUP-003",
+    "terms_code": "N45",
+    "unit_price_egp": "36.48",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "cash_price_egp": "204.51",
+    "min_qty_total": 40,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00013",
+    "record_type": "offer_tier",
+    "unit_price_egp": "232.4"
+   },
+   {
+    "brand": "BrandC",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00004",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "FNB-RICE-KG",
+    "supplier_ref": "SUP-001",
+    "terms_code": "N45",
+    "unit_price_egp": "31.36",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "brand": "BrandC",
+    "cash_price_egp": "17.58",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00003",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "FNB-TOM-KG",
+    "supplier_ref": "SUP-003",
+    "terms_code": "N45",
+    "unit_price_egp": "19.98",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "brand": "BrandA",
+    "cash_price_egp": "18.95",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00001",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "FNB-TOM-KG",
+    "supplier_ref": "SUP-002",
+    "terms_code": "N60",
+    "unit_price_egp": "21.06",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "cash_price_egp": "213.31",
+    "min_qty_total": 16,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00015",
+    "record_type": "offer_tier",
+    "unit_price_egp": "242.4"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 29,
+    "par_min": 5,
+    "record_type": "inventory",
+    "sku": "FNB-CHK-KG",
+    "storage_max": 99
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 6,
+    "qty_p90": 7,
+    "record_type": "demand",
+    "sku": "FNB-TOM-KG",
+    "source": "FORECAST"
+   },
+   {
+    "brand": "BrandB",
+    "cash_price_egp": "214.91",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00015",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "requires_early_payment": true,
+    "sku": "FNB-CHK-KG",
+    "supplier_ref": "SUP-002",
+    "terms_code": "N60",
+    "unit_price_egp": "249.9",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 16,
+    "qty_p90": 18,
+    "record_type": "demand",
+    "sku": "FNB-RICE-KG",
+    "source": "FORECAST"
+   },
+   {
+    "base_unit": "unit",
+    "category": "HOUSEKEEPING",
+    "name_ar": "فوطة حمام",
+    "name_en": "Bath towel 600gsm",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sku": "HK-TOWEL-UNIT"
+   },
+   {
+    "min_qty_total": 19,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00022",
+    "record_type": "offer_tier",
+    "unit_price_egp": "6.92"
+   },
+   {
+    "brand": "BrandC",
+    "cash_price_egp": "215.42",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00018",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "HK-TOWEL-UNIT",
+    "supplier_ref": "SUP-004",
+    "terms_code": "N60",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "cash_price_egp": "363.85",
+    "min_qty_total": 19,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00021",
+    "record_type": "offer_tier",
+    "unit_price_egp": "413.47"
+   },
+   {
+    "min_qty_total": 12,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00007",
+    "record_type": "offer_tier",
+    "unit_price_egp": "76.67"
+   },
+   {
+    "brand": "BrandC",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00020",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "HK-SHEET-UNIT",
+    "supplier_ref": "SUP-000",
+    "terms_code": "N45",
+    "unit_price_egp": "425.6",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 17,
+    "par_min": 2,
+    "record_type": "inventory",
+    "sku": "HK-SHEET-UNIT",
+    "storage_max": 54
+   },
+   {
+    "min_qty_total": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00007",
+    "record_type": "offer_tier",
+    "unit_price_egp": "79.97"
+   },
+   {
+    "base_unit": "l",
+    "category": "FNB",
+    "name_ar": "زيت عباد الشمس",
+    "name_en": "Sunflower oil",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sku": "FNB-OIL-L"
+   },
+   {
+    "min_qty_total": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00017",
+    "record_type": "offer_tier",
+    "unit_price_egp": "221.16"
+   },
+   {
+    "drift_bps": 92,
+    "fill_rate_bps": 9196,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 32,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 8731,
+    "penalty_bps": 79,
+    "record_type": "supplier_score",
+    "supplier_ref": "SUP-000"
+   },
+   {
+    "cap_egp": "24556",
+    "category": "FNB",
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "budget"
+   },
+   {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "150",
+    "min_order_value_egp": "500",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-001"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 10,
+    "qty_p90": 11,
+    "record_type": "demand",
+    "sku": "HK-SHEET-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "horizon_id": "H-2026-12",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period_days": 7,
+    "periods": 3,
+    "record_type": "horizon",
+    "start_date": "2026-12-01T00:00:00Z"
+   },
+   {
+    "brand": "BrandB",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00017",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "HK-TOWEL-UNIT",
+    "supplier_ref": "SUP-003",
+    "terms_code": "N60",
+    "unit_price_egp": "228",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 23,
+    "qty_p90": 26,
+    "record_type": "demand",
+    "sku": "HK-SOAP-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "drift_bps": 185,
+    "fill_rate_bps": 9994,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 20,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 7177,
+    "penalty_bps": 274,
+    "record_type": "supplier_score",
+    "supplier_ref": "SUP-002"
+   },
+   {
+    "min_qty_total": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00016",
+    "record_type": "offer_tier",
+    "unit_price_egp": "265.39"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 2,
+    "qty": 23,
+    "qty_p90": 26,
+    "record_type": "demand",
+    "sku": "HK-SOAP-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 20,
+    "qty_p90": 23,
+    "record_type": "demand",
+    "sku": "FNB-CHK-KG",
+    "source": "FORECAST"
+   },
+   {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "150",
+    "min_order_value_egp": "500",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-003"
+   },
+   {
+    "brand": "BrandA",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00009",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "FNB-OIL-L",
+    "supplier_ref": "SUP-000",
+    "terms_code": "N45",
+    "unit_price_egp": "77.35",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "cash_price_egp": "4.7",
+    "min_qty_total": 46,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00023",
+    "record_type": "offer_tier",
+    "unit_price_egp": "5.35"
+   },
+   {
+    "brand": "BrandB",
+    "cash_price_egp": "76.29",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00008",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "FNB-OIL-L",
+    "supplier_ref": "SUP-002",
+    "terms_code": "N45",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 3,
+    "qty": 28,
+    "qty_p90": 32,
+    "record_type": "demand",
+    "sku": "FNB-CHK-KG",
+    "source": "FORECAST"
+   },
+   {
+    "brand": "BrandA",
+    "cash_price_egp": "5.41",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00023",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "HK-SOAP-UNIT",
+    "supplier_ref": "SUP-004",
+    "terms_code": "N45",
+    "unit_price_egp": "5.76",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "brand": "BrandA",
+    "cash_price_egp": "4.5",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 1,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00012",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "FNB-EGG-UNIT",
+    "supplier_ref": "SUP-001",
+    "terms_code": "N60",
+    "unit_price_egp": "5",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 3,
+    "qty": 9,
+    "qty_p90": 10,
+    "record_type": "demand",
+    "sku": "HK-TOWEL-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 6,
+    "qty_p90": 7,
+    "record_type": "demand",
+    "sku": "FNB-OIL-L",
+    "source": "FORECAST"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 10,
+    "qty_p90": 11,
+    "record_type": "demand",
+    "sku": "FNB-EGG-UNIT",
+    "source": "FORECAST"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 6,
+    "qty_p90": 7,
+    "record_type": "demand",
+    "sku": "FNB-TOM-KG",
+    "source": "FORECAST"
+   },
+   {
+    "base_unit": "unit",
+    "category": "HOUSEKEEPING",
+    "name_ar": "صابون ضيوف",
+    "name_en": "Guest soap 30g",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sku": "HK-SOAP-UNIT"
+   },
+   {
+    "cash_price_egp": "17.05",
+    "min_qty_total": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00003",
+    "record_type": "offer_tier",
+    "unit_price_egp": "19.38"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 11,
+    "par_min": 1,
+    "record_type": "inventory",
+    "sku": "FNB-TOM-KG",
+    "storage_max": 38
+   },
+   {
+    "cash_price_egp": "17.96",
+    "min_qty_total": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00001",
+    "record_type": "offer_tier",
+    "unit_price_egp": "20.42"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 3,
+    "qty": 9,
+    "qty_p90": 10,
+    "record_type": "demand",
+    "sku": "FNB-OIL-L",
+    "source": "FORECAST"
+   },
+   {
+    "min_qty_total": 14,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00004",
+    "record_type": "offer_tier",
+    "unit_price_egp": "30.41"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-003"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "status": "APPROVED",
+    "supplier_ref": "SUP-002"
+   },
+   {
+    "min_qty_total": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00009",
+    "record_type": "offer_tier",
+    "unit_price_egp": "75.02"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "opening_qty": 11,
+    "par_min": 1,
+    "record_type": "inventory",
+    "sku": "HK-TOWEL-UNIT",
+    "storage_max": 38
+   },
+   {
+    "brand": "BrandB",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00002",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "FNB-TOM-KG",
+    "supplier_ref": "SUP-000",
+    "terms_code": "N60",
+    "unit_price_egp": "17.1",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "cash_price_egp": "4.91",
+    "min_qty_total": 19,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00023",
+    "record_type": "offer_tier",
+    "unit_price_egp": "5.58"
+   },
+   {
+    "min_qty_total": 12,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00002",
+    "record_type": "offer_tier",
+    "unit_price_egp": "15.9"
+   },
+   {
+    "min_qty_total": 12,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00009",
+    "record_type": "offer_tier",
+    "unit_price_egp": "71.93"
+   },
+   {
+    "brand": "BrandC",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00022",
+    "payment_terms_days": 60,
+    "record_type": "offer",
+    "sku": "HK-SOAP-UNIT",
+    "supplier_ref": "SUP-001",
+    "terms_code": "N60",
+    "unit_price_egp": "7.14",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "min_qty_total": 33,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00004",
+    "record_type": "offer_tier",
+    "unit_price_egp": "29.16"
+   },
+   {
+    "drift_bps": -27,
+    "fill_rate_bps": 8642,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 34,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 9885,
+    "penalty_bps": 338,
+    "record_type": "supplier_score",
+    "supplier_ref": "SUP-004"
+   },
+   {
+    "brand": "BrandC",
+    "lead_time_periods": 0,
+    "max_qty_per_period": 50,
+    "min_qty": 10,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00016",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "HK-TOWEL-UNIT",
+    "supplier_ref": "SUP-000",
+    "terms_code": "N45",
+    "unit_price_egp": "273.6",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "model_version": "demand-ratio-1.0.0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "period": 1,
+    "qty": 17,
+    "qty_p90": 19,
+    "record_type": "demand",
+    "sku": "FNB-RICE-KG",
+    "source": "FORECAST"
+   },
+   {
+    "drift_bps": -1,
+    "fill_rate_bps": 9278,
+    "model_version": "reliability-beta-1.0.0",
+    "n_deliveries": 49,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "on_time_bps": 7379,
+    "penalty_bps": 183,
+    "record_type": "supplier_score",
+    "supplier_ref": "SUP-001"
+   },
+   {
+    "base_unit": "unit",
+    "category": "FNB",
+    "name_ar": "بيض",
+    "name_en": "Eggs",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "sku",
+    "sku": "FNB-EGG-UNIT"
+   },
+   {
+    "cash_price_egp": "213.31",
+    "min_qty_total": 16,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00013",
+    "record_type": "offer_tier",
+    "unit_price_egp": "242.4"
+   },
+   {
+    "hotel_id": "HTL-0000",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "approval",
+    "status": "SUSPENDED",
+    "supplier_ref": "SUP-004"
+   },
+   {
+    "capacity_per_period": 200,
+    "delivery_fee_egp": "450",
+    "min_order_value_egp": "0",
+    "observed_at": "2026-11-20T09:00:00Z",
+    "record_type": "supplier",
+    "supplier_ref": "SUP-000"
+   },
+   {
+    "cash_price_egp": "204.51",
+    "min_qty_total": 40,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00015",
+    "record_type": "offer_tier",
+    "unit_price_egp": "232.4"
+   },
+   {
+    "cash_price_egp": "4.26",
+    "min_qty_total": 8,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00012",
+    "record_type": "offer_tier",
+    "unit_price_egp": "4.85"
+   },
+   {
+    "brand": "BrandC",
+    "cash_price_egp": "193.24",
+    "lead_time_periods": 1,
+    "max_qty_per_period": 50,
+    "min_qty": 5,
+    "observed_at": "2026-11-20T09:00:00Z",
+    "offer_id": "OF-00014",
+    "payment_terms_days": 45,
+    "record_type": "offer",
+    "sku": "FNB-CHK-KG",
+    "supplier_ref": "SUP-001",
+    "terms_code": "N45",
+    "unit_price_egp": "224.7",
+    "valid_from_period": 1,
+    "valid_to_period": 3
+   }
+  ],
+  "aiValidator": "ai-validator-rules-1.0.0",
+  "counts": {
+   "admitted": 124,
+   "input": 124,
+   "quarantined": 0
+  },
+  "modelVersions": [
+   "demand-ratio-1.0.0",
+   "reliability-beta-1.0.0"
+  ],
+  "profileVersion": "2.1.0",
+  "profile_hash": "ab9ee1fa9efa781a457aa30d4dbe34bb9c9b5748b82e38ac121ab5b08288b513",
+  "profile_id": "hv.procurement.plan",
+  "quarantine_refs": [],
+  "schema": "ccp.signal_bundle/1",
+  "solverSemVer": "1.0.0"
+ },
+ "quarantine": [],
+ "signalBundleHash": "388a54d22b4cecfb4dadce55b890b061d72d30a6ca7750238a61d11b6744b379"
+}
