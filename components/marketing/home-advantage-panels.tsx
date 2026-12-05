@@ -80,17 +80,19 @@ const COPY = {
       ],
       columns: { goods: "Goods", delivery: "Delivery", delivered: "Delivered" },
       awarded: "Awarded",
+      unit: "EGP",
       rows: [
         { supplier: "Supplier A", goods: "10,620.00", delivery: "120.00", delivered: "10,740.00", state: "awarded" },
         { supplier: "Supplier B", goods: "10,480.00", delivery: "340.00", delivered: "10,820.00", state: "lowest" },
         { supplier: "Supplier C", goods: "10,750.00", delivery: "260.00", delivered: "11,010.00", state: "plain" },
       ],
-      lowestLabel: "Lowest goods line, lost on delivery",
+      lowestLabel: "Lowest goods, lost on delivery",
     },
 
     cost: {
       item: "Heinz Classic Mayonnaise 3kg",
       meta: "6 jars · EGP per jar",
+      unit: "EGP",
       contract: { label: "Contract rate", value: "375.00" },
       quoted: { label: "Quoted", value: "387.00" },
       delta: "+ EGP 72.00",
@@ -101,9 +103,9 @@ const COPY = {
       documents: ["INV-2481", "PO-2481", "GRN-0412"],
       columns: ["Invoice", "Order", "Receipt"],
       rows: [
-        { item: "Canned tomatoes 24×400g", qty: ["5", "5", "5"], state: "released", note: "Released" },
-        { item: "Tuna in oil 1.88kg", qty: ["14", "12", "12"], state: "held", note: "2 cans held" },
-        { item: "Mayonnaise 3kg", qty: ["6", "6", "6"], state: "released", note: "Released" },
+        { item: "Canned tomatoes 24×400g", unit: "case", qty: ["5", "5", "5"], state: "released", note: "Released" },
+        { item: "Tuna in oil 1.88kg", unit: "can", qty: ["14", "12", "12"], state: "held", note: "2 cans held" },
+        { item: "Mayonnaise 3kg", unit: "jar", qty: ["6", "6", "6"], state: "released", note: "Released" },
       ],
       foot: "EGP 370.00 of this invoice is held until the two cans are resolved.",
     },
@@ -167,6 +169,7 @@ const COPY = {
       ],
       columns: { goods: "بضاعة", delivery: "توصيل", delivered: "شامل التوصيل" },
       awarded: "مرسى",
+      unit: "جنيهاً",
       rows: [
         { supplier: "المورد أ", goods: "10,620.00", delivery: "120.00", delivered: "10,740.00", state: "awarded" },
         { supplier: "المورد ب", goods: "10,480.00", delivery: "340.00", delivered: "10,820.00", state: "lowest" },
@@ -178,6 +181,7 @@ const COPY = {
     cost: {
       item: "مايونيز هاينز كلاسيك 3 كجم",
       meta: "6 برطمانات · جنيه للبرطمان",
+      unit: "جنيهاً",
       contract: { label: "سعر العقد", value: "375.00" },
       quoted: { label: "المعروض", value: "387.00" },
       delta: "72.00 جنيهاً",
@@ -188,9 +192,9 @@ const COPY = {
       documents: ["INV-2481 مقابل PO-2481 وGRN-0412"],
       columns: ["مفوتر", "مطلوب", "مستلم"],
       rows: [
-        { item: "طماطم معلبة 24×400 جم", qty: ["5", "5", "5"], state: "released", note: "مُفرج عنها" },
-        { item: "تونة في الزيت 1.88 كجم", qty: ["14", "12", "12"], state: "held", note: "علبتان محتجزتان" },
-        { item: "مايونيز 3 كجم", qty: ["6", "6", "6"], state: "released", note: "مُفرج عنها" },
+        { item: "طماطم معلبة 24×400 جم", unit: "كرتونة", qty: ["5", "5", "5"], state: "released", note: "مُفرج عنها" },
+        { item: "تونة في الزيت 1.88 كجم", unit: "علبة", qty: ["14", "12", "12"], state: "held", note: "علبتان محتجزتان" },
+        { item: "مايونيز 3 كجم", unit: "برطمان", qty: ["6", "6", "6"], state: "released", note: "مُفرج عنها" },
       ],
       foot: "يبقى 370.00 جنيهاً من هذه الفاتورة محتجزاً حتى تُسوّى العلبتان.",
     },
@@ -220,9 +224,59 @@ const COPY = {
 
 type Copy = typeof COPY.en;
 
-function OffersScreen({ t }: { t: Copy["offers"] }) {
+/* The order as one line: requirement, offer, approval, payment. Four steps,
+   four marks, and a quiet dot that travels the line so the eye follows the
+   order rather than reading four separate boxes. Icons only, because every
+   word on these panels is the copy lane's. */
+function Flow({ step }: { step: number }) {
+  return (
+    <div
+      className={styles.flow}
+      aria-hidden="true"
+      style={{ ["--flow-progress" as string]: String(step / 3) } as React.CSSProperties}
+    >
+      <span className={styles.flowLine} />
+      <span className={styles.flowDot} />
+      {[0, 1, 2, 3].map((i) => (
+        <span
+          className={styles.flowStep}
+          key={i}
+          data-done={i < step ? "true" : "false"}
+          data-current={i === step ? "true" : "false"}
+        >
+          <svg className={styles.flowIcon} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3">
+            {i === 0 ? (
+              <>
+                <path d="M3 1.5h6l4 4v9H3z" />
+                <path d="M9 1.5v4h4" />
+                <path d="M5.5 9h5M5.5 11.5h3" />
+              </>
+            ) : null}
+            {i === 1 ? (
+              <>
+                <path d="M1.5 7.5 7.5 1.5H14.5v7L8.5 14.5z" />
+                <circle cx="11.4" cy="4.6" r="1.1" />
+              </>
+            ) : null}
+            {i === 2 ? <path d="M2.5 8.5 6 12l7.5-8" /> : null}
+            {i === 3 ? (
+              <>
+                <path d="M8 1.5v8" />
+                <path d="M4.8 6.6 8 9.8l3.2-3.2" />
+                <path d="M1.8 13.5h12.4" />
+              </>
+            ) : null}
+          </svg>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function OffersScreen({ t, step }: { t: Copy["offers"]; step: number }) {
   return (
     <div className={styles.card}>
+      <Flow step={step} />
       <header className={styles.cardHead}>
         <div className={styles.docSet} aria-hidden="true">
           {t.requirement.map((item) => (
@@ -243,13 +297,25 @@ function OffersScreen({ t }: { t: Copy["offers"] }) {
           <div className={styles.offerRow} key={row.supplier} data-state={row.state}>
             <div className={styles.offerWho}>
               <span className={styles.offerName}>{row.supplier}</span>
-              {row.state === "awarded" ? <span className={styles.offerState}>{t.awarded}</span> : null}
-              {row.state === "lowest" ? <span className={styles.offerState}>{t.lowestLabel}</span> : null}
+              {/* an unlabelled row keeps an empty line so all three rows of
+                  the table measure the same height */}
+              <span className={styles.offerState}>
+                {row.state === "awarded" ? t.awarded : null}
+                {row.state === "lowest" ? t.lowestLabel : null}
+                {row.state === "awarded" || row.state === "lowest" ? null : "\u00a0"}
+              </span>
             </div>
-            <span className={styles.offerGoods}>{row.goods}</span>
-            <span className={styles.offerDelivery}>{row.delivery}</span>
+            <span className={styles.offerGoods}>
+              {row.goods}
+              <i className={styles.cellUnit}>{t.unit}</i>
+            </span>
+            <span className={styles.offerDelivery}>
+              {row.delivery}
+              <i className={styles.cellUnit}>{t.unit}</i>
+            </span>
             <span className={styles.offerMoney}>
               <b>{row.delivered}</b>
+              <i className={styles.cellUnit}>{t.unit}</i>
             </span>
           </div>
         ))}
@@ -258,9 +324,10 @@ function OffersScreen({ t }: { t: Copy["offers"] }) {
   );
 }
 
-function CostScreen({ t }: { t: Copy["cost"] }) {
+function CostScreen({ t, step }: { t: Copy["cost"]; step: number }) {
   return (
     <div className={styles.card}>
+      <Flow step={step} />
       <header className={styles.cardHead}>
         <span className={styles.cardTitle}>{t.item}</span>
         <span className={styles.cardMeta}>{t.meta}</span>
@@ -268,11 +335,17 @@ function CostScreen({ t }: { t: Copy["cost"] }) {
       <div className={styles.costRows}>
         <div className={styles.costRow}>
           <span className={styles.costLabel}>{t.contract.label}</span>
-          <span className={styles.costValue}>{t.contract.value}</span>
+          <span className={styles.costValue}>
+            {t.contract.value}
+            <i className={styles.cellUnit}>{t.unit}</i>
+          </span>
         </div>
         <div className={styles.costRow} data-tone="flag">
           <span className={styles.costLabel}>{t.quoted.label}</span>
-          <span className={styles.costValue}>{t.quoted.value}</span>
+          <span className={styles.costValue}>
+            {t.quoted.value}
+            <i className={styles.cellUnit}>{t.unit}</i>
+          </span>
         </div>
       </div>
       <div className={styles.delta}>
@@ -304,9 +377,10 @@ function DocLabel({ text }: { text: string }) {
   );
 }
 
-function MatchingScreen({ t }: { t: Copy["matching"] }) {
+function MatchingScreen({ t, step }: { t: Copy["matching"]; step: number }) {
   return (
     <div className={styles.card}>
+      <Flow step={step} />
       <header className={styles.cardHead}>
         <div className={styles.docSet} aria-hidden="true">
           {t.documents.map((doc) => (
@@ -325,7 +399,10 @@ function MatchingScreen({ t }: { t: Copy["matching"] }) {
       </div>
       {t.rows.map((row) => (
         <div className={styles.matchRow} key={row.item} data-state={row.state}>
-          <span className={styles.matchItem}>{row.item}</span>
+          <span className={styles.matchItem}>
+            {row.item}
+            <i className={styles.matchUnit}>{row.unit}</i>
+          </span>
           {row.qty.map((q, index) => (
             <span
               className={styles.matchQty}
@@ -343,9 +420,10 @@ function MatchingScreen({ t }: { t: Copy["matching"] }) {
   );
 }
 
-function EtaScreen({ t }: { t: Copy["eta"] }) {
+function EtaScreen({ t, step }: { t: Copy["eta"]; step: number }) {
   return (
     <div className={styles.card}>
+      <Flow step={step} />
       <header className={styles.cardHead}>
         <span className={styles.cardTitle}>{t.invoice}</span>
         <span className={styles.cardMeta}>
@@ -367,14 +445,17 @@ function EtaScreen({ t }: { t: Copy["eta"] }) {
   );
 }
 
-function FundingScreen({ t }: { t: Copy["funding"] }) {
+function FundingScreen({ t, step }: { t: Copy["funding"]; step: number }) {
   return (
     <div className={styles.card}>
+      <Flow step={step} />
       <header className={styles.cardHead}>
         <span className={styles.cardTitle}>{t.invoice}</span>
-        <span className={styles.cardMeta}>{t.unit}</span>
       </header>
-      <div className={styles.fundingAmount}>{t.amount}</div>
+      <div className={styles.fundingAmount}>
+        {t.amount}
+        <i className={styles.fundingUnit}>{t.unit}</i>
+      </div>
       <div className={styles.attachRow}>
         {t.attached.map((doc) => (
           <span className={styles.attach} key={doc}>
@@ -389,41 +470,128 @@ function FundingScreen({ t }: { t: Copy["funding"] }) {
   );
 }
 
-/* The deck alternates ground as it moves down the page. On each slide the card
-   that carries the point sits on the opposite ground to the slide. */
-const TONES = ["dark", "paper", "dark", "paper", "dark"] as const;
+
+/* One class, one panel. The card is the frame; the step strip sits inside it;
+   the five states run through it in the order they will run, each figure
+   named with its unit and each figure shown once. */
+function OrderCard({ t, className }: { t: Copy; className: string }) {
+  const o = t.offers;
+  const c = t.cost;
+  const m = t.matching;
+  const e = t.eta;
+  const f = t.funding;
+  const awarded = o.rows[0];
+
+  return (
+    <div className={styles.orderCard}>
+      <header className={styles.orderHead}>
+        <div>
+          <span className={styles.orderClass}>{className}</span>
+          <span className={styles.orderId}>{e.invoice}</span>
+        </div>
+        <span className={styles.orderMeta}>
+          {e.supplier} · {e.buyer}
+        </span>
+      </header>
+      <Flow step={3} />
+      <div className={styles.orderSeq}>
+        <div className={styles.orderRow}>
+          <span className={styles.orderNum}>01</span>
+          <div className={styles.orderBody}>
+            <span className={styles.orderLabel}>{o.awarded}</span>
+            <span className={styles.orderName}>{awarded.supplier}</span>
+            <span className={styles.orderFig}>
+              {awarded.delivered}
+              <i>{o.unit}</i>
+            </span>
+          </div>
+        </div>
+        <div className={styles.orderRow}>
+          <span className={styles.orderNum}>02</span>
+          <div className={styles.orderBody}>
+            <span className={styles.orderLabel}>{c.contract.label}</span>
+            <div className={styles.orderFigRow}>
+              <span className={styles.orderFig}>
+                {c.contract.value}
+                <i>{c.unit}</i>
+              </span>
+              <span className={styles.orderFig} data-quiet="true">
+                {c.quoted.value}
+                <i>{c.unit}</i>
+              </span>
+              <span className={styles.orderFig} data-flag="true">
+                {c.delta}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className={styles.orderRow}>
+          <span className={styles.orderNum}>03</span>
+          <div className={styles.orderBody}>
+            <span className={styles.orderLabel}>{m.documents.join(" · ")}</span>
+            <span className={styles.orderNote}>{m.foot}</span>
+          </div>
+        </div>
+        <div className={styles.orderRow}>
+          <span className={styles.orderNum}>04</span>
+          <div className={styles.orderBody}>
+            <div className={styles.orderChecks}>
+              {e.checks.map((check) => (
+                <span className={styles.orderCheck} key={check}>
+                  <Check />
+                  {check}
+                </span>
+              ))}
+            </div>
+            <span className={styles.orderState}>{e.cleared}</span>
+          </div>
+        </div>
+        <div className={styles.orderRow}>
+          <span className={styles.orderNum}>05</span>
+          <div className={styles.orderBody}>
+            <span className={styles.orderFig} data-tall="true">
+              {f.amount}
+              <i>{f.unit}</i>
+            </span>
+            <div className={styles.orderChips}>
+              {f.attached.map((doc) => (
+                <span className={styles.orderChip} key={doc}>
+                  <Check />
+                  {doc}
+                </span>
+              ))}
+            </div>
+            <span className={styles.orderState}>{f.decision}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* Every slide sits on paper. The dark ground stays behind the figures inside
+   the cards, which is the only place it carries meaning. */
+const TONES = ["plain", "plain", "plain", "plain", "plain"] as const;
+
+/* Where each slide sits on the line: requirement, offer, approval, payment. */
+const FLOW_STEPS = [1, 1, 2, 2, 3] as const;
 
 export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
   const t = COPY[locale];
-  const screens = [
-    <OffersScreen key="offers" t={t.offers} />,
-    <CostScreen key="cost" t={t.cost} />,
-    <MatchingScreen key="matching" t={t.matching} />,
-    <EtaScreen key="eta" t={t.eta} />,
-    <FundingScreen key="funding" t={t.funding} />,
-  ];
+  const label = locale === "ar" ? "ما تحمله المنصة" : "What the record covers";
 
   return (
     <section
       className={styles.root}
       dir={locale === "ar" ? "rtl" : "ltr"}
       lang={locale}
-      aria-label={locale === "ar" ? "ما تحمله المنصة" : "What the record covers"}
+      aria-label={label}
     >
-      {t.panels.map((panel, index) => (
-        <article className={styles.panel} data-tone={TONES[index]} key={panel.number}>
-          <div className={styles.panelInner}>
-            <div className={styles.copy}>
-              <span className={styles.number} aria-hidden="true">
-                {panel.number}
-              </span>
-              <h3 className={styles.h3}>{panel.h3}</h3>
-              <p className={styles.line}>{panel.line}</p>
-            </div>
-            <div className={styles.stage}>{screens[index]}</div>
-          </div>
-        </article>
-      ))}
+      <article className={styles.panel} data-tone="plain">
+        <div className={styles.panelInnerSingle}>
+          <OrderCard t={t} className={label} />
+        </div>
+      </article>
     </section>
   );
 }

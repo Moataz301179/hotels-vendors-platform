@@ -8485,3 +8485,35 @@ html:has(.hv-notfound-page) > body {
 .hv-notfound-page {
   background-color: #EFEAE1;
 }
+
+/* hotelsvendors palette: warm ground, purple actions, gold accent only (visuals lane, 2026-12-05) */
+:root {
+  --hv-canvas: #efeae1;
+  --hv-surface: #f6f2ea;
+  --hv-surface-secondary: #efeae1;
+  --hv-surface-muted: #efeae1;
+  --hv-header: #efeae1;
+  --hv-border: #d8d0c2;
+  --hv-border-subtle: #d8d0c2;
+  --hv-text-primary: #262027;
+  --hv-text-secondary: #6b5d6b;
+  --hv-button-bg: #4c404e;
+  --hv-button-text: #efeae1;
+  --hv-action-blue: #4c404e;
+  --hv-action-blue-text: #efeae1;
+  --hv-accent-focus: #a67c1e;
+  --accent-base-rgb: 76, 64, 78;
+  --hv-footer-bg: #202027;
+  --hv-footer-text: #efeae1;
+  --hv-footer-muted: #c9c0b2;
+  --hv-badge-bg: #e8d8a6;
+  --hv-badge-text: #262027;
+  --hv-logo-plate: #efeae1;
+  --hv-gold: #a67c1e;
+  --hv-purple-deep: #4c404e;
+  --hv-purple-tint: #c8beca;
+}
+:where(.hv-no-white) {
+  --hv-surface: #f6f2ea;
+  --hv-surface-secondary: #efeae1;
+}

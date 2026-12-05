@@ -115,13 +115,32 @@
 }
 
 .field {
+  display: grid;
+  gap: 5px;
   padding: 12px 18px;
-  font-size: 11px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--quiet);
   border-block-end: 1px solid rgb(216 208 194 / 55%);
   border-inline-end: 1px solid rgb(216 208 194 / 55%);
+}
+
+.fieldLabel {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.fieldValue {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  word-spacing: 0.06em;
+}
+
+[lang="ar"] .fieldLabel {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .field:nth-child(2n) {

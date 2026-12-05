@@ -109,9 +109,6 @@
 }
 
 .h3 {
-  /* globals.css sets a colour on every h3, which beats inheritance and left the
-     headline ink-on-ink on the dark panels. Pin it to the panel ground ink. */
-  color: var(--ground-ink);
   margin: 12px 0 0;
   font-family: var(--serif);
   font-weight: 600;
@@ -222,6 +219,7 @@
   grid-template-columns: minmax(0, 1fr) 112px 100px 168px;
   align-items: stretch;
   gap: 0;
+  border-inline-start: 2px solid transparent;
 }
 
 .offerGoods,
@@ -298,40 +296,41 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--card-quiet);
-  min-block-size: 1em;
+  /* one fixed line, so a row that carries no label still measures the same
+     as the two that do. The Arabic line box is taller than the Latin one, so
+     it gets its own height. */
+  block-size: 17px;
+  line-height: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* the awarded row carries the whole card */
+/* The awarded row is marked by its own edge and the weight of its name, not by
+   a dark ground: on a paper slide the dark stays behind the figures. */
+[lang="ar"] .offerState {
+  block-size: 21px;
+  line-height: 21px;
+  font-size: 10.5px;
+}
+
+/* Arabic has no upper case, so the lowest row's sentence would read as a
+   second bold name under the supplier. It keeps the ink and loses the weight. */
+[lang="ar"] .offerRow[data-state="lowest"] .offerState {
+  font-weight: 500;
+}
+
 .offerRow[data-state="awarded"] {
-  background: var(--card-accent-bg);
-  color: var(--card-accent-ink);
+  border-inline-start-color: var(--card-ink);
 }
 
-.offerRow[data-state="awarded"] .offerWho,
-.offerRow[data-state="awarded"] .offerGoods,
-.offerRow[data-state="awarded"] .offerDelivery,
-.offerRow[data-state="awarded"] .offerMoney {
-  border-block-end-color: transparent;
-}
-
-.offerRow[data-state="awarded"] .offerGoods {
-  color: var(--card-accent-ink);
-}
-
-.offerRow[data-state="awarded"] .offerDelivery {
-  color: var(--card-accent-quiet);
-}
-
-.offerRow[data-state="awarded"] .offerMoney span,
-.offerRow[data-state="awarded"] .offerState {
-  color: var(--card-accent-quiet);
-}
-
-.offerRow[data-state="awarded"] .offerNote {
-  color: var(--card-accent-quiet);
+.offerRow[data-state="awarded"] .offerName {
+  font-weight: 700;
 }
 
 .offerRow[data-state="awarded"] .offerState {
+  color: var(--card-ink);
+  font-weight: 600;
   letter-spacing: 0.1em;
 }
 
@@ -538,10 +537,26 @@
 }
 
 .matchItem {
-  display: flex;
-  align-items: center;
-  padding: 13px 10px 13px 0;
+  display: grid;
+  gap: 2px;
+  align-content: center;
+  padding: 11px 10px 11px 0;
   font-weight: 500;
+}
+
+.matchUnit {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-quiet);
+}
+
+[lang="ar"] .matchUnit {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .matchQty {
@@ -634,6 +649,17 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* the unit reads with the figure at this size rather than as a footnote */
+.fundingUnit {
+  margin-inline-start: 8px;
+  font-style: normal;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--card-quiet);
+  vertical-align: baseline;
+}
+
 .attachRow {
   display: flex;
   flex-wrap: wrap;
@@ -706,8 +732,28 @@
 
   .offerGoods,
   .offerDelivery {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1px;
     padding-inline: 6px;
     font-size: 11px;
+    line-height: 1.2;
+  }
+
+  /* At 390 the unit sits under its figure rather than beside it: three money
+     columns with a unit each cannot hold an inline suffix without the last
+     column overlapping the delivered figure. */
+  .cellUnit {
+    margin-inline-start: 0;
+    font-size: 7.5px;
+  }
+
+  .offerMoney {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
   }
 
   .costRow {
@@ -828,5 +874,367 @@
     order: -1;
     flex: 0 0 100%;
     margin-block-end: 2px;
+  }
+}
+
+/* ---------- the order as one line ---------- */
+
+.flow {
+  --flow-inset: 34px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 22px 11px;
+  border-block-end: 1px solid var(--card-line);
+}
+
+.flowLine {
+  position: absolute;
+  inset-inline: 34px;
+  top: 50%;
+  block-size: 1px;
+  background: var(--card-hair);
+  transform: translateY(-50%);
+}
+
+/* The dot travels with the reading direction, so it runs right to left in
+   Arabic without a second keyframe set. */
+/* The dot travels from the first step to the step this slide is about, and
+   rests on it, so the dot and the filled icon never mean two different
+   positions. The line's own inset is a variable so 390 can shorten it. */
+.flowDot {
+  position: absolute;
+  top: 50%;
+  inline-size: 5px;
+  block-size: 5px;
+  margin-block-start: -2.5px;
+  border-radius: 50%;
+  background: var(--card-ink);
+  inset-inline-start: calc(var(--flow-inset) + (100% - var(--flow-inset) * 2) * var(--flow-progress, 0.33));
+  animation: travel 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes travel {
+  from {
+    inset-inline-start: var(--flow-inset);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  to {
+    inset-inline-start: calc(var(--flow-inset) + (100% - var(--flow-inset) * 2) * var(--flow-progress, 0.33));
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flowDot {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.flowStep {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-hair);
+  color: var(--card-quiet);
+}
+
+.flowStep[data-done="true"] {
+  color: var(--card-ink);
+  border-color: var(--card-line);
+}
+
+.flowStep[data-current="true"] {
+  background: var(--card-ink);
+  border-color: var(--card-ink);
+  color: var(--card-bg);
+}
+
+.flowIcon {
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+/* the unit sits on the figure it belongs to */
+.cellUnit {
+  margin-inline-start: 4px;
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--card-quiet);
+}
+
+@media (max-width: 720px) {
+  .flow {
+    padding: 10px 16px 9px;
+  }
+
+  .flowStep {
+    inline-size: 21px;
+    block-size: 21px;
+  }
+
+  .flowIcon {
+    inline-size: 11px;
+    block-size: 11px;
+  }
+
+  .flow {
+    --flow-inset: 26px;
+  }
+
+  .flowLine {
+    inset-inline: 26px;
+  }
+
+  .cellUnit {
+    margin-inline-start: 3px;
+    font-size: 8px;
+  }
+}
+
+/* ---------- the consolidated panel ----------
+   One frame for the class. The strip sits inside the card, and the five
+   states run down it in the order they will run. The dark ground stays
+   behind the figures only. */
+
+.panelInnerSingle {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+  padding-block: clamp(40px, 4.4vw, 64px);
+}
+
+
+/* on the consolidated card the record has already run through the first
+   steps, so they read as passed rather than as unreached */
+.orderCard .flowStep[data-done="true"] {
+  border-color: var(--card-ink);
+  color: var(--card-ink);
+}
+
+.orderCard .flowStep[data-done="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: rgb(38 32 39 / 8%);
+}
+
+.orderCard {
+  background: var(--card-bg);
+  color: var(--card-ink);
+  border: 1px solid var(--card-line);
+}
+
+.orderHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 24px 18px;
+  border-block-end: 1px solid var(--card-hair);
+}
+
+.orderClass {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.orderId {
+  display: block;
+  margin-block-start: 6px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card-quiet);
+}
+
+.orderMeta {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-quiet);
+  white-space: nowrap;
+}
+
+.orderSeq {
+  display: grid;
+}
+
+.orderRow {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+  border-block-start: 1px solid var(--card-hair);
+}
+
+.orderRow:first-child {
+  border-block-start: 0;
+}
+
+.orderNum {
+  padding: 16px 0 16px 24px;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--card-quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.orderBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 16px 24px 16px 0;
+}
+
+.orderLabel {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card-quiet);
+  min-inline-size: 120px;
+}
+
+.orderName {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.orderFigRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.orderFig {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 11px;
+  background: var(--card-accent-bg);
+  color: var(--card-accent-ink);
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.orderFig i {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.09em;
+  color: var(--card-accent-quiet);
+}
+
+.orderFig[data-quiet="true"] {
+  background: transparent;
+  color: var(--card-ink);
+  border: 1px solid var(--card-line);
+}
+
+.orderFig[data-quiet="true"] i {
+  color: var(--card-quiet);
+}
+
+.orderFig[data-tall="true"] {
+  font-size: clamp(30px, 2.8vw, 42px);
+  padding: 10px 14px;
+}
+
+.orderNote {
+  flex: 1 1 320px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--card-ink);
+}
+
+.orderChecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.orderCheck,
+.orderChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--card-ink);
+}
+
+.orderCheck svg,
+.orderChip svg {
+  inline-size: 11px;
+  block-size: 11px;
+  color: var(--card-quiet);
+}
+
+.orderChip {
+  padding: 5px 9px;
+  border: 1px solid var(--card-line);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.orderChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.orderState {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card-ink);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .orderHead {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .orderMeta {
+    white-space: normal;
+  }
+
+  .orderRow {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+
+  .orderNum {
+    padding-inline-start: 14px;
+    font-size: 11px;
+  }
+
+  .orderBody {
+    padding-inline-end: 14px;
+    gap: 6px 12px;
+  }
+
+  .orderLabel {
+    min-inline-size: 0;
   }
 }

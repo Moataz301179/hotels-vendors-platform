@@ -19,18 +19,28 @@ type Locale = "en" | "ar";
 const COPY = {
   en: {
     title: "Keep the systems you already use.",
-    line: "Accounting receives one file with the cost code and tax fields already completed.",
+    line: "Your accounting system stays as it is. Purchase orders, receipts and invoices leave HotelsVendors as one file, with the cost code and tax fields already completed, so nothing is entered twice.",
     record: "What accounting receives",
     ids: ["PO-2481", "GRN-0412", "INV-2481"],
-    fields: ["Cost code", "Department", "Supplier", "Tax number"],
+    fields: [
+      { label: "Cost code", value: "FB-4100" },
+      { label: "Department", value: "Food and beverage" },
+      { label: "Supplier", value: "Supplier A" },
+      { label: "Tax number", value: "226-146-•••" },
+    ],
     out: "One file, no re-keying",
   },
   ar: {
     title: "احتفظ بالأنظمة التي تستخدمها.",
-    line: "تستلم المحاسبة ملفاً واحداً ورمز التكلفة والبيانات الضريبية مكتملة فيه.",
+    line: "يبقى نظام المحاسبة كما هو. وتخرج أوامر الشراء ومحاضر الاستلام والفواتير من HotelsVendors في ملف واحد، ورمز التكلفة والبيانات الضريبية مكتملة فيه، فلا يُدخل شيء مرتين.",
     record: "ما تستلمه المحاسبة",
     ids: ["PO-2481", "GRN-0412", "INV-2481"],
-    fields: ["رمز التكلفة", "القسم", "المورد", "الرقم الضريبي"],
+    fields: [
+      { label: "رمز التكلفة", value: "FB-4100" },
+      { label: "القسم", value: "الأغذية والمشروبات" },
+      { label: "المورد", value: "المورد أ" },
+      { label: "الرقم الضريبي", value: "226-146-•••" },
+    ],
     out: "ملف واحد، دون إدخال مكرر",
   },
 };
@@ -89,8 +99,11 @@ export function HomeIntegration({ locale = "en" }: { locale?: Locale }) {
             <p className={styles.recordHead}>{t.record}</p>
             <ul className={styles.fields}>
               {t.fields.map((field) => (
-                <li className={styles.field} key={field}>
-                  {field}
+                <li className={styles.field} key={field.label}>
+                  <span className={styles.fieldLabel}>{field.label}</span>
+                  <span className={styles.fieldValue}>
+                    {/[\u0600-\u06FF]/.test(field.value) ? field.value : <bdi dir="ltr">{field.value}</bdi>}
+                  </span>
                 </li>
               ))}
             </ul>

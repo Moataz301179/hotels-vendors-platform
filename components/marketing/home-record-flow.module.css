@@ -1,0 +1,798 @@
+.root {
+  --paper: #efeae1;
+  --surface: #f6f2ea;
+  --ink: #262027;
+  --stone: #d8d0c2;
+  --quiet: #6b5d6b;
+  --tint: #c8beca;
+  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --hair: rgb(216 208 194 / 60%);
+  --accent-quiet: rgb(239 234 225 / 58%);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.panel {
+  /* the paper ground sits on the state itself, so a stacked state covers the
+     one under it instead of both showing through */
+  background: var(--paper);
+  padding: clamp(40px, 4.4vw, 64px) clamp(20px, 4.5vw, 64px);
+}
+
+/* one frame, five states in a single cell: the shell drives the fade-through
+   from one active index; without JS the active state is the visible one */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "frame";
+}
+
+.stage > .panel {
+  grid-area: frame;
+}
+
+.stage > .panel[data-active="false"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.root[data-static="true"] .stage {
+  display: block;
+}
+
+.root[data-static="true"] .stage > .panel[data-active="false"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.card {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  background: var(--surface);
+  border: 1px solid var(--stone);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 72px);
+  padding: 24px 26px 20px;
+  border-block-end: 1px solid var(--hair);
+}
+
+.className {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.record {
+  display: block;
+  margin-block-start: 7px;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.headText {
+  max-inline-size: 520px;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.5vw, 23px);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.line {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+
+/* the strip sits inside the card and marks which state is on screen */
+.strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 26px;
+  border-block-end: 1px solid var(--hair);
+}
+
+.stripLine {
+  position: absolute;
+  inset-inline: 40px;
+  top: 50%;
+  block-size: 1px;
+  background: var(--hair);
+}
+
+.stripFill {
+  position: absolute;
+  inset-inline: 40px;
+  top: 50%;
+  block-size: 1px;
+  background: var(--ink);
+  inline-size: calc((100% - 80px) * var(--p, 0));
+}
+
+.stripDot {
+  position: absolute;
+  inset-inline-start: calc(40px + (100% - 80px) * var(--p, 0));
+  top: 50%;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-block-start: -3.5px;
+  margin-inline-start: -3.5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.stripStep {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--stone);
+  background: var(--surface);
+  color: var(--quiet);
+}
+
+.stripStep[data-done="true"] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.stripStep[data-current="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.stripStep[data-done="true"]:not([data-current="true"]) {
+  background: var(--surface);
+}
+
+.icon {
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+.tick {
+  inline-size: 11px;
+  block-size: 11px;
+  color: var(--quiet);
+}
+
+/* ---------- the state, one per frame ----------
+   The state fills the card edge to edge under the strip. Dark carries the
+   figures only; every field on a sheet is the record's own. */
+
+.visual {
+  position: relative;
+  min-block-size: clamp(420px, 40vw, 520px);
+  display: grid;
+}
+
+/* 01 the offer: the goods the offer was priced on */
+.visual[data-visual="photo"] {
+  overflow: hidden;
+  display: block;
+  /* the photograph slot holds its place before the file lands, so the frame
+     is the same frame with the picture and without it */
+  min-block-size: clamp(420px, 40vw, 520px);
+}
+
+/* before the photograph lands the offer fills the slot: the basket's lines,
+   with the dark band under them carrying the total */
+.visual[data-visual="photo"][data-media="false"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.visual[data-visual="photo"][data-media="false"] .photoBand {
+  position: static;
+}
+
+.offerSheet {
+  display: grid;
+  align-content: start;
+  padding: 26px 30px 22px;
+}
+
+.offerHead,
+.offerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px 120px;
+  gap: 16px;
+  align-items: baseline;
+  padding-block: 11px;
+}
+
+.offerHead {
+  padding-block: 0 9px;
+  border-block-end: 1px solid var(--hair);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.offerRow {
+  border-block-end: 1px solid var(--hair);
+  font-size: 13px;
+}
+
+.offerHead > span:not(:first-child),
+.offerRow > span:not(:first-child) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.photo {
+  inline-size: 100%;
+  block-size: clamp(420px, 40vw, 520px);
+  object-fit: cover;
+}
+
+.photoBand {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  gap: 2px;
+  padding: 20px 24px 22px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.bandLabel,
+.heldLabel,
+.decisionLabel {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-quiet);
+}
+
+.bandName {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bandFigure,
+.sheetFigure,
+.fundFigure,
+.deltaFigure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--serif);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bandFigure {
+  margin-block-start: 6px;
+  font-size: clamp(30px, 2.6vw, 40px);
+}
+
+.bandFigure i,
+.sheetFigure i,
+.fundFigure i,
+.deltaFigure i {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: var(--accent-quiet);
+}
+
+.bandFoot {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-quiet);
+}
+
+/* 02 the price check: the contract sheet, the delta, the quoted sheet */
+.visual[data-visual="split"] {
+  grid-template-columns: minmax(0, 1fr) 280px minmax(0, 1fr);
+}
+
+.sheetCol {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-content: stretch;
+  gap: 18px;
+  padding: 32px 40px;
+}
+
+.sheetCol + .sheetCol,
+.deltaCol + .sheetCol {
+  border-inline-start: 1px solid var(--hair);
+}
+
+.sheetRole {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.sheetFigure {
+  font-size: clamp(30px, 2.6vw, 38px);
+}
+
+.sheetFigure i,
+.fundFigure i {
+  color: var(--quiet);
+}
+
+.fields {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  margin: 0;
+}
+
+/* the three document columns share one rhythm: four even bands, so the rows
+   line up across the sheets instead of drifting apart */
+.docCol .fields {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 0;
+}
+
+.docCol .fieldRow {
+  align-items: center;
+  padding-block: 0;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding-block-end: 9px;
+  border-block-end: 1px solid var(--hair);
+}
+
+.fieldRow:last-child {
+  border-block-end: 0;
+}
+
+.fieldRow dt {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.fieldRow dd {
+  margin: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.deltaCol {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 36px 28px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.deltaFigure {
+  font-size: clamp(30px, 2.4vw, 36px);
+}
+
+.deltaNote {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--accent-quiet);
+}
+
+/* 03 the delivery match: the three documents, then what is held */
+.visual[data-visual="docs"] {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.docCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.docCol {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: stretch;
+  gap: 12px;
+  padding: 30px 34px;
+}
+
+.docCol + .docCol {
+  border-inline-start: 1px solid var(--hair);
+}
+
+.docChip {
+  justify-self: start;
+  padding: 3px 7px;
+  border: 1px solid var(--stone);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.docRole {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.heldBand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 34px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.heldFigure {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 04 the tax invoice: the sheet and the three checks */
+.visual[data-visual="invoice"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.invoiceCol {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-content: stretch;
+  gap: 16px;
+  padding: 32px 40px;
+  border-inline-end: 1px solid var(--hair);
+}
+
+.checkCol {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr)) auto;
+  align-content: stretch;
+  gap: 0;
+  padding: 32px 40px;
+}
+
+.checkRow {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding-block-end: 14px;
+  border-block-end: 1px solid var(--hair);
+}
+
+.checkMark {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.checkText {
+  font-size: 13.5px;
+}
+
+.cleared {
+  margin-block-start: 24px;
+  justify-self: start;
+  padding: 11px 15px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* 05 the funding request: the request, the documents, the decision */
+.visual[data-visual="funding"] {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.requestCol {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-content: stretch;
+  gap: 18px;
+  padding: 32px 40px;
+  border-inline-end: 1px solid var(--hair);
+}
+
+.fundFigure {
+  font-size: clamp(40px, 3.6vw, 54px);
+}
+
+.docsCol {
+  display: grid;
+  align-content: space-between;
+  gap: 14px;
+  padding: 30px 40px;
+}
+
+.fundDoc {
+  display: grid;
+  gap: 7px;
+  padding: 16px 18px;
+  border: 1px solid var(--stone);
+  background: var(--paper);
+}
+
+.decisionBand {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 34px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.decisionValue {
+  font-family: var(--serif);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 720px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .visual[data-visual="sheets"] {
+    flex-direction: column;
+    padding: 28px 20px;
+    gap: 14px;
+  }
+
+  .visual[data-visual="docs"] .docRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .visual[data-visual="docs"] .docLine {
+    display: none;
+  }
+
+  .visual[data-visual="invoice"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 26px 20px;
+  }
+}
+
+/* ---------- the media panel ----------
+   A bought photograph or a real screen drops in as a panel in the record's
+   own row, the size of a sheet, so the picture reads as an object on the
+   desk beside the documents. With no media the row closes up and nothing
+   about the record moves. */
+
+.mediaPanel {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--stone);
+}
+
+.mediaImg {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: saturate(0.94) contrast(0.97);
+}
+
+.visual[data-media="true"][data-visual="split"] {
+  grid-template-columns: minmax(0, 1fr) 280px minmax(0, 1fr) minmax(0, 0.82fr);
+}
+
+.visual[data-media="true"][data-visual="invoice"],
+.visual[data-media="true"][data-visual="funding"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+}
+
+.docCols[data-media="true"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ---------- the transition strip, one row per state ---------- */
+
+.gallery {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding: clamp(32px, 3.4vw, 48px) clamp(20px, 4.5vw, 64px);
+  display: grid;
+  gap: 14px;
+}
+
+.galleryRow {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.galleryNum {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.galleryStrip {
+  border: 1px solid var(--stone);
+  background: var(--surface);
+}
+
+.galleryCaption {
+  margin-block-start: 10px;
+  padding-inline-start: 62px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+/* ---------- 390 ---------- */
+
+@media (max-width: 720px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 18px 16px;
+  }
+
+  .strip {
+    padding: 12px 18px;
+  }
+
+  .stripLine {
+    inset-inline: 30px;
+  }
+
+  .stripFill {
+    inset-inline: 30px;
+    inline-size: calc((100% - 60px) * var(--p, 0));
+  }
+
+  .stripDot {
+    inset-inline-start: calc(30px + (100% - 60px) * var(--p, 0));
+  }
+
+  .visual {
+    min-block-size: 0;
+  }
+
+  .photo {
+    block-size: 320px;
+  }
+
+  /* 02: the split stacks, and the delta band runs full width between the
+     two rates */
+  .visual[data-visual="split"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visual[data-visual="split"] .sheetCol {
+    padding: 22px 18px;
+  }
+
+  .sheetCol + .sheetCol,
+  .deltaCol + .sheetCol {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--hair);
+  }
+
+  .deltaCol {
+    padding: 20px 18px;
+  }
+
+  /* 03: the three documents stack */
+  .docCols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docCol {
+    padding: 20px 18px;
+    grid-template-rows: auto auto auto;
+  }
+
+  .docCol + .docCol {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--hair);
+  }
+
+  .heldBand {
+    padding: 14px 18px;
+  }
+
+  /* 04 and 05 stack their halves */
+  .visual[data-visual="invoice"],
+  .visual[data-visual="funding"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .invoiceCol,
+  .checkCol,
+  .requestCol,
+  .docsCol {
+    padding: 22px 18px;
+    border-inline-end: 0;
+  }
+
+  .invoiceCol,
+  .requestCol {
+    border-block-end: 1px solid var(--hair);
+  }
+
+  .decisionBand {
+    padding: 14px 18px;
+  }
+
+  .visual[data-media="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* the desktop rules for a frame with a media panel are two attribute
+     selectors deep, so they outrank the plain stack rules above; match them */
+  .visual[data-media="true"][data-visual="split"],
+  .visual[data-media="true"][data-visual="invoice"],
+  .visual[data-media="true"][data-visual="funding"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mediaPanel {
+    block-size: 240px;
+    grid-column: 1 / -1;
+  }
+
+  .docCols[data-media="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 05: the three attached documents sit as a tight list, not three empty
+     boxes stretched down the column */
+  .docsCol {
+    align-content: start;
+    gap: 10px;
+  }
+
+  .fundDoc {
+    padding: 12px 14px;
+  }
+}

@@ -1,0 +1,553 @@
+/* Inside pages, rebuilt as cards.
+
+   Each card is a full panel: the visual fills the card and the words sit in a
+   quiet band at the bottom inside it. Grounds alternate card to card, the way
+   the homepage deck alternates section to section, and the card takes the
+   opposite ground from the one before it.
+
+   Colours come only from the approved palette: paper #EFEAE1, surface #F6F2EA,
+   ink #262027, stone #D8D0C2, quiet #6B5D6B. No blue, no plain white ground. */
+
+.page {
+  --paper: #efeae1;
+  --surface: #f6f2ea;
+  --ink: #262027;
+  --stone: #d8d0c2;
+  --quiet: #6b5d6b;
+
+  background: var(--paper);
+  color: var(--ink);
+  padding-block: 0 44px;
+}
+
+.stack {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  display: grid;
+  gap: 16px;
+  padding-inline: 24px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  min-height: 520px;
+}
+
+.card[data-tone="paper"] {
+  --c-bg: var(--surface);
+  --c-ink: var(--ink);
+  --c-quiet: var(--quiet);
+  --c-hair: rgb(216 208 194 / 70%);
+  --c-accent: var(--ink);
+  --c-accent-ink: var(--paper);
+  background: var(--c-bg);
+  border: 1px solid var(--c-hair);
+}
+
+.card[data-tone="dark"] {
+  --c-bg: var(--ink);
+  --c-ink: var(--paper);
+  --c-quiet: rgb(239 234 225 / 62%);
+  --c-hair: rgb(239 234 225 / 18%);
+  --c-accent: var(--paper);
+  --c-accent-ink: var(--ink);
+  background: var(--c-bg);
+}
+
+/* the visual owns everything above the words band */
+.visual {
+  position: absolute;
+  inset: 0 0 128px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 44px;
+}
+
+.card[data-photo="true"] .visual {
+  padding: 0;
+  align-items: stretch;
+}
+
+.words {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0 34px 26px;
+}
+
+.title {
+  margin: 0;
+  font-family: "Iowan Old Style", "Baskerville", "Times New Roman", "Liberation Serif", serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--c-ink);
+}
+
+.line {
+  margin: 7px 0 0;
+  max-width: 64ch;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--c-quiet);
+  word-spacing: 0.06em;
+}
+
+/* ---------- the record sheet, shared by most visuals ---------- */
+
+.sheet {
+  width: min(880px, 100%);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  border-radius: 2px;
+  padding: 16px 20px 6px;
+}
+
+.sheetWide {
+  width: min(1040px, 100%);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 0 10px;
+  border-block-end: 1px solid color-mix(in srgb, var(--c-accent-ink) 18%, transparent);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--c-accent-ink) 58%, transparent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px 54px 68px;
+  align-items: center;
+  gap: 0;
+  padding-block: 12px;
+  border-block-end: 1px solid color-mix(in srgb, var(--c-accent-ink) 12%, transparent);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.row:last-child {
+  border-block-end: 0;
+}
+
+.item {
+  font-weight: 500;
+}
+
+.num {
+  text-align: end;
+  color: color-mix(in srgb, var(--c-accent-ink) 66%, transparent);
+}
+
+.numStrong {
+  text-align: end;
+  font-weight: 600;
+}
+
+.unit {
+  text-align: end;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--c-accent-ink) 52%, transparent);
+}
+
+.owner {
+  text-align: end;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--c-accent-ink) 66%, transparent);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+  justify-self: start;
+  margin-inline-end: 10px;
+}
+
+.headPad {
+  padding-inline-start: 16px;
+}
+
+.row:has(.dot) {
+  grid-template-columns: 16px minmax(0, 1fr) 52px 96px;
+}
+
+/* ---------- requirement with three answer sheets behind it ---------- */
+
+.stackSheets {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.answerSheet {
+  position: absolute;
+  width: min(880px, 100%);
+  padding: 16px 20px;
+  border-radius: 2px;
+  background: var(--c-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  justify-content: center;
+}
+
+.sheetBack1 {
+  transform: translateY(-18px) scale(0.975);
+  opacity: 0.5;
+}
+
+.sheetBack2 {
+  transform: translateY(-36px) scale(0.95);
+  opacity: 0.3;
+}
+
+.sheetBack3 {
+  transform: translateY(-54px) scale(0.925);
+  opacity: 0.16;
+}
+
+.sheetFront {
+  position: relative;
+  z-index: 2;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+/* ---------- catalogue tiles ---------- */
+
+.catalogue {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+}
+
+.tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--c-hair);
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 26px 12px 11px;
+  background: linear-gradient(to top, rgb(38 32 39 / 82%), rgb(38 32 39 / 0%));
+}
+
+.tileCat {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgb(239 234 225 / 66%);
+}
+
+.tileLine {
+  display: block;
+  margin-block-start: 3px;
+  font-size: 11.5px;
+  color: #efeae1;
+}
+
+/* ---------- field rows ---------- */
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 11px;
+  border-block-end: 1px solid color-mix(in srgb, var(--c-accent-ink) 12%, transparent);
+}
+
+.field:last-child {
+  border-block-end: 0;
+}
+
+.fieldLabel {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--c-accent-ink) 56%, transparent);
+}
+
+.fieldValue {
+  font-size: 12.5px;
+}
+
+.fieldBar {
+  flex: 1;
+  max-width: 170px;
+  height: 6px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.26;
+}
+
+/* ---------- checks ---------- */
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 11px;
+  border-block-end: 1px solid color-mix(in srgb, var(--c-accent-ink) 12%, transparent);
+  font-size: 12.5px;
+}
+
+.checkRow:last-child {
+  border-block-end: 0;
+}
+
+.checkMark {
+  width: 12px;
+  height: 7px;
+  border-inline-start: 1.6px solid currentColor;
+  border-block-end: 1.6px solid currentColor;
+  transform: rotate(-45deg);
+  opacity: 0.85;
+  flex: none;
+}
+
+/* ---------- evidence ---------- */
+
+.docList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 14px;
+}
+
+.doc {
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--c-accent-ink) 30%, transparent);
+  border-radius: 2px;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.etaRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-block: 4px 14px;
+}
+
+.etaMark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.etaText {
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--c-accent-ink) 78%, transparent);
+}
+
+/* ---------- delivery track ---------- */
+
+.track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: min(720px, 100%);
+  padding-inline: 6px;
+}
+
+.trackLine {
+  position: absolute;
+  inset-inline: 14px;
+  top: 4px;
+  height: 1px;
+  background: color-mix(in srgb, var(--c-ink) 24%, transparent);
+}
+
+.stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.stopDot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-bg);
+  border: 1px solid color-mix(in srgb, var(--c-ink) 45%, transparent);
+}
+
+.stop[data-reached="true"] .stopDot {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+}
+
+.stopName {
+  font-size: 11px;
+  color: var(--c-quiet);
+  white-space: nowrap;
+}
+
+.stop[data-reached="true"] .stopName {
+  color: var(--c-ink);
+}
+
+/* ---------- delivery code ---------- */
+
+.codeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 30px 40px;
+  border-radius: 2px;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+
+.codeLabel {
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.codeDigits {
+  display: flex;
+  gap: 12px;
+}
+
+.codeDigits b {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 390 ---------- */
+
+@media (max-width: 720px) {
+  .stack {
+    gap: 12px;
+    padding-inline: 12px;
+  }
+
+  .card {
+    min-height: 452px;
+  }
+
+  .visual {
+    inset: 0 0 136px 0;
+    padding: 22px 18px;
+  }
+
+  .words {
+    padding: 0 20px 22px;
+  }
+
+  .title {
+    font-size: 17.5px;
+    line-height: 1.22;
+  }
+
+  .line {
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-block-start: 6px;
+  }
+
+  .sheet {
+    padding: 12px 14px 4px;
+  }
+
+  .head {
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) 30px 40px 56px;
+    padding-block: 7px;
+    font-size: 11.5px;
+  }
+
+  .headPad {
+  padding-inline-start: 16px;
+}
+
+.row:has(.dot) {
+    grid-template-columns: 14px minmax(0, 1fr) 42px 74px;
+  }
+
+  .unit,
+  .owner {
+    font-size: 9.5px;
+  }
+
+  .catalogue {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .tile figcaption {
+    padding: 18px 8px 8px;
+  }
+
+  .tileCat {
+    font-size: 6.5px;
+  }
+
+  .tileLine {
+    font-size: 9.5px;
+  }
+
+  .stopName {
+    font-size: 9px;
+  }
+
+  .codeDigits b {
+    font-size: 24px;
+  }
+
+  .fieldLabel {
+    font-size: 9px;
+  }
+
+  .fieldValue,
+  .checkRow {
+    font-size: 11.5px;
+  }
+}

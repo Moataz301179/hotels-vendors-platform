@@ -39,6 +39,7 @@ import { HomeIntegration } from "./home-integration";
 import { HomeWorkspace } from "./home-workspace";
 import { HomeSolverMotion } from "./home-solver-motion";
 import { HomeAdvantagePanels } from "./home-advantage-panels";
+import { SolverCycleVideo } from "./solver-cycle-video";
 import { HomeDecisionView } from "./home-decision-view";
 import { HomeHovinSection } from "./home-hovin";
 
@@ -369,9 +370,14 @@ export function HomepageEditorial({
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
 
+      {/* Part 2 of Mozi order: the approved solver section, video plus its media. */}
+      <section className={styles.solverSection}>
+        <SolverCycleVideo locale={isArabic ? "ar" : "en"} />
+      </section>
+
       <HomeIntegration locale={isArabic ? "ar" : "en"} />
       <HomeWorkspace locale={isArabic ? "ar" : "en"} />
-      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      {/* the old solver-motion block is off the page: part 2 is the approved solver section above */}
       <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
 
       <HomeDecisionView />

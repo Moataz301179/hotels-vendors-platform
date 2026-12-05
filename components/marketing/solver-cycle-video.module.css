@@ -1,0 +1,30 @@
+/* The frame the clip sits in.
+
+   The clip is rendered at two sizes, 1440 and 390, so the frame takes the shape
+   of the size it is showing and the board inside it is never cropped. The frame
+   keeps that shape before the first frame arrives, which is what stops the
+   section moving under the reader while the clip loads.
+
+   The ground is the paper colour, so the clip meets the section with no seam and
+   there is no plain white box while it loads. */
+
+.frame {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 1440 / 900;
+  overflow: hidden;
+  background: #efeae1;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .frame {
+    aspect-ratio: 390 / 830;
+  }
+}

@@ -1,0 +1,285 @@
+.root {
+  --paper: #efeae1;
+  --surface: #f6f2ea;
+  --ink: #262027;
+  --stone: #d8d0c2;
+  --quiet: #6b5d6b;
+  --tint: #c8beca;
+  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --hair: rgb(216 208 194 / 80%);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  padding: clamp(32px, 4vw, 64px) clamp(16px, 4vw, 64px);
+}
+
+.sheet {
+  width: min(1040px, 100%);
+  margin-inline: auto;
+  background: var(--surface);
+  border: 1px solid var(--stone);
+  padding: 34px 38px 30px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--stone);
+}
+
+.docTitle {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.01em;
+}
+
+.docKind {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.blocks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-block-end: 1px solid var(--hair);
+}
+
+.block {
+  padding: 22px 24px 20px 0;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.block + .block {
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid var(--hair);
+}
+
+.blockTitle {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.mark {
+  inline-size: 132px;
+  block-size: auto;
+  margin-block: 4px 6px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.blank {
+  display: block;
+  block-size: 15px;
+  border-block-end: 1px solid var(--stone);
+}
+
+.refs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding-block: 20px;
+  border-block-end: 1px solid var(--hair);
+}
+
+.lines {
+  padding-block: 22px 6px;
+}
+
+.linesHead,
+.lineRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px 130px 130px;
+  gap: 18px;
+  align-items: center;
+}
+
+.linesHead {
+  padding-block-end: 9px;
+  border-block-end: 1px solid var(--stone);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.linesHead > span:not(:first-child) {
+  text-align: end;
+}
+
+.lineRow {
+  padding-block: 13px;
+  border-block-end: 1px solid var(--hair);
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 40px;
+  padding-block: 22px 4px;
+}
+
+.taxBlock {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.taxHead,
+.taxRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: center;
+}
+
+.taxHead {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--stone);
+}
+
+.taxHead > span:not(:first-child),
+.taxRow > span:not(:first-child) {
+  text-align: end;
+}
+
+.taxRow {
+  padding-block-end: 10px;
+  border-block-end: 1px solid var(--hair);
+}
+
+.totals {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.totalRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 18px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.totalRow[data-strong="true"] {
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--stone);
+  font-family: var(--serif);
+  font-size: 15px;
+}
+
+.sign {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding-block-start: 22px;
+  border-block-start: 1px solid var(--stone);
+}
+
+.signBlock {
+  display: grid;
+  gap: 26px;
+  inline-size: min(320px, 55%);
+}
+
+.signRule {
+  display: block;
+  border-block-end: 1px solid var(--stone);
+}
+
+.qr {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.qrBox {
+  inline-size: 84px;
+  block-size: 84px;
+  border: 1px solid var(--stone);
+}
+
+@media (max-width: 720px) {
+  .sheet {
+    padding: 22px 18px 20px;
+  }
+
+  .blocks,
+  .refs,
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .block {
+    padding: 18px 0;
+  }
+
+  .block + .block {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--hair);
+  }
+
+  .refs {
+    gap: 16px;
+  }
+
+  .linesHead,
+  .lineRow {
+    grid-template-columns: minmax(0, 1fr) 54px 70px 70px;
+    gap: 10px;
+  }
+
+  .foot {
+    gap: 24px;
+  }
+
+  .totalRow {
+    grid-template-columns: minmax(0, 1fr) 110px;
+  }
+
+  .sign {
+    gap: 24px;
+  }
+
+  .qrBox {
+    inline-size: 64px;
+    block-size: 64px;
+  }
+}
+
+/* Arabic is a connected script: tracking pulls the letters apart and leaves
+   tails that read as stray strokes, so the small caps labels drop it */
+.root[dir="rtl"] .label,
+.root[dir="rtl"] .blockTitle,
+.root[dir="rtl"] .docKind,
+.root[dir="rtl"] .linesHead,
+.root[dir="rtl"] .taxHead {
+  letter-spacing: 0;
+}
