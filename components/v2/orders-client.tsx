@@ -11,7 +11,7 @@ type Item={id:string;quantity:number;receivedQuantity:number|null;product:{name:
 function plainRefusal(message:string){
   if(message.includes('ETA_CLEARANCE_REQUIRED'))return 'This order cannot be dispatched until its tax clearance is accepted.';
   if(message.includes('PAYMENT_NOT_GUARANTEED'))return 'This order cannot move until its payment guarantee is recorded.';
-  const plain=message.replaceAll('_',' ').toLowerCase().replace(/^./,letter=>letter.toUpperCase());return /[.!?]$/.test(plain)?plain:plain+'.';
+  const code=message.trim();if(/^[A-Z0-9_]+$/.test(code)){const plain=code.replaceAll('_',' ').toLowerCase();return plain.replace(/^./,letter=>letter.toUpperCase())+'.';}return /[.!?]$/.test(code)?code:code+'.';
 }
 type ReceiptLine={orderItemId:string;receivedQuantity:number;acceptedQuantity:number;rejectionReason:string;conditionNotes:string};
 type EtaCompliance='MISSING'|'OVERDUE'|'DUE_SOON'|'ON_TRACK'|'CLOSED';
