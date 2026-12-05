@@ -3,6 +3,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { useGentleReveal } from "./slide-up";
 import styles from "./home-slide-carousel.module.css";
 
 type Slide = {
@@ -385,10 +386,12 @@ const SLIDES: readonly Slide[] = [
 function SlideLayer({ slide, index, total, progress, ar, still }: { slide: Slide; index: number; total: number; progress: MotionValue<number>; ar: boolean; still: boolean }) {
   const seg = 1 / (total - 1);
   const y = useTransform(progress, [Math.max(0, (index - 1) * seg), Math.max(seg * 0.001, index * seg)], index === 0 ? ["0%", "0%"] : ["100%", "0%"], { clamp: true });
+  const gentle = useGentleReveal<HTMLElement>();
   return (
     <motion.article
+      ref={gentle.ref as React.Ref<HTMLElement>}
       className={styles.slide}
-      style={still ? { zIndex: index + 1 } : { y, zIndex: index + 1 }}
+      style={still ? { zIndex: index + 1, ...gentle.style } : { y, zIndex: index + 1 }}
       aria-label={ar ? slide.titleAr : slide.titleEn}
     >
       <div className={styles.inner}>

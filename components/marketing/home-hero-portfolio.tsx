@@ -40,7 +40,26 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPhoneOn(true);
-      return;
+      // Reduced motion: a short cross-fade stands in for the flip, once, when the hero is in view.
+      const el = wrap.current;
+      const crossFade = () => {
+        if (cover.current) {
+          cover.current.style.transition = "opacity 520ms ease-out";
+          cover.current.style.opacity = "0";
+          cover.current.style.pointerEvents = "none";
+        }
+        if (phone.current) {
+          phone.current.style.transition = "opacity 520ms ease-out, transform 520ms ease-out";
+          phone.current.style.opacity = "1";
+          phone.current.style.transform = "translateY(0) scale(1)";
+        }
+      };
+      if (!el || typeof IntersectionObserver === "undefined") { crossFade(); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { crossFade(); io.disconnect(); } });
+      }, { threshold: 0.2 });
+      io.observe(el);
+      return () => io.disconnect();
     }
     const el = wrap.current;
     if (!el) return;
