@@ -156,7 +156,7 @@ export function HovinAppTabsPreview() {
                 </div>
 
                 <div className={styles.syncBridge} aria-label="Shared record">
-                  <span>ILLUSTRATIVE HANDOFF</span>
+                  <span>HANDOFF</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </div>
 
@@ -265,7 +265,7 @@ export function HovinAppTabsPreview() {
 
                   {active === 3 ? (
                     <div className={styles.supplierScreen}>
-                      <p className={styles.stage}>ILLUSTRATIVE SUPPLIER FULFILMENT</p>
+                      <p className={styles.stage}>SUPPLIER FULFILMENT</p>
                       <h3>Intended supplier work, in one handoff.</h3>
                       <div className={styles.supplierHero}>
                         <span>OPEN REQUEST</span>
