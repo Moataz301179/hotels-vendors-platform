@@ -963,6 +963,8 @@ html[data-theme="dark"] .btn-blue{color:#DAD8D8;background:var(--blue);border-co
 /* Workspace handoff: specific recovery instead of a dead-end 409 message,
    plus the development-only no-Clerk preview. */
 .workspace-status--error{display:flex;flex-wrap:wrap;align-items:center;gap:9px;color:#8c3324;background:#fdece9;border:1px solid #f2c4bb;padding:14px 16px}
+.workspace-status--action{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:10px}
+.workspace-status--action .btn{margin:0}
 .workspace-status--error>svg{flex:none}
 .workspace-status-actions{display:flex;gap:14px;flex-wrap:wrap;width:100%;padding-left:25px}
 .workspace-status-actions a{color:#0A090C;font-weight:700;text-decoration:underline;min-height:24px}
