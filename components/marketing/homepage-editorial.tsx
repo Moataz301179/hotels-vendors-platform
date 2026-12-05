@@ -38,7 +38,6 @@ import {
 import { HomeIntegration } from "./home-integration";
 import { HomeWorkspace } from "./home-workspace";
 import { HomeSolverMotion } from "./home-solver-motion";
-import { HomeAdvantagePanels } from "./home-advantage-panels";
 import { HomeDecisionView } from "./home-decision-view";
 import { HomeHovinSection } from "./home-hovin";
 
@@ -58,14 +57,12 @@ type OperatingArea = {
   shortTitle: string;
   group: string;
   subcategories: readonly string[];
-  image: string;
-  imageAlt: string;
   supplierCount: number;
 };
 
 type SupplierMark = {
   name: string;
-  logo: string;
+  logo?: string;
 };
 
 type CatalogueTotals = {
@@ -372,7 +369,6 @@ export function HomepageEditorial({
       <HomeIntegration locale={isArabic ? "ar" : "en"} />
       <HomeWorkspace locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
-      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
 
       <HomeDecisionView />
 
@@ -434,15 +430,6 @@ function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
                   className={styles.areaRow}
                   aria-label={`${t("areas.open")}: ${title} · ${area.supplierCount} ${area.supplierCount === 1 ? t("areas.supplier") : t("areas.suppliers")}`}
                 >
-                  <span className={styles.areaThumb}>
-                    <Image
-                      src={area.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 720px) 50vw, (max-width: 1100px) 33vw, 33vw"
-                      className={styles.areaThumbImage}
-                    />
-                  </span>
                   <span className={styles.areaCardContent}>
                     <span className={styles.areaTitle}>
                       <span className={styles.areaCode}>{area.code}</span>
@@ -542,14 +529,7 @@ function SupplierMarquee({ marks }: { marks: SupplierMark[] }) {
             className={styles.marqueeMark}
             aria-label={`${t("registry.browse")}: ${mark.name}`}
           >
-            <Image
-              src={mark.logo}
-              alt=""
-              width={150}
-              height={36}
-              sizes="150px"
-              className={styles.marqueeLogo}
-            />
+            <span className={styles.marqueeLogo}>{mark.name}</span>
           </Link>
         ))}
       </div>

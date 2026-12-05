@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { SlideUp } from "./slide-up";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { HomeRecordFlow } from "./home-record-flow";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
 import { HovinReceivingDemo } from "./home-hovin-screens";
@@ -20,6 +21,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
   const cover = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const dash = useRef<HTMLDivElement>(null);
+  const [flowP, setFlowP] = useState(0);
   const [phoneOn, setPhoneOn] = useState(false);
   const [frame, setFrame] = useState(0);
 
@@ -70,6 +72,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
       const r = el.getBoundingClientRect();
       const span = Math.max(1, r.height - window.innerHeight);
       const p = clamp(-r.top / span);
+      setFlowP(p);
       const f = inOut(clamp(p / 0.45));
       if (cover.current) {
         cover.current.style.transform = `rotateX(${(-180 * f).toFixed(2)}deg)`;
@@ -110,7 +113,9 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
 
       <div className={styles.book} ref={wrap}>
         <div className={styles.stage}>
-          
+          <div className={styles.recordLayer}>
+            <HomeRecordFlow locale={ar ? "ar" : "en"} progress={flowP} />
+          </div>
           <div className={styles.cover} ref={cover}>
             <p className={styles.scrollHint} aria-hidden="true">{T("Scroll", "مرر للأسفل")}</p>
           </div>

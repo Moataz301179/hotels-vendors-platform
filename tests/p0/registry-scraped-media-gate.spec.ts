@@ -16,7 +16,7 @@ function walk(dir: string): string[] {
     if (statSync(full).isDirectory()) {
       if (full.includes("/catalog")) continue; // catalogue surfaces keep their images
       out.push(...walk(full));
-    } else if (full.endsWith(".tsx")) out.push(full);
+    } else if (full.endsWith(".tsx") || full.endsWith(".ts")) out.push(full);
   }
   return out;
 }
@@ -40,7 +40,10 @@ describe("public supplier registry scraped-media gate", () => {
   it("no marketing component renders a supplier-owned or catalogue image path", () => {
     const files = [...walk("app/(marketing)"), ...walk("components/marketing")];
     const offenders = files.filter((f) =>
-      /<(?:Image|img)[^>]*["']\/(?:catalog|catalog-approved|catalog-approved-3k|assets\/suppliers)\//.test(readFileSync(f, "utf8")),
+      /["']\/(?:catalog|catalog-approved|catalog-approved-3k|assets\/suppliers)\//.test(readFileSync(f, "utf8")) ||
+      /%(?:2F|2f)(?:catalog|catalog-approved|catalog-approved-3k|assets%(?:2F|2f)suppliers)%(?:2F|2f)/.test(readFileSync(f, "utf8")) ||
+      /<Image[^>]*src=\{\s*(?:mark|supplier|entry|row|item|product|area)\.[a-zA-Z]*[Ll]ogo\b/.test(readFileSync(f, "utf8")) ||
+      /<Image[^>]*src=\{\s*(?:mark|supplier|entry|row|item|area)\.(?:image|photo|heroImage)\b/.test(readFileSync(f, "utf8")),
     );
     expect(offenders, offenders.join(", ")).toEqual([]);
   });

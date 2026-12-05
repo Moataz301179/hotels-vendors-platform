@@ -101,10 +101,10 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
 }
 
 const TILES = [
-  [["Bed linen", "مفروشات"], "linen", "/catalog/bed-linen.jpg", "50% 50%"],
-  [["Bath towels", "مناشف"], "linen", "/catalog/bath-towel.jpg", "50% 50%"],
-  [["Tea service", "طقم شاي"], "tea", "/catalog/tea.jpg", "50% 50%"],
-  [["Amenities", "مستلزمات"], "ame", "/catalog/guest-amenities.jpg", "50% 50%"],
+  [["Bed linen", "مفروشات"], "linen"],
+  [["Bath towels", "مناشف"], "linen"],
+  [["Tea service", "طقم شاي"], "tea"],
+  [["Amenities", "مستلزمات"], "ame"],
 ] as const;
 const WORD = "linen";
 

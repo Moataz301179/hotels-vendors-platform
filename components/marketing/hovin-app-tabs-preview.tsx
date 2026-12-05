@@ -6,10 +6,10 @@ import { ArrowRight } from "@/components/ui/editorial-marks";
 import styles from "./hovin-app-tabs-preview.module.css";
 
 const products = [
-  { name: "Arabia Tea", detail: "Food service pack", image: "/catalog/tea.jpg" },
-  { name: "Guest Amenities", detail: "Room replenishment", image: "/catalog/guest-amenities.jpg" },
-  { name: "Cotton Towels", detail: "Linen & textile", image: "/catalog/bath-towel.jpg" },
-  { name: "Coffee Service", detail: "Hospitality supply", image: "/catalog/coffee.jpg" },
+  { name: "Arabia Tea", detail: "Food service pack" },
+  { name: "Guest Amenities", detail: "Room replenishment" },
+  { name: "Cotton Towels", detail: "Linen & textile" },
+  { name: "Coffee Service", detail: "Hospitality supply" },
 ] as const;
 
 const features = [
@@ -238,7 +238,7 @@ export function HovinAppTabsPreview() {
                         {products.map((product) => (
                           <article key={product.name} className={styles.productCard}>
                             <div className={styles.productImage}>
-                              <Image src={product.image} alt="" width={180} height={120} />
+                              {null}
                             </div>
                             <strong>{product.name}</strong>
                             <span>{product.detail}</span>

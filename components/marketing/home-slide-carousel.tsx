@@ -45,9 +45,9 @@ const SOLVER_ITEMS: readonly SolverItem[] = [
     arRequest: "الطلب: 100 منشفة حمام فندقية",
     quantity: "100 towels",
     options: [
-      { id: "A", arName: "العرض أ", img: "/catalog-approved/p003.webp", alt: "Folded white cotton towels", unit: 96, total: 9600, lead: 5, delivery: "Thu", short: 2 },
-      { id: "B", arName: "العرض ب", img: "/catalog-approved-3k/p1697.webp", alt: "Plain white hotel towel set", unit: 99, total: 9900, lead: 4, delivery: "Wed", short: 0 },
-      { id: "C", arName: "العرض ج", img: "/catalog-approved-3k/p1706.webp", alt: "Plain white bath towels", unit: 104, total: 10400, lead: 2, delivery: "Mon", short: 1 },
+      { id: "A", arName: "العرض أ", alt: "Folded white cotton towels", unit: 96, total: 9600, lead: 5, delivery: "Thu", short: 2 },
+      { id: "B", arName: "العرض ب", alt: "Plain white hotel towel set", unit: 99, total: 9900, lead: 4, delivery: "Wed", short: 0 },
+      { id: "C", arName: "العرض ج", alt: "Plain white bath towels", unit: 104, total: 10400, lead: 2, delivery: "Mon", short: 1 },
     ],
   },
   {
@@ -56,9 +56,9 @@ const SOLVER_ITEMS: readonly SolverItem[] = [
     arRequest: "الطلب: زيت عباد الشمس المكرر 4×5 لتر",
     quantity: "40 cartons",
     options: [
-      { id: "A", arName: "العرض أ", img: "/catalog-approved/p015.webp", alt: "Sunflower oil cartons", unit: 268, total: 10720, lead: 6, delivery: "Mon", short: 1 },
-      { id: "B", arName: "العرض ب", img: "/catalog-approved/p025.webp", alt: "Cooking oil packaging", unit: 274, total: 10960, lead: 4, delivery: "Thu", short: 0 },
-      { id: "C", arName: "العرض ج", img: "/catalog-approved/p008.webp", alt: "Bulk edible oil", unit: 281, total: 11240, lead: 2, delivery: "Tue", short: 2 },
+      { id: "A", arName: "العرض أ", alt: "Sunflower oil cartons", unit: 268, total: 10720, lead: 6, delivery: "Mon", short: 1 },
+      { id: "B", arName: "العرض ب", alt: "Cooking oil packaging", unit: 274, total: 10960, lead: 4, delivery: "Thu", short: 0 },
+      { id: "C", arName: "العرض ج", alt: "Bulk edible oil", unit: 281, total: 11240, lead: 2, delivery: "Tue", short: 2 },
     ],
   },
   {
@@ -67,9 +67,9 @@ const SOLVER_ITEMS: readonly SolverItem[] = [
     arRequest: "الطلب: أرز بسمتي 25 كجم",
     quantity: "60 bags",
     options: [
-      { id: "A", arName: "العرض أ", img: "/catalog-approved/p037.webp", alt: "Basmati rice bags", unit: 612, total: 36720, lead: 5, delivery: "Wed", short: 0 },
-      { id: "B", arName: "العرض ب", img: "/catalog-approved/p046.webp", alt: "Rice packaging", unit: 598, total: 35880, lead: 10, delivery: "Sat", short: 1 },
-      { id: "C", arName: "العرض ج", img: "/catalog-approved/p003.webp", alt: "Rice sack reference", unit: 625, total: 37500, lead: 3, delivery: "Mon", short: 1 },
+      { id: "A", arName: "العرض أ", alt: "Basmati rice bags", unit: 612, total: 36720, lead: 5, delivery: "Wed", short: 0 },
+      { id: "B", arName: "العرض ب", alt: "Rice packaging", unit: 598, total: 35880, lead: 10, delivery: "Sat", short: 1 },
+      { id: "C", arName: "العرض ج", alt: "Rice sack reference", unit: 625, total: 37500, lead: 3, delivery: "Mon", short: 1 },
     ],
   },
 ];
@@ -296,9 +296,9 @@ function CreditVisual(ar: boolean) {
 /* 5. Reorder drafts remain with the buyer. */
 function StockVisual(ar: boolean) {
   const rows = [
-    { img: "/catalog-approved/p015.webp", en: "Sunflower oil 5L", ar: "زيت عباد الشمس 5 لتر", stock: 6, par: 12, draft: 12 },
-    { img: "/catalog-approved/p037.webp", en: "Paper tissues", ar: "مناديل ورقية", stock: 20, par: 30, draft: 40 },
-    { img: "/catalog-approved/p046.webp", en: "Laundry chemical 20L", ar: "منظف غسيل 20 لتر", stock: 2, par: 8, draft: 8 },
+    { en: "Sunflower oil 5L", ar: "زيت عباد الشمس 5 لتر", stock: 6, par: 12, draft: 12 },
+    { en: "Paper tissues", ar: "مناديل ورقية", stock: 20, par: 30, draft: 40 },
+    { en: "Laundry chemical 20L", ar: "منظف غسيل 20 لتر", stock: 2, par: 8, draft: 8 },
   ];
   return (
     <div className={styles.panel}>

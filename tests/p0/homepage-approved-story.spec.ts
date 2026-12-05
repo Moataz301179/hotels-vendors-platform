@@ -25,8 +25,12 @@ describe("approved homepage product story", () => {
   });
 
   it("uses one five-state record flow, placed after the solver, in one consistent existing palette", () => {
-    expect(editorial.indexOf("<HomeSolverMotion")).toBeLessThan(editorial.indexOf("<HomeAdvantagePanels"));
-    expect(editorial.indexOf("<HomeAdvantagePanels")).toBeLessThan(editorial.indexOf("<HomeDecisionView"));
+    // the flow lives inside the hero stage, and the old standalone panel is gone
+    expect(hero).toContain("<HomeRecordFlow");
+    expect(hero).toContain("styles.recordLayer");
+    expect(editorial).not.toContain("HomeAdvantagePanels");
+    // and nothing renders a second copy of it anywhere on the page
+    expect(editorial.match(/HomeRecordFlow/g) ?? []).toHaveLength(0);
     // Five states, one source for the markup and its copy.
     expect(flow).toContain("const STATES = [1, 2, 3, 4, 5] as const;");
     // Strip comments first: the files say "no blue" in their header comments.
