@@ -37,5 +37,19 @@ CREATE TABLE IF NOT EXISTS "OrderFunderAssignment" (
   )
 );
 
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint c
+    JOIN pg_class t ON t.oid = c.conrelid
+    WHERE t.relname = 'OrderFunderAssignment' AND c.conname = 'funder_reference_required_on_accept'
+  ) THEN
+    ALTER TABLE "OrderFunderAssignment" ADD CONSTRAINT "funder_reference_required_on_accept" CHECK (
+      "status" <> 'ACCEPTED' OR NULLIF(TRIM("funderReference"), '') IS NOT NULL
+    );
+  END IF;
+END
+$$;
+
 CREATE INDEX IF NOT EXISTS "OrderFunderAssignment_orderId_status_idx" ON "OrderFunderAssignment"("orderId", "status");
 CREATE INDEX IF NOT EXISTS "OrderFunderAssignment_tenantId_factoringCompanyId_status_idx" ON "OrderFunderAssignment"("tenantId", "factoringCompanyId", "status");
