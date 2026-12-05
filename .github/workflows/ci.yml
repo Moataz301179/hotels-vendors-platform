@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/hv_scratch
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
       CLERK_SECRET_KEY: sk_test_placeholder
       SESSION_SECRET: ci-only-not-used-by-clerk
@@ -27,10 +27,10 @@ jobs:
         env:
           POSTGRES_USER: ci
           POSTGRES_PASSWORD: ci
-          POSTGRES_DB: ci
+          POSTGRES_DB: hv_scratch
         ports: [5432:5432]
         options: >-
-          --health-cmd "pg_isready -U ci -d ci"
+          --health-cmd "pg_isready -U ci -d hv_scratch"
           --health-interval 5s --health-timeout 5s --health-retries 10
       redis:
         image: redis:7
@@ -51,6 +51,7 @@ jobs:
         # projection has no SQL-only append-only trigger; the trigger itself is
         # verified on the governed Neon clone before any production promotion.
         env:
+          HV_RUN_DB_INTEGRATION: "1"
           HV_EXPECT_NETWORK_LEDGER_IMMUTABILITY: "0"
         run: npm run test:integration
       - name: Lint maintained transaction flows
