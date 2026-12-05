@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { SOLVER_DEMO_RUN } from "./solver-demo-run";
-import { SOLVER_DEMO_COMPETITION, COMPETITION_REASONS } from "./solver-demo-competition";
+import { SOLVER_DEMO_COMPETITION, COMPETITION_REASONS, RECORD_BREAKDOWN, RECORD_TOTAL } from "./solver-demo-competition";
 import styles from "./home-solver-demo.module.css";
 
 const egp = (value: string | number) => {
@@ -62,20 +62,23 @@ export function HomeSolverDemo() {
       if (offer.won || offer.reason === "delivery_fee") feeSuppliers.add(offer.supplier);
     }
   }
-  const feeNote = [...supplierFees.entries()]
-    .filter(([supplier, v]) => v.fee > 0 && feeSuppliers.has(supplier))
-    .map(([supplier, v]) => {
-      const won = winningSuppliers.has(supplier);
-      if (ar) {
-        return won
-          ? `${supplierLabel(supplier)}: رسوم توصيل واحدة ${egp(v.fee)} على ${v.items} أصناف`
-          : `${supplierLabel(supplier)}: لم يُرسَ له أي بند، وإضافته كانت ستضيف رسوم توصيل ${egp(v.fee)}`;
-      }
-      return won
-        ? `${supplierLabel(supplier)}: one delivery fee of ${egp(v.fee)} across ${v.items} items`
-        : `${supplierLabel(supplier)}: awarded nothing, and adding it would have added an ${egp(v.fee)} delivery fee`;
-    })
-    .join(" · ");
+  const awardedSuppliers = new Set<string>(run.allocation.map((line) => line.supplier_ref as string));
+  const deliveryTotal = [...supplierFees.entries()]
+    .filter(([supplier]) => awardedSuppliers.has(supplier))
+    .reduce((sum, [, v]) => sum + v.fee, 0);
+  const awardedTotal = Number(run.nominalSpendEgp);
+  const allIn = awardedTotal + deliveryTotal;
+  const awardedFeeText = [...supplierFees.entries()]
+    .filter(([supplier, v]) => v.fee > 0 && awardedSuppliers.has(supplier))
+    .map(([supplier, v]) => `${supplierLabel(supplier)} ${egp(v.fee)}`)
+    .join(ar ? "، " : ", ");
+  const unawardedFeeText = [...supplierFees.entries()]
+    .filter(([supplier, v]) => v.fee > 0 && !awardedSuppliers.has(supplier) && feeSuppliers.has(supplier))
+    .map(([supplier, v]) => `${supplierLabel(supplier)} ${egp(v.fee)}`)
+    .join(ar ? "، " : ", ");
+  const deliveryRule = ar
+    ? `التوصيل يُحتسب مرة واحدة لكل مورد في فترة الطلب: ${awardedFeeText}. أما ${unawardedFeeText} فهو رسم التوصيل الوارد في عرض المورد نفسه، ولم يُرسَ له أي بند فلم يُحتسب.`
+    : `Delivery is charged once per supplier for the ordering period: ${awardedFeeText}. ${unawardedFeeText} is the delivery fee in that supplier\u2019s own offer record, and that supplier was awarded nothing, so nothing is charged.`;
 
   const advance = () => setView((v) => (v < LAST ? v + 1 : v));
 
@@ -87,8 +90,8 @@ export function HomeSolverDemo() {
           <h2 id="solver-demo-title">{ar ? "قرار واحد، مُثبت." : "One decision, proven."}</h2>
           <p className={styles.lede}>
             {ar
-              ? "عرض توضيحي محاكى: المدخلات سيناريو مولّد، وليست بيانات فندق حقيقي، والأسماء هنا أسماء أصناف عامة لا كتالوج حقيقي. الأرقام من تشغيل واحد مسجّل للمحرّك."
-              : "Simulated demo: the input is a seeded scenario, not a real hotel\u2019s data, and the item names here are plain product names, not a real catalogue. The numbers come from one recorded run of the engine."}
+              ? "المدخلات سيناريو مولّد، وليست بيانات فندق حقيقي. الأسماء هنا أسماء أصناف عامة لا كتالوج حقيقي، وكل رقم من تشغيل واحد مسجّل للمحرّك."
+              : "The input is a seeded scenario, not a real hotel\u2019s data. The item names are plain product names, not a real catalogue, and every number comes from one recorded run of the engine."}
           </p>
         </div>
 
@@ -179,7 +182,7 @@ export function HomeSolverDemo() {
                   ? "سعر الوحدة عند الشريحة التي بلغتها الكمية المُرساة لكل عرض."
                   : "Unit price at the tier each offer reaches for the awarded quantity."}
               </p>
-              <p className={styles.zoneFoot}>{feeNote}</p>
+              <p className={styles.zoneFoot}>{deliveryRule}</p>
               <p className={styles.zoneFoot}>
                 {ar
                   ? "أسماء الموردين مُخفاة في هذا العرض، وفق نموذج طلب العرض المُخفى."
@@ -278,8 +281,13 @@ export function HomeSolverDemo() {
               </div>
               <p className={styles.openSealLine}>
                 {ar
-                  ? `نجحت الشهادة: ${run.checks} فحصًا للقيود، والخطة مُثبتة مقابل حد المحرّك نفسه.`
-                  : `The certificate passed: ${run.checks} constraint checks, and the plan is proven against the engine\u2019s own bound.`}
+                  ? `الشهادة: الخطة مُثبتة كقابلة للتنفيذ مقابل ${run.checks} فحصًا للقيود، والحد هو حد المحرّك نفسه.`
+                  : `The certificate: the plan is proven feasible against ${run.checks} constraint checks, with the bound labelled as the engine\u2019s own.`}
+              </p>
+              <p className={styles.zoneFoot}>
+                {ar
+                  ? `السجلات المُدخلة ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.map((row) => `${row.type} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`
+                  : `Input records ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.map((row) => `${row.type} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`}
               </p>
               <p className={styles.noteLabel}>{ar ? "ملاحظة المحرّك كما أصدرها (بالإنجليزية)" : "Engine note, as emitted"}</p>
               <p className={styles.engineNote} dir="ltr" lang="en">{run.explanation.hotel}</p>
@@ -287,9 +295,10 @@ export function HomeSolverDemo() {
           ) : null}
 
           <dl className={styles.strip}>
-            <div><dt>{ar ? "الإنفاق الاسمي" : "Nominal spend"}</dt><dd>{egp(run.nominalSpendEgp)}</dd></div>
+            <div><dt>{ar ? "إجمالي المُرسى" : "Awarded total"}</dt><dd>{egp(awardedTotal)}</dd></div>
+            <div><dt>{ar ? "التوصيل" : "Delivery"}</dt><dd>{egp(deliveryTotal)}</dd></div>
+            <div><dt>{ar ? "الإجمالي شاملًا التوصيل" : "All in"}</dt><dd>{egp(allIn)}</dd></div>
             <div><dt>{ar ? "فحوصات القيود" : "Constraint checks"}</dt><dd>{run.checks}</dd></div>
-            <div><dt>{ar ? "السجلات" : "Records"}</dt><dd>{run.counts.admitted}/{run.counts.input}</dd></div>
           </dl>
 
           <div className={styles.controls}>

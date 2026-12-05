@@ -340,3 +340,56 @@ export const SOLVER_DEMO_COMPETITION: CompetitionItem[] = [
     ]
   }
 ];
+
+export const RECORD_BREAKDOWN: { type: string; count: number }[] = [
+  {
+    "type": "offer_tier",
+    "count": 40
+  },
+  {
+    "type": "demand",
+    "count": 24
+  },
+  {
+    "type": "offer",
+    "count": 24
+  },
+  {
+    "type": "inventory",
+    "count": 8
+  },
+  {
+    "type": "sku",
+    "count": 8
+  },
+  {
+    "type": "approval",
+    "count": 5
+  },
+  {
+    "type": "supplier",
+    "count": 5
+  },
+  {
+    "type": "supplier_score",
+    "count": 5
+  },
+  {
+    "type": "budget",
+    "count": 2
+  },
+  {
+    "type": "funder",
+    "count": 1
+  },
+  {
+    "type": "horizon",
+    "count": 1
+  },
+  {
+    "type": "hotel",
+    "count": 1
+  }
+];
+
+export const RECORD_TOTAL = 124;
