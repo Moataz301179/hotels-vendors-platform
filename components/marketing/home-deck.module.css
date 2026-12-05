@@ -2,8 +2,9 @@
 
 .root {
   position: relative;
-  /* Mozi 2026-12-05: the deck sits on the deep purple band, cards on the surface. */
-  background: #4c404e;
+  /* Mozi 2026-12-05: the deck sits on his slide ground, near black #18181B
+     (sampled from his own slide), with the cream card on it. */
+  background: #18181B;
 }
 
 .track {
@@ -48,15 +49,15 @@
   aspect-ratio: 16 / 9;
   display: flex;
   flex-direction: column;
-  --ink: #251F27;
-  --muted: #6B5D6B;
-  --soft: #6B5D6B;
-  --line: #D9D0C1;
-  --rule: #D9D0C1;
-  --paper: #EFEAE1;
-  --sheet: #DAD8D8;
-  background: #f6f2ea;
-  color: var(--ink);
+  --ink: #EFEAE1;
+  --muted: #C4B9C4;
+  --soft: #C4B9C4;
+  --line: rgba(239, 234, 225, .18);
+  --rule: rgba(239, 234, 225, .18);
+  --paper: #2A232E;
+  --sheet: #362E3A;
+  background: #F7F3F0;
+  color: #2A232E;
   border-radius: 16px;
   padding: clamp(18px, 1.9vw, 34px);
   max-height: calc((100svh - 2 * clamp(16px, 3vw, 40px)) / 1.55);
@@ -191,4 +192,72 @@
   .frame :global([class*="planRow"]) > *:nth-child(6) { grid-area: badge; justify-self: start; }
   .frame :global([class*="ledgerHead"]) { display: none; }
   .frame :global([class*="ledgerRow"]) { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+}
+
+
+/* Mozi slide palette: cream card frame, dark panel inside it, cream text on the
+   panel, gold for the marks and the variance. Panel ground #2A232E and page
+   ground #18181B are sampled from his slide; card #F7F3F0 and text #EFEAE1 too. */
+.frame :global(section[class*="panel"]) {
+  background: #2A232E !important;
+  border-color: rgba(239, 234, 225, .16) !important;
+}
+.frame :global([class*="panelTitle"]) { color: #EFEAE1; }
+.frame :global([class*="panelMeta"]) { color: #C4B9C4; }
+.frame :global([class*="planHead"]) { color: #C4B9C4; border-bottom-color: rgba(239, 234, 225, .18); }
+.frame :global([class*="planRow"]) { border-bottom-color: rgba(239, 234, 225, .14); }
+.frame :global([class*="planRow"]:hover) { background: rgba(239, 234, 225, .07); }
+.frame :global([class*="planRow"][aria-pressed="true"]) { background: #362E3A; box-shadow: inset 3px 0 0 #A67C1E; }
+[dir="rtl"] .frame :global([class*="planRow"][aria-pressed="true"]) { box-shadow: inset -3px 0 0 #A67C1E; }
+.frame :global([class*="badgeReady"]) { color: #EFEAE1; border-color: rgba(239, 234, 225, .38); }
+.frame :global([class*="badgeHeld"]) { color: #E0B866; background: transparent; border-color: rgba(166, 124, 30, .8); }
+.frame :global([class*="badgeMatched"]) { color: #E0B866; background: transparent; border-color: rgba(166, 124, 30, .55); }
+
+
+/* Column legibility (Mozi, card 2): the header row is clearly stronger than the
+   values, with a rule under it and enough gap that two figures cannot read as
+   one; the badge keeps its distance from the line total. */
+@media (min-width: 561px) {
+  .frame :global([class*="planHead"]) {
+    font-size: 12.5px;
+    color: #EFEAE1;
+    letter-spacing: .06em;
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(239, 234, 225, .3);
+  }
+  .frame :global([class*="planHead"]),
+  .frame :global([class*="planRow"]) {
+    column-gap: 22px;
+  }
+  .frame :global([class*="planRow"] [class*="badge"]) {
+    margin-inline-start: 14px;
+  }
+}
+
+/* Phone: no header row to look back at, so every value carries its own label
+   and the row becomes a small stack. */
+@media (max-width: 560px) {
+  .frame :global([class*="planRow"]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    row-gap: 5px;
+    padding-block: 12px;
+    align-items: start;
+  }
+  .frame :global([class*="planRow"]) > * {
+    display: block;
+    grid-area: auto;
+    justify-self: start;
+    text-align: start;
+  }
+  .frame :global([class*="planRow"]) > *[data-label]::before {
+    content: attr(data-label);
+    margin-inline-end: 8px;
+    color: #C4B9C4;
+    font-size: .82em;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .frame :global([class*="planRow"] [class*="badge"]) { margin-top: 4px; }
 }

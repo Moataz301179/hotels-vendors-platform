@@ -68,11 +68,20 @@
   aspect-ratio: 16 / 10;
   border-radius: 9px;
   overflow: hidden;
-  background: #e4ded2;
+  /* Cream behind the photo so a white studio shot resolves to the tile colour
+     instead of punching a white rectangle into the palette. */
+  background: #f6f2ea;
 }
 
 .photo {
   object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+/* A white or very light product, or a soft shadow, goes muddy under multiply.
+   Those keep their own pixels and sit on the cream matte unblended. */
+.tile[data-blend="off"] .photo {
+  mix-blend-mode: normal;
 }
 
 .name {

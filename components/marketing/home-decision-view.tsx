@@ -343,11 +343,11 @@ export function HomeDecisionView() {
             onClick={() => setLineId(row.id)}
           >
             <span className={styles.planLine}>{ar ? row.ar : row.en}</span>
-            <span className={styles.planNum}><bdi dir="ltr">{row.qty.toLocaleString("en-US")}</bdi></span>
-            <span className={`${styles.planNum} ${styles.planUnit}`}><bdi dir="ltr">{money(row.unit)}</bdi></span>
-            <span className={`${styles.planNum} ${styles.planLead}`}><bdi dir="ltr">{row.lead}d</bdi></span>
-            <span className={styles.planNum}><bdi dir="ltr">{money(row.total)}</bdi></span>
-            <span className={`${styles.badge} ${statusClass(row.status)}`}>
+            <span className={styles.planNum} data-label={T("Qty", "الكمية")}><bdi dir="ltr">{row.qty.toLocaleString("en-US")}</bdi></span>
+            <span className={`${styles.planNum} ${styles.planUnit}`} data-label={T("Unit", "الوحدة")}><bdi dir="ltr">{money(row.unit)}</bdi></span>
+            <span className={`${styles.planNum} ${styles.planLead}`} data-label={T("Lead", "التسليم")}><bdi dir="ltr">{row.lead}d</bdi></span>
+            <span className={styles.planNum} data-label={T("Line total", "إجمالي البند")}><bdi dir="ltr">{money(row.total)}</bdi></span>
+            <span className={`${styles.badge} ${statusClass(row.status)}`} data-label={T("Status", "الحالة")}>
               {ar ? STATUS_COPY[row.status].ar : STATUS_COPY[row.status].en}
             </span>
           </button>

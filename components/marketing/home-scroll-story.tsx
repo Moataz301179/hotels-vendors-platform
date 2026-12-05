@@ -384,7 +384,10 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
       <div className={styles.catsBand}>
         <div className={styles.catsShell}>
           <SlideUp className={styles.catsHead}>
-            <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
+            <div>
+              <p className={styles.catsKicker}>{isArabic ? "الفئات" : "Categories"}</p>
+              <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
+            </div>
             <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse full catalog"}</Link>
           </SlideUp>
         </div>
