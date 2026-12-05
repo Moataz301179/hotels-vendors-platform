@@ -1,3 +1,4 @@
+import { reduceStockForOrder } from '@/lib/procurement/stock-link';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getActor } from '@/lib/v2-auth';
@@ -48,11 +49,13 @@ export async function POST(req:Request){
   await tx.procurementQuote.update({where:{id:quote.id},data:{status:'ACCEPTED'}});
   const subtotal=costs.productCost,total=costs.totalCost;
   const created=await tx.order.create({data:{orderNumber:'HV-'+crypto.randomUUID().slice(0,12).toUpperCase(),tenantId:user.tenantId,hotelId:hotel.id,supplierId:quote.supplierId,requesterId:user.id,departmentId:user.departmentId||undefined,procurementApprovalPolicyId:policy?.id,approvalPolicySnapshot:policy?{policyId:policy.id,departmentId:policy.departmentId,primaryApproverId:policy.primaryApproverId,secondaryApproverId:policy.secondaryApproverId,requiredApproverIds:[policy.primaryApproverId,...(policy.secondaryApproverId?[policy.secondaryApproverId]:[])]}:undefined,status:'PENDING_APPROVAL',currency:quote.currency,subtotal,shippingCost:costs.deliveryCost,vatAmount:costs.taxCost,total,feeBase:fee.base??undefined,appliedFeeRate:fee.rate,feeAmount:fee.amount,deliveryInstructions:'Supplier quote '+quote.id,items:{create:{productId:product.id,quantity:quote.quantity,unitPrice:quote.unitPrice,total:subtotal,creditPrice:quote.creditPrice,cashPrice:quote.cashPrice,bufferRateBps:quote.bufferRateBps,supplierConfirmedConversion:quote.supplierConfirmedConversion}}}});
+  const stockResult=await reduceStockForOrder(tx,{id:created.id,tenantId:user.tenantId,actorId:user.id,actorRole:user.platformRole,supplierId:quote.supplierId,productId:product.id,quantity:quote.quantity});
+  if(stockResult==='short')throw new Error('STOCK_SHORT');
   const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:created.id,actionType:'CREATED',tenantId:user.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{quoteId:quote.id,rfqId:quote.rfqId,orderNumber:created.orderNumber,costs,fee,selectionTiming:parsed.data.exceptionReason?'EARLY_EXCEPTION':'AFTER_RESPONSE_DEADLINE',exceptionReason:parsed.data.exceptionReason??null}},tx);
   await appendNetworkTransactionEvent(tx,{tenantId:user.tenantId,rootRfqId:quote.rfqId,orderId:created.id,sourceEntityName:'ORDER',sourceEntityId:created.id,eventType:'CREATED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_QUOTE_SELECTION',payload:{quoteId:quote.id,orderNumber:created.orderNumber,costs,fee,exceptionReason:parsed.data.exceptionReason??null},auditLogId});
   return created;
  });
  const buyerOrder=hotelAcceptedOrder(order);
  return NextResponse.json({order:buyerOrder},{status:201});
- }catch(e){if(e instanceof Error&&e.message==='ALREADY_CONVERTED')return NextResponse.json({error:'This request already has an order'},{status:409});throw e;}
+ }catch(e){if(e instanceof Error&&e.message==='STOCK_SHORT')return NextResponse.json({error:'SUPPLIER_STOCK_NO_LONGER_COVERS_QUANTITY',message:'The supplier no longer has enough stock recorded to cover this response.'},{status:409});if(e instanceof Error&&e.message==='ALREADY_CONVERTED')return NextResponse.json({error:'This request already has an order'},{status:409});throw e;}
 }

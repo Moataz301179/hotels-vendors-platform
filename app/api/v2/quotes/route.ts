@@ -1,3 +1,4 @@
+import { stockForProduct } from "@/lib/procurement/stock-link";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
@@ -58,6 +59,7 @@ export async function POST(req:Request){
  if(rfq.responseDeadline&&rfq.responseDeadline<=new Date())return NextResponse.json({error:'RFQ_RESPONSE_WINDOW_CLOSED'},{status:409});
  if(quantity!==rfq.requestedQty)return NextResponse.json({error:"QUOTE_QUANTITY_MISMATCH"},{status:409});
  const productId=grant.productId??rfq.productId;
+ {const stock=await stockForProduct(prisma,{supplierId:supplier.id,productId});if(stock&&stock.quantity<quantity)return NextResponse.json({error:'QUOTE_EXCEEDS_STOCK',available:stock.quantity},{status:409});}
  if(!productId)return NextResponse.json({error:"This requirement must be matched to a verified product before it can receive a commercial response"},{status:409});
  const product=await prisma.product.findFirst({where:{id:productId,supplierId:supplier.id,status:"ACTIVE",deletedAt:null,source:{not:'FIXTURE'}},select:{id:true,sourceKey:true}});
  if(!product)return NextResponse.json({error:"The RFQ product is no longer active"},{status:409});

@@ -1,3 +1,4 @@
+import { stockForProduct } from "@/lib/procurement/stock-link";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
@@ -26,7 +27,8 @@ export async function GET() {
    const productIds=rfqs.flatMap(rfq=>rfq.productId?[rfq.productId]:[]);
    const products=productIds.length?await prisma.product.findMany({where:{id:{in:productIds},supplierId:user.supplierId,deletedAt:null,status:"ACTIVE"},select:{id:true,name:true,sku:true,unitOfMeasure:true}}):[];
    const productById=new Map(products.map(product=>[product.id,product]));
-   return NextResponse.json({rfqs:rfqs.map(rfq=>({...rfq,product:productById.get(rfq.productId??'')??null}))});
+   const stockByRfq=new Map<string,Awaited<ReturnType<typeof stockForProduct>>>();for(const rfq of rfqs)stockByRfq.set(rfq.id,await stockForProduct(prisma,{supplierId:user.supplierId,productId:rfq.productId}));
+   return NextResponse.json({rfqs:rfqs.map(rfq=>{const stock=stockByRfq.get(rfq.id);return {...rfq,product:productById.get(rfq.productId??'')??null,stock:stock?{available:stock.quantity,creditPrice:stock.creditPrice,cashPrice:stock.cashPrice}:null};})});
   }
   const where = {tenantId:user.tenantId,deletedAt:null};
   const rfqs=await prisma.rfqRequest.findMany({where,orderBy:{createdAt:"desc"},take:100});

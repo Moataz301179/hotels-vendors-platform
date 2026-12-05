@@ -5,6 +5,8 @@ const m = vi.hoisted(() => ({
   grants: vi.fn(),
   rfqs: vi.fn(),
   products: vi.fn(),
+  productFind: vi.fn(),
+  stockFind: vi.fn(),
   permission: vi.fn(),
 }));
 
@@ -14,7 +16,8 @@ vi.mock("@/lib/prisma", () => ({
   prisma: {
     rfqSupplierAccess: { findMany: m.grants },
     rfqRequest: { findMany: m.rfqs },
-    product: { findMany: m.products },
+    product: { findMany: m.products, findFirst: m.productFind },
+    supplierStock: { findFirst: m.stockFind },
   },
 }));
 
@@ -32,6 +35,8 @@ describe("supplier RFQ workspace", () => {
     m.grants.mockResolvedValue([{ rfqId: "rfq-a" }]);
     m.rfqs.mockResolvedValue([{ id: "rfq-a", productId: "product-a", supplierId: null }]);
     m.products.mockResolvedValue([{ id: "product-a", name: "Bath towel", sku: "BT-100", unitOfMeasure: "piece" }]);
+    m.productFind.mockResolvedValue({ sku: "BT-100" });
+    m.stockFind.mockResolvedValue(null);
     m.permission.mockResolvedValue(undefined);
   });
 
@@ -47,7 +52,7 @@ describe("supplier RFQ workspace", () => {
       select: { id: true, name: true, sku: true, unitOfMeasure: true },
     });
     await expect(response.json()).resolves.toEqual({
-      rfqs: [{ id: "rfq-a", productId: "product-a", supplierId: null, product: { id: "product-a", name: "Bath towel", sku: "BT-100", unitOfMeasure: "piece" } }],
+      rfqs: [{ id: "rfq-a", productId: "product-a", supplierId: null, product: { id: "product-a", name: "Bath towel", sku: "BT-100", unitOfMeasure: "piece" }, stock: null }],
     });
   });
 });
