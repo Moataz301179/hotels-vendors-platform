@@ -1,0 +1,479 @@
+/* The solver cycle board: one card, four steps, no plain white ground.
+   Palette is the approved one only. Arabic carries zero letter-spacing on the
+   tracked labels, because tracking breaks the joins. */
+
+.root {
+  --paper: #efeae1;
+  --surface: #f6f2ea;
+  --ink: #262027;
+  --stone: #d8d0c2;
+  --quiet: #6b5d6b;
+  --tint: #c8beca;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 48px;
+  background:
+    radial-gradient(120% 92% at 50% -10%, rgba(216, 208, 194, 0.62), rgba(239, 234, 225, 0) 66%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: 100%;
+  max-width: 1240px;
+  min-height: 650px;
+  padding: 26px 34px 22px;
+  border: 1px solid var(--stone);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 20px 60px -34px rgba(38, 32, 39, 0.42);
+}
+
+/* ---------- head ---------- */
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--stone);
+}
+
+.rail {
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.railItem {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 7px;
+  opacity: 0.4;
+}
+
+.railItem[data-active="true"] {
+  opacity: 1;
+}
+
+.railItem[data-done="true"] {
+  opacity: 0.7;
+}
+
+.railNum {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.railLabel {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.railBar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 1px;
+  margin-top: 7px;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.railBar b {
+  display: block;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left center;
+}
+
+.root[dir="rtl"] .railBar b {
+  transform-origin: right center;
+}
+
+.counter {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.counter i {
+  font-style: normal;
+  opacity: 0.55;
+}
+
+/* ---------- table ---------- */
+.thead,
+.row {
+  display: grid;
+  align-items: baseline;
+}
+
+.thead {
+  padding: 14px 0 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.rows {
+  border-bottom: 1px solid var(--stone);
+}
+
+.row {
+  padding: 9px 0;
+  border-top: 1px solid rgba(216, 208, 194, 0.62);
+  font-size: 13px;
+}
+
+.rows > div:first-child .row {
+  border-top: 0;
+}
+
+.cItem {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cQty,
+.cUnit,
+.cTotal {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.cQty {
+  color: var(--quiet);
+}
+
+.cSup {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--quiet);
+}
+
+.strong {
+  font-weight: 500;
+}
+
+/* ---------- the offers slot under the first line ---------- */
+.slot {
+  overflow: hidden;
+}
+
+.offers {
+  margin: 6px 0 12px;
+  padding: 9px 16px 11px;
+  border: 1px solid var(--stone);
+  border-radius: 10px;
+  background: rgba(239, 234, 225, 0.66);
+}
+
+.offerHead,
+.offerRow {
+  display: grid;
+  align-items: baseline;
+}
+
+.cItem,
+.cQty,
+.cUnit,
+.cTotal,
+.cSup,
+.oSup,
+.oUnit,
+.oTotal {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.offerHead {
+  padding-bottom: 6px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.offerRow {
+  padding: 6px 0;
+  border-top: 1px solid rgba(216, 208, 194, 0.62);
+  font-size: 12.5px;
+  color: var(--quiet);
+  position: relative;
+}
+
+.offerRow[data-won="true"] {
+  color: var(--ink);
+}
+
+.offerRow[data-won="true"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -16px;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.oSup {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oUnit,
+.oDel,
+.oTotal {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- foot ---------- */
+.footRule {
+  height: 1px;
+  margin-top: 14px;
+  background: var(--stone);
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 34px;
+  padding-top: 16px;
+}
+
+.footLabel {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.totals {
+  display: grid;
+  max-width: 460px;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 12px 10px;
+}
+
+.totals[data-record="true"] {
+  border-color: var(--stone);
+  background: rgba(239, 234, 225, 0.66);
+}
+
+.totalLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.totalValue {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalAll {
+  padding-top: 7px;
+  border-top: 1px solid var(--stone);
+}
+
+.totalAll .totalValue {
+  font-weight: 600;
+}
+
+.checks {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+
+.checksValue {
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.checksRule {
+  display: block;
+  height: 1px;
+  margin-top: 6px;
+  background: var(--ink);
+  opacity: 0.8;
+}
+
+.record {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding-inline-start: 26px;
+  border-inline-start: 1px solid var(--stone);
+}
+
+.splitLine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+
+.splitLine b {
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  font-size: 10.5px;
+  color: var(--quiet);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Arabic ---------- */
+.root[dir="rtl"] .railLabel,
+.root[dir="rtl"] .railNum,
+.root[dir="rtl"] .counter,
+.root[dir="rtl"] .thead,
+.root[dir="rtl"] .offerHead,
+.root[dir="rtl"] .footLabel {
+  letter-spacing: 0;
+}
+
+.root[dir="rtl"] .cQty,
+.root[dir="rtl"] .cUnit,
+.root[dir="rtl"] .cTotal,
+.root[dir="rtl"] .oUnit,
+.root[dir="rtl"] .oDel,
+.root[dir="rtl"] .oTotal {
+  text-align: start;
+}
+
+/* ---------- 390 ---------- */
+@media (max-width: 640px) {
+  .root {
+    padding: 14px 12px;
+  }
+
+  .card {
+    /* At 390 the card is held at one height for every step, tall enough for the
+       comparison panel to open inside it. Arabic runs taller than Latin at the
+       same size, so the height is set by the Arabic board; keeping it fixed is
+       what stops the card jumping as the cycle advances. */
+    min-height: 780px;
+    padding: 16px 14px 14px;
+    border-radius: 12px;
+  }
+
+  .head {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .rail {
+    gap: 13px;
+  }
+
+  .railNum {
+    display: none;
+  }
+
+  .railLabel {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .counter {
+    font-size: 9px;
+  }
+
+  .thead .cSup {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .thead .oTotal {
+    font-size: 8px;
+  }
+
+  .thead {
+    padding: 11px 0 7px;
+    font-size: 8.5px;
+  }
+
+  .row {
+    padding: 8px 0;
+    font-size: 12.5px;
+  }
+
+  .cQty,
+  .cTotal {
+    font-size: 11.5px;
+  }
+
+  .oUnit,
+  .oDel {
+    display: none;
+  }
+
+  .offers {
+    padding: 8px 11px 9px;
+  }
+
+  .offerRow {
+    font-size: 11.5px;
+  }
+
+  .offerRow[data-won="true"]::before {
+    inset-inline-start: -11px;
+  }
+
+  .foot {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 13px;
+  }
+
+  .record {
+    padding-inline-start: 0;
+    padding-top: 12px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--stone);
+  }
+
+  .checksValue {
+    font-size: 17px;
+  }
+
+
+}
