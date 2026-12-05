@@ -53,7 +53,7 @@ const SOLVER_ITEMS: readonly SolverItem[] = [
   {
     id: "oil",
     label: "Refined sunflower oil 4x5L",
-    arRequest: "الطلب: زيت عباد الشمس المكرر 4×5 لتر",
+    arRequest: "الطلب: زيت عباد الشمس المكرر \u200E4×5\u200E لتر",
     quantity: "40 cartons",
     options: [
       { id: "A", arName: "العرض أ", img: "/catalog-approved/p015.webp", alt: "Sunflower oil cartons", unit: 268, total: 10720, lead: 6, delivery: "Mon", short: 1 },
@@ -258,7 +258,7 @@ function InvoiceVisual(ar: boolean) {
         </div>
         <p className={styles.invoiceMeta} dir="ltr">INV-2481 · PO-2481 · GRN-0412</p>
         <p className={styles.invoiceMeta} dir="ltr">Nile Linen Co. → Hurghada Resort · VAT 14%</p>
-        <div className={styles.metaRow}><span>{ar ? "منشفة حمام 70×140 (200)" : "Bath towel 70×140 · 200 × EGP\u00A0168"}</span><span>EGP&nbsp;33,600</span></div>
+        <div className={styles.metaRow}><span>{ar ? "منشفة حمام \u200E70×140\u200E (200)" : "Bath towel 70×140 · 200 × EGP\u00A0168"}</span><span>EGP&nbsp;33,600</span></div>
         <p className={styles.lineMatch}>✓ {ar ? "مطابق للطلب والاستلام" : "Matched to PO + GRN"}</p>
         <div className={styles.metaRow}><span>{ar ? "طقم ملاية 300TC (135)" : "Bed linen set 300TC · 135 × EGP\u00A0299"}</span><span>EGP&nbsp;40,365</span></div>
         <p className={styles.lineVariance}>! {ar ? "الاستلام 133 · ناقص 2 · للمراجعة" : "GRN received 133 · Short 2 · held for review"}</p>

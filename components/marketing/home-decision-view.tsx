@@ -56,7 +56,7 @@ const PROPERTIES: readonly Property[] = [
 type Line = { id: LineId; en: string; ar: string; unit: number; lead: number; short: number };
 
 const LINES: readonly Line[] = [
-  { id: "towels", en: "Bath towels 70×140", ar: "مناشف حمام 70×140", unit: 168, lead: 5, short: 0 },
+  { id: "towels", en: "Bath towels 70×140", ar: "مناشف حمام \u200E70×140\u200E", unit: 168, lead: 5, short: 0 },
   { id: "linen", en: "Bed linen 300TC", ar: "طقم ملاية 300TC", unit: 299, lead: 4, short: 2 },
   { id: "shampoo", en: "Shampoo 30 ml", ar: "شامبو 30 مل", unit: 12, lead: 2, short: 0 },
 ];

@@ -1,11 +1,11 @@
 // Display-only Arabic names for directory specifications that have no nameAr in the data files.
 // Technical specifications and units are kept. No catalogue data is changed.
 export const DIRECTORY_ARABIC_NAMES: Readonly<Record<string, string>> = {
- "White bath towel, 100 × 150 cm": "منشفة استحمام بيضاء، ١٠٠ × ١٥٠ سم",
- "White hand towel, 50 × 90 cm": "منشفة يد بيضاء، ٥٠ × ٩٠ سم",
- "White face towel, 30 × 30 cm": "منشفة وجه بيضاء، ٣٠ × ٣٠ سم",
- "White bath sheet, 100 × 180 cm": "ملاءة استحمام بيضاء، ١٠٠ × ١٨٠ سم",
- "White pool towel, 80 × 160 cm": "منشفة مسبح بيضاء، ٨٠ × ١٦٠ سم",
+ "White bath towel, 100 × 150 cm": "منشفة استحمام بيضاء، \u200E١٠٠ × ١٥٠\u200E سم",
+ "White hand towel, 50 × 90 cm": "منشفة يد بيضاء، \u200E٥٠ × ٩٠\u200E سم",
+ "White face towel, 30 × 30 cm": "منشفة وجه بيضاء، \u200E٣٠ × ٣٠\u200E سم",
+ "White bath sheet, 100 × 180 cm": "ملاءة استحمام بيضاء، \u200E١٠٠ × ١٨٠\u200E سم",
+ "White pool towel, 80 × 160 cm": "منشفة مسبح بيضاء، \u200E٨٠ × ١٦٠\u200E سم",
  "White pillowcase, standard": "غطاء وسادة أبيض، قياسي",
  "White duvet cover, king size": "غطاء لحاف أبيض، مقاس كينج",
  "White flat sheet, king size": "ملاءة سرير مسطحة بيضاء، مقاس كينج",
