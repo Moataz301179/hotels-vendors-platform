@@ -96,7 +96,7 @@ export async function PATCH(req:Request){
  if(["IN_TRANSIT","PARTIALLY_DELIVERED","DELIVERED"].includes(b.status)){
   const etaClearance=await prisma.invoice.findFirst({where:{orderId:order.id,tenantId:order.tenantId,deletedAt:null,etaStatus:"ACCEPTED",etaUuid:{not:null},digitalSignature:{not:null}},select:{id:true}});
   if(!etaClearance){
-   if(!etaClearanceBypassActive())return NextResponse.json({error:'ETA_CLEARANCE_REQUIRED',message:'An ETA-accepted, digitally signed invoice is required before this transition.'},{status:409});
+   if(!etaClearanceBypassActive())return NextResponse.json({error:'ETA_CLEARANCE_REQUIRED',message:'An ETA-accepted, digitally signed invoice is required before this transition.',orderId:order.id},{status:409});
    etaClearanceBypassed=true;
   }
  }

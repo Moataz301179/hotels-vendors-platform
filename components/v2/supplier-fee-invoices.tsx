@@ -27,8 +27,8 @@ export function SupplierFeeInvoices() {
     {error ? <p className="workspace-status" role="alert">{error}</p>
       : invoices === null ? <p className="muted" role="status">{t.loading}</p>
       : invoices.length === 0 ? <p className="muted">{t.empty}</p>
-      : <div style={{ overflowX: 'auto' }}><table className="table"><thead><tr><th>{t.feeDocument}</th><th>{t.order}</th><th>{t.base}</th><th>{t.rate}</th><th>{t.amount}</th><th>{t.status}</th><th>{t.issued}</th></tr></thead><tbody>
-          {invoices.map((invoice) => <tr key={invoice.id}><td><strong>{invoice.feeNumber}</strong></td><td><strong>{invoice.hotelName ?? '—'}</strong>{invoice.orderNumber?<small style={{display:'block'}}>{invoice.orderNumber}</small>:null}</td><td>{money(invoice.feeBase)} {invoice.currency}</td><td>{Number(invoice.appliedRate).toFixed(2)}%</td><td><strong>{money(invoice.feeAmount)} {invoice.currency}</strong></td><td>{status(invoice.status)}</td><td>{new Date(invoice.issuedAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}</td></tr>)}
+      : <div style={{ overflowX: 'auto' }}><table className="table fee-table"><thead><tr><th>{t.feeDocument}</th><th>{t.order}</th><th>{t.base}</th><th>{t.rate}</th><th>{t.amount}</th><th>{t.status}</th><th>{t.issued}</th></tr></thead><tbody>
+          {invoices.map((invoice) => <tr key={invoice.id}><td data-label={t.feeDocument}><strong>{invoice.feeNumber}</strong></td><td data-label={t.order}><strong>{invoice.hotelName ?? '—'}</strong>{invoice.orderNumber?<small style={{display:'block'}}>{invoice.orderNumber}</small>:null}</td><td data-label={t.base}>{money(invoice.feeBase)} {invoice.currency}</td><td data-label={t.rate}>{Number(invoice.appliedRate).toFixed(2)}%</td><td data-label={t.amount}><strong>{money(invoice.feeAmount)} {invoice.currency}</strong></td><td data-label={t.status}>{status(invoice.status)}</td><td data-label={t.issued}>{new Date(invoice.issuedAt).toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-GB')}</td></tr>)}
         </tbody></table></div>}
   </section>;
 }

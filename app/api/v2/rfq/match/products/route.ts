@@ -16,8 +16,17 @@ export async function GET(request: Request) {
   }
   const query = new URL(request.url).searchParams.get('q')?.trim() ?? '';
   if (query.length < 2) return NextResponse.json({ error: 'MATCH_PRODUCT_QUERY_REQUIRED' }, { status: 400 });
+  // Free-text demand rarely matches a catalogue name character for character (commas, extra words).
+  // Match every meaningful word of the request instead of the whole string.
+  const terms = query.toLowerCase().split(/[^a-z0-9]+/).filter((term) => term.length > 1);
+  const matches = (terms.length ? terms : [query]).map((term) => ({
+    OR: [
+      { name: { contains: term, mode: 'insensitive' as const } },
+      { sku: { contains: term, mode: 'insensitive' as const } },
+    ],
+  }));
   const products = await prisma.product.findMany({
-    where: { status: 'ACTIVE', deletedAt: null, source: { not: 'FIXTURE' }, OR: [{ name: { contains: query, mode: 'insensitive' } }, { sku: { contains: query, mode: 'insensitive' } }], supplier: { status: 'ACTIVE', isVerified: true, deletedAt: null } },
+    where: { status: 'ACTIVE', deletedAt: null, source: { not: 'FIXTURE' }, AND: matches, supplier: { status: 'ACTIVE', isVerified: true, deletedAt: null } },
     select: { id: true, name: true, sku: true, unitOfMeasure: true, sourceKey: true, supplier: { select: { name: true } } },
     orderBy: { createdAt: 'desc' },
     take: 50,

@@ -8,7 +8,7 @@ vi.mock("@/lib/auth/rbac", () => ({ requirePermission: m.permission, PermissionD
 vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: m.tenants }));
 vi.mock("@/lib/audit/tamper-proof", () => ({ appendAuditEntry: vi.fn() }));
 vi.mock("@/lib/auth/v2-authority", () => ({ evaluateV2Authority: vi.fn() }));
-vi.mock("@/lib/prisma", () => ({ prisma: { order: { findMany: m.orders }, auditLog: { findMany: async () => [] } } }));
+vi.mock("@/lib/prisma", () => ({ prisma: { order: { findMany: m.orders } } }));
 
 import { GET } from "@/app/api/v2/orders/route";
 

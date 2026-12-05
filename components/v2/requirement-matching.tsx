@@ -24,7 +24,7 @@ export function RequirementMatching() {
   useEffect(() => { void load().catch(error => setMessage(error instanceof Error ? error.message : 'Unable to load the requirement queue.')); }, []);
   async function chooseTenant(value: string) { setTenantId(value); setProducts({}); setMessage(''); try { await load(value); } catch (error) { setMessage(error instanceof Error ? error.message : 'Unable to load the requirement queue.'); } }
   async function findProducts(rfqId: string) {
-    const query = search[rfqId]?.trim();
+    const query = (search[rfqId] ?? requirements.find(item => item.id === rfqId)?.itemName ?? '').trim();
     if (!query || query.length < 2) { setMessage('Enter at least two characters to search verified Vendor listings.'); return; }
     setBusy(rfqId); setMessage('');
     try { const result = await requestJson<{ products: Product[] }>(`/api/v2/rfq/match/products?q=${encodeURIComponent(query)}`); setProducts(current => ({ ...current, [rfqId]: result.products })); }

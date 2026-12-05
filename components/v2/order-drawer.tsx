@@ -240,7 +240,7 @@ export function OrderDrawer({
 
         {order && (
           <footer className="drawer-foot">
-            <button type="button" className="btn btn-blue" onClick={onAction}>Open full order workspace</button>
+            <button type="button" className="btn btn-blue" onClick={onAction}>Show all orders</button>
             <button type="button" className="btn btn-ghost" onClick={onClose}>Close</button>
           </footer>
         )}

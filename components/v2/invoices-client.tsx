@@ -132,7 +132,7 @@ export function InvoicesClient() {
           </table>
         </div>
       ) : (
-        <p className={styles.empty}>No invoices on record. Invoices appear after a confirmed, delivered, guaranteed order.</p>
+        <p className={styles.empty}>No invoices on record. Invoices appear after a confirmed, guaranteed order.</p>
       )}
     </section>
 

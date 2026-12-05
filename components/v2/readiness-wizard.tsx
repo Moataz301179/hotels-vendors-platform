@@ -211,7 +211,13 @@ export function ReadinessWizard({ role }: { role: 'HOTEL' | 'SUPPLIER' | 'ADMIN'
 
   async function submitConsent(event: FormEvent) {
     event.preventDefault();
-    if (!consented || !activeCheckId) return;
+    if (!consented) return;
+    // No checklist record exists until the four answers are submitted, so consent
+    // is held here and signed on the record the moment it is created.
+    if (!activeCheckId) {
+      setStep('gates');
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -248,6 +254,13 @@ export function ReadinessWizard({ role }: { role: 'HOTEL' | 'SUPPLIER' | 'ADMIN'
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (consented && !activeCheckId) {
+        await requestJson<{ status: string }>('/api/v2/funding/readiness', {
+          method: 'PATCH',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id: result.check.id, action: 'CONSENT' }),
+        });
+      }
       setActiveCheckId(result.check.id);
       setVerdict(result.check.verdict as Verdict);
       setVerdictCopy(result.verdictCopy);

@@ -241,7 +241,7 @@ export function ProcurementConsole() {
     <div className="workbench-statusrow">
       <Link className="workbench-status-pill" href="/orders?view=receiving"><strong>Receiving queue</strong><span>Confirm quantities and attach evidence</span></Link>
       <button type="button" className="workbench-status-pill" onClick={() => setActivePanel('catalogue')}><strong>Sourcing queue</strong><span>{queuedRequirements} in controlled sourcing</span></button>
-      <button type="button" className={`workbench-status-pill${approvalReady ? ' with-count' : ''}`} onClick={() => setActivePanel('responses')}><strong>Approval review</strong><span>{approvalReady ? `${approvalReady} ready for decision` : 'No responses ready yet'}</span></button>
+      <button type="button" className={`workbench-status-pill${approvalReady || earlyCandidate ? ' with-count' : ''}`} onClick={() => setActivePanel('responses')}><strong>Approval review</strong><span>{approvalReady ? `${approvalReady} ready for decision` : earlyCandidate ? '1 response waiting' : 'No responses ready yet'}</span></button>
     </div>
     {(error || msg) && <div className="workspace-status" role={error ? 'alert' : 'status'}>{error || msg}{error && <button className="btn btn-ghost" onClick={() => void load()}>Retry</button>}</div>}
     {activePanel === 'catalogue' && <>
