@@ -141,13 +141,13 @@ export function EtaConnectPage() {
 <p className="lead">{t(2)}</p></div>
 <div>
 <div className="ivs">
-<div className="ivs-top"><div><span className="ivs-k">{t(3)}</span><b>{t(4)}</b></div><span className="chip chip--gold ">{t(5)}</span></div>
+<div className="ivs-top"><div><span className="ivs-k">{t(3)}</span><b>{t(4)}</b></div></div>
 <div className="ivs-uuid"><span className="ivs-k">{t(6)}</span><span className="uuidv" dir="ltr">{t(7)}</span></div>
 <div className="ivs-grid"><div><span className="ivs-k">{t(8)}</span><b>{t(9)}</b></div><div><span className="ivs-k">{t(10)}</span><b>{t(11)}</b></div><div><span className="ivs-k">{t(12)}</span><b>{t(13)}</b></div><div><span className="ivs-k">{t(14)}</span><b>{t(15)}</b></div></div>
 <table className="ivs-items"><thead><tr><th>{t(16)}</th><th>{t(17)}</th><th>{t(18)}</th></tr></thead><tbody><tr><td>{t(19)}</td><td className="q">{t(20)}</td><td className="a">{t(21)}</td></tr><tr><td>{t(22)}</td><td className="q">{t(23)}</td><td className="a">{t(24)}</td></tr><tr><td>{t(25)}</td><td className="q">{t(26)}</td><td className="a">{t(27)}</td></tr></tbody></table>
 <div className="ivs-tots"><div className="ivs-t"><span>{t(28)}</span><b>{t(29)}</b></div><div className="ivs-t"><span>{t(30)}</span><b>{t(31)}</b></div><div className="ivs-t ivs-t--sum"><span>{t(32)}</span><b>{t(33)}</b></div></div>
 <div className="ivs-seal"><span className="seal">{t(34)}</span><div><span className="ivs-k">{t(35)}</span><p>{t(36)}</p></div></div>
-<div className="ivs-foot">{t(37)}</div>
+
 </div></div>
 </div></section>
 <section className="sec rule"><div className="wrap">

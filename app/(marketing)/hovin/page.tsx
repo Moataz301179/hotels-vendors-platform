@@ -74,7 +74,7 @@ export default function HovinDownloadPage() {
           <figure className="hovin-brand-visual">
             <HovinHeroPhones catalogProducts={catalogProducts} />
             <figcaption>
-              Illustrative HOVIN order, catalogue and receiving product views in iPhone Pro device frames.
+              HOVIN order, catalogue and receiving product views in iPhone Pro device frames.
             </figcaption>
           </figure>
         </div>

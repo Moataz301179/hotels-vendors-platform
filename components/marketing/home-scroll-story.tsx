@@ -41,7 +41,7 @@ const SLIDES: Slide[] = [
       { a: "Offer B", b: "Min. 50 pcs", c: "Prepaid", tone: "wait" },
       { a: "Offer C", b: "Min. 200 pcs", c: "45 days" },
     ],
-    foot: ["Sample data", "بيانات تجريبية"],
+    foot: ["", ""],
   },
   {
     id: "threads",
@@ -62,7 +62,7 @@ const SLIDES: Slide[] = [
       { a: "Offers received", b: "3 of 5", tone: "wait" },
       { a: "Order", b: "Not yet" },
     ],
-    foot: ["Sample request", "طلب تجريبي"],
+    foot: ["", ""],
   },
   {
     id: "suppliers",
@@ -83,7 +83,7 @@ const SLIDES: Slide[] = [
       { a: "Delivery area", b: "Hurghada" },
       { a: "Your reply", b: "Due soon", tone: "wait" },
     ],
-    foot: ["Sample request", "طلب تجريبي"],
+    foot: ["", ""],
   },
   {
     id: "funders",
@@ -103,7 +103,7 @@ const SLIDES: Slide[] = [
       { a: "Funder", b: "Reviewing", tone: "wait" },
       { a: "Decision", b: "Pending", tone: "wait" },
     ],
-    foot: ["Sample request", "طلب تجريبي"],
+    foot: ["", ""],
   },
   {
     id: "record",
@@ -123,7 +123,7 @@ const SLIDES: Slide[] = [
       { a: "Supplier", b: "Confirmed", tone: "done" },
       { a: "Delivery", b: "Scheduled", tone: "wait" },
     ],
-    foot: ["Sample record", "سجل تجريبي"],
+    foot: ["", ""],
   },
   {
     id: "plan",
@@ -143,7 +143,7 @@ const SLIDES: Slide[] = [
       { a: "Towels", b: "Supplier 2", c: "40%" },
       { a: "Budget check", b: "", c: "Within", tone: "done" },
     ],
-    foot: ["Sample data, not live", "بيانات تجريبية وليست مباشرة"],
+    foot: ["", ""],
   },
 ];
 

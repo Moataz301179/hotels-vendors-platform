@@ -48,7 +48,6 @@ export function ProcurementFlowVisualizer({ stages }: { stages: string[][] }) {
   return (
     <section className={styles.workspace} aria-label="Interactive procurement decision path">
       <div className={styles.workspaceHead}>
-        <span>Illustrative decision workspace</span>
         <p>Select a handoff to inspect the evidence, control and record it creates.</p>
       </div>
 

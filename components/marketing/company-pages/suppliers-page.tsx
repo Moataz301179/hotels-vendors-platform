@@ -107,10 +107,10 @@ export function SuppliersPage() {
 <section className="sec rule"><div className="wrap split split--top split--text">
 <div><div className="smark">{t(3)}</div><h2 className="hv">{t(4)}<span className="g">{t(5)}</span>{t(6)}</h2><p className="lead">{t(7)}</p><div className="points"><div><div className="pth"><b>{t(8)}</b><span className="chip chip--ok ">{t(9)}</span></div><span>{t(10)}</span></div><div><div className="pth"><b>{t(11)}</b><span className="chip chip--ok ">{t(12)}</span></div><span>{t(13)}</span></div><div><div className="pth"><b>{t(14)}</b><span className="chip chip--ok ">{t(15)}</span></div><span>{t(16)}</span></div></div></div>
 <div className="stack2">
-<div className="plate"><div className="plate-h"><span className="lbl">{t(17)}</span><span className="chip  ">{t(18)}</span></div>
+<div className="plate"><div className="plate-h"><span className="lbl">{t(17)}</span></div>
 <div className="rec-body"><div className="parties" style={{marginTop: '0'}}><div className="party"><b>{t(19)}</b><span>{t(20)}</span></div><div className="party"><b>{t(21)}</b><span>{t(22)}</span></div><div className="party"><b>{t(23)}</b><span>{t(24)}</span></div></div></div>
 <div className="rec-foot">{t(25)}</div></div>
-<div className="plate"><div className="plate-h"><span className="lbl">{t(26)}</span><span className="chip  ">{t(27)}</span></div>
+<div className="plate"><div className="plate-h"><span className="lbl">{t(26)}</span></div>
 <div className="rows"><div className="parties" style={{marginTop: '0'}}><div className="party"><b>{t(28)}</b><span>{t(29)}</span></div><div className="party"><b>{t(30)}</b><span>{t(31)}</span></div><div className="party"><b>{t(32)}</b><span>{t(33)}</span></div></div></div>
 <div className="rec-foot">{t(34)}</div></div>
 </div>

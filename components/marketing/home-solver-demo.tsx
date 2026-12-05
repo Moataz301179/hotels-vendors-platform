@@ -103,7 +103,6 @@ export function HomeSolverDemo() {
     <section className={styles.section} aria-labelledby="solver-demo-title">
       <div className={styles.shell}>
         <div className={styles.head}>
-          <span className={styles.badge}>{ar ? "عرض توضيحي محاكى" : "Simulated demo"}</span>
           <h2 id="solver-demo-title">{ar ? "قرار واحد، مُثبت." : "One decision, proven."}</h2>
           <p className={styles.lede}>
             {ar

@@ -274,10 +274,6 @@ export function HomeDecisionView() {
         <div className={styles.stage}>
           <div className={styles.execLayer} ref={execLayer} dir={ar ? "rtl" : "ltr"}>
             <div className={styles.exec} ref={execCard}>
-              <div className={styles.sampleTop}>
-                <span className={styles.sampleTopLabel}>{T("Illustrative sample", "عينة توضيحية")}</span>
-                <span className={styles.sampleTopNote}>{T("not a live submission or ETA status.", "ليست إرسالًا حيًا أو حالة ETA.")}</span>
-              </div>
               <header className={styles.execTop}>
                 <div>
                                     <h2 id="exec-decision-title" className={styles.execTitle} tabIndex={-1}>

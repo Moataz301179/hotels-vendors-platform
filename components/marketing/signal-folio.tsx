@@ -107,7 +107,6 @@ export function SignalFolio() {
       <div className={styles.folioHead}>
         <div>
           <p className={styles.folioTitle} id={`${baseId}-folio-title`}>Signal Folio</p>
-          <p className={styles.folioNote}>Illustrative network scenario</p>
         </div>
         <div className={styles.folioState}>
           <span className={styles.liveMark} aria-hidden="true" />

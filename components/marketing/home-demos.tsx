@@ -99,7 +99,6 @@ function Offers({ t, i }: { t: T; i: number }) {
       </div>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -139,7 +138,6 @@ function Chats({ t, i }: { t: T; i: number }) {
       </div>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -177,10 +175,9 @@ function Terms({ t, i }: { t: T; i: number }) {
           );
         })}
       </div>
-      <div className={styles.total}><span>{t("Sample total", "إجمالي تقريبي")}</span><b>{total.toLocaleString("en-US")}</b></div>
+      <div className={styles.total}><span>{t("Total", "الإجمالي")}</span><b>{total.toLocaleString("en-US")}</b></div>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -217,7 +214,6 @@ function Record({ t, i }: { t: T; i: number }) {
       <p className={styles.note}>{t("Funders review each step of the record. Click a step to move the status.", "يراجع الممولون كل خطوة في السجل. اضغط على خطوة لتغيير الحالة.")} {t("HotelsVendors does not lend, and funding is never guaranteed.", "لا تقرض Hotels Vendors، والتمويل غير مضمون أبدًا.")}</p>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -254,7 +250,6 @@ function Shared({ t, i }: { t: T; i: number }) {
       {sel !== null && <p className={styles.note}>{PARTIES[sel].n[i]}: {after ? t("sees all 12 lines and every status change.", "يرى كل البنود الـ12 وكل تغيير في الحالة.") : t("sees its own copy, which does not match the others.", "يرى نسخته الخاصة التي لا تطابق الآخرين.")}</p>}
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Illustrative sample data", "بيانات توضيحية")}</em>
       </div>
     </div>
   );
@@ -286,10 +281,9 @@ function Planner({ t }: { t: T }) {
         <span>{t("Open requests to group", "طلبات مفتوحة للتجميع")}: <b>{n}</b></span>
         <input className={styles.range} type="range" min={5} max={40} value={n} onChange={(e) => setN(Number(e.target.value))} />
       </label>
-      <div className={styles.total}><span>{t("Requests arranged into groups (sample)", "طلبات مرتبة في مجموعات (عينة)")}</span><b>{saved}</b></div>
+      <div className={styles.total}><span>{t("Requests arranged into groups", "طلبات مرتبة في مجموعات")}</span><b>{saved}</b></div>
       <div className={styles.foot}>
         <Toggle after={after} set={setAfter} t={t} />
-        <em>{t("Testing, sample data, not live", "قيد الاختبار، بيانات توضيحية، غير مباشر")}</em>
       </div>
     </div>
   );

@@ -118,7 +118,7 @@ export function CarriersPage() {
 <p className="lead">{t(2)}</p></div>
 <div>
 <div className="plate plate--dark">
-<div className="plate-h"><span className="lbl">{t(3)}</span><span className="chip chip--dark ">{t(4)}</span></div>
+<div className="plate-h"><span className="lbl">{t(3)}</span></div>
 <div className="rec-body ship">
 <div className="states"><div className="st done"><span className="dot"></span><span className="t">{t(5)}</span></div><span className="line"></span><div className="st done"><span className="dot"></span><span className="t">{t(6)}</span></div><span className="line"></span><div className="st now"><span className="dot"></span><span className="t">{t(7)}</span></div><span className="line"></span><div className="st "><span className="dot"></span><span className="t">{t(8)}</span></div></div>
 <div className="phone"><div className="code">{t(9)}</div><div className="note">{t(10)}</div></div>
@@ -145,7 +145,7 @@ export function CarriersPage() {
 <div className="rows"><div className="row"><span>{t(47)}</span><span className="v"><b>{t(48)}</b></span></div><div className="row"><span>{t(49)}</span><span className="v"><b>{t(50)}</b></span></div><div className="row"><span>{t(51)}</span><span className="v"><b>{t(52)}</b></span></div><div className="row"><span>{t(53)}</span><span className="v"><b>{t(54)}</b></span></div></div></div>
 </div></section>
 <section className="sec rule"><div className="wrap">
-<div className="sec-head"><div><h2 className="hv">{t(55)}</h2><div style={{marginTop: '14px'}}><span className="chip  ">{t(56)}</span></div></div><p className="lead" style={{margin: '0'}}>{t(57)}</p></div>
+<div className="sec-head"><div><h2 className="hv">{t(55)}</h2><div style={{marginTop: '14px'}}></div></div><p className="lead" style={{margin: '0'}}>{t(57)}</p></div>
 <div className="carrier"><b>{t(58)}</b><span className="lane">{t(59)}</span><span className="lane">{t(60)}</span><span className="kinds">{t(61)}</span></div><div className="carrier"><b>{t(62)}</b><span className="lane">{t(63)}</span><span className="lane">{t(64)}</span><span className="kinds">{t(65)}</span></div><div className="carrier"><b>{t(66)}</b><span className="lane">{t(67)}</span><span className="lane">{t(68)}</span><span className="kinds">{t(69)}</span></div><div className="carrier"><b>{t(70)}</b><span className="lane">{t(71)}</span><span className="lane">{t(72)}</span><span className="kinds">{t(73)}</span></div><div className="carrier"><b>{t(74)}</b><span className="lane">{t(75)}</span><span className="lane">{t(76)}</span><span className="kinds">{t(77)}</span></div><div className="carrier"><b>{t(78)}</b><span className="lane">{t(79)}</span><span className="lane">{t(80)}</span><span className="kinds">{t(81)}</span></div>
 <div className="notice">{t(82)}</div>
 <div className="notice">{t(86)}</div>

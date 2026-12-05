@@ -63,7 +63,7 @@ export function HovinReceivingPreview() {
   }, [role, selectedStep, reduceMotion]);
 
   return (
-    <section className={styles.preview} aria-label="Interactive HOVIN mobile workflow preview">
+    <section className={styles.preview} aria-label="Interactive HOVIN mobile preview">
       <div className={styles.copy}>
         <div className={styles.brandLine}>
           <Image src="/brand/hovin/app-icon-purple.png" alt="HOVIN" width={46} height={48} style={{ borderRadius: 10 }} />

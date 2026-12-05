@@ -132,11 +132,11 @@ export function PlatformPage() {
 <div className="split split--top split--text">
 <div><div className="smark">{t(3)}</div><h2 className="hv">{t(4)}<span className="g">{t(5)}</span>{t(6)}</h2><p className="lead">{t(7)}</p></div>
 <div className="stack2"><div className="plate">
-<div className="plate-h"><span className="lbl">{t(8)}</span><span className="chip  ">{t(9)}</span></div>
+<div className="plate-h"><span className="lbl">{t(8)}</span></div>
 <div className="rec-body"><div className="parties" style={{marginTop: '0'}}><div className="party"><b>{t(10)}</b><span>{t(11)}</span></div><div className="party"><b>{t(12)}</b><span>{t(13)}</span></div><div className="party"><b>{t(14)}</b><span>{t(15)}</span></div><div className="party"><b>{t(16)}</b><span>{t(17)}</span></div><div className="party"><b>{t(18)}</b><span>{t(19)}</span></div></div></div>
 <div className="rec-foot">{t(20)}</div></div></div>
 </div>
-<div className="quad" style={{marginTop: 'clamp(24px,3.4vw,40px)'}}><div className="role"><div className="rh"><b>{t(21)}</b><span className="chip chip--ok ">{t(22)}</span></div><p>{t(23)}</p></div><div className="role"><div className="rh"><b>{t(24)}</b><span className="chip chip--ok ">{t(25)}</span></div><p>{t(26)}</p></div><div className="role"><div className="rh"><b>{t(27)}</b><span className="chip chip--ok ">{t(28)}</span></div><p>{t(29)}</p></div><div className="role"><div className="rh"><b>{t(30)}</b><span className="chip chip--warn ">{t(31)}</span></div><p>{t(32)}</p></div></div>
+<div className="quad" style={{marginTop: 'clamp(24px,3.4vw,40px)'}}><div className="role"><div className="rh"><b>{t(21)}</b><span className="chip chip--ok ">{t(22)}</span></div><p>{t(23)}</p></div><div className="role"><div className="rh"><b>{t(24)}</b><span className="chip chip--ok ">{t(25)}</span></div><p>{t(26)}</p></div><div className="role"><div className="rh"><b>{t(27)}</b><span className="chip chip--ok ">{t(28)}</span></div><p>{t(29)}</p></div><div className="role"><div className="rh"><b>{t(30)}</b></div><p>{t(32)}</p></div></div>
 </div></section>
 <section className="sec sec--dark"><div className="wrap">
 <div className="shead"><div className="smark">{t(33)}</div><h2 className="hv">{t(34)}<span className="g">{t(35)}</span>{t(36)}</h2><p className="lead">{t(37)}</p></div>
@@ -149,7 +149,7 @@ export function PlatformPage() {
 <section className="sec sec--dark"><div className="wrap split split--top">
 <div><div className="smark">{t(69)}</div><h2 className="hv">{t(70)}<span className="g">{t(71)}</span>{t(72)}</h2><p className="lead">{t(73)}</p>
 <p className="cap" style={{marginTop: '16px', maxWidth: '52ch'}}>{t(74)}</p></div>
-<div className="plate"><div className="plate-h"><span className="lbl">{t(75)}</span><span className="chip  ">{t(76)}</span></div>
+<div className="plate"><div className="plate-h"><span className="lbl">{t(75)}</span></div>
 <div className="rows"><div className="row"><span>{t(77)}</span><span className="v"><b>{t(78)}</b></span></div><div className="row"><span>{t(79)}</span><span className="v"><b>{t(80)}</b></span></div><div className="row"><span>{t(81)}</span><span className="v"><b>{t(82)}</b></span></div><div className="row"><span>{t(83)}</span><span className="v"><b>{t(84)}</b></span></div><div className="row"><span>{t(85)}</span><span className="v"><b>{t(86)}</b></span></div></div>
 <div className="rec-foot">{t(87)}</div></div>
 </div></section>

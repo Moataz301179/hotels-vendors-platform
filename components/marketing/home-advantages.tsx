@@ -94,7 +94,7 @@ function MatchDemo({ ar }: { ar: boolean }) {
         ))}
       </div>
       <div className={`${styles.ui} ${styles.uiNote}`} data-ok="1" style={d(4)}>
-        <span className={styles.dot} />{ar ? "الوثائق الثلاث متطابقة. توضيحي." : "All three line up. Illustrative."}
+        <span className={styles.dot} />{ar ? "الوثائق الثلاث متطابقة." : "All three line up."}
       </div>
     </div>
   );
@@ -109,7 +109,7 @@ function AccountingDemo({ ar }: { ar: boolean }) {
         <div className={styles.uiRow} style={d(2)}><span>{ar ? "رمز التكلفة والمركز" : "Cost code and department"}</span><em>{ar ? "مضمن" : "Included"}</em></div>
       </div>
       <div className={`${styles.ui} ${styles.connect}`} style={d(4)}>
-        <span>{ar ? "ربط نظام المحاسبة" : "Connect your accounting system"}</span><em>{ar ? "مخطط" : "Planned"}</em>
+        <span>{ar ? "ربط نظام المحاسبة" : "Connect your accounting system"}</span>
       </div>
     </div>
   );
@@ -238,8 +238,8 @@ function FunderDemo({ ar }: { ar: boolean }) {
 
 function CarrierDemo({ ar }: { ar: boolean }) {
   const rows: [string, string][] = ar
-    ? [["تكليف من الفندق", "فعال"], ["قبول الرحلة", "فعال"], ["رمز التسليم", "مخطط"]]
-    : [["Assignment from the hotel", "Live"], ["Trip accepted", "Live"], ["Delivery code", "Planned"]];
+    ? [["تكليف من الفندق", "فعال"], ["قبول الرحلة", "فعال"], ["رمز التسليم", ""]]
+    : [["Assignment from the hotel", "Live"], ["Trip accepted", "Live"], ["Delivery code", ""]];
   return (
     <div className={styles.stack}>
       <div className={styles.ui} style={d(0)}>
@@ -265,7 +265,7 @@ function CameraDemo({ ar }: { ar: boolean }) {
       </div>
       <div className={styles.ui} style={d(2)}>
         <div className={styles.uiHead}><b>{ar ? "عدّ بالكاميرا" : "Camera count"}</b></div>
-        <div className={styles.uiRow} data-on="0" style={d(3)}><span>{ar ? "التعرف على الأصناف" : "Object recognition"}</span><em>{ar ? "مخطط" : "Planned"}</em></div>
+        <div className={styles.uiRow} data-on="0" style={d(3)}><span>{ar ? "التعرف على الأصناف" : "Object recognition"}</span></div>
       </div>
     </div>
   );
@@ -533,7 +533,7 @@ const SLIDES: Slide[] = [
     points: [["Draft repeat orders from recorded history", "صياغة الطلبات المتكررة من السجل"], ["Approval limits remain in force", "تظل حدود الاعتماد سارية"], ["No automatic award or purchase", "لا ترسية أو شراء تلقائي"]],
     cta: { label: ["See the platform", "شاهد المنصة"], href: "/platform" },
     rail: [["Suggest", "اقترح"], ["Review", "راجع"], ["Approve", "اعتمد"]],
-    demo: (ar) => <ApprovalDemo ar={ar} />, caption: ["Illustrative scenario. Partial capability. Demo data.", "سيناريو توضيحي. قدرة جزئية. بيانات تجريبية."],
+    demo: (ar) => <ApprovalDemo ar={ar} />, caption: ["", ""],
   },
   {
     id: "multi-property", audience: HOTELS, status: "Testing",
@@ -542,7 +542,7 @@ const SLIDES: Slide[] = [
     points: [["One group view", "عرض واحد للمجموعة"], ["Property-level quantities", "كميات على مستوى العقار"], ["Local approval ownership", "ملكية اعتماد محلية"]],
     cta: { label: ["For hotel groups", "لمجموعات الفنادق"], href: "/solutions/hotels" },
     rail: [["Combine", "اجمع"], ["Allocate", "وزع"], ["Approve", "اعتمد"]],
-    demo: (ar) => <MultiPropertyDemo ar={ar} />, caption: ["Illustrative scenario. In testing. Demo data.", "سيناريو توضيحي. قيد الاختبار. بيانات تجريبية."],
+    demo: (ar) => <MultiPropertyDemo ar={ar} />, caption: ["", ""],
   },
   {
     id: "solver", audience: HOTELS, status: "Testing",
@@ -551,7 +551,7 @@ const SLIDES: Slide[] = [
     points: [["Budget and capacity constraints", "قيود الميزانية والطاقة"], ["Supplier-neutral recommendation", "توصية محايدة للمورد"], ["Human approval is required", "الاعتماد البشري مطلوب"]],
     cta: { label: ["How decisions work", "كيف تعمل القرارات"], href: "/platform" },
     rail: [["Frame", "حدد"], ["Compare", "قارن"], ["Decide", "قرر"]],
-    demo: (ar) => <SolverBudgetDemo ar={ar} />, caption: ["Illustrative scenario. Solver is recommend-only. Demo data.", "سيناريو توضيحي. Solver للتوصية فقط. بيانات تجريبية."],
+    demo: (ar) => <SolverBudgetDemo ar={ar} />, caption: ["Solver is recommend-only.", "Solver للتوصية فقط."],
   },
   {
     id: "pre-spend", audience: HOTELS, status: "Partial",
@@ -560,7 +560,7 @@ const SLIDES: Slide[] = [
     points: [["Contract-rate reference", "مرجع سعر العقد"], ["Last-paid comparison", "مقارنة آخر سعر مدفوع"], ["Evidence before approval", "دليل قبل الاعتماد"]],
     cta: { label: ["Explore hotel workflows", "استكشف مسارات الفنادق"], href: "/solutions/hotels" },
     rail: [["Check", "افحص"], ["Explain", "فسر"], ["Approve", "اعتمد"]],
-    demo: (ar) => <SavingsDemo ar={ar} />, caption: ["Illustrative scenario. Index values only; no savings promise.", "سيناريو توضيحي. قيم مؤشرية فقط؛ دون وعد بالتوفير."],
+    demo: (ar) => <SavingsDemo ar={ar} />, caption: ["Index values only; no savings promise.", "قيم مؤشرية فقط؛ دون وعد بالتوفير."],
   },
   {
     id: "inventory", audience: HOTELS, status: "Partial",
@@ -569,7 +569,7 @@ const SLIDES: Slide[] = [
     points: [["Physical count evidence", "دليل الجرد الفعلي"], ["Par-level and reorder visibility", "رؤية مستوى التشغيل وإعادة الطلب"], ["Human-reviewed variances", "فروق يراجعها الفريق"]],
     cta: { label: ["See the platform", "شاهد المنصة"], href: "/platform" },
     rail: [["Count", "عد"], ["Compare", "قارن"], ["Review", "راجع"]],
-    demo: (ar) => <InventoryDemo ar={ar} />, caption: ["Illustrative scenario. Partial capability. Demo data.", "سيناريو توضيحي. قدرة جزئية. بيانات تجريبية."],
+    demo: (ar) => <InventoryDemo ar={ar} />, caption: ["", ""],
   },
   {
     id: "hovin", audience: HOTELS, status: "Partial",
@@ -578,7 +578,7 @@ const SLIDES: Slide[] = [
     points: [["Order-linked receiving", "استلام مرتبط بالطلب"], ["Accepted quantity and discrepancy", "الكمية المقبولة والفرق"], ["Evidence stays on the record", "يبقى الدليل في السجل"]],
     cta: { label: ["About HOVIN", "عن HOVIN"], href: "/hovin" },
     rail: [["Receive", "استلم"], ["Compare", "قارن"], ["Record", "سجل"]],
-    demo: (ar) => <SheetsDemo ar={ar} />, caption: ["Illustrative scenario. HOVIN is partial. Demo data.", "سيناريو توضيحي. HOVIN بقدرة جزئية. بيانات تجريبية."],
+    demo: (ar) => <SheetsDemo ar={ar} />, caption: ["", ""],
   },
   {
     id: "accounting", audience: HOTELS, status: "Planned",
@@ -587,7 +587,7 @@ const SLIDES: Slide[] = [
     points: [["Accounting-ready export", "تصدير جاهز للمحاسبة"], ["Order-to-receipt audit trail", "مسار تدقيق من الطلب إلى الاستلام"], ["Connected accounting is planned", "الربط المحاسبي مخطط"]],
     cta: { label: ["See the platform", "شاهد المنصة"], href: "/platform" },
     rail: [["Record", "سجل"], ["Reconcile", "طابق"], ["Export", "صدر"]],
-    demo: (ar) => <AccountingDemo ar={ar} />, caption: ["Illustrative scenario. Direct accounting connection is planned.", "سيناريو توضيحي. الربط المباشر بالمحاسبة مخطط."],
+    demo: (ar) => <AccountingDemo ar={ar} />, caption: ["", ""],
   },
   {
     id: "cash-flow", audience: HOTELS, status: "Partial",
@@ -596,7 +596,7 @@ const SLIDES: Slide[] = [
     points: [["Terms visible at decision time", "الشروط ظاهرة وقت القرار"], ["External funder controls approval", "الممول الخارجي يتحكم في الاعتماد"], ["Funding is never guaranteed", "التمويل غير مضمون"]],
     cta: { label: ["Funding pathway", "مسار التمويل"], href: "/solutions/funders" },
     rail: [["Terms", "شروط"], ["Request", "اطلب"], ["Decision", "قرار"]],
-    demo: (ar) => <FunderDemo ar={ar} />, caption: ["Illustrative scenario. External terms and approval apply.", "سيناريو توضيحي. تسري شروط وموافقة الجهة الخارجية."],
+    demo: (ar) => <FunderDemo ar={ar} />, caption: ["External terms and approval apply.", "تسري شروط وموافقة الجهة الخارجية."],
   },
 ];
 
@@ -631,7 +631,6 @@ function Card({ slide, index, ar }: { slide: Slide; index: number; ar: boolean }
         <div className={styles.pills}>
           <span className={styles.chapter}>{String(index + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}</span>
           <span className={styles.audience}>{t(slide.audience, ar)}</span>
-          <span className={styles.status} data-status={slide.status}>{ar ? (slide.status === "Live" ? "فعال" : slide.status === "Partial" ? "جزئي" : slide.status === "Testing" ? "قيد الاختبار" : "مخطط") : slide.status}</span>
         </div>
         <h3>{t(slide.title, ar)}</h3>
         <p>{t(slide.line, ar)}</p>

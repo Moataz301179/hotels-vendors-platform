@@ -183,10 +183,10 @@ function OffersVisual(ar: boolean) {
             ) : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={option.img} alt={option.alt} loading="lazy" />
-            <b>{ar ? option.arName : `Sample option ${option.id}`}</b>
+            <b>{ar ? option.arName : `Option ${option.id}`}</b>
             <div className={styles.metaRow}><span>{ar ? "سعر القطعة" : "Unit price"}</span><span>{money(option.unit)}</span></div>
             <div className={styles.metaRow}><span>{ar ? "التسليم" : "Delivery"}</span><span>{option.delivery} · {option.lead}d</span></div>
-            <div className={styles.metaRow}><span>{ar ? "فروق الاستلام" : "Sample short lines"}</span><span>{option.short}</span></div>
+            <div className={styles.metaRow}><span>{ar ? "فروق الاستلام" : "Short lines"}</span><span>{option.short}</span></div>
             <div className={`${styles.metaRow} ${styles.metaTotal}`}><span>{ar ? "الإجمالي" : "Total"}</span><span>{money(option.total)}</span></div>
           </div>
         ))}
@@ -253,7 +253,7 @@ function InvoiceVisual(ar: boolean) {
       </div>
       <div className={`${styles.card} ${styles.invoice}`}>
         <div className={styles.invoiceHead}>
-          <b>Sample original invoice</b>
+          <b>Original invoice</b>
           <span className={styles.etaPill}>ETA FIELDS</span>
         </div>
         <p className={styles.invoiceMeta} dir="ltr">INV-2481 · PO-2481 · GRN-0412</p>
@@ -281,9 +281,9 @@ function CreditVisual(ar: boolean) {
     <div className={styles.panel}>
       <div className={`${styles.card} ${styles.credit}`}>
         
-        <b dir="ltr">Sample cash-flow view</b>
+        <b dir="ltr">Cash-flow view</b>
         <div className={styles.meter}><i style={{ width: "62%" }} /></div>
-        <div className={styles.metaRow}><span>{ar ? "رمز UUID" : "Sample purchase"}</span><span dir="ltr">EGP 84,320</span></div>
+        <div className={styles.metaRow}><span>{ar ? "رمز UUID" : "Purchase"}</span><span dir="ltr">EGP 84,320</span></div>
         <div className={styles.metaRow}><span>{ar ? "الاعتماد" : "Planning input"}</span><span>{ar ? "لمشترياتك أو مبيعاتك" : "14% illustrative rate"}</span></div>
         <div className={styles.metaRow}><span>{ar ? "حتى 10 مليون جنيه" : "Outcome"}</span><span>{ar ? "لمشترياتك أو مبيعاتك" : "Not a financing offer"}</span></div>
       </div>
@@ -330,7 +330,7 @@ function SavingsVisual(ar: boolean) {
   return (
     <div className={`${styles.panel} ${styles.savings}`}>
       <div className={`${styles.card} ${styles.chart}`}>
-        <small>{ar ? "تكلفة التوريد هذا الربع" : "Sample receiving check"}</small>
+        <small>{ar ? "تكلفة التوريد هذا الربع" : "Receiving check"}</small>
         <b>{ar ? "أقل بنسبة 8%" : "8 lines checked"}</b>
         <div className={styles.bars}>
           {bars.map((b) => (
@@ -398,7 +398,6 @@ function SlideLayer({ slide, index, total, progress, ar, still }: { slide: Slide
         <div className={styles.slideHead}>
           <h3>{ar ? slide.titleAr : slide.titleEn}</h3>
         </div>
-        {slide.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
         <div className={styles.visual}>{slide.visual(ar)}</div>
       </div>
     </motion.article>
