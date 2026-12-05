@@ -2007,3 +2007,15 @@
 .headBand .supplierBasis { color: #C9C0B2; }
 .headBand .textLink { color: #EFEAE1; text-decoration-color: #C9C0B2; }
 .supplierBody { padding: clamp(28px, 3.5vw, 44px) 20px clamp(40px, 5vw, 64px); }
+
+/* the solver clip sits in its own band straight after the hero, on the same
+   canvas as the page, with no card and no frame of its own */
+.solverSection {
+  background: var(--hv-bg-canvas);
+  padding-block: clamp(24px, 3vw, 48px);
+}
+
+.solverSection > * {
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
+}
