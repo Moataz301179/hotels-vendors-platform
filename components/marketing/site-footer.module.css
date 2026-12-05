@@ -36,16 +36,8 @@
   filter: brightness(0) invert(1);
 }
 
-.footer :global(.hv-brand-lockup > .hv-brand-logo-ink) {
-  display: block !important;
-}
-
-.footer :global(.hv-brand-lockup > .hv-brand-logo-paper) {
-  display: none !important;
-}
-
-.footer :global(.hv-brand-lockup > img) {
-  filter: brightness(0) invert(1) !important;
+.footer :global(.hv-brand-lockup) {
+  color: #F6F2EA !important;
 }
 
 .brandText {

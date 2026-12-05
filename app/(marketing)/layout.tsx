@@ -82,7 +82,7 @@ const JSON_LD = {
     "value": "105300900196948"
   },
   "url": "https://hotelsvendors.com",
-  "logo": "https://hotelsvendors.com/logo-white.svg",
+  "logo": "https://hotelsvendors.com/brand-logo.svg",
   "description": "A hospitality business network connecting hotels, suppliers, carriers and external funders, with a Virtual Shadow for evidence-backed commercial opportunities.",
   "address": {
     "@type": "PostalAddress",

@@ -8234,15 +8234,7 @@ html[dir="rtl"] .hv-auth-shell {
   height: auto !important;
   filter: none !important;
 }
-.hv-brand-lockup > .hv-brand-logo-paper {
-  display: none;
-}
-html[data-theme="dark"] .hv-brand-lockup > .hv-brand-logo-ink {
-  display: none;
-}
-html[data-theme="dark"] .hv-brand-lockup > .hv-brand-logo-paper {
-  display: block;
-}
+/* The wordmark inherits its ink from the ground it sits on (one asset, fill=currentColor). */
 
 /* v6.5 app shell: approved mauve palette (hv-website-design-direction), header grid fix, mobile nav groups. Scoped to .app-shell; derived tokens are re-declared here because var() resolves where it is declared. */
 .app-shell {

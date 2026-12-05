@@ -13,7 +13,7 @@ Brand voice: **precise, commercially useful, calm**. The interface should feel l
 - All titles use one tone within the entire title; no colored emphasis words. The public hero uses warm paper with ink text and hospitality photography.
 - Use the shared `Brand` lockup on all active pages: official icon and canonical HotelsVendors wordmark.
 - Marketing pages persuade; product workspaces optimize scanning, decision-making and operational density. Share the same tokens, not necessarily identical layouts.
-- Use the existing official logo asset. On dark charcoal surfaces, /logo-white.svg is intentionally monochrome white.
+- Use the existing official logo asset. It is one file with fill="currentColor", so it takes the ink of the ground it sits on; never a per-surface copy.
 
 ## Color tokens
 Defined centrally in app/globals.css using OKLCH graded ramps:
