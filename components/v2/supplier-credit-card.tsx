@@ -73,7 +73,7 @@ export function SupplierCreditCard() {
       </div>
       <p className="muted">
         Recorded by Hotels Vendors from your approval screen on {new Date(data.facility!.recordedAt).toLocaleDateString()}.
-        {data.facility?.resultNote ? <> {data.facility.resultNote}</> : null}
+        {data.readiness?.resultNote ? <> {data.readiness.resultNote}</> : null}
       </p>
     </section>;
   }

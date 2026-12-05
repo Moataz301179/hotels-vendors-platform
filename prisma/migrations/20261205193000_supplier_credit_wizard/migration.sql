@@ -4,8 +4,9 @@
 ALTER TABLE "FunderReadinessCheck" ADD COLUMN "etaTenureSixMonths" BOOLEAN;
 ALTER TABLE "FunderReadinessCheck" ADD COLUMN "etaSalesFiveMillion" BOOLEAN;
 
--- Screenshot evidence for a funder referral. Bytes are stored in the database
--- and served only through a tenant-scoped route.
+-- Screenshot evidence for a funder referral. The image is written to a private
+-- directory outside the web root; this row holds its path and hash, and the only
+-- read path is a tenant-scoped route.
 CREATE TABLE "FunderEvidenceFile" (
     "id" TEXT NOT NULL,
     "tenantId" TEXT NOT NULL,
@@ -14,7 +15,7 @@ CREATE TABLE "FunderEvidenceFile" (
     "sha256" TEXT NOT NULL,
     "contentType" TEXT NOT NULL,
     "byteSize" INTEGER NOT NULL,
-    "bytes" BYTEA NOT NULL,
+    "storagePath" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "deletedAt" TIMESTAMP(3),
     CONSTRAINT "FunderEvidenceFile_pkey" PRIMARY KEY ("id")

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getOnboardingActor } from "@/lib/v2-auth";
+import { readEvidence, removeEvidence, writeEvidence } from "@/lib/documents/evidence-store";
 
 /**
  * Screenshot evidence for a funder referral.
@@ -69,10 +70,16 @@ export async function POST(request: Request) {
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   const fileName = `credit-approval.${EXTENSION[sniffed]}`;
 
-  // Two writes, in order: the Document row the rest of the platform reads, then
-  // the bytes. They are not wrapped in one interactive transaction because the
-  // byte array does not serialise through the transaction path; a failure on the
-  // second write removes the first, so no orphan document is left behind.
+  // The image goes to the private evidence directory, then the rows point at
+  // it. A failure after the document row exists removes it, so no orphan
+  // document and no unreferenced file is left behind.
+  let storagePath = "";
+  try {
+    storagePath = await writeEvidence(actor.tenantId, `evidence-${sha256.slice(0, 24)}-${Date.now()}`, EXTENSION[sniffed], bytes);
+  } catch {
+    return NextResponse.json({ error: "EVIDENCE_STORE_FAILED" }, { status: 500 });
+  }
+
   const document = await prisma.document.create({
     data: {
       tenantId: actor.tenantId,
@@ -88,11 +95,12 @@ export async function POST(request: Request) {
     },
     select: { id: true },
   });
-  await prisma.document.update({
-    where: { id: document.id },
-    data: { fileUrl: fileUrlFor(document.id) },
-  });
+
   try {
+    await prisma.document.update({
+      where: { id: document.id },
+      data: { fileUrl: fileUrlFor(document.id) },
+    });
     await prisma.funderEvidenceFile.create({
       data: {
         tenantId: actor.tenantId,
@@ -101,13 +109,13 @@ export async function POST(request: Request) {
         sha256,
         contentType: sniffed,
         byteSize: bytes.length,
-        bytes: Uint8Array.from(bytes),
+        storagePath,
       },
-      // The stored bytes are never read back through this call.
       select: { id: true },
     });
   } catch {
     await prisma.document.delete({ where: { id: document.id } }).catch(() => undefined);
+    await removeEvidence(storagePath);
     return NextResponse.json({ error: "EVIDENCE_STORE_FAILED" }, { status: 500 });
   }
 
@@ -137,11 +145,18 @@ export async function GET(request: Request) {
 
   const evidence = await prisma.funderEvidenceFile.findFirst({
     where: { documentId: document.id, deletedAt: null },
-    select: { bytes: true, contentType: true },
+    select: { storagePath: true, contentType: true },
   });
   if (!evidence) return NextResponse.json({ error: "EVIDENCE_NOT_FOUND" }, { status: 404 });
 
-  return new NextResponse(Buffer.from(evidence.bytes), {
+  let bytes: Buffer;
+  try {
+    bytes = await readEvidence(evidence.storagePath);
+  } catch {
+    return NextResponse.json({ error: "EVIDENCE_NOT_FOUND" }, { status: 404 });
+  }
+
+  return new NextResponse(new Uint8Array(bytes), {
     status: 200,
     headers: {
       "content-type": evidence.contentType,

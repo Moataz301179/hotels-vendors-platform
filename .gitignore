@@ -110,3 +110,6 @@ hv-release.tgz
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+# Private supplier evidence (never committed, never served)
+storage/

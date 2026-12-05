@@ -6192,8 +6192,9 @@ model SupplierFeeInvoice {
 }
 
 /// Evidence a member uploads for a funder referral (the approval screen from the
-/// funder's own app). Bytes live in the database like receipt evidence, are
-/// readable only inside the owning tenant, and are never served from a public path.
+/// funder's own app). The image is written to the private evidence directory and
+/// this row holds its path, hash, type and size; the only read path is the
+/// tenant-scoped route, never a public URL.
 model FunderEvidenceFile {
   id           String    @id @default(cuid())
   tenantId     String
@@ -6202,7 +6203,8 @@ model FunderEvidenceFile {
   sha256       String
   contentType  String
   byteSize     Int
-  bytes        Bytes
+  /// Absolute path under the private evidence root. Never a URL.
+  storagePath  String
   createdAt    DateTime  @default(now())
   deletedAt    DateTime?
 

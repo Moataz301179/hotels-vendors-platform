@@ -70,7 +70,7 @@ const transitionSchema = z.object({
   memberReference: z.string().trim().max(160).optional(),
 });
 
-type Actor = NonNullable<Awaited<ReturnType<typeof getActor>>>;
+type Actor = NonNullable<Awaited<ReturnType<typeof getOnboardingActor>>>;
 
 async function requireActor() {
   // A member fills this checklist while their workspace is still awaiting

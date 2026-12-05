@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 /**
  * Drives the supplier credit-line flow through the real route handlers against
@@ -169,13 +170,38 @@ describe('supplier credit-line wizard writes real records (scratch database, sim
     expect(documentRow.tenantId).toBe(supplierTenant.id);
     expect(documentRow.fileUrl).toContain(uploadBody.documentId);
     const evidenceRow = await prisma.funderEvidenceFile.findFirstOrThrow({ where: { documentId: uploadBody.documentId } });
-    expect(Buffer.from(evidenceRow.bytes).equals(PNG)).toBe(true);
     expect(evidenceRow.sha256).toHaveLength(64);
+    // The bytes are on disk under the private root, addressed by the row, and
+    // the row's path carries the owning tenant.
+    expect(evidenceRow.storagePath).toContain(supplierTenant.id);
+    expect(readFileSync(evidenceRow.storagePath).equals(PNG)).toBe(true);
 
     const readBack = await readEvidence(new Request(`http://localhost/api/test?documentId=${uploadBody.documentId}`));
     expect(readBack.status).toBe(200);
     expect(readBack.headers.get('content-type')).toBe('image/png');
     expect(Buffer.from(await readBack.arrayBuffer()).equals(PNG)).toBe(true);
+
+    // Another workspace cannot fetch this evidence by guessing its id.
+    const strangerTenant = await prisma.tenant.create({ data: { name: 'Scratch other workspace', slug: `stranger-${suffix}`, type: 'SUPPLIER' } });
+    const strangerRole = await prisma.role.create({ data: { tenantId: strangerTenant.id, name: 'SUPPLIER_USER', isGlobal: false } });
+    const stranger = await prisma.user.create({
+      data: {
+        tenantId: strangerTenant.id,
+        roleId: strangerRole.id,
+        email: `stranger-${suffix}@example.test`,
+        name: 'Scratch stranger',
+        platformRole: 'SUPPLIER',
+        clerkUserId: `stranger-${suffix}`,
+        status: 'PENDING_VERIFICATION',
+      },
+    });
+    const supplierClerk = { id: supplierUser.clerkUserId!, email: supplierUser.email };
+    session.id = stranger.clerkUserId!;
+    session.email = stranger.email;
+    const stolen = await readEvidence(new Request(`http://localhost/api/test?documentId=${uploadBody.documentId}`));
+    expect(stolen.status).toBe(404);
+    session.id = supplierClerk.id;
+    session.email = supplierClerk.email;
 
     // A non-image is refused, and so is a declared type that does not match the bytes.
     const notAnImage = await uploadEvidence(uploadRequest(createdBody.check.id, Buffer.from('not an image at all')));
@@ -189,11 +215,16 @@ describe('supplier credit-line wizard writes real records (scratch database, sim
     const confirmedRow = await prisma.funderReadinessCheck.findUniqueOrThrow({ where: { id: createdBody.check.id } });
     expect(confirmedRow.status).toBe('MEMBER_CONFIRMED_APP');
     expect(confirmedRow.memberConfirmedAt).not.toBeNull();
+    // Notification rows carry no entity columns; the admin row is identified by
+    // its recipient, type and subject, and its body names the evidence file.
     const adminNotification = await prisma.notification.findFirst({
-      where: { userId: admin.id, entityType: 'FUNDER_READINESS', entityId: createdBody.check.id },
+      where: { userId: admin.id, type: 'OLIV_STATUS', subject: 'Credit-line screenshot waiting for a balance' },
     });
     expect(adminNotification).not.toBeNull();
     expect(adminNotification?.channel).toBe('IN_APP');
+    expect(adminNotification?.tenantId).toBe(adminTenant.id);
+    expect(adminNotification?.body).toContain(uploadBody.fileName);
+
 
     // ── The operator opens the queue and records the balance ────────────────
     session.id = admin.clerkUserId!;
@@ -237,9 +268,12 @@ describe('supplier credit-line wizard writes real records (scratch database, sim
     expect(afterRecord.resultStatus).toBe('ACCEPTED');
     expect(afterRecord.verifiedOnboardingAt).not.toBeNull();
     const supplierNotification = await prisma.notification.findFirst({
-      where: { userId: supplierUser.id, entityType: 'FUNDER_READINESS', entityId: createdBody.check.id, type: 'OLIV_STATUS' },
+      where: { userId: supplierUser.id, type: 'OLIV_STATUS', subject: 'Your credit line balance is on your account' },
     });
     expect(supplierNotification).not.toBeNull();
+    expect(supplierNotification?.tenantId).toBe(supplierTenant.id);
+    expect(supplierNotification?.channel).toBe('IN_APP');
+    expect(supplierNotification?.body).toContain('750,000');
 
     // ── The supplier card reads the same figure back ────────────────────────
     session.id = supplierUser.clerkUserId!;
