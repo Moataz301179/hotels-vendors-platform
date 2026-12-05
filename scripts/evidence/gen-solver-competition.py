@@ -120,7 +120,7 @@ def main():
         "// Do not edit by hand. Regenerate instead.\n\n"
         "export type CompetitionOffer = {\n"
         "  supplier: string;\n  unit: number | null;\n  tierMin: number | null;\n"
-        "  won: boolean;\n  deliveryFee: number;\n  reason: \"not_approved\" | \"min_order_value\" | \"no_tier\" | null;\n};\n\n"
+        "  won: boolean;\n  deliveryFee: number;\n  reason: \"not_approved\" | \"min_order_value\" | \"no_tier\" | \"delivery_fee\" | null;\n};\n\n"
         "export type CompetitionItem = {\n"
         "  sku: string;\n  nameEn: string;\n  nameAr: string;\n  qty: number;\n"
         "  unit: number;\n  lineTotal: number;\n  supplier: string;\n  tierMin: number | null;\n  deliveryFee: number;\n"

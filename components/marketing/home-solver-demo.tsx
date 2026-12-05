@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { SOLVER_DEMO_RUN } from "./solver-demo-run";
+import { SOLVER_DEMO_COMPETITION, COMPETITION_REASONS } from "./solver-demo-competition";
 import styles from "./home-solver-demo.module.css";
 
 const egp = (value: string | number) => {
@@ -42,6 +43,31 @@ export function HomeSolverDemo() {
     const prev = awardedBySku.get(line.sku) ?? { qty: 0 };
     awardedBySku.set(line.sku, { qty: prev.qty + line.qty });
   }
+
+  const supplierFees = new Map<string, { fee: number; items: number }>();
+  for (const item of SOLVER_DEMO_COMPETITION) {
+    const seen = new Set<string>();
+    for (const offer of item.offers) {
+      if (seen.has(offer.supplier)) continue;
+      seen.add(offer.supplier);
+      const prev = supplierFees.get(offer.supplier) ?? { fee: offer.deliveryFee, items: 0 };
+      supplierFees.set(offer.supplier, { fee: offer.deliveryFee, items: prev.items + 1 });
+    }
+  }
+  const feeSuppliers = new Set<string>();
+  for (const item of SOLVER_DEMO_COMPETITION) {
+    for (const offer of item.offers) {
+      if (offer.won || offer.reason === "delivery_fee") feeSuppliers.add(offer.supplier);
+    }
+  }
+  const feeNote = [...supplierFees.entries()]
+    .filter(([supplier, v]) => v.fee > 0 && feeSuppliers.has(supplier))
+    .map(([supplier, v]) =>
+      ar
+        ? `${supplierLabel(supplier)}: ${egp(v.fee)} مرة واحدة على ${v.items} أصناف`
+        : `${supplierLabel(supplier)}: one delivery fee of ${egp(v.fee)} across ${v.items} items`,
+    )
+    .join(" · ");
 
   const advance = () => setView((v) => (v < LAST ? v + 1 : v));
 
@@ -102,42 +128,54 @@ export function HomeSolverDemo() {
               </p>
             </div>
 
-            {/* The competition */}
+            {/* The competition, item by item */}
             <div className={styles.zone}>
-              <p className={styles.zoneLabel}>{ar ? "المنافسة" : "The competition"}</p>
-              <div className={styles.suppliers}>
-                {run.suppliers.map((s, i) => {
-                  const won = s.awardedLines > 0;
-                  const dim = played && !won;
+              <p className={styles.zoneLabel}>{ar ? "المنافسة، صنفًا بصنف" : "The competition, item by item"}</p>
+              <div className={styles.compList}>
+                {SOLVER_DEMO_COMPETITION.map((item, i) => {
+                  const named = run.request.find((row) => row.sku === item.sku);
                   return (
-                    <motion.div
-                      key={s.supplierRef}
-                      className={`${styles.supplier} ${won ? styles.supplierWon : ""} ${dim ? styles.supplierOut : ""}`}
-                      initial={still ? false : { opacity: 0, y: 16 }}
-                      animate={played ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 16 }}
-                      transition={{ duration: 0.3, delay: dim ? 0.42 : 0.04 * i, ease: "easeOut" }}
-                    >
-                      <b>{supplierLabel(s.supplierRef)}</b>
-                      <span className={styles.supMeta}>{s.offerCount} {ar ? "عرضًا" : "offers"}</span>
-                      <span className={styles.supPrice}>{s.priceMinEgp ? `${s.priceMinEgp}\u2013${s.priceMaxEgp}` : "\u2014"}</span>
-                      <span className={won ? styles.supWon : styles.supLost}>
-                        {won ? (ar ? `${s.awardedLines} بنود` : `${s.awardedLines} lines`) : (ar ? "لم يفز" : "not awarded")}
-                      </span>
-                    </motion.div>
+                  <motion.div
+                    key={item.sku}
+                    className={styles.compItem}
+                    initial={still ? false : { opacity: 0, y: 10 }}
+                    animate={played ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                    transition={{ duration: 0.25, delay: 0.03 * i, ease: "easeOut" }}
+                  >
+                    <div className={styles.compHead}>
+                      <b>{ar ? named?.nameAr ?? item.nameAr : named?.nameEn ?? item.nameEn}</b>
+                      <small>{item.qty} × {egp(item.unit)} = {egp(item.lineTotal)}</small>
+                    </div>
+                    {item.offers.map((offer) => (
+                      <div
+                        key={`${item.sku}-${offer.supplier}`}
+                        className={`${styles.compOffer} ${offer.won ? styles.compWon : styles.compOut}`}
+                      >
+                        <span>{supplierLabel(offer.supplier)}</span>
+                        <span className={styles.num}>{offer.unit === null ? "\u2014" : egp(offer.unit)}</span>
+                        <span>
+                          {offer.won
+                            ? ar ? "أُرسي" : "won"
+                            : offer.reason
+                              ? COMPETITION_REASONS[offer.reason][ar ? "ar" : "en"]
+                              : ar ? "أعلى سعرًا عند نفس الكمية" : "higher price at the same quantity"}
+                        </span>
+                      </div>
+                    ))}
+                  </motion.div>
                   );
                 })}
               </div>
               <p className={styles.zoneFoot}>
                 {ar
-                  ? `${run.offerCount} عرضًا · ${run.tierCount} شريحة كمية · سعر الوحدة بالجنيه`
-                  : `${run.offerCount} offers · ${run.tierCount} volume tiers · EGP per unit`}
+                  ? "سعر الوحدة عند الشريحة التي بلغتها الكمية المُرساة لكل عرض."
+                  : "Unit price at the tier each offer reaches for the awarded quantity."}
               </p>
-              <p className={styles.awardedLine}>
-                {ar ? "المُرسى: " : "Awarded: "}
-                {run.suppliers.filter((sp) => sp.awardedLines > 0).map((sp) => `${supplierLabel(sp.supplierRef)} ${egp(sp.awardedTotalEgp)}`).join(" · ")}
-              </p>
+              <p className={styles.zoneFoot}>{feeNote}</p>
               <p className={styles.zoneFoot}>
-                {ar ? "أسماء الموردين مُخفاة في هذا العرض، وفق نموذج طلب العرض المُخفى." : "Supplier names are masked in this view, as in the masked RFQ model."}
+                {ar
+                  ? "أسماء الموردين مُخفاة في هذا العرض، وفق نموذج طلب العرض المُخفى."
+                  : "Supplier names are masked in this view, as in the masked RFQ model."}
               </p>
             </div>
 
@@ -147,6 +185,7 @@ export function HomeSolverDemo() {
               <div className={`${styles.awardHead} ${styles.awardGrid}`}>
                 <span>{ar ? "الصنف" : "Item"}</span>
                 <span>{ar ? "الكمية" : "Qty"}</span>
+                <span>{ar ? "سعر الوحدة" : "Unit"}</span>
                 <span>{ar ? "إجمالي البند" : "Line total"}</span>
               </div>
               <div className={styles.awards}>
@@ -160,13 +199,19 @@ export function HomeSolverDemo() {
                   >
                     <span className={styles.itemName}>
                       <b>{ar ? line.nameAr : line.nameEn}</b>
-                      <small>{line.sku}</small>
+                      <small>{line.sku} · {supplierLabel(line.supplier_ref)}</small>
                     </span>
                     <span className={styles.num}>{line.qty}</span>
+                    <span className={styles.num}>{egp(line.unit_price_egp)}</span>
                     <span className={styles.num}>{egp(line.line_total_egp)}</span>
                   </motion.div>
                 ))}
               </div>
+              <p className={styles.zoneFoot}>
+                {ar
+                  ? "كل صنف يُطلب ليصل إلى حدّه الأدنى بالضبط، ولا يزيد."
+                  : "Every item is ordered to land exactly on its par floor, no more."}
+              </p>
               <motion.div
                 className={styles.stamp}
                 style={{ borderRadius: "50%", width: 96, height: 96 }}
@@ -246,7 +291,6 @@ export function HomeSolverDemo() {
 
           <dl className={styles.strip}>
             <div><dt>{ar ? "الإنفاق الاسمي" : "Nominal spend"}</dt><dd>{egp(run.nominalSpendEgp)}</dd></div>
-            <div><dt>{ar ? "قيمة الهدف" : "Objective"}</dt><dd>{egp(run.objectiveEgp)}</dd></div>
             <div><dt>{ar ? "فجوة المثالية" : "Optimality gap"}</dt><dd>{run.certificate.gap}</dd></div>
             <div><dt>{ar ? "فحوصات القيود" : "Constraint checks"}</dt><dd>{run.checks}</dd></div>
             <div><dt>{ar ? "السجلات" : "Records"}</dt><dd>{run.counts.admitted}/{run.counts.input}</dd></div>

@@ -7,7 +7,7 @@ export type CompetitionOffer = {
   tierMin: number | null;
   won: boolean;
   deliveryFee: number;
-  reason: "not_approved" | "min_order_value" | "no_tier" | null;
+  reason: "not_approved" | "min_order_value" | "no_tier" | "delivery_fee" | null;
 };
 
 export type CompetitionItem = {
