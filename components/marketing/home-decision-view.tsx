@@ -29,7 +29,7 @@ const PROPERTIES: readonly Property[] = [
   {
     id: "hurghada",
     nameEn: "Property 01",
-    nameAr: "منتجع الغردقة",
+    nameAr: "عقار 01",
     qty: { towels: 200, linen: 135, shampoo: 2000 },
     approverEn: "Finance Director",
     approverAr: "المدير المالي",
@@ -37,7 +37,7 @@ const PROPERTIES: readonly Property[] = [
   {
     id: "sharm",
     nameEn: "Property 02",
-    nameAr: "فندق خليج شرم",
+    nameAr: "عقار 02",
     qty: { towels: 120, linen: 80, shampoo: 900 },
     approverEn: "Group CFO",
     approverAr: "المدير المالي للمجموعة",
@@ -45,7 +45,7 @@ const PROPERTIES: readonly Property[] = [
   {
     id: "cairo",
     nameEn: "Property 03",
-    nameAr: "أجنحة النيل بالقاهرة",
+    nameAr: "عقار 03",
     qty: { towels: 90, linen: 60, shampoo: 600 },
     approverEn: "Finance Director",
     approverAr: "المدير المالي",
@@ -280,8 +280,7 @@ export function HomeDecisionView() {
               </div>
               <header className={styles.execTop}>
                 <div>
-                  <p className={styles.execKicker}>{T("DECISION VIEW", "عرض القرار")}</p>
-                  <h2 id="exec-decision-title" className={styles.execTitle} tabIndex={-1}>
+                                    <h2 id="exec-decision-title" className={styles.execTitle} tabIndex={-1}>
                     {T("Every order resolves into one plan before anything is spent.", "كل طلب يتحول إلى خطة واحدة قبل إنفاق أي مبلغ.")}
                   </h2>
                   <p className={styles.execSub}>
@@ -503,6 +502,11 @@ export function HomeDecisionView() {
                     <span className={`${styles.gate} ${hasHeld ? styles.gateHeld : styles.gateReady}`}>{gate}</span>
                     <small>{T("Agents execute only after both approvals are recorded.", "لا ينفذ الوكلاء إلا بعد تسجيل الاعتمادين.")}</small>
                   </div>
+                  <p className={styles.decisionLine}>
+                    {hasHeld
+                      ? T("Decision · approve the plan, hold EGP 598 until the dock exception clears.", "القرار · اعتماد الخطة، مع تعليق 598 جنيهًا حتى إغلاق استثناء الرصيف.")
+                      : T("Decision · approve the plan.", "القرار · اعتماد الخطة.")}
+                  </p>
                 </div>
                 </div>
               </div>

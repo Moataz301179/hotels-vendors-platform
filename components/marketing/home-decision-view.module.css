@@ -685,3 +685,5 @@
   .ctaPrimary, .ctaSecondary, .execPropBtn, .skipLink { transition: none; }
 }
 .decision { composes: hero; }
+
+.decisionLine { margin: 10px 0 0; font-size: 13px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
