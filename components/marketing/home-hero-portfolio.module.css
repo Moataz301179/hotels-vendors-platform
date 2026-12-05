@@ -500,3 +500,65 @@
   .hero[data-hero-variant="d"] .head h1 { font-size: clamp(32px,8.4vw,38px); max-width: none; }
   .hero[data-hero-variant="d"] .head .ctas { position: static; margin-top: 20px; justify-content: flex-start; }
 }
+
+
+/* ===== Variant hero: one screen, full-bleed photo, the type on the photo =====
+   Spec section 4: hero budget 900-990px at 1440, no sticky stage. Four treatments,
+   keyed on data-hero-variant. Background colours rendered: #18181B and #F6F2EA only.
+   Scrims are gradients keyed to the photo, no band edge. */
+.hero[data-hero-variant] { position: relative; height: clamp(760px, 88svh, 990px); overflow: hidden; background: #18181B; }
+.hero[data-hero-variant] .vstage { position: absolute; inset: 0; background: #18181B; }
+.hero[data-hero-variant] .vphoto { object-fit: cover; object-position: 50% 45%; }
+.hero[data-hero-variant] .vscrim { position: absolute; inset: 0; }
+.hero[data-hero-variant] .vhead { position: absolute; inset: 0; display: flex; flex-direction: column; z-index: 3; }
+.hero[data-hero-variant] .vhead h1 { margin: 0; color: #F6F2EA; font-family: var(--hv-serif); font-weight: 400; letter-spacing: -0.04em; line-height: 1.02; text-wrap: pretty; }
+.hero[data-hero-variant] .vhead h1 em { font-style: italic; }
+.hero[data-hero-variant] .vlead { margin: 0; color: #C9C0B2; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+.hero[data-hero-variant] .vctas { display: flex; align-items: center; gap: 22px; }
+.hero[data-hero-variant] .vbtn { background: #F6F2EA; color: #18181B; border-radius: 0; padding: 13px 20px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.hero[data-hero-variant] .vbtn:hover { background: #262027; color: #F6F2EA; }
+.hero[data-hero-variant] .vlink { color: #F6F2EA; text-decoration: none; font-size: 14px; font-weight: 600; border-bottom: 1px solid rgba(246,242,234,.32); padding-bottom: 3px; }
+.hero[data-hero-variant] .vlink:hover { border-bottom-color: #A67C1E; }
+
+/* A - left and low, the image carries the right side */
+.hero[data-hero-variant="a"] .vscrim { background: linear-gradient(90deg, rgba(24,24,27,.95) 0%, rgba(24,24,27,.82) 26%, rgba(24,24,27,.44) 48%, rgba(24,24,27,.08) 68%, rgba(24,24,27,0) 84%), linear-gradient(0deg, rgba(24,24,27,.58) 0%, rgba(24,24,27,.14) 26%, rgba(24,24,27,0) 46%); }
+.hero[data-hero-variant="a"] .vhead { justify-content: flex-end; align-items: flex-start; text-align: left; padding: 0 clamp(24px,5vw,64px) clamp(56px,9vh,104px) clamp(24px,8vw,120px); }
+.hero[data-hero-variant="a"] .vhead h1 { max-width: 780px; font-size: clamp(40px,4.6vw,66px); }
+.hero[data-hero-variant="a"] .vlead { margin-top: 18px; max-width: 34ch; }
+.hero[data-hero-variant="a"] .vctas { margin-top: 30px; }
+
+/* B - editorial centre, set into the dark upper third of the photo */
+.hero[data-hero-variant="b"] .vscrim { background: radial-gradient(58% 50% at 50% 30%, rgba(24,24,27,.93) 0%, rgba(24,24,27,.72) 46%, rgba(24,24,27,.24) 74%, rgba(24,24,27,0) 100%), linear-gradient(180deg, rgba(24,24,27,.62) 0%, rgba(24,24,27,0) 42%); }
+.hero[data-hero-variant="b"] .vhead { justify-content: flex-start; align-items: center; text-align: center; padding: clamp(92px,13vh,148px) 24px 0; }
+.hero[data-hero-variant="b"] .vhead h1 { max-width: 820px; font-size: clamp(38px,4.2vw,60px); }
+.hero[data-hero-variant="b"] .vlead { margin-top: 16px; max-width: 32ch; }
+.hero[data-hero-variant="b"] .vctas { margin-top: 26px; justify-content: center; }
+
+/* C - the title as the image's companion: oversized, bottom, roman with an italic close */
+.hero[data-hero-variant="c"] .vscrim { background: linear-gradient(0deg, rgba(24,24,27,.96) 0%, rgba(24,24,27,.74) 22%, rgba(24,24,27,.26) 44%, rgba(24,24,27,0) 62%); }
+.hero[data-hero-variant="c"] .vhead { justify-content: flex-end; align-items: flex-start; text-align: left; padding: 0 clamp(24px,5vw,72px) clamp(44px,6vh,72px); }
+.hero[data-hero-variant="c"] .vhead h1 { max-width: none; font-size: clamp(50px,7.2vw,102px); line-height: 0.94; letter-spacing: -0.05em; }
+.hero[data-hero-variant="c"] .vlead { margin-top: 22px; max-width: 30ch; }
+.hero[data-hero-variant="c"] .vctas { margin-top: 24px; }
+
+/* D - lower left under a long gold rule, one control bottom right */
+.hero[data-hero-variant="d"] .vscrim { background: linear-gradient(0deg, rgba(24,24,27,.95) 0%, rgba(24,24,27,.64) 20%, rgba(24,24,27,.18) 40%, rgba(24,24,27,0) 56%), linear-gradient(90deg, rgba(24,24,27,.74) 0%, rgba(24,24,27,.22) 34%, rgba(24,24,27,0) 58%); }
+.hero[data-hero-variant="d"] .vhead { justify-content: flex-end; align-items: flex-start; text-align: left; padding: 0 clamp(24px,5vw,64px) clamp(52px,7vh,88px) clamp(24px,7vw,96px); }
+.hero[data-hero-variant="d"] .vhead h1 { max-width: 640px; font-size: clamp(38px,4.2vw,58px); }
+.hero[data-hero-variant="d"] .vhead h1::before { content: ""; display: block; width: min(360px, 62%); height: 1px; background: #A67C1E; margin-bottom: clamp(18px,2.4vw,28px); }
+.hero[data-hero-variant="d"] .vlead { margin-top: 16px; max-width: 34ch; }
+.hero[data-hero-variant="d"] .vctas { position: absolute; right: clamp(24px,5vw,64px); bottom: clamp(52px,7vh,88px); }
+
+@media (max-width: 560px) {
+  .hero[data-hero-variant] { height: 100svh; }
+  .hero[data-hero-variant="a"] .vhead { padding: 0 20px 44px; }
+  .hero[data-hero-variant="a"] .vhead h1 { font-size: clamp(34px,9vw,42px); max-width: none; }
+  .hero[data-hero-variant="b"] .vhead { padding: 96px 20px 0; }
+  .hero[data-hero-variant="b"] .vhead h1 { font-size: clamp(30px,8.4vw,38px); }
+  .hero[data-hero-variant="c"] .vhead { padding: 0 20px 40px; }
+  .hero[data-hero-variant="c"] .vhead h1 { font-size: clamp(38px,11vw,48px); }
+  .hero[data-hero-variant="d"] .vhead { padding: 0 20px 40px; }
+  .hero[data-hero-variant="d"] .vhead h1 { font-size: clamp(32px,8.4vw,38px); max-width: none; }
+  .hero[data-hero-variant="d"] .vctas { position: static; margin-top: 22px; }
+  .hero[data-hero-variant] .vlead { font-size: 14px; }
+}

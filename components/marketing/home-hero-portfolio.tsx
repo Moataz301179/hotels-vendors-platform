@@ -100,6 +100,41 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
+  if (variant) {
+    const titleNode = ar ? (
+      <>{T("نظام المشتريات الكامل المبني للفنادق المصرية.", "نظام المشتريات الكامل المبني للفنادق المصرية.")}</>
+    ) : (
+      <>
+        The full procurement system <em>built for Egyptian hotels.</em>
+      </>
+    );
+    return (
+      <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio data-hero-variant={variant}>
+        <div className={styles.vstage}>
+          <Image
+            src="/atelier-lobby.jpg"
+            alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")}
+            fill
+            priority
+            sizes="100vw"
+            className={styles.vphoto}
+          />
+          <div className={styles.vscrim} />
+        </div>
+        <div className={styles.vhead}>
+          <h1 id="home-hero-title">{titleNode}</h1>
+          <p className={styles.vlead}>
+            {T("Approve your orders in one tap from your mobile app.", "اعتمد طلباتك بلمسة واحدة من تطبيق الموبايل.")}
+          </p>
+          <div className={styles.vctas}>
+            <Link href="/solutions/hotels" className={styles.vbtn}>{T("Hotels", "الفنادق")}</Link>
+            <Link href="/solutions/suppliers" className={styles.vlink}>{T("Suppliers", "الموردون")}</Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio data-hero-variant={variant ?? undefined}>
       <SlideUp className={styles.head}>
