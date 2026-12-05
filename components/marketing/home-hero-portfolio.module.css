@@ -667,3 +667,40 @@
   .hero[data-hero-variant] .vlead { margin-top: 10px; font-size: 13.5px; }
   .hero[data-hero-variant] .vctas { margin-top: 16px; }
 }
+
+
+/* ===== Hero subject slot (Mozi 2026-12-05, 14:31) =====
+   The shell is built; the photograph is assigned by the visuals lane and read from
+   public/hero/hero-slot.json at runtime. The slot keeps the photograph's own aspect
+   ratio: it goes in whole, never cropped, and its edges fall into the black. */
+.hero[data-hero-variant] .vstage {
+  position: absolute; left: 50%; bottom: 0; top: auto; right: auto;
+  height: 58%;
+  width: auto;
+  transform: translateX(-48%);
+  background: transparent;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.hero[data-hero-variant] .vphoto {
+  height: 100%;
+  width: auto;
+  max-width: 94vw;
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(78% 74% at 50% 52%, #000 52%, rgba(0,0,0,.55) 76%, transparent 96%);
+  mask-image: radial-gradient(78% 74% at 50% 52%, #000 52%, rgba(0,0,0,.55) 76%, transparent 96%);
+}
+.hero[data-hero-variant] .vslot {
+  width: min(40vw, 330px);
+  height: 100%;
+  border: 1px dashed rgba(246,242,234,.22);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 16px;
+  color: rgba(246,242,234,.40);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@media (max-width: 899px) {
+  .hero[data-hero-variant] .vstage { height: 46%; transform: translateX(-50%); }
+  .hero[data-hero-variant] .vslot { width: min(62vw, 260px); }
+}

@@ -24,6 +24,22 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
   const [phoneOn, setPhoneOn] = useState(false);
   const [frame, setFrame] = useState(0);
 
+  // The hero subject is a named slot, not a committed image: whatever the visuals
+  // lane assigns lands in public/hero/hero-slot.json and appears without a rebuild.
+  const [slot, setSlot] = useState<{ src: string; alt?: string } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/hero/hero-slot.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d && typeof d.src === "string") setSlot(d);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   // Preview-only treatment switch: ?hero=a|b|c|d picks a composition. No param = the live look.
   const [variant, setVariant] = useState<string | null>(null);
   useEffect(() => {
@@ -110,16 +126,16 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
     );
     return (
       <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio data-hero-variant={variant}>
-        <div className={styles.vstage}>
-          <Image
-            src="/hero/reception-bell.jpg"
-            alt={T("Brass service bell on a hotel reception desk", "جرس خدمة نحاسي على مكتب استقبال فندق")}
-            fill
-            priority
-            sizes="100vw"
-            className={styles.vphoto}
-          />
-          <div className={styles.vscrim} />
+        <div className={styles.vstage} data-hero-subject-slot>
+          {slot ? (
+            // The assigned photograph drops in from public/hero/hero-slot.json:
+            // it goes in whole, at its own aspect ratio, never cropped.
+            <img src={slot.src} alt={slot.alt ?? ""} className={styles.vphoto} />
+          ) : (
+            <div className={styles.vslot} aria-hidden="true">
+              <span>subject slot</span>
+            </div>
+          )}
         </div>
         <div className={styles.vhead}>
           <h1 id="home-hero-title">{titleNode}</h1>
