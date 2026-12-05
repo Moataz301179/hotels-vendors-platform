@@ -177,19 +177,6 @@
     grid-template-rows: 1fr 1fr auto !important;
   }
   .frame :global([class*="planHead"]) { display: none; }
-  .frame :global([class*="planRow"]) {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "item total" "badge badge";
-    row-gap: 6px;
-    align-items: baseline;
-    padding-block: 9px;
-  }
-  .frame :global([class*="planRow"]) > *:nth-child(1) { grid-area: item; }
-  .frame :global([class*="planRow"]) > *:nth-child(2),
-  .frame :global([class*="planRow"]) > *:nth-child(3),
-  .frame :global([class*="planRow"]) > *:nth-child(4) { display: none; }
-  .frame :global([class*="planRow"]) > *:nth-child(5) { grid-area: total; justify-self: end; }
-  .frame :global([class*="planRow"]) > *:nth-child(6) { grid-area: badge; justify-self: start; }
   .frame :global([class*="ledgerHead"]) { display: none; }
   .frame :global([class*="ledgerRow"]) { grid-template-columns: minmax(0, 1fr) auto auto auto; }
 }
