@@ -72,7 +72,11 @@ export const SOLVER_DEMO_RUN = {
   },
   "checks": 103,
   "method": "monolithic_exact",
-  "counts": null,
+  "counts": {
+    "admitted": 124,
+    "input": 124,
+    "quarantined": 0
+  },
   "drops": [
     {
       "period": 2,
