@@ -1,0 +1,60 @@
+/* Five-card deck: sticky stage inside a track of one viewport per card. */
+
+.root {
+  position: relative;
+  background: var(--hv-bg-canvas, #efeae1);
+}
+
+.track {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: block;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 40px);
+  will-change: transform;
+}
+
+/* Content enters once when a card becomes active: 12px rise and fade, 320ms,
+   60ms stagger per element. It never re-runs on the way back up. */
+.card > * {
+  width: min(100%, 1320px);
+}
+
+.card[data-active="true"] > * {
+  animation: deckRise 320ms cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.card[data-active="true"] > *:nth-child(2) { animation-delay: 60ms; }
+.card[data-active="true"] > *:nth-child(3) { animation-delay: 120ms; }
+.card[data-active="true"] > *:nth-child(4) { animation-delay: 180ms; }
+.card[data-active="true"] > *:nth-child(5) { animation-delay: 240ms; }
+
+@keyframes deckRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { height: auto !important; }
+  .stage { position: static; height: auto; overflow: visible; }
+  .card {
+    position: static;
+    transform: none !important;
+    padding-block: clamp(24px, 4vw, 56px);
+  }
+  .card[data-active="true"] > * { animation: none; }
+}
