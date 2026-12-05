@@ -14,6 +14,12 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
+// Migrations from this name onward are the current series: they must actually
+// execute when they are pending. Only migrations older than this are recorded
+// as applied without running, and only on a database whose schema already
+// exists but whose history table does not.
+const CURRENT_SERIES_START = "20261117";
+
 function splitStatements(sql) {
   const statements = [];
   let current = "";
@@ -66,7 +72,9 @@ async function main() {
     // current series, then apply only today's additions. Never replay 63
     // CREATE TABLE statements onto live tables.
     try {
-      const probe = await prisma.$queryRawUnsafe("SELECT to_regclass('\"Tenant\"') AS t");
+      // regclass cannot be deserialized by the Prisma client; cast to text or
+      // this probe throws and every existing database is treated as empty.
+      const probe = await prisma.$queryRawUnsafe("SELECT to_regclass('\"Tenant\"')::text AS t");
       tablesExist = Boolean(probe?.[0]?.t);
     } catch {
       tablesExist = false;
@@ -86,7 +94,7 @@ async function main() {
     .filter((name) => !applied.has(name));
 
   if (tablesExist) {
-    const baseline = pending.filter((name) => !name.startsWith("20261117"));
+    const baseline = pending.filter((name) => name < CURRENT_SERIES_START);
     for (const name of baseline) {
       const file = `${dir}/${name}/migration.sql`;
       if (!existsSync(file)) continue;
@@ -100,7 +108,7 @@ async function main() {
     }
     console.log(`MIGRATION_APPLIER: baselined ${baseline.length} historical migrations; only today's series will be applied.`);
   }
-  const remaining = tablesExist ? pending.filter((name) => name.startsWith("20261117")) : pending;
+  const remaining = tablesExist ? pending.filter((name) => name >= CURRENT_SERIES_START) : pending;
   console.log(`MIGRATION_APPLIER: ${remaining.length} to apply.`);
   for (const name of remaining) {
     const file = `${dir}/${name}/migration.sql`;

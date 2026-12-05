@@ -1,14 +1,24 @@
+-- Supplier accepted funder workflow.
+-- Idempotent by design: the schema in this estate comes from prisma db push, so
+-- the enum value, columns, type, table and indexes may already exist.
+-- Existing orders retain their current status. No row is reclassified.
 ALTER TYPE "OrderStatus" ADD VALUE IF NOT EXISTS 'SUPPLIER_ACCEPTED';
 
 ALTER TABLE "Order"
-  ADD COLUMN "paymentGuaranteeReference" TEXT,
-  ADD COLUMN "paymentGuaranteeFunderId" TEXT,
-  ADD COLUMN "supplierAcceptedById" TEXT,
-  ADD COLUMN "supplierAcceptedAt" TIMESTAMP(3);
+  ADD COLUMN IF NOT EXISTS "paymentGuaranteeReference" TEXT,
+  ADD COLUMN IF NOT EXISTS "paymentGuaranteeFunderId" TEXT,
+  ADD COLUMN IF NOT EXISTS "supplierAcceptedById" TEXT,
+  ADD COLUMN IF NOT EXISTS "supplierAcceptedAt" TIMESTAMP(3);
 
-CREATE TYPE "OrderFunderAssignmentStatus" AS ENUM ('PENDING', 'ACCEPTED', 'DECLINED');
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'OrderFunderAssignmentStatus') THEN
+    CREATE TYPE "OrderFunderAssignmentStatus" AS ENUM ('PENDING', 'ACCEPTED', 'DECLINED');
+  END IF;
+END
+$$;
 
-CREATE TABLE "OrderFunderAssignment" (
+CREATE TABLE IF NOT EXISTS "OrderFunderAssignment" (
   "id" TEXT PRIMARY KEY,
   "orderId" TEXT NOT NULL REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE,
   "tenantId" TEXT NOT NULL,
@@ -27,7 +37,5 @@ CREATE TABLE "OrderFunderAssignment" (
   )
 );
 
-CREATE INDEX "OrderFunderAssignment_orderId_status_idx" ON "OrderFunderAssignment"("orderId", "status");
-CREATE INDEX "OrderFunderAssignment_tenantId_factoringCompanyId_status_idx" ON "OrderFunderAssignment"("tenantId", "factoringCompanyId", "status");
-
--- Existing orders retain their current status. No row is reclassified.
+CREATE INDEX IF NOT EXISTS "OrderFunderAssignment_orderId_status_idx" ON "OrderFunderAssignment"("orderId", "status");
+CREATE INDEX IF NOT EXISTS "OrderFunderAssignment_tenantId_factoringCompanyId_status_idx" ON "OrderFunderAssignment"("tenantId", "factoringCompanyId", "status");
