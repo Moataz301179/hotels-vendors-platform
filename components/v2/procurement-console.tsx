@@ -209,7 +209,9 @@ export function ProcurementConsole() {
   }
 
   const availableCategories = useMemo(() => [...new Set((products ?? []).map((product) => product.category))].sort(), [products]);
-  const visibleProducts = useMemo(() => products?.filter((product) => !selectedCategory || product.category === selectedCategory), [products, selectedCategory]);
+  // An operating-area tile selects a group name, while a product carries a recorded
+  // category code. Compare both, or every area tile looks like an empty catalogue.
+  const visibleProducts = useMemo(() => products?.filter((product) => !selectedCategory || product.category === selectedCategory || operatingCategory(product.category).group === selectedCategory), [products, selectedCategory]);
   const queuedRequirements = requirements.filter((item) => ['PENDING', 'QUEUED', 'QUOTED'].includes(item.status)).length;
   const earlyCandidate = quotes.find((quote) => quote.rfq.status === 'QUOTED' && Boolean(quote.rfq.responseDeadline) && new Date(quote.rfq.responseDeadline as string) > new Date() && (quote.rfq.supplierGrantCount ?? 0) === 1 && quote.cost.totalCost !== null && (!quote.validUntil || new Date(quote.validUntil) > new Date())) ?? null;
   const approvalReady = quotes.filter((quote) => quote.rfq.status === 'QUOTED' && !(quote.rfq.responseDeadline && new Date(quote.rfq.responseDeadline) > new Date()) && quote.cost.totalCost !== null).length;
