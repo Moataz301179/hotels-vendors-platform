@@ -12,6 +12,8 @@ const egp = (value: string | number) => {
   return Number.isFinite(n) ? `EGP ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : String(value);
 };
 const piastres = (value: number) => `${value.toLocaleString("en-US")} piastres`;
+const SUPPLIER_LETTERS_EN = ["A", "B", "C", "D", "E", "F"];
+const SUPPLIER_LETTERS_AR = ["أ", "ب", "ج", "د", "هـ", "و"];
 
 const LAST = 2;
 
@@ -24,15 +26,21 @@ export function HomeSolverDemo() {
   const played = still || inView;
   const run = SOLVER_DEMO_RUN;
 
+  const supplierLabel = (ref: string) => {
+    const i = run.suppliers.findIndex((s) => s.supplierRef === ref);
+    const letter = (ar ? SUPPLIER_LETTERS_AR : SUPPLIER_LETTERS_EN)[i] ?? String(i + 1);
+    return ar ? `المورد ${letter}` : `Supplier ${letter}`;
+  };
+
   const labels = ar
     ? ["الطلب والمنافسة والقرار", "كل صنف يُغلق عند حدّه الأدنى", "شهادة المحرّك وملاحظته"]
     : ["The request, the competition, the plan", "Every item closes at its par level", "The engine's certificate and its note"];
   const announce = ar ? `حالة ${view + 1} من ${LAST + 1}: ${labels[view]}` : `State ${view + 1} of ${LAST + 1}: ${labels[view]}`;
 
-  const awardedBySku = new Map<string, { qty: number; totalP: number; supplier: string }>();
+  const awardedBySku = new Map<string, { qty: number }>();
   for (const line of run.allocation) {
-    const prev = awardedBySku.get(line.sku) ?? { qty: 0, totalP: 0, supplier: line.supplier_ref };
-    awardedBySku.set(line.sku, { qty: prev.qty + line.qty, totalP: prev.totalP + line.line_total_p, supplier: line.supplier_ref });
+    const prev = awardedBySku.get(line.sku) ?? { qty: 0 };
+    awardedBySku.set(line.sku, { qty: prev.qty + line.qty });
   }
 
   const advance = () => setView((v) => (v < LAST ? v + 1 : v));
@@ -45,8 +53,8 @@ export function HomeSolverDemo() {
           <h2 id="solver-demo-title">{ar ? "قرار واحد، مُثبت." : "One decision, proven."}</h2>
           <p className={styles.lede}>
             {ar
-              ? "عرض توضيحي محاكى: المدخلات سيناريو مولّد، وليست بيانات فندق حقيقي. الأرقام أدناه من تشغيل واحد مسجّل للمحرّك."
-              : "Simulated demo: the input is a seeded scenario, not a real hotel\u2019s data. The numbers below come from one recorded run of the engine."}
+              ? "عرض توضيحي محاكى: المدخلات سيناريو مولّد، وليست بيانات فندق حقيقي، والأسماء هنا أسماء أصناف عامة لا كتالوج حقيقي. الأرقام من تشغيل واحد مسجّل للمحرّك."
+              : "Simulated demo: the input is a seeded scenario, not a real hotel\u2019s data, and the item names here are plain product names, not a real catalogue. The numbers come from one recorded run of the engine."}
           </p>
         </div>
 
@@ -70,15 +78,18 @@ export function HomeSolverDemo() {
             {/* The request */}
             <div className={styles.zone}>
               <p className={styles.zoneLabel}>{ar ? "الطلب" : "The request"}</p>
-              <div className={styles.reqHead}>
+              <div className={`${styles.reqHead} ${styles.reqGrid}`}>
                 <span>{ar ? "الصنف" : "Item"}</span>
                 <span>{ar ? "الطلب" : "Demand"}</span>
                 <span>{ar ? "الرصيد" : "Opening"}</span>
                 <span>{ar ? "الحد الأدنى" : "Par"}</span>
               </div>
               {run.request.map((row) => (
-                <div className={styles.reqRow} key={row.sku}>
-                  <span>{row.sku}</span>
+                <div className={`${styles.reqRow} ${styles.reqGrid}`} key={row.sku}>
+                  <span className={styles.itemName}>
+                    <b>{ar ? row.nameAr : row.nameEn}</b>
+                    <small>{row.sku}</small>
+                  </span>
                   <span>{row.demandTotal}</span>
                   <span>{row.opening}</span>
                   <span>{row.parMin}</span>
@@ -106,9 +117,9 @@ export function HomeSolverDemo() {
                       animate={played ? { opacity: dim ? 0.34 : 1, y: 0, scale: dim ? 0.97 : 1 } : { opacity: 0, y: 16 }}
                       transition={{ duration: 0.3, delay: dim ? 0.42 : 0.04 * i, ease: "easeOut" }}
                     >
-                      <b>{s.supplierRef}</b>
+                      <b>{supplierLabel(s.supplierRef)}</b>
                       <span className={styles.supMeta}>{s.offerCount} {ar ? "عرضًا" : "offers"}</span>
-                      <span className={styles.supPrice}>{s.priceMinEgp ? `${s.priceMinEgp}–${s.priceMaxEgp}` : "—"}</span>
+                      <span className={styles.supPrice}>{s.priceMinEgp ? `${s.priceMinEgp}\u2013${s.priceMaxEgp}` : "\u2014"}</span>
                       <span className={won ? styles.supWon : styles.supLost}>
                         {won ? (ar ? `${s.awardedLines} بنود` : `${s.awardedLines} lines`) : (ar ? "لم يفز" : "not awarded")}
                       </span>
@@ -121,28 +132,44 @@ export function HomeSolverDemo() {
                   ? `${run.offerCount} عرضًا · ${run.tierCount} شريحة كمية · سعر الوحدة بالجنيه`
                   : `${run.offerCount} offers · ${run.tierCount} volume tiers · EGP per unit`}
               </p>
+              <p className={styles.awardedLine}>
+                {ar ? "المُرسى: " : "Awarded: "}
+                {run.suppliers.filter((sp) => sp.awardedLines > 0).map((sp) => `${supplierLabel(sp.supplierRef)} ${egp(sp.awardedTotalEgp)}`).join(" · ")}
+              </p>
+              <p className={styles.zoneFoot}>
+                {ar ? "أسماء الموردين مُخفاة في هذا العرض، وفق نموذج طلب العرض المُخفى." : "Supplier names are masked in this view, as in the masked RFQ model."}
+              </p>
             </div>
 
             {/* The outcome */}
             <div className={styles.zone}>
               <p className={styles.zoneLabel}>{ar ? "خطة واحدة" : "One plan"}</p>
+              <div className={`${styles.awardHead} ${styles.awardGrid}`}>
+                <span>{ar ? "الصنف" : "Item"}</span>
+                <span>{ar ? "الكمية" : "Qty"}</span>
+                <span>{ar ? "إجمالي البند" : "Line total"}</span>
+              </div>
               <div className={styles.awards}>
                 {run.allocation.map((line, i) => (
                   <motion.div
                     key={`${line.sku}-${line.supplier_ref}`}
-                    className={styles.award}
+                    className={`${styles.award} ${styles.awardGrid}`}
                     initial={still ? false : { opacity: 0, x: -12 }}
                     animate={played ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
                     transition={{ duration: 0.28, delay: 0.22 + i * 0.05, ease: "easeOut" }}
                   >
-                    <span>{line.sku}</span>
-                    <span>{line.qty}</span>
-                    <span>{egp(line.line_total_egp)}</span>
+                    <span className={styles.itemName}>
+                      <b>{ar ? line.nameAr : line.nameEn}</b>
+                      <small>{line.sku}</small>
+                    </span>
+                    <span className={styles.num}>{line.qty}</span>
+                    <span className={styles.num}>{egp(line.line_total_egp)}</span>
                   </motion.div>
                 ))}
               </div>
               <motion.div
-                className={styles.seal}
+                className={styles.stamp}
+                style={{ borderRadius: "50%", width: 96, height: 96 }}
                 initial={still ? false : { opacity: 0, scale: 1.6, rotate: -14 }}
                 animate={played ? { opacity: 1, scale: 1, rotate: -6 } : { opacity: 0, scale: 1.6, rotate: -14 }}
                 transition={{ type: "spring", stiffness: 200, damping: 18, delay: 0.72 }}
@@ -154,7 +181,6 @@ export function HomeSolverDemo() {
             </div>
           </div>
 
-          {/* State 1: the par reconciliation, readable without trusting the certificate */}
           {view >= 1 ? (
             <motion.div
               className={styles.recon}
@@ -170,7 +196,7 @@ export function HomeSolverDemo() {
                   const right = row.demandTotal + row.parMin;
                   return (
                     <div className={styles.reconRow} key={row.sku}>
-                      <span>{row.sku}</span>
+                      <span>{ar ? row.nameAr : row.nameEn}</span>
                       <span>{row.opening} + {aw?.qty ?? 0} = {left}</span>
                       <span>{row.demandTotal} + {row.parMin} = {right}</span>
                       <span className={left === right ? styles.ok : styles.bad}>{left === right ? "=" : "≠"}</span>
@@ -186,7 +212,6 @@ export function HomeSolverDemo() {
             </motion.div>
           ) : null}
 
-          {/* State 2: the seal opens onto the engine's own certificate and its note */}
           {view >= 2 ? (
             <motion.div
               className={styles.openSeal}
@@ -219,7 +244,6 @@ export function HomeSolverDemo() {
             </motion.div>
           ) : null}
 
-          {/* Evidence strip: proof, not the subject */}
           <dl className={styles.strip}>
             <div><dt>{ar ? "الإنفاق الاسمي" : "Nominal spend"}</dt><dd>{egp(run.nominalSpendEgp)}</dd></div>
             <div><dt>{ar ? "قيمة الهدف" : "Objective"}</dt><dd>{egp(run.objectiveEgp)}</dd></div>
