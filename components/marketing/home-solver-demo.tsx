@@ -34,8 +34,8 @@ export function HomeSolverDemo() {
   };
 
   const labels = ar
-    ? ["الطلب والمنافسة والقرار", "كل صنف يُغلق عند حدّه الأدنى", "شهادة المحرّك وملاحظته"]
-    : ["The request, the competition, the plan", "Every item closes at its par level", "The engine's certificate and its note"];
+    ? ["الطلب والمنافسة والقرار", "كل صنف يُغلق عند حدّه الأدنى", "شهادة المحرّك"]
+    : ["The request, the competition, the plan", "Every item closes at its par level", "The engine's certificate"];
   const announce = ar ? `حالة ${view + 1} من ${LAST + 1}: ${labels[view]}` : `State ${view + 1} of ${LAST + 1}: ${labels[view]}`;
 
   const awardedBySku = new Map<string, { qty: number }>();
@@ -231,7 +231,7 @@ export function HomeSolverDemo() {
                 transition={{ type: "spring", stiffness: 200, damping: 18, delay: 0.72 }}
                 aria-hidden="true"
               >
-                <span>{run.certificate.verdict}</span>
+                <span>{ar ? "ناجح" : run.certificate.verdict}</span>
                 <small>{run.checks} {ar ? "فحصًا" : "checks"}</small>
               </motion.div>
             </div>
@@ -262,8 +262,8 @@ export function HomeSolverDemo() {
               </div>
               <p className={styles.zoneFoot}>
                 {ar
-                  ? "كل بند: سعر الوحدة × الكمية = إجمالي البند، ومجموع البنود الثمانية هو الإنفاق الاسمي."
-                  : "Each line: unit price × quantity = line total, and the eight line totals sum to the nominal spend."}
+                  ? "كل بند: سعر الوحدة × الكمية = إجمالي البند، ومجموع البنود الثمانية هو إجمالي الترسية."
+                  : "Each line: unit price × quantity = line total, and the eight line totals sum to the awarded total."}
               </p>
             </motion.div>
           ) : null}
@@ -293,7 +293,7 @@ export function HomeSolverDemo() {
           ) : null}
 
           <dl className={styles.strip}>
-            <div><dt>{ar ? "إجمالي المُرسى" : "Awarded total"}</dt><dd>{egp(awardedTotal)}</dd></div>
+            <div><dt>{ar ? "إجمالي الترسية" : "Awarded total"}</dt><dd>{egp(awardedTotal)}</dd></div>
             <div><dt>{ar ? "التوصيل" : "Delivery"}</dt><dd>{egp(deliveryTotal)}</dd></div>
             <div><dt>{ar ? "الإجمالي شاملًا التوصيل" : "All in"}</dt><dd>{egp(allIn)}</dd></div>
             <div><dt>{ar ? "فحوصات القيود" : "Constraint checks"}</dt><dd>{run.checks}</dd></div>

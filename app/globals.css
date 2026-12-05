@@ -3080,6 +3080,7 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  word-spacing: 0.14em;
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 700;
