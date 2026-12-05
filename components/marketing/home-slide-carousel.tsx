@@ -377,7 +377,7 @@ const SLIDES: readonly Slide[] = [
   { id: "approve", sample: true, titleEn: "Approve any order with one tap.", titleAr: "اعتمد أي طلب بضغطة واحدة.", visual: PhoneVisual },
   { id: "invoice", sample: true, titleEn: "From order to invoice, all in one place.", titleAr: "من الطلب إلى الفاتورة، كل شيء في مكان واحد.", visual: InvoiceVisual },
   { id: "credit", dev: true, titleEn: "Apply for your credit line with your UUID token through the network, up to 10 million EGP, pre-approved for your purchases or sales.", titleAr: "قدّم على خط الائتمان الخاص بك برمز UUID عبر شبكتنا، حتى 10 مليون جنيه، معتمد مسبقًا لمشترياتك أو مبيعاتك.", visual: CreditVisual },
-  { id: "stock", dev: true, titleEn: "You never run out of stock.", titleAr: "لن ينفد مخزونك أبدًا.", visual: StockVisual },
+  { id: "stock", dev: true, titleEn: "See your stock before you order.", titleAr: "اطّلع على مخزونك قبل أن تطلب.", visual: StockVisual },
   { id: "savings", dev: true, titleEn: "Save cost before you spend.", titleAr: "توفير التكاليف قبل الإنفاق.", visual: SavingsVisual },
   { id: "connect", dev: true, titleEn: "Connect your ERP and accounting.", titleAr: "اربط نظام ERP والمحاسبة لديك.", visual: ConnectVisual },
 ];
