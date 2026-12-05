@@ -2,7 +2,8 @@
 
 .root {
   position: relative;
-  background: var(--hv-bg-canvas, #efeae1);
+  /* Mozi 2026-12-05: the deck sits on the deep purple band, cards on the surface. */
+  background: #4c404e;
 }
 
 .track {
@@ -34,6 +35,26 @@
   width: min(100%, 1320px);
 }
 
+/* The card frame: the surface colour on the purple band. The panel internals
+   read these local tokens, so they are declared here rather than inherited
+   from a wrapper that no longer exists. */
+.frame {
+  --ink: #251F27;
+  --muted: #6B5D6B;
+  --soft: #6B5D6B;
+  --line: #D9D0C1;
+  --rule: #D9D0C1;
+  --paper: #EFEAE1;
+  --sheet: #DAD8D8;
+  background: #f6f2ea;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: clamp(16px, 2.2vw, 30px);
+  max-height: calc(100svh - 2 * clamp(16px, 3vw, 40px));
+  overflow: auto;
+  box-shadow: 0 24px 60px rgba(20, 16, 22, .35);
+}
+
 .card[data-active="true"] > * {
   animation: deckRise 320ms cubic-bezier(.22, .61, .36, 1) both;
 }
@@ -57,4 +78,25 @@
     padding-block: clamp(24px, 4vw, 56px);
   }
   .card[data-active="true"] > * { animation: none; }
+}
+
+/* Narrow screens: the plan row keeps its data but drops the middle columns and
+   puts the status badge on its own line, so nothing overlaps at 390. */
+@media (max-width: 560px) {
+  .frame :global([class*="planHead"]) { display: none; }
+  .frame :global([class*="planRow"]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "item total" "badge badge";
+    row-gap: 6px;
+    align-items: baseline;
+    padding-block: 9px;
+  }
+  .frame :global([class*="planRow"]) > *:nth-child(1) { grid-area: item; }
+  .frame :global([class*="planRow"]) > *:nth-child(2),
+  .frame :global([class*="planRow"]) > *:nth-child(3),
+  .frame :global([class*="planRow"]) > *:nth-child(4) { display: none; }
+  .frame :global([class*="planRow"]) > *:nth-child(5) { grid-area: total; justify-self: end; }
+  .frame :global([class*="planRow"]) > *:nth-child(6) { grid-area: badge; justify-self: start; }
+  .frame :global([class*="ledgerHead"]) { display: none; }
+  .frame :global([class*="ledgerRow"]) { grid-template-columns: minmax(0, 1fr) auto auto auto; }
 }

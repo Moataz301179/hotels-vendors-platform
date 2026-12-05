@@ -83,7 +83,7 @@ export function HomeDeck({
               aria-hidden={index === active ? undefined : true}
               style={{ transform: `translate3d(0, ${(index - pos) * 100}%, 0)` }}
             >
-              {card}
+              <div className={styles.frame}>{card}</div>
             </div>
           ))}
         </div>
