@@ -33,8 +33,18 @@ test("export renders from projection only and includes projection hash", () => {
   assert.doesNotMatch(html, /drops_consistent/);
   assert.match(html, /Engine code/);
   assert.match(html, /HV_NO_NATIVE_CREDIT/);
-  assert.doesNotMatch(html, /2876509\.21/); // raw ungrouped should not appear as hero raw string; formatted appears
-  assert.match(html, /2,876,509\.21/);
+  assert.match(html, /2,876,509\.21 EGP/);
+  assert.match(html, /2,851,702\.83 EGP/);
+  assert.match(html, /2,887,642\.21 EGP/);
+  assert.match(html, /11,133\.00 EGP/);
+  assert.match(html, /Recorded capture/);
+  assert.match(html, /This is a recorded capture of a completed run for input snapshot/);
+  assert.match(html, /This page cannot run anything/);
+  assert.match(html, /Use this ID to look the run up in the audit log\./);
+  assert.doesNotMatch(html, /<button[^>]*sc-run/);
+  assert.doesNotMatch(html, /<input[^>]*sc-input/);
+  assert.match(html, /min slack 364,760 engine units/);
+  assert.match(html, /min slack 162 engine units/);
   const { payload, sha256 } = extractProjectionPayloadFromHtml(html);
   assert.equal(sha256, projectionSha256);
   assert.equal(hashProjectionPayload(payload), projectionSha256);
