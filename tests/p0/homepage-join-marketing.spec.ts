@@ -17,7 +17,8 @@ describe("homepage network entry (legacy unmounted component)", () => {
   it("renders the connected role switchboard instead of three marketing cards", () => {
     expect(page).toContain("HomepageEditorial");
     expect(editorial).toContain("<HomeHeroPortfolio");
-    expect(editorial).toContain("<HomeSlideCarousel />");
+    // The seven-slide carousel was removed from the page on purpose (release 82224445).
+    expect(editorial).not.toContain("<HomeSlideCarousel />");
     expect(editorial).toContain('aria-labelledby="supplier-network-title"');
     expect(editorial).toContain('href="/suppliers/registry"');
     expect(editorial).toContain('t("home.browseRegistry")');
