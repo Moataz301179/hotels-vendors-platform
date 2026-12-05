@@ -40,9 +40,9 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["The suppliers behind the catalogue.", "الموردون الذين يقفون خلف الكتالوج."],
   ["Every tile is a supplier's own website. We list them; we do not run their shops.", "كل بطاقة هي موقع المورّد نفسه. نحن نُدرجهم ولا نُدير متاجرهم."],
   ["01", "01"],
-  ["An entry is a", "الإدراج يعني موقعًا"],
+  ["An entry is a ", "الإدراج يعني موقعًا "],
   ["verified", "موثّقًا"],
-  ["website and a category.", "وفئة."],
+  [" website and a category.", " وفئة."],
   ["Each supplier is listed with the website it runs, the trade it is listed under and the city it works from. The tile opens the supplier's own site, not a shop we run.", "كل مورّد مُدرج بموقعه الذي يديره، والتجارة التي أُدرج تحتها، والمدينة التي يعمل منها. البطاقة تفتح موقع المورّد، لا متجرًا نديره."],
   ["Verified website", "موقع موثّق"],
   ["The domain is the supplier's own, checked before the entry is listed.", "النطاق ملك المورّد نفسه، ويُفحص قبل الإدراج."],
@@ -71,9 +71,9 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["In-room equipment", "تجهيزات الغرف"],
   ["Commercial kitchens", "مطابخ تجارية"],
   ["02", "02"],
-  ["What an entry does", "ما"],
+  ["What an entry does ", "ما "],
   ["not", "لا"],
-  ["mean.", "يعنيه الإدراج."],
+  [" mean.", " يعنيه الإدراج."],
   ["A registry entry means a verified website and a category. It is not an endorsement, and it is not a live catalogue feed.", "الإدراج يعني موقعًا موثّقًا وفئة محددة، وليس تزكية ولا تغذية حيّة من الكتالوج."],
   ["Not an endorsement", "ليس تزكية"],
   ["Listing says the website was checked, not that the supplier was approved.", "الإدراج يقول إن الموقع فُحص، لا إن المورّد اعتُمد."],
@@ -87,7 +87,7 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["categories across the registry", "فئة في السجل"],
   ["Counted from the registry as published on hotelsvendors.com.", "مأخوذة من السجل كما نُشر على hotelsvendors.com."],
   ["03", "03"],
-  ["Suppliers join by", "الموردون ينضمون"],
+  ["Suppliers join by ", "الموردون ينضمون "],
   ["application", "بطلب"],
   [".", "."],
   ["A registry entry means a verified website and a category. It is not an endorsement, and it is not a live catalogue feed.", "الإدراج يعني موقعًا موثّقًا وفئة محددة، وليس تزكية ولا تغذية حيّة من الكتالوج."],
@@ -175,24 +175,10 @@ export function RegistryPage({ entries }: { entries: RegistryEntry[] }) {
 
   return (
     <main className="hv-page">
-      {ar && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
-          precedence="default"
-        />
-      )}
-      {ar && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
-          precedence="default"
-        />
-      )}
 
 
 <section className="hero hero--img">
-<div className="hero-media"><img src="/sup-reg-mostafa-mahmoud-tableware-packaging-di_hero-f287d4e76858.webp" srcSet="/sup-reg-mostafa-mahmoud-tableware-packaging-di_hero-f287d4e76858-960.webp 960w, /sup-reg-mostafa-mahmoud-tableware-packaging-di_hero-f287d4e76858.webp 1920w" sizes="100vw" width="1600" height="900" alt={a(0)} decoding="async" /></div>
+<div className="hero-media"><img src="/sup-reg-mostafa-mahmoud-tableware-packaging-di_hero-f287d4e76858.webp" alt={a(0)} width="1600" height="900" /></div>
 <div className="hero-band"><div className="wrap">
 <p className="eyebrow">{t(0)}</p><h1 className="hv">{t(1)}</h1><p className="lead">{t(2)}</p>
 </div></div>
