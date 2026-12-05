@@ -483,14 +483,19 @@ export function HomeAdvantagePanels({ locale = "en", progress }: { locale?: Loca
 
   const p = progress !== undefined ? clamp01(progress) : scrolled;
   const slice = 1 / t.panels.length;
-  // A sequential crossfade: each state fades in across a short band centred on
-  // its boundary and fades out across the next one, so two states are only ever
-  // partly visible together during the handover and never sit at full weight on
-  // top of each other. Outside the bands exactly one state is at full opacity.
+  // Fade-through, not crossfade: the outgoing state is fully out before the
+  // incoming one begins, so two headlines are never readable at the same time.
+  // Each boundary gets a handover of `band` progress in two halves: the
+  // outgoing fades 1 -> 0 across the first half, the incoming rises 0 -> 1
+  // across the second. The gap between them is one instant, not a blink.
   const band = 0.06;
-  const fadeIn = (index: number) => (index === 0 ? 1 : clamp01((p - (index * slice - band / 2)) / band));
-  const fadeOut = (index: number) => (index === t.panels.length - 1 ? 1 : 1 - clamp01((p - ((index + 1) * slice - band / 2)) / band));
-  const opacityOf = (index: number) => Math.min(fadeIn(index), fadeOut(index));
+  const half = band / 2;
+  const fadeIn = (index: number) => (index === 0 ? 1 : clamp01((p - index * slice) / half));
+  const fadeOut = (index: number) =>
+    index === t.panels.length - 1 ? 1 : 1 - clamp01((p - ((index + 1) * slice - half)) / half);
+  const opacities = t.panels.map((_, index) => Math.min(fadeIn(index), fadeOut(index)));
+  // exactly one state is exposed to the accessibility tree at any progress
+  const active = opacities.indexOf(Math.max(...opacities));
 
   return (
     <section {...sectionProps}>
@@ -498,15 +503,15 @@ export function HomeAdvantagePanels({ locale = "en", progress }: { locale?: Loca
         <div className={styles.frame}>
           <div className={styles.states}>
             {t.panels.map((panel, index) => {
-              const opacity = opacityOf(index);
+              const opacity = opacities[index];
               return (
                 <article
                   className={styles.panel}
                   data-tone="paper"
                   data-state={panel.number}
                   key={panel.number}
-                  style={{ opacity, transform: `translateY(${(1 - opacity) * 24}px)`, pointerEvents: opacity > 0.5 ? "auto" : "none" }}
-                  aria-hidden={opacity < 0.5}
+                  style={{ opacity, transform: `translateY(${(1 - opacity) * 24}px)`, pointerEvents: index === active ? "auto" : "none" }}
+                  aria-hidden={index !== active}
                 >
                   {panelBody(index)}
                 </article>

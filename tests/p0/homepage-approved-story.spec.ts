@@ -35,6 +35,23 @@ describe("approved homepage product story", () => {
     expect(advantagesCss).not.toMatch(/blue|indigo/i);
   });
 
+  it("drives the five states inside one sticky frame, keeping the static stack for reduced motion", () => {
+    // one frame driven by scroll: a tall track holding a sticky frame
+    expect(panelsCss).toMatch(/\.track\s*\{[^}]*height:\s*520svh/);
+    expect(panelsCss).toMatch(/\.frame\s*\{[^}]*position:\s*sticky/);
+    // the five states share one grid cell, so only the driven one is on screen
+    expect(panelsCss).toMatch(/\.states > \.panel \{[^}]*grid-area: 1 \/ 1/);
+    // the scroll position is exposed on the DOM so the states can be driven and tested
+    expect(panels).toContain("data-progress={p.toFixed(3)}");
+    expect(panels).toContain("data-state={panel.number}");
+    // no position marker: no dots, no arrows, no rail of numbers
+    expect(panelsCss).not.toMatch(/\.(dots|arrows|rail)\b/);
+    // reduced motion keeps the untouched static mode: five articles, one per state
+    expect(panelsCss).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+    expect(panels).toMatch(/if \(staticMode\) \{/);
+    expect(panels).toMatch(/t\.panels\.map\(\(panel, index\) => \(\s*<article/);
+  });
+
   it("places the unchanged supplier strip immediately after the story", () => {
     expect(editorial.indexOf("<HomeAdvantages />")).toBeLessThan(editorial.indexOf("<HomeSupplierStrip"));
     expect(editorial.indexOf("<HomeSupplierStrip")).toBeLessThan(editorial.indexOf("<HomeCategoryStrip"));
