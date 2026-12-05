@@ -21,7 +21,7 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["Data sharing needs a verified connection and an explicit organization grant.", "مشاركة البيانات تحتاج اتصالًا موثقًا وتفويضًا صريحًا من المؤسسة."],
   ["A clear decision boundary", "حد قرار واضح"],
   ["Available now", "متاح الآن"],
-  ["The network records the referral. The funder decides.", "الشبكة تسجل الإحالة، والممول يقرر."],
+  ["HotelsVendors is not a lender. It does not underwrite, price credit, hold hotel funds, or disburse supplier payouts. External funders own those decisions and contracts. The funder decides.", "HotelsVendors ليست جهة إقراض. لا تقيّم الائتمان ولا تسعّره ولا تحتفظ بأموال الفنادق ولا تصرف مستحقات الموردين. القرارات والعقود للممولين الخارجيين. الممول هو من يقرر."],
   ["Referral gate · demo", "بوابة الإحالة · تجريبي"],
   ["Demo data", "بيانات تجريبية"],
   ["Delivery", "التسليم"],

@@ -90,6 +90,8 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["Carrier accounts are provisioned.", "حسابات الناقلين تُهيَّأ داخليًا."],
   ["Write to the partner mailbox with your fleet, lanes and cold-chain capability.", "راسل بريد الشركاء بأسطولك وخطوطك وقدرتك على النقل المبرَّد."],
   ["Email partner enquiries", "راسل استفسارات الشركاء"],
+  ["It is not a live GPS feed from an external carrier network until an adapter is provisioned and verified. Each provider connects through its own API key, switched on only when HotelsVendors turns that adapter on.", "وهي ليست بثًّا مباشرًا للموقع (GPS) من شبكة ناقل خارجية إلى أن يُفعَّل الموائم ويُتحقق منه. وكل مزوّد يتصل بمفتاح واجهة خاص به، ولا يُشغَّل إلا عندما تُفعّل HotelsVendors ذلك الموائم."],
+  ["Not connected yet: live booking against Bosta, Aramex, Mylerz or other courier APIs, independent telematics, and self-serve carrier signup without partner review.", "غير متصل بعد: الحجز المباشر عبر واجهات Bosta أو Aramex أو Mylerz أو غيرها، وبيانات التتبع المستقلة، والتسجيل الذاتي للناقلين دون مراجعة شراكة."],
 ];
 
 const A: ReadonlyArray<readonly [string, string]> = [];  // EMPTY_A
@@ -146,6 +148,8 @@ export function CarriersPage() {
 <div className="sec-head"><div><h2 className="hv">{t(55)}</h2><div style={{marginTop: '14px'}}><span className="chip  ">{t(56)}</span></div></div><p className="lead" style={{margin: '0'}}>{t(57)}</p></div>
 <div className="carrier"><b>{t(58)}</b><span className="lane">{t(59)}</span><span className="lane">{t(60)}</span><span className="kinds">{t(61)}</span></div><div className="carrier"><b>{t(62)}</b><span className="lane">{t(63)}</span><span className="lane">{t(64)}</span><span className="kinds">{t(65)}</span></div><div className="carrier"><b>{t(66)}</b><span className="lane">{t(67)}</span><span className="lane">{t(68)}</span><span className="kinds">{t(69)}</span></div><div className="carrier"><b>{t(70)}</b><span className="lane">{t(71)}</span><span className="lane">{t(72)}</span><span className="kinds">{t(73)}</span></div><div className="carrier"><b>{t(74)}</b><span className="lane">{t(75)}</span><span className="lane">{t(76)}</span><span className="kinds">{t(77)}</span></div><div className="carrier"><b>{t(78)}</b><span className="lane">{t(79)}</span><span className="lane">{t(80)}</span><span className="kinds">{t(81)}</span></div>
 <div className="notice">{t(82)}</div>
+<div className="notice">{t(86)}</div>
+<div className="notice">{t(87)}</div>
 </div></section>
 <section className="sec sec--dark"><div className="wrap">
 <h2 className="hv">{t(83)}</h2><p className="lead">{t(84)}</p>
