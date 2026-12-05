@@ -398,9 +398,7 @@ function SlideLayer({ slide, index, total, progress, ar, still }: { slide: Slide
         <div className={styles.slideHead}>
           <h3>{ar ? slide.titleAr : slide.titleEn}</h3>
         </div>
-        {slide.dev
-          ? <span className={styles.sampleTag}>{ar ? "قيد التطوير" : "In development"}</span>
-          : slide.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
+        {slide.sample ? <span className={styles.sampleTag}>{ar ? "بيانات توضيحية · ليست شاشة مباشرة" : "Sample data · not a live screen"}</span> : null}
         <div className={styles.visual}>{slide.visual(ar)}</div>
       </div>
     </motion.article>
