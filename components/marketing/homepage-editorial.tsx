@@ -37,7 +37,7 @@ import {
 } from "./home-hero-portfolio";
 import { HomeIntegration } from "./home-integration";
 import { HomeWorkspace } from "./home-workspace";
-import { HomeSolverMotion } from "./home-solver-motion";
+import { SolverCycleVideo } from "./solver-cycle-video";
 import { HomeDecisionView } from "./home-decision-view";
 import { HomeHovinSection } from "./home-hovin";
 
@@ -368,7 +368,9 @@ export function HomepageEditorial({
 
       <HomeIntegration locale={isArabic ? "ar" : "en"} />
       <HomeWorkspace locale={isArabic ? "ar" : "en"} />
-      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      <section className={styles.solverSection}>
+        <SolverCycleVideo locale={isArabic ? "ar" : "en"} />
+      </section>
 
       <HomeDecisionView />
 
