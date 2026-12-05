@@ -24,10 +24,28 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.card {
+/* The stage holds the tallest step invisibly, so the card can follow the content
+   of the step on screen without anything below the section ever moving. */
+.stage {
   width: 100%;
   max-width: 1240px;
-  min-height: 650px;
+  display: grid;
+}
+
+.ghost,
+.live {
+  grid-area: 1 / 1;
+}
+
+.ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The card's height is the height of the step on screen: nothing is held open
+   for a step that has not arrived, so no step shows paper with nothing on it. */
+.card {
+  width: 100%;
   padding: 26px 34px 22px;
   border: 1px solid var(--stone);
   border-radius: 16px;
@@ -254,6 +272,10 @@
 }
 
 /* ---------- foot ---------- */
+.footSlot {
+  overflow: hidden;
+}
+
 .footRule {
   height: 1px;
   margin-top: 14px;
@@ -386,11 +408,6 @@
   }
 
   .card {
-    /* At 390 the card is held at one height for every step, tall enough for the
-       comparison panel to open inside it. Arabic runs taller than Latin at the
-       same size, so the height is set by the Arabic board; keeping it fixed is
-       what stops the card jumping as the cycle advances. */
-    min-height: 780px;
     padding: 16px 14px 14px;
     border-radius: 12px;
   }

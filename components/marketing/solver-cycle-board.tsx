@@ -99,6 +99,9 @@ const money = (v: number) =>
 /* Beat boundaries: the rail, the counter and the beats all read from these. */
 const BEATS = [0, BEAT, BEAT * 2, BEAT * 3, CYCLE_DURATION];
 
+/* The card follows the step on screen, and the stage behind it is the tallest
+   step held invisibly, so the card can grow and settle without the page below it
+   ever moving. */
 export function SolverCycleBoard({
   locale = "en",
   t = 0,
@@ -107,6 +110,29 @@ export function SolverCycleBoard({
   locale?: Locale;
   t?: number;
   compact?: boolean;
+}) {
+  return (
+    <div className={styles.root} dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
+      <div className={styles.stage}>
+        <div className={styles.ghost} aria-hidden="true">
+          <CycleBoard locale={locale} t={CYCLE_DURATION} compact={compact} />
+        </div>
+        <div className={styles.live}>
+          <CycleBoard locale={locale} t={t} compact={compact} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CycleBoard({
+  locale,
+  t,
+  compact,
+}: {
+  locale: Locale;
+  t: number;
+  compact: boolean;
 }) {
   const c = COPY[locale];
   const time = Math.max(0, Math.min(CYCLE_DURATION, t));
@@ -140,8 +166,7 @@ export function SolverCycleBoard({
   const offerGrid = `minmax(0, 1.25fr) ${col.offerUnit}px ${col.offerTotal}px`;
 
   return (
-    <div className={styles.root} dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
-      <div className={styles.card}>
+    <div className={styles.card}>
         <header className={styles.head}>
           <ol className={styles.rail}>
             {c.steps.map((label, i) => (
@@ -200,7 +225,7 @@ export function SolverCycleBoard({
               </div>
 
               {i === 0 && (
-                <div className={styles.slot} style={{ maxHeight: `${offersOpen * 172}px` }}>
+                <div className={styles.slot} style={{ maxHeight: offersOpen >= 1 ? "none" : `${offersOpen * 200}px` }}>
                   <div
                     className={styles.offers}
                     style={{
@@ -243,9 +268,13 @@ export function SolverCycleBoard({
           ))}
         </div>
 
-        <div className={styles.footRule} aria-hidden="true" style={{ opacity: totalK }} />
+        <div
+          className={styles.footSlot}
+          style={{ maxHeight: totalK >= 1 ? "none" : `${totalK * 260}px` }}
+        >
+          <div className={styles.footRule} aria-hidden="true" style={{ opacity: totalK }} />
 
-        <footer className={styles.foot} style={{ opacity: totalK }}>
+          <footer className={styles.foot} style={{ opacity: totalK }}>
           <div className={styles.totals} data-record={recordIn > 0.6 ? "true" : "false"}>
             <div className={styles.totalLine}>
               <span className={styles.footLabel}>{c.totals[0]}</span>
@@ -273,9 +302,9 @@ export function SolverCycleBoard({
               {c.meta}
             </span>
           </div>
-        </footer>
+          </footer>
+        </div>
       </div>
-    </div>
   );
 }
 
