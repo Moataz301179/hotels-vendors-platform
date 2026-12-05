@@ -70,7 +70,10 @@ describe.sequential('actor resolution for phone identities', () => {
       if (key === 'emailOnly') {
         await prisma.user.create({ data: { ...base, id: row.user, email: email(key), clerkUserId: subject } });
       } else if (key === 'phoneOnly') {
-        await prisma.user.create({ data: { ...base, id: row.user, email: email(key), phone: phoneNumber, clerkUserId: subject } });
+        // Deliberately stored with capitals: the actor lookup lowercases the Clerk
+        // email before matching, so this row cannot be reached by email at all. The
+        // phone-only case can then only pass through the phone path.
+        await prisma.user.create({ data: { ...base, id: row.user, email: email(key).toUpperCase(), phone: phoneNumber, clerkUserId: subject } });
       } else if (key === 'both') {
         await prisma.user.create({ data: { ...base, id: row.user, email: email(key), phone: phoneNumber, clerkUserId: subject } });
       } else if (key === 'unbound') {
