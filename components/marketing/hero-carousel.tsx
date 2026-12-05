@@ -32,7 +32,7 @@ const slides = [
     description: "Move technical requirements into a controlled sourcing request without turning discovery into a public offer.",
     href: "/catalog?group=Furniture",
     action: "Explore engineering",
-    image: "/category-engineering-ffe.png",
+    image: "/category-engineering-ffe.webp",
     alt: "Hotel engineering bench with property maintenance components",
   },
   {

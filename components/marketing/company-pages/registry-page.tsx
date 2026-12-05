@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { RegistryEntry } from '@/lib/registry/supplier-registry';
 import { registryCategoryMeta, registryHost } from '@/lib/registry/supplier-registry';
+import { SCRAPED_SUPPLIER_MEDIA_ENABLED } from '@/lib/catalog/scraped-media-gate';
 import { useLanguage } from '@/lib/i18n/language-context';
 
 /**
@@ -158,7 +159,7 @@ export function RegistryPage({ entries }: { entries: RegistryEntry[] }) {
         const host = registryHost(entry.website) ?? entry.website;
         return (
           <div className="tile" key={entry.id}>
-            {entry.logo ? (
+            {SCRAPED_SUPPLIER_MEDIA_ENABLED && entry.logo ? (
               <div className="badge"><img alt="" src={entry.logo} /></div>
             ) : (
               <div className="badge">{initials(entry.name)}</div>

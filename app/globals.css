@@ -2958,7 +2958,7 @@ button:disabled {
   aspect-ratio: 1.55/1;
   border: 1px solid var(--border-hairline);
   border-radius: 8px;
-  background: var(--paper-200) url("/hero-clean.jpeg") center 54% / cover no-repeat;
+  background: var(--paper-200) url("/hero-clean.webp") center 54% / cover no-repeat;
   box-shadow: 0 18px 45px color-mix(in srgb, var(--accent-primary) 12%, transparent);
 }
 .hv-register-options {

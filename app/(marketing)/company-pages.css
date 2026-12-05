@@ -500,3 +500,7 @@ h3.hv{color:inherit;font-size:17px;font-weight:700;letter-spacing:-.015em;margin
 .hv-page .searchbar input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:13px;color:var(--ink);padding:0;outline:none}
 .hv-page .searchbar input::placeholder{color:var(--ink3);opacity:1}
 .hv-page .cats span{cursor:pointer;user-select:none}
+
+/* Monogram badges: the logo files stay behind the scraped-media gate, so the
+   initials are the resting state of every tile and have to read as deliberate. */
+.hv-page .tile .badge{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);background:#EFE8DB}

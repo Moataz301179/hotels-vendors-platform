@@ -69,7 +69,7 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Guest rooms & amenities",
     categories: ["GUEST_AMENITIES", "IN_ROOM_EQUIPMENT"],
     subcategories: ["Guest amenities", "Room replenishment"],
-    image: "/category-guest-supplies.png",
+    image: "/category-guest-supplies.webp",
     imageAlt: "Guest room amenities arranged on a polished bathroom counter",
   },
   {
@@ -79,7 +79,7 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Engineering & maintenance",
     categories: [],
     subcategories: ["Replacement parts", "Building systems"],
-    image: "/category-engineering-ffe.png",
+    image: "/category-engineering-ffe.webp",
     imageAlt: "Hotel engineering parts, tools and technical drawings on a workbench",
   },
   {
@@ -119,7 +119,7 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Hotel technology",
     categories: ["ICT_AV", "AV_SYSTEMS", "ICT_NETWORKS"],
     subcategories: ["In-room equipment", "Property systems"],
-    image: "/category-hotel-technology.jpg",
+    image: "/category-hotel-technology.webp",
     imageAlt: "Connected guest room technology and smart hotel controls",
   },
   {
