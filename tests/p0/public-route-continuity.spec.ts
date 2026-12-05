@@ -60,8 +60,8 @@ describe("public role journeys stay reachable", () => {
     const source = closure(register!.file);
     // Explicit hrefs, not just /register: the register step must actually offer both role paths.
     expect(source, "register step does not link /hotels/signup").toMatch(/["'`]\/hotels\/signup["'`]/);
-    expect(source, "register step does not link /suppliers/signup").toMatch(/["'`]\/suppliers\/signup["'`]/);
-    for (const href of ["/hotels/signup", "/suppliers/signup", "/hovin"]) {
+    expect(source, "register step does not link /register/supplier").toMatch(/["'`]\/register\/supplier["'`]/);
+    for (const href of ["/hotels/signup", "/register/supplier", "/hovin"]) {
       expect(find(href), `${href} has no page under app/`).toBeDefined();
     }
   });

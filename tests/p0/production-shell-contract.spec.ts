@@ -93,6 +93,7 @@ describe("production shell and authorization contracts", () => {
     expect(proxy).toContain("CLERK_CONTEXT_PUBLIC_PATHS");
     expect(proxy).toContain('"/auth/continue"');
     expect(proxy).toContain('"/hotels/signup"');
+    expect(proxy).toContain('"/register/supplier"');
     expect(proxy).toContain('pathname === "/api/health"');
     expect(proxy).toContain("clerkSecurityMiddleware(security.csp)(securedRequest, event)");
     expect(proxy).toContain("alignLoopbackRewrite(clerkResponse, securedRequest)");
@@ -101,10 +102,15 @@ describe("production shell and authorization contracts", () => {
 
   it("keeps /register on the role-selection entry flow rather than a raw Clerk widget", () => {
     const page = readFileSync(join(root, "app/(auth)/register/page.tsx"), "utf8");
-    expect(page).toContain("Choose your operating workspace");
-    expect(page).toContain("/hotels/signup");
-    expect(page).toContain("/suppliers/signup");
-    expect(page).not.toContain("<SignUp");
+    const doors = readFileSync(join(root, "components/register/register-doors.tsx"), "utf8");
+    expect(page).toContain("RegisterDoors");
+    expect(doors).toContain('hotelHref: "/hotels/signup"');
+    expect(doors).toContain('supplierHref: "/register/supplier"');
+    expect(doors).not.toContain("/suppliers/signup");
+    expect(page + doors).not.toContain("<SignUp");
+    expect(page + doors).not.toContain("Choose your operating workspace");
+    expect(page + doors).not.toContain("Commercial workspaces");
+    expect(page + doors).not.toContain("Put the right organization on the right side of the commercial record");
   });
 
   it("keeps role-specific workspace pages behind server-side role gates", () => {
