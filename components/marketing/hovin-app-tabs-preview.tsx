@@ -165,7 +165,7 @@ export function HovinAppTabsPreview() {
                   <div className={styles.integratedStatus}><span>9:41</span><span>HOVIN</span></div>
                   <div className={styles.integratedHeader}>
                     <span className={styles.integratedWordmark}>
-                      <Image src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={100} height={31} />
+                      <Image src="/brand/hovin/wordmark-on-dark.png" alt="HOVIN" width={100} height={31} />
                     </span>
                     <span>PREVIEW</span>
                   </div>
@@ -198,7 +198,7 @@ export function HovinAppTabsPreview() {
 
                 <div className={styles.appHeader}>
                   <span className={styles.wordmark}>
-                    <Image src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={160} height={49} />
+                    <Image src="/brand/hovin/wordmark-ink.png" alt="HOVIN" width={160} height={49} />
                   </span>
                   <div className={styles.headerContext}>
                     <strong>{screen.eyebrow}</strong>

@@ -8432,10 +8432,10 @@ html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;
 .hv-public-page .hv-public-section,.hv-public-page .hv-public-section-alt{background:#EFEAE1}
 .hv-public-section .card,.hv-public-section article{background:#F6F2EA;border-color:#D8D0C2}
 .mobile-release-page{background:#EFEAE1}
-.hovin-brand-hero{background:#251F28}
+.hovin-brand-hero{background:#18181B}
 .hovin-brand-hero h1{color:#fff;font-family:var(--hv-serif);font-weight:500}
-.hovin-brand-hero .eyebrow,.hovin-brand-hero .mobile-release-lead,.hovin-brand-hero p{color:#C9C0B2}
-.hovin-brand-hero .btn{background:#EFEAE1;color:#251F28;border-color:#EFEAE1}
+.hovin-brand-hero .eyebrow,.hovin-brand-hero .mobile-release-lead,.hovin-brand-hero p{color:#A29F9B}
+.hovin-brand-hero .btn{background:#F6F2EA;color:#18181B;border-color:#F6F2EA}
 .hv-auth-shell{background:#F6F2EA;border-color:#D8D0C2}
 .hv-auth-story h1{font-size:clamp(34px,4vw,48px);line-height:1.08;overflow-wrap:anywhere}
 

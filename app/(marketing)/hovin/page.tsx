@@ -30,7 +30,7 @@ export default function HovinDownloadPage() {
         <div className="shell hovin-brand-hero-grid">
           <div className="hovin-brand-copy">
             <Image
-              src="/brand/hovin/wordmark-purple.png"
+              src="/brand/hovin/wordmark-on-dark.png"
               alt="HOVIN"
               width={280}
               height={86}
