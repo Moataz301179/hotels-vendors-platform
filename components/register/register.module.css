@@ -1,0 +1,24 @@
+.page { min-height: 100svh; background: var(--paper, #efeae1); color: var(--ink, #262027); }
+.shell { width: min(1080px, 100%); margin-inline: auto; padding: clamp(32px, 6vw, 96px) clamp(20px, 4vw, 48px); }
+.head { max-width: 34ch; }
+.h1 { font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif; font-weight: 600; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.03em; margin: 0; }
+.line { margin: 14px 0 0; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.5; color: #6b5d6b; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 24px); margin-block-start: clamp(28px, 4vw, 48px); }
+.door { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 180px; padding: clamp(20px, 2.6vw, 32px); border: 1px solid #d8d0c2; border-radius: 14px; background: #f6f2ea; color: inherit; text-decoration: none; }
+.door:hover { border-color: #262027; }
+.doorLabel { font-family: "Iowan Old Style", Baskerville, serif; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; }
+.doorGo { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #6b5d6b; }
+@media (max-width: 720px) { .doors { grid-template-columns: 1fr; } .door { min-height: 132px; } }
+.step { display: flex; gap: 8px; margin-block-end: 20px; font-size: 12px; letter-spacing: .1em; color: #6b5d6b; }
+.stepNow { color: #262027; font-weight: 700; }
+.field { display: grid; gap: 6px; margin-block-start: 18px; }
+.label { font-size: 13px; color: #6b5d6b; }
+.input { font: inherit; padding: 12px 14px; border: 1px solid #d8d0c2; border-radius: 10px; background: #fff; color: #262027; }
+.input:focus { outline: 2px solid #262027; outline-offset: 1px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
+.primary { font: inherit; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1px solid #262027; background: #262027; color: #efeae1; cursor: pointer; }
+.secondary { font: inherit; padding: 13px 22px; border-radius: 999px; border: 1px solid #d8d0c2; background: transparent; color: #262027; cursor: pointer; }
+.note { margin-block-start: 18px; font-size: 14px; line-height: 1.5; color: #6b5d6b; }
+.code { display: flex; align-items: center; gap: 12px; margin-block-start: 12px; }
+.codeValue { font-family: ui-monospace, monospace; font-size: 20px; letter-spacing: .14em; padding: 10px 16px; border: 1px dashed #262027; border-radius: 10px; direction: ltr; }
+.list { margin: 14px 0 0; padding-inline-start: 18px; line-height: 1.6; }
