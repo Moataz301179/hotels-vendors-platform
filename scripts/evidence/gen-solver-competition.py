@@ -22,6 +22,7 @@ REASON = {
     "not_approved": {"en": "Not an approved supplier", "ar": "مورد غير معتمد"},
     "min_order_value": {"en": "Supplier minimum order value not met", "ar": "لم يبلغ حد أدنى قيمة الطلب لدى المورد"},
     "no_tier": {"en": "No tier at this quantity", "ar": "لا شريحة سعرية عند هذه الكمية"},
+    "delivery_fee": {"en": "Cheaper per unit, lost on the delivered total", "ar": "أرخص للوحدة، وخسر عند إجمالي التوريد"},
 }
 
 
@@ -37,6 +38,9 @@ def main():
     for r in recs:
         if r["record_type"] == "offer_tier":
             tiers.setdefault(r["offer_id"], []).append(r)
+
+    fee = {s: float(v["delivery_fee_egp"]) for s, v in suppliers.items()}
+    delivering = {line["supplier_ref"] for line in alloc}
 
     pooled = {}
     for line in alloc:
@@ -84,12 +88,15 @@ def main():
                 reason = "min_order_value"
             elif price > winner_unit + 1e-9:
                 reason = None  # more expensive at the same quantity: lost on price, no reason needed
+            elif o["supplier_ref"] not in delivering and fee[o["supplier_ref"]] > (winner_unit - price) * qty:
+                reason = "delivery_fee"
             if price is not None and price < winner_unit - 1e-9:
                 assert reason, f"{sku}: {o['offer_id']} is cheaper ({price} < {winner_unit}) with no stated reason"
             rows.append({
                 "supplier": o["supplier_ref"],
                 "unit": price,
                 "tierMin": tier_min,
+                "deliveryFee": fee[o["supplier_ref"]],
                 "won": o["offer_id"] == winner_offer,
                 "reason": reason,
             })
@@ -103,6 +110,7 @@ def main():
             "lineTotal": float(line["line_total_egp"]),
             "supplier": line["supplier_ref"],
             "tierMin": winner_tier,
+            "deliveryFee": fee[line["supplier_ref"]],
             "offers": rows,
         })
 
@@ -112,10 +120,10 @@ def main():
         "// Do not edit by hand. Regenerate instead.\n\n"
         "export type CompetitionOffer = {\n"
         "  supplier: string;\n  unit: number | null;\n  tierMin: number | null;\n"
-        "  won: boolean;\n  reason: \"not_approved\" | \"min_order_value\" | \"no_tier\" | null;\n};\n\n"
+        "  won: boolean;\n  deliveryFee: number;\n  reason: \"not_approved\" | \"min_order_value\" | \"no_tier\" | null;\n};\n\n"
         "export type CompetitionItem = {\n"
         "  sku: string;\n  nameEn: string;\n  nameAr: string;\n  qty: number;\n"
-        "  unit: number;\n  lineTotal: number;\n  supplier: string;\n  tierMin: number | null;\n"
+        "  unit: number;\n  lineTotal: number;\n  supplier: string;\n  tierMin: number | null;\n  deliveryFee: number;\n"
         "  offers: CompetitionOffer[];\n};\n\n"
         "export const COMPETITION_REASONS: Record<string, { en: string; ar: string }> = "
         + json.dumps(REASON, ensure_ascii=False, indent=2) + ";\n\n"
@@ -124,7 +132,7 @@ def main():
     total = sum(i["lineTotal"] for i in items)
     print(f"items={len(items)} lines_total={round(total, 2)} written={OUT.relative_to(ROOT)}")
     for i in items:
-        losers = ", ".join(f"{r['supplier']}@{r['unit']}({r['reason'] or 'price'})" for r in i["offers"] if not r["won"])
+        losers = ", ".join(f"{r['supplier']}@{r['unit']} fee{r['deliveryFee']:.0f}({r['reason'] or 'price'})" for r in i["offers"] if not r["won"])
         print(f"  {i['sku']}: winner {i['supplier']}@{i['unit']} tier>={i['tierMin']} | in: {losers}")
 
 
