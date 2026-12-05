@@ -92,8 +92,6 @@ function RequestMock({ T }: { T: TFn }) {
       <div className={styles.mockCard}>
         <p className={styles.mockKicker}>HURGHADA RESORT · HOUSEKEEPING</p>
         <div className={styles.mockRequest}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/catalog-approved/p003.webp" alt="" width={44} height={44} loading="lazy" />
           <span>{T("200 hotel bath towels · 70×140", "100 منشفة حمام فندقية")}</span>
           <em>{T("3 offers", "3 عروض")}</em>
         </div>

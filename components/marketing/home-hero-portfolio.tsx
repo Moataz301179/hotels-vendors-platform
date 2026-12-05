@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { SlideUp } from "./slide-up";
-import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
@@ -187,8 +186,6 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
             </div>
           </div>
           <div className={styles.cover} ref={cover}>
-            <Image src="/atelier-lobby.jpg" alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")} fill priority sizes="100vw" className={styles.coverPhoto} />
-            <div className={styles.coverScrim} />
             <p className={styles.scrollHint} aria-hidden="true">{T("Scroll", "مرر للأسفل")}</p>
           </div>
         </div>
@@ -205,12 +202,11 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
 
   return (
     <div className={styles.strip} aria-label={T("Listed suppliers", "موردون مدرجون")}>
-      <p className={styles.stripLabel}>{T("Listed suppliers on the HotelsVendors registry. Photos are the suppliers' own product shots.", "موردون مدرجون في سجل HotelsVendors. الصور من منتجات الموردين.")}</p>
+      <p className={styles.stripLabel}>{T("Listed suppliers on the HotelsVendors registry.", "موردون مدرجون في سجل HotelsVendors.")}</p>
       <div className={styles.viewport}>
         <div className={styles.track}>
           {[...listedSuppliers, ...listedSuppliers].map((sup, i) => (
             <figure key={`${sup.name}-${i}`} className={styles.tile} aria-hidden={i >= listedSuppliers.length ? true : undefined}>
-              <Image src={sup.image} alt="" width={72} height={54} sizes="72px" className={styles.tilePhoto} />
               <figcaption>{sup.name}</figcaption>
             </figure>
           ))}

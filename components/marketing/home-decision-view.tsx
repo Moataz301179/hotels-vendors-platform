@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-decision-view.module.css";
@@ -512,8 +511,6 @@ export function HomeDecisionView() {
           </div>
 
           <div className={styles.cover} ref={cover}>
-            <Image src="/atelier-lobby.jpg" alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")} fill priority sizes="100vw" className={styles.coverPhoto} />
-            <div className={styles.coverScrim} />
             <p className={styles.scrollHint} aria-hidden="true">{T("Scroll to open the plan", "مرر لفتح الخطة")}</p>
           </div>
         </div>

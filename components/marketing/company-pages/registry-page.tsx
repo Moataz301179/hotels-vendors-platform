@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { RegistryEntry } from '@/lib/registry/supplier-registry';
 import { registryCategoryMeta, registryHost } from '@/lib/registry/supplier-registry';
-import { SCRAPED_SUPPLIER_MEDIA_ENABLED } from '@/lib/catalog/scraped-media-gate';
 import { useLanguage } from '@/lib/i18n/language-context';
 
 /**
@@ -159,11 +158,7 @@ export function RegistryPage({ entries }: { entries: RegistryEntry[] }) {
         const host = registryHost(entry.website) ?? entry.website;
         return (
           <div className="tile" key={entry.id}>
-            {SCRAPED_SUPPLIER_MEDIA_ENABLED && entry.logo ? (
-              <div className="badge"><img alt="" src={entry.logo} /></div>
-            ) : (
-              <div className="badge">{initials(entry.name)}</div>
-            )}
+            <div className="badge">{initials(entry.name)}</div>
             <b>{entry.name}</b>
             <span className="dom">{host}</span>
             <span className="meta">{label(entry.category)} · {entry.city ?? (ar ? EGYPT_AR : EGYPT_EN)}</span>
@@ -178,8 +173,7 @@ export function RegistryPage({ entries }: { entries: RegistryEntry[] }) {
     <main className="hv-page">
 
 
-<section className="hero hero--img">
-<div className="hero-media"><img src="/sup-reg-mostafa-mahmoud-tableware-packaging-di_hero-f287d4e76858.webp" alt={a(0)} width="1600" height="900" /></div>
+<section className="hero">
 <div className="hero-band"><div className="wrap">
 <p className="eyebrow">{t(0)}</p><h1 className="hv">{t(1)}</h1><p className="lead">{t(2)}</p>
 </div></div>

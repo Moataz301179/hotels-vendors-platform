@@ -76,13 +76,6 @@ function Art({ children }: { children: ReactNode }) {
   );
 }
 
-function Photo({ src, alt }: { src: string; alt: string }) {
-  const t = useT();
-  alt = t(alt);
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className={styles.photo} src={src} alt={alt} loading="lazy" draggable={false} />;
-}
-
 const CATS: [string, string, number][] = [
   ["box", "Dry goods", 29], ["cup", "Beverages", 37], ["snow", "Chilled", 41], ["spray", "Cleaning", 29],
   ["paper", "Paper", 21], ["soap", "Amenities", 8], ["linen", "Linen", 30], ["pack", "Packaging", 26],
@@ -140,7 +133,7 @@ function Stepper({ at, done }: { at: number; done?: boolean }) {
   );
 }
 
-function OrderCard({ po, who, total, lines }: { po: string; who: string; total: string; lines: [string, string][] }) {
+function OrderCard({ po, who, total }: { po: string; who: string; total: string }) {
   const t = useT();
   return (
     <div className={styles.order}>
@@ -149,17 +142,10 @@ function OrderCard({ po, who, total, lines }: { po: string; who: string; total: 
         <div><b dir="ltr">{po}</b><span>{t(who)}</span></div>
         <strong>{t(total)}</strong>
       </div>
-      <div className={styles.thumbs}>
-        {lines.map(([s, a]) => (
-          <div key={a} className={styles.thumb}><Photo src={s} alt={a} /><span>{t(a)}</span></div>
-        ))}
-      </div>
     </div>
   );
 }
 
-const A_LINES: [string, string][] = [["/catalog/bed-linen.jpg", "Bed linen"], ["/catalog/bath-towel.jpg", "Bath towel"]];
-const B_LINES: [string, string][] = [["/catalog/guest-amenities.jpg", "Shampoo 30 ml"], ["/catalog/guest-sewing-kit.jpg", "Soap bar 25 g"]];
 
 function T({ k }: { k: string }) {
   const t = useT();
@@ -176,11 +162,10 @@ function Btns({ hot }: { hot?: boolean }) {
   );
 }
 
-function Qty({ photo, name, rec, acc }: { photo: string; name: string; rec: number; acc: number }) {
+function Qty({ name, rec, acc }: { name: string; rec: number; acc: number }) {
   const t = useT();
   return (
     <div className={styles.qrow}>
-      <Photo src={photo} alt={name} />
       <b>{t(name)}</b>
       <span className={styles.q}>{t("Received")} <em>{rec}</em></span>
       <span className={`${styles.q} ${styles.good}`}><Ic n="check" />{t("Accepted")} <em>{acc}</em></span>
@@ -197,7 +182,6 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
       <Search text="linen" />
       <Grid on="Linen" dim compact />
       <div className={styles.strip}>
-        <Photo src="/catalog/bed-linen.jpg" alt="Bed linen" /><Photo src="/catalog/bath-towel.jpg" alt="Bath towel" />
         <span className={styles.chip}><Ic n="linen" /><T k="Linen and textiles, 30 listed" /></span>
       </div>
     </Art>,
@@ -205,19 +189,19 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
   approval: [
     <Art key="a1">
       <div className={styles.split}>
-        <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" lines={A_LINES} />
+        <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" />
         <div className={styles.side}><span className={styles.pill}><Ic n="clock" /><T k="Waits for approval" /></span><Stepper at={1} /><Btns /></div>
       </div>
     </Art>,
     <Art key="a2">
       <div className={styles.split}>
-        <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" lines={A_LINES} />
+        <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" />
         <div className={styles.side}><span className={styles.pill}><Ic n="clock" /><T k="Manager taps Approve" /></span><Stepper at={1} /><Btns hot /></div>
       </div>
     </Art>,
     <Art key="a3">
       <div className={styles.split}>
-        <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" lines={A_LINES} />
+        <OrderCard po="PO-2411" who="Nile Linen Co." total="48,500 EGP" />
         <div className={styles.side}><span className={`${styles.pill} ${styles.done}`}><Ic n="check" /><T k="Approved" /></span><Stepper at={2} /></div>
       </div>
     </Art>,
@@ -225,15 +209,15 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
   receiving: [
     <Art key="b1">
       <div className={styles.split}>
-        <OrderCard po="PO-2409" who="Cairo Amenities" total="15,200 EGP" lines={B_LINES} />
+        <OrderCard po="PO-2409" who="Cairo Amenities" total="15,200 EGP" />
         <div className={styles.side}><span className={styles.pill}><Ic n="truck" /><T k="In transit" /></span><Stepper at={3} /><span className={`${styles.ok} ${styles.hot}`}><Ic n="box" /><T k="Record receipt" /><Ic n="hand" className={styles.hand} /></span></div>
       </div>
     </Art>,
     <Art key="b2">
       <div className={styles.rows}>
         <div className={styles.rowsHead}><Ic n="doc" /><T k="Goods received note, PO-2409" /></div>
-        <Qty photo="/catalog/guest-amenities.jpg" name="Shampoo 30 ml" rec={2000} acc={2000} />
-        <Qty photo="/catalog/guest-sewing-kit.jpg" name="Soap bar 25 g" rec={3000} acc={3000} />
+        <Qty name="Shampoo 30 ml" rec={2000} acc={2000} />
+        <Qty name="Soap bar 25 g" rec={3000} acc={3000} />
       </div>
     </Art>,
     <Art key="b3">
@@ -245,7 +229,7 @@ export const VISUALS: Record<"registry" | "approval" | "receiving" | "invoice", 
     </Art>,
     <Art key="b4">
       <div className={styles.split}>
-        <OrderCard po="PO-2409" who="Cairo Amenities" total="15,200 EGP" lines={B_LINES} />
+        <OrderCard po="PO-2409" who="Cairo Amenities" total="15,200 EGP" />
         <div className={styles.side}><span className={`${styles.pill} ${styles.done}`}><Ic n="box" /><T k="Received, 5000 accepted units" /></span><Stepper at={5} done /></div>
       </div>
     </Art>,

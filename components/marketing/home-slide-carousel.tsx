@@ -181,8 +181,6 @@ function OffersVisual(ar: boolean) {
                 {ar ? "أفضل إجمالي" : "Recommended"}
               </motion.span>
             ) : null}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={option.img} alt={option.alt} loading="lazy" />
             <b>{ar ? option.arName : `Option ${option.id}`}</b>
             <div className={styles.metaRow}><span>{ar ? "سعر القطعة" : "Unit price"}</span><span>{money(option.unit)}</span></div>
             <div className={styles.metaRow}><span>{ar ? "التسليم" : "Delivery"}</span><span>{option.delivery} · {option.lead}d</span></div>
@@ -306,8 +304,6 @@ function StockVisual(ar: boolean) {
     <div className={styles.panel}>
       {rows.map((r) => (
         <div key={r.en} className={`${styles.card} ${styles.stockRow}`}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={r.img} alt="" loading="lazy" />
           <div className={styles.stockInfo}>
             <b>{ar ? r.ar : r.en}</b>
             <div className={styles.meter}><i style={{ width: `${Math.round((r.stock / r.par) * 100)}%` }} /></div>
