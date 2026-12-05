@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { OrderStatus } from "@prisma/client";
+import { ActionType, EntityName, type OrderStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
@@ -136,10 +136,13 @@ export async function GET(request: Request) {
   }
 
   const fileName = erpExportFileName(from, to, format);
+  // The audit enums on this schema carry no export-specific members, so the
+  // download is recorded as an ORDER export and the range and format go in
+  // entityId and changes. Adding enum values would need a migration.
   await appendAuditEntry({
-    entityName: "ORDER_EXPORT",
+    entityName: EntityName.ORDER,
     entityId: `${tenantId}:${from}:${to}`,
-    actionType: "ORDER_EXPORT_DOWNLOADED",
+    actionType: ActionType.EXPORT,
     tenantId,
     actorId: user.id,
     actorRole: user.platformRole,
