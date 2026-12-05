@@ -1021,3 +1021,9 @@ html,body{max-width:100%;overflow-x:hidden}
   .app-top-search{min-width:0}
   .app-top-links{grid-row:2;grid-column:1/-1;justify-content:flex-end;flex-wrap:wrap;row-gap:6px}
 }
+
+@media(max-width:640px){
+  .drawer .table td[data-label="Product"]{display:block;text-align:left}
+  .drawer .table td[data-label="Product"]:before{display:block;margin-bottom:3px}
+  .drawer-totals span{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+}
