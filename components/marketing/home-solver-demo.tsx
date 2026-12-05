@@ -112,9 +112,9 @@ export function HomeSolverDemo() {
                   return (
                     <motion.div
                       key={s.supplierRef}
-                      className={`${styles.supplier} ${won ? styles.supplierWon : ""}`}
+                      className={`${styles.supplier} ${won ? styles.supplierWon : ""} ${dim ? styles.supplierOut : ""}`}
                       initial={still ? false : { opacity: 0, y: 16 }}
-                      animate={played ? { opacity: dim ? 0.34 : 1, y: 0, scale: dim ? 0.97 : 1 } : { opacity: 0, y: 16 }}
+                      animate={played ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 16 }}
                       transition={{ duration: 0.3, delay: dim ? 0.42 : 0.04 * i, ease: "easeOut" }}
                     >
                       <b>{supplierLabel(s.supplierRef)}</b>

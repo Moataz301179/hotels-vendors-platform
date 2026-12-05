@@ -27,10 +27,11 @@
 .supplier { background: #251F28; border: 1px solid #4C404E; border-radius: 10px; padding: 6px 4px; display: grid; gap: 2px; text-align: center; min-width: 0; }
 .supplier b { color: #EFEAE1; font-size: 10.5px; white-space: nowrap; }
 .supplierWon { border-color: #A67C1E; box-shadow: 0 0 0 1px #A67C1E; }
-.supMeta { color: #7D7468; font-size: 9.5px; }
-.supPrice { color: #C9C0B2; font-size: 9.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.supplierOut { border-color: #473F50; background: #1D1920; }
+.supMeta { color: #A79C8C; font-size: 10px; }
+.supPrice { color: #DAD8D8; font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .supWon { color: #E3BE6A; font-size: 9.5px; font-weight: 800; }
-.supLost { color: #7D7468; font-size: 9.5px; }
+.supLost { color: #A79C8C; font-size: 9.5px; }
 
 .awardHead { display: grid; gap: 6px; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: #7D7468; border-bottom: 1px solid #4C404E; padding-bottom: 4px; }
 .awardGrid { grid-template-columns: 1.5fr 0.45fr 1fr; align-items: center; }
