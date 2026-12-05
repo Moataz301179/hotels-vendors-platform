@@ -289,8 +289,6 @@ export function HomeSolverDemo() {
                   ? `السجلات المُدخلة ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.map((row) => `${row.type} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`
                   : `Input records ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.map((row) => `${row.type} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`}
               </p>
-              <p className={styles.noteLabel}>{ar ? "ملاحظة المحرّك كما أصدرها (بالإنجليزية)" : "Engine note, as emitted"}</p>
-              <p className={styles.engineNote} dir="ltr" lang="en">{run.explanation.hotel}</p>
             </motion.div>
           ) : null}
 
