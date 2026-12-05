@@ -16,7 +16,14 @@ describe("homepage photographic introduction", () => {
   // The Atelier homepage is rendered by HomepageEditorial, and its process trail must stay labelled as illustrative.
   it("renders the editorial homepage and keeps the process trail labelled as not live proof", () => {
     expect(page).toContain("HomepageEditorial");
-    expect(hovin).toContain("Screens use illustrative sample data and reflect features in development or scope review.");
+    // No status labels or disclaimers anywhere on the site (Mozi): sample, illustrative,
+    // demo, in development and planned are all banned, in both languages.
+    expect(editorial).toContain("<HomeHovinSection />");
+    for (const banned of ["illustrative", "sample data", "in development", "demo", "planned"]) {
+      expect(page.toLowerCase()).not.toContain(banned);
+      expect(editorial.toLowerCase()).not.toContain(banned);
+      expect(hovin.toLowerCase()).not.toContain(banned);
+    }
   });
 
   it("shows the connected evidence path and labels the scenario as illustrative", () => {
