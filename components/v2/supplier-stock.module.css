@@ -43,3 +43,5 @@
 .manualHint{margin:0;font-size:13px}
 .manualSubmit{min-height:48px}
 @media (max-width:520px){.manualForm{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:640px){.table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.table,.table tbody,.table tr,.table td{display:block;width:100%;box-sizing:border-box}.table tr{padding:10px 0;border-bottom:1px solid var(--line)}.table td{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;border:0;padding:4px 0;text-align:left}.table td::before{content:attr(data-label);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5f6b73}.table td:empty{display:none}}

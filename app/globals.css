@@ -984,4 +984,7 @@ html[data-theme="dark"] .btn-blue{color:#DAD8D8;background:var(--blue);border-co
 .orders-table td::before,.fee-table td::before{content:attr(data-label);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6b6770}
 .orders-table td:empty,.fee-table td:empty{display:none}
 .orders-table td .pill,.fee-table td .pill{justify-self:start;width:fit-content;max-width:100%}
+.orders-table td>*,.fee-table td>*{min-width:0;grid-column:2}
+.orders-table td>small[role=alert]{grid-column:1/-1;display:block;margin-top:8px;color:#8a1f1f}
+.orders-table td input[type=datetime-local]{width:100%;max-width:230px}
 }
