@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
+import { Prisma } from "@prisma/client";
 
 /**
  * Supplier-reported ETA acceptance.
@@ -18,6 +19,7 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 
 const UUID_SHAPE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 const BASE64_SHAPE = /^[A-Za-z0-9+/=\s]+$/;
+const DUPLICATE_UUID_MESSAGE = "That ETA identifier is already recorded on another invoice. Each invoice needs the identifier the ETA returned for its own document.";
 
 export async function POST(request: Request, ctx: { params: Promise<{ invoiceId: string }> }) {
   const actor = await getActor();
@@ -62,6 +64,15 @@ export async function POST(request: Request, ctx: { params: Promise<{ invoiceId:
     note,
   };
 
+  const duplicateUuid = await prisma.invoice.findFirst({
+    where: { etaUuid, deletedAt: null, NOT: { id: invoice.id } },
+    select: { invoiceNumber: true },
+  });
+  if (duplicateUuid) {
+    return NextResponse.json({ error: DUPLICATE_UUID_MESSAGE, etaUuid, heldByInvoiceNumber: duplicateUuid.invoiceNumber }, { status: 409 });
+  }
+
+  try {
   const saved = await prisma.$transaction(async (tx) => {
     const updated = await tx.invoice.update({
       where: { id: invoice.id },
@@ -76,7 +87,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ invoiceId:
     const auditLogId = await appendAuditEntry({
       entityName: "INVOICE",
       entityId: invoice.id,
-      actionType: "ETA_ACCEPTANCE_RECORDED",
+      actionType: "SUBMITTED",
       tenantId: invoice.tenantId,
       actorId: actor.id,
       actorRole: actor.platformRole,
@@ -96,4 +107,10 @@ export async function POST(request: Request, ctx: { params: Promise<{ invoiceId:
     provenance,
     auditLogId: saved.auditLogId,
   }, { status: 201 });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return NextResponse.json({ error: DUPLICATE_UUID_MESSAGE, etaUuid }, { status: 409 });
+    }
+    throw error;
+  }
 }

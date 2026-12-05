@@ -10,6 +10,7 @@ import { FinancialAccessDeniedError, requireFinancialAccess } from "@/lib/auth/f
 import { hasResolvedProductEvidence } from "@/lib/catalog/resolved-product-evidence";
 import { toAnonymousQuoteComparison } from "@/lib/procurement/anonymous-commercial-disclosure";
 import { resolveDualPrice, DualPriceEngineError, BUFFER_DEFAULT_RATE_BPS } from "@/lib/fintech/dual-price-engine";
+import { notify } from "@/lib/notifications/service";
 import { z } from "zod";
 
 const quoteInput=z.object({rfqId:z.string().min(1),unitPrice:z.number().finite().positive().max(10_000_000),quantity:z.number().int().positive().max(1_000_000),deliveryFee:z.number().finite().min(0).max(1_000_000),taxAmount:z.number().finite().min(0).max(1_000_000),leadTimeDays:z.number().int().positive().max(365).optional(),validUntil:z.coerce.date().optional(),notes:z.string().trim().max(2000).optional(),creditPrice:z.number().finite().positive().max(10_000_000).optional(),cashPrice:z.number().finite().positive().max(10_000_000).optional(),supplierConfirmedConversion:z.boolean().optional()});
@@ -92,6 +93,10 @@ export async function POST(req:Request){
   await appendNetworkTransactionEvent(tx,{tenantId:rfq.tenantId,rootRfqId:rfq.id,sourceEntityName:'PROCUREMENT_QUOTE',sourceEntityId:created.id,eventType:'SUBMITTED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'VERIFIED_VENDOR_RESPONSE',payload:{quantity,unitPrice,deliveryFee:Number(b.deliveryFee),taxAmount:Number(b.taxAmount),validUntil:b.validUntil?.toISOString()??null,creditPrice:dualPrice.creditPrice,cashPrice:dualPrice.cashPrice,scenario:dualPrice.scenario},auditLogId});
   return created;
  });
+ // A vendor has responded: tell the buyer. Persisted in-app after the
+ // commercial transaction commits, so a notification failure can never roll
+ // back a response.
+ try{await notify({tenantId:rfq.tenantId,userId:rfq.buyerId,type:"SYSTEM",channel:"IN_APP",entityType:"RFQ",entityId:rfq.id,subject:"Vendor responded to RFQ-"+rfq.id.slice(-8).toUpperCase(),body:"A verified vendor recorded a commercial response. Open the request to compare it."});}catch{}
  return NextResponse.json({quote,cost:costBreakdown(quote)},{status:201});
  }catch(error){
   if(error instanceof Error&&error.message.startsWith('DUAL_PRICE_'))return NextResponse.json({error:'The submitted credit/cash price pair is not usable.',detail:error.message.slice('DUAL_PRICE_'.length)},{status:400});

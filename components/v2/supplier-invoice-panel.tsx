@@ -12,6 +12,7 @@ type Order = {
   status: string;
   currency: string;
   subtotal: number | string | null;
+  shippingCost: number | string | null;
   vatAmount: number | string | null;
   total: number | string | null;
   invoices: Invoice[];
@@ -67,7 +68,7 @@ export function SupplierInvoicePanel() {
           invoiceNumber: number,
           orderId: order.id,
           issueDate: new Date().toISOString(),
-          subtotal: Number(order.subtotal ?? 0),
+          subtotal: Number(order.subtotal ?? 0) + Number(order.shippingCost ?? 0),
           vatAmount: Number(order.vatAmount ?? 0),
           total: Number(order.total ?? 0),
         }),
@@ -166,7 +167,8 @@ export function SupplierInvoicePanel() {
           <h3 id="supplier-invoice-issue">{order.orderNumber}</h3>
           <p>The amounts below are the order's recorded values and cannot be edited here. A total that does not reconcile with the order is rejected.</p>
           <div className={styles.facts}>
-            <div className={styles.fact}><span>Subtotal</span><strong>{money(order.subtotal)} {order.currency}</strong></div>
+            <div className={styles.fact}><span>Merchandise</span><strong>{money(order.subtotal)} {order.currency}</strong></div>
+            <div className={styles.fact}><span>Delivery</span><strong>{money(order.shippingCost)} {order.currency}</strong></div>
             <div className={styles.fact}><span>VAT</span><strong>{money(order.vatAmount)} {order.currency}</strong></div>
             <div className={styles.fact}><span>Total</span><strong>{money(order.total)} {order.currency}</strong></div>
             <div className={styles.fact}><span>ETA acceptance</span><strong>Recorded by you after issuing</strong></div>
