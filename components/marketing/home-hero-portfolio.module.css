@@ -562,3 +562,15 @@
   .hero[data-hero-variant="d"] .vctas { position: static; margin-top: 22px; }
   .hero[data-hero-variant] .vlead { font-size: 14px; }
 }
+
+/* 390 fit: the controls must sit inside the first screen on every treatment */
+@media (max-width: 560px) {
+  .hero[data-hero-variant] .vhead { padding-bottom: 26px; }
+  .hero[data-hero-variant="a"] .vhead h1 { font-size: clamp(27px,7.6vw,33px); }
+  .hero[data-hero-variant="b"] .vhead h1 { font-size: clamp(26px,7.4vw,32px); }
+  .hero[data-hero-variant="c"] .vhead h1 { font-size: clamp(32px,9.4vw,40px); }
+  .hero[data-hero-variant="d"] .vhead h1 { font-size: clamp(27px,7.6vw,33px); }
+  .hero[data-hero-variant] .vlead { margin-top: 10px; font-size: 13.5px; }
+  .hero[data-hero-variant] .vctas { margin-top: 16px; }
+  .hero[data-hero-variant="d"] .vctas { margin-top: 16px; }
+}
