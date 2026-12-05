@@ -56,3 +56,24 @@
   .btn { padding: 16px 26px; font-size: 15px; }
   .alt { font-size: 15px; }
 }
+
+/* the site's own h1 and link rules are more specific than a module class in some
+   places, so the shell states its type and button shape explicitly */
+.hero h1 {
+  font-family: var(--hv-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-size: 74px; line-height: 1.03; font-weight: 600; letter-spacing: -.028em;
+  color: #F6F2EA; margin: 0; max-width: 860px;
+}
+.hero a.btn {
+  border-radius: 999px;
+  background: #A67C1E;
+  color: #18181B;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 18px 34px;
+}
+.hero a.alt { border-bottom: 1px solid rgba(246,242,234,.45); }
+@media (max-width: 520px) {
+  .hero h1 { font-size: 42px; line-height: 1.06; letter-spacing: -.03em; }
+  .hero a.btn { padding: 16px 26px; font-size: 15px; }
+}
