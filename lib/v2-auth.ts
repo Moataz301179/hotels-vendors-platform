@@ -28,7 +28,16 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
   const cu = await currentUser();
   if (!cu) return null;
   const primaryEmail = cu.emailAddresses.find(address => address.id === cu.primaryEmailAddressId);
-  if (!primaryEmail) return null;
+  // Phone identities (supplier sign-up) resolve by phone when Clerk holds no
+  // email for the session. The email path below is untouched: an identity that
+  // carries an email never reaches the phone branch.
+  const phoneNumbers = cu.phoneNumbers ?? [];
+  const primaryPhone =
+    phoneNumbers.find(number => number.id === cu.primaryPhoneNumberId) ?? phoneNumbers[0] ?? null;
+  if (!primaryEmail) {
+    if (!primaryPhone) return null;
+    return resolveActorByPhone(userId, primaryPhone, allowPending);
+  }
   // Bind database authorization to the Clerk-assigned primary identity.
   // Active users require a verified primary email. A user still completing
   // onboarding is let through ONLY when allowPending is set, and only by the
@@ -161,5 +170,39 @@ export async function requireActorRole(allowedRoles: PlatformRole[]) {
   const user = await getActor();
   if (!user) redirect("/login");
   if (!allowedRoles.includes(user.platformRole)) redirect("/dashboard?access=denied");
+  return user;
+}
+
+/** Digits only, leading plus kept, so +20 106 000 1828 and +201060001828 match. */
+export function normalizePhone(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const digits = value.replace(/[^0-9]/g, "");
+  if (digits.length < 8) return null;
+  return `+${digits}`;
+}
+
+/**
+ * Actor resolution for a session whose identity is a phone number.
+ *
+ * Deliberately narrower than the email path. A phone identity never provisions
+ * an account and never claims an unbound row: the row must already carry this
+ * Clerk subject. Active users require a verified phone. Every status and
+ * deletion gate is the same as the email path.
+ */
+async function resolveActorByPhone(
+  userId: string,
+  primaryPhone: { phoneNumber: string | null; verification?: { status?: string } | null },
+  allowPending: boolean,
+): Promise<User | null> {
+  const phone = normalizePhone(primaryPhone.phoneNumber);
+  if (!phone) return null;
+  const isVerified = primaryPhone.verification?.status === "verified";
+  const user = await prisma.user.findUnique({ where: { phone } });
+  if (!user) return null;
+  if (!user.clerkUserId || user.clerkUserId !== userId) return null;
+  if (user.deletedAt) return null;
+  if (user.status === "PENDING_VERIFICATION") return allowPending ? user : null;
+  if (user.status !== "ACTIVE") return null;
+  if (!isVerified) return null;
   return user;
 }
