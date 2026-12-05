@@ -109,6 +109,9 @@
 }
 
 .h3 {
+  /* globals.css sets a colour on every h3, which beats inheritance and left the
+     headline ink-on-ink on the dark panels. Pin it to the panel ground ink. */
+  color: var(--ground-ink);
   margin: 12px 0 0;
   font-family: var(--serif);
   font-weight: 600;
