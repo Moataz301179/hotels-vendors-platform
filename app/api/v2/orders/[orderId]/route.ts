@@ -54,7 +54,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ord
       },
       invoices: {
         where: { deletedAt: null },
-        select: { id: true, invoiceNumber: true, status: true, etaStatus: true, issueDate: true },
+        select: { id: true, invoiceNumber: true, status: true, etaStatus: true, issueDate: true, total: true, currency: true },
       },
     },
   });

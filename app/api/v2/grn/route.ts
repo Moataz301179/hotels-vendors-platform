@@ -8,6 +8,7 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acceptance";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
+import { notifyOrderTransition } from "@/lib/orders/notify";
 import { supplierFeeFromMerchandise } from '@/lib/procurement/order-fee';
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
@@ -288,9 +289,23 @@ export async function POST(req: Request) {
         payload: { grnNumber: grn.grnNumber, grnStatus: grn.status, orderStatus: checked.orderStatus, lineItemCount: grn.lineItems.length, evidenceRecordIds: evidence.map((record) => record.id) },
         auditLogId: grnAuditLogId,
       });
-      return { grn, orderStatus: checked.orderStatus, feeDocumentId: feeDocument?.id ?? null };
+      return { grn, orderStatus: checked.orderStatus, feeDocumentId: feeDocument?.id ?? null, notify: { orderId: order.id, tenantId: order.tenantId, requesterId: order.requesterId, supplierId: order.supplierId, orderNumber: order.orderNumber, from: order.status } };
     });
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.status });
+    // A recorded receipt changes the order state, so both sides hear about it.
+    // The receipt itself is already committed; a notification failure must not
+    // turn a recorded receipt into an error.
+    if ("notify" in result) {
+      try {
+        await notifyOrderTransition({
+          ...(result.notify as NonNullable<typeof result.notify>),
+          to: result.orderStatus,
+          actorId: actor.id,
+          actorRole: actor.platformRole,
+          allowExternal: false,
+        });
+      } catch {}
+    }
     return NextResponse.json({
       grn: publicGrn(result.grn),
       orderStatus: result.orderStatus,

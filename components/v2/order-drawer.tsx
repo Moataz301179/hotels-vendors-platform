@@ -60,7 +60,7 @@ type OrderDetail = {
   department?: { name: string };
   items: OrderItem[];
   approvals: Approval[];
-  invoices: { id: string; invoiceNumber: string; status: string; etaStatus: string | null; issueDate: string | null }[];
+  invoices: { id: string; invoiceNumber: string; status: string; etaStatus: string | null; issueDate: string | null; total?: number | string | null }[];
   receipts: Receipt[];
 };
 
@@ -158,10 +158,10 @@ export function OrderDrawer({
                     <tbody>
                       {order.items.map((item) => (
                         <tr key={item.id}>
-                          <td><strong>{item.product.name}</strong><br /><small className="muted">{item.product.sku}</small></td>
-                          <td>{item.quantity} {item.product.unitOfMeasure}</td>
-                          <td>{item.receivedQuantity ?? 0}</td>
-                          <td>{money(item.unitPrice)}</td>
+                          <td data-label="Product"><strong>{item.product.name}</strong><br /><small className="muted">{item.product.sku}</small></td>
+                          <td data-label="Ordered">{item.quantity} {item.product.unitOfMeasure}</td>
+                          <td data-label="Received">{item.receivedQuantity ?? 0}</td>
+                          <td data-label="Unit price">{money(item.unitPrice)}</td>
                         </tr>
                       ))}
                       {order.items.length === 0 && (
@@ -229,6 +229,7 @@ export function OrderDrawer({
                         <strong>{invoice.invoiceNumber}</strong>
                         <span className="pill">{invoice.status}</span>
                         <small className="muted">{invoice.etaStatus ?? 'ETA status unrecorded'}</small>
+                        <small className="muted">{invoice.total == null ? 'Amount not recorded on this invoice' : `${Number(invoice.total).toLocaleString('en-EG')} ${order.currency || 'EGP'}`}</small>
                       </li>
                     ))}
                   </ul>

@@ -25,6 +25,8 @@ type StockRow = {
 type UploadResult = { rows: StockRow[]; errors: string[] };
 type StoredStock = { stockId:string; productName:string|null; sku:string; quantity:number; unitOfMeasure:string; creditPrice:number|null; cashPrice:number|null; location:string; capturedAt:string };
 
+const PREVIEW_NOTES = 'Excel stock preview';
+
 export function SupplierStockClient() {
   const [file, setFile] = useState<File | null>(null);
   const [results, setResults] = useState<StockRow[]>([]);
@@ -114,6 +116,7 @@ export function SupplierStockClient() {
           source: 'EXCEL',
           mode: 'CONFIRM',
           expectedPreviewHash: previewHash,
+          notes: PREVIEW_NOTES,
           items: rows.map((row) => ({
             sku: row.sku,
             supplierSku: row.sku,
@@ -134,7 +137,7 @@ export function SupplierStockClient() {
       if (data.errors?.length) setErrors(data.errors.map((entry) => `${entry.sku}: ${entry.error}`));
       await loadInventory();
     } catch (e) {
-      setErrors([e instanceof Error ? e.message : 'Stock save failed']);
+      setErrors([e instanceof Error && e.message === 'STOCK_PREVIEW_CONFIRMATION_REQUIRED' ? 'The workbook changed since it was checked. Validate and preview it again before saving.' : e instanceof Error ? e.message : 'Stock save failed']);
     } finally {
       setSaving(false);
     }
@@ -147,7 +150,7 @@ export function SupplierStockClient() {
     try {
       const res = await parseExcel(file);
       const items=res.rows.map(row=>({sku:row.sku,supplierSku:row.sku,barcode:row.barcode||null,size:row.size,batch:row.batch,expiry:row.expiry,quantity:row.qty,unitOfMeasure:unit,location:stockLocation,creditPrice:row.creditPrice,cashPrice:row.cashPrice}));
-      const preview=await requestJson<{previewHash:string;rows:Array<{supplierSku:string;valid:boolean;errors:string[]}>;errors:Array<{row:number;sku:string;errors:string[]}>}>('/api/v2/supplier/stock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({source:'EXCEL',mode:'PREVIEW',items,notes:'Desktop Excel stock preview'})});
+      const preview=await requestJson<{previewHash:string;rows:Array<{supplierSku:string;valid:boolean;errors:string[]}>;errors:Array<{row:number;sku:string;errors:string[]}>}>('/api/v2/supplier/stock',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({source:'EXCEL',mode:'PREVIEW',items,notes:PREVIEW_NOTES})});
       const bySku=new Map(preview.rows.map(row=>[row.supplierSku,row]));
       setResults(res.rows.map(row=>{const server=bySku.get(row.sku);return {...row,blocked:server?!server.valid:row.blocked,blockReason:server?.errors.join(', ')||row.blockReason}}));
       setErrors([...res.errors,...preview.errors.map(error=>`Row ${error.row}: ${error.errors.join(', ')}`)]);

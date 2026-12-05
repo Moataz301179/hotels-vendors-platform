@@ -40,6 +40,7 @@ type OrderRow = {
 
 const fmt = (v: number | string | null) => (v == null ? '—' : Number(v) || 0);
 const etaTone = (s: string) => (s === 'ACCEPTED' ? styles.toneGreen : s === 'REJECTED' ? styles.toneRed : styles.toneAmber);
+const factoringLabel = (s: string) => s === 'NOT_FACTORABLE' ? 'Not factorable' : s === 'FACTORED' ? 'Factored' : s === 'PENDING' ? 'Pending' : s.replace(/_/g, ' ').toLowerCase().replace(/^./, (c) => c.toUpperCase());
 const factoringTone = (s: string) => (s === 'FACTORABLE' || s === 'OFFERED' ? styles.toneGreen : s === 'BLOCKED' ? styles.toneRed : styles.toneAmber);
 
 export function InvoicesClient() {
@@ -123,7 +124,7 @@ export function InvoicesClient() {
                   <td>{orderNumber}</td>
                   <td className={styles.uuid}>{invoice.etaUuid ?? 'Not assigned'}</td>
                   <td><span className={`chip ${etaTone(invoice.etaStatus)}`}>{invoice.etaStatus}</span></td>
-                  <td><span className={`chip ${factoringTone(invoice.factoringStatus)}`}>{invoice.factoringStatus}</span></td>
+                  <td><span className={`chip ${factoringTone(invoice.factoringStatus)}`}>{factoringLabel(invoice.factoringStatus)}</span></td>
                   <td className={styles.numeric}>{fmt(invoice.total).toLocaleString('en-EG')} EGP</td>
                   <td>{invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString('en-EG') : '90 days'}</td>
                 </tr>

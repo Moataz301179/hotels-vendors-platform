@@ -48,6 +48,15 @@ const BODIES: Record<string, string> = {
   CANCELLED: "was cancelled.",
 };
 
+// The supplier reads the same events from the other side of the order, so the
+// wording must not describe the supplier as the buyer's property.
+const SUPPLIER_BODIES: Record<string, string> = {
+  CONFIRMED: "was released to you for fulfilment.",
+  IN_TRANSIT: "was dispatched and is on its way to the buyer.",
+  PARTIALLY_DELIVERED: "was partially delivered to the buyer. A goods receipt note records the accepted quantity.",
+  DELIVERED: "was delivered and received by the buyer.",
+};
+
 function notificationTypeFor(to: string): NotificationType {
   if (to === "DELIVERED" || to === "PARTIALLY_DELIVERED" || to === "IN_TRANSIT" || to === "CONFIRMED" || to === "APPROVED") return "ORDER_UPDATE";
   if (to === "DISPUTED") return "DISPUTE_OPEN";
@@ -63,6 +72,7 @@ export async function notifyOrderTransition(input: OrderTransition): Promise<voi
   const type = notificationTypeFor(to);
   const subject = `${SUBJECTS[to] ?? "Order update"} — ${orderNumber}`;
   const body = `Order ${orderNumber} ${BODIES[to] ?? "changed status."} (${from} → ${to})`;
+  const supplierBody = `Order ${orderNumber} ${SUPPLIER_BODIES[to] ?? BODIES[to] ?? "changed status."} (${from} → ${to})`;
 
   // Hotel requester: durable in-app record. Email only when permitted.
   try {
@@ -83,19 +93,21 @@ export async function notifyOrderTransition(input: OrderTransition): Promise<voi
 
   // Supplier: in-app only, external suppressed until final release.
   try {
+    // Supplier users live in the supplier's own tenant, not the buyer's, so the
+    // lookup must not be scoped to the order tenant or it finds nobody.
     const supplierUsers = await prisma.user.findMany({
-      where: { tenantId, supplierId, deletedAt: null },
-      select: { id: true },
+      where: { supplierId, deletedAt: null },
+      select: { id: true, tenantId: true },
       take: 20,
     });
     for (const user of supplierUsers) {
       await notify({
-        tenantId,
+        tenantId: user.tenantId,
         userId: user.id,
         type,
         channel: "IN_APP",
         subject,
-        body,
+        body: supplierBody,
         entityType: "ORDER",
         entityId: orderId,
         suppressExternal: true,

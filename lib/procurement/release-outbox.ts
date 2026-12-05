@@ -47,7 +47,7 @@ export async function persistReleaseIntent(
       channel: input.channel,
       subject: "Order released to supplier",
       body:
-        `Order ${input.orderReference} was released by ${input.releasedById} ` +
+        `Order ${input.orderReference} was released to the supplier ` +
         `(${input.releasedByRole}). Dispatch is provider-controlled and retried; ` +
         `no exactly-once external delivery is claimed.`,
       // sentAt stays null until dispatch runs after commit.
