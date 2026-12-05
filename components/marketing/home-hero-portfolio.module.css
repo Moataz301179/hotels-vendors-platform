@@ -506,7 +506,7 @@
    Spec section 4: hero budget 900-990px at 1440, no sticky stage. Four treatments,
    keyed on data-hero-variant. Background colours rendered: #18181B and #F6F2EA only.
    Scrims are gradients keyed to the photo, no band edge. */
-.hero[data-hero-variant] { position: relative; height: clamp(760px, 88svh, 990px); overflow: hidden; background: #18181B; }
+.hero[data-hero-variant] { position: relative; height: clamp(760px, 100svh, 990px); overflow: hidden; background: #18181B; }
 .hero[data-hero-variant] .vstage { position: absolute; inset: 0; background: #18181B; }
 .hero[data-hero-variant] .vphoto { object-fit: cover; object-position: 50% 45%; }
 .hero[data-hero-variant] .vscrim { position: absolute; inset: 0; }
