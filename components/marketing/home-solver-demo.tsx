@@ -73,7 +73,7 @@ export function HomeSolverDemo() {
       }
       return won
         ? `${supplierLabel(supplier)}: one delivery fee of ${egp(v.fee)} across ${v.items} items`
-        : `${supplierLabel(supplier)}: awarded nothing, and adding it would have added a ${egp(v.fee)} delivery fee`;
+        : `${supplierLabel(supplier)}: awarded nothing, and adding it would have added an ${egp(v.fee)} delivery fee`;
     })
     .join(" · ");
 
