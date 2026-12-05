@@ -1,0 +1,500 @@
+/* Section 6, the five advantage panels.
+   Approved palette only: Paper #EFEAE1 · Surface #F6F2EA · Ink #262027 ·
+   Stone #D8D0C2 · Secondary #6B5D6B · Tint #C8BECA.
+   No white grounds, no blue, no gold, no dark-theme branch.
+   Logical properties throughout: the Arabic layout is a real RTL layout. */
+
+.root {
+  --paper: #efeae1;
+  --surface: #f6f2ea;
+  --ink: #262027;
+  --stone: #d8d0c2;
+  --quiet: #6b5d6b;
+  --tint: #c8beca;
+  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  border-block-start: 1px solid var(--stone);
+}
+
+.panel {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+  padding-block: clamp(40px, 4.4vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: center;
+  min-height: min(66svh, 620px);
+}
+
+.panel + .panel {
+  border-block-start: 1px solid var(--stone);
+}
+
+/* ---------- text column ---------- */
+
+.copy {
+  min-width: 0;
+}
+
+.number {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(34px, 3.6vw, 54px);
+  line-height: 1;
+  color: var(--stone);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.h3 {
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(28px, 2.9vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+
+.line {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--quiet);
+  max-width: 42ch;
+}
+
+/* ---------- the card ---------- */
+
+.stage {
+  min-width: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--stone);
+}
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 20px;
+  border-block-end: 1px solid var(--stone);
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.cardMeta {
+  margin-inline-start: auto;
+  font-size: 11.5px;
+  color: var(--quiet);
+}
+
+.cardFoot {
+  padding: 12px 20px;
+  border-block-start: 1px solid var(--stone);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--quiet);
+}
+
+.cardState {
+  padding: 13px 20px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.check {
+  flex: none;
+  color: currentColor;
+}
+
+/* ---------- 01 offers ---------- */
+
+.offerStack {
+  padding-inline: 20px;
+}
+
+.offerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding-block: 16px;
+  border-block-end: 1px solid rgb(216 208 194 / 55%);
+}
+
+.offerRow:last-child {
+  border-block-end: 0;
+}
+
+.offerWho {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.offerName {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.offerNote {
+  font-size: 11.5px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.offerMoney {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.offerMoney b {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.offerMoney span {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.offerState {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  min-block-size: 1em;
+}
+
+/* the awarded row carries the whole card */
+.offerRow[data-state="awarded"] {
+  background: var(--ink);
+  color: var(--surface);
+  padding-inline: 14px;
+  margin-inline: -14px;
+  border-block-end-color: transparent;
+}
+
+.offerRow[data-state="awarded"] .offerMoney span,
+.offerRow[data-state="awarded"] .offerState {
+  color: var(--tint);
+}
+
+.offerRow[data-state="awarded"] .offerState {
+  letter-spacing: 0.1em;
+}
+
+.offerRow[data-state="cheapest"] .offerState {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- 02 cost ---------- */
+
+.costBody {
+  padding: 20px;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 14px;
+  padding-block: 9px;
+  font-size: 12.5px;
+}
+
+.barLabel {
+  color: var(--quiet);
+}
+
+.barTrack {
+  display: block;
+  block-size: 18px;
+  background: rgb(216 208 194 / 55%);
+}
+
+.barTrack > i {
+  display: block;
+  block-size: 100%;
+  background: var(--quiet);
+}
+
+.barRow[data-tone="flag"] .barTrack > i {
+  background: var(--ink);
+}
+
+.barValue {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.barRow[data-tone="flag"] .barValue {
+  font-weight: 700;
+}
+
+.delta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-block-start: 18px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--stone);
+}
+
+.delta b,
+.matchState {
+  /* the face's word space closes up at small sizes, so "EGP 598" would read as
+     "EGP598". Give every money string a real gap. */
+  word-spacing: 0.14em;
+}
+
+.delta b {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 34px);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.delta span {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--quiet);
+  max-width: 18ch;
+}
+
+/* ---------- 03 matching ---------- */
+
+/* the three documents read as one set of ids, not as tabs */
+.docSet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+  inline-size: 100%;
+}
+
+.doc {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+[dir="rtl"] .docLatin {
+  /* the Arabic conjunction sits flush against the id otherwise */
+  margin-inline: 0.22em;
+}
+
+.doc + .doc::before {
+  content: "·";
+  margin-inline: 8px;
+  color: var(--stone);
+}
+
+.matchHead,
+.matchRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 46px)) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding-inline: 20px;
+}
+
+.matchHead {
+  padding-block: 10px 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.matchHead > span:not(:first-child):not(:last-child) {
+  text-align: end;
+}
+
+.matchRow {
+  padding-block: 13px;
+  border-block-end: 1px solid rgb(216 208 194 / 55%);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.matchRow:last-child {
+  border-block-end: 0;
+}
+
+.matchItem {
+  font-weight: 500;
+}
+
+.matchQty {
+  text-align: end;
+  color: var(--quiet);
+}
+
+.matchState {
+  text-align: end;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.matchRow[data-state="held"] {
+  background: rgb(200 190 202 / 32%);
+}
+
+.matchRow[data-state="held"] .matchState {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.matchRow[data-state="held"] .matchQty:nth-of-type(2) {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- 04 eta ---------- */
+
+.checkList {
+  padding: 8px 20px 4px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 12px;
+  border-block-end: 1px solid rgb(216 208 194 / 55%);
+  font-size: 13px;
+}
+
+.checkRow:last-child {
+  border-block-end: 0;
+}
+
+.checkMark {
+  display: inline-flex;
+  color: var(--ink);
+}
+
+/* ---------- 05 funding ---------- */
+
+.fundingAmount {
+  padding: 18px 20px 4px;
+  font-family: var(--serif);
+  font-size: clamp(40px, 4vw, 58px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.attachRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px 20px;
+}
+
+.attach {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--stone);
+  font-size: 11.5px;
+  /* same narrow word space as the money strings: the Arabic label and the
+     Latin id would otherwise touch */
+  word-spacing: 0.14em;
+}
+
+.attachLabel {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+/* ---------- 390 ---------- */
+
+@media (max-width: 900px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-block: 40px;
+    gap: 20px;
+  }
+
+  .h3 {
+    max-width: 22ch;
+  }
+
+  .offerMoney b {
+    font-size: 26px;
+  }
+
+  .barRow {
+    grid-template-columns: 84px minmax(0, 1fr) 52px;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+
+  .matchHead,
+  .matchRow {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 36px) minmax(0, 0.9fr);
+    gap: 6px;
+    padding-inline: 14px;
+  }
+
+  .matchHead {
+    font-size: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  .matchState {
+    font-size: 10px;
+  }
+
+  .cardHead,
+  .offerStack,
+  .costBody,
+  .checkList,
+  .attachRow,
+  .cardFoot {
+    padding-inline: 14px;
+  }
+
+  .fundingAmount {
+    padding-inline: 14px;
+  }
+
+  .doc {
+    font-size: 10px;
+  }
+}

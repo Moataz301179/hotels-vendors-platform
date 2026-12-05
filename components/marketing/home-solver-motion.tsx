@@ -208,14 +208,14 @@ export function HomeSolverMotion({
                     key={label}
                     className={styles.beatItem}
                     data-active={beatOpacity[index] > 0.5}
-                    style={{ opacity: 0.34 + beatOpacity[index] * 0.66 }}
+                    style={{ opacity: 0.62 + beatOpacity[index] * 0.38 }}
                   >
                     <span className={styles.beatMark} aria-hidden="true" style={{ transform: `scaleY(${0.35 + beatOpacity[index] * 0.65})` }} />
                     <span className={styles.beatText}>
                       <span className={styles.beatLabel}>{label}</span>
                       <span
                         className={styles.beatLine}
-                        style={{ opacity: 0.4 + beatOpacity[index] * 0.6 }}
+                        style={{ opacity: 0.62 + beatOpacity[index] * 0.38 }}
                       >
                         {t.beatLines[index]}
                       </span>

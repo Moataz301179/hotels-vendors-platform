@@ -35,7 +35,7 @@ import {
   HomeSupplierStrip,
   type ListedSupplierPhoto,
 } from "./home-hero-portfolio";
-import { HomeSlideCarousel } from "./home-slide-carousel";
+import { HomeWorkspace } from "./home-workspace";
 import { HomeSolverMotion } from "./home-solver-motion";
 import { HomeDecisionView } from "./home-decision-view";
 import { HomeHovinSection } from "./home-hovin";
@@ -367,9 +367,9 @@ export function HomepageEditorial({
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
 
+      <HomeWorkspace locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
 
-      <HomeSlideCarousel />
       <HomeDecisionView />
 
       <HomeAudience />
