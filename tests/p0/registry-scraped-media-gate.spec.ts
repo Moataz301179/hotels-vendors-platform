@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { SCRAPED_SUPPLIER_MEDIA_ENABLED } from "@/lib/catalog/scraped-media-gate";
 import { REGISTRY_ENTRIES } from "@/lib/registry/registry-data";
@@ -9,22 +9,40 @@ import { REGISTRY_ENTRIES } from "@/lib/registry/registry-data";
 const pageSource = readFileSync(join(process.cwd(), "app/(marketing)/suppliers/registry/page.tsx"), "utf8");
 const componentSource = readFileSync(join(process.cwd(), "components/marketing/company-pages/registry-page.tsx"), "utf8");
 
+function walk(dir: string): string[] {
+  const out: string[] = [];
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) {
+      if (full.includes("/catalog")) continue; // catalogue surfaces keep their images
+      out.push(...walk(full));
+    } else if (full.endsWith(".tsx")) out.push(full);
+  }
+  return out;
+}
+
 describe("public supplier registry scraped-media gate", () => {
   it("is off by default", () => {
     expect(process.env.HV_SCRAPED_SUPPLIER_MEDIA).not.toBe("1");
     expect(SCRAPED_SUPPLIER_MEDIA_ENABLED).toBe(false);
   });
 
-  it("only passes supplier media through when the gate is enabled", () => {
+  it("renders initials only, with no supplier imagery on the marketing page", () => {
     expect(pageSource).toContain("RegistryPage");
-    expect(componentSource).toContain("SCRAPED_SUPPLIER_MEDIA_ENABLED");
-    // a logo is rendered only behind the gate, and only when the entry carries one
-    expect(componentSource).toMatch(/SCRAPED_SUPPLIER_MEDIA_ENABLED\s*&&\s*entry\.logo/);
-    // no ungated logo path
+    // the gate no longer reaches this page at all: no logo, no hero, no image tag
+    expect(componentSource).not.toContain("SCRAPED_SUPPLIER_MEDIA_ENABLED");
+    expect(componentSource).not.toMatch(/entry\.logo/);
     expect(componentSource).not.toMatch(/^\s*logo:\s*visual/m);
-    // the ported page renders no scraped or curated supplier imagery at all
     expect(componentSource).not.toMatch(/heroImage/);
     expect(componentSource).not.toMatch(/supplier-visuals-curated/);
+  });
+
+  it("no marketing component renders a supplier-owned or catalogue image path", () => {
+    const files = [...walk("app/(marketing)"), ...walk("components/marketing")];
+    const offenders = files.filter((f) =>
+      /<(?:Image|img)[^>]*["']\/(?:catalog|catalog-approved|catalog-approved-3k|assets\/suppliers)\//.test(readFileSync(f, "utf8")),
+    );
+    expect(offenders, offenders.join(", ")).toEqual([]);
   });
 
   it("keeps factual listings and website links with the gate off", () => {

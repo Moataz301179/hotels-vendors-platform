@@ -59,7 +59,11 @@ describe("approved homepage product story", () => {
   it("places the unchanged supplier strip immediately after the story", () => {
     expect(editorial.indexOf("<HomeAdvantages />")).toBeLessThan(editorial.indexOf("<HomeSupplierStrip"));
     expect(editorial.indexOf("<HomeSupplierStrip")).toBeLessThan(editorial.indexOf("<HomeCategoryStrip"));
-    expect(hero).toContain("Listed suppliers on the HotelsVendors registry. Photos are the suppliers' own product shots.");
+    // the strip keeps its names and carries no supplier photography
+    expect(hero).toContain("Listed suppliers on the HotelsVendors registry.");
+    expect(hero).not.toContain("Photos are the suppliers' own product shots");
+    expect(hero).not.toMatch(/<Image[^>]*sup\.image/);
+    expect(hero).not.toMatch(/<(?:Image|img)[^>]*["']\/(?:catalog|catalog-approved|catalog-approved-3k|assets\/suppliers)\//);
   });
 
   it("classifies public navigation into the five approved groups", () => {

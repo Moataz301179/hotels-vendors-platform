@@ -33,7 +33,11 @@ describe("homepage network entry (legacy unmounted component)", () => {
     expect(hero).not.toContain("HOTEL PURCHASING, CONSIDERED");
     expect(hero).not.toContain("Hotel purchasing, considered");
     // Approved flip hero: scroll-linked vertical 3D flip from lobby photo to dashboard + HOVIN phone.
-    expect(hero).toContain("/atelier-lobby.jpg");
+    // marketing pages render no supplier-owned or unlicensed photography
+    expect(hero).not.toContain("/atelier-lobby.jpg");
+    expect(hero).not.toContain("/assets/suppliers/");
+    expect(hero).not.toContain("/catalog-approved/");
+    expect(hero).not.toMatch(/<Image[^>]*sup\.image/);
     expect(hero).toContain('<Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>');
     expect(hero).toContain('<Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>');
     // Role entry panels stay below the hero.
