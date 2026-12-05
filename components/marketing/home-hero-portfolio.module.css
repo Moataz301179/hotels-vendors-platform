@@ -625,3 +625,45 @@
 @media (max-width: 899px) {
   .hero[data-hero-variant] .vhead { padding-bottom: 118px; }
 }
+
+/* ===== Hero shape (Mozi 2026-12-05, 14:30): one lit subject in the lower half,
+   the headline in the dead black above it. Full-bleed #18181B ground, the subject
+   at its native portrait ratio with its own edges falling into the black, no panel,
+   no band, no vignette ring. The light on the subject is the only bright thing
+   besides the type. */
+.hero[data-hero-variant] { background: #18181B; }
+.hero[data-hero-variant] .vstage {
+  position: absolute; left: 50%; right: auto; top: auto; bottom: 0;
+  width: auto; height: 58%;
+  aspect-ratio: 640 / 960;
+  transform: translateX(-48%);
+  background: transparent;
+}
+.hero[data-hero-variant] .vphoto {
+  object-fit: cover;
+  object-position: 50% 50%;
+  -webkit-mask-image: radial-gradient(78% 74% at 50% 52%, #000 52%, rgba(0,0,0,.55) 76%, transparent 96%);
+  mask-image: radial-gradient(78% 74% at 50% 52%, #000 52%, rgba(0,0,0,.55) 76%, transparent 96%);
+}
+.hero[data-hero-variant] .vscrim { display: none; }
+.hero[data-hero-variant] .vhead {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; text-align: left;
+  padding: clamp(48px, 9vh, 108px) clamp(26px, 7vw, 132px) 0;
+}
+.hero[data-hero-variant] .vhead h1 { max-width: 720px; font-size: clamp(34px, 4.2vw, 62px); }
+.hero[data-hero-variant] .vlead { margin-top: 16px; max-width: 32ch; }
+.hero[data-hero-variant] .vctas { margin-top: 26px; }
+.hero[data-hero-variant="b"] .vhead { align-items: center; text-align: center; padding-inline: clamp(20px, 6vw, 80px); }
+.hero[data-hero-variant="b"] .vhead h1 { max-width: 780px; }
+.hero[data-hero-variant="b"] .vctas { justify-content: center; }
+.hero[data-hero-variant="c"] .vhead h1 { font-size: clamp(40px, 6vw, 88px); max-width: 900px; line-height: 0.98; }
+.hero[data-hero-variant="d"] .vhead h1::before { content: ""; display: block; width: min(320px, 50%); height: 1px; background: #A67C1E; margin-bottom: clamp(16px, 2vw, 26px); }
+@media (max-width: 899px) {
+  .hero[data-hero-variant] .vstage { height: 46%; transform: translateX(-50%); }
+  .hero[data-hero-variant] .vhead { padding: 92px 20px 0; }
+  .hero[data-hero-variant] .vhead h1 { font-size: clamp(28px, 7.8vw, 36px); max-width: none; }
+  .hero[data-hero-variant="c"] .vhead h1 { font-size: clamp(30px, 9vw, 42px); }
+  .hero[data-hero-variant] .vlead { margin-top: 10px; font-size: 13.5px; }
+  .hero[data-hero-variant] .vctas { margin-top: 16px; }
+}
