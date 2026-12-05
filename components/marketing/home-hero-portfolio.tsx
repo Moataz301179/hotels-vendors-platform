@@ -24,6 +24,13 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
   const [phoneOn, setPhoneOn] = useState(false);
   const [frame, setFrame] = useState(0);
 
+  // Preview-only treatment switch: ?hero=a|b|c|d picks a composition. No param = the live look.
+  const [variant, setVariant] = useState<string | null>(null);
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("hero");
+    if (v) setVariant(v.toLowerCase());
+  }, []);
+
   useEffect(() => {
     if (!phoneOn || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => setFrame((f) => (f + 1) % 3), 2800);
@@ -94,7 +101,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
   }, []);
 
   return (
-    <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
+    <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio data-hero-variant={variant ?? undefined}>
       <SlideUp className={styles.head}>
         <h1 id="home-hero-title">
           {T("The full procurement system built for Egyptian hotels.", "نظام المشتريات الكامل المبني للفنادق المصرية.")}

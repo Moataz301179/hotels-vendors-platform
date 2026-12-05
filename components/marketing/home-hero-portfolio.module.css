@@ -404,73 +404,99 @@
 }
 
 
-/* ===== Slide palette preview (Mozi 2026-12-05) =====
-   Near-black ground #18181B, cream type #F6F2EA, gold marks #A67C1E.
-   The title block stays over the photo with the soft scrim; the composition
-   is set left with a deliberate editorial margin, not a centred stack. */
-[data-hero-portfolio] { background: #18181B; }
-[data-hero-portfolio] .stage { background: #18181B; }
-[data-hero-portfolio] .head {
-  align-items: flex-start;
-  text-align: left;
-  padding: clamp(30px, 4.2vw, 56px) clamp(22px, 6vw, 88px) clamp(150px, 22vw, 260px) clamp(22px, 9vw, 130px);
-  background: linear-gradient(180deg, rgba(24,24,27,.94) 0%, rgba(24,24,27,.78) 34%, rgba(24,24,27,.46) 62%, rgba(24,24,27,.14) 86%, rgba(24,24,27,0) 100%);
+/* ===== Slide palette + four hero treatments (Mozi 2026-12-05, preview only) =====
+   Palette: ground #18181B, cream #F6F2EA, gold #A67C1E. Treatments are keyed on
+   data-hero-variant, set from ?hero=; with no param the live hero is untouched.
+   No italic tagline in any treatment. No rounded buttons. No purple. */
+.hero { background: #18181B; }
+.hero .stage { background: #18181B; }
+.hero[data-hero-variant] .head .tagline { display: none; }
+.hero[data-hero-variant] .head .ctas { pointer-events: auto; }
+.hero[data-hero-variant] .head .ctaPrimary,
+.hero[data-hero-variant] .head .ctaSecondary { border-radius: 0; box-shadow: none; }
+
+/* A - left anchored, low over the image, doors as plain text links */
+.hero[data-hero-variant="a"] .head {
+  position: absolute; top: 0; left: 0; right: 0; height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  text-align: left; max-width: none; margin: 0;
+  padding: 0 clamp(20px, 4vw, 64px) clamp(52px, 8vh, 92px) clamp(22px, 9vw, 132px);
+  background: linear-gradient(0deg, rgba(24,24,27,.90) 0%, rgba(24,24,27,.55) 22%, rgba(24,24,27,.10) 44%, rgba(24,24,27,0) 60%);
+  pointer-events: none;
 }
-[data-hero-portfolio] .head::before {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 2px;
-  background: #A67C1E;
-  margin-bottom: clamp(16px, 2.2vw, 26px);
+.hero[data-hero-variant="a"] .head h1 { color: #F6F2EA; max-width: 720px; margin: 0 0 clamp(14px,1.8vw,22px); font-size: clamp(40px,4.6vw,64px); line-height: 1.0; letter-spacing: -0.045em; text-wrap: pretty; text-shadow: 0 2px 22px rgba(12,12,14,.5); }
+.hero[data-hero-variant="a"] .head .leadLine { color: rgba(246,242,234,.80); max-width: 34ch; margin: 0; font-size: clamp(16px,1.35vw,19px); font-weight: 500; line-height: 1.5; text-wrap: pretty; text-shadow: 0 1px 14px rgba(12,12,14,.45); }
+.hero[data-hero-variant="a"] .head .ctas { justify-content: flex-start; gap: clamp(20px,3vw,40px); margin-top: clamp(22px,3vw,34px); }
+.hero[data-hero-variant="a"] .head .ctaPrimary,
+.hero[data-hero-variant="a"] .head .ctaSecondary { background: transparent; border: 0; border-bottom: 1px solid rgba(246,242,234,.35); min-width: 0; min-height: 0; padding: 0 0 4px; color: #F6F2EA; font-size: 15px; font-weight: 650; letter-spacing: .01em; }
+.hero[data-hero-variant="a"] .head .ctaPrimary:hover,
+.hero[data-hero-variant="a"] .head .ctaSecondary:hover { background: transparent; border-bottom-color: #A67C1E; color: #F6F2EA; }
+
+/* B - editorial centre, one support line, doors as a quiet pair, scrim shaped to the type */
+.hero[data-hero-variant="b"] .head {
+  position: absolute; top: 0; left: 0; right: 0; height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; max-width: none; margin: 0;
+  padding: 0 clamp(20px, 6vw, 80px) 6vh;
+  background: radial-gradient(62% 54% at 50% 48%, rgba(24,24,27,.90) 0%, rgba(24,24,27,.66) 44%, rgba(24,24,27,.20) 72%, rgba(24,24,27,0) 100%);
+  pointer-events: none;
 }
-[data-hero-portfolio] .head h1 {
-  color: #F6F2EA;
-  max-width: 880px;
-  margin: 0 0 clamp(14px, 1.9vw, 24px);
-  font-size: clamp(40px, 5.2vw, 68px);
-  line-height: 1.0;
-  letter-spacing: -0.045em;
-  text-wrap: pretty;
-  text-shadow: 0 2px 22px rgba(12,12,14,.5);
+.hero[data-hero-variant="b"] .head h1 { color: #F6F2EA; max-width: 760px; margin: 0; font-size: clamp(38px,4.4vw,60px); line-height: 1.02; letter-spacing: -0.038em; text-wrap: pretty; text-shadow: 0 2px 22px rgba(12,12,14,.5); }
+.hero[data-hero-variant="b"] .head .leadLine { color: rgba(246,242,234,.78); max-width: 30ch; margin: clamp(16px,1.8vw,22px) 0 0; font-size: clamp(16px,1.3vw,18px); font-weight: 500; line-height: 1.5; text-wrap: pretty; text-shadow: 0 1px 14px rgba(12,12,14,.45); }
+.hero[data-hero-variant="b"] .head .ctas { justify-content: center; gap: 0; margin-top: clamp(24px,2.6vw,34px); }
+.hero[data-hero-variant="b"] .head .ctaPrimary,
+.hero[data-hero-variant="b"] .head .ctaSecondary { background: transparent; border: 0; min-width: 0; min-height: 0; padding: 0; color: #F6F2EA; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+.hero[data-hero-variant="b"] .head .ctaPrimary:hover,
+.hero[data-hero-variant="b"] .head .ctaSecondary:hover { background: transparent; color: #ffffff; }
+.hero[data-hero-variant="b"] .head .ctaSecondary { margin-inline-start: 34px; position: relative; }
+.hero[data-hero-variant="b"] .head .ctaSecondary::before { content: ""; position: absolute; inset-inline-start: -19px; top: 50%; width: 4px; height: 4px; margin-top: -2px; background: #A67C1E; }
+
+/* C - split frame: cream panel left, image right two thirds, gold seam */
+.hero[data-hero-variant="c"] .stage { width: 66%; margin-inline-start: 34%; }
+.hero[data-hero-variant="c"] .head {
+  position: absolute; top: 0; left: 0; width: 34%; height: 100svh;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  text-align: left; max-width: none; margin: 0;
+  padding: 0 clamp(20px, 2.8vw, 42px);
+  background: #F6F2EA; border-inline-end: 1px solid #A67C1E;
+  pointer-events: auto;
 }
-[data-hero-portfolio] .head h1 em { color: #F6F2EA; }
-[data-hero-portfolio] .head .leadLine {
-  color: rgba(246,242,234,.82);
-  max-width: 40ch;
-  margin: 0 0 clamp(8px, 1.1vw, 12px);
-  font-size: clamp(17px, 1.6vw, 21px);
-  font-weight: 550;
-  letter-spacing: -0.005em;
-  line-height: 1.45;
-  text-wrap: pretty;
-  text-shadow: 0 1px 14px rgba(12,12,14,.45);
+.hero[data-hero-variant="c"] .head h1 { color: #18181B; max-width: none; margin: 0 0 clamp(14px,1.6vw,20px); font-size: clamp(30px,2.9vw,46px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: pretty; text-shadow: none; }
+.hero[data-hero-variant="c"] .head .leadLine { color: rgba(24,24,27,.76); max-width: 26ch; margin: 0; font-size: clamp(15px,1.1vw,17px); font-weight: 500; line-height: 1.5; text-wrap: pretty; text-shadow: none; }
+.hero[data-hero-variant="c"] .head .ctas { justify-content: flex-start; gap: clamp(16px,2vw,28px); margin-top: clamp(22px,2.4vw,32px); }
+.hero[data-hero-variant="c"] .head .ctaPrimary,
+.hero[data-hero-variant="c"] .head .ctaSecondary { background: transparent; border: 0; border-bottom: 1px solid rgba(24,24,27,.28); min-width: 0; min-height: 0; padding: 0 0 4px; color: #18181B; font-size: 15px; font-weight: 650; }
+.hero[data-hero-variant="c"] .head .ctaPrimary:hover,
+.hero[data-hero-variant="c"] .head .ctaSecondary:hover { background: transparent; border-bottom-color: #A67C1E; color: #18181B; }
+
+/* D - full bleed, title lower left under a long gold rule, doors bottom right, clean top */
+.hero[data-hero-variant="d"] .head {
+  position: absolute; top: 0; left: 0; right: 0; height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  text-align: left; max-width: none; margin: 0;
+  padding: 0 clamp(20px, 4vw, 64px) clamp(52px, 7vh, 84px) clamp(22px, 7vw, 96px);
+  background: linear-gradient(0deg, rgba(24,24,27,.92) 0%, rgba(24,24,27,.52) 20%, rgba(24,24,27,.06) 40%, rgba(24,24,27,0) 54%);
+  pointer-events: none;
 }
-[data-hero-portfolio] .head .tagline {
-  color: #A67C1E;
-  margin: 0;
-  font-size: clamp(18px, 1.9vw, 24px);
-  font-style: italic;
-  text-shadow: 0 1px 14px rgba(12,12,14,.45);
-}
-[data-hero-portfolio] .head .ctas { justify-content: flex-start; gap: 10px; margin-top: clamp(26px, 3.4vw, 46px); }
-[data-hero-portfolio] .head .ctaPrimary,
-[data-hero-portfolio] .head .ctaSecondary {
-  border-radius: 2px;
-  min-width: 0;
-  min-height: 48px;
-  padding-inline: 22px;
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: .01em;
-}
-[data-hero-portfolio] .head .ctaPrimary { background: #F6F2EA; border-color: #F6F2EA; color: #18181B; box-shadow: none; }
-[data-hero-portfolio] .head .ctaPrimary:hover { background: #ffffff; border-color: #ffffff; color: #18181B; }
-[data-hero-portfolio] .head .ctaSecondary { background: transparent; border-color: rgba(246,242,234,.38); color: #F6F2EA; }
-[data-hero-portfolio] .head .ctaSecondary:hover { background: rgba(246,242,234,.12); border-color: rgba(246,242,234,.62); }
+.hero[data-hero-variant="d"] .head::before { content: ""; display: block; width: min(340px, 58%); height: 1px; background: #A67C1E; margin-bottom: clamp(18px,2.4vw,28px); }
+.hero[data-hero-variant="d"] .head h1 { color: #F6F2EA; max-width: 640px; margin: 0 0 clamp(12px,1.5vw,18px); font-size: clamp(36px,4.2vw,58px); line-height: 1.02; letter-spacing: -0.042em; text-wrap: pretty; text-shadow: 0 2px 22px rgba(12,12,14,.5); }
+.hero[data-hero-variant="d"] .head .leadLine { color: rgba(246,242,234,.78); max-width: 36ch; margin: 0; font-size: clamp(16px,1.3vw,18px); font-weight: 500; line-height: 1.5; text-wrap: pretty; text-shadow: 0 1px 14px rgba(12,12,14,.45); }
+.hero[data-hero-variant="d"] .head .ctas { position: absolute; right: clamp(20px, 4vw, 64px); bottom: clamp(52px, 7vh, 84px); margin: 0; gap: clamp(18px,2.4vw,32px); justify-content: flex-end; }
+.hero[data-hero-variant="d"] .head .ctaPrimary,
+.hero[data-hero-variant="d"] .head .ctaSecondary { background: transparent; border: 0; border-bottom: 1px solid rgba(246,242,234,.35); min-width: 0; min-height: 0; padding: 0 0 4px; color: #F6F2EA; font-size: 15px; font-weight: 650; }
+.hero[data-hero-variant="d"] .head .ctaPrimary:hover,
+.hero[data-hero-variant="d"] .head .ctaSecondary:hover { background: transparent; border-bottom-color: #A67C1E; color: #F6F2EA; }
+
 @media (max-width: 560px) {
-  [data-hero-portfolio] .head { padding: 24px 18px 150px 18px; }
-  [data-hero-portfolio] .head h1 { max-width: none; font-size: clamp(34px, 9.4vw, 42px); }
-  [data-hero-portfolio] .head .ctas { width: 100%; }
-  [data-hero-portfolio] .head .ctaPrimary, [data-hero-portfolio] .head .ctaSecondary { flex: 1 1 0; padding-inline: 12px; }
+  .hero[data-hero-variant="a"] .head { padding: 0 18px 44px; }
+  .hero[data-hero-variant="a"] .head h1 { max-width: none; font-size: clamp(34px,9vw,42px); }
+  .hero[data-hero-variant="b"] .head { padding: 0 18px 8vh; }
+  .hero[data-hero-variant="b"] .head h1 { font-size: clamp(32px,8.6vw,40px); }
+  .hero[data-hero-variant="c"] .head { position: relative; width: 100%; height: auto; padding: 34px 18px 30px; border-inline-end: 0; border-bottom: 1px solid #A67C1E; }
+  .hero[data-hero-variant="c"] .stage { width: 100%; margin-inline-start: 0; height: 62svh; }
+  .hero[data-hero-variant="c"] .head h1 { font-size: clamp(28px,7.6vw,34px); }
+  .hero[data-hero-variant="d"] .head { padding: 0 18px 40px; }
+  .hero[data-hero-variant="d"] .head::before { width: 54%; }
+  .hero[data-hero-variant="d"] .head h1 { font-size: clamp(32px,8.4vw,38px); max-width: none; }
+  .hero[data-hero-variant="d"] .head .ctas { position: static; margin-top: 20px; justify-content: flex-start; }
 }
