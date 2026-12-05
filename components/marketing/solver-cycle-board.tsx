@@ -166,8 +166,8 @@ function CycleBoard({
   const panelDim = 1 - 0.45 * ease(seg(time, BEAT * 3.04, BEAT * 3.23));
 
   const col = compact
-    ? { qty: 34, unit: 0, total: 88, sup: 44, gap: 8, offerUnit: 96 }
-    : { qty: 54, unit: 116, total: 126, sup: 58, gap: 18, offerUnit: 128 };
+    ? { qty: 34, unit: 0, total: 88, sup: 54, gap: 8, offerUnit: 96 }
+    : { qty: 54, unit: 116, total: 126, sup: 62, gap: 18, offerUnit: 128 };
 
   const grid = `minmax(0, 1fr) ${col.qty}px ${unitK * col.unit}px ${totalK * col.total}px ${supK * col.sup}px`;
   const offerGrid = `minmax(0, 1.25fr) ${col.offerUnit}px`;

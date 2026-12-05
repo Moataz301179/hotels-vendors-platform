@@ -175,19 +175,28 @@
 .cTotal {
   text-align: end;
   font-variant-numeric: tabular-nums;
+}
+
+/* Sizes belong to the cells. The same classes sit on the header spans, and a
+   size here would beat .thead and leave the headings at two different sizes. */
+.row .cQty,
+.row .cUnit,
+.row .cTotal {
   font-size: 12.5px;
   color: var(--ink);
 }
 
-.cQty {
+.row .cQty {
   color: var(--quiet);
 }
 
 .cSup {
   text-align: center;
-  font-size: 11px;
-  letter-spacing: 0.06em;
   color: var(--quiet);
+}
+
+.row .cSup {
+  letter-spacing: 0.06em;
 }
 
 .strong {
@@ -430,11 +439,6 @@
     font-size: 9px;
   }
 
-  .thead .cSup {
-    font-size: 8px;
-    letter-spacing: 0;
-  }
-
   .thead {
     padding: 11px 0 7px;
     font-size: 8.5px;
@@ -445,8 +449,8 @@
     font-size: 12.5px;
   }
 
-  .cQty,
-  .cTotal {
+  .row .cQty,
+  .row .cTotal {
     font-size: 11.5px;
   }
 
