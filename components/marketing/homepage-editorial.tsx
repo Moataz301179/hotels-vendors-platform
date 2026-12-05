@@ -367,7 +367,7 @@ export function HomepageEditorial({
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
 
-      <HomeSolverDemo />
+      <HomeSolverDemo locale={isArabic ? "ar" : "en"} />
 
       <HomeSlideCarousel />
       <HomeDecisionView />
