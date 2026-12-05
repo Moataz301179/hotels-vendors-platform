@@ -8472,12 +8472,12 @@ html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;
    content, at phone widths and on the error page, and reads as an empty page.
    Scoped to the public shells: the workspace and admin surfaces keep their own
    canvas. */
+html:has(.hv-marketing-shell) > body,
+html:has(.hv-auth-page) > body,
+html:has(.hv-notfound-page) > body,
 html:has(.hv-marketing-shell),
-body:has(.hv-marketing-shell),
 html:has(.hv-auth-page),
-body:has(.hv-auth-page),
-html:has(.hv-notfound-page),
-body:has(.hv-notfound-page) {
+html:has(.hv-notfound-page) {
   background-color: #EFEAE1;
 }
 .hv-notfound-page {
