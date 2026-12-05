@@ -1,0 +1,110 @@
+/* Suppliers band: deep purple ground, surface tiles, gold accent. */
+
+.root {
+  background: #4c404e;
+  color: #f4efe6;
+  padding: clamp(48px, 6vw, 88px) 0;
+}
+
+.shell {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: clamp(18px, 2.2vw, 26px);
+  margin-bottom: clamp(22px, 2.6vw, 32px);
+  border-bottom: 1px solid rgba(166, 124, 30, .55);
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #dcbb79;
+}
+
+.title {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--hv-serif);
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.15;
+  color: #f4efe6;
+}
+
+.basis {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfc4d0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  background: #f6f2ea;
+  border: 1px solid rgba(166, 124, 30, .35);
+  border-radius: 12px;
+  padding: 10px 14px 10px 10px;
+}
+
+.photo {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #e4ded2;
+  flex: none;
+}
+
+.name {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #262027;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .shell { width: calc(100% - 32px); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { padding: 8px 10px 8px 8px; gap: 10px; }
+  .photo { width: 56px; height: 44px; }
+  .name { font-size: 12px; }
+  .basis { font-size: 12px; }
+}

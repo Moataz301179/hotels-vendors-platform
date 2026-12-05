@@ -29,10 +29,10 @@ import {
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
 import { HomeCategoryStrip } from "./home-scroll-story";
+import { HomeSuppliers } from "./home-suppliers";
 import {
   HomeAudience,
   HomeHeroPortfolio,
-  HomeSupplierStrip,
   type ListedSupplierPhoto,
 } from "./home-hero-portfolio";
 import { HomeIntegration } from "./home-integration";
@@ -368,7 +368,7 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
+      <HomeHeroPortfolio />
 
       {/* Part 2 of Mozi order: the approved solver section, video plus its media. */}
       <section className={styles.solverSection}>
@@ -381,6 +381,9 @@ export function HomepageEditorial({
       <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
 
       <HomeDecisionView />
+
+      {/* Part 4 of Mozi order: suppliers band, from the reviewed supplier allowlist. */}
+      <HomeSuppliers listedSuppliers={listedSuppliers} />
 
       <HomeAudience />
 
