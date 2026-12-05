@@ -528,7 +528,7 @@
 .hero[data-hero-variant="a"] .vctas { margin-top: 30px; }
 
 /* B - editorial centre, set into the dark upper third of the photo */
-.hero[data-hero-variant="b"] .vscrim { background: radial-gradient(58% 50% at 50% 30%, rgba(24,24,27,.93) 0%, rgba(24,24,27,.72) 46%, rgba(24,24,27,.24) 74%, rgba(24,24,27,0) 100%), linear-gradient(180deg, rgba(24,24,27,.62) 0%, rgba(24,24,27,0) 42%); }
+.hero[data-hero-variant="b"] .vscrim { background: radial-gradient(64% 54% at 50% 34%, rgba(24,24,27,.97) 0%, rgba(24,24,27,.90) 34%, rgba(24,24,27,.58) 62%, rgba(24,24,27,.10) 84%, rgba(24,24,27,0) 100%), linear-gradient(180deg, rgba(24,24,27,.82) 0%, rgba(24,24,27,.34) 34%, rgba(24,24,27,0) 58%); }
 .hero[data-hero-variant="b"] .vhead { justify-content: flex-start; align-items: center; text-align: center; padding: clamp(92px,13vh,148px) 24px 0; }
 .hero[data-hero-variant="b"] .vhead h1 { max-width: 820px; font-size: clamp(38px,4.2vw,60px); }
 .hero[data-hero-variant="b"] .vlead { margin-top: 16px; max-width: 32ch; }
@@ -547,7 +547,7 @@
 .hero[data-hero-variant="d"] .vhead h1 { max-width: 640px; font-size: clamp(38px,4.2vw,58px); }
 .hero[data-hero-variant="d"] .vhead h1::before { content: ""; display: block; width: min(360px, 62%); height: 1px; background: #A67C1E; margin-bottom: clamp(18px,2.4vw,28px); }
 .hero[data-hero-variant="d"] .vlead { margin-top: 16px; max-width: 34ch; }
-.hero[data-hero-variant="d"] .vctas { position: absolute; right: clamp(24px,5vw,64px); bottom: clamp(52px,7vh,88px); }
+.hero[data-hero-variant="d"] .vctas { position: absolute; right: clamp(24px,6vw,104px); bottom: clamp(84px,11vh,132px); }
 
 @media (max-width: 560px) {
   .hero[data-hero-variant] { height: 100svh; }
