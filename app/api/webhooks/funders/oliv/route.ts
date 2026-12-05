@@ -4,6 +4,7 @@ import { olivFinanceAdapter } from "@/lib/payments/oliv";
 import { PrismaReleaseStore } from "@/lib/payments/release/store-prisma";
 import { guardFunderEvent } from "@/lib/payments/release/webhook-guard";
 import { sha256Hex } from "@/lib/payments/release/canonical";
+import { RELEASE_PATH_DISABLED_BODY, releasePathEnabled } from "@/lib/payments/release/flag";
 
 /**
  * Oliv Finance callback.
@@ -19,6 +20,9 @@ import { sha256Hex } from "@/lib/payments/release/canonical";
 const SIGNATURE_HEADER = "x-oliv-signature";
 
 export async function POST(req: Request) {
+  if (!releasePathEnabled()) {
+    return NextResponse.json(RELEASE_PATH_DISABLED_BODY, { status: 501 });
+  }
   const rawBody = await req.text();
   const signature = req.headers.get(SIGNATURE_HEADER) ?? "";
 

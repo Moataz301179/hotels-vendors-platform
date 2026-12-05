@@ -6,6 +6,7 @@ import { olivReleaseFunder } from "@/lib/payments/release/funder-oliv";
 import { loadReleaseInvoice } from "@/lib/payments/release/load-invoice";
 import { createReleaseRateLimiter, releaseInvoice } from "@/lib/payments/release";
 import { redisBacking } from "@/lib/payments/release/rate-limit-redis";
+import { RELEASE_PATH_DISABLED_BODY, releasePathEnabled } from "@/lib/payments/release/flag";
 import type { ReleaseApproval } from "@/lib/payments/release/authorisation";
 
 const limiter = createReleaseRateLimiter({ backing: redisBacking() });
@@ -37,6 +38,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if (!releasePathEnabled()) {
+    return NextResponse.json(RELEASE_PATH_DISABLED_BODY, { status: 501 });
+  }
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
 

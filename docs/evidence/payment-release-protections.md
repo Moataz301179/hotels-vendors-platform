@@ -66,16 +66,33 @@ cannot drift from the path). Summary:
   statement as authoritative and escalates every disagreement instead of netting
   it away.
 
+## The release path flag
+
+`lib/payments/release/flag.ts` gates the whole outbound path. `releasePathEnabled()`
+reads `HV_RELEASE_PATH_ENABLED` and is **off by default in every environment**; the
+test environment is the one exception, so the machinery can be exercised.
+
+What it gates, both returning 501 with `RELEASE_PATH_DISABLED` and a plain
+explanation in the body rather than pretending to work:
+- `POST /api/v2/payments/releases` - no release is instructed to the funder.
+- `POST /api/webhooks/funders/oliv` - no callback is read, verified or applied.
+
+It stays off until the instruction lookup path, the signature header name, the
+event id field and the timestamp field are confirmed against Oliv's own
+documentation. A wrong header name must not be able to look like a verified
+callback, and the 501 makes that impossible rather than unlikely.
+
 ## What is not done, and what is assumed
 
 - The migration `prisma/migrations/20261205050000_payment_release_protections` is
   additive and idempotent but **has not been applied to any database**. It needs a
   fresh backup and the reviewer before it runs.
 - `findInstructionByInvoice` in `lib/payments/oliv/index.ts` assumes Oliv exposes
-  instruction lookup by invoice id and echoes the idempotency key. Confirm the path
-  and response shape against Oliv's API documentation before live use.
+  instruction lookup by invoice id and echoes the idempotency key. Unconfirmed
+  against Oliv's documentation, and therefore behind the release path flag below.
 - The callback route assumes the signature header `x-oliv-signature`, an
-  `event_id` field and a `timestamp` field. Confirm all three with Oliv.
+  `event_id` field and a `timestamp` field. Unconfirmed, and therefore behind the
+  flag. Nothing verifies a signature while the flag is off.
 - The approval amount is taken from the invoice total: `OrderApproval` records who
   approved an order, not an amount, so amount coverage is derived rather than
   recorded. A dedicated release-approval record with its own amount would be
