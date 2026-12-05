@@ -2655,6 +2655,14 @@ model FunderReadinessCheck {
   /// Sales recorded on that platform in the last 12 months (EGP) — must be >= 5,000,000.
   etaSalesT12M    Decimal?      @db.Decimal(14, 2)
 
+  // ── The four eligibility taps, as the member asserted them ────────────────
+  /// Member's yes/no answer to "more than 6 months of invoices on the platform".
+  /// Stored beside the exact value above so a tap-only answer is recorded as the
+  /// assertion it is, never converted into an invented date.
+  etaTenureSixMonths Boolean?
+  /// Member's yes/no answer to "EGP 5 million or more of sales in the last 12 months".
+  etaSalesFiveMillion Boolean?
+
   // ── Readiness verdict — never "approved" ─────────────────────────────────
   /// READY_TO_APPLY | NOT_YET | NEEDS_REVIEW
   verdict         String        @default("NOT_YET")
@@ -6181,4 +6189,22 @@ model SupplierFeeInvoice {
   @@index([tenantId])
   @@index([supplierId])
   @@index([orderId])
+}
+
+/// Evidence a member uploads for a funder referral (the approval screen from the
+/// funder's own app). Bytes live in the database like receipt evidence, are
+/// readable only inside the owning tenant, and are never served from a public path.
+model FunderEvidenceFile {
+  id           String    @id @default(cuid())
+  tenantId     String
+  documentId   String    @unique
+  uploadedById String
+  sha256       String
+  contentType  String
+  byteSize     Int
+  bytes        Bytes
+  createdAt    DateTime  @default(now())
+  deletedAt    DateTime?
+
+  @@index([tenantId, createdAt])
 }

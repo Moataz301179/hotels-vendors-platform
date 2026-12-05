@@ -40,6 +40,14 @@ export type ReadinessAnswers = {
   etaFirstInvoiceAt: string | null;
   /** Sales recorded on that platform in the last 12 months, in EGP. */
   etaSalesT12M: number | null;
+  /**
+   * The member's own yes/no answer to the two quantitative gates, for the
+   * four-tap screen. Used only when the exact value above is absent, so a tap
+   * is recorded as an assertion instead of being turned into a date or amount
+   * the member never gave.
+   */
+  etaTenureSixMonths?: boolean | null;
+  etaSalesFiveMillion?: boolean | null;
 };
 
 export type GateResult = {
@@ -105,8 +113,8 @@ export function evaluateReadiness(
   const gates: GateResult[] = [
     gateEgyptianBusiness(answers.egyptianBusiness),
     gateEtaEnrolled(answers.etaEnrolled),
-    gateEtaTenure(answers.etaFirstInvoiceAt, asOf),
-    gateEtaSales(answers.etaSalesT12M),
+    gateEtaTenure(answers.etaFirstInvoiceAt, asOf, answers.etaTenureSixMonths ?? null),
+    gateEtaSales(answers.etaSalesT12M, answers.etaSalesFiveMillion ?? null),
   ];
 
   const verdict: Verdict = gates.some((gate) => !gate.met && !gate.indeterminate)
@@ -140,8 +148,32 @@ function gateEtaEnrolled(met: boolean): GateResult {
   };
 }
 
-function gateEtaTenure(firstInvoiceAt: string | null, asOf: Date): GateResult {
+function gateEtaTenure(
+  firstInvoiceAt: string | null,
+  asOf: Date,
+  asserted: boolean | null = null,
+): GateResult {
   if (!firstInvoiceAt) {
+    // A tap is the member's own assertion about the published threshold. It is
+    // recorded as an assertion and the funder confirms the exact calculation;
+    // it is never converted into a first-invoice date.
+    if (asserted === true) {
+      return {
+        id: "ETA_TENURE",
+        met: true,
+        indeterminate: false,
+        reason:
+          "You confirmed more than 6 months of invoices on the e-invoicing platform. The licensed funder confirms the exact calculation.",
+      };
+    }
+    if (asserted === false) {
+      return {
+        id: "ETA_TENURE",
+        met: false,
+        indeterminate: false,
+        reason: "Published criteria require more than 6 months of invoices on the e-invoicing platform.",
+      };
+    }
     return {
       id: "ETA_TENURE",
       met: false,
@@ -194,8 +226,26 @@ function gateEtaTenure(firstInvoiceAt: string | null, asOf: Date): GateResult {
   };
 }
 
-function gateEtaSales(salesEgp: number | null): GateResult {
+function gateEtaSales(salesEgp: number | null, asserted: boolean | null = null): GateResult {
   if (salesEgp === null || !Number.isFinite(salesEgp) || salesEgp < 0) {
+    // Same rule as the tenure gate: a tap is an assertion, not a figure.
+    if (asserted === true) {
+      return {
+        id: "ETA_SALES",
+        met: true,
+        indeterminate: false,
+        reason:
+          "You confirmed EGP 5 million or more of platform-recorded sales in the last 12 months. The licensed funder confirms the exact figure.",
+      };
+    }
+    if (asserted === false) {
+      return {
+        id: "ETA_SALES",
+        met: false,
+        indeterminate: false,
+        reason: "Published criteria require EGP 5 million or more of platform-recorded sales in the last 12 months.",
+      };
+    }
     return {
       id: "ETA_SALES",
       met: false,

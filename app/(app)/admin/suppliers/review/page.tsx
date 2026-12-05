@@ -1,5 +1,6 @@
 import { requireActorRole } from "@/lib/v2-auth";
 import { SupplierVerificationReview } from "@/components/v2/supplier-verification-review";
+import { SupplierCreditReview } from "@/components/v2/supplier-credit-review";
 
 export default async function SupplierVerificationPage() {
   await requireActorRole(['ADMIN']);
@@ -12,5 +13,6 @@ export default async function SupplierVerificationPage() {
       </div>
     </header>
     <SupplierVerificationReview />
+    <SupplierCreditReview />
   </>;
 }
