@@ -856,7 +856,9 @@
 .states > .panel {
   grid-area: 1 / 1;
   border-block-start: 0;
-  background: transparent;
+  /* Each state paints the frame's own ground, so a state at full opacity hides
+     the one beneath it completely. Without this the states stack visibly. */
+  background: var(--paper);
   will-change: opacity, transform;
 }
 
@@ -877,4 +879,16 @@
   .frame { position: static; min-height: 0; }
   .states { display: block; }
   .states > .panel { opacity: 1 !important; transform: none !important; }
+}
+
+/* The 390 frame: panel 03's table is the tightest content on the page, so the
+   card tightens rather than clipping inside a fixed-height frame. */
+@media (max-width: 520px) {
+  .frame { padding-block: 10px; align-content: center; }
+  .states > .panel .panelInner { grid-template-columns: 1fr; gap: 10px; }
+  .states .number { font-size: 22px; }
+  .states .h3 { font-size: 21px; margin-block-start: 4px; }
+  .states .line { font-size: 12px; margin-block-start: 6px; }
+  .states .card { font-size: 11px; }
+  .states .cardHead, .states .cardFoot { padding-block: 6px; }
 }

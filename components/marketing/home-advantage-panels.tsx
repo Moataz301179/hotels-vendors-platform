@@ -483,10 +483,14 @@ export function HomeAdvantagePanels({ locale = "en", progress }: { locale?: Loca
 
   const p = progress !== undefined ? clamp01(progress) : scrolled;
   const slice = 1 / t.panels.length;
-  const opacityOf = (index: number) => {
-    if (index === 0) return 1;
-    return clamp01((p - index * slice) / (slice * 0.45));
-  };
+  // A sequential crossfade: each state fades in across a short band centred on
+  // its boundary and fades out across the next one, so two states are only ever
+  // partly visible together during the handover and never sit at full weight on
+  // top of each other. Outside the bands exactly one state is at full opacity.
+  const band = 0.06;
+  const fadeIn = (index: number) => (index === 0 ? 1 : clamp01((p - (index * slice - band / 2)) / band));
+  const fadeOut = (index: number) => (index === t.panels.length - 1 ? 1 : 1 - clamp01((p - ((index + 1) * slice - band / 2)) / band));
+  const opacityOf = (index: number) => Math.min(fadeIn(index), fadeOut(index));
 
   return (
     <section {...sectionProps}>
@@ -501,7 +505,7 @@ export function HomeAdvantagePanels({ locale = "en", progress }: { locale?: Loca
                   data-tone="paper"
                   data-state={panel.number}
                   key={panel.number}
-                  style={{ opacity, transform: `translateY(${(1 - opacity) * 10}px)`, pointerEvents: opacity > 0.5 ? "auto" : "none" }}
+                  style={{ opacity, transform: `translateY(${(1 - opacity) * 24}px)`, pointerEvents: opacity > 0.5 ? "auto" : "none" }}
                   aria-hidden={opacity < 0.5}
                 >
                   {panelBody(index)}
