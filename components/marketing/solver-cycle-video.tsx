@@ -60,7 +60,7 @@ export function SolverCycleVideo({
   if (reduced) {
     return (
       <figure className={styles.frame} data-size={size}>
-        <img className={styles.media} src={`${stem}-poster.png`} alt={label} />
+        <img key={size} className={styles.media} src={`${stem}-poster.png`} alt={label} />
       </figure>
     );
   }
@@ -68,6 +68,7 @@ export function SolverCycleVideo({
   return (
     <figure className={styles.frame} data-size={size}>
       <video
+        key={size}
         className={styles.media}
         poster={`${stem}-poster.png`}
         autoPlay
