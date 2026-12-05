@@ -11,14 +11,11 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
+import { CURRENT_SERIES_START, splitPending } from "./migration-series.mjs";
 
 const prisma = new PrismaClient();
 
-// Migrations from this name onward are the current series: they must actually
-// execute when they are pending. Only migrations older than this are recorded
-// as applied without running, and only on a database whose schema already
-// exists but whose history table does not.
-const CURRENT_SERIES_START = "20261117";
+
 
 function splitStatements(sql) {
   const statements = [];
@@ -94,7 +91,7 @@ async function main() {
     .filter((name) => !applied.has(name));
 
   if (tablesExist) {
-    const baseline = pending.filter((name) => name < CURRENT_SERIES_START);
+    const { baseline } = splitPending(pending, true);
     for (const name of baseline) {
       const file = `${dir}/${name}/migration.sql`;
       if (!existsSync(file)) continue;
@@ -108,7 +105,7 @@ async function main() {
     }
     console.log(`MIGRATION_APPLIER: baselined ${baseline.length} historical migrations; only today's series will be applied.`);
   }
-  const remaining = tablesExist ? pending.filter((name) => name >= CURRENT_SERIES_START) : pending;
+  const { remaining } = splitPending(pending, tablesExist);
   console.log(`MIGRATION_APPLIER: ${remaining.length} to apply.`);
   for (const name of remaining) {
     const file = `${dir}/${name}/migration.sql`;
