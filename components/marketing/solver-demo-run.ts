@@ -30,6 +30,8 @@ export const SOLVER_DEMO_RUN = {
  "request": [
   {
    "sku": "FNB-CHK-KG",
+   "nameEn": "Chicken",
+   "nameAr": "دجاج",
    "demand": [
     20,
     19,
@@ -42,6 +44,8 @@ export const SOLVER_DEMO_RUN = {
   },
   {
    "sku": "FNB-EGG-UNIT",
+   "nameEn": "Eggs",
+   "nameAr": "بيض",
    "demand": [
     10,
     9,
@@ -54,6 +58,8 @@ export const SOLVER_DEMO_RUN = {
   },
   {
    "sku": "FNB-OIL-L",
+   "nameEn": "Sunflower oil",
+   "nameAr": "زيت عباد الشمس",
    "demand": [
     6,
     6,
@@ -66,6 +72,8 @@ export const SOLVER_DEMO_RUN = {
   },
   {
    "sku": "FNB-RICE-KG",
+   "nameEn": "Rice",
+   "nameAr": "أرز",
    "demand": [
     17,
     16,
@@ -78,6 +86,8 @@ export const SOLVER_DEMO_RUN = {
   },
   {
    "sku": "FNB-TOM-KG",
+   "nameEn": "Tomatoes",
+   "nameAr": "طماطم",
    "demand": [
     6,
     6,
@@ -90,6 +100,8 @@ export const SOLVER_DEMO_RUN = {
   },
   {
    "sku": "HK-SHEET-UNIT",
+   "nameEn": "Bed sheets",
+   "nameAr": "ملاءات أسرّة",
    "demand": [
     10,
     9,
@@ -102,6 +114,8 @@ export const SOLVER_DEMO_RUN = {
   },
   {
    "sku": "HK-SOAP-UNIT",
+   "nameEn": "Soap",
+   "nameAr": "صابون",
    "demand": [
     23,
     23,
@@ -114,6 +128,8 @@ export const SOLVER_DEMO_RUN = {
   },
   {
    "sku": "HK-TOWEL-UNIT",
+   "nameEn": "Towels",
+   "nameAr": "مناشف",
    "demand": [
     6,
     6,
@@ -184,6 +200,8 @@ export const SOLVER_DEMO_RUN = {
  ],
  "allocation": [
   {
+   "nameEn": "Chicken",
+   "nameAr": "دجاج",
    "sku": "FNB-CHK-KG",
    "qty": 43,
    "period": 2,
@@ -194,6 +212,8 @@ export const SOLVER_DEMO_RUN = {
    "pay_delay_days": 45
   },
   {
+   "nameEn": "Eggs",
+   "nameAr": "بيض",
    "sku": "FNB-EGG-UNIT",
    "qty": 22,
    "period": 2,
@@ -204,6 +224,8 @@ export const SOLVER_DEMO_RUN = {
    "pay_delay_days": 60
   },
   {
+   "nameEn": "Sunflower oil",
+   "nameAr": "زيت عباد الشمس",
    "sku": "FNB-OIL-L",
    "qty": 15,
    "period": 2,
@@ -214,6 +236,8 @@ export const SOLVER_DEMO_RUN = {
    "pay_delay_days": 60
   },
   {
+   "nameEn": "Rice",
+   "nameAr": "أرز",
    "sku": "FNB-RICE-KG",
    "qty": 39,
    "period": 2,
@@ -224,6 +248,8 @@ export const SOLVER_DEMO_RUN = {
    "pay_delay_days": 45
   },
   {
+   "nameEn": "Tomatoes",
+   "nameAr": "طماطم",
    "sku": "FNB-TOM-KG",
    "qty": 11,
    "period": 2,
@@ -234,6 +260,8 @@ export const SOLVER_DEMO_RUN = {
    "pay_delay_days": 45
   },
   {
+   "nameEn": "Bed sheets",
+   "nameAr": "ملاءات أسرّة",
    "sku": "HK-SHEET-UNIT",
    "qty": 18,
    "period": 2,
@@ -244,6 +272,8 @@ export const SOLVER_DEMO_RUN = {
    "pay_delay_days": 0
   },
   {
+   "nameEn": "Soap",
+   "nameAr": "صابون",
    "sku": "HK-SOAP-UNIT",
    "qty": 50,
    "period": 2,
@@ -254,6 +284,8 @@ export const SOLVER_DEMO_RUN = {
    "pay_delay_days": 60
   },
   {
+   "nameEn": "Towels",
+   "nameAr": "مناشف",
    "sku": "HK-TOWEL-UNIT",
    "qty": 11,
    "period": 2,

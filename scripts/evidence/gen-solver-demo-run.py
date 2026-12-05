@@ -32,9 +32,24 @@ demand = collections.defaultdict(dict)
 for r in R["demand"]:
     demand[r["sku"]][r["period"]] = r["qty"]
 inventory = {r["sku"]: r for r in R["inventory"]}
+# Plain product names for the eight SKU codes in this scenario. Each is a direct reading of the
+# code itself (FNB-CHK = chicken, HK-SHEET = bed sheets, ...), so nothing here is invented.
+PRODUCT_NAMES = {
+    "FNB-CHK-KG": ("Chicken", "دجاج"),
+    "FNB-EGG-UNIT": ("Eggs", "بيض"),
+    "FNB-OIL-L": ("Sunflower oil", "زيت عباد الشمس"),
+    "FNB-RICE-KG": ("Rice", "أرز"),
+    "FNB-TOM-KG": ("Tomatoes", "طماطم"),
+    "HK-SHEET-UNIT": ("Bed sheets", "ملاءات أسرّة"),
+    "HK-SOAP-UNIT": ("Soap", "صابون"),
+    "HK-TOWEL-UNIT": ("Towels", "مناشف"),
+}
+
 request = [
     {
         "sku": s,
+        "nameEn": PRODUCT_NAMES[s][0],
+        "nameAr": PRODUCT_NAMES[s][1],
         "demand": [demand[s].get(p, 0) for p in (1, 2, 3)],
         "demandTotal": sum(demand[s].get(p, 0) for p in (1, 2, 3)),
         "opening": inventory[s]["opening_qty"],
@@ -45,6 +60,8 @@ request = [
 ]
 
 budgets = [{"category": r["category"], "capEgp": r["cap_egp"]} for r in R["budget"]]
+
+
 
 by_supplier = collections.defaultdict(list)
 for o in R["offer"]:
@@ -97,17 +114,21 @@ out = {
     "suppliers": suppliers,
     "allocation": [
         {
-            k: line.get(k)
-            for k in (
-                "sku",
-                "qty",
-                "period",
-                "supplier_ref",
-                "unit_price_egp",
-                "line_total_egp",
-                "line_total_p",
-                "pay_delay_days",
-            )
+            "nameEn": PRODUCT_NAMES[line["sku"]][0],
+            "nameAr": PRODUCT_NAMES[line["sku"]][1],
+            **{
+                k: line.get(k)
+                for k in (
+                    "sku",
+                    "qty",
+                    "period",
+                    "supplier_ref",
+                    "unit_price_egp",
+                    "line_total_egp",
+                    "line_total_p",
+                    "pay_delay_days",
+                )
+            },
         }
         for line in a["allocation"]
     ],
@@ -122,6 +143,9 @@ assert out["counts"]["admitted"] == out["counts"]["input"] == 124, out["counts"]
 assert out["counts"]["quarantined"] == 0
 assert len(out["allocation"]) == 8
 assert len(out["request"]) == 8 and len(out["budgets"]) == 2 and len(out["suppliers"]) == 5
+assert all(r["nameEn"] and r["nameAr"] for r in out["request"])
+assert all(line["nameEn"] and line["nameAr"] for line in out["allocation"])
+assert set(PRODUCT_NAMES) == {r["sku"] for r in out["request"]}, "every SKU needs a product name"
 assert sum(x["line_total_p"] for x in out["allocation"]) == int(round(float(out["nominalSpendEgp"]) * 100))
 for line in out["allocation"]:
     assert line["line_total_p"] == int(round(float(line["unit_price_egp"]) * 100)) * line["qty"], line
