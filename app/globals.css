@@ -976,3 +976,12 @@ html[data-theme="dark"] .btn-blue{color:#DAD8D8;background:var(--blue);border-co
 .hv-preview-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px}
 
 .btn-accent,.btn-accent:hover,.btn-accent:focus-visible{background:#0A7517;color:#DAD8D8;border-color:#0A7517}.btn-accent:hover{background:#0A090C;border-color:#0A090C}
+@media (max-width:640px){
+.orders-table,.orders-table tbody,.orders-table tr,.orders-table td{display:block;width:100%;box-sizing:border-box}
+.orders-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.orders-table tr{padding:14px 16px;border-bottom:1px solid #DAD8D8}
+.orders-table td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:6px 0;border:0;white-space:normal}
+.orders-table td::before{content:attr(data-label);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6b6770}
+.orders-table td:empty{display:none}
+.orders-table td .pill{justify-self:start;width:fit-content;max-width:100%}
+}
