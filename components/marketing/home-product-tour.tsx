@@ -310,7 +310,7 @@ export function HomeProductTour() {
           <div className={styles.head}>
             <p className={styles.kicker}>{T("THE PURCHASE RECORD, END TO END", "سجل الشراء من أوله إلى آخره")}</p>
             <h2 id="home-tour-title">{T("How a Purchase Record Moves", "سجل واحد، خمس خطوات.")}</h2>
-            <p className={styles.headSub}>Follow a single item record from initial request through invoice reconciliation. Sample figures shown.</p>
+            <p className={styles.headSub}>Follow a single item record from initial request through invoice reconciliation.</p>
           </div>
         </div>
       </div>
