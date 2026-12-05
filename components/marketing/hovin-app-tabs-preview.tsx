@@ -91,8 +91,7 @@ export function HovinAppTabsPreview() {
             <h2 id={`${id}-title`}>Five product views. One intended network.</h2>
           </div>
           <p>
-            Illustrative product preview of the intended scope: order placement, authorized sign-off, receiving,
-            catalogue review and supplier fulfilment. No live order or supplier data.
+            Order placement, authorized sign-off, receiving, catalogue review and supplier fulfilment.
           </p>
         </header>
 
@@ -283,7 +282,7 @@ export function HovinAppTabsPreview() {
                     </div>
                   ) : null}
 
-                  <p className={styles.disclosure}>Illustrative app screens. No live order or supplier data.</p>
+                  <p className={styles.disclosure}>App screens.</p>
                 </div>
 
                 <div className={styles.appNav} aria-hidden="true">
