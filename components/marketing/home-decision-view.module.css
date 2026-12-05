@@ -5,7 +5,7 @@
   --line: #D9D0C1;
   --rule: #D9D0C1;
   --paper: #EFEAE1;
-  --sheet: #F6F2EA;
+  --sheet: #DAD8D8;
   box-sizing: border-box;
   width: 100%;
   margin: 0;
@@ -124,7 +124,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
-  background: #F6F2EA;
+  background: #DAD8D8;
   color: var(--ink);
   border: 1px solid #D9D0C1;
   border-radius: 4px;
@@ -141,7 +141,7 @@
   gap: 8px;
   padding: 8px 14px;
   border-bottom: 1px solid var(--rule);
-  background: #F6F2EA;
+  background: #DAD8D8;
   color: var(--muted);
   font-size: 11px;
 }
@@ -313,7 +313,7 @@
 }
 .badgeReady { color: var(--ink); border-color: var(--muted); }
 .badgeHeld { color: var(--paper); background: var(--ink); border-color: var(--ink); }
-.badgeMatched { color: #251F27; border-color: #251F27; background: #F6F2EA; }
+.badgeMatched { color: #251F27; border-color: #251F27; background: #DAD8D8; }
 
 .whyText { margin: 0; max-width: 52ch; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .tokens { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }

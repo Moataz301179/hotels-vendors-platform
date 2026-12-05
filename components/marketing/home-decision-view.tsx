@@ -76,8 +76,8 @@ const RATIONALE: Record<LineId, { en: string; ar: string; tokensEn: string[]; to
   shampoo: {
     en: "Matched across purchase order, receipt and invoice in this sample record. No variance on this line.",
     ar: "مطابق بين أمر الشراء والاستلام والفاتورة في هذا السجل التوضيحي. لا فروق في هذا البند.",
-    tokensEn: ["PO = GRN = INV", "No variance", "Sample record"],
-    tokensAr: ["الطلب = الاستلام = الفاتورة", "لا فروق", "سجل توضيحي"],
+    tokensEn: ["PO = GRN = INV", "No variance"],
+    tokensAr: ["الطلب = الاستلام = الفاتورة", "لا فروق"],
   },
 };
 
@@ -280,7 +280,10 @@ export function HomeDecisionView() {
               </div>
               <header className={styles.execTop}>
                 <div>
-                  <p id="exec-decision-title" tabIndex={-1} className={styles.execKicker}>{T("DECISION VIEW", "عرض القرار")}</p>
+                  <p className={styles.execKicker}>{T("DECISION VIEW", "عرض القرار")}</p>
+                  <h2 id="exec-decision-title" className={styles.execTitle} tabIndex={-1}>
+                    {T("Every order resolves into one plan before anything is spent.", "كل طلب يتحول إلى خطة واحدة قبل إنفاق أي مبلغ.")}
+                  </h2>
                   <p className={styles.execSub}>
                     {T(
                       "Demand, stock, calendars, budgets, credit and supplier offers resolve into one valid plan. Agents execute only after approval.",
