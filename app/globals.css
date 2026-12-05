@@ -2958,7 +2958,7 @@ button:disabled {
   aspect-ratio: 1.55/1;
   border: 1px solid var(--border-hairline);
   border-radius: 8px;
-  background: var(--paper-200) url("/hero-clean.jpeg") center 54% / cover no-repeat;
+  background: var(--paper-200) url("/hero-clean.webp") center 54% / cover no-repeat;
   box-shadow: 0 18px 45px color-mix(in srgb, var(--accent-primary) 12%, transparent);
 }
 .hv-register-options {
@@ -8466,3 +8466,22 @@ html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;
 /* rel3h */
 .hovin-brand-wordmark{background:#EFEAE1;padding:10px 16px;width:min(100%,240px)}
 .hovin-brand-hero .eyebrow{background:transparent!important;border-color:#5A4F5C!important;color:#C9C0B2!important}
+
+/* Public page surface. The warm #EFEAE1 page was sitting on a cold document
+   canvas (#E9E8EC, #A6A9AB on the auth screens), which shows around short
+   content, at phone widths and on the error page, and reads as an empty page.
+   Scoped to the public shells: the workspace and admin surfaces keep their own
+   canvas. */
+html:has(.hv-marketing-shell),
+html:has(.hv-auth-page),
+html:has(.hv-notfound-page) {
+  background-color: #EFEAE1;
+}
+html:has(.hv-marketing-shell) > body,
+html:has(.hv-auth-page) > body,
+html:has(.hv-notfound-page) > body {
+  background-color: #EFEAE1;
+}
+.hv-notfound-page {
+  background-color: #EFEAE1;
+}

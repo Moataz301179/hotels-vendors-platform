@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import supplierVisualsJson from "@/data/supplier-visuals.json";
 
 import { getListedSupplierPhotos } from "@/lib/registry/listed-supplier-photos";
@@ -7,6 +8,32 @@ import {
   getRealSupplierProductsByIds,
 } from "@/lib/catalog/real-supplier-catalog";
 import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplier-logos";
+
+
+/**
+ * The homepage inherits the marketing layout's metadata, but that layout
+ * declares no openGraph image, so a shared link to the front door showed no
+ * picture. The image is declared here rather than in the layout so it cannot
+ * become a blanket fallback that gives every page the same picture.
+ */
+export const metadata: Metadata = {
+  openGraph: {
+    title: "HOTELSVENDORS — Hotel Procurement in Egypt",
+    description:
+      "Connect hotel purchasing with suppliers, compare commercial terms and follow the purchase through delivery.",
+    type: "website",
+    locale: "en_EG",
+    alternateLocale: "ar_EG",
+    images: [
+      {
+        url: "https://www.hotelsvendors.com/hero-clean.jpeg",
+        width: 1920,
+        height: 1080,
+        alt: "Hotel suite representing the HotelsVendors hospitality network",
+      },
+    ],
+  },
+};
 
 type SupplierVisualRecord = {
   category: string;
@@ -69,7 +96,7 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Guest rooms & amenities",
     categories: ["GUEST_AMENITIES", "IN_ROOM_EQUIPMENT"],
     subcategories: ["Guest amenities", "Room replenishment"],
-    image: "/category-guest-supplies.png",
+    image: "/category-guest-supplies.webp",
     imageAlt: "Guest room amenities arranged on a polished bathroom counter",
   },
   {
@@ -79,7 +106,7 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Engineering & maintenance",
     categories: [],
     subcategories: ["Replacement parts", "Building systems"],
-    image: "/category-engineering-ffe.png",
+    image: "/category-engineering-ffe.webp",
     imageAlt: "Hotel engineering parts, tools and technical drawings on a workbench",
   },
   {
@@ -119,7 +146,7 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Hotel technology",
     categories: ["ICT_AV", "AV_SYSTEMS", "ICT_NETWORKS"],
     subcategories: ["In-room equipment", "Property systems"],
-    image: "/category-hotel-technology.jpg",
+    image: "/category-hotel-technology.webp",
     imageAlt: "Connected guest room technology and smart hotel controls",
   },
   {

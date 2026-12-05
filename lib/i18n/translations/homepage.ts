@@ -186,7 +186,6 @@ export const homepage = {
     "factoring.step3": "Hotel approves digitally via portal",
     "factoring.step4": "FRA compliance check automated",
     "factoring.step5": "Funds disbursed in 48 hours",
-    "factoring.feeNote": "1.5–3% fee only on factoring — no hidden charges",
     "factoring.requestLabel": "Factoring Request",
     "factoring.active": "Active",
     "factoring.invoiceValue": "Invoice Value",
@@ -199,9 +198,6 @@ export const homepage = {
 
     // ── Pricing Transparency ──
     "pricingTransparency.badge": "Pricing Transparency",
-    "pricingTransparency.bankFee": "Direct bank transfer fee",
-    "pricingTransparency.factoringFee": "Factoring service fee",
-    "pricingTransparency.note": "No subscription. No setup fee. You only pay when you transact.",
 
     // ── Compliance ──
     "compliance.badge": "Security & Compliance",
@@ -480,7 +476,6 @@ export const homepage = {
     "factoring.step3": "الفندق يوافق رقمياً عبر البوابة",
     "factoring.step4": "تحقق تلقائي من معايير FRA",
     "factoring.step5": "يتم صرف الأموال خلال 48 ساعة",
-    "factoring.feeNote": "رسوم 1.5–3% فقط على التمويل — بدون رسوم خفية",
     "factoring.requestLabel": "طلب تمويل رقم",
     "factoring.active": "نشط",
     "factoring.invoiceValue": "قيمة الفاتورة",
@@ -493,9 +488,6 @@ export const homepage = {
 
     // ── Pricing Transparency ──
     "pricingTransparency.badge": "شفافية الأسعار",
-    "pricingTransparency.bankFee": "رسوم التحويل البنكي المباشر",
-    "pricingTransparency.factoringFee": "رسوم خدمة التمويل",
-    "pricingTransparency.note": "بدون اشتراك. بدون تكلفة إعداد. أنت تدفع فقط عند المعاملة.",
 
     // ── Compliance ──
     "compliance.badge": "الأمان والامتثال",
