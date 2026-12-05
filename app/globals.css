@@ -1027,3 +1027,8 @@ html,body{max-width:100%;overflow-x:hidden}
   .drawer .table td[data-label="Product"]:before{display:block;margin-bottom:3px}
   .drawer-totals span{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
 }
+
+/* A refusal belongs under the drawer header, never over it: the title and the close button stay reachable while it shows. */
+.drawer-alerts{display:grid;gap:8px;padding:12px 16px 0}
+.drawer-alerts .workspace-status{margin:0}
+@media(min-width:641px){.drawer-alerts{padding:14px 22px 0}}

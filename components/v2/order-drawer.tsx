@@ -72,10 +72,12 @@ export function OrderDrawer({
   orderId,
   onClose,
   onAction,
+  alerts,
 }: {
   orderId: string;
   onClose: () => void;
   onAction: () => void;
+  alerts?: React.ReactNode;
 }) {
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [error, setError] = useState('');
@@ -131,6 +133,8 @@ export function OrderDrawer({
             <X aria-hidden="true" />
           </button>
         </header>
+
+        {alerts && <div className="drawer-alerts">{alerts}</div>}
 
         <div className="drawer-body">
           {error && <p className="drawer-error" role="alert">{error}</p>}
