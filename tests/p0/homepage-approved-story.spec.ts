@@ -9,6 +9,8 @@ const advantagesCss = readFileSync("components/marketing/home-advantages.module.
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 const panels = readFileSync("components/marketing/home-advantage-panels.tsx", "utf8");
 const panelsCss = readFileSync("components/marketing/home-advantage-panels.module.css", "utf8");
+const flow = readFileSync("components/marketing/home-record-flow.tsx", "utf8");
+const flowCss = readFileSync("components/marketing/home-record-flow.module.css", "utf8");
 
 describe("approved homepage product story", () => {
   it("keeps the two information panels and centered title above an unobstructed image", () => {
@@ -22,34 +24,36 @@ describe("approved homepage product story", () => {
     expect(heroCss).toContain("text-align: center");
   });
 
-  it("uses one five-panel product story, placed after the solver, in one consistent existing palette", () => {
+  it("uses one five-state record flow, placed after the solver, in one consistent existing palette", () => {
     expect(editorial.indexOf("<HomeSolverMotion")).toBeLessThan(editorial.indexOf("<HomeAdvantagePanels"));
     expect(editorial.indexOf("<HomeAdvantagePanels")).toBeLessThan(editorial.indexOf("<HomeDecisionView"));
-    // Five panels, one block per locale.
-    expect(panels.match(/number: "0/g)).toHaveLength(10);
-    for (const number of ["01", "02", "03", "04", "05"]) {
-      expect(panels).toContain(`number: "${number}"`);
-    }
-    // Strip comments first: the file says "no blue" in its header comment.
+    // Five states, one source for the markup and its copy.
+    expect(flow).toContain("const STATES = [1, 2, 3, 4, 5] as const;");
+    // Strip comments first: the files say "no blue" in their header comments.
+    expect(flowCss.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/blue|indigo/i);
     expect(panelsCss.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/blue|indigo/i);
     expect(advantagesCss).not.toMatch(/blue|indigo/i);
   });
 
   it("drives the five states inside one sticky frame, keeping the static stack for reduced motion", () => {
-    // one frame driven by scroll: a tall track holding a sticky frame
+    // the shell: a tall track holding a sticky frame, scroll position exposed
     expect(panelsCss).toMatch(/\.track\s*\{[^}]*height:\s*520svh/);
     expect(panelsCss).toMatch(/\.frame\s*\{[^}]*position:\s*sticky/);
-    // the five states share one grid cell, so only the driven one is on screen
-    expect(panelsCss).toMatch(/\.states > \.panel \{[^}]*grid-area: 1 \/ 1/);
-    // the scroll position is exposed on the DOM so the states can be driven and tested
     expect(panels).toContain("data-progress={p.toFixed(3)}");
-    expect(panels).toContain("data-state={panel.number}");
+    // the component owns the five states: one grid cell, paper ground on each
+    expect(flowCss).toMatch(/\.stage\s*\{[^}]*grid-template-areas:\s*"frame"/);
+    expect(flowCss).toMatch(/\.stage > \.panel\s*\{[^}]*grid-area:\s*frame/);
+    expect(flowCss).toMatch(/\.panel\s*\{[^}]*background:\s*var\(--paper\)/);
+    // fade-through: the outgoing state is out before the incoming one starts
+    expect(flow).toContain("HANDOVER");
+    expect(flow).toContain("opacityOf");
     // no position marker: no dots, no arrows, no rail of numbers
     expect(panelsCss).not.toMatch(/\.(dots|arrows|rail)\b/);
-    // reduced motion keeps the untouched static mode: five articles, one per state
+    expect(flowCss).not.toMatch(/\.(dots|arrows|rail)\b/);
+    // reduced motion: the shell renders the component static and stops the track
+    expect(panels).toContain("staticMode");
     expect(panelsCss).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
-    expect(panels).toMatch(/if \(staticMode\) \{/);
-    expect(panels).toMatch(/t\.panels\.map\(\(panel, index\) => \(\s*<article/);
+    expect(flowCss).toMatch(/\.root\[data-static="true"\] \.stage/);
   });
 
   it("places the unchanged supplier strip immediately after the story", () => {
