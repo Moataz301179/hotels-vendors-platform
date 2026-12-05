@@ -8466,3 +8466,20 @@ html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;
 /* rel3h */
 .hovin-brand-wordmark{background:#EFEAE1;padding:10px 16px;width:min(100%,240px)}
 .hovin-brand-hero .eyebrow{background:transparent!important;border-color:#5A4F5C!important;color:#C9C0B2!important}
+
+/* Public page surface. The warm #EFEAE1 page was sitting on a cold document
+   canvas (#E9E8EC, #A6A9AB on the auth screens), which shows around short
+   content, at phone widths and on the error page, and reads as an empty page.
+   Scoped to the public shells: the workspace and admin surfaces keep their own
+   canvas. */
+html:has(.hv-marketing-shell),
+body:has(.hv-marketing-shell),
+html:has(.hv-auth-page),
+body:has(.hv-auth-page),
+html:has(.hv-notfound-page),
+body:has(.hv-notfound-page) {
+  background-color: #EFEAE1;
+}
+.hv-notfound-page {
+  background-color: #EFEAE1;
+}
