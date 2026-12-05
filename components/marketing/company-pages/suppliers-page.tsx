@@ -21,7 +21,7 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["Respond to assigned requests", "أجب الطلبات المسندة"],
   ["Available today", "متاح اليوم"],
   ["Answer the requests allocated to your account and keep the response on the record.", "أجب الطلبات المخصصة لحسابك واحفظ الرد على السجل."],
-  ["Vendor account · demo", "حساب المورّد · تجريبي"],
+  ["Vendor account", "حساب المورّد"],
   ["Demo data", "بيانات تجريبية"],
   ["Operating profile", "الملف التشغيلي"],
   ["Complete", "مكتمل"],

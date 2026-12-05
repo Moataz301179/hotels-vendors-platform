@@ -25,35 +25,35 @@ const screens = [
   {
     code: "01",
     tab: "Hotel",
-    eyebrow: "Illustrative receiving workspace",
+    eyebrow: "Receiving workspace",
     title: "The intended hotel view shows work that is ready.",
     nav: ["Inbound", "Scan", "Exceptions", "Handoff"],
   },
   {
     code: "02",
     tab: "Products",
-    eyebrow: "Illustrative hospitality catalogue",
+    eyebrow: "Hospitality catalogue",
     title: "Review product-reference examples.",
     nav: ["Catalogue", "Search", "Requests", "Account"],
   },
   {
     code: "03",
     tab: "Features",
-    eyebrow: "Illustrative hotel controls",
+    eyebrow: "Hotel controls",
     title: "Intended receiving controls stay visible.",
     nav: ["Overview", "Benefits", "Controls", "Support"],
   },
   {
     code: "04",
     tab: "Supplier",
-    eyebrow: "Illustrative supplier workspace",
+    eyebrow: "Supplier workspace",
     title: "Intended response, preparation and handoff views.",
     nav: ["Today", "Requests", "Track", "Updates"],
   },
   {
     code: "05",
     tab: "Integration",
-    eyebrow: "Illustrative web + mobile",
+    eyebrow: "Web + mobile",
     title: "The intended record moves between desk and dock.",
     nav: ["Web desk", "HOVIN", "Shared", "Audit"],
   },
@@ -88,7 +88,7 @@ export function HovinAppTabsPreview() {
         <header className={styles.heading}>
           <div>
             <p className={styles.eyebrow}>Inside the intended HOVIN app</p>
-            <h2 id={`${id}-title`}>Five illustrative product views. One intended network.</h2>
+            <h2 id={`${id}-title`}>Five product views. One intended network.</h2>
           </div>
           <p>
             Illustrative product preview of the intended scope: order placement, authorized sign-off, receiving,
@@ -156,7 +156,7 @@ export function HovinAppTabsPreview() {
                   </div>
                 </div>
 
-                <div className={styles.syncBridge} aria-label="Illustrative shared record">
+                <div className={styles.syncBridge} aria-label="Shared record">
                   <span>ILLUSTRATIVE HANDOFF</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </div>
@@ -212,7 +212,7 @@ export function HovinAppTabsPreview() {
                   {active === 0 ? (
                     <div className={styles.hotelScreen}>
                       <p className={styles.stage}>GOOD MORNING · CAIRO</p>
-                      <h3>Receiving view · illustrative.</h3>
+                      <h3>Receiving view.</h3>
                       <p className={styles.bodyCopy}>The intended view shows assigned handoffs, counted quantities and evidence against the same record.</p>
                       <div className={styles.metricRow}>
                         <div><strong>03</strong><span>Ready</span></div>
@@ -222,7 +222,7 @@ export function HovinAppTabsPreview() {
                       <div className={styles.receiptCard}>
                         <span>NEXT HANDOFF</span>
                         <strong>Food & beverage delivery</strong>
-                        <small>Illustrative · same record</small>
+                        <small>Same record</small>
                         <button type="button">Preview receipt <ArrowRight size={15} /></button>
                       </div>
                       <div className={styles.activityRow}><span>Dock receiving</span><strong>09:30</strong></div>
