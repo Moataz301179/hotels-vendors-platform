@@ -22,6 +22,7 @@
  * Locale is a prop so the Arabic page is a real RTL layout, not a runtime flip.
  */
 
+import { useEffect, useRef, useState } from "react";
 import styles from "./home-advantage-panels.module.css";
 
 type Locale = "en" | "ar";
@@ -393,7 +394,23 @@ function FundingScreen({ t }: { t: Copy["funding"] }) {
    that carries the point sits on the opposite ground to the slide. */
 const TONES = ["dark", "paper", "dark", "paper", "dark"] as const;
 
-export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
+const clamp01 = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
+
+/**
+ * One frame, five states, driven by scroll.
+ *
+ * The track is tall and the frame inside it is sticky, so the frame never
+ * moves; the state inside it cross-fades in place. Each state fades in over the
+ * first 45% of its own slice of the track and then stays put underneath the
+ * next one, so two states overlap during a transition and the screen is never
+ * blank and never snaps.
+ *
+ * `progress` renders a fixed state without a scroll listener (tests, static
+ * frames). Reduced motion renders the five panels stacked, exactly as they
+ * shipped before this change: the same markup and the same cards, no track and
+ * no sticky.
+ */
+export function HomeAdvantagePanels({ locale = "en", progress }: { locale?: Locale; progress?: number }) {
   const t = COPY[locale];
   const screens = [
     <OffersScreen key="offers" t={t.offers} />,
@@ -402,28 +419,98 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
     <EtaScreen key="eta" t={t.eta} />,
     <FundingScreen key="funding" t={t.funding} />,
   ];
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [scrolled, setScrolled] = useState(0);
+  const [staticMode, setStaticMode] = useState(false);
+
+  useEffect(() => {
+    if (progress !== undefined) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStaticMode(true);
+      return;
+    }
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const track = trackRef.current;
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const distance = rect.height - window.innerHeight;
+      setScrolled(distance > 0 ? clamp01(-rect.top / distance) : 0);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [progress]);
+
+  const sectionProps = {
+    className: styles.root,
+    dir: locale === "ar" ? ("rtl" as const) : ("ltr" as const),
+    lang: locale,
+    "aria-label": locale === "ar" ? "ما تحمله المنصة" : "What the record covers",
+  };
+
+  const panelBody = (index: number) => (
+    <div className={styles.panelInner}>
+      <div className={styles.copy}>
+        <span className={styles.number} aria-hidden="true">{t.panels[index].number}</span>
+        <h3 className={styles.h3}>{t.panels[index].h3}</h3>
+        <p className={styles.line}>{t.panels[index].line}</p>
+      </div>
+      <div className={styles.stage}>{screens[index]}</div>
+    </div>
+  );
+
+  if (staticMode) {
+    return (
+      <section {...sectionProps}>
+        {t.panels.map((panel, index) => (
+          <article className={styles.panel} data-tone="paper" key={panel.number}>
+            {panelBody(index)}
+          </article>
+        ))}
+      </section>
+    );
+  }
+
+  const p = progress !== undefined ? clamp01(progress) : scrolled;
+  const slice = 1 / t.panels.length;
+  const opacityOf = (index: number) => {
+    if (index === 0) return 1;
+    return clamp01((p - index * slice) / (slice * 0.45));
+  };
 
   return (
-    <section
-      className={styles.root}
-      dir={locale === "ar" ? "rtl" : "ltr"}
-      lang={locale}
-      aria-label={locale === "ar" ? "ما تحمله المنصة" : "What the record covers"}
-    >
-      {t.panels.map((panel, index) => (
-        <article className={styles.panel} data-tone={TONES[index]} key={panel.number}>
-          <div className={styles.panelInner}>
-            <div className={styles.copy}>
-              <span className={styles.number} aria-hidden="true">
-                {panel.number}
-              </span>
-              <h3 className={styles.h3}>{panel.h3}</h3>
-              <p className={styles.line}>{panel.line}</p>
-            </div>
-            <div className={styles.stage}>{screens[index]}</div>
+    <section {...sectionProps}>
+      <div className={styles.track} ref={trackRef} data-progress={p.toFixed(3)}>
+        <div className={styles.frame}>
+          <div className={styles.states}>
+            {t.panels.map((panel, index) => {
+              const opacity = opacityOf(index);
+              return (
+                <article
+                  className={styles.panel}
+                  data-tone="paper"
+                  data-state={panel.number}
+                  key={panel.number}
+                  style={{ opacity, transform: `translateY(${(1 - opacity) * 10}px)`, pointerEvents: opacity > 0.5 ? "auto" : "none" }}
+                  aria-hidden={opacity < 0.5}
+                >
+                  {panelBody(index)}
+                </article>
+              );
+            })}
           </div>
-        </article>
-      ))}
+        </div>
+      </div>
     </section>
   );
 }

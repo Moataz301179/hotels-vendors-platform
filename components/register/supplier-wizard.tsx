@@ -111,8 +111,8 @@ const COPY = {
 const REFERRAL_CODE = "CHV000";
 
 export function SupplierWizard() {
-  const { language } = useLanguage();
-  const ar = language === "ar";
+  const { locale, isArabic } = useLanguage();
+  const ar = isArabic;
   const t = COPY[ar ? "ar" : "en"];
   const [step, setStep] = useState(0);
   const [signedByOther, setSignedByOther] = useState(false);
@@ -128,7 +128,7 @@ export function SupplierWizard() {
   };
 
   return (
-    <main className={styles.page} dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "en"}>
+    <main className={styles.page} dir={ar ? "rtl" : "ltr"} lang={locale}>
       <div className={styles.shell}>
         <div className={styles.step} aria-hidden="true">
           {t.steps.map((n, i) => (

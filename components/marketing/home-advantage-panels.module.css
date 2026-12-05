@@ -830,3 +830,51 @@
     margin-block-end: 2px;
   }
 }
+
+/* ---------- one frame, driven by scroll ---------- */
+
+.track {
+  position: relative;
+  /* Five states, one viewport of scroll each, plus a short tail so the last
+     state rests before the next section arrives. */
+  height: 520svh;
+}
+
+.frame {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-block: clamp(24px, 4vw, 56px);
+}
+
+.states {
+  display: grid;
+}
+
+.states > .panel {
+  grid-area: 1 / 1;
+  border-block-start: 0;
+  background: transparent;
+  will-change: opacity, transform;
+}
+
+.states > .panel .panelInner {
+  min-height: 0;
+  padding-block: 0;
+}
+
+@media (max-width: 900px) {
+  .frame {
+    min-height: 100svh;
+    align-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { height: auto; }
+  .frame { position: static; min-height: 0; }
+  .states { display: block; }
+  .states > .panel { opacity: 1 !important; transform: none !important; }
+}

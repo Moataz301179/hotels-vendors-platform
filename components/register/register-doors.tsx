@@ -24,10 +24,10 @@ const COPY = {
 };
 
 export function RegisterDoors() {
-  const { language } = useLanguage();
-  const t = COPY[language === "ar" ? "ar" : "en"];
+  const { locale, isArabic } = useLanguage();
+  const t = COPY[locale === "ar" ? "ar" : "en"];
   return (
-    <main className={styles.page} dir={language === "ar" ? "rtl" : "ltr"} lang={language}>
+    <main className={styles.page} dir={isArabic ? "rtl" : "ltr"} lang={locale}>
       <div className={styles.shell}>
         <div className={styles.head}>
           <h1 className={styles.h1}>{t.h1}</h1>
