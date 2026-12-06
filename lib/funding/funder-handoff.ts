@@ -11,8 +11,12 @@ import "server-only";
  *
  * Contract for this phase (referral-only, no live API):
  *  - The funder is NOT named anywhere before the explicit handoff step.
- *  - `CHV000` and the partner id never appear in UI copy, URLs, query strings,
- *    Referer headers, client bundles or log lines.
+ *  - The partner id never leaves this module.
+ *  - The referral credential is released in exactly one place: the authenticated
+ *    handoff response, after consent and a met readiness verdict, because the
+ *    member has to enter it in the funder's own app. It is never in UI copy that
+ *    ships before handoff, never in a URL, query string, Referer header, client
+ *    bundle or log line.
  *  - There is no API call. The member is directed to the funder's own mobile
  *    app and continues there. Every downstream outcome is member-reported or
  *    staff-recorded, never an API response.
@@ -53,6 +57,12 @@ export type FunderRoute = "PURCHASE_FINANCING" | "SALES_FINANCING";
 export type HandoffPayload = {
   /** Public name. Deliver ONLY in response to an explicit handoff request. */
   name: string;
+  /**
+   * The partner's referral credential, which the member types into the funder's
+   * own app. Released only here, only after consent, and only to the member who
+   * owns the record. Never persisted on the client, never placed in a URL.
+   */
+  referralCode: string;
   /** Public entry point with no credential and no PII appended. */
   destination: string;
   appStoreUrl: string | null;
@@ -84,6 +94,7 @@ export function buildHandoff(params: {
 
   return {
     name: FUNDER_PUBLIC.name,
+    referralCode: REFERRAL_CODE,
     destination,
     appStoreUrl: FUNDER_PUBLIC.appStoreUrl,
     playStoreUrl: FUNDER_PUBLIC.playStoreUrl,

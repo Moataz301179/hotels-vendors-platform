@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getActor } from "@/lib/v2-auth";
+import { getOnboardingActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import {
   CHECKLIST_VERSION,
@@ -11,6 +11,7 @@ import {
   type Verdict,
 } from "@/lib/funding/readiness-wizard";
 import { buildHandoff, credentialState, type FunderRoute } from "@/lib/funding/funder-handoff";
+import { notify } from "@/lib/notifications/service";
 
 /**
  * Referral-only readiness wizard API.
@@ -38,8 +39,13 @@ const resultStatusSchema = z.enum([
 const answersSchema = z.object({
   egyptianBusiness: z.boolean(),
   etaEnrolled: z.boolean(),
-  etaFirstInvoiceAt: z.string().trim().min(4).max(40).nullable(),
-  etaSalesT12M: z.number().finite().min(0).max(1_000_000_000_000).nullable(),
+  // The four-tap screen sends the two quantitative gates as the member's own
+  // yes/no assertions. A caller that does have the exact date or figure may
+  // still send it, and then the exact value decides the gate.
+  etaFirstInvoiceAt: z.string().trim().min(4).max(40).nullish(),
+  etaSalesT12M: z.number().finite().min(0).max(1_000_000_000_000).nullish(),
+  etaTenureSixMonths: z.boolean().nullish(),
+  etaSalesFiveMillion: z.boolean().nullish(),
 });
 
 const createSchema = z.object({
@@ -64,10 +70,14 @@ const transitionSchema = z.object({
   memberReference: z.string().trim().max(160).optional(),
 });
 
-type Actor = NonNullable<Awaited<ReturnType<typeof getActor>>>;
+type Actor = NonNullable<Awaited<ReturnType<typeof getOnboardingActor>>>;
 
 async function requireActor() {
-  const actor = await getActor();
+  // A member fills this checklist while their workspace is still awaiting
+  // verification, so the onboarding actor is allowed here. It grants nothing
+  // operational: every member action below is scoped to rows this user owns,
+  // and the staff actions require the ADMIN role.
+  const actor = await getOnboardingActor();
   if (!actor) return null;
   if (!(ALLOWED_ROLES as readonly string[]).includes(actor.platformRole)) return null;
   return actor;
@@ -213,8 +223,10 @@ export async function POST(req: Request) {
   const result = evaluateReadiness({
     egyptianBusiness: answers.egyptianBusiness,
     etaEnrolled: answers.etaEnrolled,
-    etaFirstInvoiceAt: answers.etaFirstInvoiceAt,
-    etaSalesT12M: answers.etaSalesT12M,
+    etaFirstInvoiceAt: answers.etaFirstInvoiceAt ?? null,
+    etaSalesT12M: answers.etaSalesT12M ?? null,
+    etaTenureSixMonths: answers.etaTenureSixMonths ?? null,
+    etaSalesFiveMillion: answers.etaSalesFiveMillion ?? null,
   });
 
   const existing = await prisma.funderReadinessCheck.findFirst({
@@ -227,7 +239,9 @@ export async function POST(req: Request) {
     egyptianBusiness: answers.egyptianBusiness,
     etaEnrolled: answers.etaEnrolled,
     etaFirstInvoiceAt: answers.etaFirstInvoiceAt ? new Date(answers.etaFirstInvoiceAt) : null,
-    etaSalesT12M: answers.etaSalesT12M,
+    etaSalesT12M: answers.etaSalesT12M ?? null,
+    etaTenureSixMonths: answers.etaTenureSixMonths ?? null,
+    etaSalesFiveMillion: answers.etaSalesFiveMillion ?? null,
     verdict: result.verdict,
     verdictReasons: JSON.stringify(result.reasons.map((reason) => reason.id)),
     checklistVersion: CHECKLIST_VERSION,
@@ -408,6 +422,24 @@ export async function PATCH(req: Request) {
     if (check.status !== "HANDED_OFF") {
       return NextResponse.json({ error: "HANDOFF_REQUIRED_FIRST" }, { status: 409 });
     }
+    // The member's confirmation is only accepted with the evidence it claims:
+    // a stored screenshot attached to this check, in this tenant.
+    const evidence = await prisma.document.findFirst({
+      where: {
+        tenantId: actor.tenantId,
+        entityType: "FUNDER_READINESS",
+        entityId: check.id,
+        deletedAt: null,
+      },
+      select: { id: true, fileName: true, fileSize: true, createdAt: true },
+      orderBy: { createdAt: "desc" },
+    });
+    if (!evidence) {
+      return NextResponse.json(
+        { error: "EVIDENCE_REQUIRED", detail: "Attach the approval screenshot before confirming." },
+        { status: 409 },
+      );
+    }
     await prisma.funderReadinessCheck.update({
       where: { id: check.id },
       data: {
@@ -425,10 +457,34 @@ export async function PATCH(req: Request) {
       actorRole: actor.platformRole,
       changes: { to: "MEMBER_CONFIRMED_APP", evidence: "MEMBER_REPORTED" },
     });
+    // Platform review is notified through the durable notification record, so
+    // a submission cannot sit unseen. One row per active administrator.
+    const tenant = await prisma.tenant.findFirst({
+      where: { id: actor.tenantId, deletedAt: null },
+      select: { name: true },
+    });
+    const administrators = await prisma.user.findMany({
+      where: { platformRole: "ADMIN", status: "ACTIVE", deletedAt: null },
+      select: { id: true, tenantId: true },
+      take: 25,
+    });
+    for (const administrator of administrators) {
+      await notify({
+        tenantId: administrator.tenantId,
+        userId: administrator.id,
+        type: "OLIV_STATUS",
+        channel: "IN_APP",
+        subject: "Credit-line screenshot waiting for a balance",
+        body: `${tenant?.name ?? "A vendor"} confirmed their application and attached the approval screenshot (${evidence.fileName}). Record the balance from it in the vendor verification queue.`,
+        entityType: "FUNDER_READINESS",
+        entityId: check.id,
+      });
+    }
     return NextResponse.json({
       ok: true,
       status: "MEMBER_CONFIRMED_APP",
       statusLabel: STATUS_COPY.MEMBER_CONFIRMED_APP,
+      evidenceDocumentId: evidence.id,
     });
   }
 
