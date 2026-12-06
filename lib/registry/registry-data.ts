@@ -2,6 +2,7 @@ import type { RegistryEntry } from "@/lib/registry/supplier-registry";
 import { isRegistryCategory } from "@/lib/registry/supplier-registry";
 import { REGISTRY_SEED } from "@/lib/registry/registry-seed";
 import { REGISTRY_IMPORT } from "@/lib/registry/registry-import";
+import { REGISTRY_IMPORT_ADDITIONS } from "@/lib/registry/registry-additions-20261206";
 
 /**
  * Single source of truth for the public supplier registry.
@@ -39,4 +40,5 @@ function dedupe(entries: RegistryEntry[]): RegistryEntry[] {
 export const REGISTRY_ENTRIES: RegistryEntry[] = dedupe([
   ...REGISTRY_SEED,
   ...REGISTRY_IMPORT,
+  ...REGISTRY_IMPORT_ADDITIONS,
 ]);
