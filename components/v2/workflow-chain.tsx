@@ -17,6 +17,20 @@ const STATUS_STEP: Record<string, number> = {
   DELIVERED: 5,
 };
 
+// The chain's steps name the work, so several statuses share a step. The label
+// beside the chain must name the order's actual state, never the next action,
+// or the column reports a state the order is not in.
+const STATUS_LABEL: Record<string, string> = {
+  DRAFT: 'Request',
+  PENDING_APPROVAL: 'Awaiting approval',
+  APPROVED: 'Approved',
+  SUPPLIER_ACCEPTED: 'Supplier accepted',
+  CONFIRMED: 'Confirmed',
+  IN_TRANSIT: 'In transit',
+  PARTIALLY_DELIVERED: 'Partially delivered',
+  DELIVERED: 'Delivered',
+};
+
 const EXCEPTIONS = ['REJECTED', 'DISPUTED', 'CANCELLED'];
 
 export function WorkflowChain({ status }: { status: string }) {
@@ -29,8 +43,9 @@ export function WorkflowChain({ status }: { status: string }) {
   }
 
   const current = STATUS_STEP[status] ?? 0;
+  const label = STATUS_LABEL[status] ?? status.replaceAll('_', ' ').toLowerCase();
   return (
-    <span className="workflow-chain" role="img" aria-label={`Workflow stage ${current + 1} of ${STEPS.length}: ${STEPS[current]}`}>
+    <span className="workflow-chain" role="img" aria-label={`Workflow stage ${current + 1} of ${STEPS.length}: ${label}`}>
       <span className="workflow-chain-track">
         {STEPS.map((step, index) => (
           <span
@@ -40,7 +55,7 @@ export function WorkflowChain({ status }: { status: string }) {
           />
         ))}
       </span>
-      <span className="workflow-chain-current">{STEPS[current]}</span>
+      <span className="workflow-chain-current">{label}</span>
     </span>
   );
 }
