@@ -104,3 +104,39 @@ Known leftover: the pm2 entry `hv-next-check` still points its working directory
 and script at `/var/www/hv-releases/github-f5ee6064...`, a release that no
 longer exists. It shows as online with no pid and last logged on port 3011. It
 serves nothing; the entry should be removed when someone is happy to touch pm2.
+
+## Getting back into the box after a sandbox rebuild
+
+The host credential for this lane lives only inside the lane's sandboxes. It is
+not in a secret store, so a rebuild from a clean base image loses it. Recorded
+here so recovery is a procedure, not a hunt.
+
+The box
+- Host: hotelsvendors.com, which resolves to 187.77.181.3 (hostname `mail`,
+  Debian, root login by key only, port 22). The old 3.141.122.14 no longer
+  accepts ssh; that address is the Neon database host.
+- Login: `ssh -i <private key> root@hotelsvendors.com`
+
+The credential as it exists today
+- Private key in the sandbox at `/home/sandbox/.ssh/hv_vps_ed25519`, mode 600,
+  419 bytes, in both of this lane's boxes from the same snapshot.
+- Fingerprint `SHA256:YKbKMqbcQEJNByB6w0MEtNFR+0cUXv16qxTK8JZ62Ds`, type ED25519,
+  comment `instinct-wizard-lane-20261205`.
+- The public half is line 88 of `/root/.ssh/authorized_keys` on the box, exactly:
+  `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID+NaxfMnHCL6xo2RzfrzGJv2/rQT/KIkqJKXlwAdzJv instinct-wizard-lane-20261205`
+
+Ways back in, in order of preference
+1. If the sandbox is rebuilt from this lane's snapshot, the key comes back with
+   it and nothing needs doing.
+2. If it is rebuilt clean, someone who already holds one of the other authorised
+   keys appends a new public key to `/root/.ssh/authorized_keys`. The other
+   entries on the box are lines 3-5 `hotels-vendors-deploy-20260503` and lines
+   83-84 `instinct-task-agent-hv-vps`; the private halves of those are held
+   outside this lane, so ask rather than assume.
+3. Failing both, the key has to be reissued by whoever administers the host,
+   which means asking Mozi for a new one. That is the outcome to avoid.
+
+What a fresh lane needs to be given to get in: the private key material at the
+path above (or a new keypair with its public half appended to authorized_keys),
+and a seeded known_hosts for hotelsvendors.com, because the box is reached by
+hostname and the first connection otherwise prompts.
