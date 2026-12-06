@@ -1,0 +1,81 @@
+# Supplier credit line lane: production residue and test-data notes
+
+Lane branch: `feat/supplier-wizard-on-release-20261206`.
+Written 2026-12-06 after the first end-to-end walk of the supplier credit-line
+wizard on production and the cleanup that followed.
+
+## Known residue from the 2026-12-06 test walk (leave in place)
+
+The walk created a workspace, walked all six steps, and left a
+MEMBER_CONFIRMED_APP readiness check with an approval screenshot. Everything
+the walk created was deleted from production on 2026-12-06 except two things,
+deliberately:
+
+1. **The Tenant row `cmxbqm4590000creo3j4tdpqe`** ("ZZ TEST - INSTINCT LANE
+   20261206 (delete me)") and **its 8 AuditLog rows**.
+   Why: `AuditLog."tenantId"` is a foreign key to `Tenant` with
+   `ON DELETE CASCADE`, and `AuditLog` carries the trigger
+   `hv_reject_audit_mutation`, which raises on every UPDATE and DELETE with no
+   exemption. Deleting the tenant therefore cascades into the audit rows and
+   the whole transaction aborts.
+   Decision (owner, 2026-12-06): leave both. Do **not** disable the trigger,
+   not even for one transaction. The append-only guard on the audit trail is
+   worth more than a tidy table, and the row is not reachable from any operator
+   surface: the admin credit queue reads FunderReadinessCheck, and that table is
+   empty for this tenant.
+   State after cleanup: tenant row 1, audit rows 8, users 0, suppliers 0,
+   roles 0, documents 0, evidence files 0, readiness checks 0.
+
+2. **The Clerk identity `z5rt56@mail.instinct.com`** (Clerk user
+   `user_3N66ZQDriTu9nBGYQgqXEwDIcPH`).
+   Why: the database row is gone, but the sign-in account lives in Clerk and
+   there is no Clerk dashboard credential on the box. Removing it needs a
+   dashboard delete. Decision (owner, 2026-12-06): leave it; the address is one
+   we control.
+
+If either of these is rediscovered later, it is this residue, not a new
+leak. Do not "tidy" it by disabling the audit trigger.
+
+## Evidence and document storage
+
+Uploaded evidence does not live in the database (Prisma cannot round-trip
+`bytea`). `FunderEvidenceFile.storagePath` points into
+`/srv/hv-evidence/<tenantId>/`. Deleting the row does not delete the file;
+the tenant directory must be removed separately. Both files for this walk
+(one recorded upload plus one superseded attempt with the same sha256) were
+removed with the directory.
+
+## The test-identity guard does not stop this
+
+`lib/v2-test-identity.ts` refuses an onboarding submission only when it looks
+like test data **and** the signed-in account is not a recognised test identity
+(`mail.instinct.com`, `example.test`, `test.hotelsvendors.com`). The walk used a
+recognised test identity, so the guard allowed it. The guard stops test data
+written through a real account; it does nothing to keep a test account's
+workspace out of production.
+
+End state wanted (owner, 2026-12-06): refuse recognised test identities in
+production outright, or mark such a workspace so it never appears in an
+operator queue. Parked until after the homepage deploy, because refusing test
+identities mid-review could lock a test flow out while it is being used.
+
+## Pre-existing test rows in production (not from this lane, not cleaned)
+
+Found while sweeping for test identities on 2026-12-06. None of these were
+touched:
+
+- Test tenants created 2026-10-20: `Hotel Test Alpha`
+  (`cmvfzflqr001ycr5gtcxb1dn5`), `Supplier Test Beta`
+  (`cmvfzfnij0025cr5gtt4nu15u`), `Factoring Test Gamma`
+  (`cmvfzfp8f002ccr5g8ol4f74t`). Plus the `it-hotel-*`, `it-supplier-*` and
+  `it-platform-*` fixtures created 2026-10-17.
+- Test users, all ACTIVE: five `it-*@example.test` accounts,
+  `hotel-test@`, `supplier-test@`, `factoring-test@` and
+  `admin-test@test.hotelsvendors.com`.
+- Test supplier `Supplier Test Beta`, tax ID `TEST-000-002`.
+- Two of the four `platformRole = ADMIN` accounts in production are test
+  fixtures: `it-admin-743b47180ca84306b40461e9f009acc4@example.test` and
+  `admin-test@test.hotelsvendors.com`. Neither can authenticate: neither has a
+  Clerk identity, and `getActor` refuses an unbound row (`clerkUserId` null)
+  whose `platformRole` is not HOTEL or SUPPLIER. They are inert rows, not an
+  open door, but they should not sit in the admin list.
