@@ -23,7 +23,12 @@
   .page { padding: 0; }
   .shell { width: 100%; border-radius: 0; padding: 26px 20px 40px; }
 }
-.head { max-width: 34ch; }
+/* The card is one object: the form runs the panel's full inner width. Prose
+   keeps a readable measure; fields, taps and buttons fill the card. */
+.head { max-width: none; }
+.h1, .h2 { max-width: 22ch; }
+.line { max-width: 60ch; }
+.note, .hint { max-width: 62ch; }
 .h1 { font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif; font-weight: 600; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.03em; margin: 0; color: #18181B; }
 .line { margin: 14px 0 0; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.5; color: #4A4A50; }
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 24px); margin-block-start: clamp(28px, 4vw, 48px); }
@@ -66,7 +71,7 @@
 .tapOn { background: #18181B; color: #F6F2EA; font-weight: 600; }
 .tapOff { background: transparent; color: #18181B; border-color: #D8D0C2; }
 .tapOff:hover { border-color: #18181B; }
-.consent { display: flex; gap: 12px; margin-block-start: 26px; font-size: 13.5px; line-height: 1.5; color: #4A4A50; }
+.consent { max-width: 62ch; display: flex; gap: 12px; margin-block-start: 26px; font-size: 13.5px; line-height: 1.5; color: #4A4A50; }
 .consent input { margin-block-start: 3px; flex: 0 0 auto; accent-color: #18181B; }
 .filePick { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1px solid #18181B; background: #18181B; color: #F6F2EA; cursor: pointer; }
 .fileInput { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
