@@ -13,17 +13,27 @@ Operate HotelsVendors through evidence, not assumptions. Follow:
 
 ## Canonical repositories
 
-- Local source: `/Users/Moatazi/hotels-vendors-new`
+- Local source: `/Users/Moatazi/hotels-vendors-new` on his Mac; the VPS build lanes work in
+  `/home/ocagent/work/hv` (main clone) and its worktrees under `/home/ocagent/work/`.
 - GitHub deployment repository: `Moataz301179/hotels-vendors-platform`
 - `Moataz301179/hotelsvendors-platform` is a separate tiny/legacy repository and must not be used for deployment.
 
 ## Canonical production
 
-- Release path: `/var/www/hv-release-production`
+- Release root: `/var/www/hv-releases/github-<sha>` — what `.github/workflows/deploy-production.yml`
+  builds, verifies and activates (release id `github-${GITHUB_SHA}`).
+- Live on the box on 2026-12-07: `/var/www/hv-out/github-7b0b633a6f2da9ddea3af7a7e2c90e7ee27b68d1`,
+  confirmed by `/api/health` returning releaseId `7b0b633a6f2da9ddea3af7a7e2c90e7ee27b68d1`.
+  Read `/api/health` before assuming which directory is live. `/var/www/hv-release-production`
+  does not exist on the box.
+- Launcher: `deploy/pm2/start-protected.sh`. Verifier: `scripts/recovery/verify-production-pm2-state.mjs`.
 - PM2: `hotels-vendors-production`
 - Port: `3008`
 - Nginx upstream: `localhost:3008`
-- Current/old `/var/www/hv-deploy`, `/var/www/hotels-vendors-new`, `/var/www/hotels-vendors-v2`, and `/var/www/hotelsvendors` are legacy and must not be recreated or used as production roots without explicit re-verification.
+- `/var/www` today: `hv-releases` (canonical root), `hv-out` (current live release), `hv-archive`,
+  `hv-backups`, `hv-failed-releases`, and `hotelsvendors` (legacy, must not be used).
+  `/var/www/hv-deploy`, `/var/www/hotels-vendors-new` and `/var/www/hotels-vendors-v2` no longer
+  exist; never recreate them as production roots without explicit re-verification.
 
 ## Non-negotiable rules
 

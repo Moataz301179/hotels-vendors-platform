@@ -3,8 +3,8 @@ name: hotelsvendors-b2b-procurement
 category: b2b-marketplace
 description: >
   Use when setting up, extending, or auditing the HotelsVendors B2B procurement
-  platform (the Amazon of Egyptian Hospitality). Covers Neon DB + Drizzle schema,
-  Clerk auth + SSO, 16-table B2B domain model, Authority Matrix, ETA invisible bridge,
+  platform (the Amazon of Egyptian Hospitality). Covers Neon Postgres + Prisma schema,
+  Clerk auth + SSO, the B2B domain model, Authority Matrix, ETA invisible bridge,
   fintech layer, AI assistant (G6 + DSPy plugin), inventory sync, data provenance,
   mobile layer (hotels-vendors-mobile/), and cross-module audit.
 metadata:
@@ -19,13 +19,14 @@ future changes to this codebase.
 
 ## When to load this skill
 
-- Any change to DB schema (`db/schema.ts`), Drizzle config (`drizzle.config.json`),
+- Any change to the database schema (`prisma/schema.prisma`, client in `lib/prisma.ts`),
   or `.env.local` (Neon connection).
 - Any auth/SSO change (`app/(auth)/`, Clerk provider, middleware).
 - Any new module under `lib/auth/`, `lib/eta/`, `lib/fintech/`, `lib/ai/`, `lib/inventory/`,
   `lib/data-provenance/`.
 - Any dashboard change (`components/dashboards/`, mobile layer).
-- Before deploying (`npm run build` must pass + schema pushed to Neon).
+- Before deploying (`npm run build` must pass; schema changes reach Neon through Prisma
+  migrations, and the deployment gate verifies them).
 
 ## Always-on rules (apply to every instance)
 
@@ -73,7 +74,9 @@ future changes to this codebase.
 - NO WEBSOCKETS for inventory. Use REST + inbound webhooks.
 - Webhook receivers: `app/api/webhooks/inventory/[provider]/route.ts`.
 - `lib/inventory/sync.ts`: REST orchestration + audit-logged mutations.
-- `db/schema.ts`: `inventory_items` (no `inventory_movement` table — only `InventorySnapshot`).
+- `prisma/schema.prisma`: inventory models are `InventorySnapshot`, `PhysicalInventoryCount`
+  and `InventoryReconciliation`. There is no `inventory_items` or `inventory_movement` model,
+  and `db/schema.ts` is an empty stub kept only so drizzle-kit can run.
 
 ### G6 — AI ASSISTANT: ROLE-SPECIFIC, NOT GENERIC
 
@@ -81,17 +84,23 @@ future changes to this codebase.
   `hotel`, `supplier`, `factoring`, `shipping`, `admin`.
 - `lib/ai/config.ts`: `allowedDomains` per role, `tenantId` scoping, no cross-tenant exposure.
 - System prompts reference role-specific DB context (not generic).
-- `components/ai-assistant/` uses Vercel AI SDK (`@vercel/ai` or `next/ai`).
+- `components/ai-assistant/` uses the Vercel AI SDK (`ai` + `@ai-sdk/react`).
 - `lib/dspy/` plugin layer (manual TypeScript DSPy patterns): `signatures.ts`,
   `predict.ts`, `compile-optimize.ts` — keeps SDK intact, adds LM optimization.
 
-### G7 — UI STANDARD: DARK MODE GLASSMORPHISM
+### G7 — UI STANDARD: DESIGN.md TOKENS
 
-- Theme: dark `#0a0a0b` + turquoise `#008f9b` signal + `Plus Jakarta Sans`.
-- `app/globals.css`: Tailwind v4 syntax, `backdrop-blur`, `bg-white/5`, `border-white/10`.
+- `DESIGN.md` is the design lock; the tokens live in `app/globals.css` (Tailwind v4).
+- Surfaces: charcoal `#121417` (`--color-bg-dark`) with the paper and cool-mist ramps
+  (`--paper-*`, `--slate-*`). Accent is ice/cobalt (`--ice-*`, `--cobalt-*`) for interactive
+  signals and selected states; secondary purple `#9B839D`, accent tint `#CEC2CF`,
+  highlight `#F5A623`. Green only for positive/verified, red only for destructive/error.
+- Type: Plus Jakarta Sans variable weight (Arabic: Cairo) with intentional weight contrast:
+  headings 600-700, body and labels 400-500. There is no "no bold" rule.
 - Dashboards (`components/dashboards/[role]/`): scannable content, data tables primary,
-  glass borders, white product cards, medium-high density.
-- No bold fonts (`font-weight: 400` only), no accent solid fill, no glass on dashboards.
+  medium-high density, no decorative gradients, no nested cards.
+- Glass is not part of the system. A few marketplace dropdowns still use `backdrop-blur`;
+  treat that as a deviation to report, not a pattern to copy.
 
 ### G8 — DIRECTORY ENFORCEMENT
 
@@ -123,19 +132,21 @@ future changes to this codebase.
 
 ## Before you touch production code
 
-- Read `docs/ARCHITECTURE_OVERHAUL_PLAN.md` if change touches auth, RBAC, tenant isolation, or Authority Matrix.
+- Read `docs/architecture/system-map.md` and `docs/architecture/v2-system.md` if change touches auth, RBAC, tenant isolation, or Authority Matrix.
 - Read `docs/eta-integration.md` if change touches `lib/eta/`.
-- Read `docs/fintech-engine-spec.md` and `docs/authority-matrix-spec.md` if change touches `lib/fintech/` or `lib/auth/`.
+- Read `references/fintech-engine-spec.md` and `references/authority-matrix-spec.md` (stubs today)
+  plus `lib/fintech/` and `lib/auth/` themselves if change touches those areas.
 - Provide Zod validation + RBAC enforcement + tenant scoping in the same PR for any new `api/v1/` route.
 - Default to `/docs/` RFC if domain unclear — ask user direction before production touch.
 
 ## Workflow (proven in this session)
 
-1. `db/index.ts`: Drizzle + `pg` Pool (node-postgres) or `@neondatabase/serverless` (Neon HTTP) — both supported.
+1. `db/index.ts` re-exports the Prisma client from `lib/prisma.ts` (`export const db = prisma`).
+   There is no drizzle-orm and no `pg` Pool in the current code.
 2. `.env.local`: `DATABASE_URL=postgresql://user:***@pg.neon.tech/hotels_vendors?sslmode=require` (user-provided real URL).
-3. `drizzle.config.json`: `schema: "./db/schema.ts"`, `dialect: "postgresql"`.
-4. Schema: `db/schema.ts` — 16 core B2B tables (vendors mapped to `clerk_org_id`, users to `clerk_user_id`).
-5. Migration: `npx drizzle-kit push --config drizzle.config.json` (verified: `[✓] Changes applied`).
+3. `prisma/schema.prisma`: `provider = "postgresql"`, `url = env("DATABASE_URL")`, generator `prisma-client-js`.
+4. Schema: `prisma/schema.prisma` — 187 models; the 16 core B2B tables are a subset (vendors mapped to `clerk_org_id`, users to `clerk_user_id`).
+5. Migration: `npx prisma migrate dev` locally, `prisma migrate deploy` in the pipeline. Never `migrate reset` or `db push` against production.
 6. Auth: Clerk Provider (`app/layout.tsx`) + `/login`, `/register`, `/sso-callback` routes.
 7. SSO: `AuthenticateWithRedirectCallback` handles `#/sso-callback` correctly.
 8. Security: no `localStorage` role state (`components/app/role-context.tsx` removed/deprecated per G2).
@@ -145,22 +156,25 @@ future changes to this codebase.
 12. Fintech: `lib/fintech/` — fee engine, smart-fix autonomy, idempotency, TCP report, non-recourse.
 13. AI: `lib/ai/config.ts` (5 role configs) + `components/ai-assistant/prompts/[role]-prompt.ts`.
 14. DSPy plugin: `lib/dspy/` (manual TypeScript implementation of Stanford DSPy signatures — framework Python-based, not npm-available).
-15. Mobile: `hotels-vendors-mobile/` (parent workspace) — same contracts, same DB, verified build.
-16. Store: `lib/store.tsx` — `loadFromDB()` (no mock `lib/data.ts` import). Client fetches from `/api/v1/`.
+15. Mobile: `hotels-vendors-mobile/` lives in its own repository, not in this one — same contracts, same DB.
+16. Store: `lib/store.tsx` — `loadFromDB()` with no mock data (`lib/data.ts` no longer exists). Client fetches from `/api/v1/`.
 17. Directory: `app/` groups `(marketing)`, `(auth)`, `(dashboard)/[role]`; `api/v1/` versioned; `components/ui/` primitives.
-18. Theme: `app/globals.css` — Tailwind v4, dark `#0a0a0b`, turquoise `#008f9b` signal (`--signal`), `Plus Jakarta Sans` font.
+18. Theme: `app/globals.css` — Tailwind v4, charcoal `#121417` with paper/slate/ice/cobalt ramps per `DESIGN.md`, `Plus Jakarta Sans` (Arabic: Cairo).
 19. Build: `output: "standalone"`, `npm run build` passes; `vercel.json` with `--legacy-peer-deps` override.
 20. Audit: `docs/audit-log.md` — cross-module dependency verification, Zod + RBAC + tenant scoping confirmation.
 
 ## Proven pitfalls (imperative rules)
 
-- `drizzle.config.json`: must point to `"./db/schema.ts"`, not `"./src/db/schema.ts"` (stale boilerplate trap).
+- `prisma/schema.prisma` is the only schema source. `db/schema.ts` is an empty stub kept for
+  drizzle-kit and `drizzle.config.json` is legacy; adding models there does nothing.
 - `.env.local`: change `DATABASE_URL` from `localhost` to `pg.neon.tech` for production deployment; never commit masked (`***`) without real URL.
-- `db/index.ts`: uses `drizzle-orm/node-postgres` + `pg` Pool (not `neon-http` by default — `node-postgres` works with any PostgreSQL, including Neon; switch to `@neondatabase/serverless` if the user's deployment target requires HTTP driver).
+- `db/index.ts`: re-exports the Prisma client from `lib/prisma.ts`. Do not reintroduce a second
+  ORM or a raw `pg` Pool beside it.
 - `store.tsx`: never import DB modules (`~/db`) from client (`"use client"`) — `pg` pulls `pgpass/lib/index.js` into browser bundle and breaks Turbopack. Use `/api/v1/` routes for client data access; server-side DB queries belong in API route handlers or server actions (`"use server"`).
 - `app/login/page.tsx`: never inject terminal output (`mktemp(...)`) into source files (corruption from previous tool execution). Check source with `tail` after any terminal edit.
 - SSO callback (`/register#/sso-callback` hash fragment): Clerk requires real `/sso-callback` route (`app/sso-callback/page.tsx` with `AuthenticateWithRedirectCallback`).
-- `drizzle-kit push` timeout: does NOT mean failure — if `.env.local` has a working `DATABASE_URL`, retry with fresh CLI session or wait for `.neon` file (`neon link`).
+- Prisma Migrate against production is gated: production migration history contains out-of-band
+  entries, so reconcile before using it (see the deploy harness). `prisma db push` is not a release path.
 - `lib/auth/authority-matrix.ts`: `evaluateAuthorityMatrix()` must return `{ allowed: boolean, requiredApprovers: string[] }`; `orders/[id]/decision` returns 403 with `requiredApprovers` array when rejected.
 - Audit log (`audit_entries`): every authority override writes `actor_id`, `timestamp`, `reason_code`, `beforeState`, `afterState`. Admin override requires dual authorization (`admin:manage_tenants`) + 20+ char reason.
 - ETA adapter: never expose `ETA_API_URL`, `token`, or `payload` in any page/component (G4). Background queue only (`BullMQ` or equivalent).
@@ -170,14 +184,15 @@ future changes to this codebase.
 - `lib/fintech/smart-fix.ts`: autonomous fixes (`generateSmartFix`) run without manual intervention when `paymentGuaranteed = false` or `credit_limit.used >= total`.
 - `lib/fintech/idempotency.ts`: monetary mutations (`invoice.status`, `financing_applications`) must use `checkIdempotency("invoice_eta:{invoiceId}")` to prevent duplicate submissions.
 - DSPy plugin: framework is Python-based (`pip install dspy`); npm package `dspy-ai` or `dspy` does not exist. Manual TypeScript implementation (`lib/dspy/signatures.ts`, `predict.ts`, `compile-optimize.ts`) is required for Next.js integration.
-- Data provenance: `lib/data-provenance/master-registry.ts` normalizes names/addresses; `pii-mask.ts` masks PII for committed seed data (`data/hospitality_suppliers.json`, `lib/data.ts`).
+- Data provenance: `lib/data-provenance/master-registry.ts` normalizes names/addresses; `pii-mask.ts` masks PII for committed seed data (`data/hospitality_suppliers.json`).
 - Mobile (`hotels-vendors-mobile/`): uses same `api/v1/` contracts and DB schema; no separate database or schema required. Mobile tests run against production endpoint or `.env.local` endpoint.
 
 ## References (linked files within this skill — extend, don't duplicate)
 
-- `references/eta-integration.md` (not yet added) — would contain the official API reference (`https://sdk.invoicing.eta.gov.eg/api/`) condensed.
+- `references/eta-integration.md` (stub today) — the official API reference (`https://sdk.invoicing.eta.gov.eg/api/`) condensed.
 - `references/authority-matrix-spec.md` (would contain the approval rules table, threshold definitions, audit log format).
 - `references/fintech-engine-spec.md` (would contain fee tiers, smart-fix decision tree, TCP report format).
 - `references/data-provenance.md` (would contain normalization rules, PII masking rules, master registry schema).
 
-Note: `docs/eta-integration.md`, `docs/audit-log.md`, `docs/coo-strategic-roadmap.md` in the repo cover these; this skill points to them rather than duplicating.
+Note: `docs/eta-integration.md` and `docs/audit-log.md` in the repo cover these; this skill points to
+them rather than duplicating. `docs/coo-strategic-roadmap.md` no longer exists in the repo.

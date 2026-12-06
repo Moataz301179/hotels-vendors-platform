@@ -17,7 +17,9 @@ The agent loads these files as source of truth before any analysis. If any file 
 - `HARNESS.md` — agent flow: Plan → Execute (draft) → Ghost → Verify → Audit → Human Gate → Release
 - `HARNESS_PROMPT_AUTONOMOUS_SYSTEM_v2.md` — business locks, Weekly Price Map, WhatsApp corrected, Alerting, Violations, Preventive / Detective controls
 
-If any of the above 5 files is missing from the repo root, the agent aborts with `"Missing context: <filename>"` and does NOT proceed.
+If any of the above 5 files is missing from the repository, the agent aborts with
+`"Missing context: <filename>"` and does NOT proceed. All five are present in the current
+clone (checked 2026-12-07), so an abort means the clone or worktree is incomplete.
 
 ## Skill 1 — Platform Expert (HV business locks)
 
