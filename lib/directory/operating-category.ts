@@ -83,7 +83,7 @@ export function operatingCategory(code: string | null | undefined, _name = ""): 
   };
 }
 
-const LINEN_SUBCATEGORY = /linen|towel|textile|bedding|sheet|duvet|pillow|bathrobe|bath mat/i;
+const LINEN_WORDS = /linen|towel|textile|bedding|bed sheet|sheet set|duvet|pillow|bathrobe|bath mat|mattress protector/i;
 
 /**
  * A product's operating area.
@@ -96,8 +96,8 @@ const LINEN_SUBCATEGORY = /linen|towel|textile|bedding|sheet|duvet|pillow|bathro
  */
 export function productOperatingCategory(product: { category?: string | null; subcategory?: string | null; name?: string | null }): OperatingArea {
   const code = (product.category ?? "").trim().toUpperCase().replace(/[\s-]+/g, "_");
-  const subcategory = product.subcategory ?? "";
-  if ((code === "CONSUMABLES" || code === "GUEST_SUPPLIES") && LINEN_SUBCATEGORY.test(subcategory)) {
+  const recorded = `${product.subcategory ?? ""} ${product.name ?? ""}`;
+  if ((code === "CONSUMABLES" || code === "GUEST_SUPPLIES") && LINEN_WORDS.test(recorded)) {
     return operatingCategory("LINEN_TOWELS");
   }
   return operatingCategory(code, product.name ?? "");
