@@ -1,45 +1,55 @@
-.page { min-height: 100svh; background: var(--paper, #efeae1); color: var(--ink, #262027); }
+/* Register page — dark ground.
+   Ground #18181B, cream #F6F2EA, muted #CBC9C1. Surfaces are lifted a step
+   above the ground with a hairline border and a soft shadow instead of a
+   lighter fill, and every text colour clears 4.5:1 against what sits behind it. */
+.page {
+  min-height: 100svh;
+  background: #18181B;
+  color: #F6F2EA;
+}
 .shell { width: min(1080px, 100%); margin-inline: auto; padding: clamp(32px, 6vw, 96px) clamp(20px, 4vw, 48px); }
 .head { max-width: 34ch; }
-.h1 { font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif; font-weight: 600; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.03em; margin: 0; }
-.line { margin: 14px 0 0; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.5; color: #6b5d6b; }
+.h1 { font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif; font-weight: 600; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.03em; margin: 0; color: #F6F2EA; }
+.line { margin: 14px 0 0; font-size: clamp(15px, 1.5vw, 18px); line-height: 1.5; color: #CBC9C1; }
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 24px); margin-block-start: clamp(28px, 4vw, 48px); }
-.door { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 180px; padding: clamp(20px, 2.6vw, 32px); border: 1px solid #d8d0c2; border-radius: 14px; background: #f6f2ea; color: inherit; text-decoration: none; }
-.door:hover { border-color: #262027; }
-.doorLabel { font-family: "Iowan Old Style", Baskerville, serif; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; }
-.doorGo { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #6b5d6b; }
+.door { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 180px; padding: clamp(20px, 2.6vw, 32px); border: 1px solid #3A3A40; border-radius: 14px; background: #1F1F23; box-shadow: 0 1px 0 rgba(246, 242, 234, .06), 0 18px 40px -28px rgba(0, 0, 0, .9); color: inherit; text-decoration: none; }
+.door:hover { border-color: #CBC9C1; }
+.doorLabel { font-family: "Iowan Old Style", Baskerville, serif; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; color: #F6F2EA; }
+.doorGo { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #CBC9C1; }
 @media (max-width: 720px) { .doors { grid-template-columns: 1fr; } .door { min-height: 132px; } }
-.step { display: flex; gap: 8px; margin-block-end: 20px; font-size: 12px; letter-spacing: .1em; color: #6b5d6b; }
-.stepNow { color: #262027; font-weight: 700; }
+.step { display: flex; gap: 8px; margin-block-end: 20px; font-size: 12px; letter-spacing: .1em; color: #8F8D88; }
+.stepNow { color: #F6F2EA; font-weight: 700; }
 .field { display: grid; gap: 6px; margin-block-start: 18px; }
-.label { font-size: 13px; color: #6b5d6b; }
-.input { font: inherit; padding: 12px 14px; border: 1px solid #d8d0c2; border-radius: 10px; background: #fff; color: #262027; }
-.input:focus { outline: 2px solid #262027; outline-offset: 1px; }
+.label { font-size: 13px; color: #CBC9C1; }
+.input { font: inherit; padding: 12px 14px; border: 1px solid #3A3A40; border-radius: 10px; background: #1F1F23; color: #F6F2EA; }
+.input::placeholder { color: #8F8D88; }
+.input:focus { outline: 2px solid #F6F2EA; outline-offset: 1px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
-.primary { font: inherit; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1px solid #262027; background: #262027; color: #efeae1; cursor: pointer; }
-.secondary { font: inherit; padding: 13px 22px; border-radius: 999px; border: 1px solid #d8d0c2; background: transparent; color: #262027; cursor: pointer; }
-.note { margin-block-start: 18px; font-size: 14px; line-height: 1.5; color: #6b5d6b; }
+.primary { font: inherit; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1px solid #F6F2EA; background: #F6F2EA; color: #18181B; cursor: pointer; }
+.primary:hover { background: #FFFFFF; }
+.secondary { font: inherit; padding: 13px 22px; border-radius: 999px; border: 1px solid #3A3A40; background: transparent; color: #F6F2EA; cursor: pointer; }
+.secondary:hover { border-color: #CBC9C1; }
+.note { margin-block-start: 18px; font-size: 14px; line-height: 1.5; color: #CBC9C1; }
 .code { display: flex; align-items: center; gap: 12px; margin-block-start: 12px; }
-.codeValue { font-family: ui-monospace, monospace; font-size: 20px; letter-spacing: .14em; padding: 10px 16px; border: 1px dashed #262027; border-radius: 10px; direction: ltr; }
+.codeValue { font-family: ui-monospace, monospace; font-size: 20px; letter-spacing: .14em; padding: 10px 16px; border: 1px dashed #CBC9C1; border-radius: 10px; direction: ltr; color: #F6F2EA; }
 .list { margin: 14px 0 0; padding-inline-start: 18px; line-height: 1.6; }
-
-.h2 { font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif; font-weight: 600; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -.02em; margin: clamp(28px, 4vw, 40px) 0 0; }
-.hint { font-size: 12.5px; line-height: 1.45; color: #6b5d6b; }
+.h2 { font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif; font-weight: 600; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -.02em; margin: clamp(28px, 4vw, 40px) 0 0; color: #F6F2EA; }
+.hint { font-size: 12.5px; line-height: 1.45; color: #CBC9C1; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.error { margin-block-start: 16px; font-size: 14px; line-height: 1.45; color: #8c2f1f; }
-.authBlock { margin-block-start: 22px; padding: clamp(16px, 2.4vw, 24px); border: 1px solid #d8d0c2; border-radius: 14px; background: #f6f2ea; }
+.error { margin-block-start: 16px; font-size: 14px; line-height: 1.45; color: #FFB4A2; }
+.authBlock { margin-block-start: 22px; padding: clamp(16px, 2.4vw, 24px); border: 1px solid #3A3A40; border-radius: 14px; background: #1F1F23; box-shadow: 0 18px 40px -28px rgba(0, 0, 0, .9); }
 .taps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 2px; }
-.tapRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-block-end: 1px solid #d8d0c2; }
-.tapRow:first-child { border-block-start: 1px solid #d8d0c2; }
-.tapLabel { font-size: clamp(14px, 1.5vw, 16px); line-height: 1.4; }
+.tapRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-block-end: 1px solid #3A3A40; }
+.tapRow:first-child { border-block-start: 1px solid #3A3A40; }
+.tapLabel { font-size: clamp(14px, 1.5vw, 16px); line-height: 1.4; color: #F6F2EA; }
 .tapChoices { display: flex; gap: 8px; flex: 0 0 auto; }
-.tapOn, .tapOff { font: inherit; font-size: 14px; min-width: 62px; padding: 9px 14px; border-radius: 999px; cursor: pointer; border: 1px solid #262027; }
-.tapOn { background: #262027; color: #efeae1; }
-.tapOff { background: transparent; color: #262027; border-color: #d8d0c2; }
-.tapOff:hover { border-color: #262027; }
-.consent { display: flex; gap: 12px; margin-block-start: 26px; font-size: 13.5px; line-height: 1.5; color: #4a404a; }
-.consent input { margin-block-start: 3px; flex: 0 0 auto; }
-.filePick { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1px solid #262027; background: #262027; color: #efeae1; cursor: pointer; }
+.tapOn, .tapOff { font: inherit; font-size: 14px; min-width: 62px; padding: 9px 14px; border-radius: 999px; cursor: pointer; border: 1px solid #3A3A40; }
+.tapOn { background: #F6F2EA; color: #18181B; border-color: #F6F2EA; font-weight: 600; }
+.tapOff { background: transparent; color: #F6F2EA; }
+.tapOff:hover { border-color: #CBC9C1; }
+.consent { display: flex; gap: 12px; margin-block-start: 26px; font-size: 13.5px; line-height: 1.5; color: #CBC9C1; }
+.consent input { margin-block-start: 3px; flex: 0 0 auto; accent-color: #F6F2EA; }
+.filePick { display: inline-flex; align-items: center; justify-content: center; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1px solid #F6F2EA; background: #F6F2EA; color: #18181B; cursor: pointer; }
 .fileInput { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .primary:disabled, .secondary:disabled { opacity: .45; cursor: not-allowed; }
 @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } .tapRow { align-items: flex-start; flex-direction: column; gap: 10px; } }
