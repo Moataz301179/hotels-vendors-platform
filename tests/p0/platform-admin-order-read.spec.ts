@@ -1,14 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const PermissionDeniedError = vi.hoisted(() => class PermissionDeniedError extends Error {});
-const m = vi.hoisted(() => ({ actor: vi.fn(), permission: vi.fn(), tenants: vi.fn(), orders: vi.fn() }));
+const m = vi.hoisted(() => ({ actor: vi.fn(), permission: vi.fn(), tenants: vi.fn(), orders: vi.fn(), auditFindMany: vi.fn() }));
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
 vi.mock("@/lib/auth/rbac", () => ({ requirePermission: m.permission, PermissionDeniedError }));
 vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: m.tenants }));
 vi.mock("@/lib/audit/tamper-proof", () => ({ appendAuditEntry: vi.fn() }));
 vi.mock("@/lib/auth/v2-authority", () => ({ evaluateV2Authority: vi.fn() }));
-vi.mock("@/lib/prisma", () => ({ prisma: { order: { findMany: m.orders } } }));
+// The list route also asks the audit log which orders moved without ETA clearance,
+// so the client under test carries that reader too. An empty result means none did.
+vi.mock("@/lib/prisma", () => ({ prisma: { order: { findMany: m.orders }, auditLog: { findMany: m.auditFindMany } } }));
 
 import { GET } from "@/app/api/v2/orders/route";
 
@@ -19,6 +21,7 @@ describe("platform-admin order review", () => {
     m.permission.mockResolvedValue(undefined);
     m.tenants.mockResolvedValue([{ id: "hotel-tenant", name: "Cairo Hotel Group" }]);
     m.orders.mockResolvedValue([]);
+    m.auditFindMany.mockResolvedValue([]);
   });
 
   it("lists a selected active hotel organization's orders for payment guarantee review", async () => {
