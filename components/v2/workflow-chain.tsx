@@ -6,7 +6,7 @@
 
 const STEPS = ['Request', 'Approve', 'Supplier accepted', 'Confirm', 'Deliver', 'Receive'] as const;
 
-const STATUS_STEP: Record<string, number> = {
+export const STATUS_STEP: Record<string, number> = {
   DRAFT: 0,
   PENDING_APPROVAL: 1,
   APPROVED: 2,
@@ -20,7 +20,7 @@ const STATUS_STEP: Record<string, number> = {
 // The chain's steps name the work, so several statuses share a step. The label
 // beside the chain must name the order's actual state, never the next action,
 // or the column reports a state the order is not in.
-const STATUS_LABEL: Record<string, string> = {
+export const STATUS_LABEL: Record<string, string> = {
   DRAFT: 'Request',
   PENDING_APPROVAL: 'Awaiting approval',
   APPROVED: 'Approved',
