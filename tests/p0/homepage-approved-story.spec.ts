@@ -28,7 +28,13 @@ describe("approved homepage product story", () => {
     expect(advantages).toContain('data-slide="1"');
     expect(advantages).not.toContain("data-pal=");
     expect(advantagesCss).not.toMatch(/blue|indigo/i);
-    expect(advantages.match(/Illustrative scenario\./g)).toHaveLength(8);
+    // The per-chapter "Illustrative scenario." label was removed on 2026-12-06 with the other status,
+    // sample and demo labels. The chapters are still illustrative and the intro still says so, so the
+    // guard now runs the other way: no status chip may come back, and the intro must not promise one.
+    expect(advantages).not.toContain("Illustrative scenario.");
+    expect(advantages).not.toMatch(/\{(?:slide|chapter|s)\.status\}/);
+    expect(advantages).toContain("Every example is illustrative.");
+    expect(advantages).not.toContain("marked with its status");
   });
 
   it("places the unchanged supplier strip immediately after the story", () => {

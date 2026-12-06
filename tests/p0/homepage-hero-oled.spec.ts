@@ -16,15 +16,24 @@ describe("homepage photographic introduction", () => {
   // The Atelier homepage is rendered by HomepageEditorial, and its process trail must stay labelled as illustrative.
   it("renders the editorial homepage and keeps the process trail labelled as not live proof", () => {
     expect(page).toContain("HomepageEditorial");
-    expect(hovin).toContain("Screens use illustrative sample data and reflect features in development or scope review.");
+    // The trailing "and reflect features in development or scope review" was removed with the status
+    // labels. The screens are still declared illustrative sample data, which is the part that keeps
+    // the process trail from reading as live proof.
+    expect(hovin).toContain("Screens use illustrative sample data.");
+    expect(hovin).not.toMatch(/features in development|scope review/i);
   });
 
-  it("shows the connected evidence path and labels the scenario as illustrative", () => {
+  it("shows the connected evidence path and keeps every unverified feed marked as unverified", () => {
     expect(folio).toContain('id: "demand"');
     expect(folio).toContain('id: "context"');
     expect(folio).toContain('id: "signal"');
     expect(folio).toContain('id: "action"');
-    expect(folio).toContain("Illustrative network scenario");
+    // The "Illustrative network scenario" label was removed with the other status and sample labels.
+    // The folio keeps the scenario honest without it: the four stages stay, the award stays with a
+    // person, and the market watch is marked unverified rather than filled with invented prices.
+    expect(folio).not.toContain("Illustrative network scenario");
+    expect(folio).toContain("Evidence path / four connected stages");
+    expect(folio).toContain("verification pending");
     expect(folio).toContain("Evidence ledger");
     expect(folio).toContain("Human action");
     expect(folio).toContain("No automatic award");

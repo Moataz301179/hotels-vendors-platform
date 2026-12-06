@@ -682,7 +682,7 @@ export function HomeAdvantages() {
       <div className={styles.intro}>
         <p className={styles.kicker}>{ar ? "قصة منتج واحدة" : "ONE PRODUCT STORY"}</p>
         <h2 id="home-advantages-title">{ar ? "من أول احتياج إلى صورة التدفق النقدي" : "From first need to cash-flow view"}</h2>
-        <p>{ar ? "ثمانية فصول في مسار شراء فندقي واحد. كل مثال توضيحي وموسوم بحالته." : "Eight chapters in one hotel purchasing path. Every example is illustrative and marked with its status."}</p>
+        <p>{ar ? "ثمانية فصول في مسار شراء فندقي واحد. كل مثال توضيحي." : "Eight chapters in one hotel purchasing path. Every example is illustrative."}</p>
       </div>
       <div className={styles.stackWrap} ref={wrap}>
         {SLIDES.map((slide, index) => <Card key={slide.id} slide={slide} index={index} ar={ar} />)}
