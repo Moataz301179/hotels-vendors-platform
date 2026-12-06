@@ -24,6 +24,10 @@
 .input { font: inherit; padding: 12px 14px; border: 1px solid #3A3A40; border-radius: 10px; background: #1F1F23; color: #F6F2EA; }
 .input::placeholder { color: #8F8D88; }
 .input:focus { outline: 2px solid #F6F2EA; outline-offset: 1px; }
+/* globals.css styles every bare input white; these carry more specificity than
+   a single module class so the dark field actually renders dark. */
+.page .input.input { background: #1F1F23; color: #F6F2EA; border-color: #3A3A40; }
+.page .input.input::placeholder { color: #8F8D88; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
 .primary { font: inherit; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1px solid #F6F2EA; background: #F6F2EA; color: #18181B; cursor: pointer; }
 .primary:hover { background: #FFFFFF; }
