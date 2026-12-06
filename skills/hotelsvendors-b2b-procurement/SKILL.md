@@ -8,7 +8,7 @@ description: >
   fintech layer, AI assistant (G6 + DSPy plugin), inventory sync, data provenance,
   mobile layer (hotels-vendors-mobile/), and cross-module audit.
 metadata:
-  source: hotels-vendors-new (only active workspace per owner: 2026-09-14)
+  source: "hotels-vendors-new (only active workspace per owner: 2026-09-14)"
 ---
 
 # HotelsVendors B2B Procurement Platform — Setup & Governance Skill

@@ -1,3 +1,8 @@
+---
+name: hotelsvendors-deploy
+description: Run and audit HotelsVendors deployments the canonical way: discover, classify, route, investigate, reconcile, decide, gate, implement, verify. Covers the canonical repos, release dirs and pm2 processes on the VPS.
+---
+
 # HotelsVendors Deployment Harness — Canonical
 
 ## Mission
