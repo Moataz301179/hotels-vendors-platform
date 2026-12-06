@@ -19,6 +19,12 @@
   padding: clamp(28px, 4.4vw, 64px);
   box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .9);
 }
+/* Above the mobile breakpoint the card sits vertically centred, so the dark
+   ground is balanced above and below it instead of pooling under a short card.
+   `safe center` keeps the top of a tall card reachable when it overflows. */
+@media (min-width: 721px) {
+  .page { align-items: center; align-items: safe center; }
+}
 @media (max-width: 720px) {
   .page { padding: 0; }
   .shell { width: 100%; border-radius: 0; padding: 26px 20px 40px; }
