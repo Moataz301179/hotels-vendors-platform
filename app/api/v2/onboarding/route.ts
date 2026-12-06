@@ -4,6 +4,7 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { getOnboardingActor } from '@/lib/v2-auth';
 import { appendAuditEntry } from '@/lib/audit/tamper-proof';
+import { TEST_LANE_REFUSED, isTestIdentity, looksLikeTestSubmission } from '@/lib/v2-test-identity';
 
 async function loadState() {
   const u = await getOnboardingActor();
@@ -35,6 +36,11 @@ export async function POST(req: Request) {
   if (u.platformRole === 'HOTEL' && await prisma.hotel.findFirst({ where: { tenantId: u.tenantId, deletedAt: null }, select: { id: true } })) return NextResponse.json({ error: 'Your hotel profile is already connected. Refresh the page.' }, { status: 409 });
   if (u.platformRole === 'SUPPLIER' && await prisma.supplier.findFirst({ where: { tenantId: u.tenantId, deletedAt: null }, select: { id: true } })) return NextResponse.json({ error: 'Your supplier profile is already connected. Refresh the page.' }, { status: 409 });
   if (!['HOTEL', 'SUPPLIER', 'SHIPPING', 'FACTORING'].includes(u.platformRole)) return NextResponse.json({ error: 'Unsupported onboarding actor' }, { status: 400 });
+  // A test walk must never write through a real account. If the submission is
+  // marked as test data, the signed-in identity has to be a test identity too.
+  if (looksLikeTestSubmission(b) && !isTestIdentity(u.email)) {
+    return NextResponse.json(TEST_LANE_REFUSED, { status: 403 });
+  }
   try {
   const result = await prisma.$transaction(async tx => {
     if (u.platformRole === 'HOTEL' || u.platformRole === 'SUPPLIER' || u.platformRole === 'FACTORING') {

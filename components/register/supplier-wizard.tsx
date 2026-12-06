@@ -85,6 +85,7 @@ const COPY = {
     errorGeneric: "That did not go through. Try again.",
     errorCompany: "Check the company details and the tax ID.",
     errorTaxId: "That tax ID is already registered to another organization. Check it, or use the number printed on your tax card.",
+    errorTestAccount: "This looks like a test submission and this account is not a test account. Sign in with a test account before running a test onboarding.",
     stepLabel: "Step",
   },
   ar: {
@@ -151,6 +152,7 @@ const COPY = {
     errorGeneric: "لم يكتمل الإرسال. حاول مرة أخرى.",
     errorCompany: "راجع بيانات الشركة والرقم الضريبي.",
     errorTaxId: "هذا الرقم الضريبي مسجل بالفعل لمنظمة أخرى. تحقق منه أو استخدم الرقم المطبوع على بطاقتك الضريبية.",
+    errorTestAccount: "يبدو أن هذا الإدخال تجريبي وهذا الحساب ليس حساب اختبار. سجّل الدخول بحساب اختبار قبل تشغيل إعداد تجريبي.",
     stepLabel: "الخطوة",
   },
 };
@@ -249,7 +251,7 @@ export function SupplierWizard() {
           setStep(4);
           return;
         }
-        setError(result.status === 409 ? t.errorTaxId : result.status === 400 ? t.errorCompany : t.errorGeneric);
+        setError(result.status === 403 ? t.errorTestAccount : result.status === 409 ? t.errorTaxId : result.status === 400 ? t.errorCompany : t.errorGeneric);
       })
       .catch(() => { if (active) setError(t.errorGeneric); })
       .finally(() => { if (active) setBusy(false); });
