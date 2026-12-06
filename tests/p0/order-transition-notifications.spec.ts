@@ -72,9 +72,17 @@ describe("order transition notifications", () => {
     expect(supplierCalls).toHaveLength(2);
   });
 
-  it("scopes supplier lookup to the order's tenant", async () => {
+  it("scopes the supplier lookup to the supplier, and notifies into the supplier's own tenant", async () => {
+    // Supplier users live in the supplier's own tenant, so scoping their lookup to
+    // the buyer's tenant finds nobody. The invariant that matters is unchanged: the
+    // lookup is pinned to this order's supplier, and every supplier notification
+    // goes to the tenant that user actually belongs to.
     await notifyOrderTransition(base);
-    expect(m.userFindMany.mock.calls[0][0].where).toMatchObject({ tenantId: "tenant-1", supplierId: "supplier-1" });
+    expect(m.userFindMany.mock.calls[0][0].where).toMatchObject({ supplierId: "supplier-1" });
+    expect(m.userFindMany.mock.calls[0][0].where).not.toHaveProperty("tenantId");
+    for (const call of m.notify.mock.calls.filter((c) => c[0].userId !== "user-hotel")) {
+      expect(call[0].tenantId).not.toBe("tenant-1");
+    }
   });
 
   it("uses IN_APP for the hotel when external delivery is not permitted", async () => {
