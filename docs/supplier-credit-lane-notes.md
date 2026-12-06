@@ -85,3 +85,22 @@ touched:
 `assemble-release.sh` now builds by default, stamps `.next/HV_BUILD_SHA` with the
 commit the build came from, and refuses to package a build whose stamp does not
 match `--sha`. Exit 4, loudly, before any files are copied.
+
+## Disk hygiene after deploys (standing rule)
+
+After every deploy on this box, prune `/var/www/hv-out` to the live release plus
+one previous, and nothing more. Before deleting any release directory, check
+that it is not the live one, not the deep rollback, not a symlink, not any pm2
+process's `pm_cwd` or `pm_exec_path`, that no process has its working directory
+inside it, that no process argv mentions it, and that no symlink in
+`/var/www /etc /usr/local /root /home /srv` targets it. Each release directory
+is about 445MB, so three left behind fill a gigabyte.
+
+State after the first cleanup on 2026-12-06: `/var/www/hv-out` holds only the
+live release; `/var/www/hv-releases` holds the deep rollback and the two
+untouched older releases. Free space went from 7.0G to 9.1G.
+
+Known leftover: the pm2 entry `hv-next-check` still points its working directory
+and script at `/var/www/hv-releases/github-f5ee6064...`, a release that no
+longer exists. It shows as online with no pid and last logged on port 3011. It
+serves nothing; the entry should be removed when someone is happy to touch pm2.
