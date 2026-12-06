@@ -79,3 +79,9 @@ touched:
   Clerk identity, and `getActor` refuses an unbound row (`clerkUserId` null)
   whose `platformRole` is not HOTEL or SUPPLIER. They are inert rows, not an
   open door, but they should not sit in the admin list.
+
+## Deploy guard
+
+`assemble-release.sh` now builds by default, stamps `.next/HV_BUILD_SHA` with the
+commit the build came from, and refuses to package a build whose stamp does not
+match `--sha`. Exit 4, loudly, before any files are copied.
