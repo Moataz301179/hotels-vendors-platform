@@ -61,7 +61,11 @@ describe("production shell and authorization contracts", () => {
 
   it("uses Clerk's dynamic renderer so its bootstrap receives the CSP nonce", () => {
     const layout = readFileSync(join(root, "app/layout.tsx"), "utf8");
-    expect(layout).toContain("<ClerkProvider dynamic");
+    // The provider takes other props before the dynamic flag (the ui bundle, the
+    // localization map), so the assertion checks the flag on the element rather
+    // than its position in the tag. What it guards is unchanged: Clerk renders
+    // dynamically so its bootstrap receives the CSP nonce.
+    expect(layout).toMatch(/<ClerkProvider[^>]*\bdynamic\b/);
   });
 
   it("reconciles and verifies the live Nginx CSP instead of allowing a stale override", () => {
