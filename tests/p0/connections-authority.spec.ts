@@ -6,16 +6,21 @@ const read = (relative: string) => readFileSync(join(process.cwd(), relative), "
 
 describe("connection-management authority", () => {
   const seed = read("prisma/seed.ts");
+  const matrix = read("prisma/rbac.ts");
   const route = read("app/api/v2/hotel/connectors/route.ts");
   const center = read("components/v2/connections-center.tsx");
   const hotels = read("app/api/v2/hotels/route.ts");
 
   it("grants integration:manage only to the hotel management roles", () => {
-    expect(seed).toContain('"integration:manage"');
-    const owner = seed.match(/name: "Owner"[\s\S]*?permissions: \[([^\]]*)\]/);
-    const manager = seed.match(/name: "Hotel Manager"[\s\S]*?permissions: \[([^\]]*)\]/);
-    const departmentHead = seed.match(/name: "Department Head"[\s\S]*?permissions: \[([^\]]*)\]/);
-    const clerk = seed.match(/name: "Clerk"[\s\S]*?permissions: \[([^\]]*)\]/);
+    // The permission matrix moved out of prisma/seed.ts into prisma/rbac.ts when
+    // role definitions were extracted; the seed now applies ROLE_DEFS instead of
+    // carrying them. The assertion is unchanged and still true: the roles that
+    // manage connectors are Owner and Hotel Manager, not Department Head or Clerk.
+    expect(matrix).toContain('"integration:manage"');
+    const owner = matrix.match(/name: "Owner"[\s\S]*?permissions: \[([^\]]*)\]/);
+    const manager = matrix.match(/name: "Hotel Manager"[\s\S]*?permissions: \[([^\]]*)\]/);
+    const departmentHead = matrix.match(/name: "Department Head"[\s\S]*?permissions: \[([^\]]*)\]/);
+    const clerk = matrix.match(/name: "Clerk"[\s\S]*?permissions: \[([^\]]*)\]/);
     expect(owner?.[1]).toContain("integration:manage");
     expect(manager?.[1]).toContain("integration:manage");
     expect(departmentHead?.[1]).not.toContain("integration:manage");
