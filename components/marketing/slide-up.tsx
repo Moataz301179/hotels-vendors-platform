@@ -18,10 +18,14 @@ function useSlideUp() {
 
 
 /* Reduced motion is not "no motion": when the OS asks for less, a short one-time fade-up
-   replaces the scroll-linked slide, so the page still reads as alive without the travel. */
+   replaces the scroll-linked slide, so the page still reads as alive without the travel.
+   The global reduced-motion rule in globals.css zeroes CSS transitions
+   (transition-duration: 0.01ms !important), so the fade is driven through the Web
+   Animations API, which that rule does not touch. */
 export function useGentleReveal<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
   const [shown, setShown] = useState(false);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -32,14 +36,32 @@ export function useGentleReveal<T extends HTMLElement>() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return {
-    ref,
-    style: {
-      opacity: shown ? 1 : 0,
-      transform: shown ? "translateY(0)" : "translateY(14px)",
-      transition: "opacity 260ms ease-out, transform 260ms ease-out",
-    },
-  };
+
+  useEffect(() => {
+    if (!shown) return;
+    const el = ref.current;
+    if (!el || typeof el.animate !== "function") return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = el.animate(
+      [
+        { opacity: 0, transform: "translateY(12px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both" },
+    );
+    animation.addEventListener(
+      "finish",
+      () => {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+        animation.cancel();
+      },
+      { once: true },
+    );
+    return () => animation.cancel();
+  }, [shown]);
+
+  return { ref, style: { opacity: shown ? 1 : 0 } };
 }
 
 type Tag = "div" | "article" | "p" | "section";
