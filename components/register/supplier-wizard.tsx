@@ -393,7 +393,9 @@ export function SupplierWizard() {
               <span className={styles.hint}>{t.mobileNote}</span>
             </label>
             <div className={styles.authBlock}>
-              {isLoaded && isSignedIn
+              {!isLoaded
+                ? <p className={styles.note} role="status">{t.accountWaiting}</p>
+                : isSignedIn
                 ? <p className={styles.note} role="status">{busy ? t.accountWaiting : t.accountWaiting}</p>
                 : <SignUp
                     routing="hash"
