@@ -31,19 +31,27 @@ import "server-only";
 /** Internal partner id. Server-side only; never rendered or logged. */
 const PARTNER_ID = process.env.HV_FUNDER_PARTNER_ID ?? "HOTELSVENDORS_GLOBAL_001";
 
-/** Referral credential. Server-side only; injected into server-to-server calls. */
-const REFERRAL_CODE = process.env.HV_FUNDER_REFERRAL_CODE ?? "CHV000";
+/**
+ * Referral credential. Server-side only; injected into server-to-server calls.
+ * Null when the deployment has not been given one: an unset credential must
+ * never be replaced by a placeholder that a real supplier would type in.
+ */
+const REFERRAL_CODE = process.env.HV_FUNDER_REFERRAL_CODE?.trim() || null;
 
 /**
  * The funder's public entry points. These are its own published URLs, revealed
  * only at the handoff step. No credential and no PII is ever appended to them.
  */
 const FUNDER_PUBLIC = {
-  /** Where the member continues after handoff. */
-  apply: process.env.HV_FUNDER_APPLY_URL ?? "https://oliv.finance/apply",
-  purchaseApply: process.env.HV_FUNDER_PURCHASE_APPLY_URL ?? "https://oliv.finance/purchase-financing",
+  /**
+   * Where the member continues after handoff. Null when the deployment has not
+   * been given a verified URL: the handoff screen then offers no link at all
+   * rather than sending a supplier to an address nobody confirmed.
+   */
+  apply: process.env.HV_FUNDER_APPLY_URL?.trim() || null,
+  purchaseApply: process.env.HV_FUNDER_PURCHASE_APPLY_URL?.trim() || null,
   /** Public name, revealed only on the handoff screen. */
-  name: process.env.HV_FUNDER_DISPLAY_NAME ?? "Oliv",
+  name: process.env.HV_FUNDER_DISPLAY_NAME?.trim() || null,
   /** Where the member gets the mobile app. */
   appStoreUrl: process.env.HV_FUNDER_APP_STORE_URL ?? null,
   playStoreUrl: process.env.HV_FUNDER_PLAY_STORE_URL ?? null,
@@ -56,15 +64,15 @@ export type FunderRoute = "PURCHASE_FINANCING" | "SALES_FINANCING";
 
 export type HandoffPayload = {
   /** Public name. Deliver ONLY in response to an explicit handoff request. */
-  name: string;
+  name: string | null;
   /**
    * The partner's referral credential, which the member types into the funder's
    * own app. Released only here, only after consent, and only to the member who
    * owns the record. Never persisted on the client, never placed in a URL.
    */
-  referralCode: string;
-  /** Public entry point with no credential and no PII appended. */
-  destination: string;
+  referralCode: string | null;
+  /** Public entry point with no credential and no PII appended. Null when unset. */
+  destination: string | null;
   appStoreUrl: string | null;
   playStoreUrl: string | null;
   route: FunderRoute;
@@ -112,7 +120,7 @@ export function buildHandoff(params: {
  * not an encoding of the credential or of any member data.
  */
 function createOpaqueToken(readinessId: string, tenantId: string): string {
-  const secret = REFERRAL_CODE + PARTNER_ID;
+  const secret = (REFERRAL_CODE ?? "") + PARTNER_ID;
   // Synchronous keyed digest via the Web Crypto API is unavailable in route
   // handlers without await, so use a lightweight HMAC-shaped digest over the
   // server-held secret. The output is stable per record and reveals nothing.

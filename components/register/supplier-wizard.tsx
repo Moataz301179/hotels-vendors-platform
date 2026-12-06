@@ -66,6 +66,8 @@ const COPY = {
     notYetLine: "You can still use Hotels Vendors without a credit line. Your answers are saved on your account.",
     toAccount: "Go to my account",
     handoffTitle: "Continue in the app",
+    followUpTitle: "We are passing this to the funder",
+    followUpLine: "There is nothing to install and no code to enter yet. Our team sends your application to the licensed funder and follows up with you here in your account.",
     handoffLine: "Enter this code when you sign up in the {app} app, then come back here with the approval screen.",
     codeLabel: "Your referral code",
     copyCode: "Copy code",
@@ -130,6 +132,8 @@ const COPY = {
     notYetLine: "يمكنك استخدام Hotels Vendors بدون خط ائتمان. إجاباتك محفوظة على حسابك.",
     toAccount: "اذهب إلى حسابي",
     handoffTitle: "تابع في التطبيق",
+    followUpTitle: "جارٍ تحويل طلبك إلى الجهة الممولة",
+    followUpLine: "لا يوجد تطبيق تثبته ولا كود تدخله الآن. يرسل فريقنا طلبك إلى الجهة الممولة ويتابع معك هنا في حسابك.",
     handoffLine: "أدخل هذا الكود عند التسجيل في تطبيق {app}، ثم عد إلى هنا بصورة شاشة الموافقة.",
     codeLabel: "كود الإحالة الخاص بك",
     copyCode: "انسخ الكود",
@@ -152,9 +156,9 @@ const COPY = {
 };
 
 type Handoff = {
-  name: string;
-  referralCode: string;
-  destination: string;
+  name: string | null;
+  referralCode: string | null;
+  destination: string | null;
   appStoreUrl: string | null;
   playStoreUrl: string | null;
 };
@@ -320,6 +324,7 @@ export function SupplierWizard() {
   async function copyCode() {
     if (!handoff) return;
     try {
+      if (!handoff.referralCode) return;
       await navigator.clipboard.writeText(handoff.referralCode);
       setCopied(true);
     } catch {
@@ -459,15 +464,22 @@ export function SupplierWizard() {
         {step === 5 && handoff && (
           <section className={styles.head}>
             <h1 className={styles.h1}>{t.handoffTitle}</h1>
-            <p className={styles.line}>{t.handoffLine.replace("{app}", handoff.name)}</p>
-            <div className={styles.code}>
-              <span className={styles.label}>{t.codeLabel}</span>
-              <span className={styles.codeValue}>{handoff.referralCode}</span>
-              <button className={styles.secondary} onClick={() => void copyCode()}>{copied ? t.copied : t.copyCode}</button>
-            </div>
-            {handoff.destination && (
-              <div className={styles.actions}>
-                <a className={styles.primary} href={handoff.destination} target="_blank" rel="noreferrer">{t.openApp}</a>
+            <p className={styles.line}>{t.handoffLine.replace("{app}", handoff.name ?? "funder")}</p>
+            {handoff.referralCode && handoff.destination ? (
+              <>
+                <div className={styles.code}>
+                  <span className={styles.label}>{t.codeLabel}</span>
+                  <span className={styles.codeValue}>{handoff.referralCode}</span>
+                  <button className={styles.secondary} onClick={() => void copyCode()}>{copied ? t.copied : t.copyCode}</button>
+                </div>
+                <div className={styles.actions}>
+                  <a className={styles.primary} href={handoff.destination} target="_blank" rel="noreferrer">{t.openApp}</a>
+                </div>
+              </>
+            ) : (
+              <div className={styles.code}>
+                <span className={styles.label}>{t.followUpTitle}</span>
+                <span className={styles.line}>{t.followUpLine}</span>
               </div>
             )}
             <h2 className={styles.h2}>{t.uploadTitle}</h2>
