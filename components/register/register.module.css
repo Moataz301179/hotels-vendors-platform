@@ -24,7 +24,7 @@
    Auto block margins centre it and resolve to zero when the card is taller than
    the viewport, so a tall step keeps its top reachable. */
 @media (min-width: 721px) {
-  .shell { margin-block: auto; }
+  .page { align-items: center; }
 }
 @media (max-width: 720px) {
   .page { padding: 0; }
