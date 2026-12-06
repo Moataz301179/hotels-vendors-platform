@@ -14,6 +14,14 @@ if (!process.env.SESSION_SECRET) {
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   output: "standalone",
+  // A route that resolves a path from process.cwd() makes Next trace the whole
+  // repository into the standalone build. The supplier screenshot route imports
+  // lib/documents/evidence-store, which does that, and one route's manifest was
+  // pulling .git, docs, mobile and hv-shots in with it. None of it is needed at
+  // runtime; excluding it keeps the artifact to what the server actually uses.
+  outputFileTracingExcludes: {
+    "*": [".git/**", "docs/**", "mobile/**", "hv-shots/**", ".github/**"],
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
