@@ -81,6 +81,8 @@ const COPY = {
     doneLine: "We are checking it. We will notify you in your account when your balance is added.",
     evidenceLink: "View what you sent",
     errorGeneric: "That did not go through. Try again.",
+    errorCompany: "Check the company details and the tax ID.",
+    errorTaxId: "That tax ID is already registered to another organization. Check it, or use the number printed on your tax card.",
     stepLabel: "Step",
   },
   ar: {
@@ -143,6 +145,8 @@ const COPY = {
     doneLine: "نراجعها الآن. سنبلغك في حسابك عند إضافة رصيدك.",
     evidenceLink: "اعرض ما أرسلته",
     errorGeneric: "لم يكتمل الإرسال. حاول مرة أخرى.",
+    errorCompany: "راجع بيانات الشركة والرقم الضريبي.",
+    errorTaxId: "هذا الرقم الضريبي مسجل بالفعل لمنظمة أخرى. تحقق منه أو استخدم الرقم المطبوع على بطاقتك الضريبية.",
     stepLabel: "الخطوة",
   },
 };
@@ -177,6 +181,12 @@ const EMPTY_DRAFT: Draft = {
 
 async function postJson<T>(url: string, body: unknown, method = "POST"): Promise<{ ok: boolean; status: number; data: T | null }> {
   const response = await fetch(url, { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const data = (await response.json().catch(() => null)) as T | null;
+  return { ok: response.ok, status: response.status, data };
+}
+
+async function getJson<T>(url: string): Promise<{ ok: boolean; status: number; data: T | null }> {
+  const response = await fetch(url, { method: "GET", headers: { accept: "application/json" } });
   const data = (await response.json().catch(() => null)) as T | null;
   return { ok: response.ok, status: response.status, data };
 }
@@ -221,22 +231,21 @@ export function SupplierWizard() {
       governorate: draft.governorate.trim(),
       phone: draft.mobile.trim(),
     })
-      .then((result) => {
+      .then(async (result) => {
         if (!active) return;
-        if (result.ok) {
-          setWorkspaceId(result.data?.resource?.id ?? "created");
+        // A status code is not proof that a record exists. Read the workspace back and
+        // only move on when it reports a supplier row, so a rejected write (a tax ID
+        // already registered elsewhere answers 409) cannot pass as success.
+        const state = await getJson<{ resources?: { supplier?: number } }>("/api/v2/onboarding");
+        if (!active) return;
+        const supplierRows = state.ok ? state.data?.resources?.supplier ?? 0 : 0;
+        if (supplierRows > 0) {
+          setWorkspaceId(result.data?.resource?.id ?? "existing");
           setError("");
           setStep(4);
           return;
         }
-        if (result.status === 409) {
-          // Already connected on a previous visit.
-          setWorkspaceId("existing");
-          setError("");
-          setStep(4);
-          return;
-        }
-        setError(result.status === 400 ? "Check the company details and the tax ID." : t.errorGeneric);
+        setError(result.status === 409 ? t.errorTaxId : result.status === 400 ? t.errorCompany : t.errorGeneric);
       })
       .catch(() => { if (active) setError(t.errorGeneric); })
       .finally(() => { if (active) setBusy(false); });
