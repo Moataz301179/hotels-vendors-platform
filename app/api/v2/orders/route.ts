@@ -70,6 +70,7 @@ export async function PATCH(req:Request){
  if(!permission)return NextResponse.json({error:'Unsupported order action'},{status:400});
  if(b.status==='RECEIVE')return NextResponse.json({error:'GRN_RECEIPT_REQUIRED'},{status:409});
  try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},permission);}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'ORDER_ACTION_PERMISSION_REQUIRED'},{status:403});throw error;}
+ let approvalComplete=false;
  if(b.status==='APPROVED'){
   const snapshot = order.approvalPolicySnapshot as { requiredApproverIds?: string[] } | null;
   const requiredApproverIds = snapshot?.requiredApproverIds?.filter(Boolean) ?? [];
@@ -81,10 +82,21 @@ export async function PATCH(req:Request){
     existingApproverIds.add(user.id);
    }
    const remainingApproverIds=requiredApproverIds.filter(id=>!existingApproverIds.has(id));
-   if (remainingApproverIds.length>0) return NextResponse.json({updated:false,approvalRecorded:true,awaitingApproval:true,remainingApproverIds});
+   if (remainingApproverIds.length>0) {
+    const remainingApprovers = await prisma.user.findMany({ where: { id: { in: remainingApproverIds } }, select: { name: true, email: true } });
+    const remainingApproverNames = remainingApprovers.map(approver => approver.name?.trim() || approver.email);
+    return NextResponse.json({updated:false,approvalRecorded:true,awaitingApproval:true,remainingApproverIds,remainingApproverNames});
+   }
+   approvalComplete = true;
   }
-  const authority=await evaluateV2Authority(order.id,{role:user.role,tenantId:user.tenantId});
-  if(!authority.allowed)return NextResponse.json({error:authority.reason},{status:409});
+  // An approver named on the order's own approval policy is authorised by that
+  // policy: the policy is the authority for its own signatures. The rule layer
+  // still governs actors who are not named on the policy.
+  const policyNamedApprover = requiredApproverIds.length > 0 && requiredApproverIds.includes(user.id);
+  if (!policyNamedApprover) {
+   const authority=await evaluateV2Authority(order.id,{role:user.role,tenantId:user.tenantId});
+   if(!authority.allowed)return NextResponse.json({error:authority.reason},{status:409});
+  }
  }
  // ETA gate: dispatch and delivery transitions require an ETA-accepted,
  // digitally signed invoice for this order (state-machine TRANSITION_GATES).
@@ -125,5 +137,5 @@ export async function PATCH(req:Request){
  try{
   await notifyOrderTransition({orderId:order.id,tenantId:order.tenantId,requesterId:order.requesterId,supplierId:order.supplierId,orderNumber:order.orderNumber,from:order.status,to:b.status,actorId:user.id,actorRole:user.platformRole,allowExternal:false});
  }catch(notificationError){console.error('[notifications] order transition notification failed',notificationError);}
- return NextResponse.json({updated:true});
+ return NextResponse.json({updated:true,...(approvalComplete?{approvalRecorded:true,approvalComplete:true}:{})});
 }
