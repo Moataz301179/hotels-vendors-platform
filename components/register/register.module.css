@@ -21,9 +21,10 @@
 }
 /* Above the mobile breakpoint the card sits vertically centred, so the dark
    ground is balanced above and below it instead of pooling under a short card.
-   `safe center` keeps the top of a tall card reachable when it overflows. */
+   Auto block margins centre it and resolve to zero when the card is taller than
+   the viewport, so a tall step keeps its top reachable. */
 @media (min-width: 721px) {
-  .page { align-items: center; align-items: safe center; }
+  .shell { margin-block: auto; }
 }
 @media (max-width: 720px) {
   .page { padding: 0; }
