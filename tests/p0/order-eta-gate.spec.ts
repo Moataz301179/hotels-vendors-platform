@@ -60,7 +60,10 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
     const response = await patch("IN_TRANSIT");
 
     expect(response.status).toBe(409);
-    expect(await response.json()).toEqual({ error: "ETA_CLEARANCE_REQUIRED", message: expect.any(String) });
+    // The route also echoes orderId back with the refusal so the workspace can tie
+    // it to the row the person acted on. The assertion still holds: the transition
+    // is refused with this code and a message, and no transaction runs.
+    expect(await response.json()).toMatchObject({ error: "ETA_CLEARANCE_REQUIRED", message: expect.any(String) });
     expect(m.transaction).not.toHaveBeenCalled();
   });
 
