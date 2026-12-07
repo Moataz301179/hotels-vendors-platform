@@ -8525,3 +8525,16 @@ html[dir="rtl"] h4 {
   font-weight: 400;
   font-synthesis-weight: none;
 }
+
+/* --- separation restored by size, not weight --- */
+/* At the real 400 face these sat too close to their body copy. Sizes only. */
+.app-body #action-queue-title {
+  font-size: 22px;
+}
+.app-body .role-dashboard-action h3 {
+  font-size: 20px;
+}
+.app-body #operations-overview-title,
+.app-body #admin-panel-health .card h2 {
+  font-size: clamp(24px, calc(2vw + 16px), 28px);
+}
