@@ -8501,8 +8501,27 @@ html:has(.hv-notfound-page) > body {
 html[dir="rtl"] h1,
 html[dir="rtl"] h2 {
   font-family: "Amiri", var(--font-heading);
+  /* Amiri has 400 and 700 only. With synthesis off the browser takes the real
+     face instead of faking one: 300 and 500 resolve to 400, 600 resolves to 700. */
+  font-synthesis-weight: none;
 }
 html[dir="rtl"] h3,
 html[dir="rtl"] h4 {
   font-family: "Cairo", var(--font-heading);
+}
+
+/* --- app display headings use the real 400 face --- */
+/* Instrument Serif ships one weight. Inside the signed-in shell and the auth
+   pages the headings take it at 400 instead of a synthesized 700; sizes are
+   unchanged. Marketing keeps its own heading weights. */
+.app-body h1,
+.app-body h2,
+.app-body h3,
+.app-body h4,
+.hv-auth-page h1,
+.hv-auth-page h2,
+.hv-auth-page h3,
+.hv-auth-page h4 {
+  font-weight: 400;
+  font-synthesis-weight: none;
 }
