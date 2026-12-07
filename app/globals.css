@@ -8496,9 +8496,12 @@ html:has(.hv-notfound-page) > body {
 .metric {
   font-family: var(--font-body), sans-serif;
 }
-/* Arabic headings: the serif stack has no Arabic glyphs, pin to Cairo */
+/* Arabic headings: the serif stack has no Arabic glyphs. Amiri (Naskh display
+   serif) carries h1 and h2, Cairo (UI sans) carries the small h3 and h4 labels. */
 html[dir="rtl"] h1,
-html[dir="rtl"] h2,
+html[dir="rtl"] h2 {
+  font-family: "Amiri", var(--font-heading);
+}
 html[dir="rtl"] h3,
 html[dir="rtl"] h4 {
   font-family: "Cairo", var(--font-heading);
