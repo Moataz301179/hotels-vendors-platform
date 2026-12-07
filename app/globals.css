@@ -205,8 +205,8 @@
   --glass-border: var(--hv-border);
 
   --font-body: "Plus Jakarta Sans", "SF Pro Text", "SF Pro", sans-serif;
-  --font-display: "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif;
-  --font-heading: "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  --font-heading: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
   --font-mono: "SF Mono", "SF Pro Mono", monospace;
   --radius-control: 0px;
   --space-1: 4px;
@@ -8484,4 +8484,22 @@ html:has(.hv-notfound-page) > body {
 }
 .hv-notfound-page {
   background-color: #EFEAE1;
+}
+
+/* --- serif display token change (globals-serif-change-cbcfee41) --- */
+/* wordmark and footer mark keep the sans */
+.hv-brand-lockup,
+.hv-footer-logo {
+  font-family: var(--font-body), sans-serif;
+}
+/* metric numbers stay sans */
+.metric {
+  font-family: var(--font-body), sans-serif;
+}
+/* Arabic headings: the serif stack has no Arabic glyphs, pin to Cairo */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  font-family: "Cairo", var(--font-heading);
 }

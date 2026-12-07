@@ -4,6 +4,7 @@ import '@fontsource/plus-jakarta-sans/400.css';
 import '@fontsource/plus-jakarta-sans/500.css';
 import '@fontsource/plus-jakarta-sans/600.css';
 import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/instrument-serif/400.css';
 import './globals.css';
 import { LanguageProvider } from '@/lib/i18n/language-context';
 

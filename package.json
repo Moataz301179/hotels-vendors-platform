@@ -34,6 +34,7 @@
   "dependencies": {
     "@ai-sdk/react": "^3.0.179",
     "@clerk/nextjs": "^7.9.5",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/manrope": "5.3.0",
     "@fontsource/plus-jakarta-sans": "^5.2.8",
     "@gsap/react": "^2.1.2",
