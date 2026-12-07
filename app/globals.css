@@ -8550,20 +8550,21 @@ html[dir="rtl"] h4 {
 .app-body .action-queue-head h2 {
   font-size: 22px;
 }
-.app-body form > h3 {
+.app-body h3 {
   font-size: 20px;
 }
 /* The eyebrow sat on top of its heading in 13 places (0 to 2px) against 4px
    elsewhere. One rule for every eyebrow that is followed by a heading. */
-.app-body .eyebrow:has(+ h1),
-.app-body .eyebrow:has(+ h2),
-.app-body .eyebrow:has(+ h3),
-.app-body .eyebrow:has(+ h4) {
+.app-body :is(.eyebrow, [class*="eyebrow"]):has(+ h1),
+.app-body :is(.eyebrow, [class*="eyebrow"]):has(+ h2),
+.app-body :is(.eyebrow, [class*="eyebrow"]):has(+ h3),
+.app-body :is(.eyebrow, [class*="eyebrow"]):has(+ h4) {
   margin-bottom: 0;
 }
-.app-body .eyebrow + h1,
-.app-body .eyebrow + h2,
-.app-body .eyebrow + h3,
-.app-body .eyebrow + h4 {
-  margin-top: 8px;
+.app-body :is(.eyebrow, [class*="eyebrow"]) + h1,
+.app-body :is(.eyebrow, [class*="eyebrow"]) + h2,
+.app-body :is(.eyebrow, [class*="eyebrow"]) + h3,
+.app-body :is(.eyebrow, [class*="eyebrow"]) + h4,
+.app-body p.uppercase + h1 {
+  margin-top: 8px !important;
 }
