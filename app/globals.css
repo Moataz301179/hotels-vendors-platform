@@ -8522,7 +8522,9 @@ html[dir="rtl"] h4 {
 .hv-auth-page h2,
 .hv-auth-page h3,
 .hv-auth-page h4 {
-  font-weight: 400;
+  /* component CSS modules set 700 with equal or higher specificity; the app
+     rule is the intent, so it wins. */
+  font-weight: 400 !important;
   font-synthesis-weight: none;
 }
 
@@ -8537,4 +8539,31 @@ html[dir="rtl"] h4 {
 .app-body #operations-overview-title,
 .app-body #admin-panel-health .card h2 {
   font-size: clamp(24px, calc(2vw + 16px), 28px);
+}
+
+/* --- section heads below the 22px floor, and the eyebrow gap --- */
+/* Small section heads sat at 17.6px against 14px body copy, ratio 1.26.
+   Raised by size only, weight untouched. */
+.app-body h2[id$="-title"] {
+  font-size: 22px;
+}
+.app-body .action-queue-head h2 {
+  font-size: 22px;
+}
+.app-body form > h3 {
+  font-size: 20px;
+}
+/* The eyebrow sat on top of its heading in 13 places (0 to 2px) against 4px
+   elsewhere. One rule for every eyebrow that is followed by a heading. */
+.app-body .eyebrow:has(+ h1),
+.app-body .eyebrow:has(+ h2),
+.app-body .eyebrow:has(+ h3),
+.app-body .eyebrow:has(+ h4) {
+  margin-bottom: 0;
+}
+.app-body .eyebrow + h1,
+.app-body .eyebrow + h2,
+.app-body .eyebrow + h3,
+.app-body .eyebrow + h4 {
+  margin-top: 8px;
 }
