@@ -114,16 +114,17 @@ export function HomeHeroCollage({
         f.style.display = "none";
         f.style.pointerEvents = "none";
       });
+      const sign = base % 2 === 0 ? 1 : -1;   // direction alternates each turn
       const a = faces[cur];
       const b = faces[nxt];
       a.style.display = "block";
       a.style.opacity = "1";
       a.style.pointerEvents = "auto";
-      a.style.transform = `rotateY(${-90 * ease}deg) translateZ(${DEPTH * ease}px)`;
+      a.style.transform = `rotateY(${-90 * sign * ease}deg) translateZ(${DEPTH * ease}px)`;
       if (ease > 0.001) {
         b.style.display = "block";
         b.style.opacity = "1";
-        b.style.transform = `rotateY(${90 * (1 - ease)}deg) translateZ(${DEPTH * (1 - ease)}px)`;
+        b.style.transform = `rotateY(${90 * sign * (1 - ease)}deg) translateZ(${DEPTH * (1 - ease)}px)`;
       }
     };
 
