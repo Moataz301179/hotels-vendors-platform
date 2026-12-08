@@ -59,7 +59,7 @@
 .mockRows span i{font-style:normal;color:var(--muted);font-size:12px}
 .mockRows b{font-size:13px;color:var(--ink);white-space:nowrap}
 .mockRows em{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid #B4ACA1;white-space:nowrap}
-.mockRows em[data-tone="ok"]{background:#EFEAE6;color:#3E5A3C;border-color:#D8D2C4}
+.mockRows em[data-tone="ok"]{background:transparent;color:#F2EEE8;border-color:rgba(180,172,161,.45)}
 .mockRows em[data-tone="mid"]{background:#F4EFE7;color:#6B5A34;border-color:#E2D8C2}
 .mockRows em[data-tone="dim"]{background:#F2EEE8;color:var(--muted)}
 .mockRows em[data-tone="warn"]{background:#F7ECE6;color:#8A4B2D;border-color:#E8D2C4}

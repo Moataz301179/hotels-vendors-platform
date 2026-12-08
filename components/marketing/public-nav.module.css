@@ -961,6 +961,9 @@
 .toggle { border-color:rgba(180,172,161,.45) !important; color:#F2EEE8 !important; background:transparent !important; }
 .mobile { border-top-color:rgba(180,172,161,.22) !important; background:#232323 !important; }
 .mobile a { color:#F2EEE8 !important; }
+/* one wordmark, one variant: the paper mark on the dark header, the ink mark hidden */
+.nav :global(.hv-brand-logo-ink), .brand :global(.hv-brand-logo-ink) { display:none !important; }
+.nav :global(.hv-brand-logo-paper), .brand :global(.hv-brand-logo-paper) { display:block !important; }
 /* search: hairline border, ivory text, no fill */
 .searchForm { background:transparent !important; border:1px solid rgba(180,172,161,.45) !important; color:#F2EEE8 !important; }
 .searchForm input { color:#F2EEE8 !important; }
