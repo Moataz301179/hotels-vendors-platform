@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { SlideUp } from "./slide-up";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
@@ -13,33 +11,47 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
 
+  const steps = [
+    { n: "01", title: T("ONE REQUIREMENT", "طلب واحد"), body: T("Every supplier prices the same line.", "كل مورد يسعّر السطر نفسه.") },
+    { n: "02", title: T("TWO SIGNATURES", "توقيعان"), body: T("Before an order is issued.", "قبل إصدار أي أمر شراء.") },
+    { n: "03", title: T("RECEIPT AGAINST INVOICE", "استلام مقابل فاتورة"), body: T("Line by line, before settlement.", "سطرا بسطر، قبل السداد.") },
+    { n: "04", title: T("ETA CHECK", "فحص الضرائب"), body: T("UUID and both tax numbers, before payment.", "المعرّف والرقمان الضريبيان، قبل الدفع.") },
+  ];
+
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
-      <div className={styles.top}>
-        <SlideUp className={styles.head}>
-        <h1 id="home-hero-title">
-          {T("The full procurement system built for Egyptian hotels.", "نظام المشتريات الكامل المبني للفنادق المصرية.")}
-        </h1>
-        <p className={styles.leadLine}>
-          {T("Approve your orders in one tap from your mobile app.", "اعتمد طلباتك بلمسة واحدة من تطبيق الموبايل.")}
-        </p>
-        <p className={styles.tagline}>{T("Integrated with your ERP.", "متكامل مع نظام الـ ERP لديك.")}</p>
-        <div className={styles.ctas}>
-          <Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>
-          <Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>
+      <div className={styles.ground} aria-hidden="true">
+        <Image
+          src="/lobby-marble.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={styles.groundImg}
+        />
+        <div className={styles.tint} />
+      </div>
+
+      <div className={styles.inner}>
+        <p className={styles.eyebrow}>{T("ONE RECORD · REQUEST TO SETTLEMENT", "سجل واحد · من الطلب إلى السداد")}</p>
+
+        <ol className={styles.steps}>
+          {steps.map((step) => (
+            <li key={step.n} className={styles.step}>
+              <span className={styles.num}>{step.n}</span>
+              <span className={styles.stepText}>
+                <b>{step.title}</b>
+                <span>{step.body}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <div className={styles.base}>
+          <span className={styles.rule} aria-hidden="true" />
+          <h1 id="home-hero-title">{T("The full procurement system built for hotels.", "نظام المشتريات الكامل المبني للفنادق.")}</h1>
+          <p className={styles.sub}>{T("Know what you are spending before you spend it.", "اعرف ما تنفقه قبل أن تنفقه.")}</p>
         </div>
-        </SlideUp>
-        <figure className={styles.portrait}>
-          <Image
-            src="/hero-entrance.jpg"
-            width={720}
-            height={900}
-            priority
-            sizes="(max-width: 900px) 100vw, 520px"
-            className={styles.portraitImg}
-            alt={T("Lit hotel entrance at night, glass doors and warm stone walls", "مدخل فندق مضاء ليلا، أبواب زجاجية وجدران حجرية دافئة")}
-          />
-        </figure>
       </div>
 
       {belowStage}
@@ -73,26 +85,18 @@ export function HomeAudience() {
   const T = (en: string, arText: string) => (ar ? arText : en);
   return (
     <div className={styles.belowFold}>
-        <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
-          <SlideUp as="article" className={styles.infoPanel}>
-            <p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>
-            <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
-            <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
-            <Link href="/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>
-          </SlideUp>
-          <SlideUp as="article" className={styles.infoPanel}>
-            <p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>
-            <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
-            <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
-            <Link href="/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>
-          </SlideUp>
-        </div>
-
-        <SlideUp className={styles.etaTrust}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/eta-seal.png" width={26} height={26} alt={T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")} />
-          <span aria-hidden="true">{T("Built for Egyptian e-invoicing (ETA)", "مبني للفاتورة الإلكترونية المصرية (ETA)")}</span>
-        </SlideUp>
+      <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
+        <article className={styles.infoPanel}>
+          <p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>
+          <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
+          <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
+        </article>
+        <article className={styles.infoPanel}>
+          <p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>
+          <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
+          <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
+        </article>
       </div>
+    </div>
   );
 }

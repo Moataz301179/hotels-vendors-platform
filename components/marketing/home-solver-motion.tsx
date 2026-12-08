@@ -235,12 +235,12 @@ export function HomeSolverMotion({
               </ol>
             <figure className={styles.plate}>
               <Image
-                src="/buffet-line.jpg"
+                src="/solver-decision.jpg"
                 width={736}
-                height={981}
+                height={1104}
                 sizes="(max-width: 900px) 100vw, 280px"
                 className={styles.plateImg}
-                alt="Buffet line with warm serving dishes in a hotel restaurant"
+                alt="Giant chess pieces on a marble floor, one move chosen among many"
               />
             </figure>
             </div>

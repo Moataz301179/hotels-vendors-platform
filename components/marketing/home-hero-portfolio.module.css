@@ -399,3 +399,65 @@
 @media (prefers-reduced-motion: reduce) {
   .portraitImg { animation: none; transform: none; }
 }
+/* Section 1, rebuilt to the owner's reference: matte dark ground, the marble lobby
+   plate under a tint that is heavier on the left where the type sits. Gold appears
+   once here, as the short rule above the headline. */
+.hero { position: relative; background: #111111; color: #F2EEE8; overflow: hidden; }
+.ground { position: absolute; inset: 0; z-index: 0; }
+.groundImg { object-fit: cover; object-position: 50% 42%; }
+.tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(17,17,17,.95) 0%, rgba(17,17,17,.90) 34%, rgba(17,17,17,.55) 62%, rgba(17,17,17,.30) 100%);
+}
+.inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 96px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 110px);
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+}
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #9B9A9A;
+}
+.steps { list-style: none; margin: 0; padding: 0; display: grid; max-width: 560px; }
+.step {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(180,172,161,.45);
+}
+.step:last-child { border-bottom: 1px solid rgba(180,172,161,.45); }
+.num { font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .12em; color: #9B9A9A; }
+.stepText { display: grid; gap: 4px; }
+.stepText b {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: .16em;
+  font-weight: 700;
+  color: #F2EEE8;
+}
+.stepText span { font-size: 13.5px; color: #B4ACA1; }
+.base { display: grid; gap: 14px; max-width: 720px; }
+.rule { display: block; width: 44px; height: 1px; background: #A67C1E; }
+.base h1 {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -.015em;
+  font-weight: 500;
+  color: #F2EEE8;
+}
+.sub { margin: 0; font-size: clamp(14px, 1.2vw, 17px); color: #B4ACA1; }
+@media (max-width: 900px) {
+  .tint { background: linear-gradient(180deg, rgba(17,17,17,.92) 0%, rgba(17,17,17,.86) 55%, rgba(17,17,17,.72) 100%); }
+  .inner { padding: 40px 20px 64px; }
+}
