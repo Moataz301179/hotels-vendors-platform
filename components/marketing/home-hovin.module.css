@@ -7,12 +7,12 @@
 .logo { display: block; width: min(320px, 70%); height: auto; mix-blend-mode: multiply; margin-bottom: 22px; }
 
 .list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 4px; }
-.list button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 14px 0 14px 18px; border-inline-start: 2px solid #E1DAE4; opacity: .5; transition: opacity .3s, border-color .3s; }
-.list button.on { opacity: 1; border-color: #4C404E; }
-.list strong { display: block; font-size: 18px; font-weight: 500; color: #18181b; margin-bottom: 4px; }
-.list span { display: block; font-size: 15px; line-height: 1.5; color: #4C404E; max-width: 430px; }
-.note { margin: 0 0 18px; font-size: 12px; color: #6f6472; }
-.link { display: inline-block; padding: 11px 20px; border-radius: 10px; background: #18181b; color: #fff; font-size: 14px; text-decoration: none; }
+.list button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 14px 0 14px 18px; border-inline-start: 2px solid rgba(180,172,161,.35); transition: opacity .3s, border-color .3s; }
+.list button.on { border-color: #F2EEE8; }
+.list strong { display: block; font-size: 18px; font-weight: 500; color: #F2EEE8; margin-bottom: 4px; }
+.list span { display: block; font-size: 15px; line-height: 1.5; color: #B4ACA1; max-width: 430px; }
+.note { margin: 0 0 18px; font-size: 12px; color: #B4ACA1; }
+.link { display: inline-block; padding: 11px 20px; border-radius: 10px; background: #F2EEE8; color: #111111; font-size: 14px; text-decoration: none; }
 .stage { display: grid; place-items: center; height: 640px; }
 .scale { position: relative; width: 300px; height: 620px; }
 .slot { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .6s; }
