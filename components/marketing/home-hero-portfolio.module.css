@@ -1,9 +1,9 @@
 .hero {
-  --ink: #18181b;
+  --ink: #111111;
   --muted: #9b9a9a;
   --line: #d8d5db;
-  --paper: #e9e8ec;
-  --white: #ffffff;
+  --paper: #F2EEE8;
+  --white: #F2EEE8fff;
   box-sizing: border-box;
   width: 100%;
   margin: 0;
@@ -56,7 +56,7 @@
   border: 1px solid var(--ink); font-size: 14px; font-weight: 800; text-decoration: none; border-radius: 6px;
   transition: background .2s, color .2s;
 }
-.ctaPrimary { background: var(--ink); color: #fff; }
+.ctaPrimary { background: var(--ink); color: #F2EEE8; }
 .ctaPrimary:hover { background: #3a313c; }
 .ctaSecondary { background: transparent; color: var(--ink); }
 .ctaSecondary:hover { background: var(--white); }
@@ -64,28 +64,28 @@
 
 /* ===== book-cover hero: lobby cover flips up (rotateX, hinged at the top) to reveal the dashboard, then the HOVIN phone pops up beside it ===== */
 .book { position: relative; height: 165vh; }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; max-width: none; margin: 0; padding: 0; overflow: hidden; perspective: 1800px; perspective-origin: 50% 0%; background: #CFCCD1; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; max-width: none; margin: 0; padding: 0; overflow: hidden; perspective: 1800px; perspective-origin: 50% 0%; background: #B4ACA1; }
 .dashLayer { position: absolute; inset: 0; display: grid; place-items: center; padding: 34px clamp(14px, 4vw, 40px) 40px; }
 .dash {
   display: grid; grid-template-columns: 170px minmax(0, 1fr); width: min(1080px, 100%); max-height: 100%; overflow: hidden;
-  background: #FFFFFF; border: 1px solid #C4C4C4; border-radius: 14px; will-change: transform;
+  background: #F2EEE8; border: 1px solid #B4ACA1; border-radius: 14px; will-change: transform;
   box-shadow: 0 30px 70px -30px rgba(38, 32, 39, .45);
 }
-.appSide { background: #18181b; color: #B4ACA1; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; font-size: 12.5px; }
-.appSide b { color: #fff; font-size: 13px; letter-spacing: .02em; margin-bottom: 12px; }
+.appSide { background: #111111; color: #B4ACA1; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; font-size: 12.5px; }
+.appSide b { color: #F2EEE8; font-size: 13px; letter-spacing: .02em; margin-bottom: 12px; }
 .appSide span { padding: 8px 10px; border-radius: 8px; }
-.appSide span[data-on="1"] { background: #3A2F3C; color: #fff; }
+.appSide span[data-on="1"] { background: #3A2F3C; color: #F2EEE8; }
 .dashMain { padding: 14px; background: #E9E8EC; min-width: 0; }
 
 .webCard {
-  background: #F6F2EA; border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+  background: #F2EEE8; border: 1px solid var(--line); border-radius: 16px; padding: 14px;
   box-shadow: 0 24px 60px -28px rgba(38, 32, 39, .35);
 }
 .webBar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 4px 4px 14px; }
 .webBar strong { font-size: 15px; margin-inline-end: 6px; }
 .pill { border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--muted); }
 .spacer { flex: 1; }
-.demo { font-family: var(--font-mono), monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 5px 9px; border-radius: 6px; }
+.demo { font-family: var(--font-mono), monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: #F2EEE8; padding: 5px 9px; border-radius: 6px; }
 .appTag { font-size: 12px; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
 
 .chip { font-style: normal; font-family: var(--font-mono), monospace; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; white-space: nowrap; vertical-align: middle; }
@@ -128,7 +128,7 @@
 
 /* phone pops up beside the dashboard, never covering its middle */
 .phoneSlot { position: absolute; inset-inline-end: clamp(8px, 3vw, 40px); bottom: 7vh; transform: translateY(115%) scale(.82); opacity: 0; z-index: 2; display: grid; justify-items: center; gap: 8px; will-change: transform, opacity; }
-.phoneCap { font-size: 11.5px; font-weight: 700; color: #18181b; background: #fff; border: 1px solid #C4C4C4; border-radius: 99px; padding: 5px 12px; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+.phoneCap { font-size: 11.5px; font-weight: 700; color: #111111; background: #F2EEE8; border: 1px solid #B4ACA1; border-radius: 99px; padding: 5px 12px; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
 .phoneCap span { color: #9B9A9A; font-weight: 600; }
 .legend { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; z-index: 1; padding-inline: 20px; text-align: center; font-size: 12px; color: var(--muted); }
 
@@ -152,7 +152,7 @@
   align-items: end;
   min-width: 0;
   padding: clamp(20px, 2.6vw, 30px);
-  background: #F6F2EA;
+  background: #F2EEE8;
 }
 .infoPanel p {
   grid-column: 1 / -1;
@@ -214,17 +214,17 @@
   .ctas { width: 100%; }
   .ctaPrimary, .ctaSecondary { flex: 1 1 145px; }
   .dashMain .kpis { grid-template-columns: repeat(3, 1fr); }
-  .dashMain .kpis > div + div { border-inline-start: 1px solid #C4C4C4; border-top: 0; }
+  .dashMain .kpis > div + div { border-inline-start: 1px solid #B4ACA1; border-top: 0; }
   .dashMain .kpis span { font-size: 10px; }
   .dashMain .webBar { gap: 5px; }
   .appTag { display: none; }
 }
 
 /* ===== Mozi's final dashboard colours (phonemsg-01M8H5GRWVF43RTENMEFRDEP1W), allocation per the picker mock source. Values exactly as given. ===== */
-.stage { background: #CFCCD1; }
+.stage { background: #B4ACA1; }
 .dash {
-  --d-page: #18181B; --d-side: #18181B; --d-side-text: #F6F2EA; --d-side-active: #2A2A2A; --d-side-icon: #B4ACA1;
-  --d-card: #1F1F1F; --d-border: rgba(180, 172, 161, .30); --d-text: #F6F2EA; --d-muted: #9B9A9A; --d-accent: #262626; --d-accent-text: #F6F2EA;
+  --d-page: #111111; --d-side: #111111; --d-side-text: #F2EEE8; --d-side-active: #232323; --d-side-icon: #B4ACA1;
+  --d-card: #1F1F1F; --d-border: rgba(180, 172, 161, .30); --d-text: #F2EEE8; --d-muted: #9B9A9A; --d-accent: #262626; --d-accent-text: #F2EEE8;
   --d-chart: #202020; --d-grid: #3A3A3A; --d-s1: #F2EEE8; --d-s2: #B08A3E; --d-s3: #A9503A;
   --d-ok: #6F8A6A; --d-warn: #B08A3E; --d-bad: #A9503A; --d-tab-idle: #232323; --d-tab-active: #333333; --d-icon: #B4ACA1;
   --ic-cart: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%204h2l2%2012h11l2-8H6M9%2020h.01M17%2020h.01%22/%3E%3C/svg%3E");
@@ -289,7 +289,7 @@
 .dashMain .chip[data-status="Live"] { color: var(--d-ok); }
 .dashMain .chip[data-status="Partial"], .phoneCap .chip[data-status="Partial"] { color: var(--d-warn); }
 .dashMain .chip[data-status="Planned"] { color: var(--d-muted); }
-.phoneCap { background: #1F1F1F; border-color: rgba(180, 172, 161, .30); color: #F6F2EA; }
+.phoneCap { background: #1F1F1F; border-color: rgba(180, 172, 161, .30); color: #F2EEE8; }
 .phoneCap span { color: #9B9A9A; }
 .legend { color: #9B9A9A; }
 @keyframes chartDraw { to { stroke-dashoffset: 0; } }
@@ -319,8 +319,8 @@
 .viewport { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .track { display: flex; gap: 14px; width: max-content; animation: heroMarquee 48s linear infinite; }
 .viewport:hover .track { animation-play-state: paused; }
-.tile { flex: none; display: flex; align-items: center; gap: 12px; margin: 0; width: 250px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px 8px 8px; }
-.tilePhoto { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; background: #e9e8ec; flex: none; }
+.tile { flex: none; display: flex; align-items: center; gap: 12px; margin: 0; width: 250px; background: #F2EEE8; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px 8px 8px; }
+.tilePhoto { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; background: #F2EEE8; flex: none; }
 .tile figcaption { font-size: 13px; font-weight: 800; line-height: 1.25; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @keyframes heroMarquee { to { transform: translateX(-50%); } }
 [dir="rtl"] .track { animation-name: heroMarqueeRtl; }
@@ -334,16 +334,16 @@
 }
 
 /* ===== Release: dark designed stage, two-column stage (phone beside dashboard), top bar = sidebar colour, frame cycling ===== */
-.stage { background: radial-gradient(110% 90% at 50% 0%, #202020 0%, #18181B 55%, #141414 100%); border-bottom: 1px solid #2A2A2A; }
+.stage { background: radial-gradient(110% 90% at 50% 0%, #202020 0%, #111111 55%, #141414 100%); border-bottom: 1px solid #232323; }
 .dashLayer { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(14px, 2.4vw, 32px); place-items: center; padding: 84px clamp(14px, 4vw, 40px) 56px; }
-.dash { justify-self: end; width: min(1040px, 100%); border-color: #2A2A2A; }
+.dash { justify-self: end; width: min(1040px, 100%); border-color: #232323; }
 .phoneSlot { position: static; inset-inline-end: auto; bottom: auto; justify-self: start; z-index: 2; }
 .legend { color: #9B9A9A; }
-.dashMain .webBar { background: #222325; padding: 10px 14px 0; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
-.dashMain .webBar strong { color: #FFFFFF; }
+.dashMain .webBar { background: #232323; padding: 10px 14px 0; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
+.dashMain .webBar strong { color: #F2EEE8; }
 .dashMain .webBar .pill { color: #9B9A9A; }
-.dashMain .webBar .pill:nth-of-type(1) { color: #F6F2EA; box-shadow: inset 0 -2px 0 #B4ACA1; }
-.dashMain .webBar::after { background: #222325; height: 0; }
+.dashMain .webBar .pill:nth-of-type(1) { color: #F2EEE8; box-shadow: inset 0 -2px 0 #B4ACA1; }
+.dashMain .webBar::after { background: #232323; height: 0; }
 .dashMain .webBar .demo, .dashMain .webBar .appTag { margin-bottom: 10px; }
 .dashMain .kpis > div, .dashMain .panel, .appSide span { transition: box-shadow .5s ease, background .5s ease; }
 .dash[data-frame="0"] .kpis > div { box-shadow: 0 0 0 2px #B4ACA1; }
@@ -361,7 +361,7 @@
 }
 
 /* remove grey-lilac page band: dashboard sits on the dark stage */
-.dash, .dashMain { --d-page: #18181B; background: #18181B; }
+.dash, .dashMain { --d-page: #111111; background: #111111; }
 
 @media (max-width: 860px) {
   .dashLayer { overflow: visible; }
@@ -370,8 +370,8 @@
 }
 
 /* top areas = sidebar colour */
-.dash, .dashMain { --d-page: #222325; background: #222325; }
-.webBar { background: #222325; }
+.dash, .dashMain { --d-page: #232323; background: #232323; }
+.webBar { background: #232323; }
 
 
 /* ===== two-column hero top: type one side, tall portrait beside it, image at its own 720x900 ===== */
@@ -391,4 +391,11 @@
 @media (max-width: 900px) {
   .top { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .portrait { justify-self: stretch; max-width: 100%; }
+}
+
+/* Section 1: the plate settles once, 1.03 to 1 over one second. The headline never moves. */
+.portraitImg { animation: heroPlateIn 1000ms cubic-bezier(.22,.61,.36,1) 1 both; }
+@keyframes heroPlateIn { from { transform: scale(1.03); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .portraitImg { animation: none; transform: none; }
 }
