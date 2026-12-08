@@ -419,10 +419,10 @@
   background-image: url("/hero-chess-plate.png");
   background-size: cover;
   background-position: 50% 42%;
-  filter: blur(7px);
-  transform: scale(1.03);
-  -webkit-mask-image: linear-gradient(90deg, transparent 52%, rgba(0,0,0,.55) 72%, #000 88%);
-  mask-image: linear-gradient(90deg, transparent 52%, rgba(0,0,0,.55) 72%, #000 88%);
+  filter: blur(3.5px);
+  transform: scale(1.02);
+  -webkit-mask-image: linear-gradient(90deg, transparent 68%, rgba(0,0,0,.5) 82%, #000 96%);
+  mask-image: linear-gradient(90deg, transparent 68%, rgba(0,0,0,.5) 82%, #000 96%);
   pointer-events: none;
 }
 .tint {
@@ -431,7 +431,11 @@
   /* Scrim behind the type block only: the plate keeps its own brightness and the
      darkening falls to nothing well before the right side, where the chess pieces
      and the reception sit. */
-  background: linear-gradient(90deg, rgba(17,17,17,.80) 0%, rgba(17,17,17,.70) 22%, rgba(17,17,17,.44) 38%, rgba(17,17,17,.12) 50%, rgba(17,17,17,0) 58%);
+  /* The type is centred now, so the scrim sits behind the middle of the frame and
+     thins towards the edges, leaving the plate's colour and the sharp hotel side visible. */
+  background:
+    radial-gradient(120% 78% at 50% 62%, rgba(17,17,17,.86) 0%, rgba(17,17,17,.80) 34%, rgba(17,17,17,.52) 58%, rgba(17,17,17,.10) 82%, rgba(17,17,17,0) 100%),
+    linear-gradient(180deg, rgba(17,17,17,.35) 0%, rgba(17,17,17,.10) 30%, rgba(17,17,17,.30) 88%, rgba(17,17,17,.55) 100%);
 }
 .inner {
   position: relative;
