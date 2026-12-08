@@ -1,6 +1,6 @@
 .hero {
-  --ink: #262027;
-  --muted: #6b5d6b;
+  --ink: #18181b;
+  --muted: #9b9a9a;
   --line: #d8d5db;
   --paper: #e9e8ec;
   --white: #ffffff;
@@ -15,11 +15,11 @@
 .head {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   max-width: 920px;
-  margin: 0 auto;
+  margin: 0;
   padding: clamp(40px, 6vw, 72px) clamp(18px, 4vw, 34px) clamp(26px, 3.4vw, 40px);
-  text-align: center;
+  text-align: left;
 }
 .head h1 {
   margin: 0 0 16px;
@@ -32,7 +32,7 @@
   line-height: 1.05;
   text-wrap: balance;
 }
-.head h1 em { color: var(--muted); font-style: italic; }
+.head h1 em { color: var(--muted); font-style: normal; font-weight: 600; }
 .leadLine {
   margin: 0 0 6px;
   max-width: 640px;
@@ -44,10 +44,11 @@
 }
 .tagline {
   margin: 0;
-  color: var(--ink);
-  font-family: var(--hv-serif);
-  font-size: clamp(19px, 2.4vw, 26px);
-  font-style: italic;
+  color: var(--muted);
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.01em;
 }
 .ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
 .ctaPrimary, .ctaSecondary {
@@ -62,15 +63,15 @@
 .hero a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 /* ===== book-cover hero: lobby cover flips up (rotateX, hinged at the top) to reveal the dashboard, then the HOVIN phone pops up beside it ===== */
-.book { position: relative; height: 420vh; }
+.book { position: relative; height: 165vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; max-width: none; margin: 0; padding: 0; overflow: hidden; perspective: 1800px; perspective-origin: 50% 0%; background: #CFCCD1; }
-.dashLayer { position: absolute; inset: 0; display: grid; place-items: center; padding: 84px clamp(14px, 4vw, 40px) 56px; }
+.dashLayer { position: absolute; inset: 0; display: grid; place-items: center; padding: 34px clamp(14px, 4vw, 40px) 40px; }
 .dash {
   display: grid; grid-template-columns: 170px minmax(0, 1fr); width: min(1080px, 100%); max-height: 100%; overflow: hidden;
   background: #FFFFFF; border: 1px solid #C4C4C4; border-radius: 14px; will-change: transform;
   box-shadow: 0 30px 70px -30px rgba(38, 32, 39, .45);
 }
-.appSide { background: #262027; color: #C8BECA; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; font-size: 12.5px; }
+.appSide { background: #18181b; color: #B4ACA1; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; font-size: 12.5px; }
 .appSide b { color: #fff; font-size: 13px; letter-spacing: .02em; margin-bottom: 12px; }
 .appSide span { padding: 8px 10px; border-radius: 8px; }
 .appSide span[data-on="1"] { background: #3A2F3C; color: #fff; }
@@ -117,18 +118,18 @@
 .foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
 .scanZone { margin-top: 14px; border: 1.5px dashed #B9B0BB; border-radius: 10px; padding: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12.5px; color: var(--muted); }
 
-.cover { position: absolute; inset: 0; transform-origin: 50% 0%; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; z-index: 3; box-shadow: 0 40px 80px rgba(0,0,0,.35); }
+.cover { background: #F2EEE8; border: 1px solid #B4ACA1; position: absolute; inset: 0; transform-origin: 50% 0%; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; z-index: 3; box-shadow: 0 40px 80px rgba(0,0,0,.35); }
 .coverPhoto { object-fit: cover; object-position: 50% 45%; }
 .coverScrim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(20,15,22,.5) 100%); }
 .scrollHint {
   position: absolute; z-index: 1; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center;
-  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #F1ECF3;
+  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
 }
 
 /* phone pops up beside the dashboard, never covering its middle */
 .phoneSlot { position: absolute; inset-inline-end: clamp(8px, 3vw, 40px); bottom: 7vh; transform: translateY(115%) scale(.82); opacity: 0; z-index: 2; display: grid; justify-items: center; gap: 8px; will-change: transform, opacity; }
-.phoneCap { font-size: 11.5px; font-weight: 700; color: #262027; background: #fff; border: 1px solid #C4C4C4; border-radius: 99px; padding: 5px 12px; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
-.phoneCap span { color: #6B5D6B; font-weight: 600; }
+.phoneCap { font-size: 11.5px; font-weight: 700; color: #18181b; background: #fff; border: 1px solid #C4C4C4; border-radius: 99px; padding: 5px 12px; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+.phoneCap span { color: #9B9A9A; font-weight: 600; }
 .legend { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; z-index: 1; padding-inline: 20px; text-align: center; font-size: 12px; color: var(--muted); }
 
 /* ===== below the flip: role cards + ETA trust ===== */
@@ -222,10 +223,10 @@
 /* ===== Mozi's final dashboard colours (phonemsg-01M8H5GRWVF43RTENMEFRDEP1W), allocation per the picker mock source. Values exactly as given. ===== */
 .stage { background: #CFCCD1; }
 .dash {
-  --d-page: #CFCCD1; --d-side: #222325; --d-side-text: #FFFFFF; --d-side-active: #453852; --d-side-icon: #FFFFFF;
-  --d-card: #1F1A23; --d-border: #3D93A4; --d-text: #FFFFFF; --d-muted: #CBD4D7; --d-accent: #40224E; --d-accent-text: #FFFFFF;
-  --d-chart: #28282F; --d-grid: #8F8D91; --d-s1: #43ADDB; --d-s2: #4DCB20; --d-s3: #FF6905;
-  --d-ok: #3FB215; --d-warn: #E7AF13; --d-bad: #E62F0F; --d-tab-idle: #2B2B2B; --d-tab-active: #413E3F; --d-icon: #C9E052;
+  --d-page: #18181B; --d-side: #18181B; --d-side-text: #F6F2EA; --d-side-active: #2A2A2A; --d-side-icon: #B4ACA1;
+  --d-card: #1F1F1F; --d-border: rgba(180, 172, 161, .30); --d-text: #F6F2EA; --d-muted: #9B9A9A; --d-accent: #262626; --d-accent-text: #F6F2EA;
+  --d-chart: #202020; --d-grid: #3A3A3A; --d-s1: #F2EEE8; --d-s2: #B08A3E; --d-s3: #A9503A;
+  --d-ok: #6F8A6A; --d-warn: #B08A3E; --d-bad: #A9503A; --d-tab-idle: #232323; --d-tab-active: #333333; --d-icon: #B4ACA1;
   --ic-cart: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%204h2l2%2012h11l2-8H6M9%2020h.01M17%2020h.01%22/%3E%3C/svg%3E");
   --ic-check: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M5%2012l5%205%209-10%22/%3E%3C/svg%3E");
   --ic-box: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%207l9-4%209%204v10l-9%204-9-4zM12%2011v10%22/%3E%3C/svg%3E");
@@ -269,9 +270,9 @@
 .dashMain .chartCard svg { display: block; width: 100%; height: 64px; }
 .dashMain .chartCard .g { stroke: var(--d-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .dashMain .chartCard .l { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: chartDraw 3.4s ease-out forwards; }
-.dashMain .chartCard .l1 { stroke: var(--d-s1); }
-.dashMain .chartCard .l2 { stroke: var(--d-s2); animation-delay: .45s; }
-.dashMain .chartCard .l3 { stroke: var(--d-s3); animation-delay: .9s; }
+.dashMain .chartCard .l1 { stroke: var(--d-s1); stroke-width: 3; }
+.dashMain .chartCard .l2 { stroke: var(--d-s2); stroke-width: 2; animation-delay: .45s; }
+.dashMain .chartCard .l3 { stroke: var(--d-s3); stroke-width: 1.5; stroke-dasharray: 7 6; stroke-dashoffset: 0; animation: none; }
 .dashMain .panel { background: var(--d-card); border-color: var(--d-border); }
 .dashMain .foot { border-top-color: var(--d-border); }
 .dashMain .scanZone { border-color: var(--d-muted); }
@@ -288,9 +289,9 @@
 .dashMain .chip[data-status="Live"] { color: var(--d-ok); }
 .dashMain .chip[data-status="Partial"], .phoneCap .chip[data-status="Partial"] { color: var(--d-warn); }
 .dashMain .chip[data-status="Planned"] { color: var(--d-muted); }
-.phoneCap { background: #1F1A23; border-color: #3D93A4; color: #FFFFFF; }
-.phoneCap span { color: #CBD4D7; }
-.legend { color: #1F1A23; }
+.phoneCap { background: #1F1F1F; border-color: rgba(180, 172, 161, .30); color: #F6F2EA; }
+.phoneCap span { color: #9B9A9A; }
+.legend { color: #9B9A9A; }
 @keyframes chartDraw { to { stroke-dashoffset: 0; } }
 @keyframes kpiBreathe { from { opacity: .82; } to { opacity: 1; } }
 
@@ -333,25 +334,25 @@
 }
 
 /* ===== Release: dark designed stage, two-column stage (phone beside dashboard), top bar = sidebar colour, frame cycling ===== */
-.stage { background: radial-gradient(110% 90% at 50% 0%, #322a36 0%, #251F28 55%, #1d181f 100%); border-bottom: 1px solid #4C404E; }
+.stage { background: radial-gradient(110% 90% at 50% 0%, #202020 0%, #18181B 55%, #141414 100%); border-bottom: 1px solid #2A2A2A; }
 .dashLayer { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(14px, 2.4vw, 32px); place-items: center; padding: 84px clamp(14px, 4vw, 40px) 56px; }
-.dash { justify-self: end; width: min(1040px, 100%); border-color: #4C404E; }
+.dash { justify-self: end; width: min(1040px, 100%); border-color: #2A2A2A; }
 .phoneSlot { position: static; inset-inline-end: auto; bottom: auto; justify-self: start; z-index: 2; }
-.legend { color: #C9C0B2; }
+.legend { color: #9B9A9A; }
 .dashMain .webBar { background: #222325; padding: 10px 14px 0; border-radius: 10px 10px 0 0; margin-bottom: 10px; }
 .dashMain .webBar strong { color: #FFFFFF; }
-.dashMain .webBar .pill { color: #CBD4D7; }
-.dashMain .webBar .pill:nth-of-type(1) { color: #FFFFFF; box-shadow: inset 0 -2px 0 #C9E052; }
+.dashMain .webBar .pill { color: #9B9A9A; }
+.dashMain .webBar .pill:nth-of-type(1) { color: #F6F2EA; box-shadow: inset 0 -2px 0 #B4ACA1; }
 .dashMain .webBar::after { background: #222325; height: 0; }
 .dashMain .webBar .demo, .dashMain .webBar .appTag { margin-bottom: 10px; }
 .dashMain .kpis > div, .dashMain .panel, .appSide span { transition: box-shadow .5s ease, background .5s ease; }
-.dash[data-frame="0"] .kpis > div { box-shadow: 0 0 0 2px #C9E052; }
+.dash[data-frame="0"] .kpis > div { box-shadow: 0 0 0 2px #B4ACA1; }
 .dash[data-frame="1"] .appSide span[data-on="1"] { background: transparent; }
 .dash[data-frame="1"] .appSide span:nth-of-type(4) { background: var(--d-side-active); }
-.dash[data-frame="1"] .panels > .panel:first-child { box-shadow: 0 0 0 2px #C9E052; }
+.dash[data-frame="1"] .panels > .panel:first-child { box-shadow: 0 0 0 2px #B4ACA1; }
 .dash[data-frame="2"] .appSide span[data-on="1"] { background: transparent; }
 .dash[data-frame="2"] .appSide span:nth-of-type(5) { background: var(--d-side-active); }
-.dash[data-frame="2"] .panelStack .panel { box-shadow: 0 0 0 2px #C9E052; }
+.dash[data-frame="2"] .panelStack .panel { box-shadow: 0 0 0 2px #B4ACA1; }
 @media (max-width: 860px) {
   .dashLayer { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; align-items: start; justify-items: center; gap: 10px; padding: 70px 12px 40px; }
   .dash { justify-self: center; }
@@ -371,3 +372,23 @@
 /* top areas = sidebar colour */
 .dash, .dashMain { --d-page: #222325; background: #222325; }
 .webBar { background: #222325; }
+
+
+/* ===== two-column hero top: type one side, tall portrait beside it, image at its own 720x900 ===== */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 520px);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 72px) clamp(18px, 4vw, 34px) clamp(26px, 3.4vw, 40px);
+}
+.top .head { padding: 0; margin: 0; max-width: none; }
+.portrait { margin: 0; justify-self: end; width: 100%; max-width: 520px; }
+.portraitImg { display: block; width: 100%; height: auto; border-radius: 2px; }
+
+@media (max-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .portrait { justify-self: stretch; max-width: 100%; }
+}

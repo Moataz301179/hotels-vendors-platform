@@ -65,7 +65,7 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
   const t = (en: string, ar: string) => (isArabic ? ar : en);
   // 0 empty, 1-4 rows in, 5 counts, 6 open row, 7 recorded view
   // never show the counters over an empty list: frame 0 already has the first row in
-  const step = Math.max(1, useLoop(play, [1200, 700, 700, 700, 700, 1800, 1800, 2000], 5));
+  const step = Math.max(3, useLoop(play, [1200, 700, 700, 700, 700, 1800, 1800, 2000], 5));
   const ready = 3;
   const exc = 1;
   return (
@@ -84,7 +84,7 @@ export function HovinReceivingDemo({ play, dark = false, set }: { play: boolean;
             </div>
           ))}
         </div>
-        <div className={s.sheet} data-on={step >= 6 ? "1" : "0"}>
+        <div className={s.sheet} data-on={step >= 2 ? "1" : "0"}>
           {step >= 7 ? (
             <div className={s.doneRow}><i>✓</i><div><strong>{t("Receipt recorded", "تم تسجيل الاستلام")}</strong><span>{t("Food & beverage delivery", "توريد أغذية ومشروبات")}</span></div></div>
           ) : (
@@ -129,7 +129,6 @@ export function HovinCatalogueDemo({ play, dark = false }: { play: boolean; dark
               <div key={k} className={s.tile} data-hide={filtered && !hit ? "1" : "0"} data-sel={step >= 7 && k === 0 ? "1" : "0"}>
                 <span className={s.frame} aria-hidden="true"><Image src={x[2]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: x[3] }} /></span>
                 <strong>{x[0][i]}</strong>
-                <small>{t("Example item", "صنف توضيحي")}</small>
               </div>
             );
           })}

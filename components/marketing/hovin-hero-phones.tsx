@@ -128,7 +128,6 @@ export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogP
                     <div key={key} className={styles.productTile}>
                       <span aria-hidden="true" style={{ position: "relative" }}><Image src={EXAMPLE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: EXAMPLE_IMG[key][1] }} /></span>
                       <strong>{t(key)}</strong>
-                      <small>{t("hovin.example.item")}</small>
                     </div>
                   ))}
             </div>
@@ -219,7 +218,6 @@ export function HovinScreenCatalogue({ catalogProducts = [] }: { catalogProducts
                     <div key={key} className={styles.productTile}>
                       <span aria-hidden="true" style={{ position: "relative" }}><Image src={EXAMPLE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: EXAMPLE_IMG[key][1] }} /></span>
                       <strong>{t(key)}</strong>
-                      <small>{t("hovin.example.item")}</small>
                     </div>
                   ))}
             </div>

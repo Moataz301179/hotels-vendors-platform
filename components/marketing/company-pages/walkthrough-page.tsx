@@ -27,7 +27,7 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["06", "06"],
   ["Goods receipt", "إيصال الاستلام"],
   ["Property records what arrived", "الفندق يسجل ما وصل"],
-  ["A representation of the workflow, not live customer data or a simulated purchase order.", "تمثيل لسير العمل، لا بيانات عملاء حية ولا أمر شراء محاكى."],
+  ["A representation of the workflow, not live customer data.", "تمثيل لسير العمل، لا بيانات عملاء حية."],
   ["Six handoffs, one record.", "ستة تسليمات، وسجل واحد."],
   ["Each step names the party accountable for it. Nothing moves on until the current step is recorded.", "كل خطوة تحدد الطرف المسؤول عنها، ولا شيء ينتقل إلى الخطوة التالية قبل تسجيل الحالية."],
   ["01", "01"],

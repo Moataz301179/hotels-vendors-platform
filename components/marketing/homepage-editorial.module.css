@@ -1,43 +1,43 @@
 .page {
-  --font-editorial: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
-  --home-paper: #EFEAE1;
-  --home-ink: #262027;
-  --home-stone: #D8D0C2;
-  --home-olive: #6B5D6B;
-  --home-brass: #262027;
+  --font-editorial: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
+  --home-paper: #F2EEE8;
+  --home-ink: #18181b;
+  --home-stone: #B4ACA1;
+  --home-olive: #9B9A9A;
+  --home-brass: #18181b;
   background: var(--home-paper);
   color: var(--home-ink);
   overflow: clip;
 }
 
 :global(body):has(.page) {
-  --hv-header: #EFEAE1;
-  --hv-canvas: #EFEAE1;
+  --hv-header: #F2EEE8;
+  --hv-canvas: #F2EEE8;
   --hv-surface: #F6F2EA;
-  --hv-border: #D8D0C2;
-  --hv-text-primary: #262027;
-  --hv-text-secondary: #6B5D6B;
-  --hv-text-muted: #6B5D6B;
-  --hv-button-bg: #262027;
+  --hv-border: #B4ACA1;
+  --hv-text-primary: #18181b;
+  --hv-text-secondary: #9B9A9A;
+  --hv-text-muted: #9B9A9A;
+  --hv-button-bg: #18181b;
   --hv-button-text: #FFFFFF;
-  --hv-action-blue: #262027;
+  --hv-action-blue: #18181b;
   --hv-action-blue-text: #FFFFFF;
-  --hv-footer-bg: #262027;
+  --hv-footer-bg: #18181b;
   --hv-footer-text: #FFFFFF;
-  --hv-footer-muted: #C8BECA;
-  --hv-bg-canvas: #EFEAE1;
+  --hv-footer-muted: #B4ACA1;
+  --hv-bg-canvas: #F2EEE8;
   --hv-bg-surface: #F6F2EA;
   --hv-bg-elevated: #F6F2EA;
-  --hv-border-subtle: #D8D0C2;
+  --hv-border-subtle: #B4ACA1;
   --hv-logo-plate: #FFFFFF;
-  --hv-surface-secondary: #6B5D6B;
-  --hv-surface-muted: #6B5D6B;
-  --hv-accent-focus: #262027;
+  --hv-surface-secondary: #9B9A9A;
+  --hv-surface-muted: #9B9A9A;
+  --hv-accent-focus: #18181b;
 }
 
 :global(html):has(.page),
 :global(body):has(.page) {
-  background: #EFEAE1;
+  background: #F2EEE8;
 }
 
 :global(html[data-theme="dark"]):has(.page),
@@ -50,7 +50,7 @@
   --home-ink: #F2F2F2;
   --home-stone: #C4C4C4;
   --home-olive: #C4C4C4;
-  --home-brass: #C8BECA;
+  --home-brass: #B4ACA1;
 }
 
 /* Dark canvas keeps bright ink on the remaining surfaces. */
@@ -74,32 +74,32 @@
   .planningSection
 ) {
   --hv-bg-surface: #202027;
-  --hv-bg-elevated: #262027;
+  --hv-bg-elevated: #18181b;
   --hv-text-primary: #F2F2F2;
   --hv-text-secondary: #C4C4C4;
   --hv-text-muted: #C4C4C4;
   --hv-border-subtle: #C4C4C4;
-  --hv-accent-focus: #C8BECA;
+  --hv-accent-focus: #B4ACA1;
 }
 
 /* Selected upper content panels are true white with dark mauve ink. */
 :global(html[data-theme="dark"]) .page :is(.atelierRoles, .atelierFlow) {
   --hv-bg-surface: #FFFFFF;
   --hv-bg-elevated: #FFFFFF;
-  --hv-text-primary: #262027;
-  --hv-text-secondary: #262027;
-  --hv-text-muted: #262027;
-  --hv-border-subtle: #262027;
-  --hv-accent-focus: #262027;
-  --hv-button-bg: #262027;
+  --hv-text-primary: #18181b;
+  --hv-text-secondary: #18181b;
+  --hv-text-muted: #18181b;
+  --hv-border-subtle: #18181b;
+  --hv-accent-focus: #18181b;
+  --hv-button-bg: #18181b;
   --hv-button-text: #FFFFFF;
   background: #FFFFFF;
-  color: #262027;
-  border-color: #262027;
+  color: #18181b;
+  border-color: #18181b;
 }
 
 :global(html[data-theme="dark"]) .page :is(.atelierRoleTabs, .atelierFlowDetail) {
-  border: 1px solid #262027;
+  border: 1px solid #18181b;
 }
 
 :global(html[data-theme="dark"]) .page :is(
@@ -108,13 +108,13 @@
   .atelierRoleCopy,
   .atelierFlowDetail
 ):focus-visible {
-  outline: 2px solid #262027;
+  outline: 2px solid #18181b;
   outline-offset: 2px;
 }
 
 :global(html[data-theme="dark"]) .page .areaRow:hover,
 :global(html[data-theme="dark"]) .page .areaRow:focus-visible {
-  background: #262027;
+  background: #18181b;
   color: #F2F2F2;
 }
 
@@ -1975,7 +1975,7 @@
 .planningList li {
   padding: 16px 0;
   border-bottom: 1px solid #B9AABF;
-  color: #262027;
+  color: #18181b;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -1983,7 +1983,7 @@
 .planningNote {
   max-width: 62ch;
   margin: 30px 0 0;
-  color: #262027;
+  color: #18181b;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -2000,10 +2000,10 @@
 .trailEtaSeal img { width: 44px; height: 44px; display: block; }
 
 /* Supplier network: dark heading band on the warm ground. */
-.supplierSection { padding: 0; background: #EFEAE1; }
+.supplierSection { padding: 0; background: #F2EEE8; }
 .headBand { background: #251F28; padding: clamp(36px, 4vw, 56px) 20px; }
 .headBand .sectionHeading h2 { color: #FFFFFF; }
 .headBand .kicker { color: #C9C0B2; border-color: #7D7468; background: transparent; }
 .headBand .supplierBasis { color: #C9C0B2; }
-.headBand .textLink { color: #EFEAE1; text-decoration-color: #C9C0B2; }
+.headBand .textLink { color: #F2EEE8; text-decoration-color: #C9C0B2; }
 .supplierBody { padding: clamp(28px, 3.5vw, 44px) 20px clamp(40px, 5vw, 64px); }

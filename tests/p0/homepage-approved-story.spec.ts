@@ -7,6 +7,8 @@ const heroCss = readFileSync("components/marketing/home-hero-portfolio.module.cs
 const advantages = readFileSync("components/marketing/home-advantages.tsx", "utf8");
 const advantagesCss = readFileSync("components/marketing/home-advantages.module.css", "utf8");
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
+const panels = readFileSync("components/marketing/home-advantage-panels.tsx", "utf8");
+const panelsCss = readFileSync("components/marketing/home-advantage-panels.module.css", "utf8");
 
 describe("approved homepage product story", () => {
   it("keeps the two information panels and centered title above an unobstructed image", () => {
@@ -20,15 +22,17 @@ describe("approved homepage product story", () => {
     expect(heroCss).toContain("text-align: center");
   });
 
-  it("uses one eight-chapter product story and one consistent existing palette", () => {
-    for (const id of ["autopilot", "multi-property", "solver", "pre-spend", "inventory", "hovin", "accounting", "cash-flow"]) {
-      expect(advantages).toContain(`id: "${id}"`);
+  it("uses one five-panel product story, placed after the solver, in one consistent existing palette", () => {
+    expect(editorial.indexOf("<HomeSolverMotion")).toBeLessThan(editorial.indexOf("<HomeAdvantagePanels"));
+    expect(editorial.indexOf("<HomeAdvantagePanels")).toBeLessThan(editorial.indexOf("<HomeDecisionView"));
+    // Five panels, one block per locale.
+    expect(panels.match(/number: "0/g)).toHaveLength(10);
+    for (const number of ["01", "02", "03", "04", "05"]) {
+      expect(panels).toContain(`number: "${number}"`);
     }
-    expect(advantages.match(/id: "/g)).toHaveLength(8);
-    expect(advantages).toContain('data-slide="1"');
-    expect(advantages).not.toContain("data-pal=");
+    // Strip comments first: the file says "no blue" in its header comment.
+    expect(panelsCss.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/blue|indigo/i);
     expect(advantagesCss).not.toMatch(/blue|indigo/i);
-    expect(advantages.match(/Illustrative scenario\./g)).toHaveLength(8);
   });
 
   it("places the unchanged supplier strip immediately after the story", () => {

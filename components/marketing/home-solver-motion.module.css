@@ -1,0 +1,513 @@
+/* Section 3, the solver as motion.
+   Approved palette only: Paper #F2EEE8 · Surface #F6F2EA · Ink #111111 ·
+   Stone #B4ACA1 · Secondary #9B9A9A · Tint #B4ACA1.
+   No white grounds, no blue, no dark-theme branch.
+   Logical properties throughout: the Arabic layout is a real RTL layout. */
+
+.root {
+  scroll-margin-block-start: clamp(76px, 9vh, 104px);
+  --paper: #f2eee8;
+  --surface: #f6f2ea;
+  --ink: #111111;
+  --stone: #b4aca1;
+  --quiet: #9b9a9a;
+  --tint: #b4aca1;
+  --serif: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
+  --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* the slide stays paper. The dark is a band behind the numeric columns and
+     the totals row, so the numbers lift out of the table. */
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  border-block-start: 1px solid var(--stone);
+}
+
+/* The scroll distance the motion plays over. */
+.track {
+  position: relative;
+  block-size: auto;
+}
+
+.pin {
+  position: static;
+  min-block-size: 0;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(32px, 6vh, 72px);
+}
+
+/* Static frame: no scroll driver, no tall track. Used for reduced motion and
+   for stills. */
+.root[data-static="true"] .track {
+  block-size: auto;
+}
+
+.root[data-static="true"] .pin {
+  position: static;
+  min-block-size: 0;
+}
+
+.shell {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(28px, 4.4vw, 72px);
+  align-items: center;
+}
+
+/* ---------- text column ---------- */
+
+.copy {
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-inline-size: 18ch;
+}
+
+.line {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--quiet);
+  max-inline-size: 42ch;
+}
+
+.beats {
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.beatItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  transition: opacity 120ms linear;
+}
+
+.beatText {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.beatItem .beatLabel {
+  position: static;
+  block-size: auto;
+  margin-block-end: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.beatLabel {
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.beatLine {
+  font-size: 12.5px;
+  line-height: 1.42;
+  letter-spacing: 0;
+  color: var(--quiet);
+  max-inline-size: 36ch;
+}
+
+.beatItem[data-active="true"] {
+  font-weight: 600;
+}
+
+.beatMark {
+  margin-block-start: 2px;
+  inline-size: 2px;
+  block-size: 14px;
+  background: currentColor;
+  transform-origin: center;
+}
+
+/* ---------- stage ---------- */
+
+.stage {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.stage .beatLabel {
+  position: relative;
+  block-size: 18px;
+  margin-block-end: 10px;
+}
+
+.beatLabelText {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+
+.board {
+  background: var(--surface);
+  border: 1px solid var(--stone);
+  overflow: hidden;
+}
+
+.headRow,
+.row {
+  display: grid;
+  /* no gaps and no row padding: the three numeric cells have to touch, so they
+     read as one dark band, and the outer cells carry the padding */
+  grid-template-columns: minmax(0, 1fr) 62px 90px 112px 78px;
+  gap: 0;
+  align-items: stretch;
+  padding-inline: 0;
+}
+
+.headRow {
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.headRow > .colItem,
+.headRow > .colTicks {
+  border-block-end: 1px solid var(--stone);
+}
+
+.headRow > .colNum {
+  border-block-end: 1px solid rgb(242 238 232 / 18%);
+}
+
+.headRow > .colItem,
+.headRow > .colNum {
+  display: flex;
+  align-items: center;
+  padding-block: 11px 9px;
+}
+
+.row {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  will-change: opacity, transform;
+}
+
+.row > .colItem,
+.row > .colNum {
+  display: flex;
+  align-items: center;
+  padding-block: 9px;
+}
+
+.rows .row:last-child > span {
+  border-block-end: 0;
+}
+
+.colItem {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 500;
+  padding-inline: 18px 10px;
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
+}
+
+.colNum {
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.headRow .colNum {
+  font-weight: 400;
+}
+
+.qty {
+  color: var(--ink);
+  font-weight: 600;
+  padding-inline: 9px;
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
+}
+
+.unit {
+  color: var(--quiet);
+  padding-inline: 9px;
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
+}
+
+.total {
+  color: var(--ink);
+  font-weight: 600;
+  padding-inline: 9px;
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
+}
+
+.colTicks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-inline: 12px 18px;
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
+}
+
+.tick {
+  inline-size: 4px;
+  block-size: 15px;
+  border-radius: 1px;
+  background: var(--ink);
+  transform-origin: center;
+}
+
+.tick[data-won="true"] {
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+/* ---------- footer ---------- */
+
+.footRow {
+  transition: opacity 140ms linear;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 18px 18px;
+  background: var(--ink);
+}
+
+.totalBlock,
+.checksBlock {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  min-inline-size: 0;
+}
+
+.checksBlock {
+  justify-items: end;
+  flex: 1;
+  max-inline-size: 52%;
+}
+
+.footLabel {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(242 238 232 / 55%);
+}
+
+.totalValue {
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.5vw, 36px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 120ms linear;
+}
+
+.checksValue {
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 120ms linear;
+}
+
+.comb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 7px;
+  max-inline-size: 100%;
+}
+
+.combGroup { display: flex; align-items: flex-end; gap: 1.5px; }
+
+.combTick {
+  flex: 0 0 2px;
+  inline-size: 2px;
+  block-size: 11px;
+  background: var(--paper);
+  transition: opacity 90ms linear;
+}
+
+.note {
+  margin-block-start: 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--quiet);
+  max-inline-size: 52ch;
+}
+
+/* ---------- the line it ends on ---------- */
+
+.close {
+  grid-column: 1 / -1;
+  margin: clamp(26px, 3.4vw, 44px) 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  max-inline-size: 34ch;
+}
+
+/* ---------- 900 and below ---------- */
+
+@media (max-width: 900px) {
+  .track {
+    block-size: auto;
+  }
+
+  .pin {
+    padding-block: 18px;
+  }
+
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .title {
+    font-size: clamp(26px, 8vw, 34px);
+    max-inline-size: 22ch;
+  }
+
+  .line {
+    margin-block-start: 12px;
+    font-size: 13.5px;
+  }
+
+  .beats {
+    margin-block-start: 18px;
+    gap: 8px;
+  }
+
+  .beatItem {
+    gap: 8px;
+  }
+
+  .beatLabel {
+    font-size: 10.5px;
+  }
+
+  /* the copy column has to fit one screen at this width */
+  .beatLine {
+    display: none;
+  }
+
+  .stage .beatLabel {
+    block-size: 16px;
+    margin-block-end: 8px;
+  }
+
+  .beatLabelText {
+    font-size: 9.5px;
+  }
+
+  .headRow,
+  .row {
+    grid-template-columns: minmax(0, 1fr) 30px 58px 74px 44px;
+    gap: 5px;
+    padding-inline: 12px;
+  }
+
+  .headRow {
+    font-size: 8.5px;
+  }
+
+  .headRow > .colItem,
+  .headRow > .colNum {
+    padding-block: 9px 7px;
+  }
+
+  .row {
+    font-size: 11.5px;
+  }
+
+  .row > .colItem,
+  .row > .colNum {
+    padding-block: 7px;
+  }
+
+  .tick {
+    inline-size: 3px;
+    block-size: 13px;
+  }
+
+  .colTicks {
+    gap: 3px;
+    padding-inline-start: 8px;
+  }
+
+  .footRow {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .checksBlock {
+    max-inline-size: 100%;
+    justify-items: start;
+  }
+
+  /* the beat list sits directly above the board at this width, so the stage
+     label would say the same thing twice */
+  .stage .beatLabel {
+    display: none;
+  }
+
+  .totalValue {
+    font-size: 22px;
+  }
+
+  .checksValue {
+    font-size: 17px;
+  }
+
+  .note {
+    font-size: 11.5px;
+    margin-block-start: 10px;
+  }
+
+  .close {
+    font-size: clamp(18px, 5.4vw, 23px);
+    max-inline-size: 26ch;
+  }
+}
+
+
+/* ===== the buffet line: a portrait plate in the copy column, its own 736x981, no crop, no upscale ===== */
+.plate {
+  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  width: min(340px, 100%);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.plateImg { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .plate { width: 100%; }
+}

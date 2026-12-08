@@ -25,35 +25,35 @@ const screens = [
   {
     code: "01",
     tab: "Hotel",
-    eyebrow: "Illustrative receiving workspace",
+    eyebrow: "Receiving workspace",
     title: "The intended hotel view shows work that is ready.",
     nav: ["Inbound", "Scan", "Exceptions", "Handoff"],
   },
   {
     code: "02",
     tab: "Products",
-    eyebrow: "Illustrative hospitality catalogue",
+    eyebrow: "Hospitality catalogue",
     title: "Review product-reference examples.",
     nav: ["Catalogue", "Search", "Requests", "Account"],
   },
   {
     code: "03",
     tab: "Features",
-    eyebrow: "Illustrative hotel controls",
+    eyebrow: "Hotel controls",
     title: "Intended receiving controls stay visible.",
     nav: ["Overview", "Benefits", "Controls", "Support"],
   },
   {
     code: "04",
     tab: "Supplier",
-    eyebrow: "Illustrative supplier workspace",
+    eyebrow: "Supplier workspace",
     title: "Intended response, preparation and handoff views.",
     nav: ["Today", "Requests", "Track", "Updates"],
   },
   {
     code: "05",
     tab: "Integration",
-    eyebrow: "Illustrative web + mobile",
+    eyebrow: "Web + mobile",
     title: "The intended record moves between desk and dock.",
     nav: ["Web desk", "HOVIN", "Shared", "Audit"],
   },
@@ -88,11 +88,10 @@ export function HovinAppTabsPreview() {
         <header className={styles.heading}>
           <div>
             <p className={styles.eyebrow}>Inside the intended HOVIN app</p>
-            <h2 id={`${id}-title`}>Five illustrative product views. One intended network.</h2>
+            <h2 id={`${id}-title`}>Five product views. One intended network.</h2>
           </div>
           <p>
-            Illustrative product preview of the intended scope: order placement, authorized sign-off, receiving,
-            catalogue review and supplier fulfilment. No live order or supplier data.
+            Order placement, authorized sign-off, receiving, catalogue review and supplier fulfilment.
           </p>
         </header>
 
@@ -156,8 +155,8 @@ export function HovinAppTabsPreview() {
                   </div>
                 </div>
 
-                <div className={styles.syncBridge} aria-label="Illustrative shared record">
-                  <span>ILLUSTRATIVE HANDOFF</span>
+                <div className={styles.syncBridge} aria-label="Shared record">
+                  <span>HANDOFF</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </div>
 
@@ -173,7 +172,7 @@ export function HovinAppTabsPreview() {
                   <div className={styles.integratedBody}>
                     <p>WEB + MOBILE</p>
                     <h3>Intended shared record.</h3>
-                    <div className={styles.integratedFact}><span>PO-EG-0421</span><strong>Illustrative</strong></div>
+                    <div className={styles.integratedFact}><span>PO-EG-0421</span></div>
                     <div className={styles.integratedFact}><span>Receiving</span><strong>Example</strong></div>
                     <div className={styles.integratedFact}><span>Evidence</span><strong>Example</strong></div>
                     <button type="button">Preview only <ArrowRight size={13} /></button>
@@ -212,7 +211,7 @@ export function HovinAppTabsPreview() {
                   {active === 0 ? (
                     <div className={styles.hotelScreen}>
                       <p className={styles.stage}>GOOD MORNING · CAIRO</p>
-                      <h3>Receiving view · illustrative.</h3>
+                      <h3>Receiving view.</h3>
                       <p className={styles.bodyCopy}>The intended view shows assigned handoffs, counted quantities and evidence against the same record.</p>
                       <div className={styles.metricRow}>
                         <div><strong>03</strong><span>Ready</span></div>
@@ -222,7 +221,7 @@ export function HovinAppTabsPreview() {
                       <div className={styles.receiptCard}>
                         <span>NEXT HANDOFF</span>
                         <strong>Food & beverage delivery</strong>
-                        <small>Illustrative · same record</small>
+                        <small>Same record</small>
                         <button type="button">Preview receipt <ArrowRight size={15} /></button>
                       </div>
                       <div className={styles.activityRow}><span>Dock receiving</span><strong>09:30</strong></div>
@@ -254,24 +253,24 @@ export function HovinAppTabsPreview() {
                     <div className={styles.featuresScreen}>
                       <p className={styles.stage}>INTENDED MOBILE ORDER + RECEIVING CONTROLS</p>
                       <h3>Intended controls for the hotel.</h3>
-                      <p className={styles.bodyCopy}>Illustrative scope for order placement, authorized sign-off and receiving, with private commercial terms kept in the protected workspace.</p>
+                      <p className={styles.bodyCopy}>Order placement, authorized sign-off and receiving, with private commercial terms kept in the protected workspace.</p>
                       <div className={styles.featureList}>
                         {features.map((feature) => (
                           <div key={feature}><span className={styles.check}><CheckMark /></span><strong>{feature}</strong></div>
                         ))}
                       </div>
-                      <div className={styles.securedNote}><CheckMark /><span>Intended scope · illustrative preview · organization-scoped</span></div>
+                      <div className={styles.securedNote}><CheckMark /><span>Intended scope · organization-scoped</span></div>
                     </div>
                   ) : null}
 
                   {active === 3 ? (
                     <div className={styles.supplierScreen}>
-                      <p className={styles.stage}>ILLUSTRATIVE SUPPLIER FULFILMENT</p>
+                      <p className={styles.stage}>SUPPLIER FULFILMENT</p>
                       <h3>Intended supplier work, in one handoff.</h3>
                       <div className={styles.supplierHero}>
                         <span>OPEN REQUEST</span>
                         <strong>Linen & guest amenities</strong>
-                        <small>Values shown are illustrative; no private hotel identity is displayed.</small>
+                        <small>No private hotel identity is displayed.</small>
                         <button type="button">Preview request <ArrowRight size={15} /></button>
                       </div>
                       <div className={styles.supplierStats}>
@@ -283,7 +282,7 @@ export function HovinAppTabsPreview() {
                     </div>
                   ) : null}
 
-                  <p className={styles.disclosure}>Illustrative app screens. No live order or supplier data.</p>
+                  <p className={styles.disclosure}>App screens.</p>
                 </div>
 
                 <div className={styles.appNav} aria-hidden="true">

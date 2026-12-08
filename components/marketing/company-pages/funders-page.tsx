@@ -22,8 +22,8 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["A clear decision boundary", "حد قرار واضح"],
   ["Available now", "متاح الآن"],
   ["HotelsVendors is not a lender. It does not underwrite, price credit, hold hotel funds, or disburse supplier payouts. External funders own those decisions and contracts. The funder decides.", "HotelsVendors ليست جهة إقراض. لا تقيّم الائتمان ولا تسعّره ولا تحتفظ بأموال الفنادق ولا تصرف مستحقات الموردين. القرارات والعقود للممولين الخارجيين. الممول هو من يقرر."],
-  ["Referral gate · demo", "بوابة الإحالة · تجريبي"],
-  ["Demo data", "بيانات تجريبية"],
+  ["Referral gate", "بوابة الإحالة"],
+  ["", ""],
   ["Delivery", "التسليم"],
   ["Recorded", "مسجل"],
   ["Payment guarantee", "ضمان السداد"],
@@ -34,7 +34,7 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["Accepted", "مقبولة"],
   ["The network records that no money moved. No money moves inside HotelsVendors.", "السجل يثبت أن المال لم يتحرك. لا أموال تنتقل داخل HotelsVendors."],
   ["Funder outcome · recorded on the packet", "نتيجة الممول · تسجل على الملف"],
-  ["Demo data", "بيانات تجريبية"],
+  ["", ""],
   ["Outcome", "النتيجة"],
   ["Recorded by", "يسجلها"],
   ["Under review", "قيد المراجعة"],
@@ -111,10 +111,10 @@ export function FundersPage() {
 <section className="sec rule"><div className="wrap split split--top split--text">
 <div><div className="smark">{t(3)}</div><h2 className="hv">{t(4)}</h2><p className="lead">{t(5)}</p><div className="points"><div><div className="pth"><b>{t(6)}</b><span className="chip chip--ok ">{t(7)}</span></div><span>{t(8)}</span></div><div><div className="pth"><b>{t(9)}</b><span className="chip chip--ok ">{t(10)}</span></div><span>{t(11)}</span></div><div><div className="pth"><b>{t(12)}</b><span className="chip chip--ok ">{t(13)}</span></div><span>{t(14)}</span></div><div><div className="pth"><b>{t(15)}</b><span className="chip chip--ok ">{t(16)}</span></div><span>{t(17)}</span></div></div></div>
 <div className="stack2">
-<div className="plate"><div className="plate-h"><span className="lbl">{t(18)}</span><span className="chip  ">{t(19)}</span></div>
+<div className="plate"><div className="plate-h"><span className="lbl">{t(18)}</span></div>
 <div className="rec-body"><div className="parties" style={{marginTop: '0'}}><div className="party"><b>{t(20)}</b><span>{t(21)}</span></div><div className="party"><b>{t(22)}</b><span>{t(23)}</span></div><div className="party"><b>{t(24)}</b><span>{t(25)}</span></div><div className="party"><b>{t(26)}</b><span>{t(27)}</span></div></div></div>
 <div className="rec-foot">{t(28)}</div></div>
-<div className="plate"><div className="plate-h"><span className="lbl">{t(29)}</span><span className="chip  ">{t(30)}</span></div>
+<div className="plate"><div className="plate-h"><span className="lbl">{t(29)}</span></div>
 <div className="rows"><table className="qtable"><thead><tr><th>{t(31)}</th><th>{t(32)}</th></tr></thead><tbody><tr><td>{t(33)}</td><td>{t(34)}</td></tr><tr><td>{t(35)}</td><td>{t(36)}</td></tr><tr><td>{t(37)}</td><td>{t(38)}</td></tr><tr><td>{t(39)}</td><td>{t(40)}</td></tr><tr><td>{t(41)}</td><td>{t(42)}</td></tr></tbody></table></div>
 <div className="rec-foot">{t(43)}</div></div>
 </div>

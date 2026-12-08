@@ -13,24 +13,24 @@
   --hv-canvas: #E9E8EC;
   --hv-surface: #FFFFFF;
   --hv-border: #D8D5DB;
-  --hv-text-primary: #262027;
-  --hv-text-secondary: #6B5D6B;
-  --hv-text-muted: #6B5D6B;
-  --hv-button-bg: #262027;
+  --hv-text-primary: #18181b;
+  --hv-text-secondary: #9B9A9A;
+  --hv-text-muted: #9B9A9A;
+  --hv-button-bg: #18181b;
   --hv-button-text: #FFFFFF;
-  --hv-action-blue: #262027;
+  --hv-action-blue: #18181b;
   --hv-action-blue-text: #FFFFFF;
-  --hv-footer-bg: #262027;
+  --hv-footer-bg: #18181b;
   --hv-footer-text: #FFFFFF;
-  --hv-footer-muted: #C8BECA;
+  --hv-footer-muted: #B4ACA1;
   --hv-bg-canvas: #E9E8EC;
   --hv-bg-surface: #FFFFFF;
   --hv-bg-elevated: #FFFFFF;
   --hv-border-subtle: #D8D5DB;
   --hv-logo-plate: #FFFFFF;
-  --hv-surface-secondary: #6B5D6B;
-  --hv-surface-muted: #6B5D6B;
-  --hv-accent-focus: #262027;
+  --hv-surface-secondary: #9B9A9A;
+  --hv-surface-muted: #9B9A9A;
+  --hv-accent-focus: #18181b;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -57,33 +57,33 @@
   --color-border-subtle: var(--hv-border);
   --color-accent-base: var(--hv-button-bg);
   background: #E9E8EC;
-  color: #262027;
+  color: #18181b;
 }
 
 :global(html[data-theme="dark"] body):has(.nav) {
   --hv-header: #202027;
   --hv-canvas: #202027;
-  --hv-surface: #262027;
+  --hv-surface: #18181b;
   --hv-border: #C4C4C4;
   --hv-text-primary: #F2F2F2;
   --hv-text-secondary: #C4C4C4;
   --hv-text-muted: #C4C4C4;
-  --hv-button-bg: #C8BECA;
-  --hv-button-text: #262027;
-  --hv-action-blue: #C8BECA;
-  --hv-action-blue-text: #262027;
-  --hv-footer-bg: #C8BECA;
-  --hv-footer-text: #262027;
-  --hv-footer-muted: #262027;
+  --hv-button-bg: #B4ACA1;
+  --hv-button-text: #18181b;
+  --hv-action-blue: #B4ACA1;
+  --hv-action-blue-text: #18181b;
+  --hv-footer-bg: #B4ACA1;
+  --hv-footer-text: #18181b;
+  --hv-footer-muted: #18181b;
   --hv-bg-canvas: #202027;
-  --hv-bg-surface: #262027;
-  --hv-bg-elevated: #262027;
+  --hv-bg-surface: #18181b;
+  --hv-bg-elevated: #18181b;
   --hv-border-subtle: color-mix(in srgb, #C4C4C4 42%, transparent);
-  --hv-logo-plate: #262027;
-  --hv-surface-secondary: #262027;
-  --hv-surface-muted: #262027;
-  --hv-accent-focus: #C8BECA;
-  --success: #C8BECA;
+  --hv-logo-plate: #18181b;
+  --hv-surface-secondary: #18181b;
+  --hv-surface-muted: #18181b;
+  --hv-accent-focus: #B4ACA1;
+  --success: #B4ACA1;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -119,22 +119,22 @@
   --hv-canvas: #E9E8EC;
   --hv-surface: #FFFFFF;
   --hv-border: #D8D5DB;
-  --hv-text-primary: #262027;
-  --hv-text-secondary: #6B5D6B;
-  --hv-text-muted: #6B5D6B;
-  --hv-button-bg: #262027;
+  --hv-text-primary: #18181b;
+  --hv-text-secondary: #9B9A9A;
+  --hv-text-muted: #9B9A9A;
+  --hv-button-bg: #18181b;
   --hv-button-text: #FFFFFF;
-  --hv-action-blue: #262027;
+  --hv-action-blue: #18181b;
   --hv-action-blue-text: #FFFFFF;
   --hv-bg-canvas: #E9E8EC;
   --hv-bg-surface: #FFFFFF;
   --hv-bg-elevated: #FFFFFF;
   --hv-border-subtle: #D8D5DB;
   --hv-logo-plate: #FFFFFF;
-  --hv-surface-secondary: #6B5D6B;
-  --hv-surface-muted: #6B5D6B;
-  --hv-accent-focus: #262027;
-  --success: #262027;
+  --hv-surface-secondary: #9B9A9A;
+  --hv-surface-muted: #9B9A9A;
+  --hv-accent-focus: #18181b;
+  --success: #18181b;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -161,23 +161,23 @@
   --color-border-subtle: var(--hv-border);
   --color-accent-base: var(--hv-button-bg);
   background: #E9E8EC;
-  color: #262027;
+  color: #18181b;
 }
 
 :global(html):has(.nav) :global(.hv-public-chat) {
   --hv-surface: #202027;
-  --hv-canvas: #262027;
+  --hv-canvas: #18181b;
   --hv-text-primary: #F2F2F2;
   --hv-text-secondary: #C4C4C4;
   --hv-text-muted: #C4C4C4;
   --hv-border: #C4C4C4;
   --hv-border-subtle: #C4C4C4;
-  --hv-button-bg: #C8BECA;
-  --hv-button-text: #262027;
-  --hv-bg-elevated: #262027;
-  --hv-accent-focus: #C8BECA;
-  --status-verified: #C8BECA;
-  --success: #C8BECA;
+  --hv-button-bg: #B4ACA1;
+  --hv-button-text: #18181b;
+  --hv-bg-elevated: #18181b;
+  --hv-accent-focus: #B4ACA1;
+  --status-verified: #B4ACA1;
+  --success: #B4ACA1;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -208,17 +208,17 @@
 :global(html[data-theme="dark"]):has(.nav) :global(.hv-public-chat) {
   --hv-surface: #FFFFFF;
   --hv-canvas: #E9E8EC;
-  --hv-text-primary: #262027;
-  --hv-text-secondary: #6B5D6B;
-  --hv-text-muted: #6B5D6B;
+  --hv-text-primary: #18181b;
+  --hv-text-secondary: #9B9A9A;
+  --hv-text-muted: #9B9A9A;
   --hv-border: #D8D5DB;
   --hv-border-subtle: #D8D5DB;
-  --hv-button-bg: #262027;
+  --hv-button-bg: #18181b;
   --hv-button-text: #FFFFFF;
   --hv-bg-elevated: #FFFFFF;
-  --hv-accent-focus: #262027;
-  --status-verified: #262027;
-  --success: #262027;
+  --hv-accent-focus: #18181b;
+  --status-verified: #18181b;
+  --success: #18181b;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -249,18 +249,18 @@
 /* HOVIN's page stays light, so its chat stays dark even under a dark preference. */
 :global(html[data-theme="dark"] body):has(.nav) :global(.mobile-release-page) :global(.hv-public-chat) {
   --hv-surface: #202027;
-  --hv-canvas: #262027;
+  --hv-canvas: #18181b;
   --hv-text-primary: #F2F2F2;
   --hv-text-secondary: #C4C4C4;
   --hv-text-muted: #C4C4C4;
   --hv-border: #C4C4C4;
   --hv-border-subtle: #C4C4C4;
-  --hv-button-bg: #C8BECA;
-  --hv-button-text: #262027;
-  --hv-bg-elevated: #262027;
-  --hv-accent-focus: #C8BECA;
-  --status-verified: #C8BECA;
-  --success: #C8BECA;
+  --hv-button-bg: #B4ACA1;
+  --hv-button-text: #18181b;
+  --hv-bg-elevated: #18181b;
+  --hv-accent-focus: #B4ACA1;
+  --status-verified: #B4ACA1;
+  --success: #B4ACA1;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -948,14 +948,14 @@
 }
 
 /* light header, mauve ink */
-.nav { background:#F7F3F0 !important; color:#262027 !important; border-bottom:1px solid rgba(76,64,78,.18) !important; }
-.nav .brand, .brand { color:#262027 !important; }
+.nav { background:#F7F3F0 !important; color:#18181b !important; border-bottom:1px solid rgba(76,64,78,.18) !important; }
+.nav .brand, .brand { color:#18181b !important; }
 .nav :global(.hv-brand-lockup)>img, .brand :global(.hv-brand-lockup)>img { filter:brightness(0) !important; opacity:.82; }
-.desktop a { color:#262027 !important; } .desktop a:hover { color:#000 !important; text-decoration:underline; }
-.signIn { background:transparent !important; color:#262027 !important; border:1px solid rgba(76,64,78,.4); }
+.desktop a { color:#18181b !important; } .desktop a:hover { color:#000 !important; text-decoration:underline; }
+.signIn { background:transparent !important; color:#18181b !important; border:1px solid rgba(76,64,78,.4); }
 .signIn:hover { background:#EDE7EE !important; }
 .dropdownPanel { background:#F7F3F0 !important; border-color:rgba(76,64,78,.2) !important; box-shadow:0 8px 20px rgba(76,64,78,.12) !important; }
 .dropdownPanel a:hover,.mobile a:hover { background:#EDE7EE !important; }
-.toggle { border-color:rgba(76,64,78,.4) !important; color:#262027 !important; }
+.toggle { border-color:rgba(76,64,78,.4) !important; color:#18181b !important; }
 .mobile { border-top-color:rgba(76,64,78,.18) !important; }
-.mobile a { color:#262027 !important; }
+.mobile a { color:#18181b !important; }
