@@ -30,7 +30,7 @@
 @keyframes blink { 50% { opacity: 0; } }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1; align-content: start; }
 .tile { display: grid; gap: 2px; background: #fff; border: 1px solid #D8D2C8; border-radius: 10px; padding: 6px; transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
-.tile[data-hide="1"] { opacity: .15; transform: scale(.92); }
+.tile[data-hide="1"] { opacity: .45; transform: scale(.92); }
 .tile[data-sel="1"] { box-shadow: 0 0 0 1.5px #2A2A2A; }
 .frame { display: block; position: relative; overflow: hidden; height: 44px; border-radius: 6px; background: #E8E3D9; }
 .tile strong { font-size: 7.5px; color: #232323; }
