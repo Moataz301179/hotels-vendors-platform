@@ -950,7 +950,9 @@
 /* Dark header, ivory ink. The header sits on the dark ground: no solid ivory block,
    no black-on-black label, and one hairline rule under the whole header. Gold stays
    in its two places only. */
-.nav { background:#232323 !important; color:#F2EEE8 !important; border-bottom:1px solid rgba(180,172,161,.22) !important; }
+/* The header reads brighter than the hero beneath it, with a gold hairline along
+   its lower edge as the luxury detail. */
+.nav { background:linear-gradient(180deg, rgba(242,238,232,.07) 0%, rgba(242,238,232,0) 100%), #232323 !important; color:#F2EEE8 !important; border-bottom:1px solid #A67C1E !important; }
 .nav .brand, .brand { color:#F2EEE8 !important; }
 .desktop a { color:#F2EEE8 !important; } .desktop a:hover { color:#F2EEE8 !important; text-decoration:underline; }
 .desktop summary { color:#F2EEE8 !important; }

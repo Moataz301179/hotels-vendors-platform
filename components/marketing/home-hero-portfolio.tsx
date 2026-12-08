@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
@@ -26,14 +27,30 @@ export function HomeHeroPortfolio({
           sizes="100vw"
           className={styles.groundImg}
         />
+        <div className={styles.blurLayer} aria-hidden="true" />
         <div className={styles.tint} />
       </div>
 
       <div className={styles.inner}>
         <div className={styles.base}>
           <span className={styles.rule} aria-hidden="true" />
-          <h1 id="home-hero-title">{T("The full procurement system built for hotels.", "نظام المشتريات الكامل المبني للفنادق.")}</h1>
-          <p className={styles.sub}>{T("Know what you are spending before you spend it.", "اعرف ما تنفقه قبل أن تنفقه.")}</p>
+          <h1 id="home-hero-title">Know what suppliers charge before you approve the purchase.</h1>
+          <p className={styles.sub}>
+            Quotes arrive on different specifications, so the lowest price is not the lowest cost, and you pay the
+            difference on the invoice.
+          </p>
+          <ul className={styles.capabilities}>
+            <li>Quotes priced against the same requirement.</li>
+            <li>Five to ten quotes per requirement.</li>
+            <li>Accounting receives one file, cost code and tax fields complete.</li>
+          </ul>
+          <p className={styles.proof}>The order, receipt and invoice match line by line.</p>
+          <Link className={styles.cta} href="/register?type=hotel">
+            Create your hotel account
+          </Link>
+          <p className={styles.micro}>
+            You add one line with the quantity and the delivery date. The quotes come back to your workspace.
+          </p>
         </div>
       </div>
 
