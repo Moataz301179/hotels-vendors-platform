@@ -1,18 +1,18 @@
 /* Section 3, the solver.
    Palette is the approved set, declared locally so the component renders the
    same on its own as it does inside the page shell.
-   Paper #EFEAE1 · Surface #F6F2EA · Ink #262027 · Stone #D8D0C2
-   Secondary #6B5D6B · Tint #C8BECA
+   Paper #F2EEE8 · Surface #F6F2EA · Ink #18181b · Stone #B4ACA1
+   Secondary #9B9A9A · Tint #B4ACA1
    No white grounds, no blue, no gold. Logical properties throughout so the
    Arabic layout is a real RTL layout, not a flip. */
 
 .root {
-  --paper: #efeae1;
+  --paper: #f2eee8;
   --surface: #f6f2ea;
-  --ink: #262027;
-  --stone: #d8d0c2;
-  --quiet: #6b5d6b;
-  --tint: #c8beca;
+  --ink: #18181b;
+  --stone: #b4aca1;
+  --quiet: #9b9a9a;
+  --tint: #b4aca1;
   --serif: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --sans: "Plus Jakarta Sans", system-ui, sans-serif;
 

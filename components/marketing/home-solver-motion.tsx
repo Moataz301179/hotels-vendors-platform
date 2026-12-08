@@ -24,6 +24,7 @@
  * Locale is a prop; the layout is real RTL through logical properties.
  */
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import styles from "./home-solver-motion.module.css";
@@ -232,6 +233,16 @@ export function HomeSolverMotion({
                   </li>
                 ))}
               </ol>
+            <figure className={styles.plate}>
+              <Image
+                src="/buffet-line.jpg"
+                width={736}
+                height={981}
+                sizes="(max-width: 900px) 100vw, 280px"
+                className={styles.plateImg}
+                alt="Buffet line with warm serving dishes in a hotel restaurant"
+              />
+            </figure>
             </div>
 
             <figure className={styles.stage}>

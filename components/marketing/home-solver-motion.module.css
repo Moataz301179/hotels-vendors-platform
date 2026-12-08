@@ -1,16 +1,16 @@
 /* Section 3, the solver as motion.
-   Approved palette only: Paper #EFEAE1 · Surface #F6F2EA · Ink #262027 ·
-   Stone #D8D0C2 · Secondary #6B5D6B · Tint #C8BECA.
+   Approved palette only: Paper #F2EEE8 · Surface #F6F2EA · Ink #111111 ·
+   Stone #B4ACA1 · Secondary #9B9A9A · Tint #B4ACA1.
    No white grounds, no blue, no dark-theme branch.
    Logical properties throughout: the Arabic layout is a real RTL layout. */
 
 .root {
-  --paper: #efeae1;
+  --paper: #f2eee8;
   --surface: #f6f2ea;
-  --ink: #262027;
-  --stone: #d8d0c2;
-  --quiet: #6b5d6b;
-  --tint: #c8beca;
+  --ink: #111111;
+  --stone: #b4aca1;
+  --quiet: #9b9a9a;
+  --tint: #b4aca1;
   --serif: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -365,7 +365,7 @@
 
 @media (max-width: 900px) {
   .track {
-    block-size: 360vh;
+    block-size: auto;
   }
 
   .pin {
@@ -485,4 +485,17 @@
     font-size: clamp(18px, 5.4vw, 23px);
     max-inline-size: 26ch;
   }
+}
+
+
+/* ===== the buffet line: a portrait plate in the copy column, its own 736x981, no crop, no upscale ===== */
+.plate {
+  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  width: min(340px, 100%);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.plateImg { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) {
+  .plate { width: 100%; }
 }
