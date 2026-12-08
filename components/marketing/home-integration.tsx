@@ -73,7 +73,7 @@ export function HomeIntegration({ locale = "en" }: { locale?: Locale }) {
       <div className={styles.shell}>
         <div className={styles.copy}>
           <p className={styles.sectionName}>{t.section}</p>
-          <h2 id="integration-title" className={styles.title}>
+          <h2 id="integration-title" className={styles.title} style={{ color: "var(--pal-black)" }}>
             {t.title}
           </h2>
           <p className={styles.line}>{t.line}</p>
