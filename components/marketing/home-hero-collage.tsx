@@ -35,7 +35,6 @@ const CSS = `
 .hvch-band{position:relative;width:100%;height:calc(470px * var(--k));margin-top:calc(34px * var(--k))}
 .hvch-card{position:absolute;margin:0;overflow:hidden;border-radius:calc(8px * var(--k));box-shadow:0 calc(14px * var(--k)) calc(30px * var(--k)) rgba(23,22,21,.14);background:#EFECE3}
 .hvch-card img{display:block;width:100%;height:100%;object-fit:contain}
-.hvch-card .tint{position:absolute;inset:0;background:rgba(17,17,17,.45);pointer-events:none}
 .hvch-mid{position:absolute;left:calc(786px * var(--k));top:calc(176px * var(--k));z-index:9}
 
 .hvch-pin{position:relative}
@@ -47,7 +46,6 @@ const CSS = `
 .hvch-face.is-out{transform:rotateY(-90deg) translateZ(40px);opacity:0}
 .hvch-shot{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;margin:0;overflow:hidden;border-radius:calc(8px * var(--k));box-shadow:0 calc(14px * var(--k)) calc(30px * var(--k)) rgba(23,22,21,.14)}
 .hvch-shot img{display:block;height:100%;width:auto;max-width:none}
-.hvch-shot .tint{position:absolute;inset:0;background:rgba(17,17,17,.45);pointer-events:none}
 .hvch-shade{position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:calc(8px * var(--k))}
 .hvch-line{position:absolute;left:0;right:0;bottom:calc(26px * var(--k));margin:0;font:600 calc(20px * var(--k))/1.2 "HVPJS",system-ui,sans-serif;color:#F7F5EE;text-align:center;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 
@@ -276,7 +274,6 @@ export function HomeHeroCollage({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={c.src} width={c.fw} height={c.fh} alt="" />
-              <span className="tint" aria-hidden="true" />
             </figure>
           ))}
           <a className="hvch-pill dark hvch-mid" href={primary.href}>{primary.label} &#8599;</a>
@@ -286,63 +283,56 @@ export function HomeHeroCollage({
             <figure className="hvch-shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hv-hero/m1.jpeg" width={736} height={981} alt="" />
-              <span className="tint" aria-hidden="true" />
+                <span className="hvch-shade" aria-hidden="true" />
             </figure>
-            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[0] || LINES[0] || "")}</p>
           </div>
           <div className="hvch-face" data-face="2">
             <figure className="hvch-shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hv-hero/m2.jpeg" width={736} height={1104} alt="" />
-              <span className="tint" aria-hidden="true" />
+                <span className="hvch-shade" aria-hidden="true" />
             </figure>
-            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[1] || LINES[1] || "")}</p>
           </div>
           <div className="hvch-face" data-face="3">
             <figure className="hvch-shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hv-hero/m3.jpeg" width={736} height={1104} alt="" />
-              <span className="tint" aria-hidden="true" />
+                <span className="hvch-shade" aria-hidden="true" />
             </figure>
-            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[2] || LINES[2] || "")}</p>
           </div>
           <div className="hvch-face" data-face="4">
             <figure className="hvch-shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hv-hero/m4.jpeg" width={736} height={1104} alt="" />
-              <span className="tint" aria-hidden="true" />
+                <span className="hvch-shade" aria-hidden="true" />
             </figure>
-            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[3] || LINES[3] || "")}</p>
           </div>
           <div className="hvch-face" data-face="5">
             <figure className="hvch-shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hv-hero/m5.jpeg" width={736} height={981} alt="" />
-              <span className="tint" aria-hidden="true" />
+                <span className="hvch-shade" aria-hidden="true" />
             </figure>
-            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[4] || LINES[4] || "")}</p>
           </div>
           <div className="hvch-face" data-face="6">
             <figure className="hvch-shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hv-hero/m6.jpeg" width={735} height={490} alt="" />
-              <span className="tint" aria-hidden="true" />
+                <span className="hvch-shade" aria-hidden="true" />
             </figure>
-            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[5] || LINES[5] || "")}</p>
           </div>
           <div className="hvch-face" data-face="7">
             <figure className="hvch-shot">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/hv-hero/m7.jpeg" width={736} height={920} alt="" />
-              <span className="tint" aria-hidden="true" />
+                <span className="hvch-shade" aria-hidden="true" />
             </figure>
-            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[6] || LINES[6] || "")}</p>
           </div>
         </div>
