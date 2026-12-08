@@ -1,16 +1,16 @@
 /* Section 6, the five advantage panels.
-   Approved palette only: Paper #EFEAE1 · Surface #F6F2EA · Ink #262027 ·
-   Stone #D8D0C2 · Secondary #6B5D6B · Tint #C8BECA.
+   Approved palette only: Paper #F2EEE8 · Surface #F6F2EA · Ink #18181b ·
+   Stone #B4ACA1 · Secondary #9B9A9A · Tint #B4ACA1.
    No white grounds, no blue, no gold, no dark-theme branch.
    Logical properties throughout: the Arabic layout is a real RTL layout. */
 
 .root {
-  --paper: #efeae1;
+  --paper: #f2eee8;
   --surface: #f6f2ea;
-  --ink: #262027;
-  --stone: #d8d0c2;
-  --quiet: #6b5d6b;
-  --tint: #c8beca;
+  --ink: #18181b;
+  --stone: #b4aca1;
+  --quiet: #9b9a9a;
+  --tint: #b4aca1;
   --serif: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -38,7 +38,7 @@
   --card-held: rgb(200 190 202 / 32%);
   --card-accent-bg: var(--ink);
   --card-accent-ink: var(--paper);
-  --card-accent-quiet: rgb(239 234 225 / 58%);
+  --card-accent-quiet: rgb(242 238 232 / 58%);
 
   background: var(--ground);
   color: var(--ground-ink);
@@ -47,8 +47,8 @@
 .panel[data-tone="dark"] {
   --ground: var(--ink);
   --ground-ink: var(--paper);
-  --ground-quiet: rgb(239 234 225 / 64%);
-  --ground-stone: rgb(239 234 225 / 26%);
+  --ground-quiet: rgb(242 238 232 / 64%);
+  --ground-stone: rgb(242 238 232 / 26%);
   --card-bg: var(--paper);
   --card-ink: var(--ink);
   --card-quiet: var(--quiet);
@@ -59,21 +59,21 @@
   --card-held: rgb(200 190 202 / 32%);
   --card-accent-bg: var(--ink);
   --card-accent-ink: var(--paper);
-  --card-accent-quiet: rgb(239 234 225 / 58%);
+  --card-accent-quiet: rgb(242 238 232 / 58%);
 }
 
 .panel[data-tone="paper"] {
   --card-bg: var(--ink);
   --card-ink: var(--paper);
-  --card-quiet: rgb(239 234 225 / 64%);
-  --card-line: rgb(239 234 225 / 22%);
-  --card-hair: rgb(239 234 225 / 18%);
-  --card-track: rgb(239 234 225 / 16%);
-  --card-bar: rgb(239 234 225 / 55%);
-  --card-held: rgb(239 234 225 / 10%);
+  --card-quiet: rgb(242 238 232 / 64%);
+  --card-line: rgb(242 238 232 / 22%);
+  --card-hair: rgb(242 238 232 / 18%);
+  --card-track: rgb(242 238 232 / 16%);
+  --card-bar: rgb(242 238 232 / 55%);
+  --card-held: rgb(242 238 232 / 10%);
   --card-accent-bg: var(--paper);
   --card-accent-ink: var(--ink);
-  --card-accent-quiet: rgb(38 32 39 / 62%);
+  --card-accent-quiet: rgb(24 24 27 / 62%);
 }
 
 .panelInner {
@@ -89,7 +89,7 @@
 }
 
 .panel + .panel {
-  border-block-start: 1px solid rgb(38 32 39 / 16%);
+  border-block-start: 1px solid rgb(24 24 27 / 16%);
 }
 
 /* ---------- text column ---------- */

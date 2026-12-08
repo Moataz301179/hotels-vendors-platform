@@ -579,7 +579,7 @@
 .volumeButtons { position: absolute; left: -3px; right: auto; top: 112px; width: 3px; height: 30px; border-radius: 2px 0 0 2px !important; background: #4C404E; box-shadow: 0 40px 0 0 #4C404E; }
 .volumeButtons::before { content: ""; position: absolute; left: 0; top: -38px; width: 3px; height: 16px; border-radius: 2px 0 0 2px !important; background: #4C404E; }
 .powerButton { position: absolute; right: -3px; left: auto; top: 140px; width: 3px; height: 52px; border-radius: 0 2px 2px 0 !important; background: #4C404E; }
-.homeIndicator { width: 66px; height: 4px; margin: 6px auto 8px; border-radius: 3px !important; background: #262027; flex: none; }
+.homeIndicator { width: 66px; height: 4px; margin: 6px auto 8px; border-radius: 3px !important; background: #18181b; flex: none; }
 .wordmark { width: auto; height: auto; border: 0; background: transparent; display: flex; align-items: center; }
 .wordmark img { width: 22px; height: auto; }
 .dynamicIsland { border-radius: 999px !important; }

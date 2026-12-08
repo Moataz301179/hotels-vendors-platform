@@ -5,6 +5,7 @@
    Logical properties throughout: the Arabic layout is a real RTL layout. */
 
 .root {
+  scroll-margin-block-start: clamp(76px, 9vh, 104px);
   --paper: #f2eee8;
   --surface: #f6f2ea;
   --ink: #111111;
@@ -183,7 +184,7 @@
 }
 
 .headRow > .colNum {
-  border-block-end: 1px solid rgb(239 234 225 / 18%);
+  border-block-end: 1px solid rgb(242 238 232 / 18%);
 }
 
 .headRow > .colItem,
@@ -216,7 +217,7 @@
   white-space: nowrap;
   font-weight: 500;
   padding-inline: 18px 10px;
-  border-block-end: 1px solid rgb(216 208 194 / 55%);
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
 }
 
 .colNum {
@@ -229,24 +230,23 @@
 }
 
 .qty {
-  background: var(--ink);
-  color: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
   padding-inline: 9px;
-  border-block-end: 1px solid rgb(239 234 225 / 14%);
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
 }
 
 .unit {
-  background: var(--ink);
-  color: rgb(239 234 225 / 74%);
+  color: var(--quiet);
   padding-inline: 9px;
-  border-block-end: 1px solid rgb(239 234 225 / 14%);
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
 }
 
 .total {
-  background: var(--ink);
-  color: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
   padding-inline: 9px;
-  border-block-end: 1px solid rgb(239 234 225 / 14%);
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
 }
 
 .colTicks {
@@ -255,7 +255,7 @@
   justify-content: flex-end;
   gap: 4px;
   padding-inline: 12px 18px;
-  border-block-end: 1px solid rgb(216 208 194 / 55%);
+  border-block-end: 1px solid rgb(180 172 161 / 45%);
 }
 
 .tick {
@@ -288,6 +288,7 @@
   display: grid;
   gap: 6px;
   min-inline-size: 0;
+  min-inline-size: 0;
 }
 
 .checksBlock {
@@ -300,7 +301,7 @@
   font-size: 9.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgb(239 234 225 / 55%);
+  color: rgb(242 238 232 / 55%);
 }
 
 .totalValue {
@@ -325,17 +326,18 @@
 
 .comb {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
-  gap: 1px;
-  inline-size: 100%;
-  block-size: 12px;
-  overflow: hidden;
+  gap: 6px 7px;
+  max-inline-size: 100%;
 }
 
+.combGroup { display: flex; align-items: flex-end; gap: 1.5px; }
+
 .combTick {
-  flex: 1 1 0;
-  min-inline-size: 0;
-  block-size: 100%;
+  flex: 0 0 2px;
+  inline-size: 2px;
+  block-size: 11px;
   background: var(--paper);
   transition: opacity 90ms linear;
 }

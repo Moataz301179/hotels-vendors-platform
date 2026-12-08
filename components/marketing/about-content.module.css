@@ -17,10 +17,10 @@
 @media (prefers-reduced-motion: reduce) { .primary, .secondary, .role { transition: none; }.primary:hover, .secondary:hover { transform: none; } }
 
 /* rel3 inner-pages pass */
-.page{--hv-bg-canvas:#EFEAE1;--hv-bg-surface:#F6F2EA;--about-line:#D8D0C2}
+.page{--hv-bg-canvas:#F2EEE8;--hv-bg-surface:#F6F2EA;--about-line:#B4ACA1}
 .hero{background:#251F28}
 .hero h1{color:#fff;font-family:var(--hv-serif);font-weight:500}
 .hero .eyebrow,.hero .lead{color:#C9C0B2}
-.hero .primary{background:#EFEAE1;color:#251F28;border-color:#EFEAE1}
-.hero .secondary{background:transparent;color:#EFEAE1;border-color:#C9C0B2}
+.hero .primary{background:#F2EEE8;color:#251F28;border-color:#F2EEE8}
+.hero .secondary{background:transparent;color:#F2EEE8;border-color:#C9C0B2}
 .page h2{font-family:var(--hv-serif);font-weight:500}

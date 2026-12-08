@@ -190,7 +190,7 @@
 .screen {
   background: var(--surface);
   border: 1px solid var(--stone);
-  box-shadow: 0 1px 0 rgb(38 32 39 / 4%);
+  box-shadow: 0 1px 0 rgb(24 24 27 / 4%);
 }
 
 .screenHead {

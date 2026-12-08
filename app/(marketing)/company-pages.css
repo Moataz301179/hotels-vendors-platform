@@ -4,9 +4,9 @@
 @font-face{font-family:'PJS';src:url('/fonts/pjs-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'PJS';src:url('/fonts/pjs-700.woff2') format('woff2');font-weight:700;font-display:swap}
 .hv-page{
-  --canvas:#EFEAE1;--surface:#F6F2EA;--plate:#E7E0D4;--line:#D8D0C2;--line2:#CFC5B4;
-  --ink:#262027;--ink2:#5C554F;--ink3:#8A8078;--dark:#251F28;--dark2:#1B161E;--darkline:#3B333F;
-  --onDark:#EFEAE1;--onDark2:#C9C0B2;--gold:#A67C1E;--goldSoft:#E8D8A6;--ok:#2F5D3A;--warn:#8A4B12;
+  --canvas:#F2EEE8;--surface:#F6F2EA;--plate:#E7E0D4;--line:#B4ACA1;--line2:#CFC5B4;
+  --ink:#18181b;--ink2:#5C554F;--ink3:#8A8078;--dark:#251F28;--dark2:#1B161E;--darkline:#3B333F;
+  --onDark:#F2EEE8;--onDark2:#C9C0B2;--gold:#A67C1E;--goldSoft:#E8D8A6;--ok:#2F5D3A;--warn:#8A4B12;
   --serif:var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --sans:'PJS','Plus Jakarta Sans','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
   background:var(--canvas);color:var(--ink);font-family:var(--sans);
