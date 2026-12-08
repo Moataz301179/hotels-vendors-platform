@@ -12,7 +12,7 @@ const iosUrl = process.env.NEXT_PUBLIC_IOS_DOWNLOAD_URL;
 
 export const metadata = {
   title: "HOVIN mobile companion",
-  description: "HOVIN by HotelsVendors — intended mobile product scope for order placement, authorized sign-off and receiving. Illustrative product preview, not live functionality.",
+  description: "HOVIN by HotelsVendors — intended mobile product scope for order placement, authorized sign-off and receiving.",
 };
 
 export default function HovinDownloadPage() {
@@ -41,7 +41,7 @@ export default function HovinDownloadPage() {
             <h1 id="hovin-brand-title">Intended for order placement, sign-off and receiving.</h1>
             <p className="mobile-release-lead">
               HOVIN is intended as the mobile companion for order placement, authorized sign-off and receiving. Each step
-              is shown against the same procurement record. This page is an illustrative product preview, not a live transaction.
+              is shown against the same procurement record.
             </p>
             <div className="mobile-release-actions">
               <Link href="/login?redirect_url=%2Forders%3Fview%3Dreceiving" className="btn btn-blue">
@@ -94,8 +94,7 @@ export default function HovinDownloadPage() {
             </div>
             <p>
               HOVIN is intended to keep the mobile steps of an authorized purchase together: placement, sign-off and
-              receiving evidence against the same record. The exact mobile sign-off sequence is unresolved; these views
-              are illustrative and are not a live transaction flow.
+              receiving evidence against the same record. The exact mobile sign-off sequence is unresolved.
             </p>
           </div>
           <div className="hv-platform-principles">

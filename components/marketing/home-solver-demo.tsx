@@ -1,338 +1,345 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Link from "next/link";
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useLanguage } from "@/lib/i18n/language-context";
-import { SOLVER_DEMO_RUN } from "./solver-demo-run";
-import { SOLVER_DEMO_COMPETITION, COMPETITION_REASONS, RECORD_BREAKDOWN, RECORD_TOTAL } from "./solver-demo-competition";
+/**
+ * Section 3 of the homepage copy spec: the solver.
+ *
+ * Three states of one recorded run: the requirement, the offers, the plan.
+ * The panel carries the numbers. The text column carries only the labels the
+ * spec defines. No status chips, no disclaimers.
+ *
+ * Locale is a prop so the same component renders in a real RTL layout. Pass
+ * `locale` from useLanguage() at the call site; nothing here flips at runtime
+ * beyond that prop.
+ */
+
+import { useState } from "react";
+
 import styles from "./home-solver-demo.module.css";
 
-// Arabic labels for the twelve input record types. A type with no honest Arabic
-// label is left out of the Arabic render rather than printed in English.
-const RECORD_TYPE_AR: Record<string, string> = {
-  offer_tier: "شرائح العرض",
-  demand: "طلب",
-  offer: "عرض",
-  inventory: "مخزون",
-  sku: "صنف",
-  approval: "موافقة",
-  supplier: "مورّد",
-  supplier_score: "تقييم المورّد",
-  budget: "موازنة",
-  funder: "ممول",
-  horizon: "أفق زمني",
-  hotel: "فندق",
+type Locale = "en" | "ar";
+
+type ResultKey = "won" | "higher" | "notApproved" | "minimum" | "cheaperLost";
+
+type Offer = { supplier: string; unit: number; delivery: number; result: ResultKey };
+
+type Item = {
+  id: string;
+  name: { en: string; ar: string };
+  demand: number;
+  opening: number;
+  par: number;
+  qty: number;
+  unit: number;
+  total: number;
+  winner: string;
+  offers?: Offer[];
 };
 
-const egp = (value: string | number) => {
-  const n = typeof value === "number" ? value : Number(value);
-  return Number.isFinite(n) ? `EGP ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : String(value);
-};
-const piastres = (value: number) => `${value.toLocaleString("en-US")} piastres`;
-const SUPPLIER_LETTERS_EN = ["A", "B", "C", "D", "E", "F"];
-const SUPPLIER_LETTERS_AR = ["أ", "ب", "ج", "د", "هـ", "و"];
+const ITEMS: Item[] = [
+  {
+    id: "towels",
+    name: { en: "Towels", ar: "مناشف" },
+    demand: 21,
+    opening: 11,
+    par: 1,
+    qty: 11,
+    unit: 221.16,
+    total: 2432.76,
+    winner: "D",
+    offers: [
+      { supplier: "D", unit: 221.16, delivery: 0, result: "won" },
+      { supplier: "A", unit: 218.4, delivery: 120, result: "cheaperLost" },
+      { supplier: "E", unit: 230.1, delivery: 0, result: "notApproved" },
+    ],
+  },
+  { id: "chicken", name: { en: "Chicken", ar: "دجاج" }, demand: 67, opening: 29, par: 5, qty: 43, unit: 208.97, total: 8985.71, winner: "B" },
+  { id: "eggs", name: { en: "Eggs", ar: "بيض" }, demand: 33, opening: 13, par: 2, qty: 22, unit: 4.65, total: 102.3, winner: "B" },
+  { id: "oil", name: { en: "Sunflower oil", ar: "زيت عباد الشمس" }, demand: 21, opening: 7, par: 1, qty: 15, unit: 76.67, total: 1150.05, winner: "B" },
+  { id: "rice", name: { en: "Rice", ar: "أرز" }, demand: 56, opening: 21, par: 4, qty: 39, unit: 29.16, total: 1137.24, winner: "B" },
+  { id: "sheets", name: { en: "Bed sheets", ar: "شراشف سرير" }, demand: 33, opening: 17, par: 2, qty: 18, unit: 300.96, total: 5417.28, winner: "B" },
+  { id: "soap", name: { en: "Soap", ar: "صابون" }, demand: 78, opening: 34, par: 6, qty: 50, unit: 6.64, total: 332, winner: "B" },
+  { id: "tomatoes", name: { en: "Tomatoes", ar: "طماطم" }, demand: 21, opening: 11, par: 1, qty: 11, unit: 19.38, total: 213.18, winner: "D" },
+];
 
-const LAST = 2;
+const AWARDED = 19770.52;
+const DELIVERY = 1450;
+const ALL_IN = 21220.52;
 
-export function HomeSolverDemo() {
-  const { isArabic: ar } = useLanguage();
-  const still = !!useReducedMotion();
-  const [view, setView] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(stageRef, { once: true, amount: 0.3 });
-  const played = still || inView;
-  const run = SOLVER_DEMO_RUN;
+const COPY = {
+  en: {
+    kicker: "SOLVER",
+    title: "One plan. Every constraint checked.",
+    sub: "Demand, stock, budgets, credit and supplier offers go in. One plan that satisfies all of them comes out.",
+    states: ["What the hotel needs", "What every supplier offered", "The plan after the checks"],
+    next: "Next",
+    back: "Back",
+    cta: "See how a plan is checked",
+    cols1: ["Item", "Demand", "Opening", "Par"],
+    cols2: ["Item", "Line total", "Supplier", "Unit price", "Result"],
+    cols3: ["Item", "Qty", "Unit", "Line total"],
+    results: {
+      won: "Won",
+      higher: "Higher price at the same quantity",
+      notApproved: "Not an approved supplier",
+      minimum: "Supplier minimum order value not met",
+      cheaperLost: "Cheaper per unit, lost on the delivered total",
+    } as Record<ResultKey, string>,
+    notes2: [
+      "Unit price at the tier each offer reaches for the awarded quantity.",
+      "Delivery is charged once per supplier for the ordering period.",
+      "Supplier names are masked in this view until award.",
+    ],
+    budgetCap: "Budget cap",
+    budgetLine: ["F&B EGP 24,556", "Housekeeping EGP 24,365"],
+    checks: "Checks passed",
+    checksCount: "103",
+    totals: ["Awarded total", "Delivery", "All in"],
+    note3: "Every item is ordered to land exactly on its par floor, no more.",
+    count: "8 items",
+    budget: "1 budget",
+    deliveryNote: "charged once per supplier",
+  },
+  ar: {
+    kicker: "المحرك",
+    title: "خطة واحدة. وكل القيود محسوبة.",
+    sub: "الطلب والمخزون والميزانية والائتمان وعروض الموردين تدخل. وتخرج خطة واحدة تستوفيها كلها.",
+    states: ["ما يحتاجه الفندق", "ما عرضه كل مورد", "الخطة بعد الفحص"],
+    next: "التالي",
+    back: "السابق",
+    cta: "كيف تُفحص الخطة",
+    cols1: ["الصنف", "الطلب", "المخزون الحالي", "الحد الأدنى"],
+    cols2: ["الصنف", "إجمالي البند", "المورد", "سعر الوحدة", "النتيجة"],
+    cols3: ["الصنف", "الكمية", "الوحدة", "إجمالي البند"],
+    results: {
+      won: "فاز",
+      higher: "سعر أعلى للكمية نفسها",
+      notApproved: "مورد غير معتمد",
+      minimum: "لم يبلغ الحد الأدنى للطلب",
+      cheaperLost: "أرخص للوحدة وخسر بإجمالي التوصيل",
+    } as Record<ResultKey, string>,
+    notes2: [
+      "سعر الوحدة عند الشريحة التي يصل إليها كل عرض للكمية المرساة.",
+      "يُحتسب التوصيل مرة واحدة لكل مورد في فترة الطلب.",
+      "أسماء الموردين محجوبة في هذا العرض حتى الترسية.",
+    ],
+    budgetCap: "سقف الميزانية",
+    budgetLine: ["الأغذية والمشروبات 24,556 ج", "التدبير الفندقي 24,365 ج"],
+    checks: "الفحوص الناجحة",
+    checksCount: "103",
+    totals: ["إجمالي الترسية", "التوصيل", "الإجمالي شامل التوصيل"],
+    note3: "كل صنف يُطلب ليصل إلى حده الأدنى تماماً، دون زيادة.",
+    count: "8 أصناف",
+    budget: "ميزانية واحدة",
+    deliveryNote: "مرة واحدة لكل مورد",
+  },
+} as const;
 
-  const supplierLabel = (ref: string) => {
-    const i = run.suppliers.findIndex((s) => s.supplierRef === ref);
-    const letter = (ar ? SUPPLIER_LETTERS_AR : SUPPLIER_LETTERS_EN)[i] ?? String(i + 1);
-    return ar ? `المورد ${letter}` : `Supplier ${letter}`;
-  };
+const money = (value: number) =>
+  `EGP ${value.toLocaleString("en-US", {
+    minimumFractionDigits: value % 1 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
 
-  const labels = ar
-    ? ["الطلب والمنافسة والقرار", "كل صنف يُغلق عند حدّه الأدنى", "شهادة المحرّك"]
-    : ["The request, the competition, the plan", "Every item closes at its par level", "The engine's certificate"];
-  const announce = ar ? `حالة ${view + 1} من ${LAST + 1}: ${labels[view]}` : `State ${view + 1} of ${LAST + 1}: ${labels[view]}`;
+function Chevron() {
+  return (
+    <svg className={styles.chevron} width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+      <path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
 
-  const awardedBySku = new Map<string, { qty: number }>();
-  for (const line of run.allocation) {
-    const prev = awardedBySku.get(line.sku) ?? { qty: 0 };
-    awardedBySku.set(line.sku, { qty: prev.qty + line.qty });
-  }
-
-  const supplierFees = new Map<string, { fee: number; items: number }>();
-  for (const item of SOLVER_DEMO_COMPETITION) {
-    const seen = new Set<string>();
-    for (const offer of item.offers) {
-      if (seen.has(offer.supplier)) continue;
-      seen.add(offer.supplier);
-      const prev = supplierFees.get(offer.supplier) ?? { fee: offer.deliveryFee, items: 0 };
-      supplierFees.set(offer.supplier, { fee: offer.deliveryFee, items: prev.items + 1 });
-    }
-  }
-  const feeSuppliers = new Set<string>();
-  const winningSuppliers = new Set<string>();
-  for (const item of SOLVER_DEMO_COMPETITION) {
-    for (const offer of item.offers) {
-      if (offer.won) winningSuppliers.add(offer.supplier);
-      if (offer.won || offer.reason === "delivery_fee") feeSuppliers.add(offer.supplier);
-    }
-  }
-  const awardedSuppliers = new Set<string>(run.allocation.map((line) => line.supplier_ref as string));
-  const deliveryTotal = [...supplierFees.entries()]
-    .filter(([supplier]) => awardedSuppliers.has(supplier))
-    .reduce((sum, [, v]) => sum + v.fee, 0);
-  const awardedTotal = Number(run.nominalSpendEgp);
-  const allIn = awardedTotal + deliveryTotal;
-  const awardedFeeText = [...supplierFees.entries()]
-    .filter(([supplier, v]) => v.fee > 0 && awardedSuppliers.has(supplier))
-    .map(([supplier, v]) => `${supplierLabel(supplier)} ${egp(v.fee)}`)
-    .join(ar ? "، " : ", ");
-  const unawardedFeeText = [...supplierFees.entries()]
-    .filter(([supplier, v]) => v.fee > 0 && !awardedSuppliers.has(supplier) && feeSuppliers.has(supplier))
-    .map(([supplier, v]) => `${supplierLabel(supplier)} ${egp(v.fee)}`)
-    .join(ar ? "، " : ", ");
-  const deliveryRule = ar
-    ? `التوصيل يُحتسب مرة واحدة لكل مورد في فترة الطلب: ${awardedFeeText}. أما ${unawardedFeeText} فهو رسم التوصيل الوارد في عرض المورد نفسه، ولم يُرسَ له أي بند فلم يُحتسب.`
-    : `Delivery is charged once per supplier for the ordering period: ${awardedFeeText}. ${unawardedFeeText} is the delivery fee in that supplier\u2019s own offer record, and that supplier was awarded nothing, so nothing is charged.`;
-
-  const advance = () => setView((v) => (v < LAST ? v + 1 : v));
+export function HomeSolverDemo({ locale = "en", initialState = 0 }: { locale?: Locale; initialState?: 0 | 1 | 2 }) {
+  const t = COPY[locale];
+  const [state, setState] = useState<number>(initialState);
+  const expanded = ITEMS[0];
+  const rest = ITEMS.slice(1);
 
   return (
-    <section className={styles.section} aria-labelledby="solver-demo-title">
+    <section className={styles.root} dir={locale === "ar" ? "rtl" : "ltr"} lang={locale} aria-labelledby="solver-title">
       <div className={styles.shell}>
-        <div className={styles.head}>
-          <h2 id="solver-demo-title">{ar ? "قرار واحد، مُثبت." : "One decision, proven."}</h2>
-          <p className={styles.lede}>
-            {ar
-              ? "المدخلات سيناريو مولّد، وليست بيانات فندق حقيقي. الأسماء هنا أسماء أصناف عامة لا كتالوج حقيقي، وكل رقم من تشغيل واحد مسجّل للمحرّك."
-              : "The input is a seeded scenario, not a real hotel\u2019s data. The item names are plain product names, not a real catalogue, and every number comes from one recorded run of the engine."}
-          </p>
-        </div>
+        <div className={styles.copy}>
+          <p className={styles.kicker}>{t.kicker}</p>
+          <h2 id="solver-title" className={styles.title}>
+            {t.title}
+          </h2>
+          <p className={styles.sub}>{t.sub}</p>
 
-        <p aria-live="polite" className={styles.srOnly}>{announce}</p>
-
-        <div
-          ref={stageRef}
-          className={styles.composition}
-          data-view={view}
-          onClick={(event) => {
-            if ((event.target as HTMLElement).closest("a,button")) return;
-            advance();
-          }}
-        >
-          <div className={styles.stageHead}>
-            <span className={styles.stageLabel}>{labels[view]}</span>
-            <span className={styles.stageStep}>{view + 1}/{LAST + 1}</span>
-          </div>
-
-          <div className={styles.grid}>
-            {/* The request */}
-            <div className={styles.zone}>
-              <p className={styles.zoneLabel}>{ar ? "الطلب" : "The request"}</p>
-              <div className={`${styles.reqHead} ${styles.reqGrid}`}>
-                <span>{ar ? "الصنف" : "Item"}</span>
-                <span>{ar ? "الطلب" : "Demand"}</span>
-                <span>{ar ? "الرصيد" : "Opening"}</span>
-                <span>{ar ? "الحد الأدنى" : "Par"}</span>
-              </div>
-              {run.request.map((row) => (
-                <div className={`${styles.reqRow} ${styles.reqGrid}`} key={row.sku}>
-                  <span className={styles.itemName}>
-                    <b>{ar ? row.nameAr : row.nameEn}</b>
-                    <small>{row.sku}</small>
-                  </span>
-                  <span>{row.demandTotal}</span>
-                  <span>{row.opening}</span>
-                  <span>{row.parMin}</span>
-                </div>
-              ))}
-              <p className={styles.zoneFoot}>
-                {ar
-                  ? `سقف الميزانية: ${run.budgets.map((b) => `${b.category} ${Number(b.capEgp).toLocaleString("en-US")} جنيه`).join(" · ")}`
-                  : `Budget cap: ${run.budgets.map((b) => `${b.category} EGP ${Number(b.capEgp).toLocaleString("en-US")}`).join(" · ")}`}
-              </p>
-            </div>
-
-            {/* The competition, item by item */}
-            <div className={styles.zone}>
-              <p className={styles.zoneLabel}>{ar ? "المنافسة، صنفًا بصنف" : "The competition, item by item"}</p>
-              <div className={styles.compList}>
-                {SOLVER_DEMO_COMPETITION.map((item, i) => {
-                  const named = run.request.find((row) => row.sku === item.sku);
-                  return (
-                  <motion.div
-                    key={item.sku}
-                    className={styles.compItem}
-                    initial={still ? false : { opacity: 0, y: 10 }}
-                    animate={played ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                    transition={{ duration: 0.25, delay: 0.03 * i, ease: "easeOut" }}
-                  >
-                    <div className={styles.compHead}>
-                      <b>{ar ? named?.nameAr ?? item.nameAr : named?.nameEn ?? item.nameEn}</b>
-                      <small>{item.qty} × {egp(item.unit)} = {egp(item.lineTotal)}</small>
-                    </div>
-                    {item.offers.map((offer) => (
-                      <div
-                        key={`${item.sku}-${offer.supplier}`}
-                        className={`${styles.compOffer} ${offer.won ? styles.compWon : styles.compOut}`}
-                      >
-                        <span>{supplierLabel(offer.supplier)}</span>
-                        <span className={styles.num}>{offer.unit === null ? "\u2014" : egp(offer.unit)}</span>
-                        <span>
-                          {offer.won
-                            ? ar ? "أُرسي" : "won"
-                            : offer.reason
-                              ? COMPETITION_REASONS[offer.reason][ar ? "ar" : "en"]
-                              : ar ? "أعلى سعرًا عند نفس الكمية" : "higher price at the same quantity"}
-                        </span>
-                      </div>
-                    ))}
-                  </motion.div>
-                  );
-                })}
-              </div>
-              <p className={styles.zoneFoot}>
-                {ar
-                  ? "سعر الوحدة عند الشريحة التي بلغتها الكمية المُرساة لكل عرض."
-                  : "Unit price at the tier each offer reaches for the awarded quantity."}
-              </p>
-              <p className={styles.zoneFoot}>{deliveryRule}</p>
-              <p className={styles.zoneFoot}>
-                {ar
-                  ? "أسماء الموردين مُخفاة في هذا العرض، وفق نموذج طلب العرض المُخفى."
-                  : "Supplier names are masked in this view, as in the masked RFQ model."}
-              </p>
-            </div>
-
-            {/* The outcome */}
-            <div className={styles.zone}>
-              <p className={styles.zoneLabel}>{ar ? "خطة واحدة" : "One plan"}</p>
-              <div className={`${styles.awardHead} ${styles.awardGrid}`}>
-                <span>{ar ? "الصنف" : "Item"}</span>
-                <span>{ar ? "الكمية" : "Qty"}</span>
-                <span>{ar ? "سعر الوحدة" : "Unit"}</span>
-                <span>{ar ? "إجمالي البند" : "Line total"}</span>
-              </div>
-              <div className={styles.awards}>
-                {run.allocation.map((line, i) => (
-                  <motion.div
-                    key={`${line.sku}-${line.supplier_ref}`}
-                    className={`${styles.award} ${styles.awardGrid}`}
-                    initial={still ? false : { opacity: 0, x: -12 }}
-                    animate={played ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
-                    transition={{ duration: 0.28, delay: 0.22 + i * 0.05, ease: "easeOut" }}
-                  >
-                    <span className={styles.itemName}>
-                      <b>{ar ? line.nameAr : line.nameEn}</b>
-                      <small>{line.sku} · {supplierLabel(line.supplier_ref)}</small>
-                    </span>
-                    <span className={styles.num}>{line.qty}</span>
-                    <span className={styles.num}>{egp(line.unit_price_egp)}</span>
-                    <span className={styles.num}>{egp(line.line_total_egp)}</span>
-                  </motion.div>
-                ))}
-              </div>
-              <p className={styles.zoneFoot}>
-                {ar
-                  ? "كل صنف يُطلب ليصل إلى حدّه الأدنى بالضبط، ولا يزيد."
-                  : "Every item is ordered to land exactly on its par floor, no more."}
-              </p>
-              <motion.div
-                className={styles.stamp}
-                style={{ borderRadius: "50%", width: 96, height: 96 }}
-                initial={still ? false : { opacity: 0, scale: 1.6, rotate: -14 }}
-                animate={played ? { opacity: 1, scale: 1, rotate: -6 } : { opacity: 0, scale: 1.6, rotate: -14 }}
-                transition={{ type: "spring", stiffness: 200, damping: 18, delay: 0.72 }}
-                aria-hidden="true"
-              >
-                <span>{ar ? "ناجح" : run.certificate.verdict}</span>
-                <small>{run.checks} {ar ? "فحصًا" : "checks"}</small>
-              </motion.div>
-            </div>
-          </div>
-
-          {view >= 1 ? (
-            <motion.div
-              className={styles.recon}
-              initial={still ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <p className={styles.zoneLabel}>{ar ? "الرصيد + المشترى = الطلب + الحد الأدنى" : "Opening + awarded = demand + par"}</p>
-              <div className={styles.reconRows}>
-                {run.request.map((row) => {
-                  const aw = awardedBySku.get(row.sku);
-                  const left = row.opening + (aw?.qty ?? 0);
-                  const right = row.demandTotal + row.parMin;
-                  return (
-                    <div className={styles.reconRow} key={row.sku}>
-                      <span>{ar ? row.nameAr : row.nameEn}</span>
-                      <span>{row.opening} + {aw?.qty ?? 0} = {left}</span>
-                      <span>{row.demandTotal} + {row.parMin} = {right}</span>
-                      <span className={left === right ? styles.ok : styles.bad}>{left === right ? "=" : "≠"}</span>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className={styles.zoneFoot}>
-                {ar
-                  ? "كل بند: سعر الوحدة × الكمية = إجمالي البند، ومجموع البنود الثمانية هو إجمالي الترسية."
-                  : "Each line: unit price × quantity = line total, and the eight line totals sum to the awarded total."}
-              </p>
-            </motion.div>
-          ) : null}
-
-          {view >= 2 ? (
-            <motion.div
-              className={styles.openSeal}
-              initial={still ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <div className={styles.openSealHead}>
-                <span>{ar ? "شهادة المحرّك، أعاد المحرّك حسابها بنفسه" : "The engine's own certificate, recomputed inside the engine"}</span>
-                <span>{ar ? "ناجح" : run.certificate.verdict} · {run.checks} {ar ? "فحصًا" : "checks"}</span>
-              </div>
-              <p className={styles.openSealLine}>
-                {ar
-                  ? `الشهادة: الخطة مُثبتة كقابلة للتنفيذ مقابل ${run.checks} فحصًا للقيود، والحد هو حد المحرّك نفسه.`
-                  : `The certificate: the plan is proven feasible against ${run.checks} constraint checks, with the bound labelled as the engine\u2019s own.`}
-              </p>
-              <p className={styles.zoneFoot}>
-                {ar
-                  ? `السجلات المُدخلة ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.filter((row) => RECORD_TYPE_AR[row.type]).map((row) => `${RECORD_TYPE_AR[row.type]} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`
-                  : `Input records ${RECORD_TOTAL}: ${RECORD_BREAKDOWN.map((row) => `${row.type} ${row.count}`).join(" · ")} = ${RECORD_TOTAL}`}
-              </p>
-            </motion.div>
-          ) : null}
-
-          <dl className={styles.strip}>
-            <div><dt>{ar ? "إجمالي الترسية" : "Awarded total"}</dt><dd>{egp(awardedTotal)}</dd></div>
-            <div><dt>{ar ? "التوصيل" : "Delivery"}</dt><dd>{egp(deliveryTotal)}</dd></div>
-            <div><dt>{ar ? "الإجمالي شاملًا التوصيل" : "All in"}</dt><dd>{egp(allIn)}</dd></div>
-            <div><dt>{ar ? "فحوصات القيود" : "Constraint checks"}</dt><dd>{run.checks}</dd></div>
-          </dl>
+          <ol className={styles.rail}>
+            {t.states.map((label, index) => (
+              <li key={label}>
+                <button
+                  type="button"
+                  className={styles.railStep}
+                  data-active={index === state}
+                  aria-pressed={index === state}
+                  onClick={() => setState(index)}
+                >
+                  <span className={styles.railNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.railLabel}>{label}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
 
           <div className={styles.controls}>
-            {view < LAST ? (
-              <button type="button" className={styles.control} onClick={advance}>
-                <span>{ar ? "الحالة التالية" : "Next state"} <span aria-hidden="true">→</span></span>
-              </button>
-            ) : (
-              <Link href="/register" className={styles.control}>
-                <span>{ar ? "أنشئ حسابك" : "Create your account"} <span aria-hidden="true">→</span></span>
-              </Link>
+            <button type="button" className={styles.ghost} onClick={() => setState((s) => Math.max(0, s - 1))} disabled={state === 0}>
+              {t.back}
+            </button>
+            <button type="button" className={styles.solid} onClick={() => setState((s) => Math.min(2, s + 1))} disabled={state === 2}>
+              {t.next}
+              <Chevron />
+            </button>
+          </div>
+
+          <a className={styles.link} href="/how-it-works">
+            {t.cta}
+            <Chevron />
+          </a>
+        </div>
+
+        <div className={styles.stage}>
+          <div className={styles.screen}>
+            <header className={styles.screenHead}>
+              <span className={styles.step}>0{state + 1} / 03</span>
+              <span className={styles.stepLabel}>{t.states[state]}</span>
+              <span className={styles.stepMeta}>
+                {t.count} · {t.budget}
+              </span>
+            </header>
+
+            {state === 0 && (
+              <div className={styles.panel}>
+                <div className={styles.rowHead}>
+                  <span>{t.cols1[0]}</span>
+                  <span>{t.cols1[1]}</span>
+                  <span>{t.cols1[2]}</span>
+                  <span>{t.cols1[3]}</span>
+                  <span aria-hidden="true" />
+                </div>
+                {ITEMS.map((item) => {
+                  const fill = Math.max(6, Math.min(100, Math.round((item.opening / item.demand) * 100)));
+                  return (
+                    <div className={styles.row} key={item.id}>
+                      <span className={styles.itemName}>{item.name[locale]}</span>
+                      <span className={styles.num}>{item.demand}</span>
+                      <span className={styles.num}>{item.opening}</span>
+                      <span className={styles.num}>{item.par}</span>
+                      <span className={styles.parBar} aria-hidden="true">
+                        <i style={{ width: `${fill}%` }} />
+                      </span>
+                    </div>
+                  );
+                })}
+                <div className={styles.foot}>
+                  <span className={styles.footLabel}>{t.budgetCap}</span>
+                  {t.budgetLine.map((line) => (
+                    <span className={styles.footValue} key={line}>
+                      {line}
+                    </span>
+                  ))}
+                </div>
+              </div>
             )}
-            {view > 0 ? (
-              <button type="button" className={styles.controlGhost} onClick={() => setView(0)}>
-                {ar ? "من البداية" : "Back to start"}
-              </button>
-            ) : null}
+
+            {state === 1 && (
+              <div className={styles.panel}>
+                <div className={styles.expanded}>
+                  <div className={styles.expandedHead}>
+                    <span className={styles.itemName}>{expanded.name[locale]}</span>
+                    <span className={styles.expandedTotal}>{money(expanded.total)}</span>
+                  </div>
+                  <div className={styles.offerHeadRow} aria-hidden="true">
+                    <span>{locale === "ar" ? "المورد" : "Supplier"}</span>
+                    <span>{locale === "ar" ? "سعر الوحدة" : "Unit price"}</span>
+                    <span>{locale === "ar" ? "التوصيل" : "Delivery"}</span>
+                    <span>{locale === "ar" ? "إجمالي البند" : "Line total"}</span>
+                    <span>{locale === "ar" ? "النتيجة" : "Result"}</span>
+                  </div>
+                  {expanded.offers?.map((offer) => {
+                    const lineTotal = offer.unit * expanded.qty + offer.delivery;
+                    return (
+                      <div className={styles.offerRow} key={offer.supplier} data-won={offer.result === "won"}>
+                        <span className={styles.offerName}>
+                          {locale === "ar" ? `المورد ${offer.supplier}` : `Supplier ${offer.supplier}`}
+                        </span>
+                        <span className={styles.offerPrice}>{money(offer.unit)}</span>
+                        <span className={styles.offerDelivery}>{money(offer.delivery)}</span>
+                        <span className={styles.offerTotal}>{money(lineTotal)}</span>
+                        <span className={styles.offerResult}>{t.results[offer.result]}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className={styles.compactGrid}>
+                  {rest.map((item) => (
+                    <div className={styles.compact} key={item.id}>
+                      <span className={styles.itemName}>{item.name[locale]}</span>
+                      <span className={styles.winner}>
+                        {locale === "ar" ? `المورد ${item.winner}` : `Supplier ${item.winner}`}
+                      </span>
+                      <span className={styles.num}>{money(item.unit)}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <ul className={styles.notes}>
+                  {t.notes2.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {state === 2 && (
+              <div className={styles.panel}>
+                <div className={styles.rowHead4}>
+                  <span>{t.cols3[0]}</span>
+                  <span>{t.cols3[1]}</span>
+                  <span>{t.cols3[2]}</span>
+                  <span>{t.cols3[3]}</span>
+                </div>
+                {ITEMS.map((item) => (
+                  <div className={styles.row4} key={item.id}>
+                    <span className={styles.itemName}>{item.name[locale]}</span>
+                    <span className={styles.num}>{item.qty}</span>
+                    <span className={styles.unit}>{money(item.unit)}</span>
+                    <span className={styles.lineTotal}>{money(item.total)}</span>
+                  </div>
+                ))}
+
+                <div className={styles.sealRow}>
+                  <div className={styles.sealBlock}>
+                    <span className={styles.seal} aria-hidden="true">
+                      <b>{t.checksCount}</b>
+                    </span>
+                    <span className={styles.sealLabel}>{t.checks}</span>
+                  </div>
+                  <div className={styles.totals}>
+                    <div className={styles.totalLine}>
+                      <span>{t.totals[0]}</span>
+                      <b>{money(AWARDED)}</b>
+                    </div>
+                    <div className={styles.totalLine}>
+                      <span>
+                        {t.totals[1]} <em>{t.deliveryNote}</em>
+                      </span>
+                      <b>{money(DELIVERY)}</b>
+                    </div>
+                    <div className={`${styles.totalLine} ${styles.totalAll}`}>
+                      <span>{t.totals[2]}</span>
+                      <b>{money(ALL_IN)}</b>
+                    </div>
+                  </div>
+                </div>
+                <p className={styles.note3}>{t.note3}</p>
+              </div>
+            )}
           </div>
         </div>
       </div>
     </section>
   );
 }
+
+export default HomeSolverDemo;

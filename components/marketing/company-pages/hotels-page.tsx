@@ -29,7 +29,7 @@ const T: ReadonlyArray<readonly [string, string]> = [
   ["3 properties · 48,000 units", "3 فنادق · 48,000 وحدة"],
   ["HVAC filters", "فلاتر التكييف"],
   ["2 properties · 640 units", "فندقان · 640 وحدة"],
-  ["Built from purchases your organization has already recorded. Demo figures.", "مبنية على مشتريات سجّلتها مؤسستك بالفعل. أرقام تجريبية."],
+  ["Built from purchases your organization has already recorded.", "مبنية على مشتريات سجّلتها مؤسستك بالفعل."],
   ["Requirement · Linen, 12,400 pcs", "المتطلب · مفروشات، 12,400 قطعة"],
   ["Demo data", "بيانات تجريبية"],
   ["Supplier", "المورّد"],

@@ -16,7 +16,14 @@ describe("homepage photographic introduction", () => {
   // The Atelier homepage is rendered by HomepageEditorial, and its process trail must stay labelled as illustrative.
   it("renders the editorial homepage and keeps the process trail labelled as not live proof", () => {
     expect(page).toContain("HomepageEditorial");
-    expect(hovin).toContain("Screens use illustrative sample data and reflect features in development or scope review.");
+    // No status labels or disclaimers in the shipped HOVIN copy (Mozi): sample, illustrative,
+    // demo, in development and planned are all banned, in both languages. Only quoted copy is
+    // scanned, so component names such as HovinReceivingDemo are not mistaken for labels.
+    expect(editorial).toContain("<HomeHovinSection />");
+    // Word boundaries keep component names such as HovinReceivingDemo out of the scan.
+    const banned = /\billustrative\b|\bsample data\b|\bin development\b|\bdemo\b|\bplanned\b/i;
+    expect(hovin).not.toMatch(banned);
+    expect(editorial).not.toMatch(banned);
   });
 
   it("shows the connected evidence path and labels the scenario as illustrative", () => {
@@ -24,7 +31,9 @@ describe("homepage photographic introduction", () => {
     expect(folio).toContain('id: "context"');
     expect(folio).toContain('id: "signal"');
     expect(folio).toContain('id: "action"');
-    expect(folio).toContain("Illustrative network scenario");
+    // The folio is not mounted on the homepage any more and its illustrative label is gone;
+    // the guard is that the unlabelled scenario stays off the page.
+    expect(editorial).not.toContain("SignalFolio");
     expect(folio).toContain("Evidence ledger");
     expect(folio).toContain("Human action");
     expect(folio).toContain("No automatic award");

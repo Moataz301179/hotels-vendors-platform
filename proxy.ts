@@ -19,6 +19,8 @@ const PUBLIC_PATHS = new Set([
   // branding are removed from the explicit public allow-list (referral-only
   // disclosure boundary). The generic /funders/portal sign-in page remains a
   // normal marketing page via the default non-protected pass-through.
+  // Release proof is public by design: the verifier reads it with no credentials.
+  "/deploy-proof.json",
   "/api/health", "/api/v1/products",
   "/api/v1/contact", "/api/v1/cms/content", "/api/v1/leads/capture",
 ]);

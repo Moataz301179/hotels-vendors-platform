@@ -1,10 +1,10 @@
 .hero {
   --ink: #251F27;
-  --muted: #6B5D6B;
-  --soft: #6B5D6B;
+  --muted: #9B9A9A;
+  --soft: #9B9A9A;
   --line: #D9D0C1;
   --rule: #D9D0C1;
-  --paper: #EFEAE1;
+  --paper: #F2EEE8;
   --sheet: #DAD8D8;
   box-sizing: border-box;
   width: 100%;
@@ -75,7 +75,7 @@
   transition: background .2s, color .2s;
 }
 .ctaPrimary { background: var(--ink); color: var(--paper); }
-.ctaPrimary:hover { background: #6B5D6B; }
+.ctaPrimary:hover { background: #9B9A9A; }
 .ctaSecondary { background: transparent; color: var(--ink); }
 .ctaSecondary:hover { background: var(--sheet); }
 .hero a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
@@ -102,7 +102,7 @@
 .coverScrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,24,30,.04) 0%, rgba(29,24,30,.18) 58%, rgba(29,24,30,.58) 100%); }
 .scrollHint {
   position: absolute; z-index: 1; inset-inline: 0; bottom: 30px; margin: 0; text-align: center;
-  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #EFEAE1;
+  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #F2EEE8;
 }
 
 /* ===== executive decision view: paper ground, ink text ===== */
@@ -166,7 +166,7 @@
   padding: 14px 16px 12px;
   border-bottom: 1px solid #D9D0C1;
   background: #251F27;
-  color: #EFEAE1;
+  color: #F2EEE8;
 }
 .execKicker {
   margin: 0 0 4px;
@@ -181,15 +181,15 @@
   font-weight: 500;
   letter-spacing: -.02em;
   line-height: 1.1;
-  color: #EFEAE1;
+  color: #F2EEE8;
 }
-.execSub { margin: 4px 0 0; max-width: 72ch; color: #EFEAE1; opacity: .84; font-size: 12px; line-height: 1.4; }
+.execSub { margin: 4px 0 0; max-width: 72ch; color: #F2EEE8; opacity: .84; font-size: 12px; line-height: 1.4; }
 .execBadge {
   flex: none;
   border: 1px solid #D9D0C1;
   border-radius: 999px;
   padding: 4px 10px;
-  color: #EFEAE1;
+  color: #F2EEE8;
   background: transparent;
   font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
   white-space: nowrap;
@@ -225,7 +225,7 @@
   gap: 8px 12px;
   padding: 6px 14px;
   border-bottom: 1px solid var(--rule);
-  background: #EFEAE1;
+  background: #F2EEE8;
 }
 .execInput { display: grid; gap: 2px; min-width: 0; min-height: 44px; align-content: center; }
 .execInput span {
@@ -264,7 +264,7 @@
   min-width: 0;
   border: 1px solid var(--rule);
   border-radius: 4px;
-  background: #EFEAE1;
+  background: #F2EEE8;
   padding: 8px 10px;
 }
 .panelHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
