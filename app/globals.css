@@ -1,3 +1,4 @@
+@import "./palette.css";
 @import 'tailwindcss' source(none);
 @source "../app";
 @source "../components";
@@ -8510,3 +8511,30 @@ html:has(.hv-notfound-page) > body {
 
 body:has([data-homepage]) [class*="public-nav-module"][class*="__utilityButton"] { color:#F2EEE8; }
 body:has([data-homepage]) [class*="public-nav-module"][class*="__language"] { color:#F2EEE8; }
+
+
+/* ===== Palette card (Mozi, 12-08 17:16): five values plus gold in two places ===== */
+:root {
+  --pal-ivory: #F2EEE8;
+  --pal-black: #111111;
+  --pal-charcoal: #232323;
+  --pal-taupe: #B4ACA1;
+  --pal-gray: #9B9A9A;
+  --pal-sage: #6E8A5E;      /* approved totals, ticks, awarded supplier */
+  --pal-gold: #A67C1E;      /* wordmark square and active nav underline only */
+  --status-pending: #A9761B;
+  --status-ready: #4F7A5B;
+  --status-exception: #9E3B2A;
+}
+/* Alternating polarity, no two darks of different values adjacent.
+   hero dark, ETA ivory, solver dark, suppliers ivory, categories dark, HOVIN ivory, join dark, footer dark */
+body:has([data-homepage]) [class*="public-nav-module"][class*="__nav"] { background: var(--pal-black); }
+[data-homepage] [class*="home-hero-portfolio-module"][class*="__hero"] { background: var(--pal-black); }
+[data-homepage] [class*="home-integration-module"][class*="__root"] { background: var(--pal-ivory); }
+[data-homepage] [class*="home-integration-module"] :is(h1,h2,h3,h4) { color: var(--pal-black); }
+[data-homepage] [class*="home-solver-motion-module"][class*="__root"] { background: var(--pal-black); }
+[data-homepage] [class*="home-hero-portfolio-module"][class*="__strip"] { background: var(--pal-ivory); }
+[data-homepage] [class*="home-scroll-story-module"] { background: var(--pal-black); }
+[data-homepage] [class*="home-hovin-module"][class*="__band"] { background: var(--pal-ivory); }
+[data-homepage] [class*="home-hovin-module"] :is(h1,h2,h3,h4) { color: var(--pal-black); }
+[data-homepage] [class*="home-hovin-camera-module"] [class*="__cam"] { background: var(--pal-black); }

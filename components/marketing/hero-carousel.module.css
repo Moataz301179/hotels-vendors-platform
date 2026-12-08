@@ -37,7 +37,7 @@
   margin: 0;
   padding: 15px 20px;
   background: var(--charcoal);
-  color: #fff;
+  color: var(--pal-ivory);
 }
 
 .imageLabel span,

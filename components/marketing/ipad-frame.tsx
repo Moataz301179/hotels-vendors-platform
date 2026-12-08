@@ -26,7 +26,7 @@ export function IPadFrame({ children, accentColor }: IPadFrameProps) {
           style={{ border: "1px solid rgba(255,255,255,0.04)" }}
         >
           {/* Screen content */}
-          <div className="bg-[#000000]">
+          <div className="bg-[var(--pal-black)]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={accentColor}

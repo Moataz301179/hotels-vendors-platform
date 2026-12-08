@@ -136,7 +136,7 @@
   aspect-ratio: 342 / 700;
   padding: 9px;
   border-radius: 54px;
-  background: #050505;
+  background: var(--pal-black);
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
@@ -159,7 +159,7 @@
   width: 104px;
   height: 27px;
   border-radius: 999px;
-  background: #000000;
+  background: var(--pal-black);
   transform: translateX(-50%);
 }
 
@@ -195,7 +195,7 @@
   place-items: center;
   overflow: hidden;
   border: 1px solid var(--hv-border-subtle);
-  background: #ffffff;
+  background: var(--pal-ivory);
 }
 
 .wordmark img {
@@ -374,7 +374,7 @@
 .primaryAction {
   border-color: var(--hovin-logo-blue);
   background: var(--hovin-logo-blue);
-  color: #050505;
+  color: var(--pal-black);
 }
 
 .receiptCard button:hover,
@@ -713,7 +713,7 @@
 
 .desktopStages .desktopStageActive {
   background: var(--hovin-logo-blue);
-  color: #050505;
+  color: var(--pal-black);
   font-weight: 800;
 }
 
@@ -771,7 +771,7 @@
   position: relative;
   width: 180px;
   overflow: hidden;
-  border: 6px solid #050505;
+  border: 6px solid var(--pal-black);
   border-radius: 29px;
   background: var(--hv-bg-canvas);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
@@ -785,7 +785,7 @@
   width: 54px;
   height: 15px;
   border-radius: 999px;
-  background: #000000;
+  background: var(--pal-black);
   transform: translateX(-50%);
 }
 
@@ -813,7 +813,7 @@
   height: 24px;
   place-items: center;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--pal-ivory);
 }
 
 .integratedWordmark img {
@@ -869,7 +869,7 @@
   min-height: 28px;
   border: 1px solid var(--hovin-logo-blue);
   background: var(--hovin-logo-blue);
-  color: #050505;
+  color: var(--pal-black);
   font: 750 5.5px var(--font-body);
 }
 

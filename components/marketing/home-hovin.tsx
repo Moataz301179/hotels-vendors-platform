@@ -64,7 +64,7 @@ export function HomeHovinSection() {
       <div className={styles.sticky}>
         <div className={styles.shell}>
           <div className={styles.copy}>
-            <Image className={styles.logo} src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={900} height={276} priority />
+            <Image className={styles.logo} src="/brand/hovin/wordmark-ivory.png" alt="HOVIN" width={900} height={276} priority />
             <p className={styles.note}>Preview how dock teams and buyers interact with purchase records on mobile.</p>
             <ul className={styles.list}>
               {ITEMS.map((it, i) => (

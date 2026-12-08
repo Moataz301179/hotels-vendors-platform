@@ -1,57 +1,57 @@
 .page {
   --font-editorial: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
-  --home-paper: #F2EEE8;
-  --home-ink: #18181b;
-  --home-stone: #B4ACA1;
-  --home-olive: #9B9A9A;
-  --home-brass: #18181b;
-  --hv-ground: #111111;
+  --home-paper: var(--pal-ivory);
+  --home-ink: var(--pal-black);
+  --home-stone: var(--pal-taupe);
+  --home-olive: var(--pal-gray);
+  --home-brass: var(--pal-black);
+  --hv-ground: var(--pal-black);
   background: var(--hv-ground);
   color: var(--home-ink);
   overflow: clip;
 }
 
 :global(body):has(.page) {
-  --hv-header: #F2EEE8;
-  --hv-canvas: #F2EEE8;
-  --hv-surface: #F6F2EA;
-  --hv-border: #B4ACA1;
-  --hv-text-primary: #18181b;
-  --hv-text-secondary: #9B9A9A;
-  --hv-text-muted: #9B9A9A;
-  --hv-button-bg: #18181b;
-  --hv-button-text: #FFFFFF;
-  --hv-action-blue: #18181b;
-  --hv-action-blue-text: #FFFFFF;
-  --hv-footer-bg: #18181b;
-  --hv-footer-text: #FFFFFF;
-  --hv-footer-muted: #B4ACA1;
-  --hv-bg-canvas: #F2EEE8;
-  --hv-bg-surface: #F6F2EA;
-  --hv-bg-elevated: #F6F2EA;
-  --hv-border-subtle: #B4ACA1;
-  --hv-logo-plate: #FFFFFF;
-  --hv-surface-secondary: #9B9A9A;
-  --hv-surface-muted: #9B9A9A;
-  --hv-accent-focus: #18181b;
+  --hv-header: var(--pal-ivory);
+  --hv-canvas: var(--pal-ivory);
+  --hv-surface: var(--pal-ivory);
+  --hv-border: var(--pal-taupe);
+  --hv-text-primary: var(--pal-black);
+  --hv-text-secondary: var(--pal-gray);
+  --hv-text-muted: var(--pal-gray);
+  --hv-button-bg: var(--pal-black);
+  --hv-button-text: var(--pal-ivory);
+  --hv-action-blue: var(--pal-black);
+  --hv-action-blue-text: var(--pal-ivory);
+  --hv-footer-bg: var(--pal-black);
+  --hv-footer-text: var(--pal-ivory);
+  --hv-footer-muted: var(--pal-taupe);
+  --hv-bg-canvas: var(--pal-ivory);
+  --hv-bg-surface: var(--pal-ivory);
+  --hv-bg-elevated: var(--pal-ivory);
+  --hv-border-subtle: var(--pal-taupe);
+  --hv-logo-plate: var(--pal-ivory);
+  --hv-surface-secondary: var(--pal-gray);
+  --hv-surface-muted: var(--pal-gray);
+  --hv-accent-focus: var(--pal-black);
 }
 
 :global(html):has(.page),
 :global(body):has(.page) {
-  background: #111111;
+  background: var(--pal-black);
 }
 
 :global(html[data-theme="dark"]):has(.page),
 :global(html[data-theme="dark"] body):has(.page) {
-  background: #202027;
+  background: var(--pal-black);
 }
 
 :global(html[data-theme="dark"]) .page {
-  --home-paper: #202027;
-  --home-ink: #F2F2F2;
-  --home-stone: #C4C4C4;
-  --home-olive: #C4C4C4;
-  --home-brass: #B4ACA1;
+  --home-paper: var(--pal-black);
+  --home-ink: var(--pal-ivory);
+  --home-stone: var(--pal-gray);
+  --home-olive: var(--pal-gray);
+  --home-brass: var(--pal-taupe);
 }
 
 /* Dark canvas keeps bright ink on the remaining surfaces. */
@@ -74,33 +74,33 @@
   .productSecondaryAction,
   .planningSection
 ) {
-  --hv-bg-surface: #202027;
-  --hv-bg-elevated: #18181b;
-  --hv-text-primary: #F2F2F2;
-  --hv-text-secondary: #C4C4C4;
-  --hv-text-muted: #C4C4C4;
-  --hv-border-subtle: #C4C4C4;
-  --hv-accent-focus: #B4ACA1;
+  --hv-bg-surface: var(--pal-black);
+  --hv-bg-elevated: var(--pal-black);
+  --hv-text-primary: var(--pal-ivory);
+  --hv-text-secondary: var(--pal-gray);
+  --hv-text-muted: var(--pal-gray);
+  --hv-border-subtle: var(--pal-gray);
+  --hv-accent-focus: var(--pal-taupe);
 }
 
 /* Selected upper content panels are true white with dark mauve ink. */
 :global(html[data-theme="dark"]) .page :is(.atelierRoles, .atelierFlow) {
-  --hv-bg-surface: #FFFFFF;
-  --hv-bg-elevated: #FFFFFF;
-  --hv-text-primary: #18181b;
-  --hv-text-secondary: #18181b;
-  --hv-text-muted: #18181b;
-  --hv-border-subtle: #18181b;
-  --hv-accent-focus: #18181b;
-  --hv-button-bg: #18181b;
-  --hv-button-text: #FFFFFF;
-  background: #FFFFFF;
-  color: #18181b;
-  border-color: #18181b;
+  --hv-bg-surface: var(--pal-ivory);
+  --hv-bg-elevated: var(--pal-ivory);
+  --hv-text-primary: var(--pal-black);
+  --hv-text-secondary: var(--pal-black);
+  --hv-text-muted: var(--pal-black);
+  --hv-border-subtle: var(--pal-black);
+  --hv-accent-focus: var(--pal-black);
+  --hv-button-bg: var(--pal-black);
+  --hv-button-text: var(--pal-ivory);
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  border-color: var(--pal-black);
 }
 
 :global(html[data-theme="dark"]) .page :is(.atelierRoleTabs, .atelierFlowDetail) {
-  border: 1px solid #18181b;
+  border: 1px solid var(--pal-black);
 }
 
 :global(html[data-theme="dark"]) .page :is(
@@ -109,14 +109,14 @@
   .atelierRoleCopy,
   .atelierFlowDetail
 ):focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid var(--pal-black);
   outline-offset: 2px;
 }
 
 :global(html[data-theme="dark"]) .page .areaRow:hover,
 :global(html[data-theme="dark"]) .page .areaRow:focus-visible {
-  background: #18181b;
-  color: #F2F2F2;
+  background: var(--pal-black);
+  color: var(--pal-ivory);
 }
 
 .page *,
@@ -1556,7 +1556,7 @@
   position: relative;
   overflow: hidden;
   border-block: 1px solid var(--hv-border-subtle);
-  background: #FFFFFF;
+  background: var(--pal-ivory);
 }
 
 .marqueeTrack {
@@ -1574,7 +1574,7 @@
   padding: 12px 18px;
   border-right: 1px solid var(--hv-border-subtle);
   border-bottom: 1px solid var(--hv-border-subtle);
-  background: #FFFFFF;
+  background: var(--pal-ivory);
 }
 
 .marqueeMark:focus-visible {
@@ -1960,8 +1960,8 @@
 /* Purchase planning and fee sections: mauve premium ground (approved preview). */
 .planningSection {
   padding: clamp(48px, 5vw, 72px) 20px;
-  border-bottom: 1px solid #B9AABF;
-  background: linear-gradient(180deg, #E2D9E4 0%, #D4C8D8 100%);
+  border-bottom: 1px solid var(--pal-gray);
+  background: var(--pal-taupe);
 }
 
 .planningList {
@@ -1969,14 +1969,14 @@
   gap: 0;
   margin: 28px 0 0;
   padding: 0;
-  border-top: 1px solid #B9AABF;
+  border-top: 1px solid var(--pal-gray);
   list-style: none;
 }
 
 .planningList li {
   padding: 16px 0;
-  border-bottom: 1px solid #B9AABF;
-  color: #18181b;
+  border-bottom: 1px solid var(--pal-gray);
+  color: var(--pal-black);
   font-size: 15px;
   line-height: 1.55;
 }
@@ -1984,7 +1984,7 @@
 .planningNote {
   max-width: 62ch;
   margin: 30px 0 0;
-  color: #18181b;
+  color: var(--pal-black);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -2001,10 +2001,10 @@
 .trailEtaSeal img { width: 44px; height: 44px; display: block; }
 
 /* Supplier network: dark heading band on the warm ground. */
-.supplierSection { padding: 0; background: #F2EEE8; }
-.headBand { background: #251F28; padding: clamp(36px, 4vw, 56px) 20px; }
-.headBand .sectionHeading h2 { color: #FFFFFF; }
-.headBand .kicker { color: #C9C0B2; border-color: #7D7468; background: transparent; }
-.headBand .supplierBasis { color: #C9C0B2; }
-.headBand .textLink { color: #F2EEE8; text-decoration-color: #C9C0B2; }
+.supplierSection { padding: 0; background: var(--pal-ivory); }
+.headBand { background: var(--pal-black); padding: clamp(36px, 4vw, 56px) 20px; }
+.headBand .sectionHeading h2 { color: var(--pal-ivory); }
+.headBand .kicker { color: var(--pal-taupe); border-color: var(--pal-charcoal); background: transparent; }
+.headBand .supplierBasis { color: var(--pal-taupe); }
+.headBand .textLink { color: var(--pal-ivory); text-decoration-color: var(--pal-taupe); }
 .supplierBody { padding: clamp(28px, 3.5vw, 44px) 20px clamp(40px, 5vw, 64px); }

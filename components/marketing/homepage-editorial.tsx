@@ -386,23 +386,7 @@ export function HomepageEditorial({
   );
 }
 
-function SupplierNetwork({ marks }: { marks: SupplierMark[] }) {
-  const { isArabic, t } = useLanguage();
-  return <section className={styles.supplierSection} aria-labelledby="supplier-network-title">
-    <div className={styles.headBand}>
-    <div className={styles.sectionShell}>
-      <EditorialReveal className={styles.sectionHeading}>
-        <div><p className={styles.kicker}>{t("home.supplierNetworkKicker")}</p><h2 id="supplier-network-title">{isArabic ? "انضم إلى أكبر شبكة موردين لقطاع الضيافة في مصر" : "Join the biggest supplier network for the hospitality sector in Egypt"}</h2><p className={styles.supplierBasis}>{isArabic ? t("home.supplierNetworkBasis") : "Browse suppliers listed on the HotelsVendors registry as of 21 Nov 2026. A directory listing reflects catalog or registry presence only—not a confirmed partnership, endorsement, or completed onboarding."}</p></div>
-        <Link href="/suppliers/registry" className={styles.textLink}>{isArabic ? t("home.browseRegistry") : "Browse registry"} <ArrowRight size={15} aria-hidden="true" /></Link>
-      </EditorialReveal>
-    </div>
-    </div>
-    <div className={`${styles.sectionShell} ${styles.supplierBody}`}>
-      <p className={styles.supplierBasis}>Status: Directory listed</p>
-      {marks.length ? <><SupplierMarquee marks={marks} /><p className={styles.supplierBasis}>{isArabic ? t("home.supplierMarksNote") : "Supplier names and product photos belong to their respective owners."}</p></> : null}
-    </div>
-  </section>;
-}
+
 
 function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
   const { t } = useLanguage();
