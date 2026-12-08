@@ -73,9 +73,6 @@ export function HomeHeroPortfolio({
               sizes="100vw"
               className={styles.frameImg}
             />
-            {frame.blurRight ? (
-              <div className={styles.frameBlur} style={{ backgroundImage: `url(${frame.src})` }} />
-            ) : null}
           </div>
         ))}
         <div className={styles.tint} />
@@ -86,8 +83,7 @@ export function HomeHeroPortfolio({
           <span className={styles.rule} aria-hidden="true" />
           <h1 id="home-hero-title">Know what suppliers charge before you approve the purchase.</h1>
           <p className={styles.sub}>
-            Quotes arrive on different specifications, so the lowest price is not the lowest cost, and you pay the
-            difference on the invoice.
+            The lowest price is not the lowest cost, and you pay the difference on the invoice.
           </p>
           <p className={styles.frameTitle} aria-live="polite" data-frame={frameIndex}>
             {HERO_FRAMES[frameIndex].title}
