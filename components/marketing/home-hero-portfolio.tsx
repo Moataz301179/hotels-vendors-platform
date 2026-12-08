@@ -76,7 +76,7 @@ export function HomeHeroPortfolio({
         setFrameIndex((current) => {
           const next = (current + 1) % HERO_FRAMES.length;
           setOutgoingIndex(current);
-          settle = setTimeout(() => setOutgoingIndex(null), 1200);
+          settle = setTimeout(() => setOutgoingIndex(null), 1800);
           return next;
         });
       }, 7000);
