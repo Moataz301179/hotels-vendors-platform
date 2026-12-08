@@ -38,7 +38,8 @@ const CSS = `
 .hvch-card .tint{position:absolute;inset:0;background:rgba(17,17,17,.45);pointer-events:none}
 .hvch-mid{position:absolute;left:calc(786px * var(--k));top:calc(176px * var(--k));z-index:9}
 
-.hvch-stage{position:relative;perspective:1400px;perspective-origin:50% 50%;height:calc(470px * var(--k));margin-top:calc(34px * var(--k))}
+.hvch-pin{position:relative}
+.hvch-stage{position:sticky;top:calc(20px * var(--k));perspective:1400px;perspective-origin:50% 50%;height:calc(470px * var(--k));margin-top:calc(34px * var(--k))}
 .hvch-face{position:absolute;inset:0;transform-origin:50% 50%;backface-visibility:hidden;transform:rotateY(90deg) translateZ(40px);transition:transform 1400ms cubic-bezier(.4,0,.2,1),opacity 200ms linear;opacity:0;pointer-events:none}
 .hvch-stage .hvch-face{transition:none}
 .hvch-stage.is-settling .hvch-face{transition:transform 340ms cubic-bezier(.16,1,.3,1),opacity 200ms linear}
@@ -51,8 +52,8 @@ const CSS = `
 .hvch-line{position:absolute;left:0;right:0;bottom:calc(26px * var(--k));margin:0;font:600 calc(20px * var(--k))/1.2 "HVPJS",system-ui,sans-serif;color:#F7F5EE;text-align:center;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 
 }
-.hvch-marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:center;max-width:calc(1080px * var(--k));margin:0 auto;gap:calc(12px * var(--k)) calc(28px * var(--k));padding:calc(18px * var(--k)) calc(24px * var(--k)) calc(34px * var(--k));font:500 calc(11px * var(--k))/1 "HVPJS",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8478}
-.hvch-marks span{white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}
+.hvch-marks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;max-width:calc(1040px * var(--k));margin:0 auto;gap:calc(10px * var(--k)) calc(26px * var(--k));padding:calc(18px * var(--k)) calc(24px * var(--k)) calc(34px * var(--k));font:500 calc(11px * var(--k))/1 "HVPJS",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8478}
+.hvch-marks span{white-space:nowrap}
 .hvch-marks i{font-style:normal;color:#DDD7C8}
 @media (max-width:820px){
   .hvch h1{font-size:30px;max-width:340px}
@@ -70,7 +71,7 @@ const CSS = `
   .hvch-shot{position:relative;left:auto;transform:none;height:auto;width:100%}
   .hvch-shot img{width:100%;height:auto}
   .hvch-line{position:relative;bottom:auto;margin:10px 0 0;color:#171615;text-shadow:none;font-size:14px}
-  .hvch-marks{max-width:100%;padding-left:14px;padding-right:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+  .hvch-marks{max-width:100%;padding-left:14px;padding-right:14px;gap:8px 16px}
 `;
 
 export function HomeHeroCollage({
@@ -180,9 +181,18 @@ export function HomeHeroCollage({
       }, 380);
     };
 
+    const pin = host.querySelector<HTMLElement>(".hvch-pin");
+    const narrow = () => window.matchMedia("(max-width: 640px)").matches;
+
     const onScroll = () => {
-      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const y = Math.min(window.scrollY, max);
+      if (pin) pin.style.height = `${(N - 1) * PER + Math.round(window.innerHeight * 0.92)}px`;
+      if (narrow()) {
+        prog = 0;
+        place(0);
+        return;
+      }
+      const top = pin ? pin.offsetTop : 0;
+      const y = Math.max(0, window.scrollY - top);
       prog = Math.min(N - 1, y / PER);
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
@@ -236,6 +246,7 @@ export function HomeHeroCollage({
           <a className="hvch-pill dark" href={primary.href}>{primary.label} &#8599;</a>
           <a className="hvch-pill out" href={secondary.href}>{secondary.label}</a>
         </div>
+        <div className="hvch-pin">
         <div className="hvch-stage">
           <div className="hvch-face is-on" data-face="0">
         <div className="hvch-band">
@@ -324,6 +335,7 @@ export function HomeHeroCollage({
             <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[6] || LINES[6] || "")}</p>
           </div>
+        </div>
         </div>
         <div className="hvch-marks">
           {marks.slice(0, 6).map((m) => (
