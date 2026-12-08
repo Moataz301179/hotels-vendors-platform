@@ -5,7 +5,6 @@ import { SlideUp, SlideUpLink } from "./slide-up";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
-import { Demo } from "./home-demos";
 import styles from "./home-scroll-story.module.css";
 
 type Row = { a: string; b?: string; c?: string; tone?: "done" | "wait" | "plain" };
@@ -267,82 +266,6 @@ function Visual({ id, i }: { id: string; i: number }) {
       <div className={styles.detail}><small>{T("Budget check", "فحص الميزانية")}</small><p>{ok ? T("Within sample budget", "ضمن الميزانية التجريبية") : T("Outside sample budget", "خارج الميزانية التجريبية")}</p></div>
       <p className={styles.cap}>{T("Testing, sample data, not live", "قيد الاختبار، بيانات تجريبية، غير مباشر")}</p>
     </div>
-  );
-}
-
-export function HomeScrollStory() {
-  const { isArabic } = useLanguage();
-  const i = isArabic ? 1 : 0;
-  const [dark, setDark] = useState(true);
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setDark(new URLSearchParams(window.location.search).get("v") !== "light"); }, []);
-  const rootRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-card]"));
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      cards.forEach((c) => c.setAttribute("data-in", "1"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.setAttribute("data-in", "1");
-        });
-      },
-      { threshold: 0.35 },
-    );
-    cards.forEach((c) => io.observe(c));
-
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const wide = window.matchMedia("(min-width: 900px)").matches;
-      cards.forEach((card, idx) => {
-        const next = cards[idx + 1];
-        if (!wide || !next) {
-          card.style.setProperty("--p", "0");
-          return;
-        }
-        const top = card.getBoundingClientRect().top;
-        const nextTop = next.getBoundingClientRect().top;
-        const gap = nextTop - top;
-        const h = card.offsetHeight;
-        const p = Math.min(1, Math.max(0, 1 - gap / h));
-        card.style.setProperty("--p", p.toFixed(3));
-      });
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <section className={`${styles.story}${dark ? " " + styles.dark : ""}`} aria-label={isArabic ? "كيف تعمل المنصة" : "How the platform works"} ref={rootRef}>
-      <div className={styles.shell}>
-        {SLIDES.map((s, n) => (
-          <article key={s.id} className={styles.card} data-card data-in="0" style={{ zIndex: n + 1 }}>
-            <div className={styles.copy}>
-              <span className={styles.num}>{String(n + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}</span>
-              <h2>{s.title[i]}</h2>
-            </div>
-            <div className={styles.stage}><Demo id={s.id} i={i} dark={dark} /></div>
-          </article>
-        ))}
-      </div>
-    </section>
   );
 }
 

@@ -7,7 +7,7 @@ const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 const ui = readFileSync("lib/i18n/translations/ui.ts", "utf8");
 const heroCss = readFileSync("app/(marketing)/public-home-hero.module.css", "utf8");
 const hovin = readFileSync("components/marketing/home-hovin.tsx", "utf8");
-const homeDemos = readFileSync("components/marketing/home-demos.tsx", "utf8");
+const basket = readFileSync("components/procurement/requirement-basket.tsx", "utf8");
 const folio = readFileSync("components/marketing/signal-folio.tsx", "utf8");
 const folioCss = readFileSync("components/marketing/signal-folio.module.css", "utf8");
 
@@ -62,7 +62,7 @@ describe("homepage photographic introduction", () => {
     // The "faster route to payment" headline was removed on purpose; keep it out.
     expect(page).not.toContain('lang="ar"');
     expect(editorial).not.toContain("A faster route to payment for suppliers");
-    expect(homeDemos).toContain("HotelsVendors does not lend, and funding is never guaranteed.");
+    expect(basket).toContain("HotelsVendors does not lend.");
     // The old sentence was the tail of the fee-note string removed with the fee wording.
     // The bundle still carries a stronger non-lending statement, so the guard keeps its teeth.
     expect(ui).toContain("HotelsVendors does not lend.");
