@@ -976,9 +976,9 @@
 .searchForm button:hover { border-color:var(--pal-ivory) !important; }
 .searchTrigger { color:var(--pal-ivory) !important; border-color:rgba(180,172,161,.45) !important; }
 
-/* Gold A67C1E, exactly two places and nowhere else: the 8x8 square before the
-   wordmark, and the 2px underline under the active nav item. */
-.brand::before { content: ""; flex: none; display: block; width: 8px; height: 8px; background: var(--pal-gold); }
+/* The 8x8 square before the wordmark is stone taupe, not gold: the owner moved
+   gold off the wordmark on 2026-12-08 23:04. */
+.brand::before { content: ""; flex: none; display: block; width: 8px; height: 8px; background: var(--pal-taupe); }
 .desktop details[data-active="1"] > summary { position: relative; }
 .desktop details[data-active="1"] > summary::after,
 .desktop a[data-active="1"]::after {
@@ -1000,9 +1000,13 @@
 :global(html[data-hero-in-view="1"]) .brand { opacity: 0 !important; pointer-events: none !important; }
 
 
-/* Gold, second and last permitted place: the underline under the active nav item. */
-.nav :is(a, summary)[aria-current="page"] { position: relative; }
-.nav :is(a, summary)[aria-current="page"]::after {
+/* Gold is the nav accent and nothing else: the selected item and the hover.
+   The brand anchor carries aria-current on "/", so it is excluded by name; it
+   used to paint a permanent gold rule under the wordmark. */
+.nav :is(a, summary):not(.brand) { position: relative; }
+.nav :is(a, summary)[aria-current="page"]:not(.brand)::after,
+.nav :is(a, summary):not(.brand):hover::after,
+.nav :is(a, summary)[data-active="1"]:not(.brand)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px;
   background: var(--pal-gold);
 }

@@ -149,3 +149,25 @@ button.offer { display: block; }
 @media (max-width: 899px) { .stage { min-height: 0; padding: 24px; } }
 
 .catsIntro { margin: 0 0 28px; max-width: 640px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+
+/* ===== Design pass 2026-12-08: the categories band is light ==================
+   Band 7. Ivory ground so the charcoal audience band above it has a light band
+   under it, ink titles, stone taupe rules and captions. No shadow, no radius on
+   the photographs. */
+.cats { --hv-ground: var(--pal-ivory); background: var(--pal-ivory); padding: 0 0 clamp(48px, 6vw, 88px); }
+.catsBand { background: var(--pal-ivory); padding-block: clamp(40px, 5vw, 72px) clamp(20px, 2.4vw, 32px); margin-bottom: clamp(24px, 3vw, 40px); }
+.catsHead h2 {
+  color: var(--pal-black);
+  font-family: var(--hv-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-weight: 500; letter-spacing: -.025em;
+}
+.catsAll { color: var(--pal-black); border-bottom-color: var(--pal-taupe); }
+.cat { color: var(--pal-black); }
+.catImg { background: var(--pal-taupe); border-radius: 0; }
+.catName { color: var(--pal-black); border-bottom: 1px solid var(--pal-taupe); padding-bottom: 12px; }
+
+/* Specificity pass: the page root sets --hv-ground on a wrapper, so the light
+   band is named on both the section and its inner band. */
+.cats, .catsBand { background: var(--pal-ivory) !important; }
+.catsHead h2 { color: var(--pal-black) !important; }
+.cat, .catName { color: var(--pal-black) !important; }

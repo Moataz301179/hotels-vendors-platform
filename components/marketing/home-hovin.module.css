@@ -43,3 +43,15 @@
 /* Ivory strip above the HOVIN body: heading and definition read in ink. */
 .band h2 { color: var(--pal-black) !important; }
 .band .definition { color: var(--pal-charcoal) !important; }
+
+/* ===== Design pass 2026-12-08: the help line is the band between two darks ====
+   Band 9. Ivory, so the black HOVIN band and the black footer never touch. */
+.help {
+  max-width: none; margin: 0;
+  padding-block: clamp(24px, 3.4vw, 40px);
+  padding-inline: max(clamp(20px, 4.5vw, 64px), calc((100% - 1240px) / 2));
+  background: var(--pal-ivory); color: var(--pal-black);
+  font-size: 15px;
+}
+.help a { color: var(--pal-black); text-decoration-color: var(--pal-taupe); text-underline-offset: 3px; }
+.list button { border-inline-start-width: 1px; }

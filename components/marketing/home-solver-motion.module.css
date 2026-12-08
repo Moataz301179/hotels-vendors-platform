@@ -511,3 +511,11 @@
 
 /* Sage: the approved figure. The only place a total is coloured. */
 .footRow .totalValue { color: var(--pal-sage) !important; }
+
+/* ===== Design pass 2026-12-08: legibility on the board =======================
+   The board is the charcoal surface; every figure on it is ink, and the one
+   approved total is the only sage on the page. */
+.board { background: var(--pal-charcoal); border: 1px solid var(--pal-charcoal); }
+.headRow > .colNum, .headRow .unit { color: var(--pal-ivory); }
+.row > .colNum, .row .unit, .row .total, .total, .unit { color: var(--pal-charcoal); }
+.footRow .totalValue { color: var(--pal-sage) !important; }

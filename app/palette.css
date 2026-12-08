@@ -11,6 +11,26 @@
   --pal-gold: #A67C1E;       /* Gold         - two placements only: wordmark square, active nav underline */
 
   /* Status colour, only where the content shows the state. */
-  --status-pending: #A9761B;   /* pending */
-  --status-exception: #9E3B2A; /* short or exception */
+  --status-pending: #A9761B;   /* amber   - pending */
+  --status-ready: #4F7A5B;     /* muted green - matched or ready */
+  --status-exception: #9E3B2A; /* brick   - short or exception */
 }
+
+/* Jobs, in the owner's words (card 2026-12-08 17:16, refined 23:04-23:05).
+   DESIGN.md at the repo root is the written spec this file implements; the two
+   may not disagree.
+
+   rich black  #111111  dark band ground; ink on ivory bands
+   charcoal    #232323  panel or band surface inside a dark section: nav, solver
+                        board, phone chrome, the audience band
+   warm gray   #9B9A9A  secondary text on dark, the 1px rule on dark
+   stone taupe #B4ACA1  panel surface inside a light section, the 1px rule on light
+   ivory       #F2EEE8  light band ground; text on dark
+   sage        #6E8A5E  approved totals, approved numbers, accepted decisions,
+                        the awarded supplier
+   gold        #A67C1E  the decorative accent: selected nav item and nav hover.
+                        Never the square before the wordmark, never the page body.
+
+   Bands alternate dark and light with no band of one polarity touching another,
+   and two dark bands of different values never touch: the ivory help line sits
+   between the black HOVIN band and the black footer for exactly that reason. */

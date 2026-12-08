@@ -86,7 +86,7 @@
 .socialLabel,
 .heading {
   color: var(--hv-footer-text);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0;
   text-transform: none;
@@ -215,3 +215,7 @@
     line-height: 1.6;
   }
 }
+
+/* ===== Design pass 2026-12-08: label floor and one rule weight =============== */
+.socialLabel, .heading { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.footer { border-top: 1px solid color-mix(in srgb, var(--pal-gray) 30%, var(--pal-black)); }

@@ -210,3 +210,26 @@
 
 /* Ivory band: text reads in ink, never in ivory or taupe. */
 .line { color: var(--pal-charcoal) !important; }
+
+/* ===== Design pass 2026-12-08: band 3, ivory with a stone taupe mat ==========
+   The flow sits on stone taupe so the sheet and the chips are the light surface,
+   and the section names itself ETA Invoicing in the copy column. */
+.root { background: var(--pal-ivory); color: var(--pal-black); border-block-start: 0; }
+.sectionName {
+  margin: 0 0 14px; padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--pal-taupe);
+  font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--pal-charcoal);
+}
+.title { color: var(--pal-black); font-weight: 500; }
+.line { color: var(--pal-charcoal); }
+.stage { background: var(--pal-taupe); padding: clamp(18px, 2.6vw, 32px); }
+.chip { background: var(--pal-ivory); border-color: var(--pal-charcoal); color: var(--pal-black); font-size: 12px; }
+.bus { stroke: var(--pal-charcoal); }
+.record { background: var(--pal-ivory); border-color: var(--pal-charcoal); }
+.recordHead { color: var(--pal-black); border-block-end-color: var(--pal-taupe); }
+.field { color: var(--pal-charcoal); font-size: 12px; }
+
+/* Specificity pass: the lane's blanket heading rules sit on the root, so the
+   section title is named by id here rather than left to cascade order. */
+#integration-title { color: var(--pal-black) !important; }

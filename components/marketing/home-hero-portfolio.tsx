@@ -9,17 +9,12 @@ import styles from "./home-hero-portfolio.module.css";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
-/* The hero holds a set of the owner's plates and turns between them on a 3D plane.
-   Only plates that pass the colour test and carry no letterbox band are here:
-   hero-colour (mean saturation 0.175) and hero-colour2 (0.170). */
+/* One plate, the owner's: hero-entrance.jpg, portrait. The stylesheet caps it at
+   736px so it can never stretch across the band, and the type sits on a charcoal
+   plate that meets it. No scrim, no second plate. */
 const HERO_FRAMES = [
   {
-    src: "/hero-chess-plate.png",
-    blurRight: true,
-    title: "Purchasing leads get quotes on one requirement, not on different specifications.",
-  },
-  {
-    src: "/hero-chess-plate-2.png",
+    src: "/hero-entrance.jpg",
     blurRight: false,
     title: "Accounting stops re-keying: one file, cost code and tax fields filled.",
   },
@@ -101,7 +96,6 @@ export function HomeHeroPortfolio({
     <section
       ref={heroRef}
       className={styles.hero}
-      style={{ backgroundImage: `url(${HERO_POSTER})` }}
       aria-labelledby="home-hero-title"
       data-hero-portfolio
     >
@@ -117,7 +111,6 @@ export function HomeHeroPortfolio({
           sizes="100vw"
           className={styles.frameImg}
         />
-        <div className={styles.tint} />
       </div>
 
       <div className={styles.inner}>
@@ -179,17 +172,23 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
   const T = (en: string, arText: string) => (ar ? arText : en);
 
   return (
-    <div className={styles.strip} data-section="supplier-strip" data-empty={listedSuppliers.length === 0 ? "true" : "false"} aria-label={T("Listed suppliers", "موردون مدرجون")}>
-      <div className={styles.viewport}>
-        <div className={styles.track}>
-          {[...listedSuppliers, ...listedSuppliers].map((sup, i) => (
-            <figure key={`${sup.name}-${i}`} className={styles.tile} title={sup.name} aria-hidden={i >= listedSuppliers.length ? true : undefined}>
-              <Image src={sup.image} alt={i >= listedSuppliers.length ? "" : sup.name} width={150} height={40} sizes="150px" className={styles.tilePhoto} />
-            </figure>
-          ))}
+    <section className={styles.strip} data-section="supplier-strip" data-empty={listedSuppliers.length === 0 ? "true" : "false"} aria-labelledby="supplier-strip-title">
+      <div className={styles.stripInner}>
+        <h2 id="supplier-strip-title" className={styles.stripTitle}>
+          {T("Join the biggest supplier network for the hospitality sector in Egypt", "انضم إلى أكبر شبكة موردين لقطاع الضيافة في مصر")}
+        </h2>
+        <p className={styles.stripLabel}>{T("Listed suppliers in the HV registry", "موردون مدرجون في سجل HV")}</p>
+        <div className={styles.viewport}>
+          <div className={styles.track}>
+            {listedSuppliers.map((sup) => (
+              <figure key={sup.name} className={styles.tile} title={sup.name}>
+                <Image src={sup.image} alt={sup.name} width={150} height={40} sizes="150px" className={styles.tilePhoto} />
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

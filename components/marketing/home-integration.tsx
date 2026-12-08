@@ -24,6 +24,7 @@ const COPY = {
     ids: ["PO-2481", "GRN-0412", "INV-2481"],
     fields: ["Cost code", "Department", "Supplier", "Tax number"],
     out: "One file, no re-keying",
+    section: "ETA Invoicing",
   },
   ar: {
     title: "احتفظ بالأنظمة التي تستخدمها.",
@@ -34,6 +35,7 @@ const COPY = {
     ids: ["PO-2481", "GRN-0412", "INV-2481"],
     fields: ["رمز التكلفة", "القسم", "المورد", "الرقم الضريبي"],
     out: "ملف واحد، دون إدخال مكرر",
+    section: "فوترة ETA",
   },
 };
 
@@ -70,6 +72,7 @@ export function HomeIntegration({ locale = "en" }: { locale?: Locale }) {
     >
       <div className={styles.shell}>
         <div className={styles.copy}>
+          <p className={styles.sectionName}>{t.section}</p>
           <h2 id="integration-title" className={styles.title}>
             {t.title}
           </h2>

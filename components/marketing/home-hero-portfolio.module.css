@@ -635,3 +635,121 @@
 }
 .pauseToggle:hover { color: var(--pal-ivory); border-color: rgba(242, 238, 232, .6); }
 .pauseToggle:focus-visible { color: var(--pal-ivory); border-color: rgba(242, 238, 232, .6); outline: 2px solid var(--pal-gold); outline-offset: 3px; }
+
+/* ===== Design pass 2026-12-08: one plate, one type plate =====================
+   Rich black band. The owner's portrait plate (hero-entrance.jpg) sits right,
+   capped at 736px so it can never stretch. The type sits on a charcoal plate that
+   meets the photograph: solid fill, one 1px warm-gray edge, no scrim, no
+   gradient, no blur. Gold is not used in this band. */
+.hero {
+  background: var(--pal-black);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(600px, 86vh, 880px);
+  padding-block: clamp(20px, 4vh, 56px) clamp(24px, 4vh, 48px);
+}
+.ground { position: absolute; inset: 0 0 0 auto; width: min(736px, 62%); z-index: 0; }
+.frameImg { object-position: 50% 50%; animation: none; }
+.inner { align-items: flex-end; padding-inline: clamp(20px, 5vw, 64px); }
+.base {
+  max-width: 620px;
+  justify-items: start;
+  margin: 0;
+  text-align: start;
+  background: var(--pal-charcoal);
+  border: 1px solid color-mix(in srgb, var(--pal-gray) 34%, var(--pal-charcoal));
+  padding: clamp(22px, 3vw, 38px);
+  gap: 14px;
+}
+.rule { margin-inline: 0; width: 48px; background: var(--pal-gray); }
+.base h1 {
+  color: var(--pal-ivory);
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  font-weight: 500;
+}
+.sub { color: var(--pal-gray); font-size: clamp(15px, 1.1vw, 17px); }
+.frameTitle { color: var(--pal-ivory); }
+.proof { color: var(--pal-gray); }
+.cta {
+  background: var(--pal-ivory); color: var(--pal-black);
+  border: 1px solid var(--pal-ivory); border-radius: 0; font-weight: 600;
+}
+.cta:hover { background: var(--pal-taupe); border-color: var(--pal-taupe); color: var(--pal-black); }
+.counters { padding-inline: clamp(20px, 5vw, 64px); }
+.counters::before { display: none; }
+.counters dt { color: var(--pal-gray); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.counters dd { color: var(--pal-ivory); font-variant-numeric: tabular-nums; }
+.brandLockup { left: clamp(20px, 5vw, 64px); right: auto; top: clamp(16px, 3vh, 36px); justify-content: flex-start; }
+.brandLockup::before { background: var(--pal-taupe); }
+
+/* Band 5: the supplier registry. Ivory ground, static rows, no marquee. */
+.strip {
+  width: 100%; max-width: none; margin: 0;
+  padding-block: clamp(48px, 6vw, 88px);
+  background: var(--pal-ivory); color: var(--pal-black);
+  border-top: 0;
+}
+.stripInner { width: min(1240px, 100%); margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 64px); }
+.stripTitle {
+  margin: 0 0 10px; max-width: 24ch;
+  font-size: clamp(26px, 3vw, 40px); font-weight: 500; line-height: 1.1;
+  letter-spacing: -.02em; color: var(--pal-black); text-wrap: balance;
+}
+.stripLabel {
+  margin: 0 0 clamp(22px, 3vw, 34px); text-align: start;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--pal-charcoal);
+}
+.viewport { overflow: visible; mask-image: none; }
+.track { animation: none; flex-wrap: wrap; width: auto; justify-content: flex-start; gap: 10px; }
+.tile { background: var(--pal-ivory); border: 1px solid var(--pal-taupe); border-radius: 4px; padding: 10px 16px; }
+.tilePhoto { filter: none; }
+
+/* Band 6: who the network is for. Charcoal ground, open rows, no cards. */
+.belowFold {
+  width: 100%; max-width: none; margin: 0;
+  padding-block: clamp(48px, 6vw, 88px);
+  background: var(--pal-charcoal); color: var(--pal-ivory);
+}
+.infoGrid {
+  width: min(1240px, 100%); max-width: none; margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+  border: 0; border-radius: 0; overflow: visible; background: transparent;
+}
+.infoPanel {
+  display: block;
+  padding: 22px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--pal-gray) 40%, var(--pal-charcoal));
+}
+.infoPanel p {
+  margin: 0 0 14px; color: var(--pal-gray);
+  font-family: inherit; font-size: 11px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.infoPanel h2 {
+  margin: 0 0 12px; color: var(--pal-ivory);
+  font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; line-height: 1.12;
+  letter-spacing: -.02em; max-width: 24ch;
+}
+.infoPanel span { display: block; max-width: 46ch; color: var(--pal-gray); font-size: 15px; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .hero { min-height: 0; justify-content: flex-start; }
+  .ground { position: relative; inset: auto; width: 100%; height: 46vh; }
+  .inner { padding-inline: 0; }
+  .base { max-width: none; background: var(--pal-black); border: 0; padding: 22px 20px 4px; }
+  .counters { padding-inline: 20px; }
+  .brandLockup { padding-inline: 20px; }
+  .infoGrid { grid-template-columns: 1fr; }
+}
+
+/* The counters row is its own line under the type plate, never under it. */
+.inner { padding-block-end: 0 !important; }
+.counters { position: relative; z-index: 2; margin-block-start: 18px; padding-block: 6px 0; }
