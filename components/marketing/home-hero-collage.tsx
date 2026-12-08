@@ -47,6 +47,7 @@ const CSS = `
 .hvch-shot{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;margin:0;overflow:hidden;border-radius:calc(8px * var(--k));box-shadow:0 calc(14px * var(--k)) calc(30px * var(--k)) rgba(23,22,21,.14)}
 .hvch-shot img{display:block;height:100%;width:auto;max-width:none}
 .hvch-shot .tint{position:absolute;inset:0;background:rgba(17,17,17,.45);pointer-events:none}
+.hvch-shade{position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:calc(8px * var(--k))}
 .hvch-line{position:absolute;left:0;right:0;bottom:calc(26px * var(--k));margin:0;font:600 calc(20px * var(--k))/1.2 "HVPJS",system-ui,sans-serif;color:#F7F5EE;text-align:center;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 
 }
@@ -95,9 +96,10 @@ export function HomeHeroCollage({
     const host = root.current;
     if (!host) return;
     const faces = Array.from(host.querySelectorAll<HTMLElement>(".hvch-face"));
+    const shades = faces.map((f) => f.querySelector<HTMLElement>(".hvch-shade"));
     if (faces.length < 2) return;
     const N = faces.length;
-    const PER = 420;            // px of scroll per face turn: ~900ms of turn at a normal scroll
+    const PER = 700;            // px of scroll for one full 360 turn of one face
     const DEPTH = 40;           // Z separation, carried by the incoming face only
     const TILT = 10;            // degrees of rotateX: the face lays back and shows its depth
     const stage = host.querySelector<HTMLElement>(".hvch-stage");
@@ -108,6 +110,9 @@ export function HomeHeroCollage({
     const place = (p: number) => {
       // p is the continuous step: 0 is the collage, 1..7 are the seven photographs.
       // The collage never rotates. The turn is always one photograph to the next.
+      shades.forEach((sh) => {
+        if (sh) sh.style.opacity = "0";
+      });
       faces.forEach((f) => {
         f.style.display = "none";
         f.style.pointerEvents = "none";
@@ -128,12 +133,24 @@ export function HomeHeroCollage({
       const a = faces[1 + base];
       const b = faces[2 + base];
       if (!a) return;
+      const shade = Math.sin(Math.PI * ease);     // peaks as the face passes edge on
       a.style.display = "block";
       a.style.pointerEvents = "auto";
-      a.style.transform = `rotateY(${-90 * sign * ease}deg) rotateX(${-TILT * ease}deg)`;
+      a.style.zIndex = "3";
+      a.style.transform = `rotateY(${sign * 360 * ease}deg) rotateX(${-TILT * 0.5 * shade}deg)`;
+      const as = shades[1 + base];
+      if (as) {
+        as.style.opacity = String(0.62 * shade);
+        as.style.backgroundImage = `linear-gradient(${sign > 0 ? 90 : 270}deg, rgba(0,0,0,0.92), rgba(0,0,0,0) 76%)`;
+      }
       if (b && ease > 0.001) {
         b.style.display = "block";
-        b.style.transform = `rotateY(${90 * sign * (1 - ease)}deg) rotateX(${-TILT * (1 - ease)}deg) translateZ(${-DEPTH * (1 - ease)}px)`;
+        b.style.transform = `translateZ(${-DEPTH * (1 - ease)}px)`;
+        const bs = shades[2 + base];
+        if (bs) {
+          bs.style.opacity = String(0.34 * (1 - ease));
+          bs.style.backgroundImage = `linear-gradient(${sign > 0 ? 90 : 270}deg, rgba(0,0,0,0.92), rgba(0,0,0,0) 76%)`;
+        }
       }
     };
 
@@ -194,6 +211,7 @@ export function HomeHeroCollage({
     if (!host) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const faces = Array.from(host.querySelectorAll<HTMLElement>(".hvch-face"));
+    const shades = faces.map((f) => f.querySelector<HTMLElement>(".hvch-shade"));
     if (faces.length < 2) return;
     let i = 0;
     const turn = () => {
@@ -249,6 +267,7 @@ export function HomeHeroCollage({
               <img src="/hv-hero/m1.jpeg" width={736} height={981} alt="" />
               <span className="tint" aria-hidden="true" />
             </figure>
+            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[0] || LINES[0] || "")}</p>
           </div>
           <div className="hvch-face" data-face="2">
@@ -257,6 +276,7 @@ export function HomeHeroCollage({
               <img src="/hv-hero/m2.jpeg" width={736} height={1104} alt="" />
               <span className="tint" aria-hidden="true" />
             </figure>
+            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[1] || LINES[1] || "")}</p>
           </div>
           <div className="hvch-face" data-face="3">
@@ -265,6 +285,7 @@ export function HomeHeroCollage({
               <img src="/hv-hero/m3.jpeg" width={736} height={1104} alt="" />
               <span className="tint" aria-hidden="true" />
             </figure>
+            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[2] || LINES[2] || "")}</p>
           </div>
           <div className="hvch-face" data-face="4">
@@ -273,6 +294,7 @@ export function HomeHeroCollage({
               <img src="/hv-hero/m4.jpeg" width={736} height={1104} alt="" />
               <span className="tint" aria-hidden="true" />
             </figure>
+            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[3] || LINES[3] || "")}</p>
           </div>
           <div className="hvch-face" data-face="5">
@@ -281,6 +303,7 @@ export function HomeHeroCollage({
               <img src="/hv-hero/m5.jpeg" width={736} height={981} alt="" />
               <span className="tint" aria-hidden="true" />
             </figure>
+            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[4] || LINES[4] || "")}</p>
           </div>
           <div className="hvch-face" data-face="6">
@@ -289,6 +312,7 @@ export function HomeHeroCollage({
               <img src="/hv-hero/m6.jpeg" width={735} height={490} alt="" />
               <span className="tint" aria-hidden="true" />
             </figure>
+            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[5] || LINES[5] || "")}</p>
           </div>
           <div className="hvch-face" data-face="7">
@@ -297,6 +321,7 @@ export function HomeHeroCollage({
               <img src="/hv-hero/m7.jpeg" width={736} height={920} alt="" />
               <span className="tint" aria-hidden="true" />
             </figure>
+            <span className="hvch-shade" aria-hidden="true" />
             <p className="hvch-line">{(lines[6] || LINES[6] || "")}</p>
           </div>
         </div>
