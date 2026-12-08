@@ -1,14 +1,10 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const editorial = readFileSync("components/marketing/homepage-editorial.tsx", "utf8");
 const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8");
 const heroCss = readFileSync("components/marketing/home-hero-portfolio.module.css", "utf8");
-const advantages = readFileSync("components/marketing/home-advantages.tsx", "utf8");
-const advantagesCss = readFileSync("components/marketing/home-advantages.module.css", "utf8");
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
-const panels = readFileSync("components/marketing/home-advantage-panels.tsx", "utf8");
-const panelsCss = readFileSync("components/marketing/home-advantage-panels.module.css", "utf8");
 
 describe("approved homepage product story", () => {
   it("keeps the two information panels and centered title above an unobstructed image", () => {
@@ -22,23 +18,43 @@ describe("approved homepage product story", () => {
     expect(heroCss).toContain("text-align: center");
   });
 
-  it("uses one five-panel product story, placed after the solver, in one consistent existing palette", () => {
-    expect(editorial.indexOf("<HomeSolverMotion")).toBeLessThan(editorial.indexOf("<HomeAdvantagePanels"));
-    expect(editorial.indexOf("<HomeAdvantagePanels")).toBeLessThan(editorial.indexOf("<HomeDecisionView"));
-    // Five panels, one block per locale.
-    expect(panels.match(/number: "0/g)).toHaveLength(10);
-    for (const number of ["01", "02", "03", "04", "05"]) {
-      expect(panels).toContain(`number: "${number}"`);
-    }
-    // Strip comments first: the file says "no blue" in its header comment.
-    expect(panelsCss.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/blue|indigo/i);
-    expect(advantagesCss).not.toMatch(/blue|indigo/i);
+  it("renders the owner spine in order: hero, ETA invoicing, solver, supplier strip, categories, HOVIN", () => {
+    const order = [
+      "<HomeHeroPortfolio",
+      "<HomeIntegration",
+      "<HomeSolverMotion",
+      "<HomeSupplierStrip",
+      "<HomeCategoryStrip",
+      "<HomeHovinSection",
+    ].map((tag) => editorial.indexOf(tag));
+    for (const position of order) expect(position).toBeGreaterThan(-1);
+    expect([...order].sort((x, y) => x - y)).toEqual(order);
+    // HomeAudience is kept by the owner; it sits between the strip and the categories.
+    expect(editorial.indexOf("<HomeAudience")).toBeGreaterThan(editorial.indexOf("<HomeSupplierStrip"));
+    expect(editorial.indexOf("<HomeAudience")).toBeLessThan(editorial.indexOf("<HomeCategoryStrip"));
   });
 
-  it("places the unchanged supplier strip immediately after the story", () => {
-    expect(editorial.indexOf("<HomeAdvantages />")).toBeLessThan(editorial.indexOf("<HomeSupplierStrip"));
-    expect(editorial.indexOf("<HomeSupplierStrip")).toBeLessThan(editorial.indexOf("<HomeCategoryStrip"));
-    expect(hero).toContain("Listed suppliers on the HotelsVendors registry. Photos are the suppliers' own product shots.");
+  it("keeps the supplier strip a real section with empty data until the owner supplies marks", () => {
+    expect(editorial).toContain("<HomeSupplierStrip listedSuppliers={[]} />");
+    expect(hero).toContain('data-section="supplier-strip"');
+    expect(hero).toContain("listedSuppliers.length > 0");
+  });
+
+  it("has removed the workspace, advantage panels and product tour from the page and from disk", () => {
+    for (const name of ["HomeWorkspace", "HomeAdvantagePanels", "HomeProductTour"]) {
+      expect(editorial).not.toContain(name);
+    }
+    for (const file of ["home-workspace", "home-advantage-panels", "home-product-tour"]) {
+      expect(existsSync("components/marketing/" + file + ".tsx")).toBe(false);
+      expect(existsSync("components/marketing/" + file + ".module.css")).toBe(false);
+    }
+  });
+
+  it("holds the palette lock in the homepage sections: no indigo or blue", () => {
+    for (const file of ["home-solver-motion", "home-integration", "home-hovin"]) {
+      const css = readFileSync("components/marketing/" + file + ".module.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+      expect(css).not.toMatch(/blue|indigo/i);
+    }
   });
 
   it("classifies public navigation into the five approved groups", () => {
