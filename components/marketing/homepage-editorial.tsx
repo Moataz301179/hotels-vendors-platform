@@ -29,9 +29,9 @@ import {
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
 import { HomeCategoryStrip } from "./home-scroll-story";
+import { HomeHeroBoard } from "./home-hero-board";
 import {
   HomeAudience,
-  HomeHeroPortfolio,
   HomeSupplierStrip,
   type ListedSupplierPhoto,
 } from "./home-hero-portfolio";
@@ -365,7 +365,11 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
+      <HomeHeroBoard
+        productCount={catalogueTotals.productCount}
+        supplierCount={catalogueTotals.supplierCount}
+        belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />}
+      />
 
       <HomeSolverDemo />
 

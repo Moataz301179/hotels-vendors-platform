@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { SiteNav } from "@/components/marketing/site-nav";
+import { HideOnHome } from "@/components/marketing/hide-on-home";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SupplierOnboardingBot } from "@/components/ai-assistant/supplier-onboarding-chatbot";
 
@@ -133,7 +134,9 @@ export default function MarketingLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
-      <SiteNav />
+      <HideOnHome>
+        <SiteNav />
+      </HideOnHome>
       <main id="main-content" className="hv-marketing-shell" data-public-chrome>{children}</main>
       <SiteFooter />
       <SupplierOnboardingBot />
