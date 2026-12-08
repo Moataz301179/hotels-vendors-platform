@@ -452,7 +452,9 @@
      and the reception sit. */
   /* The photograph keeps its own brightness. Only a light vignette at the top and
      bottom of the frame, so the header and the counters sit on something calm. */
-  background: linear-gradient(180deg, rgba(17,17,17,.30) 0%, rgba(17,17,17,0) 20%, rgba(17,17,17,0) 74%, rgba(17,17,17,.55) 100%);
+  background:
+    radial-gradient(ellipse 46% 32% at 50% 66%, rgba(17,17,17,.92) 0%, rgba(17,17,17,.88) 30%, rgba(17,17,17,.70) 55%, rgba(17,17,17,.40) 78%, rgba(17,17,17,.14) 92%, rgba(17,17,17,0) 100%),
+    linear-gradient(180deg, rgba(17,17,17,.30) 0%, rgba(17,17,17,0) 20%, rgba(17,17,17,0) 74%, rgba(17,17,17,.55) 100%);
 }
 .inner {
   position: relative;
@@ -499,14 +501,8 @@
 .base { position: relative; display: grid; gap: 14px; max-width: 900px; justify-items: center; margin-inline: auto; }
 /* A soft-edged scrim sized to the type block: it sits behind the type and nothing
    else, and its edges fade to nothing so no panel edge is visible. */
-.base::before {
-  content: "";
-  position: absolute;
-  inset: -18% -34% -190%;
-  z-index: -1;
-  background: radial-gradient(closest-side, rgba(17,17,17,.92) 0%, rgba(17,17,17,.88) 34%, rgba(17,17,17,.72) 52%, rgba(17,17,17,.48) 66%, rgba(17,17,17,.24) 78%, rgba(17,17,17,.08) 88%, rgba(17,17,17,.02) 94%, rgba(17,17,17,0) 100%);
-  pointer-events: none;
-}
+/* The scrim that keeps the type legible is the ellipse on the .tint layer above.
+   It covers the whole frame, so no box edge can show over the marble. */
 .rule { display: block; width: 64px; height: 1px; background: #A67C1E; margin-inline: auto; }
 .base h1 {
   margin: 0;
