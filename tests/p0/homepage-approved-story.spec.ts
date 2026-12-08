@@ -3,19 +3,33 @@ import { describe, expect, it } from "vitest";
 
 const editorial = readFileSync("components/marketing/homepage-editorial.tsx", "utf8");
 const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8");
-const heroCss = readFileSync("components/marketing/home-hero-portfolio.module.css", "utf8");
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
-  it("keeps the two information panels and centered title above an unobstructed image", () => {
-    // Approved flip hero (Mozi 2026-11-30): title block first, then the scroll-linked flip stage, role panels below.
-    expect(hero.indexOf("styles.head")).toBeLessThan(hero.indexOf("styles.book"));
-    expect(hero.indexOf("styles.book")).toBeLessThan(hero.indexOf("styles.infoGrid"));
-    expect(heroCss).toContain("rotateX");
-    expect(hero.match(/className={styles.infoPanel}/g)).toHaveLength(2);
+  it("hero is the owner reference: two plates that turn on a timer, a pause control that stops it, a poster preload", () => {
+    const frames = hero.match(/src: "(\/[^"]+)"/g) ?? [];
+    expect(frames.length).toBeGreaterThanOrEqual(2);
+    for (const entry of frames) {
+      const path = entry.replace('src: "', "").replace('"', "");
+      expect(existsSync("public" + path)).toBe(true);
+    }
+    // rotation: a first swap, then a fixed interval, and a settle that ends the outgoing plate
+    expect(hero).toContain("}, 7000);");
+    expect(hero).toContain("}, 4200);");
+    expect(hero).toContain("setOutgoingIndex(null), 1800");
+    // pause: the effect stops while paused or reduced, and its cleanup clears every handle it owns
+    expect(hero).toContain("if (reduced || paused || HERO_FRAMES.length < 2) return;");
+    expect(hero).toContain("clearTimeout(first);");
+    expect(hero).toContain("if (interval) clearInterval(interval);");
+    expect(hero).toContain("if (settle) clearTimeout(settle);");
+    expect(hero).toContain("aria-pressed={paused}");
+    expect(hero).toContain("styles.pauseToggle");
+    // the first plate is preloaded and the title carries the live frame index
+    expect(hero).toContain('<link rel="preload" as="image" href={HERO_FRAMES[0].src} />');
+    expect(hero).toContain("data-frame={frameIndex}");
+    // the retired flip hero is gone
+    expect(hero).not.toContain("styles.book");
     expect(hero).not.toContain("coverText");
-    expect(heroCss).not.toContain(".coverText");
-    expect(heroCss).toContain("text-align: center");
   });
 
   it("renders the owner spine in order: hero, ETA invoicing, solver, supplier strip, categories, HOVIN", () => {
