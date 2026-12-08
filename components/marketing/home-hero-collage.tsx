@@ -50,7 +50,7 @@ const CSS = `
 .hvch-line{position:absolute;left:0;right:0;bottom:calc(26px * var(--k));margin:0;font:600 calc(20px * var(--k))/1.2 "HVPJS",system-ui,sans-serif;color:#F7F5EE;text-align:center;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 
 }
-.hvch-marks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;max-width:calc(1180px * var(--k));margin:0 auto;gap:calc(10px * var(--k)) calc(18px * var(--k));padding:calc(18px * var(--k)) calc(24px * var(--k)) calc(34px * var(--k));font:500 calc(11px * var(--k))/1 "HVPJS",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8478}
+.hvch-marks{display:grid;grid-template-columns:repeat(3,max-content);align-items:center;justify-content:center;max-width:calc(1180px * var(--k));margin:0 auto;gap:calc(12px * var(--k)) calc(40px * var(--k));padding:calc(18px * var(--k)) calc(24px * var(--k)) calc(34px * var(--k));font:500 calc(11px * var(--k))/1 "HVPJS",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8478}
 .hvch-marks span{white-space:nowrap}
 .hvch-marks i{font-style:normal;color:#DDD7C8}
 @media (max-width:820px){
@@ -65,11 +65,11 @@ const CSS = `
   .hvch-band{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px;margin-top:0}
   .hvch-card{position:relative !important;left:auto !important;top:auto !important;width:auto !important;height:auto !important;aspect-ratio:3/4;transform:none !important}
   .hvch-card img{width:100%;height:100%;object-fit:contain}
-  .hvch-mid{position:relative !important;left:auto !important;top:auto !important;grid-column:1 / -1;justify-self:center;margin:8px 0 2px}
+  .hvch-mid{position:relative !important;left:auto !important;top:auto !important;grid-column:span 2;justify-self:stretch;justify-content:center;margin:0}
   .hvch-shot{position:relative;left:auto;transform:none;height:auto;width:100%}
   .hvch-shot img{width:100%;height:auto}
   .hvch-line{position:relative;bottom:auto;margin:10px 0 0;color:#171615;text-shadow:none;font-size:14px}
-  .hvch-marks{max-width:100%;padding-left:14px;padding-right:14px}
+  .hvch-marks{max-width:100%;padding-left:14px;padding-right:14px;grid-template-columns:repeat(2,max-content);gap:10px 22px}
 `;
 
 export function HomeHeroCollage({
@@ -129,12 +129,27 @@ export function HomeHeroCollage({
       }
     };
 
+    const overshoot = (idx: number, sign: number) => {
+      const f = faces[((idx % N) + N) % N];
+      if (!f) return;
+      f.style.transition = "transform 120ms ease-out";
+      f.style.transform = `rotateY(${3 * sign}deg)`;
+      window.setTimeout(() => {
+        f.style.transition = "transform 160ms ease-in-out";
+        f.style.transform = "rotateY(0deg)";
+        window.setTimeout(() => {
+          f.style.transition = "";
+        }, 180);
+      }, 130);
+    };
+
     const snap = () => {
       const target = Math.round(prog);
       if (Math.abs(prog - target) < 0.0005) return;
       if (stage) stage.classList.add("is-settling");
       prog = target;
       place(prog);
+      overshoot(Math.round(prog), Math.round(prog) % 2 === 0 ? 1 : -1);
       window.setTimeout(() => {
         if (stage) stage.classList.remove("is-settling");
       }, 380);
@@ -278,8 +293,8 @@ export function HomeHeroCollage({
           </div>
         </div>
         <div className="hvch-marks">
-          {marks.slice(0, 6).map((m, i) => (
-            <span key={m}>{i > 0 ? <i>·</i> : null} {m}</span>
+          {marks.slice(0, 6).map((m) => (
+            <span key={m}>{m}</span>
           ))}
         </div>
       </div>
