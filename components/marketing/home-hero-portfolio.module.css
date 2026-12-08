@@ -225,7 +225,7 @@
 .dash {
   --d-page: #18181B; --d-side: #18181B; --d-side-text: #F6F2EA; --d-side-active: #2A2A2A; --d-side-icon: #B4ACA1;
   --d-card: #1F1F1F; --d-border: rgba(180, 172, 161, .30); --d-text: #F6F2EA; --d-muted: #9B9A9A; --d-accent: #262626; --d-accent-text: #F6F2EA;
-  --d-chart: #202020; --d-grid: #3A3A3A; --d-s1: #F2EEE8; --d-s2: #8A847C; --d-s3: #4E4B47;
+  --d-chart: #202020; --d-grid: #3A3A3A; --d-s1: #F2EEE8; --d-s2: #B08A3E; --d-s3: #A9503A;
   --d-ok: #6F8A6A; --d-warn: #B08A3E; --d-bad: #A9503A; --d-tab-idle: #232323; --d-tab-active: #333333; --d-icon: #B4ACA1;
   --ic-cart: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%204h2l2%2012h11l2-8H6M9%2020h.01M17%2020h.01%22/%3E%3C/svg%3E");
   --ic-check: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M5%2012l5%205%209-10%22/%3E%3C/svg%3E");
@@ -270,9 +270,9 @@
 .dashMain .chartCard svg { display: block; width: 100%; height: 64px; }
 .dashMain .chartCard .g { stroke: var(--d-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .dashMain .chartCard .l { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: chartDraw 3.4s ease-out forwards; }
-.dashMain .chartCard .l1 { stroke: var(--d-s1); }
-.dashMain .chartCard .l2 { stroke: var(--d-s2); animation-delay: .45s; }
-.dashMain .chartCard .l3 { stroke: var(--d-s3); animation-delay: .9s; }
+.dashMain .chartCard .l1 { stroke: var(--d-s1); stroke-width: 3; }
+.dashMain .chartCard .l2 { stroke: var(--d-s2); stroke-width: 2; animation-delay: .45s; }
+.dashMain .chartCard .l3 { stroke: var(--d-s3); stroke-width: 1.5; stroke-dasharray: 7 6; stroke-dashoffset: 0; animation: none; }
 .dashMain .panel { background: var(--d-card); border-color: var(--d-border); }
 .dashMain .foot { border-top-color: var(--d-border); }
 .dashMain .scanZone { border-color: var(--d-muted); }
