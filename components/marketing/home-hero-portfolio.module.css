@@ -585,7 +585,12 @@
 
 @media (max-width: 900px) {
   .hero { aspect-ratio: auto; min-height: 92svh; }
-  .tint { background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,.10) 30%, rgba(17,17,17,.55) 58%, rgba(17,17,17,.90) 78%, rgba(17,17,17,.95) 100%); }
+  /* Narrow widths: the frame is taller and the type column sits lower, so the scrim
+     under it is stronger than at desktop. Measured, not guessed: this is what keeps
+     the subline and the proof line above 4.5:1 over the plate. */
+  .tint { background:
+    radial-gradient(ellipse 72% 34% at 50% 62%, rgba(17,17,17,.96) 0%, rgba(17,17,17,.93) 40%, rgba(17,17,17,.86) 62%, rgba(17,17,17,.70) 80%, rgba(17,17,17,.45) 92%, rgba(17,17,17,.30) 100%),
+    linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,.14) 30%, rgba(17,17,17,.68) 55%, rgba(17,17,17,.92) 78%, rgba(17,17,17,.96) 100%); }
   .inner { padding: 40px 20px 40px; }
   /* One deliberate arrangement at narrow widths: three label and value rows, aligned. */
   .counters { display: grid; gap: 0; max-width: 300px; margin-inline: auto; padding: 0 20px 26px; font-size: 12px; }
