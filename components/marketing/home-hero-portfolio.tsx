@@ -14,18 +14,11 @@ export function HomeHeroPortfolio({
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
 
-  const steps = [
-    { n: "01", title: T("ONE REQUIREMENT", "طلب واحد"), body: T("Every supplier prices the same line.", "كل مورد يسعّر السطر نفسه.") },
-    { n: "02", title: T("TWO SIGNATURES", "توقيعان"), body: T("Before an order is issued.", "قبل إصدار أي أمر شراء.") },
-    { n: "03", title: T("RECEIPT AGAINST INVOICE", "استلام مقابل فاتورة"), body: T("Line by line, before settlement.", "سطرا بسطر، قبل السداد.") },
-    { n: "04", title: T("ETA CHECK", "فحص الضرائب"), body: T("UUID and both tax numbers, before payment.", "المعرّف والرقمان الضريبيان، قبل الدفع.") },
-  ];
-
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
       <div className={styles.ground} aria-hidden="true">
         <Image
-          src="/lobby-marble.jpg"
+          src="/hero-chess-plate.png"
           alt=""
           fill
           priority
@@ -37,20 +30,6 @@ export function HomeHeroPortfolio({
       </div>
 
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>{T("ONE RECORD · REQUEST TO SETTLEMENT", "سجل واحد · من الطلب إلى السداد")}</p>
-
-        <ol className={styles.steps}>
-          {steps.map((step) => (
-            <li key={step.n} className={styles.step}>
-              <span className={styles.num}>{step.n}</span>
-              <span className={styles.stepText}>
-                <b>{step.title}</b>
-                <span>{step.body}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-
         <div className={styles.base}>
           <span className={styles.rule} aria-hidden="true" />
           <h1 id="home-hero-title">{T("The full procurement system built for hotels.", "نظام المشتريات الكامل المبني للفنادق.")}</h1>
