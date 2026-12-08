@@ -1,0 +1,261 @@
+/* The solver surface. Six colours only, taken from the closed palette:
+   ink #18181B, cream #F6F2EA, cream deep #EFECE3, light grey #CBC9C1,
+   green #1F5E46, gold #B6923B. No seventh colour, no tints, no rgba.
+   Everything is logical-property based so the Arabic render mirrors itself. */
+
+.svSection {
+  --sv-ground: #F6F2EA;
+  --sv-deep: #EFECE3;
+  --sv-ink: #18181B;
+  --sv-rule: #CBC9C1;
+  --sv-green: #1F5E46;
+  --sv-gold: #B6923B;
+  --sv-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --sv-serif: var(--font-editorial, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
+  --sv-sans: var(--font-body, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif);
+  background: var(--sv-ground);
+  color: var(--sv-ink);
+  font-family: var(--sv-sans);
+  padding-block: clamp(48px, 6vw, 88px);
+  border-top: 1px solid var(--sv-rule);
+}
+
+.svShell {
+  width: min(1180px, 100% - 2 * clamp(18px, 4vw, 34px));
+  margin-inline: auto;
+}
+
+.svHead { display: grid; justify-items: start; }
+.svRule { inline-size: 56px; block-size: 2px; background: var(--sv-gold); margin-block-end: 26px; }
+.svKicker {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--sv-ink);
+}
+.svSection[data-lang="ar"] .svKicker { letter-spacing: 0; font-size: 13px; }
+.svTitle {
+  margin: 0 0 18px;
+  font-family: var(--sv-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 4.6vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  max-inline-size: 18ch;
+  color: var(--sv-ink);
+}
+.svSection[data-lang="ar"] .svTitle {
+  font-family: var(--sv-sans);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  max-inline-size: 22ch;
+}
+.svLede {
+  margin: 0;
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.6;
+  color: var(--sv-ink);
+  max-inline-size: 60ch;
+}
+
+.svSteps { margin-block-start: clamp(36px, 4vw, 56px); border-top: 1px solid var(--sv-rule); }
+.svStep {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding-block: 34px;
+  border-bottom: 1px solid var(--sv-rule);
+}
+.svLabel { display: flex; gap: 14px; align-items: baseline; }
+.svNum { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--sv-gold); }
+.svName { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sv-ink); font-weight: 600; }
+.svSection[data-lang="ar"] .svName { letter-spacing: 0; text-transform: none; font-size: 15px; }
+.svSay { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--sv-ink); max-inline-size: 30ch; }
+.svSection[data-lang="ar"] .svSay { font-size: 14.5px; line-height: 1.7; max-inline-size: 32ch; }
+.svBody { min-inline-size: 0; }
+
+.svCounts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.svCount { border-top: 1px solid var(--sv-rule); padding-block-start: 10px; }
+.svCount b { display: block; font-family: var(--sv-serif); font-size: 30px; font-weight: 400; line-height: 1; }
+.svSection[data-lang="ar"] .svCount b { font-family: var(--sv-sans); font-weight: 600; font-size: 27px; }
+.svCount span { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-block-start: 6px; }
+.svSection[data-lang="ar"] .svCount span { letter-spacing: 0; text-transform: none; font-size: 12px; }
+.svTotal { margin: 28px 0 0; font-size: 13px; line-height: 1.6; color: var(--sv-ink); }
+.svSection[data-lang="ar"] .svTotal { font-size: 13.5px; line-height: 1.8; }
+
+.svChips { display: flex; flex-wrap: wrap; gap: 10px; }
+.svChip {
+  border: 1px solid var(--sv-rule);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--sv-ink);
+  background: transparent;
+}
+.svChip em { font-style: normal; color: var(--sv-ink); }
+.svSection[data-lang="ar"] .svChip { font-size: 13.5px; }
+
+.svCmp { display: grid; gap: 34px; }
+.svCmpRow { display: grid; gap: 2px; }
+.svCmpHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--sv-ink);
+  padding-block-end: 9px;
+  margin-block-end: 6px;
+}
+.svCmpHead strong { font-weight: 600; font-size: 16px; }
+.svCmpHead span { font-family: var(--sv-mono); font-size: 12px; color: var(--sv-ink); }
+.svOff {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 14px;
+  padding-block: 7px;
+}
+.svOff .svWhy { font-size: 13px; color: var(--sv-ink); }
+.svOff .svPx { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; }
+.svOffWin {
+  background: var(--sv-deep);
+  border-inline-start: 2px solid var(--sv-green);
+  padding-inline-start: 12px;
+  margin-inline-start: -14px;
+}
+.svOffWin .svWho { font-weight: 600; }
+.svOffWin .svWhy { color: var(--sv-green); font-weight: 600; }
+.svFoot { margin: 16px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--sv-ink); }
+.svSection[data-lang="ar"] .svFoot { font-size: 13px; line-height: 1.8; }
+
+.svWinners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.svWcol:first-child { padding-inline-end: 36px; border-inline-end: 1px solid var(--sv-rule); }
+.svWcol:last-child { padding-inline-start: 36px; }
+.svWinRow {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 14px;
+  align-items: baseline;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--sv-rule);
+  font-size: 14px;
+}
+.svQty { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; color: var(--sv-ink); }
+.svSup { font-weight: 600; }
+
+.svTable { width: 100%; border-collapse: collapse; }
+.svTable th {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-align: end;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--sv-rule);
+  color: var(--sv-ink);
+}
+.svTable th:first-child { text-align: start; }
+.svTable td {
+  padding-block: 9px;
+  border-bottom: 1px solid var(--sv-rule);
+  font-size: 14px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.svTable td:first-child { text-align: start; }
+.svSection[data-lang="ar"] .svTable th { letter-spacing: 0; text-transform: none; font-size: 12px; }
+.svMono { font-family: var(--sv-mono); font-size: 13px; }
+.svSupInline { display: none; }
+
+.svChecks { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 20px; }
+.svCheck {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--sv-rule);
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: var(--sv-ink);
+}
+.svSection[data-lang="ar"] .svCheck { letter-spacing: 0; font-size: 12.5px; }
+
+.svPlan { border: 1px solid var(--sv-rule); background: var(--sv-deep); border-radius: 14px; overflow: hidden; }
+.svPlanTop {
+  background: var(--sv-ink);
+  color: var(--sv-ground);
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.svPlanTitle { font-family: var(--sv-serif); font-size: 22px; }
+.svSection[data-lang="ar"] .svPlanTitle { font-family: var(--sv-sans); font-weight: 600; font-size: 20px; }
+.svPlanMeta { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--sv-rule); }
+.svPlanBody { padding: 8px 22px 22px; }
+.svTotals { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding-block-start: 16px; font-size: 14px; }
+.svK { color: var(--sv-ink); }
+.svV { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; text-align: end; }
+.svGrand {
+  border-top: 1px solid var(--sv-ink);
+  margin-block-start: 6px;
+  padding-block-start: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--sv-ink);
+}
+.svV.svGrand { font-weight: 600; }
+
+.svClose { margin: 34px 0 0; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.6; max-inline-size: 54ch; color: var(--sv-ink); }
+.svCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 20px;
+  background: var(--sv-ink);
+  color: var(--sv-ground);
+  border: 1px solid var(--sv-ink);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.svCta:hover { background: var(--sv-green); border-color: var(--sv-green); }
+.svCta:focus-visible { outline: 2px solid var(--sv-green); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .svStep { grid-template-columns: 1fr; gap: 16px; padding-block: 28px; }
+  .svSay { max-inline-size: none; }
+  .svCounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .svWinners { grid-template-columns: 1fr; }
+  .svWcol:first-child { padding-inline-end: 0; border-inline-end: 0; }
+  .svWcol:last-child { padding-inline-start: 0; }
+  .svCmp { gap: 26px; }
+  .svOff { grid-template-columns: 1fr auto; row-gap: 2px; }
+  .svOff .svWho { grid-column: 1; grid-row: 1; }
+  .svOff .svPx { grid-column: 2; grid-row: 1; text-align: end; }
+  .svOff .svWhy { grid-column: 1 / -1; grid-row: 2; }
+  .svOffWin { margin-inline-start: -10px; padding-inline-start: 10px; }
+  .svPlanBody { padding: 6px 14px 18px; }
+  .svPlanTop { padding: 16px; }
+  .svTable th { font-size: 10px; letter-spacing: 0.06em; }
+  .svTable td, .svTable th { padding-inline-start: 9px; }
+  .svTable td:first-child, .svTable th:first-child { padding-inline-start: 0; }
+  .svTable td { font-size: 12.5px; }
+  .svMono { font-size: 12px; }
+  .svWinRow .svSup { white-space: nowrap; font-size: 13px; }
+  .svSupInline { display: inline; font-family: var(--sv-mono); font-size: 11px; margin-inline-start: 6px; }
+  .svPlan .svTable th:nth-child(2), .svPlan .svTable td:nth-child(2) { display: none; }
+  .svSection[data-lang="ar"] .svTable th { font-size: 11px; }
+}
+
+@media (max-width: 420px) {
+  .svCount b { font-size: 24px; }
+  .svTable td, .svTable th { font-size: 13px; }
+  .svMono { font-size: 12.5px; }
+}
