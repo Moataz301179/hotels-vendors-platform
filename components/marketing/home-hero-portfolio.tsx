@@ -89,9 +89,6 @@ export function HomeHeroPortfolio({
           <Link className={styles.cta} href="/register?type=hotel">
             Create your hotel account
           </Link>
-          <p className={styles.micro}>
-            You add one line with the quantity and the delivery date. The quotes come back to your workspace.
-          </p>
         </div>
       </div>
 
