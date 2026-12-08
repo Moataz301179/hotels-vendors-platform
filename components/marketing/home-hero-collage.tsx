@@ -106,31 +106,39 @@ export function HomeHeroCollage({
     let raf = 0;
 
     const place = (p: number) => {
-      const base = Math.floor(p);
-      const t = p - base;
-      const ease = t * t * (3 - 2 * t);
-      const cur = ((base % N) + N) % N;
-      const nxt = (cur + 1) % N;
+      // p is the continuous step: 0 is the collage, 1..7 are the seven photographs.
+      // The collage never rotates. The turn is always one photograph to the next.
       faces.forEach((f) => {
         f.style.display = "none";
         f.style.pointerEvents = "none";
+        f.style.transform = "rotateY(0deg)";
+        f.style.opacity = "1";
       });
-      const sign = base % 2 === 0 ? 1 : -1;   // direction alternates each turn
-      const a = faces[cur];
-      const b = faces[nxt];
+      const collage = faces[0];
+      if (p < 1) {
+        collage.style.display = "block";
+        collage.style.pointerEvents = "auto";
+        return;
+      }
+      const q = Math.min(p, N - 1) - 1;      // 0..6 across the photographs
+      const base = Math.floor(q);
+      const t = q - base;
+      const ease = t * t * (3 - 2 * t);
+      const sign = base % 2 === 0 ? 1 : -1;  // direction alternates each turn
+      const a = faces[1 + base];
+      const b = faces[2 + base];
+      if (!a) return;
       a.style.display = "block";
-      a.style.opacity = "1";
       a.style.pointerEvents = "auto";
       a.style.transform = `rotateY(${-90 * sign * ease}deg) rotateX(${-TILT * ease}deg)`;
-      if (ease > 0.001) {
+      if (b && ease > 0.001) {
         b.style.display = "block";
-        b.style.opacity = "1";
         b.style.transform = `rotateY(${90 * sign * (1 - ease)}deg) rotateX(${-TILT * (1 - ease)}deg) translateZ(${-DEPTH * (1 - ease)}px)`;
       }
     };
 
     const overshoot = (idx: number, sign: number) => {
-      const f = faces[((idx % N) + N) % N];
+      const f = faces[idx];
       if (!f) return;
       f.style.transition = "transform 120ms ease-out";
       f.style.transform = `rotateY(${3 * sign}deg)`;
@@ -149,7 +157,7 @@ export function HomeHeroCollage({
       if (stage) stage.classList.add("is-settling");
       prog = target;
       place(prog);
-      overshoot(Math.round(prog), Math.round(prog) % 2 === 0 ? 1 : -1);
+      if (Math.round(prog) >= 1) overshoot(Math.round(prog), (Math.round(prog) - 1) % 2 === 0 ? 1 : -1);
       window.setTimeout(() => {
         if (stage) stage.classList.remove("is-settling");
       }, 380);
