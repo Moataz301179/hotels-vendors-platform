@@ -8512,3 +8512,4 @@ html:has(.hv-notfound-page) > body {
 /* The nav bar sits outside the page wrapper, so it cannot inherit the page ink:
    on the homepage the language toggle takes its own colour on the dark bar. */
 .hv-marketing-shell:has([data-homepage]) [class*="public-nav-module"][class*="__language"] { color:#F2EEE8; }
+.hv-marketing-shell:has([data-homepage]) [class*="public-nav-module"][class*="__utilityButton"] { color:#F2EEE8; }
