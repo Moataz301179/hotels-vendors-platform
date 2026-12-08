@@ -149,7 +149,7 @@
   background: var(--hv-bg-surface);
   color: var(--hv-text-primary);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.4;
@@ -192,7 +192,7 @@
   background: var(--hv-bg-elevated);
   color: var(--hv-text-primary);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.4;
@@ -240,7 +240,7 @@
   max-width: 40ch;
   margin: 0;
   color: var(--home-olive);
-  font-size: 15px;
+  font-size: 15.0px;
   font-weight: 600;
   line-height: 1.55;
 }
@@ -271,7 +271,7 @@
 .atelierEyebrow {
   color: var(--hv-text-secondary);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.6;
@@ -292,14 +292,14 @@
 
 .atelierTitle h1 em {
   color: var(--hv-text-secondary);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
 }
 
 .atelierLead {
   max-width: 410px;
   color: var(--hv-text-secondary);
-  font-size: 14px;
+  font-size: 14.0px;
   font-weight: 500;
   line-height: 1.7;
 }
@@ -343,7 +343,7 @@
   padding-top: 10px;
   color: var(--hv-text-secondary);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.4;
@@ -362,7 +362,7 @@
   display: block;
   color: var(--hv-text-primary);
   font-family: var(--hv-serif);
-  font-size: 40px;
+  font-size: 40.0px;
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1.1;
@@ -371,7 +371,7 @@
 .atelierNote p {
   margin-top: 18px;
   color: var(--hv-text-secondary);
-  font-size: 12px;
+  font-size: 12.0px;
   font-weight: 500;
   line-height: 1.7;
 }
@@ -400,7 +400,7 @@
 .atelierSectionLabel {
   color: var(--hv-text-secondary);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.6;
@@ -428,7 +428,7 @@
   border-radius: 10px;
   background: transparent;
   color: var(--hv-text-secondary);
-  font-size: 14px;
+  font-size: 14.0px;
   text-align: start;
   transition: background 0.18s ease, color 0.18s ease;
   cursor: pointer;
@@ -452,7 +452,7 @@
 .atelierRoleCopy h3 {
   color: var(--hv-text-primary);
   font-family: var(--hv-serif);
-  font-size: 34px;
+  font-size: 34.0px;
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1.12;
@@ -460,14 +460,14 @@
 
 .atelierRoleCopy p {
   color: var(--hv-text-secondary);
-  font-size: 14px;
+  font-size: 14.0px;
   line-height: 1.8;
 }
 
 .atelierDelivery {
   margin-top: 4px;
   color: var(--hv-text-secondary);
-  font-size: 13px;
+  font-size: 13.0px;
   line-height: 1.7;
 }
 
@@ -488,7 +488,7 @@
   border-radius: 11px;
   background: transparent;
   color: var(--hv-text-secondary);
-  font-size: 12px;
+  font-size: 12.0px;
   text-align: start;
   transition: background 0.18s ease, color 0.18s ease;
   cursor: pointer;
@@ -496,7 +496,7 @@
 
 .atelierFlowButton span {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .atelierFlowButton[aria-selected="true"] {
@@ -520,13 +520,13 @@
 .atelierFlowDetail > span {
   color: var(--hv-text-secondary);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .atelierFlowDetail h3 {
   color: var(--hv-text-primary);
   font-family: var(--hv-serif);
-  font-size: 29px;
+  font-size: 29.0px;
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -534,7 +534,7 @@
 
 .atelierFlowDetail p {
   color: var(--hv-text-secondary);
-  font-size: 14px;
+  font-size: 14.0px;
   line-height: 1.6;
 }
 
@@ -548,7 +548,7 @@
   }
 
   .atelierTitle h1 {
-    font-size: 35px;
+    font-size: 35.0px;
   }
 
   .atelierGallery {
@@ -590,11 +590,11 @@
   }
 
   .atelierRoleCopy h3 {
-    font-size: 29px;
+    font-size: 29.0px;
   }
 
   .atelierRoleCopy p {
-    font-size: 13px;
+    font-size: 13.0px;
   }
 
   .atelierFlowButtons {
@@ -614,7 +614,7 @@
 
   .atelierFlowDetail p {
     grid-column: 2;
-    font-size: 13px;
+    font-size: 13.0px;
   }
 }
 
@@ -627,7 +627,7 @@
   gap: 10px;
   padding-inline: 20px;
   border: 1px solid var(--hv-border-subtle);
-  font-size: 12px;
+  font-size: 12.0px;
   font-weight: 800;
   letter-spacing: 0.01em;
   text-decoration: none;
@@ -712,7 +712,7 @@
   background: var(--home-paper);
   color: var(--home-ink);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1;
@@ -750,21 +750,21 @@
 .directoryIndex span {
   color: var(--home-brass);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: .1em;
 }
 
 .directoryIndex strong {
   font-family: var(--hv-serif);
-  font-size: 24px;
+  font-size: 24.0px;
   font-weight: 600;
   letter-spacing: -.025em;
 }
 
 .directoryIndex small {
   color: var(--home-olive);
-  font-size: 13px;
+  font-size: 13.0px;
   line-height: 1.45;
 }
 
@@ -954,7 +954,7 @@
 .ledgerHead p {
   max-width: 52ch;
   color: var(--hv-text-secondary);
-  font-size: 12px;
+  font-size: 12.0px;
   line-height: 1.65;
 }
 
@@ -968,7 +968,7 @@
   background: var(--hv-bg-surface);
   color: var(--hv-text-primary);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.05em;
   line-height: 1.35;
@@ -1048,19 +1048,19 @@
 .lineIndex {
   color: var(--hv-text-secondary);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .poLine strong {
   color: var(--hv-text-primary);
-  font-size: 12px;
+  font-size: 12.0px;
   font-weight: 700;
   line-height: 1.45;
 }
 
 .poLine > span:nth-child(3) {
   color: var(--hv-text-secondary);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -1081,7 +1081,7 @@
   max-width: 42ch;
   color: var(--hv-text-secondary);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.6;
 }
 
@@ -1095,7 +1095,7 @@
   background: var(--hv-bg-surface);
   color: var(--hv-text-primary);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.04em;
   line-height: 1.35;
@@ -1118,7 +1118,7 @@
 .sectionHeading > p {
   max-width: 42ch;
   color: var(--hv-text-primary);
-  font-size: 13px;
+  font-size: 13.0px;
   line-height: 1.7;
 }
 
@@ -1181,7 +1181,7 @@
 .areaCode {
   color: var(--hv-text-secondary);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -1230,7 +1230,7 @@
   overflow-wrap: anywhere;
   color: var(--hv-text-primary);
   font-family: var(--hv-serif);
-  font-size: 14px;
+  font-size: 14.0px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.16;
@@ -1239,7 +1239,7 @@
 
 .areaTitle small {
   color: var(--hv-text-secondary);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.35;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -1256,7 +1256,7 @@
 .areaCount strong {
   color: var(--hv-text-primary);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 14.0px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -1265,7 +1265,7 @@
 
 .areaCount small {
   color: var(--hv-text-secondary);
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.25;
 }
 
@@ -1339,7 +1339,7 @@
 .catalogueTotal strong {
   color: var(--hv-text-primary);
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 20.0px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1;
@@ -1347,7 +1347,7 @@
 
 .catalogueTotal span {
   color: var(--hv-text-primary);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 650;
   line-height: 1.35;
 }
@@ -1355,7 +1355,7 @@
 .catalogueTotalsBasis {
   flex-basis: 100%;
   color: var(--hv-text-secondary);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -1448,7 +1448,7 @@
 .productCaption > strong {
   display: block;
   color: var(--hv-text-primary);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 750;
   line-height: 1.32;
   overflow-wrap: anywhere;
@@ -1457,7 +1457,7 @@
 .productCaption > span {
   overflow: visible;
   color: var(--hv-text-secondary);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.45;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -1466,7 +1466,7 @@
 .productCaption > .productUnit {
   overflow: visible;
   color: var(--hv-text-primary);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.45;
   white-space: normal;
 }
@@ -1713,7 +1713,7 @@
   }
 
   .heroSubhead {
-    font-size: 14px;
+    font-size: 14.0px;
   }
 
   .heroActions {
@@ -1749,7 +1749,7 @@
   }
 
   .heroSubhead {
-    font-size: 13px;
+    font-size: 13.0px;
   }
 
   .heroCaptionStrip {
@@ -1757,7 +1757,7 @@
     width: auto;
     height: 28px;
     padding: 8px 14px;
-    font-size: 8px;
+    font-size: 11px;
     writing-mode: horizontal-tb;
     transform: none;
   }
@@ -1855,11 +1855,11 @@
   }
 
   .areaTitle strong {
-    font-size: 13px;
+    font-size: 13.0px;
   }
 
   .areaTitle small {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .areaCount {
@@ -1867,7 +1867,7 @@
   }
 
   .areaCount strong {
-    font-size: 12px;
+    font-size: 12.0px;
   }
 
   .trailControls {
@@ -1895,7 +1895,7 @@
   }
 
   .catalogueTotal strong {
-    font-size: 16px;
+    font-size: 16.0px;
   }
 
   .productGrid {
@@ -1940,19 +1940,19 @@
 @media (max-width: 360px) {
   .areaThumb { height: 88px; }
   .areaCardContent { gap: 5px; padding: 8px 10px; }
-  .areaTitle strong { font-size: 13px; }
-  .areaTitle small { font-size: 9px; }
+  .areaTitle strong { font-size: 13.0px; }
+  .areaTitle small { font-size: 11px; }
   .productFrame { height: 96px; }
   .productCaption { padding: 10px; }
   .productPrimaryAction,
-  .productSecondaryAction { font-size: 10px; padding-inline: 5px; }
+  .productSecondaryAction { font-size: 11px; padding-inline: 5px; }
   .marqueeTrack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .marqueeMark { height: 72px; padding: 8px 10px; }
 }
 
 .heroTopInner, .heroCopy { gap: 16px; }
 .ledgerPanel, .stageSelector, .areaRow, .heroKpis { --hv-text-secondary: var(--hv-surface-secondary); --hv-text-muted: var(--hv-surface-muted); }
-.productCaption > strong { font-size: 13px; line-height: 1.35; }
+.productCaption > strong { font-size: 13.0px; line-height: 1.35; }
 @media (max-width: 720px) {
   .heroTop { padding: 0; }
 }
@@ -1977,7 +1977,7 @@
   padding: 16px 0;
   border-bottom: 1px solid var(--pal-gray);
   color: var(--pal-black);
-  font-size: 15px;
+  font-size: 15.0px;
   line-height: 1.55;
 }
 
@@ -1985,7 +1985,7 @@
   max-width: 62ch;
   margin: 30px 0 0;
   color: var(--pal-black);
-  font-size: 12px;
+  font-size: 12.0px;
   line-height: 1.6;
 }
 
@@ -2008,3 +2008,11 @@
 .headBand .supplierBasis { color: var(--pal-taupe); }
 .headBand .textLink { color: var(--pal-ivory); text-decoration-color: var(--pal-taupe); }
 .supplierBody { padding: clamp(28px, 3.5vw, 44px) 20px clamp(40px, 5vw, 64px); }
+
+/* Owner design application, 2026-12-08. */
+
+.page { overflow:visible; }
+.page :is(h1,h2,h3) { text-wrap:balance; font-synthesis:none; }
+.page p { font-size:15px; }
+.page section { scroll-margin-top:88px; }
+

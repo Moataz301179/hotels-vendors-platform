@@ -26,6 +26,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { CinemaPlate } from "./cinema-plate";
 import styles from "./home-solver-motion.module.css";
 
 type Locale = "en" | "ar";
@@ -232,6 +233,7 @@ export function HomeSolverMotion({
                   </li>
                 ))}
               </ol>
+              <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 560px" className={styles.plate} style={{ height: 210 }} />
             </div>
 
             <figure className={styles.stage}>

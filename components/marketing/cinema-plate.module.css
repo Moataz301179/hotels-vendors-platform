@@ -1,0 +1,15 @@
+.plate {
+  position: relative;
+  overflow: hidden;
+  perspective: 900px;
+  background: var(--pal-charcoal);
+}
+.img {
+  object-fit: cover;
+  transform: scale(1.07);
+  transition: transform .45s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .img { transition: none; transform: none; }
+}

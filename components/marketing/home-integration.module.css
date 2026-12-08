@@ -47,7 +47,7 @@
 
 .line {
   margin: 16px 0 0;
-  font-size: 15px;
+  font-size: 15.0px;
   line-height: 1.5;
   color: var(--quiet);
   max-inline-size: 44ch;
@@ -102,7 +102,7 @@
   margin: 0;
   padding: 14px 18px;
   border-block-end: 1px solid var(--stone);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -121,8 +121,8 @@
   letter-spacing: 0;
   text-transform: none;
   color: var(--pal-charcoal);
-  border-block-end: 1px solid rgb(216 208 194 / 55%);
-  border-inline-end: 1px solid rgb(216 208 194 / 55%);
+  border-block-end: 1px solid var(--pal-taupe);
+  border-inline-end: 1px solid var(--pal-taupe);
 }
 
 .field:nth-child(2n) {
@@ -142,7 +142,7 @@
   border-block-start: 0;
   background: var(--ink);
   color: var(--surface);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 500;
 }
 
@@ -181,7 +181,7 @@
 
   .chip {
     padding: 6px 10px;
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .bus {
@@ -195,7 +195,7 @@
 
   .field {
     padding: 10px 14px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .out {
@@ -224,12 +224,19 @@
 .title { color: var(--pal-black); font-weight: 500; }
 .line { color: var(--pal-charcoal); }
 .stage { background: var(--pal-taupe); padding: clamp(18px, 2.6vw, 32px); }
-.chip { background: var(--pal-ivory); border-color: var(--pal-charcoal); color: var(--pal-black); font-size: 12px; }
+.chip { background: var(--pal-ivory); border-color: var(--pal-charcoal); color: var(--pal-black); font-size: 12.0px; }
 .bus { stroke: var(--pal-charcoal); }
 .record { background: var(--pal-ivory); border-color: var(--pal-charcoal); }
 .recordHead { color: var(--pal-black); border-block-end-color: var(--pal-taupe); }
-.field { color: var(--pal-charcoal); font-size: 12px; }
+.field { color: var(--pal-charcoal); font-size: 12.0px; }
 
 /* Specificity pass: the lane's blanket heading rules sit on the root, so the
    section title is named by id here rather than left to cascade order. */
 #integration-title { color: var(--pal-black) !important; }
+
+/* Owner design application, 2026-12-08. */
+
+.root { --hv-ground:var(--pal-ivory); color:var(--pal-black); }
+.title { color:var(--pal-black); text-wrap:balance; }
+.line { color:var(--pal-charcoal); font-size:15px; }
+

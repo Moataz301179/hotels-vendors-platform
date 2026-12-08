@@ -27,13 +27,15 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
-import { HomeCategoryStrip } from "./home-scroll-story";
+import { HomeAdvantagePanels } from "./home-advantage-panels";
+import { HomeJoinNetwork } from "./home-hero-portfolio";
+import { HomeCategoryStrip, HomeScrollStory } from "./home-scroll-story";
 import {
-  HomeAudience,
   HomeHeroPortfolio,
   HomeSupplierStrip,
   type ListedSupplierPhoto,
 } from "./home-hero-portfolio";
+import { HomeWorkspace } from "./home-workspace";
 import { HomeIntegration } from "./home-integration";
 import { HomeSolverMotion } from "./home-solver-motion";
 import { HomeHovinSection, HomeHelpLine } from "./home-hovin";
@@ -371,15 +373,20 @@ export function HomepageEditorial({
         }}
       />
 
-      <HomeIntegration locale={isArabic ? "ar" : "en"} />
+      <div data-section="integration-workspace">
+        <HomeIntegration locale={isArabic ? "ar" : "en"} />
+        <HomeWorkspace locale={isArabic ? "ar" : "en"} />
+      </div>
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
       <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
 
-      <HomeAudience />
 
       <HomeCategoryStrip areas={operatingAreas} />
 
+      <HomeScrollStory />
       <HomeHovinSection />
+      <HomeJoinNetwork />
       <HomeHelpLine />
 
     </div>

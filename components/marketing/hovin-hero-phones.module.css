@@ -43,7 +43,7 @@
   border: 2px solid var(--pal-gray);
   border-radius: 39px;
   background: var(--pal-taupe);
-  box-shadow: 0 22px 42px rgba(8, 10, 12, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.58);
+  box-shadow: none;
 }
 
 .screen {
@@ -78,7 +78,7 @@
   padding: 7px 13px 0;
   background: var(--hv-bg-surface);
   color: var(--hv-text-primary);
-  font: 700 6px var(--font-mono);
+  font: 700 11px var(--font-mono);
 }
 
 .appHeader {
@@ -112,7 +112,7 @@
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-elevated);
   color: var(--hv-text-primary);
-  font-size: 4.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
@@ -130,7 +130,7 @@
 .kicker {
   margin: 0;
   color: var(--hv-text-primary);
-  font: 700 5px var(--font-mono);
+  font: 700 11px var(--font-mono);
   letter-spacing: 0.08em;
 }
 
@@ -138,7 +138,7 @@
   margin: 0;
   color: var(--hv-text-primary);
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 14.0px;
   letter-spacing: -0.04em;
   line-height: 1.05;
 }
@@ -172,7 +172,7 @@
 
 .statRow span {
   color: var(--hv-text-secondary);
-  font-size: 4px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -189,20 +189,20 @@
 .handoffCard > span,
 .requestCard > span {
   color: var(--hv-text-secondary);
-  font: 700 4.5px var(--font-mono);
+  font: 700 11px var(--font-mono);
   letter-spacing: 0.08em;
 }
 
 .handoffCard > strong,
 .requestCard > strong {
   color: var(--hv-text-primary);
-  font-size: 7px;
+  font-size: 11px;
 }
 
 .handoffCard > small,
 .requestCard > small {
   color: var(--hv-text-secondary);
-  font-size: 5px;
+  font-size: 11px;
 }
 
 .handoffCard button,
@@ -211,7 +211,7 @@
   border: 1px solid var(--hovin-logo-blue);
   background: var(--hovin-logo-blue);
   color: var(--pal-black);
-  font: 750 5.5px var(--font-body);
+  font: 750 11px var(--font-body);
 }
 
 .checkRow {
@@ -221,7 +221,7 @@
   padding-block: 4px;
   border-block-start: 1px solid var(--hv-border-subtle);
   color: var(--hv-text-primary);
-  font-size: 5px;
+  font-size: 11px;
 }
 
 .checkRow svg {
@@ -235,7 +235,7 @@
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-surface);
   color: var(--hv-text-secondary);
-  font-size: 5px;
+  font-size: 11px;
 }
 
 .productGrid {
@@ -269,7 +269,7 @@
   padding: 4px 4px 0;
   overflow: hidden;
   color: var(--hv-text-primary);
-  font-size: 4.5px;
+  font-size: 11px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -288,7 +288,7 @@
 .nav span {
   padding: 6px 2px;
   color: var(--hv-text-secondary);
-  font-size: 4px;
+  font-size: 11px;
   font-weight: 700;
   text-align: center;
 }
@@ -331,21 +331,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: rgba(255, 255, 255, 0.72);
-  font: 700 5px var(--font-mono);
+  color: var(--pal-ivory);
+  font: 700 11px var(--font-mono);
   letter-spacing: 0.08em;
 }
 
 .cameraTopline strong {
   color: var(--hovin-logo-blue);
-  font-size: 5px;
+  font-size: 11px;
 }
 
 .cameraView {
   position: relative;
   min-height: 190px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--pal-ivory);
   background: var(--pal-black);
 }
 
@@ -360,7 +360,7 @@
 .loadingBay {
   position: absolute;
   inset: 16% 8% 12%;
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid var(--pal-ivory);
   background: var(--pal-charcoal);
   transform: perspective(180px) rotateX(5deg);
 }
@@ -371,9 +371,9 @@
   top: 36%;
   width: 55%;
   height: 42%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--pal-ivory);
   background: var(--pal-charcoal);
-  box-shadow: 8px 9px 18px rgba(0, 0, 0, 0.36);
+  box-shadow: none;
   transform: skewY(-3deg);
 }
 
@@ -381,7 +381,7 @@
 .receivingCarton::after {
   content: "";
   position: absolute;
-  background: rgba(220, 203, 174, 0.38);
+  background: var(--pal-taupe);
 }
 
 .receivingCarton::before { inset: 0 auto 0 48%; width: 12%; }
@@ -393,8 +393,8 @@
   bottom: 12%;
   width: 32%;
   height: 24%;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(243, 241, 233, 0.82);
+  border: 1px solid var(--pal-ivory);
+  background: var(--pal-ivory);
 }
 
 .barcode {
@@ -413,12 +413,12 @@
   position: absolute;
   z-index: 1;
   bottom: 20%;
-  background: rgba(226, 231, 230, 0.72);
+  background: var(--pal-ivory);
 }
 
 .itemBottle { left: 12%; width: 12%; height: 25%; border-radius: 4px 4px 2px 2px; }
 .itemBottle::before { content: ""; position: absolute; inset: -12% 25% auto; height: 14%; background: inherit; }
-.itemBox { right: 9%; width: 17%; height: 20%; border: 1px solid rgba(255, 255, 255, 0.22); }
+.itemBox { right: 9%; width: 17%; height: 20%; border: 1px solid var(--pal-ivory); }
 
 .scanShade {
   position: absolute;
@@ -449,7 +449,7 @@
   inset: 50% 18% auto;
   height: 1px;
   background: var(--hovin-logo-blue);
-  box-shadow: 0 0 9px var(--hovin-logo-blue);
+  box-shadow: none;
 }
 
 .cameraView p {
@@ -457,7 +457,7 @@
   inset: auto 0 9px;
   margin: 0;
   color: var(--pal-ivory);
-  font-size: 5px;
+  font-size: 11px;
   font-weight: 700;
   text-align: center;
 }
@@ -466,13 +466,13 @@
   display: grid;
   gap: 2px;
   padding: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--pal-ivory);
   background: var(--pal-black);
 }
 
-.scanResult span { color: var(--hovin-logo-blue); font: 700 4px var(--font-mono); letter-spacing: 0.08em; }
-.scanResult strong { color: var(--pal-ivory); font-size: 7px; }
-.scanResult small { color: rgba(255, 255, 255, 0.66); font-size: 4.5px; }
+.scanResult span { color: var(--hovin-logo-blue); font: 700 11px var(--font-mono); letter-spacing: 0.08em; }
+.scanResult strong { color: var(--pal-ivory); font-size: 11px; }
+.scanResult small { color: var(--pal-ivory); font-size: 11px; }
 
 .shutter {
   display: grid;
@@ -506,7 +506,7 @@
   inset-block-start: 84px;
   inset-inline-start: -5px;
   height: 50px;
-  box-shadow: 0 58px 0 var(--pal-charcoal);
+  box-shadow: none;
 }
 
 .powerButton {
@@ -568,15 +568,15 @@ background: var(--pal-charcoal);
   display: block;
   padding: 1px 4px 0;
   color: var(--hv-text-secondary);
-  font-size: 4px;
+  font-size: 11px;
 }
 
 /* iPhone-shaped frame: rounded titanium body, thin even bezel, Dynamic Island, home indicator, side buttons */
-.phone { width: 200px; height: 432px; padding: 6px; border: 0; border-radius: 46px !important; background: var(--pal-charcoal); box-shadow: 0 24px 48px rgba(38, 32, 39, 0.35), inset 0 0 0 1.5px var(--pal-charcoal), inset 0 0 0 3px var(--pal-black); }
+.phone { width: 200px; height: 432px; padding: 6px; border: 0; border-radius: 46px !important; background: var(--pal-charcoal); box-shadow: none; }
 .screen { border: 0; border-radius: 40px !important; }
 .dynamicIsland { inset-block-start: 11px; width: 58px; height: 17px; }
 .statusBar { min-height: 36px; padding: 12px 20px 0; }
-.volumeButtons { position: absolute; left: -3px; right: auto; top: 112px; width: 3px; height: 30px; border-radius: 2px 0 0 2px !important; background: var(--pal-charcoal); box-shadow: 0 40px 0 0 var(--pal-charcoal); }
+.volumeButtons { position: absolute; left: -3px; right: auto; top: 112px; width: 3px; height: 30px; border-radius: 2px 0 0 2px !important; background: var(--pal-charcoal); box-shadow: none; }
 .volumeButtons::before { content: ""; position: absolute; left: 0; top: -38px; width: 3px; height: 16px; border-radius: 2px 0 0 2px !important; background: var(--pal-charcoal); }
 .powerButton { position: absolute; right: -3px; left: auto; top: 140px; width: 3px; height: 52px; border-radius: 0 2px 2px 0 !important; background: var(--pal-charcoal); }
 .homeIndicator { width: 66px; height: 4px; margin: 6px auto 8px; border-radius: 3px !important; background: var(--pal-black); flex: none; }
@@ -596,3 +596,11 @@ background: var(--pal-charcoal);
 .screen[data-hovin-set="final"] .verified { color: var(--f-chip); border-color: var(--f-chip); background: transparent; }
 .screen[data-hovin-set="final"] .appHeader svg, .screen[data-hovin-set="final"] .statusBar { color: var(--f-ok); }
 .screen[data-hovin-set="final"] .statusBar { color: var(--f-chip); }
+
+/* Owner design application, 2026-12-08. */
+
+.phone { width:280px; min-height:560px; height:auto; box-sizing:border-box; background:var(--pal-charcoal); border:1px solid var(--pal-gray); }
+.screen { min-height:548px; overflow:visible; border:1px solid var(--pal-gray); }
+.statusBar { font-size:11px; padding-top:26px; }
+.screen :is(p,li) { font-size:15px; }
+

@@ -80,7 +80,7 @@
 
 .line {
   margin: 16px 0 0;
-  font-size: 15px;
+  font-size: 15.0px;
   line-height: 1.5;
   color: var(--on-quiet);
   max-inline-size: 42ch;
@@ -119,7 +119,7 @@
 }
 
 .beatLabel {
-  font-size: 12px;
+  font-size: 12.0px;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -161,7 +161,7 @@
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0;
   text-transform: none;
   color: var(--on-quiet);
@@ -186,7 +186,7 @@
 }
 
 .headRow {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0;
   text-transform: none;
   color: var(--board-ink);
@@ -198,7 +198,7 @@
 }
 
 .headRow > .colNum {
-  border-block-end: 1px solid rgb(242 238 232 / 18%);
+  border-block-end: 1px solid var(--pal-ivory);
 }
 
 .headRow > .colItem,
@@ -209,7 +209,7 @@
 }
 
 .row {
-  font-size: 13px;
+  font-size: 13.0px;
   font-variant-numeric: tabular-nums;
   will-change: opacity, transform;
 }
@@ -231,7 +231,7 @@
   white-space: nowrap;
   font-weight: 500;
   padding-inline: 18px 10px;
-  border-block-end: 1px solid rgb(180 172 161 / 45%);
+  border-block-end: 1px solid var(--pal-taupe);
 }
 
 .colNum {
@@ -247,20 +247,20 @@
   color: var(--ink);
   font-weight: 600;
   padding-inline: 9px;
-  border-block-end: 1px solid rgb(180 172 161 / 45%);
+  border-block-end: 1px solid var(--pal-taupe);
 }
 
 .unit {
   color: var(--board-ink);
   padding-inline: 9px;
-  border-block-end: 1px solid rgb(180 172 161 / 45%);
+  border-block-end: 1px solid var(--pal-taupe);
 }
 
 .total {
   color: var(--ink);
   font-weight: 600;
   padding-inline: 9px;
-  border-block-end: 1px solid rgb(180 172 161 / 45%);
+  border-block-end: 1px solid var(--pal-taupe);
 }
 
 .colTicks {
@@ -269,7 +269,7 @@
   justify-content: flex-end;
   gap: 4px;
   padding-inline: 12px 18px;
-  border-block-end: 1px solid rgb(180 172 161 / 45%);
+  border-block-end: 1px solid var(--pal-taupe);
 }
 
 .tick {
@@ -280,9 +280,9 @@
   transform-origin: center;
 }
 
-.tick[data-won="true"] { background: var(--pal-sage) !important; box-shadow: 0 0 0 1px var(--pal-sage) !important;
+.tick[data-won="true"] { background: var(--pal-sage) !important; box-shadow: none;
   background: var(--ink);
-  box-shadow: 0 0 0 1px var(--ink);
+  box-shadow: none;
 }
 
 /* ---------- footer ---------- */
@@ -312,10 +312,10 @@
 }
 
 .footLabel {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0;
   text-transform: none;
-  color: rgb(242 238 232 / 55%);
+  color: var(--pal-ivory);
 }
 
 .totalValue {
@@ -415,7 +415,7 @@
   }
 
   .beatLabel {
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   /* the copy column has to fit one screen at this width */
@@ -429,7 +429,7 @@
   }
 
   .beatLabelText {
-    font-size: 9.5px;
+    font-size: 11px;
   }
 
   .headRow,
@@ -440,7 +440,7 @@
   }
 
   .headRow {
-    font-size: 8.5px;
+    font-size: 11px;
   }
 
   .headRow > .colItem,
@@ -486,11 +486,11 @@
   }
 
   .totalValue {
-    font-size: 22px;
+    font-size: 22.0px;
   }
 
   .checksValue {
-    font-size: 17px;
+    font-size: 17.0px;
   }
 
   .note {
@@ -519,3 +519,15 @@
 .headRow > .colNum, .headRow .unit { color: var(--pal-ivory); }
 .row > .colNum, .row .unit, .row .total, .total, .unit { color: var(--pal-charcoal); }
 .footRow .totalValue { color: var(--pal-sage) !important; }
+
+/* Owner design application, 2026-12-08. */
+
+.title,.close { text-wrap:balance; color:var(--pal-ivory); }
+.board { background:var(--pal-charcoal); color:var(--pal-ivory); }
+.row .colItem,.row .colNum,.headRow .colItem,.headRow .colNum { color:var(--pal-ivory); }
+.beatLabel,.beatLabelText,.footLabel,.headRow { font-size:11px; }
+.totalValue,.checksValue { color:var(--pal-sage); }
+.line { font-size:15px; }
+
+/* Owner pass 2026-12-09: solver decision plate under the beats. */
+.plate { margin-top: 26px; }

@@ -330,7 +330,7 @@
   align-items: center;
   gap: 10px;
   color: var(--hv-text-primary);
-  font-size: 16px;
+  font-size: 16.0px;
   font-weight: 750;
   text-decoration: none;
   white-space: nowrap;
@@ -338,13 +338,13 @@
 
 .brand :global(.hv-brand-lockup) {
   color: var(--hv-text-primary);
-  font-size: 18px;
+  font-size: 18.0px;
   letter-spacing: 0;
   text-transform: none;
 }
 
 .brand :global(.hv-brand-lockup small) {
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: .16em;
 }
 
@@ -375,7 +375,7 @@
   min-height: 40px;
   align-items: center;
   color: var(--hv-text-primary);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 700;
   letter-spacing: 0;
   text-decoration: none;
@@ -417,7 +417,7 @@
   background: transparent;
   color: inherit;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 12.0px;
   font-weight: 600;
 }
 
@@ -466,7 +466,7 @@
   border: 1px solid var(--hv-border-subtle);
   background-color: transparent;
   color: var(--hv-text-primary);
-  font-size: 12px;
+  font-size: 12.0px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -488,7 +488,7 @@
   gap: 8px;
   padding: 12px;
   color: var(--hv-text-secondary);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 700;
   cursor: default;
 }
@@ -496,7 +496,7 @@
 .unavailableMoreItem small {
   color: var(--hv-text-secondary);
   font-family: var(--font-mono), monospace;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
@@ -519,7 +519,7 @@
   border: 1px solid var(--hv-border-subtle);
   background-color: transparent;
   color: var(--hv-text-primary);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 700;
   text-decoration: none;
   transition: border-color .16s, color .16s;
@@ -540,7 +540,7 @@
   border: 1px solid var(--hv-button-bg);
   background: var(--hv-button-bg);
   color: var(--hv-button-text);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 750;
   text-decoration: none;
   white-space: nowrap;
@@ -564,7 +564,7 @@
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 14.0px;
   list-style: none;
 }
 
@@ -702,7 +702,7 @@
     margin: 0;
     color: var(--hv-text-secondary);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0;
     line-height: 1.4;
@@ -711,7 +711,7 @@
 
   .drawerHeader strong {
     color: var(--hv-text-primary);
-    font-size: 16px;
+    font-size: 16.0px;
     line-height: 1.35;
   }
 
@@ -779,7 +779,7 @@
     padding: 12px 14px;
     background: var(--hv-bg-surface);
     color: var(--hv-text-primary);
-    font-size: 14px;
+    font-size: 14.0px;
     font-weight: 650;
     text-decoration: none;
   }
@@ -792,7 +792,7 @@
     min-height: 48px;
     padding: 12px 14px;
     background: var(--hv-bg-surface);
-    font-size: 14px;
+    font-size: 14.0px;
   }
 
   .drawerLinks .unavailableMoreItem + a {
@@ -859,7 +859,7 @@
 @media (max-width: 480px) {
   .brand {
     gap: 6px;
-    font-size: 13px;
+    font-size: 13.0px;
   }
 
   .inner {
@@ -957,24 +957,24 @@
 .nav .brand, .brand { color:var(--pal-ivory) !important; }
 .desktop a { color:var(--pal-ivory) !important; } .desktop a:hover { color:var(--pal-ivory) !important; text-decoration:underline; }
 .desktop summary { color:var(--pal-ivory) !important; }
-.signIn { background:transparent !important; color:var(--pal-ivory) !important; border:1px solid rgba(180,172,161,.45); }
+.signIn { background:transparent !important; color:var(--pal-ivory) !important; border:1px solid var(--pal-taupe); }
 .signIn:hover { background:var(--pal-black) !important; border-color:var(--pal-ivory) !important; }
-.dropdownPanel { background:var(--pal-charcoal) !important; border-color:rgba(180,172,161,.24) !important; box-shadow:0 8px 20px rgba(0,0,0,.4) !important; }
+.dropdownPanel { background:var(--pal-charcoal) !important; border-color:var(--pal-taupe) !important; box-shadow: none; }
 .dropdownPanel a:hover,.mobile a:hover { background:var(--pal-black) !important; }
-.toggle { border-color:rgba(180,172,161,.45) !important; color:var(--pal-ivory) !important; background:transparent !important; }
-.mobile { border-top-color:rgba(180,172,161,.22) !important; background:var(--pal-charcoal) !important; }
+.toggle { border-color:var(--pal-taupe) !important; color:var(--pal-ivory) !important; background:transparent !important; }
+.mobile { border-top-color:var(--pal-taupe) !important; background:var(--pal-charcoal) !important; }
 .mobile a { color:var(--pal-ivory) !important; }
 /* one wordmark, one variant: the paper mark on the dark header, the ink mark hidden */
 .nav :global(.hv-brand-logo-ink), .brand :global(.hv-brand-logo-ink) { display:none !important; }
 .nav :global(.hv-brand-logo-paper), .brand :global(.hv-brand-logo-paper) { display:block !important; }
 /* search: hairline border, ivory text, no fill */
-.searchForm { background:transparent !important; border:1px solid rgba(180,172,161,.45) !important; color:var(--pal-ivory) !important; }
+.searchForm { background:transparent !important; border:1px solid var(--pal-taupe) !important; color:var(--pal-ivory) !important; }
 .searchForm input { color:var(--pal-ivory) !important; }
 .searchForm input::placeholder { color:var(--pal-gray) !important; opacity:1; }
 .searchForm .searchIcon { color:var(--pal-gray) !important; }
-.searchForm button { background:transparent !important; border:1px solid rgba(180,172,161,.45) !important; color:var(--pal-ivory) !important; }
+.searchForm button { background:transparent !important; border:1px solid var(--pal-taupe) !important; color:var(--pal-ivory) !important; }
 .searchForm button:hover { border-color:var(--pal-ivory) !important; }
-.searchTrigger { color:var(--pal-ivory) !important; border-color:rgba(180,172,161,.45) !important; }
+.searchTrigger { color:var(--pal-ivory) !important; border-color:var(--pal-taupe) !important; }
 
 /* The 8x8 square before the wordmark is stone taupe, not gold: the owner moved
    gold off the wordmark on 2026-12-08 23:04. */
@@ -993,7 +993,7 @@
 .desktop a[data-active="1"] { position: relative; }
 
 /* The menu toggle and any icon button in the dark header read in ivory. */
-.nav :global(.nav-menu-toggle) { color:var(--pal-ivory) !important; border-color:rgba(180,172,161,.45) !important; background:transparent !important; }
+.nav :global(.nav-menu-toggle) { color:var(--pal-ivory) !important; border-color:var(--pal-taupe) !important; background:transparent !important; }
 .nav button svg, .nav a svg { color:var(--pal-ivory) !important; stroke:var(--pal-ivory) !important; }
 
 /* One brand per screen: while the hero is in view, its lockup is the only mark. */
