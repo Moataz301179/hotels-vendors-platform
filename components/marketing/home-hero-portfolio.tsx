@@ -95,7 +95,8 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
 
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
-      <SlideUp className={styles.head}>
+      <div className={styles.top}>
+        <SlideUp className={styles.head}>
         <h1 id="home-hero-title">
           {T("The full procurement system built for Egyptian hotels.", "نظام المشتريات الكامل المبني للفنادق المصرية.")}
         </h1>
@@ -107,7 +108,19 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
           <Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>
           <Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>
         </div>
-      </SlideUp>
+        </SlideUp>
+        <figure className={styles.portrait}>
+          <Image
+            src="/hero-entrance.jpg"
+            width={720}
+            height={900}
+            priority
+            sizes="(max-width: 900px) 100vw, 520px"
+            className={styles.portraitImg}
+            alt={T("Lit hotel entrance at night, glass doors and warm stone walls", "مدخل فندق مضاء ليلا، أبواب زجاجية وجدران حجرية دافئة")}
+          />
+        </figure>
+      </div>
 
       <div className={styles.book} ref={wrap}>
         <div className={styles.stage}>
@@ -185,11 +198,6 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
               <HovinReceivingDemo play={phoneOn} set="final" />
               <p className={styles.phoneCap}>{T("HOVIN receiving screen", "شاشة الاستلام في HOVIN")}</p>
             </div>
-          </div>
-          <div className={styles.cover} ref={cover}>
-            <Image src="/atelier-lobby.jpg" alt={T("Lounge seating and chandeliers inside a hotel", "مقاعد وثريات داخل فندق")} fill priority sizes="100vw" className={styles.coverPhoto} />
-            <div className={styles.coverScrim} />
-            <p className={styles.scrollHint} aria-hidden="true">{T("Scroll", "مرر للأسفل")}</p>
           </div>
         </div>
       </div>

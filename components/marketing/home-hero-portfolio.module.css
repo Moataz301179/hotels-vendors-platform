@@ -15,11 +15,11 @@
 .head {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   max-width: 920px;
-  margin: 0 auto;
+  margin: 0;
   padding: clamp(40px, 6vw, 72px) clamp(18px, 4vw, 34px) clamp(26px, 3.4vw, 40px);
-  text-align: center;
+  text-align: left;
 }
 .head h1 {
   margin: 0 0 16px;
@@ -32,7 +32,7 @@
   line-height: 1.05;
   text-wrap: balance;
 }
-.head h1 em { color: var(--muted); font-style: italic; }
+.head h1 em { color: var(--muted); font-style: normal; font-weight: 600; }
 .leadLine {
   margin: 0 0 6px;
   max-width: 640px;
@@ -44,10 +44,11 @@
 }
 .tagline {
   margin: 0;
-  color: var(--ink);
-  font-family: var(--hv-serif);
-  font-size: clamp(19px, 2.4vw, 26px);
-  font-style: italic;
+  color: var(--muted);
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.01em;
 }
 .ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
 .ctaPrimary, .ctaSecondary {
@@ -62,7 +63,7 @@
 .hero a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 /* ===== book-cover hero: lobby cover flips up (rotateX, hinged at the top) to reveal the dashboard, then the HOVIN phone pops up beside it ===== */
-.book { position: relative; height: 420vh; }
+.book { position: relative; height: 200vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; max-width: none; margin: 0; padding: 0; overflow: hidden; perspective: 1800px; perspective-origin: 50% 0%; background: #CFCCD1; }
 .dashLayer { position: absolute; inset: 0; display: grid; place-items: center; padding: 84px clamp(14px, 4vw, 40px) 56px; }
 .dash {
@@ -117,12 +118,12 @@
 .foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
 .scanZone { margin-top: 14px; border: 1.5px dashed #B9B0BB; border-radius: 10px; padding: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12.5px; color: var(--muted); }
 
-.cover { position: absolute; inset: 0; transform-origin: 50% 0%; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; z-index: 3; box-shadow: 0 40px 80px rgba(0,0,0,.35); }
+.cover { background: #F2EEE8; border: 1px solid #B4ACA1; position: absolute; inset: 0; transform-origin: 50% 0%; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; z-index: 3; box-shadow: 0 40px 80px rgba(0,0,0,.35); }
 .coverPhoto { object-fit: cover; object-position: 50% 45%; }
 .coverScrim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(20,15,22,.5) 100%); }
 .scrollHint {
   position: absolute; z-index: 1; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center;
-  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #F1ECF3;
+  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
 }
 
 /* phone pops up beside the dashboard, never covering its middle */
@@ -371,3 +372,23 @@
 /* top areas = sidebar colour */
 .dash, .dashMain { --d-page: #222325; background: #222325; }
 .webBar { background: #222325; }
+
+
+/* ===== two-column hero top: type one side, tall portrait beside it, image at its own 720x900 ===== */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 520px);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 72px) clamp(18px, 4vw, 34px) clamp(26px, 3.4vw, 40px);
+}
+.top .head { padding: 0; margin: 0; max-width: none; }
+.portrait { margin: 0; justify-self: end; width: 100%; max-width: 520px; }
+.portraitImg { display: block; width: 100%; height: auto; border-radius: 2px; }
+
+@media (max-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .portrait { justify-self: stretch; max-width: 100%; }
+}
