@@ -9,23 +9,23 @@ import { useEffect, useRef, type ReactNode } from "react";
 type Card = { id: string; src: string; w: number; h: number; fw: number; fh: number; x: number; y: number; r: number };
 
 const CARDS: Card[] = [
-  { id: "m6", src: "/hv-hero/m6.jpeg", w: 300, h: 200, fw: 735, fh: 490, x: -86, y: 236, r: -5 },
-  { id: "m1", src: "/hv-hero/m1.jpeg", w: 236, h: 314, fw: 736, fh: 981, x: 108, y: 30, r: 4 },
-  { id: "m2", src: "/hv-hero/m2.jpeg", w: 224, h: 336, fw: 736, fh: 1104, x: 296, y: 126, r: -4 },
-  { id: "m3", src: "/hv-hero/m3.jpeg", w: 232, h: 348, fw: 736, fh: 1104, x: 492, y: 34, r: 3 },
-  { id: "m4", src: "/hv-hero/m4.jpeg", w: 228, h: 342, fw: 736, fh: 1104, x: 900, y: 24, r: -3 },
-  { id: "m7", src: "/hv-hero/m7.jpeg", w: 244, h: 305, fw: 736, fh: 920, x: 1078, y: 156, r: 4 },
-  { id: "m5", src: "/hv-hero/m5.jpeg", w: 238, h: 317, fw: 736, fh: 981, x: 1278, y: 20, r: -4 },
+  { id: "m6", src: "/hv-hero/m6.jpeg", w: 186, h: 124, fw: 735, fh: 490, x: -53, y: 93, r: -5 },
+  { id: "m1", src: "/hv-hero/m1.jpeg", w: 146, h: 195, fw: 736, fh: 981, x: 67, y: 7, r: 4 },
+  { id: "m2", src: "/hv-hero/m2.jpeg", w: 139, h: 208, fw: 736, fh: 1104, x: 184, y: 48, r: -4 },
+  { id: "m3", src: "/hv-hero/m3.jpeg", w: 144, h: 216, fw: 736, fh: 1104, x: 305, y: 11, r: 3 },
+  { id: "m4", src: "/hv-hero/m4.jpeg", w: 141, h: 212, fw: 736, fh: 1104, x: 558, y: 6, r: -3 },
+  { id: "m7", src: "/hv-hero/m7.jpeg", w: 151, h: 189, fw: 736, fh: 920, x: 668, y: 57, r: 4 },
+  { id: "m5", src: "/hv-hero/m5.jpeg", w: 148, h: 197, fw: 736, fh: 981, x: 792, y: 5, r: -4 },
 ];
 
 const FACES = [
-  { src: "/hv-hero/m1.jpeg", fw: 736, fh: 981, alt: "Buffet counter" },
-  { src: "/hv-hero/m2.jpeg", fw: 736, fh: 1104, alt: "Breakfast buffet" },
-  { src: "/hv-hero/m3.jpeg", fw: 736, fh: 1104, alt: "Commercial kitchen" },
-  { src: "/hv-hero/m4.jpeg", fw: 736, fh: 1104, alt: "Bathroom amenities" },
-  { src: "/hv-hero/m5.jpeg", fw: 736, fh: 981, alt: "Poolside lounger" },
-  { src: "/hv-hero/m6.jpeg", fw: 735, fh: 490, alt: "Tabletop flat lay" },
-  { src: "/hv-hero/m7.jpeg", fw: 736, fh: 920, alt: "Housekeeping linen" },
+  { src: "/hv-hero/m1.jpeg", fw: 736, fh: 981, alt: "Buffet counter", line: "Buffet stock, priced per item." },
+  { src: "/hv-hero/m2.jpeg", fw: 736, fh: 1104, alt: "Breakfast buffet", line: "Breakfast supply, one order." },
+  { src: "/hv-hero/m3.jpeg", fw: 736, fh: 1104, alt: "Commercial kitchen", line: "Kitchen equipment, sourced and tracked." },
+  { src: "/hv-hero/m4.jpeg", fw: 736, fh: 1104, alt: "Bathroom amenities", line: "Amenities, restocked on time." },
+  { src: "/hv-hero/m5.jpeg", fw: 736, fh: 981, alt: "Poolside lounger", line: "Poolside stock, one order." },
+  { src: "/hv-hero/m6.jpeg", fw: 735, fh: 490, alt: "Tabletop flat lay", line: "Tableware, matched to the menu." },
+  { src: "/hv-hero/m7.jpeg", fw: 736, fh: 920, alt: "Housekeeping linen", line: "Linen, counted per order." },
 ];
 
 const HOLD = 560;
@@ -35,30 +35,33 @@ const TILT = 10;
 
 const CSS = `
 .hvch{--k:1;position:relative;width:100%;background:#171615;color:#F7F5EE;overflow:clip}
-.hvch-inner{position:relative;max-width:1440px;margin:0 auto;padding:calc(44px * var(--k)) 24px 0;text-align:center}
+.hvch-inner{position:relative;max-width:1440px;margin:0 auto;padding:clamp(20px,2.6vh,44px) 24px 0;text-align:center}
 .hvch-mark{display:inline-flex;align-items:center;justify-content:center;margin:0 auto}
 .hvch-mark img{display:block;width:168px;height:39px}
-.hvch h1{margin:calc(30px * var(--k)) auto 0;max-width:1080px;font:500 clamp(38px,4.7vw,68px)/1.04 "HVPJS",system-ui,-apple-system,sans-serif;letter-spacing:-0.015em;color:#F7F5EE;text-wrap:balance}
-.hvch-sub{margin:18px auto 0;max-width:560px;font:400 clamp(16px,1.35vw,20px)/1.5 "HVPJS",system-ui,sans-serif;color:#B8B2A6}
-.hvch-ctas{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.hvch h1{margin:clamp(14px,2.4vh,30px) auto 0;max-width:1080px;font:500 clamp(38px,4.7vw,68px)/1.04 "HVPJS",system-ui,-apple-system,sans-serif;letter-spacing:-0.015em;color:#F7F5EE;text-wrap:balance}
+.hvch-sub{margin:14px auto 0;max-width:560px;font:400 clamp(16px,1.35vw,20px)/1.5 "HVPJS",system-ui,sans-serif;color:#B8B2A6}
+.hvch-ctas{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
 .hvch-pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border-radius:999px;font:500 12px/1 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease}
 .hvch-pill.primary{background:#F7F5EE;color:#171615;border:1px solid #F7F5EE}
 .hvch-pill.primary:hover{background:#EFECE3;color:#171615;border-color:#EFECE3}
 .hvch-pill.secondary{background:transparent;color:#F7F5EE;border:1px solid #6A665E}
 .hvch-pill.secondary:hover{border-color:#B8B2A6;color:#F7F5EE}
 .hvch-pill:focus-visible{outline:2px solid #F7F5EE;outline-offset:2px}
-.hvch-band{position:relative;width:100%;height:calc(520px * var(--k));margin-top:calc(48px * var(--k));overflow:visible}
+.hvch-band{position:relative;width:100%;height:calc(310px * var(--k));margin-top:clamp(14px,2.2vh,32px);overflow:visible}
 .hvch-card{position:absolute;margin:0;overflow:hidden;border-radius:0;background:#18181B;outline:1px solid #2F2F35;outline-offset:-1px}
 .hvch-card img{display:block;width:100%;height:100%;object-fit:contain}
 .hvch-pin{position:relative}
-.hvch-stage{position:sticky;top:0;height:92vh;min-height:560px;display:flex;align-items:center;justify-content:center;perspective:1300px;perspective-origin:50% 50%;overflow:visible}
-.hvch-face{position:absolute;left:50%;top:50%;margin:0;transform-origin:50% 50%;backface-visibility:visible;opacity:0;pointer-events:none;will-change:transform}
-.hvch-shot{position:relative;display:block;margin:0;overflow:hidden;background:#18181B;outline:1px solid #2F2F35;outline-offset:-1px}
+.hvch-stage{position:sticky;top:0;height:100svh;min-height:560px;display:flex;align-items:center;justify-content:center;perspective:1300px;perspective-origin:50% 50%;overflow:hidden;padding:20px 24px}
+.hvch-layout{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:min(1260px,100%);min-height:100%}
+.hvch-face{position:relative;grid-area:1/1;justify-self:center;align-self:center;margin:0;display:flex;flex-direction:column;align-items:flex-start;transform-origin:50% 50%;backface-visibility:visible;opacity:0;pointer-events:none;will-change:transform}
+.hvch-shot{position:relative;display:block;margin:0;overflow:hidden;background:#18181B;outline:1px solid #2F2F35;outline-offset:-1px;flex:0 0 auto}
 .hvch-shot img{display:block;width:100%;height:100%;object-fit:contain}
 .hvch-shade{position:absolute;inset:0;pointer-events:none;opacity:0}
-.hvch-marks{max-width:1120px;margin:0 auto;padding:0 0 40px}
+.hvch-line{margin-top:16px;font:400 clamp(18px,1.8vw,28px)/1.35 "HVPJS",system-ui,-apple-system,sans-serif;letter-spacing:-0.01em;color:#F7F5EE;text-wrap:balance;text-align:left;max-width:520px}
+.hvch-line-note{display:block;margin-top:10px;font:500 10px/1.4 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.16em;text-transform:uppercase;color:#B8B2A6}
+.hvch-marks{max-width:1120px;margin:0 auto;padding:10px 0 28px}
 .hvch-rule{height:1px;background:#B6923B;max-width:1120px;margin:0 auto}
-.hvch-cap{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px auto 18px;font:500 11px/1 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.14em;text-transform:uppercase;color:#EFECE3}
+.hvch-cap{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px auto 14px;font:500 11px/1 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.14em;text-transform:uppercase;color:#EFECE3}
 .hvch-dot{width:3px;height:3px;border-radius:999px;background:#B6923B;flex:0 0 auto}
 .hvch-markrow{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:start;gap:10px 48px}
 .hvch-markrow + .hvch-markrow{margin-top:10px}
@@ -68,13 +71,15 @@ const CSS = `
 @media (max-width:900px){
   .hvch{--k:0.62}
   .hvch-markrow{grid-template-columns:repeat(2,max-content);gap:10px 28px}
+  .hvch-face{align-items:center}
+  .hvch-line{text-align:center}
 }
 @media (max-width:767px){
   .hvch-inner{padding:32px 16px 0}
   .hvch h1{font-size:clamp(34px,8.5vw,38px);max-width:340px}
   .hvch-sub{font-size:15px;max-width:320px}
   .hvch-pill{min-height:44px;padding:0 20px}
-  .hvch-band{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+  .hvch-band{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
   .hvch-card{position:relative !important;left:auto !important;top:auto !important;width:100% !important;height:auto !important;transform:none !important}
   .hvch-card img{width:100%;height:auto}
   .hvch-pin{display:none}
@@ -91,14 +96,14 @@ const CSS = `
 
 function faceStyle(fw: number, fh: number) {
   const maxW = 460;
-  const maxH = 560;
+  const maxH = 620;
   let w = maxW;
   let h = Math.round((w * fh) / fw);
   if (h > maxH) {
     h = maxH;
     w = Math.round((h * fw) / fh);
   }
-  return { width: `${w}px`, height: `${h}px`, marginLeft: `${-w / 2}px`, marginTop: `${-h / 2}px` };
+  return { width: `${w}px`, height: `${h}px`, maxWidth: "min(100%, 46vw)", maxHeight: "72svh" };
 }
 
 export function HomeHeroCollage({
@@ -149,6 +154,8 @@ export function HomeHeroCollage({
       const b = faces[base + 1];
       if (!a) return;
       const shade = Math.sin(Math.PI * ease);
+      const activeIndex = t > 0.5 && b ? base + 1 : base;
+      void activeIndex;
 
       a.style.display = "block";
       a.style.opacity = "1";
@@ -205,7 +212,7 @@ export function HomeHeroCollage({
         place(0);
         return;
       }
-      pin.style.height = `${HOLD + (faces.length - 1) * PER + Math.round(window.innerHeight * 0.92)}px`;
+      pin.style.height = `${HOLD + (faces.length - 1) * PER + Math.round(window.innerHeight * 1.0)}px`;
       const top = pin.offsetTop;
       const y = Math.max(0, window.scrollY - top);
       if (y < HOLD) {
@@ -292,15 +299,21 @@ export function HomeHeroCollage({
 
         <div className="hvch-pin">
           <div className="hvch-stage" aria-hidden="true">
-            {FACES.map((f, i) => (
-              <figure className="hvch-face" data-face={i} key={f.src} style={faceStyle(f.fw, f.fh)}>
-                <div className="hvch-shot" style={{ width: "100%", height: "100%" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={f.src} width={f.fw} height={f.fh} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
-                  <span className="hvch-shade" aria-hidden="true" />
-                </div>
-              </figure>
-            ))}
+            <div className="hvch-layout">
+              {FACES.map((f, i) => (
+                <figure className="hvch-face" data-face={i} key={f.src}>
+                  <div className="hvch-shot" style={faceStyle(f.fw, f.fh)}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={f.src} width={f.fw} height={f.fh} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                    <span className="hvch-shade" aria-hidden="true" />
+                  </div>
+                  <figcaption className="hvch-line">
+                    {(f as { line: string }).line}
+                    <span className="hvch-line-note">HotelsVendors</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
 
