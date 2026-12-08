@@ -46,7 +46,8 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
     // A verified email can recover only a public Hotel or Vendor legacy row.
     // Admin and partner roles require an explicit Clerk subject binding; a
     // new test identity must never inherit elevated access from an old email.
-    if (!user.clerkUserId) {
+    const needsBind = !user.clerkUserId;
+    if (needsBind) {
       // A partner account an administrator provisioned (a funder console
       // account) carries no Clerk subject until its person first signs in. It
       // may bind only because the row is already tied to a partner record, so
@@ -60,22 +61,28 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
       // the endpoint answered 409 on every choice.
       const signupIntent = roleHint ?? String(cu.unsafeMetadata?.platformRole || "").toUpperCase();
       if (signupIntent && signupIntent !== user.platformRole) return null;
+    }
 
-      // Legacy public identities are bound at their first verified Clerk
-      // session. The conditional write is deliberate: concurrent sessions
-      // cannot replace a subject that has already claimed this account.
+    // The bind happens only where access is granted. Writing clerkUserId to a row that is then
+    // refused leaves a soft-deleted or suspended account claimed by a session that cannot use it.
+    // The conditional write is deliberate: concurrent sessions cannot replace a subject that has
+    // already claimed this account.
+    const row = user;
+    const grant = async () => {
+      if (!needsBind) return row;
       const bound = await prisma.user.updateMany({
-        where: { id: user.id, clerkUserId: null },
+        where: { id: row.id, clerkUserId: null },
         data: { clerkUserId: userId },
       });
       if (bound.count !== 1) return null;
-      user = { ...user, clerkUserId: userId };
-    }
+      return { ...row, clerkUserId: userId };
+    };
+
     if (user.deletedAt) return null;
-    if (user.status === "PENDING_VERIFICATION") return allowPending ? user : null;
+    if (user.status === "PENDING_VERIFICATION") return allowPending ? await grant() : null;
     if (user.status !== "ACTIVE") return null;
     if (!isVerified) return null;
-    return user;
+    return await grant();
   }
 
   // Operational identity resolution must never create or return a pending account.

@@ -57,8 +57,13 @@ export async function POST(req: Request) {
       // Role, permissions and the owner assignment come from the one owner-role module, so this
       // route cannot drift from it. The hotel row is attached here; the module sets role and roleId.
       const owner = await ensureHotelOwnerRole(tx, { tenantId: u.tenantId, userId: u.id });
+      // The module declines when the tenant already has an owner. Honour that: link the hotel row,
+      // but do not promote a second owner over the first.
       // Leave account status untouched: getActor denies operational access until verification.
-      await tx.user.update({ where: { id: u.id }, data: { hotelId: hotel.id, role: 'OWNER', roleId: owner.roleId } });
+      await tx.user.update({
+        where: { id: u.id },
+        data: owner.assigned ? { hotelId: hotel.id, role: 'OWNER', roleId: owner.roleId } : { hotelId: hotel.id },
+      });
       const policy = await tx.procurementApprovalPolicy.create({data:{tenantId:u.tenantId,primaryApproverId:u.id,createdById:u.id}});
       const authority = await tx.authorityRule.create({data:{tenantId:u.tenantId,hotelId:hotel.id,role:'OWNER',action:'APPROVE',name:'Hotel owner approves every order'}});
       await appendAuditEntry({entityName:'PROCUREMENT_APPROVAL_POLICY',entityId:policy.id,actionType:'CREATED',tenantId:u.tenantId,actorId:u.id,actorRole:u.platformRole,changes:{primaryApproverId:u.id,authorityRuleId:authority.id,role:'OWNER',activation:'ACCOUNT_VERIFICATION_REQUIRED'}},tx);
