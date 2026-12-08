@@ -11,7 +11,7 @@
   --stone: #d8d0c2;
   --quiet: #6b5d6b;
   --tint: #c8beca;
-  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --serif: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
   /* the slide stays paper. The dark is a band behind the numeric columns and
@@ -25,13 +25,12 @@
 /* The scroll distance the motion plays over. */
 .track {
   position: relative;
-  block-size: 420vh;
+  block-size: auto;
 }
 
 .pin {
-  position: sticky;
-  top: 0;
-  min-block-size: 100vh;
+  position: static;
+  min-block-size: 0;
   display: flex;
   align-items: center;
   padding-block: clamp(32px, 6vh, 72px);

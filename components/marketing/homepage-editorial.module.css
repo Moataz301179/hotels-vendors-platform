@@ -1,5 +1,5 @@
 .page {
-  --font-editorial: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+  --font-editorial: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --home-paper: #EFEAE1;
   --home-ink: #262027;
   --home-stone: #D8D0C2;

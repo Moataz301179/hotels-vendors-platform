@@ -8420,7 +8420,7 @@ html[data-theme]:root{--blue:#262027;--blue-strong:#3A2F3C;--cobalt-600:#262027;
 :focus-visible{outline-color:#262027}
 
 /* rel3 inner-pages pass */
-:root{--hv-serif:"Iowan Old Style", Baskerville, "Times New Roman", serif}
+:root{--hv-serif:var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif)}
 .hv-public-page{background:#EFEAE1}
 .hv-public-hero,.hv-marketplace-hero{background:#251F28!important;color:#fff!important}
 .hv-public-hero h1,.hv-public-hero h2,.hv-marketplace-hero h1{color:#fff!important;font-family:var(--hv-serif)!important;font-weight:500}

@@ -11,7 +11,7 @@
   --stone: #d8d0c2;
   --quiet: #6b5d6b;
   --tint: #c8beca;
-  --serif: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  --serif: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
   background: var(--paper);

@@ -139,23 +139,32 @@ export function HomeSolverMotion({
       return;
     }
 
+    // The motion plays once, inside the section, when it comes into view.
+    // No tall track and no pinned full screen: the section keeps its own height.
     let raf = 0;
-    const read = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const distance = r.height - window.innerHeight;
-      setScrolled(distance > 0 ? clamp01(-r.top / distance) : 0);
+    let started = 0;
+    let finished = false;
+    const DURATION = 1800;
+    const tick = (ts: number) => {
+      if (!started) started = ts;
+      const t = Math.min(1, (ts - started) / DURATION);
+      setScrolled(t);
+      if (t < 1) raf = window.requestAnimationFrame(tick);
+      else finished = true;
     };
-    const onScroll = () => {
-      if (raf) return;
-      raf = window.requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !finished && !raf) {
+            raf = window.requestAnimationFrame(tick);
+          }
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      io.disconnect();
       if (raf) window.cancelAnimationFrame(raf);
     };
   }, [progress]);
