@@ -40,7 +40,8 @@ describe("hotel onboarding", () => {
       tenant: { update: m.tenantUpdate },
       hotel: { create: m.hotelCreate, findFirst:m.hotelFind },
       factoringCompany: { create: m.factoringCreate },
-      user: { update: m.userUpdate },
+      user: { update: m.userUpdate, findFirst: async ({ where }: { where: Record<string, any> }) => (where.OR ? null : { id: "hotel-user", role: null, roleId: null }) },
+      $executeRaw: async () => 0,
       onboardingProgress: { upsert: m.progressUpsert },
     }));
   });
@@ -79,7 +80,8 @@ describe("hotel onboarding", () => {
     m.transaction.mockImplementation((callback) => callback({
       tenant: { update: m.tenantUpdate },
       factoringCompany: { create: m.factoringCreate },
-      user: { update: m.userUpdate },
+      user: { update: m.userUpdate, findFirst: async () => null },
+      $executeRaw: async () => 0,
       onboardingProgress: { upsert: m.progressUpsert },
     }));
 

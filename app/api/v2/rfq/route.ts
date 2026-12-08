@@ -44,7 +44,7 @@ export async function POST(req:Request){
  const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
  if(user.platformRole!=="HOTEL")return NextResponse.json({error:"HOTEL_ROLE_REQUIRED"},{status:403});
  try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},'order:create');}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'RFQ_CREATE_PERMISSION_REQUIRED'},{status:403});throw error;}
- try{await requireFinancialAccess(user);}catch(error){if(error instanceof FinancialAccessDeniedError)return NextResponse.json({error:error.code},{status:403});throw error;}
+ try{await requireFinancialAccess(user,{allowPendingTenantRequest:true});}catch(error){if(error instanceof FinancialAccessDeniedError)return NextResponse.json({error:error.code},{status:403});throw error;}
  const idempotencyKey=req.headers.get('x-idempotency-key')?.trim()??'';
  if(!idempotencyKeyPattern.test(idempotencyKey))return NextResponse.json({error:'RFQ_IDEMPOTENCY_KEY_REQUIRED'},{status:400});
  const existing=await prisma.rfqRequest.findFirst({where:{tenantId:user.tenantId,buyerId:user.id,idempotencyKey,deletedAt:null}});
