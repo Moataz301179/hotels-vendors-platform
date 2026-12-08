@@ -121,12 +121,14 @@ export function HomeHeroCollage({
       faces.forEach((f) => {
         f.style.display = "none";
         f.style.pointerEvents = "none";
+        f.style.opacity = "0";
         f.style.transform = "rotateY(0deg)";
         f.style.opacity = "1";
       });
       const collage = faces[0];
       if (p < 1) {
         collage.style.display = "block";
+        collage.style.opacity = "1";
         collage.style.pointerEvents = "auto";
         return;
       }
@@ -140,6 +142,7 @@ export function HomeHeroCollage({
       if (!a) return;
       const shade = Math.sin(Math.PI * ease);     // peaks as the face passes edge on
       a.style.display = "block";
+      a.style.opacity = "1";
       a.style.pointerEvents = "auto";
       a.style.zIndex = "3";
       a.style.transform = `rotateY(${sign * 360 * ease}deg) rotateX(${-TILT * 0.5 * shade}deg)`;
@@ -150,6 +153,7 @@ export function HomeHeroCollage({
       }
       if (b && ease > 0.001) {
         b.style.display = "block";
+        b.style.opacity = "1";
         b.style.transform = `translateZ(${-DEPTH * (1 - ease)}px)`;
         const bs = shades[2 + base];
         if (bs) {
