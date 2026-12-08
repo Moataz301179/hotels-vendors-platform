@@ -25,6 +25,10 @@ const HERO_FRAMES = [
   },
 ] as const;
 
+/* A 32x20 stand-in for the first plate, inlined in the page, so a cold load paints
+   the room straight away instead of a black frame while the full plate decodes. */
+const HERO_POSTER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAUACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDOkZorcOSHOcZB4NLEzNGJMdBnGaSZlFkqc7iS3TtuFXIIQtvglfu461JRSszJczxS7VGJVVQeM963X2tbISqFvKToee9YKiWOzkBC7hLgHscL1HtV62nMmiQzLsMgAyemADg+tNEsqRjzAA5JB7VbLlY/8aKKQypG23nAI3gbSOMVJpt2V05yIoxiLd37seOtFFNAz//Z";
+
 export function HomeHeroPortfolio({
   belowStage,
   counters,
@@ -90,7 +94,14 @@ export function HomeHeroPortfolio({
   const T = (en: string, arText: string) => (ar ? arText : en);
 
   return (
-    <section ref={heroRef} className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
+    <section
+      ref={heroRef}
+      className={styles.hero}
+      style={{ backgroundImage: `url(${HERO_POSTER})` }}
+      aria-labelledby="home-hero-title"
+      data-hero-portfolio
+    >
+      <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div className={styles.ground} aria-hidden="true">
         <Image
           key={HERO_FRAMES[frameIndex].src}
@@ -133,7 +144,7 @@ export function HomeHeroPortfolio({
           aria-pressed={paused}
           onClick={() => setPaused((value) => !value)}
         >
-          {paused ? T("Play the rotation", "شغّل التبديل") : T("Pause the rotation", "أوقف التبديل")}
+          {paused ? T("Play rotation", "شغّل التبديل") : T("Pause rotation", "أوقف التبديل")}
         </button>
       ) : null}
 
