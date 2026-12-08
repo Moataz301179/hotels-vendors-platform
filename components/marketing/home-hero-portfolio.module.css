@@ -923,3 +923,32 @@
   border: 1px solid color-mix(in srgb, var(--pal-gray) 40%, var(--pal-charcoal));
   padding: 16px 20px 14px;
 }
+
+/* Owner pass 2026-12-09 (second): compact brand sign, small print floor,
+   account pan carries the counters, mobile stage sized so the create-account
+   action is in the first paint at 390. */
+.brandBlock { padding: 12px 18px; margin-top: clamp(16px, 3vh, 32px); }
+.brandMark { height: clamp(44px, 6vh, 60px); }
+.brandName { font-size: clamp(22px, 2.6vw, 32px); letter-spacing: .08em; }
+.counters dt { font-size: 12px; }
+.panAccount { align-content: stretch; grid-template-rows: 1fr auto; }
+.panAccount .cta { align-self: stretch; height: auto; min-height: 88px; font-size: 17px; }
+.panAccount .counters {
+  max-width: none;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--pal-taupe);
+  justify-content: space-between;
+}
+.panAccount .counters dt { color: var(--pal-charcoal); }
+.panAccount .counters dd { color: var(--pal-black); font-weight: 700; }
+@media (max-width: 900px) {
+  .hero { --heroStageH: clamp(300px, 38svh, 340px); }
+  .brandBlock { margin-top: 14px; margin-left: 20px; margin-right: 20px; padding: 10px 14px; }
+  .brandMark { height: 38px; }
+  .brandName { font-size: 20px; letter-spacing: .06em; }
+  .titleStrip { padding: 14px 20px 16px; }
+  .titleStrip h1 { font-size: clamp(24px, 6.4vw, 30px); }
+  .panRow { padding-top: 12px; }
+  .panAccount .counters { max-width: none; margin-inline: 0; }
+}

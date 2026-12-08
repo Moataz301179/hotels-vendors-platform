@@ -80,8 +80,7 @@ export function StackedFeatureCarousel({ slides, scrollLinked = false, label }: 
             </motion.figure>
           );
         })}
-      </div>
-      <div className={styles.dots} role="tablist" aria-label={label}>
+        <div className={styles.dots} role="tablist" aria-label={label} onClick={(event) => event.stopPropagation()}>
         <AnimatePresence initial={false}>
           {slides.map((s, i) => (
             <button
@@ -96,6 +95,7 @@ export function StackedFeatureCarousel({ slides, scrollLinked = false, label }: 
             />
           ))}
         </AnimatePresence>
+        </div>
       </div>
     </div>
   );

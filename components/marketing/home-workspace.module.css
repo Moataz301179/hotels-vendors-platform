@@ -216,3 +216,10 @@
 }
 
 .title {text-wrap:balance;} .line {font-size:15px;}
+
+/* Owner pass 2026-12-09: charcoal ground so the two light bands alternate
+   (ETA ivory above, workspace charcoal here, five-card deck ivory below). */
+.root { background: var(--pal-charcoal); color: var(--pal-ivory); }
+.title { color: var(--pal-ivory); }
+.line { color: var(--pal-gray); }
+.dash { color: var(--pal-black); }

@@ -9,9 +9,7 @@ colors:
   ivory: "#F2EEE8"
   sage: "#6E8A5E"
   gold: "#A67C1E"
-  status-pending: "#A9761B"
   status-ready: "#6E8A5E"
-  status-exception: "#9E3B2A"
 typography:
   display:
     fontFamily: '"Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif'
@@ -122,11 +120,9 @@ one job. Rich black and ivory alternate down the page; charcoal and stone taupe 
 |---|---|---|
 | `{colors.sage}` | #6E8A5E | Approved totals, approved numbers, accepted decisions, the awarded supplier, the completion tick. |
 | `{colors.gold}` | #A67C1E | Selected nav item and nav hover, and nothing else. |
-| `{colors.status-pending}` | #A9761B | A pending state. Never a step number, never a heading. |
 | `{colors.status-ready}` | #6E8A5E | A matched or ready state. |
-| `{colors.status-exception}` | #9E3B2A | A short or exception state. |
 
-The card names the three status colours but gives no hexes; these three are the values already in
+The card names a status colour but gives no hex; it is the value already in
 `app/palette.css`. If the owner supplies hexes they change in that one file and nowhere else.
 
 ### Hairlines

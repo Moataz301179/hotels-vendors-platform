@@ -6,6 +6,7 @@
 }
 .img {
   object-fit: cover;
+  object-position: 50% 38%;
   transform: scale(1.07);
   transition: transform .45s cubic-bezier(.22, .61, .36, 1);
   will-change: transform;

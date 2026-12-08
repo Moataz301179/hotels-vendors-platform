@@ -73,3 +73,7 @@
 
 /* Owner pass 2026-12-09: poolside plate in the copy column. */
 .plate { margin-top: 26px; }
+
+/* Owner pass 2026-12-09: no tick rules beside the list items. */
+.list button { border-inline-start: 0; padding-left: 0; }
+.list button.on span { color: var(--pal-ivory); }

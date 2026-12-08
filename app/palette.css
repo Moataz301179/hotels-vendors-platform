@@ -11,9 +11,7 @@
   --pal-gold: #A67C1E;       /* Gold         - selected navigation and nav hover only; wordmark square is taupe */
 
   /* Status colour, only where the content shows the state. */
-  --status-pending: #A9761B;   /* PROVISIONAL builder value: pending only */
   --status-ready: #6E8A5E;     /* owner sage - matched or ready */
-  --status-exception: #9E3B2A; /* PROVISIONAL builder value: short or exception only */
 }
 
 /* Jobs, in the owner's words (card 2026-12-08 17:16, refined 23:04-23:05).

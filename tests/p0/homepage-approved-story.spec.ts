@@ -34,12 +34,12 @@ describe("approved homepage product story", () => {
     expect(hero).not.toContain("coverText");
   });
 
-  it("renders the spine in order: hero, ETA invoicing, workspace, solver, five cards, supplier strip, categories, purchase-record carousels, HOVIN, join network, help line", () => {
+  it("renders the spine in order: hero, solver, ETA invoicing, workspace, five cards, supplier strip, categories, purchase-record carousels, HOVIN, join network, help line", () => {
     const order = [
       "<HomeHeroPortfolio",
+      "<HomeSolverMotion",
       "<HomeIntegration",
       "<HomeWorkspace",
-      "<HomeSolverMotion",
       "<HomeAdvantagePanels",
       "<HomeSupplierStrip",
       "<HomeCategoryStrip",
@@ -98,10 +98,19 @@ describe("approved homepage product story", () => {
     expect(solver).toContain("/solver-decision.jpg");
     expect(existsSync("public/solver-decision.jpg")).toBe(true);
     expect(panels).toContain("/buffet-line.jpg");
-    expect(hovin).toContain("/poolside.jpg");
-    // Categories carry no photograph (catalogue imagery is banned on marketing pages).
-    expect(scroll).not.toContain("a.image");
-    expect(scroll).not.toContain("catImg");
+    expect(hovin).toContain("/hovin-receiving-field.jpg");
+    expect(hovin).not.toContain("/poolside.jpg");
+    // Categories carry hospitality photography (scene imagery), never catalogue
+    // product shots: images come from the page's operating-area definitions.
+    expect(scroll).toContain("a.image");
+    expect(scroll).toContain("catImg");
+    const page = readFileSync("app/(marketing)/page.tsx", "utf8");
+    expect(page).not.toContain("/catalog/safety.jpg");
+    expect(page).not.toContain("/catalog/uniforms.jpg");
+    expect(page).not.toContain("/category-guest-supplies.webp");
+    expect(page).toContain("/src-albatros-entrance.webp");
+    expect(page).toContain("/src-joudyan-restaurant.webp");
+    expect(page).toContain("/hero-clean.jpeg");
     for (const src of [hero, solver, hovin, scroll, panels, editorial]) {
       expect(src).not.toContain("hero-chess-plate");
       expect(src).not.toContain("knight-icon");

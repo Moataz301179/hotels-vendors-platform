@@ -19,7 +19,7 @@
 .bar i { display: block; height: 100%; background: var(--pal-black); width: 0; transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.7,.2,1) .5s; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .chips b { font-size: 12.0px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--pal-taupe); border-radius: 999px; color: var(--pal-black); }
-.chips b[data-w="1"] { color: var(--status-pending); border-color: var(--status-pending); }
+.chips b[data-w="1"] { color: var(--pal-charcoal); border-color: var(--pal-charcoal); }
 .offer, .sheet, .split { background: var(--pal-ivory); border: 1px solid var(--pal-taupe); border-radius: 4px; padding: 20px 22px; box-shadow: none; opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--n, 0) * 160ms + 120ms); }
 .offer[data-best="1"] { border-color: var(--pal-black); }
 .offerTop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: 15.0px; color: var(--pal-black); }
@@ -75,7 +75,7 @@ button.offer { display: block; }
 .gap { margin-top: 18px !important; }
 .chips button { font: inherit; font-size: 12.0px; font-weight: 600; padding: 6px 12px; border: 1px solid var(--pal-taupe); border-radius: 999px; background: transparent; color: var(--pal-black); cursor: pointer; }
 .chips button[data-on="1"] { background: var(--pal-black); color: var(--pal-ivory); border-color: var(--pal-black); }
-.chips button[data-w="1"] { background: var(--status-pending); border-color: var(--status-pending); color: var(--pal-ivory); }
+.chips button[data-w="1"] { background: var(--pal-taupe); border-color: var(--pal-taupe); color: var(--pal-black); }
 .node { background: none; border: 0; padding: 0; }
 .trail::before { transform: scaleY(var(--fill, 0)) !important; }
 .core span { font-size: 12.0px; color: var(--pal-charcoal); padding: 0 10px; line-height: 1.4; }
@@ -129,7 +129,7 @@ button.offer { display: block; }
 .dark .v { width: min(520px, 100%); }
 .dark .chips b, .dark .chips button { border-color: var(--pal-gray); color: var(--pal-ivory); background: transparent; }
 .dark .chips button[data-on="1"] { background: var(--pal-ivory); color: var(--pal-black); border-color: var(--pal-ivory); }
-.dark .chips b[data-w="1"], .dark .chips button[data-w="1"] { background: var(--status-pending); border-color: var(--status-pending); color: var(--pal-ivory); }
+.dark .chips b[data-w="1"], .dark .chips button[data-w="1"] { background: var(--pal-taupe); border-color: var(--pal-taupe); color: var(--pal-black); }
 .dark .bar { background: var(--pal-charcoal); }
 .dark .bar i { background: var(--pal-taupe); }
 .dark .trail::before { background: var(--pal-taupe); }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { SlideUp, SlideUpLink } from "./slide-up";
 import { useEffect, useRef, useState } from "react";
@@ -333,6 +334,9 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
         <div className={styles.catsGrid}>
           {areas.map((a) => (
             <SlideUpLink key={a.code} href="/catalog" className={styles.cat}>
+              <span className={styles.catImg}>
+                <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
+              </span>
               <span className={styles.catName}>{AREA_KEYS[a.code] ? t(AREA_KEYS[a.code]) : a.shortTitle}</span>
               <span className={styles.catMeta}>{a.subcategories.join(", ")}</span>
             </SlideUpLink>

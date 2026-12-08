@@ -373,11 +373,11 @@ export function HomepageEditorial({
         }}
       />
 
+      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
       <div data-section="integration-workspace">
         <HomeIntegration locale={isArabic ? "ar" : "en"} />
         <HomeWorkspace locale={isArabic ? "ar" : "en"} />
       </div>
-      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
       <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
       <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
 

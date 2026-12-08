@@ -96,8 +96,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Guest rooms & amenities",
     categories: ["GUEST_AMENITIES", "IN_ROOM_EQUIPMENT"],
     subcategories: ["Guest amenities", "Room replenishment"],
-    image: "/category-guest-supplies.webp",
-    imageAlt: "Guest room amenities arranged on a polished bathroom counter",
+    image: "/hero-clean.jpeg",
+    imageAlt: "Hotel guest room with a sea view",
   },
   {
     code: "04",
@@ -136,8 +136,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Safety & compliance",
     categories: [],
     subcategories: ["Fire safety", "First aid"],
-    image: "/catalog/safety.jpg",
-    imageAlt: "Hotel fire safety and first-aid equipment",
+    image: "/src-albatros-entrance.webp",
+    imageAlt: "Egyptian hotel entrance at dusk",
   },
   {
     code: "08",
@@ -156,8 +156,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Uniforms & workwear",
     categories: ["STAFF_UNIFORMS"],
     subcategories: ["Staff uniforms", "Workwear"],
-    image: "/catalog/uniforms.jpg",
-    imageAlt: "Hotel staff uniforms and workwear",
+    image: "/src-joudyan-restaurant.webp",
+    imageAlt: "Hotel restaurant set for service",
   },
 ];
 

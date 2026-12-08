@@ -138,25 +138,24 @@ export function HomeHeroPortfolio({
           <Link className={styles.cta} href="/register?type=hotel">
             Create account
           </Link>
+          {counters ? (
+            <dl className={styles.counters}>
+              <div>
+                <dt>{T("Products", "منتجات")}</dt>
+                <dd>{counters.products.toLocaleString("en-US")}</dd>
+              </div>
+              <div>
+                <dt>{T("Suppliers", "موردون")}</dt>
+                <dd>{counters.suppliers.toLocaleString("en-US")}</dd>
+              </div>
+              <div>
+                <dt>{T("Areas of supply", "مجالات التوريد")}</dt>
+                <dd>{counters.areas.toLocaleString("en-US")}</dd>
+              </div>
+            </dl>
+          ) : null}
         </div>
       </div>
-
-      {counters ? (
-        <dl className={styles.counters}>
-          <div>
-            <dt>{T("Products", "منتجات")}</dt>
-            <dd>{counters.products.toLocaleString("en-US")}</dd>
-          </div>
-          <div>
-            <dt>{T("Suppliers", "موردون")}</dt>
-            <dd>{counters.suppliers.toLocaleString("en-US")}</dd>
-          </div>
-          <div>
-            <dt>{T("Areas of supply", "مجالات التوريد")}</dt>
-            <dd>{counters.areas.toLocaleString("en-US")}</dd>
-          </div>
-        </dl>
-      ) : null}
 
       {!reduced && HERO_FRAMES.length > 1 ? (
         <button

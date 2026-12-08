@@ -59,7 +59,7 @@ export function HomeHovinSection() {
               ))}
             </ul>
             <a className={styles.link} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more about HOVIN"}</a>
-            <CinemaPlate src="/poolside.jpg" sizes="(max-width: 900px) 100vw, 480px" className={styles.plate} style={{ height: 230 }} />
+            <CinemaPlate src="/hovin-receiving-field.jpg" sizes="(max-width: 900px) 100vw, 480px" className={styles.plate} style={{ height: 230 }} />
           </div>
           <div className={styles.stage} aria-hidden="true">
             <div className={styles.scale}>
