@@ -422,7 +422,7 @@
   /* The outgoing frame is replaced at the swap, so exactly one image is ever in the
      DOM. The hand-over is the incoming frame coming up out of the dark ground over
      the first half of the turn while it settles from 1.06. */
-  from { transform: rotateY(10deg) scale(1.06); opacity: 0; }
+  from { transform: rotateY(10deg) scale(1.06); opacity: .45; }
   50% { opacity: 1; }
   to { transform: rotateY(0deg) scale(1); opacity: 1; }
 }
