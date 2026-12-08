@@ -144,15 +144,15 @@ export function HomeHeroPortfolio({
       {counters ? (
         <dl className={styles.counters}>
           <div>
-            <dt>{T("PRODUCTS", "منتجات")}</dt>
+            <dt>{T("Products", "منتجات")}</dt>
             <dd>{counters.products.toLocaleString("en-US")}</dd>
           </div>
           <div>
-            <dt>{T("SUPPLIERS", "موردون")}</dt>
+            <dt>{T("Suppliers", "موردون")}</dt>
             <dd>{counters.suppliers.toLocaleString("en-US")}</dd>
           </div>
           <div>
-            <dt>{T("AREAS OF SUPPLY", "مجالات التوريد")}</dt>
+            <dt>{T("Areas of supply", "مجالات التوريد")}</dt>
             <dd>{counters.areas.toLocaleString("en-US")}</dd>
           </div>
         </dl>
@@ -200,12 +200,12 @@ export function HomeAudience() {
     <div className={styles.belowFold}>
       <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
         <article className={styles.infoPanel}>
-          <p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>
+          <p>{T("For hotel teams", "لفرق الفنادق")}</p>
           <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
           <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
         </article>
         <article className={styles.infoPanel}>
-          <p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>
+          <p>{T("For the supply network", "لشبكة التوريد")}</p>
           <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
           <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
         </article>

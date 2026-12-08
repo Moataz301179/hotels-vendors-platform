@@ -6,7 +6,7 @@
   transform-origin: 50% 0; transform: scale(calc(1 - var(--p, 0) * 0.04)); opacity: calc(1 - var(--p, 0) * 0.7); will-change: transform, opacity;
 }
 .num { display: block; font-size: 12px; letter-spacing: .22em; color: #9B9A9A; margin-bottom: 28px; }
-.tag { display: inline-block; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #9B9A9A; margin-bottom: 18px; }
+.tag { display: inline-block; font-size: 12px; letter-spacing: 0; text-transform: none; color: #9B9A9A; margin-bottom: 18px; }
 .copy h2 { margin: 0 0 22px; font-family: var(--hv-serif); font-weight: 300; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.04; letter-spacing: -0.015em; color: #18181b; max-width: 13ch; }
 .copy p { margin: 0 0 26px; font-size: 18px; line-height: 1.7; color: #4C404E; max-width: 46ch; }
 .copy ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -24,7 +24,7 @@
 .offer[data-best="1"] { border-color: #18181b; }
 .offerTop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: 15px; color: #18181b; }
 .offerTop span { font-size: 12px; color: #9B9A9A; }
-.sheet small { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #9B9A9A; margin-bottom: 12px; }
+.sheet small { display: block; font-size: 11px; letter-spacing: 0; text-transform: none; color: #9B9A9A; margin-bottom: 12px; }
 .sheet p { display: flex; justify-content: space-between; margin: 0; padding: 10px 0; border-top: 1px solid #ECE8EE; font-size: 15px; color: #18181b; max-width: none; }
 .sheet[data-reply="1"] { margin-inline-start: 36px; }
 .split p { display: flex; justify-content: space-between; margin: 0 0 10px; font-size: 15px; color: #18181b; }
@@ -67,7 +67,7 @@ button.offer { display: block; }
 .offer[data-sel="1"] { border-color: #18181b; box-shadow: 0 18px 40px rgba(38,32,39,.14); }
 .offerTop { display: flex; justify-content: space-between; }
 .detail { background: #fff; border: 1px solid #DAD3DD; border-radius: 4px; padding: 16px 22px; animation: pop .45s cubic-bezier(.2,.7,.2,1); }
-.detail small { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #9B9A9A; margin-bottom: 8px; }
+.detail small { display: block; font-size: 11px; letter-spacing: 0; text-transform: none; color: #9B9A9A; margin-bottom: 8px; }
 .detail p { display: flex; justify-content: space-between; margin: 0; padding: 7px 0; font-size: 15px; color: #18181b; max-width: none; }
 .detail[data-dark="1"] { background: #18181b; border-color: #18181b; }
 .detail[data-dark="1"] small { color: #B4ACA1; } .detail[data-dark="1"] p { color: #fff; }

@@ -118,8 +118,8 @@
 .field {
   padding: 12px 18px;
   font-size: 11px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: #232323;
   border-block-end: 1px solid rgb(216 208 194 / 55%);
   border-inline-end: 1px solid rgb(216 208 194 / 55%);

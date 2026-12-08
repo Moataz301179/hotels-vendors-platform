@@ -120,8 +120,8 @@
 
 .beatLabel {
   font-size: 12px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .beatLine {
@@ -162,8 +162,8 @@
   inset-block-start: 0;
   inset-inline-start: 0;
   font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--on-quiet);
   white-space: nowrap;
 }
@@ -187,8 +187,8 @@
 
 .headRow {
   font-size: 9.5px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--board-ink);
 }
 
@@ -313,8 +313,8 @@
 
 .footLabel {
   font-size: 9.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: rgb(242 238 232 / 55%);
 }
 

@@ -85,10 +85,10 @@
 .webBar strong { font-size: 15px; margin-inline-end: 6px; }
 .pill { border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--muted); }
 .spacer { flex: 1; }
-.demo { font-family: var(--font-mono), monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: #F2EEE8; padding: 5px 9px; border-radius: 6px; }
+.demo { font-family: var(--font-mono), monospace; font-size: 10px; font-weight: 700; letter-spacing: 0; text-transform: none; background: var(--ink); color: #F2EEE8; padding: 5px 9px; border-radius: 6px; }
 .appTag { font-size: 12px; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
 
-.chip { font-style: normal; font-family: var(--font-mono), monospace; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; white-space: nowrap; vertical-align: middle; }
+.chip { font-style: normal; font-family: var(--font-mono), monospace; font-size: 9.5px; font-weight: 800; letter-spacing: 0; text-transform: none; padding: 2px 7px; border-radius: 99px; white-space: nowrap; vertical-align: middle; }
 .chip[data-status="Live"] { background: #DDEBE1; color: #24512F; }
 .chip[data-status="Partial"] { background: #F3E6C9; color: #6F4B0B; }
 .chip[data-status="Planned"] { background: #E4E1E7; color: #4F424F; }
@@ -123,7 +123,7 @@
 .coverScrim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(20,15,22,.5) 100%); }
 .scrollHint {
   position: absolute; z-index: 1; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center;
-  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0; text-transform: none; color: var(--muted);
 }
 
 /* phone pops up beside the dashboard, never covering its middle */
@@ -479,8 +479,8 @@
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: #9B9A9A;
 }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; max-width: 560px; }
@@ -575,8 +575,8 @@
   font-family: var(--font-mono), monospace;
   justify-content: center;
   font-size: 12px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .counters > div { display: flex; align-items: baseline; gap: 8px; }
 .counters dt { color: #9B9A9A; }

@@ -88,8 +88,8 @@
   color: var(--hv-footer-text);
   font-size: 9px;
   font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .socialLabel {

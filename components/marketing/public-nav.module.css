@@ -339,8 +339,8 @@
 .brand :global(.hv-brand-lockup) {
   color: var(--hv-text-primary);
   font-size: 18px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .brand :global(.hv-brand-lockup small) {
@@ -497,8 +497,8 @@
   font-family: var(--font-mono), monospace;
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .utilityButton:hover,
@@ -703,9 +703,9 @@
     font-family: var(--font-mono);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0;
     line-height: 1.4;
-    text-transform: uppercase;
+    text-transform: none;
   }
 
   .drawerHeader strong {
