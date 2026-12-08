@@ -40,7 +40,7 @@ export function HovinCameraDemo({ play, dark = false }: { play: boolean; dark?: 
     <PhoneShell dark={dark} label={t("HOVIN receiving, illustrative animation", "استلام HOVIN، رسم متحرك توضيحي")}>
       <div className={s.body} data-step={step}>
         <div className={s.splash} data-on={step === 0 ? "1" : "0"}>
-          <Image src="/brand/hovin/app-icon-purple.png" alt="" width={64} height={67} />
+          <Image src="/brand/hovin/app-icon-ivory.png" alt="" width={64} height={67} />
           <b>HOVIN</b>
         </div>
         <div className={s.cam} data-on={step >= 1 ? "1" : "0"}>

@@ -1,0 +1,16 @@
+/* The palette. The only file in the codebase that is allowed to hold a colour
+   literal. Everything else reads a token from here.
+   Source: the user's card, 12-08 17:16, which supersedes the 12-05 lock. */
+:root {
+  --pal-black: #111111;      /* Rich Black   - dark ground, dark bands */
+  --pal-charcoal: #232323;   /* Charcoal     - second dark, nav surface */
+  --pal-gray: #9B9A9A;       /* Warm Gray    - muted text on dark */
+  --pal-taupe: #B4ACA1;      /* Stone Taupe  - borders, muted text on ivory */
+  --pal-ivory: #F2EEE8;      /* Ivory        - light ground, text on dark */
+  --pal-sage: #6E8A5E;       /* Sage Green   - approved totals, ticks, awarded supplier */
+  --pal-gold: #A67C1E;       /* Gold         - two placements only: wordmark square, active nav underline */
+
+  /* Status colour, only where the content shows the state. */
+  --status-pending: #A9761B;   /* pending */
+  --status-exception: #9E3B2A; /* short or exception */
+}
