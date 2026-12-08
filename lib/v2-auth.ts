@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import type { PlatformRole, User } from "@prisma/client";
+import { ensureHotelOwnerRole } from "@/lib/auth/hotel-owner-role";
 import { redirect } from "next/navigation";
 
 export async function getActor(): Promise<User | null> {
@@ -45,8 +46,14 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
     // A verified email can recover only a public Hotel or Vendor legacy row.
     // Admin and partner roles require an explicit Clerk subject binding; a
     // new test identity must never inherit elevated access from an old email.
-    if (!user.clerkUserId) {
-      if (!isVerified || !["HOTEL", "SUPPLIER"].includes(user.platformRole)) return null;
+    const needsBind = !user.clerkUserId;
+    if (needsBind) {
+      // A partner account an administrator provisioned (a funder console
+      // account) carries no Clerk subject until its person first signs in. It
+      // may bind only because the row is already tied to a partner record, so
+      // an unbound row can never be claimed by a public signup.
+      const partnerProvisioned = user.platformRole === "FACTORING" && Boolean(user.factoringCompanyId);
+      if (!isVerified || (!["HOTEL", "SUPPLIER"].includes(user.platformRole) && !partnerProvisioned)) return null;
       // Clerk's currentUser() is cached for the lifetime of a request. The
       // workspace handoff writes platformRole then immediately re-resolves the
       // actor, so callers that just wrote the role pass it explicitly. Without
@@ -54,22 +61,28 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
       // the endpoint answered 409 on every choice.
       const signupIntent = roleHint ?? String(cu.unsafeMetadata?.platformRole || "").toUpperCase();
       if (signupIntent && signupIntent !== user.platformRole) return null;
+    }
 
-      // Legacy public identities are bound at their first verified Clerk
-      // session. The conditional write is deliberate: concurrent sessions
-      // cannot replace a subject that has already claimed this account.
+    // The bind happens only where access is granted. Writing clerkUserId to a row that is then
+    // refused leaves a soft-deleted or suspended account claimed by a session that cannot use it.
+    // The conditional write is deliberate: concurrent sessions cannot replace a subject that has
+    // already claimed this account.
+    const row = user;
+    const grant = async () => {
+      if (!needsBind) return row;
       const bound = await prisma.user.updateMany({
-        where: { id: user.id, clerkUserId: null },
+        where: { id: row.id, clerkUserId: null },
         data: { clerkUserId: userId },
       });
       if (bound.count !== 1) return null;
-      user = { ...user, clerkUserId: userId };
-    }
+      return { ...row, clerkUserId: userId };
+    };
+
     if (user.deletedAt) return null;
-    if (user.status === "PENDING_VERIFICATION") return allowPending ? user : null;
+    if (user.status === "PENDING_VERIFICATION") return allowPending ? await grant() : null;
     if (user.status !== "ACTIVE") return null;
     if (!isVerified) return null;
-    return user;
+    return await grant();
   }
 
   // Operational identity resolution must never create or return a pending account.
@@ -126,7 +139,12 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
         create: { roleId: role.id, permissionId: permission.id },
       });
     }
-    return tx.user.upsert({where:{email},update:{},create:{email,name:[cu.firstName,cu.lastName].filter(Boolean).join(" ")||email,clerkUserId: userId,platformRole,tenantId:tenant.id,roleId:role.id,status:"PENDING_VERIFICATION"}});
+    const created = await tx.user.upsert({where:{email},update:{},create:{email,name:[cu.firstName,cu.lastName].filter(Boolean).join(" ")||email,clerkUserId: userId,platformRole,tenantId:tenant.id,roleId:role.id,status:"PENDING_VERIFICATION"}});
+    // The first user of a hotel tenant is its owner from the moment the tenant exists.
+    // The role is decided by the row that exists, not by the requested intent: a
+    // concurrent request can have created this identity with a different role.
+    if (created.platformRole === "HOTEL") await ensureHotelOwnerRole(tx, { tenantId: tenant.id, userId: created.id });
+    return created;
   });
   // Another request may have inserted this email after the initial lookup.
   // Never rebind that identity, and apply the same checks to the upsert result.

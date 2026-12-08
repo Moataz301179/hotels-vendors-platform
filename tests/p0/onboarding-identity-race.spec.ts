@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const m = vi.hoisted(() => ({ auth: vi.fn(), currentUser: vi.fn(), findUnique: vi.fn(), bind: vi.fn(), transaction: vi.fn(), tenant: vi.fn(), user: vi.fn() }));
+const m = vi.hoisted(() => ({ auth: vi.fn(), currentUser: vi.fn(), findUnique: vi.fn(), bind: vi.fn(), transaction: vi.fn(), tenant: vi.fn(), user: vi.fn(), userFindFirst: vi.fn(), userUpdate: vi.fn() }));
 vi.mock("@clerk/nextjs/server", () => ({ auth: m.auth, currentUser: m.currentUser }));
 vi.mock("@/lib/prisma", () => ({ prisma: { user: { findUnique: m.findUnique, updateMany: m.bind }, $transaction: m.transaction } }));
 import { getActor, getOnboardingActor } from "@/lib/v2-auth";
@@ -13,8 +13,12 @@ beforeEach(() => {
   m.bind.mockResolvedValue({ count: 1 });
   m.tenant.mockResolvedValue({ id: "tenant-created" });
   m.user.mockResolvedValue({ id: "new", clerkUserId: "user_alpha_same12345678", status: "PENDING_VERIFICATION" });
+  // The provisioning transaction now also assigns the tenant owner role, so the
+  // fake client has to model the reads and the write that path performs.
+  m.userFindFirst.mockResolvedValue(null);
+  m.userUpdate.mockResolvedValue({ id: "new" });
   const upsert = vi.fn().mockResolvedValue({ id: "record" });
-  m.transaction.mockImplementation(async (callback) => callback({ tenant: { upsert: m.tenant }, role: { upsert }, permission: { upsert }, rolePermission: { upsert }, user: { upsert: m.user } }));
+  m.transaction.mockImplementation(async (callback) => callback({ tenant: { upsert: m.tenant }, role: { upsert }, permission: { upsert }, rolePermission: { upsert }, user: { upsert: m.user, findFirst: m.userFindFirst, update: m.userUpdate } }));
 });
 
 describe("onboarding identity provisioning boundary", () => {

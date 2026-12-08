@@ -40,6 +40,8 @@ export async function hasPermission(
     const rolePermission = await prisma.rolePermission.findFirst({
       where: {
         roleId: user.roleId,
+        deletedAt: null,
+        role: { deletedAt: null },
         permission: { code: permissionCode },
       },
     });
@@ -55,9 +57,11 @@ export async function hasPermission(
     if (userRole) {
       const platformRolePerm = await prisma.rolePermission.findFirst({
         where: {
+          deletedAt: null,
           role: {
             isGlobal: true,
             name: userRole.name,
+            deletedAt: null,
           },
           permission: { code: permissionCode },
         },
@@ -119,7 +123,7 @@ export async function getUserPermissions(ctx: TenantContext): Promise<string[]> 
   // G2: role-assigned permissions only; individual grants are retired.
   if (user.roleId) {
     const directPerms = await prisma.rolePermission.findMany({
-      where: { roleId: user.roleId },
+      where: { roleId: user.roleId, deletedAt: null, role: { deletedAt: null } },
       select: { permission: { select: { code: true } } },
     });
     directPerms.forEach((rp) => perms.add(rp.permission.code));
@@ -134,9 +138,11 @@ export async function getUserPermissions(ctx: TenantContext): Promise<string[]> 
     if (userRole) {
       const platformRolePerms = await prisma.rolePermission.findMany({
         where: {
+          deletedAt: null,
           role: {
             isGlobal: true,
             name: userRole.name,
+            deletedAt: null,
           },
         },
         select: { permission: { select: { code: true } } },
