@@ -419,7 +419,7 @@
   animation: frameTurn 1.2s cubic-bezier(.4,0,.2,1) both;
 }
 @keyframes frameTurn {
-  from { transform: rotateY(12deg) scale(.98); }
+  from { transform: rotateY(10deg) scale(1.08); }
   to { transform: rotateY(0deg) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
