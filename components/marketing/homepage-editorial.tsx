@@ -29,7 +29,7 @@ import {
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
 import { HomeCategoryStrip } from "./home-scroll-story";
-import { HomeHeroBoard } from "./home-hero-board";
+import { HomeHeroCollage } from "./home-hero-collage";
 import {
   HomeAudience,
   HomeSupplierStrip,
@@ -365,9 +365,12 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <HomeHeroBoard
-        productCount={catalogueTotals.productCount}
-        supplierCount={catalogueTotals.supplierCount}
+      <HomeHeroCollage
+        headline={isArabic ? 'نظام المشتريات الكامل المبني للفنادق المصرية.' : 'The full procurement system built for Egyptian hotels.'}
+        subline={isArabic ? "اعرف ما تنفقه قبل أن تنفقه." : "Know what you are spending before you spend it."}
+        primary={{ label: isArabic ? "الفنادق" : "Hotels", href: "/solutions/hotels" }}
+        secondary={{ label: isArabic ? "الموردون" : "Suppliers", href: "/solutions/suppliers" }}
+        marks={supplierMarks.map((mk) => mk.name)}
         belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />}
       />
 
