@@ -131,7 +131,7 @@ export function HomeHeroPortfolio({
           <p className={styles.sub}>
             The lowest price is not the lowest cost, and you pay the difference on the invoice.
           </p>
-          <p className={styles.frameTitle} data-frame={frameIndex} aria-live="polite" aria-atomic="true">
+          <p className={styles.frameTitle} data-frame={frameIndex} aria-live="off">
             {HERO_FRAMES[frameIndex].title}
           </p>
           <p className={styles.proof}>The order, receipt and invoice match line by line.</p>
