@@ -1,0 +1,7 @@
+[
+ {"catalogId":"hv-c3k-9001","name":"Stainless steel serving tray 40cm","supplier":"New Supplier Co","group":"Tableware","subcategory":"Serveware & trays","source":"https://newsupplier.example/tray-40","image":"/catalog-approved-3k/p9001.webp","rank":9001},
+ {"catalogId":"hv-c3k-0258","name":"LUCA Spiced Cheese Bag","supplier":"AlRamih Group","group":"Food and beverage","subcategory":"Dry goods & staples","source":"https://alramihgroup.com/luca-cheese","image":"/catalog-approved-3k/p0258.webp","rank":9002},
+ {"catalogId":"hv-c3k-9003","name":"Bites Chocolate With Hazelnut","supplier":"Arabian Food Industries (Domty)","group":"Food and beverage","subcategory":"Dry goods & staples","source":"https://domty.example/bites","image":"/catalog-approved-3k/p9003.webp","rank":9003},
+ {"catalogId":"hv-c3k-9004","name":"Frozen French Fries 2.5kg","supplier":"Cold Chain Foods","group":"Food and beverage","subcategory":"Chilled & frozen","source":"https://coldchain.example/fries","image":"/catalog-approved-3k/p9004.webp","rank":9004},
+ {"catalogId":"hv-c3k-9005","name":"Another product from a known supplier page","supplier":"AlRamih Group","group":"Food and beverage","subcategory":"Dry goods & staples","source":"https://alramihgroup.com/products","image":"/catalog-approved-3k/p9005.webp","rank":9005}
+]
