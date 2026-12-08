@@ -1,6 +1,6 @@
 {
  "version": 2,
- "count": 2114,
+ "count": 2103,
  "items": [
   {
    "rank": 1,
@@ -35,78 +35,6 @@
    "supplier": "AlRamih Group",
    "image": "/catalog-approved-3k/p0003.webp",
    "w": 349,
-   "h": 480,
-   "source": "https://alramihgroup.com/products"
-  },
-  {
-   "rank": 4,
-   "catalogId": "hv-c3k-0255",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "LOUMI Strawberry Jam Single Jar",
-   "supplier": "AlRamih Group",
-   "image": "/catalog-approved-3k/p0005.webp",
-   "w": 343,
-   "h": 480,
-   "source": "https://alramihgroup.com/products"
-  },
-  {
-   "rank": 5,
-   "catalogId": "hv-c3k-0257",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "LUCA Hot Chili and Lemon Bag",
-   "supplier": "AlRamih Group",
-   "image": "/catalog-approved-3k/p0006.webp",
-   "w": 408,
-   "h": 480,
-   "source": "https://alramihgroup.com/products"
-  },
-  {
-   "rank": 6,
-   "catalogId": "hv-c3k-0258",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "LUCA Spiced Cheese Bag",
-   "supplier": "AlRamih Group",
-   "image": "/catalog-approved-3k/p0007.webp",
-   "w": 392,
-   "h": 480,
-   "source": "https://alramihgroup.com/products"
-  },
-  {
-   "rank": 7,
-   "catalogId": "hv-c3k-0259",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "LUCA Sweet Paprika Bag",
-   "supplier": "AlRamih Group",
-   "image": "/catalog-approved-3k/p0008.webp",
-   "w": 379,
-   "h": 480,
-   "source": "https://alramihgroup.com/products"
-  },
-  {
-   "rank": 8,
-   "catalogId": "hv-c3k-0260",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "LUCA Tomato Ketchup Bag",
-   "supplier": "AlRamih Group",
-   "image": "/catalog-approved-3k/p0009.webp",
-   "w": 408,
-   "h": 480,
-   "source": "https://alramihgroup.com/products"
-  },
-  {
-   "rank": 9,
-   "catalogId": "hv-c3k-0261",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "LUCA Vinegar and Salt Bag",
-   "supplier": "AlRamih Group",
-   "image": "/catalog-approved-3k/p0010.webp",
-   "w": 379,
    "h": 480,
    "source": "https://alramihgroup.com/products"
   },
@@ -414,7 +342,7 @@
    "rank": 35,
    "catalogId": "hv-c3k-0864",
    "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
+   "subcategory": "Tea & coffee",
    "name": "Chirripo Full Honey",
    "supplier": "Dark Solution Coffee",
    "image": "/catalog-approved-3k/p0039.webp",
@@ -426,7 +354,7 @@
    "rank": 36,
    "catalogId": "hv-c3k-0868",
    "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
+   "subcategory": "Tea & coffee",
    "name": "Chirripo Yellow Honey",
    "supplier": "Dark Solution Coffee",
    "image": "/catalog-approved-3k/p0040.webp",
@@ -4755,18 +4683,6 @@
    "source": "https://domty.org/product_category/cheese/"
   },
   {
-   "rank": 397,
-   "catalogId": "hv-c3k-0459",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "Bites Chocolate With Hazelnut",
-   "supplier": "Arabian Food Industries (Domty)",
-   "image": "/catalog-approved-3k/p0446.webp",
-   "w": 480,
-   "h": 480,
-   "source": "https://domty.org/product_category/bakery/"
-  },
-  {
    "rank": 398,
    "catalogId": "hv-c3k-0460",
    "group": "Food and beverage",
@@ -4911,18 +4827,6 @@
    "source": "https://domty.org/product_category/bakery/"
   },
   {
-   "rank": 410,
-   "catalogId": "hv-c3k-0472",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "Chocolate With Hazelnut",
-   "supplier": "Arabian Food Industries (Domty)",
-   "image": "/catalog-approved-3k/p0459.webp",
-   "w": 480,
-   "h": 480,
-   "source": "https://domty.org/product_category/bakery/"
-  },
-  {
    "rank": 411,
    "catalogId": "hv-c3k-0473",
    "group": "Food and beverage",
@@ -5031,18 +4935,6 @@
    "source": "https://domty.org/product_category/cheese/"
   },
   {
-   "rank": 420,
-   "catalogId": "hv-c3k-0484",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "Creamy natural cheese with cream & Honey",
-   "supplier": "Arabian Food Industries (Domty)",
-   "image": "/catalog-approved-3k/p0471.webp",
-   "w": 480,
-   "h": 480,
-   "source": "https://domty.org/product_category/cheese/"
-  },
-  {
    "rank": 421,
    "catalogId": "hv-c3k-0485",
    "group": "Food and beverage",
@@ -5074,18 +4966,6 @@
    "name": "Croissant Jalapeno & Choco",
    "supplier": "Arabian Food Industries (Domty)",
    "image": "/catalog-approved-3k/p0474.webp",
-   "w": 480,
-   "h": 480,
-   "source": "https://domty.org/product_category/bakery/"
-  },
-  {
-   "rank": 424,
-   "catalogId": "hv-c3k-0488",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "Croissant with Chocolate & Hazelnut",
-   "supplier": "Arabian Food Industries (Domty)",
-   "image": "/catalog-approved-3k/p0475.webp",
    "w": 480,
    "h": 480,
    "source": "https://domty.org/product_category/bakery/"
@@ -5823,18 +5703,6 @@
    "source": "https://domty.org/product_category/cheese/"
   },
   {
-   "rank": 486,
-   "catalogId": "hv-c3k-0557",
-   "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
-   "name": "Sandwich Chocolate & Smoked Turkey",
-   "supplier": "Arabian Food Industries (Domty)",
-   "image": "/catalog-approved-3k/p0544.webp",
-   "w": 480,
-   "h": 480,
-   "source": "https://domty.org/product_category/bakery/"
-  },
-  {
    "rank": 487,
    "catalogId": "hv-c3k-0558",
    "group": "Food and beverage",
@@ -6174,7 +6042,7 @@
    "rank": 515,
    "catalogId": "hv-c3k-1480",
    "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
+   "subcategory": "Chilled & frozen",
    "name": "Edamame | 1KG | Healthy Snack & Asian Dishes",
    "supplier": "HAAS for Distribution",
    "image": "/catalog-approved-3k/p0588.webp",
@@ -17730,7 +17598,7 @@
    "rank": 1478,
    "catalogId": "hv-c3k-2631",
    "group": "Food and beverage",
-   "subcategory": "Snacks & confectionery",
+   "subcategory": "Dry goods & staples",
    "name": "Egyptian Siwi Dates",
    "supplier": "Rowad El Shareq Export",
    "image": "/catalog-approved-3k/p1716.webp",
