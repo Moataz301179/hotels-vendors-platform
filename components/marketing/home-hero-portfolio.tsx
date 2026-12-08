@@ -74,20 +74,24 @@ export function HomeHeroPortfolio({
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (reduced || paused || HERO_FRAMES.length < 2) return;
+    let interval: ReturnType<typeof setInterval> | undefined;
     let settle: ReturnType<typeof setTimeout> | undefined;
     const first = setTimeout(() => {
-      const id = setInterval(() => {
+      interval = setInterval(() => {
         setFrameIndex((current) => {
           const next = (current + 1) % HERO_FRAMES.length;
           setOutgoingIndex(current);
+          if (settle) clearTimeout(settle);
           settle = setTimeout(() => setOutgoingIndex(null), 1800);
           return next;
         });
       }, 7000);
-      settle = id as unknown as ReturnType<typeof setTimeout>;
     }, 4200);
     return () => {
+      /* Both handles are cleared here. The old version overwrote the interval id
+         with the settle timeout, so pausing stopped nothing after the first swap. */
       clearTimeout(first);
+      if (interval) clearInterval(interval);
       if (settle) clearTimeout(settle);
     };
   }, [paused, reduced]);
