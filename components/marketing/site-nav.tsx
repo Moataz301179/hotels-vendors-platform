@@ -227,7 +227,7 @@ export function SiteNav() {
   return (
     <nav className={styles.nav} aria-label={t("nav.mainNavigation")} data-public-chrome>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand} aria-label="HOTELSVENDORS home" data-i18n-skip>
+        <Link href="/" className={styles.brand} aria-label="HOTELSVENDORS home" aria-current={pathname === "/" ? "page" : undefined} data-i18n-skip>
           <Brand />
         </Link>
 
@@ -235,28 +235,28 @@ export function SiteNav() {
           <details ref={platformRef} className={styles.dropdown} data-active={activeGroup("/platform", "/eta-connect") ? "1" : undefined}>
             <summary>{t("nav.platform")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
-              <Link href="/platform">{t("nav.howItWorks")}</Link>
-              <Link href="/eta-connect">{t("nav.eInvoicing")}</Link>
+              <Link href="/platform" aria-current={pathname === "/platform" ? "page" : undefined}>{t("nav.howItWorks")}</Link>
+              <Link href="/eta-connect" aria-current={pathname === "/eta-connect" ? "page" : undefined}>{t("nav.eInvoicing")}</Link>
             </div>
           </details>
           <details ref={solutionsRef} className={styles.dropdown} data-active={activeGroup("/solutions", "/marketplace") ? "1" : undefined}>
             <summary>{t("nav.solutions")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
               {solutionLinks.map((link) => (
-                <Link key={link.href} href={link.href}>{t(link.label)}</Link>
+                <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined}>{t(link.label)}</Link>
               ))}
             </div>
           </details>
-          <Link href="/catalog" data-active={pathname === "/catalog" ? "1" : undefined}>{t("nav.catalogue")}</Link>
-          <Link href="/hovin" data-active={pathname === "/hovin" ? "1" : undefined}>{t("nav.hovin")}</Link>
+          <Link href="/catalog" data-active={pathname === "/catalog" ? "1" : undefined} aria-current={pathname === "/catalog" ? "page" : undefined}>{t("nav.catalogue")}</Link>
+          <Link href="/hovin" data-active={pathname === "/hovin" ? "1" : undefined} aria-current={pathname === "/hovin" ? "page" : undefined}>{t("nav.hovin")}</Link>
           <details ref={moreRef} className={styles.dropdown} data-active={activeGroup("/about", "/founder", "/investors", "/support", "/contact") ? "1" : undefined}>
             <summary>{t("nav.company")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
               {moreLinks.map((link) => (
-                <Link key={link.href} href={link.href}>{t(link.label)}</Link>
+                <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined}>{t(link.label)}</Link>
               ))}
-              <Link href="/investors">{t("nav.investors")}</Link>
-              <Link href="/support">{t("nav.support")}</Link>
+              <Link href="/investors" aria-current={pathname === "/investors" ? "page" : undefined}>{t("nav.investors")}</Link>
+              <Link href="/support" aria-current={pathname === "/support" ? "page" : undefined}>{t("nav.support")}</Link>
             </div>
           </details>
         </div>
