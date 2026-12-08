@@ -108,11 +108,11 @@ button.offer { display: block; }
 .catsHead h2 { margin: 0; font-family: var(--hv-serif); font-weight: 300; font-size: clamp(32px, 4vw, 52px); color: #FFFFFF; letter-spacing: -0.015em; }
 .catsAll { font-size: 14px; color: #F2EEE8; text-decoration: none; border-bottom: 1px solid #C9C0B2; padding-bottom: 3px; white-space: nowrap; }
 .catsGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.cat { display: block; text-decoration: none; color: #18181b; }
+.cat { display: block; text-decoration: none; color: #F2EEE8; }
 .catImg { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #E6DFD2; }
 .catImg img { object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .cat:hover .catImg img, .cat:focus-visible .catImg img { transform: scale(1.04); }
-.catName { display: block; padding: 14px 0 0; font-size: 17px; border-bottom: 1px solid #D0CAD3; padding-bottom: 14px; }
+.catName { display: block; padding: 14px 0 0; font-size: 17px; border-bottom: 1px solid rgba(180,172,161,.35); padding-bottom: 14px; }
 @media (max-width: 899px) { .catsShell { padding: 0 20px; } .catsGrid { grid-template-columns: repeat(2, 1fr); gap: 16px; } .cats { padding: 0 0 32px; } .catsHead { flex-direction: column; gap: 12px; } }
 @media (prefers-reduced-motion: reduce) { .catImg img { transition: none; } }
 

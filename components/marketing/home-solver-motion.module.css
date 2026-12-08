@@ -12,6 +12,9 @@
   --stone: #b4aca1;
   --quiet: #9b9a9a;
   --tint: #b4aca1;
+  --on-ground: #f2eee8;
+  --on-quiet: #b4aca1;
+  --board-ink: #232323;
   --serif: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -78,7 +81,7 @@
   margin: 16px 0 0;
   font-size: 15px;
   line-height: 1.5;
-  color: var(--quiet);
+  color: var(--on-quiet);
   max-inline-size: 42ch;
 }
 
@@ -94,7 +97,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: var(--ink);
+  color: var(--on-ground);
   transition: opacity 120ms linear;
 }
 
@@ -124,7 +127,7 @@
   font-size: 12.5px;
   line-height: 1.42;
   letter-spacing: 0;
-  color: var(--quiet);
+  color: var(--on-quiet);
   max-inline-size: 36ch;
 }
 
@@ -160,7 +163,7 @@
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--quiet);
+  color: var(--on-quiet);
   white-space: nowrap;
 }
 
@@ -185,7 +188,7 @@
   font-size: 9.5px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--quiet);
+  color: var(--board-ink);
 }
 
 .headRow > .colItem,
@@ -247,7 +250,7 @@
 }
 
 .unit {
-  color: var(--quiet);
+  color: var(--board-ink);
   padding-inline: 9px;
   border-block-end: 1px solid rgb(180 172 161 / 45%);
 }
@@ -356,7 +359,7 @@
   margin-block-start: 14px;
   font-size: 12.5px;
   line-height: 1.45;
-  color: var(--quiet);
+  color: var(--on-quiet);
   max-inline-size: 52ch;
 }
 
@@ -364,6 +367,7 @@
 
 .close {
   grid-column: 1 / -1;
+  color: var(--on-ground);
   margin: clamp(26px, 3.4vw, 44px) 0 0;
   font-family: var(--serif);
   font-weight: 600;
@@ -497,17 +501,4 @@
     font-size: clamp(18px, 5.4vw, 23px);
     max-inline-size: 26ch;
   }
-}
-
-
-/* ===== the buffet line: a portrait plate in the copy column, its own 736x981, no crop, no upscale ===== */
-.plate {
-  margin: clamp(20px, 2.6vw, 30px) 0 0;
-  width: min(340px, 100%);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.plateImg { display: block; width: 100%; height: auto; }
-@media (max-width: 900px) {
-  .plate { width: 100%; }
 }

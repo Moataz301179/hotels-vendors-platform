@@ -24,7 +24,6 @@
  * Locale is a prop; the layout is real RTL through logical properties.
  */
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import styles from "./home-solver-motion.module.css";
@@ -218,14 +217,14 @@ export function HomeSolverMotion({
                     key={label}
                     className={styles.beatItem}
                     data-active={beatOpacity[index] > 0.5}
-                    style={{ opacity: 0.62 + beatOpacity[index] * 0.38 }}
+                    style={{ opacity: 1 }}
                   >
                     <span className={styles.beatMark} aria-hidden="true" style={{ transform: `scaleY(${0.35 + beatOpacity[index] * 0.65})` }} />
                     <span className={styles.beatText}>
                       <span className={styles.beatLabel}>{label}</span>
                       <span
                         className={styles.beatLine}
-                        style={{ opacity: 0.62 + beatOpacity[index] * 0.38 }}
+                        style={{ opacity: 1 }}
                       >
                         {t.beatLines[index]}
                       </span>
@@ -233,16 +232,6 @@ export function HomeSolverMotion({
                   </li>
                 ))}
               </ol>
-            <figure className={styles.plate}>
-              <Image
-                src="/solver-decision.jpg"
-                width={736}
-                height={1104}
-                sizes="(max-width: 900px) 100vw, 280px"
-                className={styles.plateImg}
-                alt="Giant chess pieces on a marble floor, one move chosen among many"
-              />
-            </figure>
             </div>
 
             <figure className={styles.stage}>
