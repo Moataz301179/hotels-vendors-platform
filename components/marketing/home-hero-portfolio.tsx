@@ -26,7 +26,7 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
           alt=""
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 600px) 100vw, 600px"
           className={styles.groundImg}
         />
         <div className={styles.tint} />
