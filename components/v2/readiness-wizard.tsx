@@ -211,7 +211,14 @@ export function ReadinessWizard({ role }: { role: 'HOTEL' | 'SUPPLIER' | 'ADMIN'
 
   async function submitConsent(event: FormEvent) {
     event.preventDefault();
-    if (!consented || !activeCheckId) return;
+    if (!consented) return;
+    // A first run has no checklist record yet: the record is created when the
+    // four published answers are submitted. Advance, then record the consent
+    // against the new record before any verdict is shown.
+    if (!activeCheckId) {
+      setStep('gates');
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -249,6 +256,15 @@ export function ReadinessWizard({ role }: { role: 'HOTEL' | 'SUPPLIER' | 'ADMIN'
         body: JSON.stringify(payload),
       });
       setActiveCheckId(result.check.id);
+      // The record did not exist when consent was given on a first run, so it
+      // is recorded here, before the verdict is shown or a handoff is asked.
+      if (consented) {
+        await requestJson<{ status: string }>('/api/v2/funding/readiness', {
+          method: 'PATCH',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id: result.check.id, action: 'CONSENT' }),
+        });
+      }
       setVerdict(result.check.verdict as Verdict);
       setVerdictCopy(result.verdictCopy);
       setGates(result.gates);

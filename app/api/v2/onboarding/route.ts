@@ -34,6 +34,10 @@ export async function POST(req: Request) {
   if (!b.name || !b.city || !b.governorate || (u.platformRole !== 'SHIPPING' && !b.taxId)) return NextResponse.json({ error: 'name, city and governorate are required; taxId is required for this actor type' }, { status: 400 });
   if (u.platformRole === 'HOTEL' && await prisma.hotel.findFirst({ where: { tenantId: u.tenantId, deletedAt: null }, select: { id: true } })) return NextResponse.json({ error: 'Your hotel profile is already connected. Refresh the page.' }, { status: 409 });
   if (u.platformRole === 'SUPPLIER' && await prisma.supplier.findFirst({ where: { tenantId: u.tenantId, deletedAt: null }, select: { id: true } })) return NextResponse.json({ error: 'Your supplier profile is already connected. Refresh the page.' }, { status: 409 });
+  // An administrator-provisioned funder already belongs to its company. Submitting
+  // the organisation form again would create a second company and re-point the
+  // account away from the one the console and the audit entry name.
+  if (u.platformRole === 'FACTORING' && u.factoringCompanyId && await prisma.factoringCompany.findFirst({ where: { id: u.factoringCompanyId }, select: { id: true } })) return NextResponse.json({ error: 'Your funder profile is already connected. Refresh the page.' }, { status: 409 });
   if (!['HOTEL', 'SUPPLIER', 'SHIPPING', 'FACTORING'].includes(u.platformRole)) return NextResponse.json({ error: 'Unsupported onboarding actor' }, { status: 400 });
   try {
   const result = await prisma.$transaction(async tx => {
@@ -64,6 +68,8 @@ export async function POST(req: Request) {
     } else if (u.platformRole === 'SHIPPING') {
       resource = await tx.carrierProfile.create({ data: { userId: u.id, tenantId: u.tenantId, city: b.city, governorate: b.governorate, address: b.address || undefined, taxId: b.taxId || undefined, vehicleCount: 1, zones: [], vehicleTypes: [], status: 'PENDING_VERIFICATION' } });
     } else {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${u.tenantId}))`;
+      if (u.factoringCompanyId && await tx.factoringCompany.findFirst({ where: { id: u.factoringCompanyId }, select: { id: true } })) throw new Error('FUNDER_ALREADY_CONNECTED');
       resource = await tx.factoringCompany.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, contactEmail: u.email, contactPhone: b.phone || undefined } });
       await tx.user.update({ where: { id: u.id }, data: { factoringCompanyId: resource.id } });
     }
@@ -74,6 +80,7 @@ export async function POST(req: Request) {
   return NextResponse.json({ ...result, pendingVerification: u.status === 'PENDING_VERIFICATION' }, { status: 201 });
   } catch (error) {
     if (error instanceof Error && error.message === 'HOTEL_ALREADY_CONNECTED') return NextResponse.json({error:'Your hotel profile is already connected. Refresh the page.'},{status:409});
+    if (error instanceof Error && error.message === 'FUNDER_ALREADY_CONNECTED') return NextResponse.json({error:'Your funder profile is already connected. Refresh the page.'},{status:409});
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
       return NextResponse.json({ error: 'An organization with this tax ID or contact identity already exists.' }, { status: 409 });
     }

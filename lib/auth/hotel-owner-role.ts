@@ -1,0 +1,45 @@
+import type { Prisma } from '@prisma/client';
+
+/**
+ * The first user of a hotel tenant is its owner.
+ *
+ * The role, its permissions and the assignment are created inside the caller's
+ * transaction so a tenant never exists without an owner, and the call is safe to
+ * repeat: a second call finds the owner already in place and changes nothing.
+ * Only the tenant's first user can become owner; a later user is never promoted
+ * over an existing owner.
+ */
+export const HOTEL_OWNER_PERMISSIONS = ['order:read', 'order:create', 'order:approve', 'order:reject', 'order:update'] as const;
+
+type HotelOwnerTx = Pick<Prisma.TransactionClient, 'role' | 'permission' | 'rolePermission' | 'user'>;
+
+export async function ensureHotelOwnerRole(
+  tx: HotelOwnerTx,
+  { tenantId, userId }: { tenantId: string; userId: string },
+): Promise<{ roleId: string; assigned: boolean }> {
+  const ownerRole = await tx.role.upsert({
+    where: { tenantId_name: { tenantId, name: 'HOTEL_OWNER' } },
+    update: {},
+    create: { tenantId, name: 'HOTEL_OWNER', isGlobal: false },
+    select: { id: true },
+  });
+
+  for (const code of HOTEL_OWNER_PERMISSIONS) {
+    const permission = await tx.permission.upsert({ where: { code }, update: {}, create: { code, name: code }, select: { id: true } });
+    await tx.rolePermission.upsert({
+      where: { roleId_permissionId: { roleId: ownerRole.id, permissionId: permission.id } },
+      update: {},
+      create: { roleId: ownerRole.id, permissionId: permission.id },
+    });
+  }
+
+  const current = await tx.user.findFirst({ where: { id: userId, tenantId, deletedAt: null }, select: { id: true, roleId: true } });
+  if (!current) return { roleId: ownerRole.id, assigned: false };
+  if (current.roleId === ownerRole.id) return { roleId: ownerRole.id, assigned: true };
+
+  const existingOwner = await tx.user.findFirst({ where: { tenantId, roleId: ownerRole.id, deletedAt: null }, select: { id: true } });
+  if (existingOwner && existingOwner.id !== userId) return { roleId: ownerRole.id, assigned: false };
+
+  await tx.user.update({ where: { id: userId }, data: { role: 'OWNER', roleId: ownerRole.id } });
+  return { roleId: ownerRole.id, assigned: true };
+}

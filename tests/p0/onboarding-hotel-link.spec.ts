@@ -41,6 +41,7 @@ describe("hotel onboarding", () => {
       hotel: { create: m.hotelCreate, findFirst:m.hotelFind },
       factoringCompany: { create: m.factoringCreate },
       user: { update: m.userUpdate },
+      $executeRaw: async () => 0,
       onboardingProgress: { upsert: m.progressUpsert },
     }));
   });
@@ -80,6 +81,7 @@ describe("hotel onboarding", () => {
       tenant: { update: m.tenantUpdate },
       factoringCompany: { create: m.factoringCreate },
       user: { update: m.userUpdate },
+      $executeRaw: async () => 0,
       onboardingProgress: { upsert: m.progressUpsert },
     }));
 
