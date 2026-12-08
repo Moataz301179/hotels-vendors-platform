@@ -206,4 +206,7 @@
 
 /* Section title carries its own colour from the ground, independent of any blanket heading rule */
 .root { --on-ground: var(--pal-ivory); }
-.title { color: var(--on-ground); }
+.title { color: var(--pal-black); }
+
+/* Ivory band: text reads in ink, never in ivory or taupe. */
+.line { color: var(--pal-charcoal) !important; }

@@ -39,3 +39,7 @@
   .wrap { height: auto; padding: 48px 0; }
   .sticky { position: static; height: auto; min-height: 0; }
 }
+
+/* Ivory strip above the HOVIN body: heading and definition read in ink. */
+.band h2 { color: var(--pal-black) !important; }
+.band .definition { color: var(--pal-charcoal) !important; }
