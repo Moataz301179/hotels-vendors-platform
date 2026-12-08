@@ -16,6 +16,11 @@ import path from 'node:path';
 import { applyCatalogueRules } from './retail-pack-rule.mjs';
 import { mapRow } from './tree-map.mjs';
 
+const LEAF_MAP = (() => {
+  try { return JSON.parse(fs.readFileSync(new URL('./pool-leaf-map.json', import.meta.url), 'utf8')).map ?? {}; } catch { return {}; }
+})();
+const leafOf = (row) => LEAF_MAP[`${row.group}|${row.subcategory}`] ?? row.subcategory;
+
 const DEFAULT_POOL = 'data/sourcing/pool.json';
 const DRY = process.argv.includes('--dry');
 const CATALOGUE = 'data/catalog-3k.json';
@@ -76,7 +81,9 @@ function main() {
   // names, and the rule module validates against the approved tree.
   const mappedRows = [];
   for (const row of byId.values()) {
-    const mapped = mapRow(row);
+    const leaf = leafOf(row);
+    if (leaf !== row.subcategory) report.leafRemapped = (report.leafRemapped ?? 0) + 1;
+    const mapped = mapRow({ ...row, subcategory: leaf });
     if (mapped.how === 'unmapped') { report.skipped.push({ catalogId: row.catalogId, reason: `no tree mapping for sub-category "${mapped.why}"` }); continue; }
     if (mapped.how === 'review') report.reviewed.push({ catalogId: row.catalogId, name: row.name, placed: `${mapped.group}/${mapped.subcategory}`, why: mapped.why });
     mappedRows.push({ ...row, group: mapped.group, subcategory: mapped.subcategory });
