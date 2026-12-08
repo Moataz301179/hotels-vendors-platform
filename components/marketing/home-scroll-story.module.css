@@ -101,8 +101,9 @@ button.offer { display: block; }
 .core b { font-size: 16px; }
 .offerTop { margin-bottom: 14px; }
 
-.cats { background: #F2EEE8; padding: 0 0 56px; }
-.catsBand { background: #251F28; overflow: hidden; padding: clamp(32px, 4vw, 52px) 0 clamp(24px, 3vw, 36px); margin-bottom: 40px; }
+.cats { --hv-ground: #111111;
+  background: var(--hv-ground); padding: 0 0 56px; }
+.catsBand { background: var(--hv-ground); overflow: hidden; padding: clamp(32px, 4vw, 52px) 0 clamp(24px, 3vw, 36px); margin-bottom: 40px; }
 .catsShell { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 .catsHead { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
 .catsHead h2 { margin: 0; font-family: var(--hv-serif); font-weight: 300; font-size: clamp(32px, 4vw, 52px); color: #FFFFFF; letter-spacing: -0.015em; }

@@ -20,7 +20,8 @@
 
   /* the slide stays paper. The dark is a band behind the numeric columns and
      the totals row, so the numbers lift out of the table. */
-  background: var(--paper);
+  --hv-ground: #111111;
+  background: var(--hv-ground);
   color: var(--ink);
   font-family: var(--sans);
   border-block-start: 1px solid var(--stone);

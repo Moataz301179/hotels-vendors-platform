@@ -5,7 +5,8 @@
   --home-stone: #B4ACA1;
   --home-olive: #9B9A9A;
   --home-brass: #18181b;
-  background: var(--home-paper);
+  --hv-ground: #111111;
+  background: var(--hv-ground);
   color: var(--home-ink);
   overflow: clip;
 }
@@ -37,7 +38,7 @@
 
 :global(html):has(.page),
 :global(body):has(.page) {
-  background: #F2EEE8;
+  background: #111111;
 }
 
 :global(html[data-theme="dark"]):has(.page),
