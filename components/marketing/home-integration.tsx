@@ -18,7 +18,7 @@ type Locale = "en" | "ar";
 
 const COPY = {
   en: {
-    title: "Keep the systems you already use.",
+    title: "ETA-compliant invoices from the order file.",
     line: "Accounting receives one file with the cost code and tax fields already completed.",
     record: "What accounting receives",
     ids: ["PO-2481", "GRN-0412", "INV-2481"],
@@ -27,6 +27,8 @@ const COPY = {
   },
   ar: {
     title: "احتفظ بالأنظمة التي تستخدمها.",
+    /* Final Arabic heading, held until the whole homepage is Arabic. Not rendered yet. */
+    titleHeld: "فواتير متوافقة مع ETA من ملف الطلب.",
     line: "تستلم المحاسبة ملفاً واحداً ورمز التكلفة والبيانات الضريبية مكتملة فيه.",
     record: "ما تستلمه المحاسبة",
     ids: ["PO-2481", "GRN-0412", "INV-2481"],
