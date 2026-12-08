@@ -203,3 +203,7 @@
     font-size: 12.5px;
   }
 }
+
+/* Section title carries its own colour from the ground, independent of any blanket heading rule */
+.root { --on-ground: #F2EEE8; }
+.title { color: var(--on-ground); }

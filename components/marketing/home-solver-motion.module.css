@@ -503,3 +503,6 @@
     max-inline-size: 26ch;
   }
 }
+
+/* Section title carries its own colour from the ground */
+.title { color: var(--on-ground); }
