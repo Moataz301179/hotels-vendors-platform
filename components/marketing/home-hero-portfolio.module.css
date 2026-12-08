@@ -593,7 +593,7 @@
   .counters > div:first-child { border-top: 0; padding-top: 0; }
   /* Narrow widths: the control leaves the frame and sits under the counters, so it
      cannot land on top of the last counter row. */
-  .pauseToggle { position: static; display: block; margin: 14px auto 24px; }
+  .hero .pauseToggle { position: static; display: block; margin: 14px auto 24px; }
 }
 
 /* Pause control for the rotation: visible, keyboard reachable, out of the type block. */
