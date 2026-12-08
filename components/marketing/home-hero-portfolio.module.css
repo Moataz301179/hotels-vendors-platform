@@ -462,7 +462,7 @@
   padding: clamp(48px, 6vw, 96px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 110px);
   display: grid;
   gap: clamp(28px, 4vw, 56px);
-  align-content: end;
+  align-content: space-between;
   justify-items: center;
   text-align: center;
   min-height: clamp(520px, 66vh, 760px);
@@ -508,13 +508,30 @@
 .rule { display: block; width: 64px; height: 1px; background: #A67C1E; margin-inline: auto; }
 .base h1 {
   margin: 0;
-  font-size: clamp(34px, 4.4vw, 62px);
+  font-size: clamp(26px, 2.8vw, 40px);
   line-height: 1.04;
   letter-spacing: -.015em;
   font-weight: 500;
   color: #F2EEE8;
 }
 .sub { margin: 0; max-width: 62ch; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.55; color: #B4ACA1; text-wrap: balance; }
+/* The top of the hero is the brand's moment: the same mark and wordmark the header
+   uses, at about twice the header size, centred, with the gold square before it. */
+.brandLockup {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: clamp(20px, 4vh, 56px);
+}
+.brandLockup::before { content: ""; flex: none; display: block; width: 16px; height: 16px; background: #A67C1E; }
+.brandLockup :global(.hv-brand-lockup) { display: inline-flex; align-items: center; }
+.brandLockup :global(.hv-brand-lockup > img) { width: auto; height: clamp(40px, 4.4vw, 84px); }
+.brandLockup :global(.hv-brand-logo-ink) { display: none !important; }
+.brandLockup :global(.hv-brand-logo-paper) { display: block !important; }
+
 /* Per-frame title slot: it fades with the frame and never moves, rotates or blurs.
    Two lines are reserved so the block does not jump between frames. */
 .frameTitle {

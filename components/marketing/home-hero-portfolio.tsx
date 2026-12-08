@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { Brand } from "@/components/v2/brand";
 import styles from "./home-hero-portfolio.module.css";
 
 export type ListedSupplierPhoto = { name: string; image: string };
@@ -71,6 +72,10 @@ export function HomeHeroPortfolio({
       </div>
 
       <div className={styles.inner}>
+        <div className={styles.brandLockup}>
+          <Brand />
+        </div>
+
         <div className={styles.base}>
           <span className={styles.rule} aria-hidden="true" />
           <h1 id="home-hero-title">Know what suppliers charge before you approve the purchase.</h1>
