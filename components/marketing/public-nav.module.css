@@ -947,18 +947,28 @@
   color: var(--hv-button-text);
 }
 
-/* light header, mauve ink */
-.nav { background:#232323 !important; color:#111111 !important; border-bottom:1px solid rgba(180,172,161,.18) !important; }
-.nav .brand, .brand { color:#111111 !important; }
-.nav :global(.hv-brand-lockup)>img, .brand :global(.hv-brand-lockup)>img { filter:brightness(0) !important; opacity:.82; }
-.desktop a { color:#111111 !important; } .desktop a:hover { color:#111111 !important; text-decoration:underline; }
-.signIn { background:transparent !important; color:#111111 !important; border:1px solid rgba(180,172,161,.4); }
-.signIn:hover { background:#F2EEE8 !important; }
-.dropdownPanel { background:#232323 !important; border-color:rgba(180,172,161,.2) !important; box-shadow:0 8px 20px rgba(180,172,161,.12) !important; }
-.dropdownPanel a:hover,.mobile a:hover { background:#F2EEE8 !important; }
-.toggle { border-color:rgba(180,172,161,.4) !important; color:#111111 !important; }
-.mobile { border-top-color:rgba(180,172,161,.18) !important; }
-.mobile a { color:#111111 !important; }
+/* Dark header, ivory ink. The header sits on the dark ground: no solid ivory block,
+   no black-on-black label, and one hairline rule under the whole header. Gold stays
+   in its two places only. */
+.nav { background:#232323 !important; color:#F2EEE8 !important; border-bottom:1px solid rgba(180,172,161,.22) !important; }
+.nav .brand, .brand { color:#F2EEE8 !important; }
+.desktop a { color:#F2EEE8 !important; } .desktop a:hover { color:#F2EEE8 !important; text-decoration:underline; }
+.desktop summary { color:#F2EEE8 !important; }
+.signIn { background:transparent !important; color:#F2EEE8 !important; border:1px solid rgba(180,172,161,.45); }
+.signIn:hover { background:#2B2B2B !important; border-color:#F2EEE8 !important; }
+.dropdownPanel { background:#232323 !important; border-color:rgba(180,172,161,.24) !important; box-shadow:0 8px 20px rgba(0,0,0,.4) !important; }
+.dropdownPanel a:hover,.mobile a:hover { background:#2B2B2B !important; }
+.toggle { border-color:rgba(180,172,161,.45) !important; color:#F2EEE8 !important; background:transparent !important; }
+.mobile { border-top-color:rgba(180,172,161,.22) !important; background:#232323 !important; }
+.mobile a { color:#F2EEE8 !important; }
+/* search: hairline border, ivory text, no fill */
+.searchForm { background:transparent !important; border:1px solid rgba(180,172,161,.45) !important; color:#F2EEE8 !important; }
+.searchForm input { color:#F2EEE8 !important; }
+.searchForm input::placeholder { color:#9B9A9A !important; opacity:1; }
+.searchForm .searchIcon { color:#9B9A9A !important; }
+.searchForm button { background:transparent !important; border:1px solid rgba(180,172,161,.45) !important; color:#F2EEE8 !important; }
+.searchForm button:hover { border-color:#F2EEE8 !important; }
+.searchTrigger { color:#F2EEE8 !important; border-color:rgba(180,172,161,.45) !important; }
 
 /* Gold A67C1E, exactly two places and nowhere else: the 8x8 square before the
    wordmark, and the 2px underline under the active nav item. */

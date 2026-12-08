@@ -7,7 +7,10 @@ import styles from "./home-hero-portfolio.module.css";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
-export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {}) {
+export function HomeHeroPortfolio({
+  belowStage,
+  counters,
+}: { belowStage?: ReactNode; counters?: { products: number; suppliers: number; areas: number } } = {}) {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
 
@@ -26,7 +29,8 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
           alt=""
           fill
           priority
-          sizes="(max-width: 600px) 100vw, 600px"
+          unoptimized
+          sizes="100vw"
           className={styles.groundImg}
         />
         <div className={styles.tint} />
@@ -53,6 +57,23 @@ export function HomeHeroPortfolio({ belowStage }: { belowStage?: ReactNode } = {
           <p className={styles.sub}>{T("Know what you are spending before you spend it.", "اعرف ما تنفقه قبل أن تنفقه.")}</p>
         </div>
       </div>
+
+      {counters ? (
+        <dl className={styles.counters}>
+          <div>
+            <dt>{T("PRODUCTS", "منتجات")}</dt>
+            <dd>{counters.products.toLocaleString("en-US")}</dd>
+          </div>
+          <div>
+            <dt>{T("SUPPLIERS", "موردون")}</dt>
+            <dd>{counters.suppliers.toLocaleString("en-US")}</dd>
+          </div>
+          <div>
+            <dt>{T("AREAS OF SUPPLY", "مجالات التوريد")}</dt>
+            <dd>{counters.areas.toLocaleString("en-US")}</dd>
+          </div>
+        </dl>
+      ) : null}
 
       {belowStage}
     </section>

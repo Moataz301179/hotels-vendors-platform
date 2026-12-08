@@ -366,7 +366,13 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <HomeHeroPortfolio />
+      <HomeHeroPortfolio
+        counters={{
+          products: catalogueTotals.productCount,
+          suppliers: catalogueTotals.registrySupplierCount ?? catalogueTotals.supplierCount,
+          areas: operatingAreas.length,
+        }}
+      />
 
       <HomeIntegration locale={isArabic ? "ar" : "en"} />
       <HomeWorkspace locale={isArabic ? "ar" : "en"} />
