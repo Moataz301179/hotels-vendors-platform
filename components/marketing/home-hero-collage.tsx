@@ -9,13 +9,13 @@ import { useEffect, useRef, type ReactNode } from "react";
 type Card = { id: string; src: string; w: number; h: number; fw: number; fh: number; x: number; y: number; r: number };
 
 const CARDS: Card[] = [
-  { id: "m6", src: "/hv-hero/m6.jpeg", w: 286, h: 191, fw: 735, fh: 490, x: -80, y: 224, r: -3 },
-  { id: "m1", src: "/hv-hero/m1.jpeg", w: 224, h: 298, fw: 736, fh: 981, x: 132, y: 48, r: 2 },
-  { id: "m2", src: "/hv-hero/m2.jpeg", w: 206, h: 309, fw: 736, fh: 1104, x: 372, y: 118, r: -2 },
-  { id: "m3", src: "/hv-hero/m3.jpeg", w: 206, h: 309, fw: 736, fh: 1104, x: 584, y: 52, r: 2.5 },
-  { id: "m4", src: "/hv-hero/m4.jpeg", w: 200, h: 300, fw: 736, fh: 1104, x: 944, y: 34, r: 3 },
-  { id: "m7", src: "/hv-hero/m7.jpeg", w: 224, h: 280, fw: 736, fh: 920, x: 1124, y: 156, r: -2 },
-  { id: "m5", src: "/hv-hero/m5.jpeg", w: 220, h: 293, fw: 736, fh: 981, x: 1338, y: 30, r: -3 },
+  { id: "m6", src: "/hv-hero/m6.jpeg", w: 300, h: 200, fw: 735, fh: 490, x: -86, y: 236, r: -5 },
+  { id: "m1", src: "/hv-hero/m1.jpeg", w: 236, h: 314, fw: 736, fh: 981, x: 108, y: 30, r: 4 },
+  { id: "m2", src: "/hv-hero/m2.jpeg", w: 224, h: 336, fw: 736, fh: 1104, x: 296, y: 126, r: -4 },
+  { id: "m3", src: "/hv-hero/m3.jpeg", w: 232, h: 348, fw: 736, fh: 1104, x: 492, y: 34, r: 3 },
+  { id: "m4", src: "/hv-hero/m4.jpeg", w: 228, h: 342, fw: 736, fh: 1104, x: 900, y: 24, r: -3 },
+  { id: "m7", src: "/hv-hero/m7.jpeg", w: 244, h: 305, fw: 736, fh: 920, x: 1078, y: 156, r: 4 },
+  { id: "m5", src: "/hv-hero/m5.jpeg", w: 238, h: 317, fw: 736, fh: 981, x: 1278, y: 20, r: -4 },
 ];
 
 const FACES = [
@@ -28,6 +28,7 @@ const FACES = [
   { src: "/hv-hero/m7.jpeg", fw: 736, fh: 920, alt: "Housekeeping linen" },
 ];
 
+const HOLD = 560;
 const PER = 640;
 const DEPTH = 40;
 const TILT = 10;
@@ -41,12 +42,12 @@ const CSS = `
 .hvch-sub{margin:18px auto 0;max-width:560px;font:400 clamp(16px,1.35vw,20px)/1.5 "HVPJS",system-ui,sans-serif;color:#B8B2A6}
 .hvch-ctas{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
 .hvch-pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border-radius:999px;font:500 12px/1 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease}
-.hvch-pill.primary{background:transparent;color:#F7F5EE;border:1px solid #F7F5EE}
-.hvch-pill.primary:hover{background:#212125;color:#EFECE3}
-.hvch-pill.secondary{background:transparent;color:#B8B2A6;border:1px solid #57534E}
-.hvch-pill.secondary:hover{border-color:#B8B2A6;color:#DDD7C8}
+.hvch-pill.primary{background:#F7F5EE;color:#171615;border:1px solid #F7F5EE}
+.hvch-pill.primary:hover{background:#EFECE3;color:#171615;border-color:#EFECE3}
+.hvch-pill.secondary{background:transparent;color:#F7F5EE;border:1px solid #6A665E}
+.hvch-pill.secondary:hover{border-color:#B8B2A6;color:#F7F5EE}
 .hvch-pill:focus-visible{outline:2px solid #F7F5EE;outline-offset:2px}
-.hvch-band{position:relative;width:100%;height:calc(470px * var(--k));margin-top:calc(48px * var(--k))}
+.hvch-band{position:relative;width:100%;height:calc(520px * var(--k));margin-top:calc(48px * var(--k));overflow:visible}
 .hvch-card{position:absolute;margin:0;overflow:hidden;border-radius:0;background:#18181B;outline:1px solid #2F2F35;outline-offset:-1px}
 .hvch-card img{display:block;width:100%;height:100%;object-fit:contain}
 .hvch-pin{position:relative}
@@ -59,7 +60,7 @@ const CSS = `
 .hvch-rule{height:1px;background:#B6923B;max-width:1120px;margin:0 auto}
 .hvch-cap{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px auto 18px;font:500 11px/1 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.14em;text-transform:uppercase;color:#EFECE3}
 .hvch-dot{width:3px;height:3px;border-radius:999px;background:#B6923B;flex:0 0 auto}
-.hvch-markrow{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:start;gap:10px 40px}
+.hvch-markrow{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:start;gap:10px 48px}
 .hvch-markrow + .hvch-markrow{margin-top:10px}
 .hvch-markrow span{font:400 11px/1.5 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.12em;text-transform:uppercase;color:#B8B2A6;white-space:nowrap;text-align:center}
 @media (max-width:1200px){.hvch{--k:0.84}}
@@ -136,6 +137,7 @@ export function HomeHeroCollage({
         f.style.opacity = "0";
         f.style.pointerEvents = "none";
         f.style.zIndex = "1";
+        f.style.transition = "";
         if (shades[i]) shades[i]!.style.opacity = "0";
       });
       const q = Math.max(0, Math.min(p, faces.length - 1));
@@ -191,7 +193,7 @@ export function HomeHeroCollage({
       if (Math.abs(prog - target) < 0.001) return;
       prog = target;
       place(prog);
-      const sign = (target - 1 >= 0 ? (target - 1) % 2 === 0 : false) ? 1 : -1;
+      const sign = target % 2 === 0 ? 1 : -1;
       if (target > 0) overshoot(target, sign);
     };
 
@@ -203,10 +205,27 @@ export function HomeHeroCollage({
         place(0);
         return;
       }
-      pin.style.height = `${(faces.length - 1) * PER + Math.round(window.innerHeight * 0.92)}px`;
+      pin.style.height = `${HOLD + (faces.length - 1) * PER + Math.round(window.innerHeight * 0.92)}px`;
       const top = pin.offsetTop;
       const y = Math.max(0, window.scrollY - top);
-      prog = Math.min(faces.length - 1, y / PER);
+      if (y < HOLD) {
+        prog = 0;
+        window.clearTimeout(settle);
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = 0;
+        const stuck = window.scrollY + 1 >= top;
+        faces.forEach((f, i) => {
+          const show = stuck && i === 0;
+          f.style.opacity = show ? "1" : "0";
+          f.style.pointerEvents = show ? "auto" : "none";
+          f.style.transition = "";
+          f.style.zIndex = show ? "3" : "1";
+          f.style.transform = show ? "translateZ(0px) rotateY(0deg) rotateX(0deg)" : "";
+          if (shades[i]) shades[i]!.style.opacity = "0";
+        });
+        return;
+      }
+      prog = Math.min(faces.length - 1, (y - HOLD) / PER);
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
         raf = 0;
@@ -219,7 +238,11 @@ export function HomeHeroCollage({
       settle = window.setTimeout(snap, 170);
     };
 
-    place(0);
+    faces.forEach((f, i) => {
+      f.style.opacity = "0";
+      f.style.pointerEvents = "none";
+      if (shades[i]) shades[i]!.style.opacity = "0";
+    });
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -284,7 +307,7 @@ export function HomeHeroCollage({
         <div className="hvch-marks">
           <div className="hvch-rule" aria-hidden="true" />
           <div className="hvch-cap"><span className="hvch-dot" aria-hidden="true" />Registry</div>
-          {[marks.slice(0, 3), marks.slice(3, 6)].map((row, ri) => (
+          {[marks.slice(0, 3), marks.slice(3, 6)].filter((row) => row.length > 0).map((row, ri) => (
             <div className="hvch-markrow" key={ri}>
               {row.map((m) => (
                 <span key={m}>{m}</span>
