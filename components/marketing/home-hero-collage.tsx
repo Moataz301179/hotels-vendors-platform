@@ -24,7 +24,7 @@ const TURN_MS = 1400;
 const HOLD_MS = 5200;
 
 const CSS = `
-.hvch{--k:1;position:relative;width:100%;background:#F7F5EE;color:#171615;overflow:hidden}
+.hvch{--k:1;position:relative;width:100%;background:#F7F5EE;color:#171615;overflow:clip}
 .hvch-inner{position:relative;max-width:1440px;margin:0 auto;padding:calc(44px * var(--k)) 0 0;text-align:center}
 .hvch h1{margin:0 auto;max-width:calc(1080px * var(--k));font:500 calc(62px * var(--k))/1.06 "HVPJS",system-ui,-apple-system,sans-serif;letter-spacing:-0.02em;color:#171615}
 .hvch-sub{margin:calc(18px * var(--k)) auto 0;max-width:calc(620px * var(--k));font:400 calc(17px * var(--k))/1.5 "HVPJS",system-ui,sans-serif;color:#57534E}
