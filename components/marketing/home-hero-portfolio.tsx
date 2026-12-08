@@ -57,24 +57,16 @@ export function HomeHeroPortfolio({
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
       <div className={styles.ground} aria-hidden="true">
-        {HERO_FRAMES.map((frame, index) => (
-          <div
-            key={frame.src}
-            className={styles.frame}
-            data-active={index === frameIndex ? "true" : "false"}
-            data-out={index === outgoingIndex ? "true" : "false"}
-          >
-            <Image
-              src={frame.src}
-              alt=""
-              fill
-              priority={index === 0}
-              unoptimized
-              sizes="100vw"
-              className={styles.frameImg}
-            />
-          </div>
-        ))}
+        <Image
+          key={HERO_FRAMES[frameIndex].src}
+          src={HERO_FRAMES[frameIndex].src}
+          alt=""
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className={styles.frameImg}
+        />
         <div className={styles.tint} />
       </div>
 

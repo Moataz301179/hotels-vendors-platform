@@ -410,17 +410,20 @@
    work of keeping the type legible. The file is 600x670, so it is served at its own
    size (unoptimized) and scaled by the browser rather than resampled up by the server. */
 .ground { position: absolute; inset: 0; z-index: 0; perspective: 1600px; }
-.frameImg { object-fit: cover; object-position: 50% 42%; }
-/* The set turns on a vertical axis: the outgoing frame rotates away and the next
-   turns in, meeting at the turn. The type layer above never moves. */
-.frame {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 50%;
-  transform: rotateY(14deg) scale(.97);
-  opacity: 0;
-  backface-visibility: hidden;
-  transition: transform 1.2s cubic-bezier(.4,0,.2,1), opacity 1.2s cubic-bezier(.4,0,.2,1);
+/* One frame is painted at a time: the img element is replaced on swap, so two
+   plates can never be on screen together. The turn is a real 3D transform on that
+   one element, and the type layer above it never moves. */
+.frameImg {
+  object-fit: cover;
+  object-position: 50% 42%;
+  animation: frameTurn 1.2s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes frameTurn {
+  from { transform: rotateY(12deg) scale(.98); }
+  to { transform: rotateY(0deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frameImg { animation: none; transform: none; }
 }
 .frame[data-active="true"] { opacity: 1; transform: rotateY(0deg) scale(1); }
 .frame[data-out="true"] { opacity: 0; transform: rotateY(-14deg) scale(.97); }
@@ -497,7 +500,7 @@
 .base::before {
   content: "";
   position: absolute;
-  inset: -6% -16% -8%;
+  inset: -6% -16% -150%;
   z-index: -1;
   background: radial-gradient(closest-side, rgba(17,17,17,.90) 0%, rgba(17,17,17,.88) 52%, rgba(17,17,17,.62) 76%, rgba(17,17,17,.18) 92%, rgba(17,17,17,0) 100%);
   pointer-events: none;
@@ -555,7 +558,7 @@
 .counters > div { display: flex; align-items: baseline; gap: 8px; }
 .counters dt { color: #9B9A9A; }
 .counters dd { margin: 0; color: #F2EEE8; letter-spacing: .1em; }
-.counters::before { content: ""; position: absolute; inset: -40% -6%; z-index: -1; background: radial-gradient(closest-side, rgba(17,17,17,.82) 0%, rgba(17,17,17,.55) 60%, rgba(17,17,17,0) 100%); pointer-events: none; }
+.counters::before { content: ""; position: absolute; inset: -60% -10%; z-index: -1; background: radial-gradient(closest-side, rgba(17,17,17,.90) 0%, rgba(17,17,17,.72) 62%, rgba(17,17,17,0) 100%); pointer-events: none; }
 
 @media (max-width: 900px) {
   .hero { aspect-ratio: auto; min-height: 92svh; }
