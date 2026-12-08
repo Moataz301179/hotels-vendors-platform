@@ -3,6 +3,12 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { applyCatalogueRules } from './catalog/retail-pack-rule.mjs';
 
+// Ids the violation audit removed. A re-crawl must never re-admit them.
+const BLOCKED = new Set(
+  JSON.parse(fs.readFileSync(new URL('./catalog/blocked-catalog-ids.json', import.meta.url), 'utf8')).ids ?? [],
+);
+const blockedId = (r) => 'hv-c3k-' + String(r.id).padStart(4, '0');
+
 const SRC = '/Users/Moatazi/hv-work/stage-catalog/images';
 const OUT = path.resolve('public/catalog-approved-3k');
 const STAGING = '/Users/Moatazi/hv-work/cat3k.json';
@@ -11,7 +17,9 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // Retail consumer packs and unapproved sub-categories never reach the catalogue,
 // however often the supplier pages are re-crawled. Mozi's rule, 2026-12-01.
-const { rows: admitted, rejected, refiled } = applyCatalogueRules(rows);
+const { rows: rulesAdmitted, rejected, refiled } = applyCatalogueRules(rows);
+const blockedRows = rulesAdmitted.filter((r) => BLOCKED.has(blockedId(r)));
+const admitted = rulesAdmitted.filter((r) => !BLOCKED.has(blockedId(r)));
 
 const items = [];
 const missing = [];
@@ -51,6 +59,8 @@ fs.writeFileSync('data/catalog-3k-rejects.json', JSON.stringify({
   admitted: items.length,
   rejected,
   refiled,
+  blocked: blockedRows.length,
+  blockedIds: blockedRows.map(blockedId),
 }, null, 1) + '\n');
-console.log('WROTE', items.length, 'rejected', rejected.length, 'refiled', refiled.length, 'missing', missing.length);
+console.log('WROTE', items.length, 'rejected', rejected.length, 'refiled', refiled.length, 'blocked', blockedRows.length, 'missing', missing.length);
 fs.writeFileSync('/Users/Moatazi/hv-work/catbuild-missing.json', JSON.stringify(missing, null, 1));
