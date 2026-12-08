@@ -21,6 +21,13 @@ const LEAF_MAP = (() => {
 })();
 const leafOf = (row) => LEAF_MAP[`${row.group}|${row.subcategory}`] ?? row.subcategory;
 
+// Images are committed webp files; a row without one is not imported, because a
+// catalogue card must never be empty.
+const IMAGE_MAP = (() => {
+  try { return JSON.parse(fs.readFileSync('data/sourcing/pool-image-map.json', 'utf8')).map ?? {}; } catch { return {}; }
+})();
+const imageOf = (row) => IMAGE_MAP[row.product_url] ?? null;
+
 const DEFAULT_POOL = 'data/sourcing/pool.json';
 const DRY = process.argv.includes('--dry');
 const CATALOGUE = 'data/catalog-3k.json';
@@ -100,9 +107,11 @@ function main() {
     const key = `${(row.supplier ?? '').toLowerCase()}|${(row.name ?? '').toLowerCase()}`;
     if (url && seenUrls.has(url)) { report.skipped.push({ catalogId: row.catalogId, reason: 'source URL already in the catalogue' }); continue; }
     if (seenKeys.has(key)) { report.skipped.push({ catalogId: row.catalogId, reason: 'same supplier and name already in the catalogue' }); continue; }
+    const image = imageOf(row);
+    if (!image) { report.skipped.push({ catalogId: row.catalogId, reason: 'no committed image' }); continue; }
     const item = {
       rank: nextRank++, catalogId: row.catalogId, group: row.group, subcategory: row.subcategory,
-      name: row.name, supplier: row.supplier, image: row.image, w: row.w ?? 480, h: row.h ?? 480, source: row.source,
+      name: row.name, supplier: row.supplier, image, w: row.w ?? 480, h: row.h ?? 480, source: row.product_url ?? row.source,
     };
     items.push(item);
     seenUrls.add(url); seenKeys.add(key);
