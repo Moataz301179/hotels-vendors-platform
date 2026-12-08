@@ -994,3 +994,6 @@
 /* The menu toggle and any icon button in the dark header read in ivory. */
 .nav :global(.nav-menu-toggle) { color:#F2EEE8 !important; border-color:rgba(180,172,161,.45) !important; background:transparent !important; }
 .nav button svg, .nav a svg { color:#F2EEE8 !important; stroke:#F2EEE8 !important; }
+
+/* One brand per screen: while the hero is in view, its lockup is the only mark. */
+:global(html[data-hero-in-view="1"]) .brand { opacity: 0 !important; pointer-events: none !important; }

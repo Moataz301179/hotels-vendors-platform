@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { Brand } from "@/components/v2/brand";
 import styles from "./home-hero-portfolio.module.css";
@@ -32,6 +32,27 @@ export function HomeHeroPortfolio({
   const { isArabic: ar } = useLanguage();
   const [frameIndex, setFrameIndex] = useState(0);
   const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  /* One brand per screen: while the hero is on screen its own lockup is the only
+     mark shown; the header keeps its menu, search and buttons and gets the mark
+     back once the hero leaves the viewport. */
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          document.documentElement.dataset.heroInView = entry.isIntersecting ? "1" : "0";
+        }
+      },
+      { threshold: 0.12 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      delete document.documentElement.dataset.heroInView;
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -56,7 +77,7 @@ export function HomeHeroPortfolio({
   const T = (en: string, arText: string) => (ar ? arText : en);
 
   return (
-    <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
+    <section ref={heroRef} className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
       <div className={styles.ground} aria-hidden="true">
         <Image
           key={HERO_FRAMES[frameIndex].src}
