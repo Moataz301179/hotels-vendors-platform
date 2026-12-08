@@ -58,7 +58,7 @@ const CSS = `
 .hvch-shot{position:relative;display:block;margin:0;overflow:hidden;background:#18181B;outline:1px solid #2F2F35;outline-offset:-1px;flex:0 0 auto}
 .hvch-shot img{display:block;width:100%;height:100%;object-fit:contain}
 .hvch-shade{position:absolute;inset:0;pointer-events:none;opacity:0}
-.hvch-line{margin-top:16px;font:400 clamp(18px,1.8vw,28px)/1.35 "HVPJS",system-ui,-apple-system,sans-serif;letter-spacing:-0.01em;color:#F7F5EE;text-wrap:balance;text-align:left;max-width:520px;opacity:0;transition:opacity 120ms linear;will-change:opacity}
+.hvch-line{margin-top:16px;font:400 clamp(18px,1.8vw,28px)/1.35 "HVPJS",system-ui,-apple-system,sans-serif;letter-spacing:-0.01em;color:#F7F5EE;text-wrap:balance;text-align:left;max-width:520px;opacity:0;visibility:hidden;will-change:opacity,transform}
 .hvch-line-note{display:block;margin-top:10px;font:500 10px/1.4 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.16em;text-transform:uppercase;color:#B8B2A6}
 .hvch-marks{max-width:1120px;margin:0 auto;padding:10px 0 28px}
 .hvch-rule{height:1px;background:#B6923B;max-width:1120px;margin:0 auto}
@@ -145,7 +145,9 @@ export function HomeHeroCollage({
       const el = lines[i];
       if (!el) return;
       const v = Math.max(0, Math.min(1, a));
-      el.style.opacity = v > 0.01 ? String(v) : "0";
+      const on = v > 0.01;
+      el.style.opacity = on ? String(v) : "0";
+      el.style.visibility = on ? "visible" : "hidden";
     };
 
     const place = (p: number) => {
@@ -166,6 +168,8 @@ export function HomeHeroCollage({
       const b = faces[base + 1];
       if (!a) return;
       const shade = Math.sin(Math.PI * ease);
+      const outLine = t <= 0 ? 1 : t >= 0.45 ? 0 : 1 - t / 0.45;
+      const inLine = t <= 0.55 ? 0 : t >= 1 ? 1 : (t - 0.55) / 0.45;
 
       a.style.display = "block";
       a.style.opacity = "1";
@@ -177,7 +181,7 @@ export function HomeHeroCollage({
         as.style.opacity = String(0.55 * shade);
         as.style.backgroundImage = `linear-gradient(${sign > 0 ? 90 : 270}deg, rgba(23,22,21,0.82), rgba(23,22,21,0) 74%)`;
       }
-      lineFor(base, 1 - ease);
+      lineFor(base, outLine);
 
       if (b && t > 0.001) {
         b.style.display = "block";
@@ -190,7 +194,7 @@ export function HomeHeroCollage({
           bs.style.opacity = String(0.28 * (1 - ease));
           bs.style.backgroundImage = `linear-gradient(${sign > 0 ? 90 : 270}deg, rgba(23,22,21,0.82), rgba(23,22,21,0) 74%)`;
         }
-        lineFor(base + 1, ease);
+        lineFor(base + 1, inLine);
       }
     };
 
@@ -244,7 +248,7 @@ export function HomeHeroCollage({
         prog = 0;
         showOnly(0);
         faces.forEach((f) => { f.style.opacity = "0"; });
-        lines.forEach((l) => { if (l) l.style.opacity = "0"; });
+        lines.forEach((l) => { if (l) { l.style.opacity = "0"; l.style.visibility = "hidden"; } });
         return;
       }
 
