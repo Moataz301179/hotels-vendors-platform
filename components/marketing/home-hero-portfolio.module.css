@@ -506,6 +506,7 @@
 .rule { display: block; width: 64px; height: 1px; background: #A67C1E; margin-inline: auto; }
 .base h1 {
   margin: 0;
+  text-wrap: balance;
   font-size: clamp(26px, 2.8vw, 40px);
   line-height: 1.04;
   letter-spacing: -.015em;
@@ -548,7 +549,7 @@
 /* The three capability lines read as one tight group, not three paragraphs. */
 .capabilities { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 2px; color: #F2EEE8; font-size: clamp(13px, 1.05vw, 15px); line-height: 1.45; }
 .capabilities li { margin: 0; text-wrap: balance; }
-.proof { margin: 6px 0 0; color: #9B9A9A; font-size: clamp(12px, .95vw, 13.5px); }
+.proof { margin: 6px 0 0; color: #9B9A9A; font-size: clamp(13px, .95vw, 14px); }
 .cta {
   display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 16px;
   padding: 0 26px; background: #F2EEE8; color: #111111; border: 1px solid #F2EEE8;
@@ -569,8 +570,8 @@
   padding: 0 clamp(20px, 4vw, 64px) clamp(28px, 3.4vw, 44px);
   font-family: var(--font-mono), monospace;
   justify-content: center;
-  font-size: 10px;
-  letter-spacing: .16em;
+  font-size: 12px;
+  letter-spacing: .14em;
   text-transform: uppercase;
 }
 .counters > div { display: flex; align-items: baseline; gap: 8px; }
@@ -582,5 +583,26 @@
   .hero { aspect-ratio: auto; min-height: 92svh; }
   .tint { background: linear-gradient(180deg, rgba(17,17,17,0) 0%, rgba(17,17,17,.10) 30%, rgba(17,17,17,.55) 58%, rgba(17,17,17,.90) 78%, rgba(17,17,17,.95) 100%); }
   .inner { padding: 40px 20px 40px; }
-  .counters { gap: 8px 22px; font-size: 10px; padding: 0 20px 30px; }
+  /* One deliberate arrangement at narrow widths: three label and value rows, aligned. */
+  .counters { display: grid; gap: 0; max-width: 300px; margin-inline: auto; padding: 0 20px 26px; font-size: 12px; }
+  .counters > div { display: flex; justify-content: space-between; gap: 18px; padding: 7px 0; border-top: 1px solid rgba(180,172,161,.30); }
+  .counters > div:first-child { border-top: 0; padding-top: 0; }
 }
+
+/* Pause control for the rotation: visible, keyboard reachable, out of the type block. */
+.pauseToggle {
+  position: absolute;
+  top: clamp(20px, 4vh, 56px);
+  right: clamp(20px, 4vw, 64px);
+  z-index: 3;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #F2EEE8;
+  background: rgba(17, 17, 17, .55);
+  border: 1px solid rgba(242, 238, 232, .45);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.pauseToggle:focus-visible { outline: 2px solid #A67C1E; outline-offset: 3px; }

@@ -32,6 +32,8 @@ export function HomeHeroPortfolio({
   const { isArabic: ar } = useLanguage();
   const [frameIndex, setFrameIndex] = useState(0);
   const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   /* One brand per screen: while the hero is on screen its own lockup is the only
      mark shown; the header keeps its menu, search and buttons and gets the mark
@@ -54,9 +56,20 @@ export function HomeHeroPortfolio({
     };
   }, []);
 
+  /* The rotation is a moving thing on the page, so it can be paused (WCAG 2.2.2) and it
+     never starts when the reader asks for reduced motion. */
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (reduced || paused || HERO_FRAMES.length < 2) return;
     let settle: ReturnType<typeof setTimeout> | undefined;
     const first = setTimeout(() => {
       const id = setInterval(() => {
@@ -73,7 +86,7 @@ export function HomeHeroPortfolio({
       clearTimeout(first);
       if (settle) clearTimeout(settle);
     };
-  }, []);
+  }, [paused, reduced]);
   const T = (en: string, arText: string) => (ar ? arText : en);
 
   return (
@@ -103,15 +116,26 @@ export function HomeHeroPortfolio({
           <p className={styles.sub}>
             The lowest price is not the lowest cost, and you pay the difference on the invoice.
           </p>
-          <p className={styles.frameTitle} aria-live="polite" data-frame={frameIndex}>
+          <p className={styles.frameTitle} data-frame={frameIndex}>
             {HERO_FRAMES[frameIndex].title}
           </p>
           <p className={styles.proof}>The order, receipt and invoice match line by line.</p>
           <Link className={styles.cta} href="/register?type=hotel">
-            Create your hotel account
+            Create account
           </Link>
         </div>
       </div>
+
+      {!reduced && HERO_FRAMES.length > 1 ? (
+        <button
+          type="button"
+          className={styles.pauseToggle}
+          aria-pressed={paused}
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? T("Play the rotation", "شغّل التبديل") : T("Pause the rotation", "أوقف التبديل")}
+        </button>
+      ) : null}
 
       {counters ? (
         <dl className={styles.counters}>
