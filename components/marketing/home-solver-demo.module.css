@@ -592,8 +592,18 @@
 
   .offerHeadRow,
   .offerRow {
-    grid-template-columns: minmax(0, 1fr) 84px 84px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     row-gap: 3px;
+    gap: 8px;
+  }
+
+  /* the offer line at this width: supplier, line total, result. price and
+     delivery are the working columns on desktop, not on a phone. */
+  .offerRow > .offerPrice,
+  .offerRow > .offerDelivery,
+  .offerHeadRow > span:nth-child(2),
+  .offerHeadRow > span:nth-child(3) {
+    display: none;
   }
 
   .offerHeadRow > span:nth-child(3),
