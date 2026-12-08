@@ -98,7 +98,8 @@ export function HomeHeroCollage({
     if (faces.length < 2) return;
     const N = faces.length;
     const PER = 420;            // px of scroll per face turn: ~900ms of turn at a normal scroll
-    const DEPTH = 40;           // depth offset between the outgoing and incoming face
+    const DEPTH = 40;           // Z separation, carried by the incoming face only
+    const TILT = 10;            // degrees of rotateX: the face lays back and shows its depth
     const stage = host.querySelector<HTMLElement>(".hvch-stage");
     let prog = 0;
     let settle = 0;
@@ -120,11 +121,11 @@ export function HomeHeroCollage({
       a.style.display = "block";
       a.style.opacity = "1";
       a.style.pointerEvents = "auto";
-      a.style.transform = `rotateY(${-90 * sign * ease}deg) translateZ(${DEPTH * ease}px)`;
+      a.style.transform = `rotateY(${-90 * sign * ease}deg) rotateX(${-TILT * ease}deg)`;
       if (ease > 0.001) {
         b.style.display = "block";
         b.style.opacity = "1";
-        b.style.transform = `rotateY(${90 * sign * (1 - ease)}deg) translateZ(${DEPTH * (1 - ease)}px)`;
+        b.style.transform = `rotateY(${90 * sign * (1 - ease)}deg) rotateX(${-TILT * (1 - ease)}deg) translateZ(${-DEPTH * (1 - ease)}px)`;
       }
     };
 
