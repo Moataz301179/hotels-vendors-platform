@@ -183,9 +183,8 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
       <div className={styles.viewport}>
         <div className={styles.track}>
           {[...listedSuppliers, ...listedSuppliers].map((sup, i) => (
-            <figure key={`${sup.name}-${i}`} className={styles.tile} aria-hidden={i >= listedSuppliers.length ? true : undefined}>
-              <Image src={sup.image} alt="" width={72} height={54} sizes="72px" className={styles.tilePhoto} />
-              <figcaption>{sup.name}</figcaption>
+            <figure key={`${sup.name}-${i}`} className={styles.tile} title={sup.name} aria-hidden={i >= listedSuppliers.length ? true : undefined}>
+              <Image src={sup.image} alt={i >= listedSuppliers.length ? "" : sup.name} width={150} height={40} sizes="150px" className={styles.tilePhoto} />
             </figure>
           ))}
         </div>
