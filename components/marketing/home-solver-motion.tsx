@@ -12,7 +12,7 @@
  * Awarded total, Checks passed. No option cards, no comparison grid, no status
  * chips, no disclaimers.
  *
- * The run data is the same recorded run as home-solver-demo.tsx (eight lines,
+ * The run data is the same recorded run the removed solver demo used (eight lines,
  * five suppliers A-E, awarded 19,770.52, 103 checks). It is repeated here
  * rather than imported so this section can ship without touching the demo.
  *
