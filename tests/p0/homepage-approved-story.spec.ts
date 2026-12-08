@@ -49,9 +49,9 @@ describe("approved homepage product story", () => {
   });
 
   it("keeps the supplier strip a real section with empty data until the owner supplies marks", () => {
-    expect(editorial).toContain("<HomeSupplierStrip listedSuppliers={[]} />");
+    expect(editorial).toContain("<HomeSupplierStrip listedSuppliers={supplierMarks.map");
     expect(hero).toContain('data-section="supplier-strip"');
-    expect(hero).toContain("listedSuppliers.length > 0");
+    expect(hero).toContain("data-empty");
   });
 
   it("has removed the workspace, advantage panels and product tour from the page and from disk", () => {

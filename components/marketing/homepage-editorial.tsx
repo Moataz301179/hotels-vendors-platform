@@ -373,7 +373,7 @@ export function HomepageEditorial({
 
       <HomeIntegration locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
-      <HomeSupplierStrip listedSuppliers={[]} />
+      <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
 
       <HomeAudience />
 

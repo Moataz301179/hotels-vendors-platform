@@ -320,7 +320,7 @@
 .track { display: flex; gap: 14px; width: max-content; animation: heroMarquee 48s linear infinite; }
 .viewport:hover .track { animation-play-state: paused; }
 .tile { flex: none; display: flex; align-items: center; gap: 12px; margin: 0; width: 250px; background: #F2EEE8; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px 8px 8px; }
-.tilePhoto { width: 72px; height: 54px; object-fit: cover; border-radius: 8px; background: #F2EEE8; flex: none; }
+.tilePhoto { width: 72px; height: 54px; object-fit: contain; padding: 4px; border-radius: 8px; background: #F2EEE8; flex: none; }
 .tile figcaption { font-size: 13px; font-weight: 800; line-height: 1.25; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @keyframes heroMarquee { to { transform: translateX(-50%); } }
 [dir="rtl"] .track { animation-name: heroMarqueeRtl; }
