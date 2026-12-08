@@ -30,8 +30,13 @@ for (const item of items) {
   if (verdict.action === 'refile') failures.push(`${id} is still filed under "${item.subcategory}", should be "${verdict.row.subcategory}"`);
 }
 
+const blocked = JSON.parse(fs.readFileSync(new URL('./blocked-catalog-ids.json', import.meta.url), 'utf8'));
+const blockedIds = new Set(blocked.ids ?? []);
+for (const id of blockedIds) {
+  if (seen.has(id)) failures.push(`${id} is on the blocked list but still in the catalogue`);
+}
+
 const expected = {
-  'hv-c3k-1480': 'Chilled & frozen',
   'hv-c3k-2631': 'Dry goods & staples',
   'hv-c3k-0864': 'Tea & coffee',
   'hv-c3k-0868': 'Tea & coffee',
