@@ -43,6 +43,7 @@ export const APPROVED_SUBCATEGORIES = {
     'Storage & shelving',
   ],
   'Maintenance & engineering': [
+    'Safety and PPE',
     'Adhesives, sealants & epoxies',
     'Construction materials',
     'Paints & coatings',
@@ -59,6 +60,7 @@ export const APPROVED_SUBCATEGORIES = {
     'Other linen',
   ],
   Housekeeping: [
+    'Pest control',
     'Waste bins',
     'Air care',
     'Tissue & paper',

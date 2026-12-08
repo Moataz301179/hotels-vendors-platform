@@ -1,0 +1,17 @@
+{
+ "source": "hv_pool_gated-0e575350.json, 2026-12-09",
+ "note": "Pool sub-categories that are not leaves in the approved tree, mapped to the nearest approved leaf. Pest control and Safety and PPE are new leaves approved 2026-12-09. Access control stays unmapped on purpose: no honest leaf exists, so those 6 rows are left out and reported.",
+ "map": {
+  "Housekeeping|Cleaning tools": "Tools & maintenance",
+  "Housekeeping|cleaning-trolleys": "Tools & maintenance",
+  "Housekeeping|Cleaning machines": "Tools & maintenance",
+  "Housekeeping|pest-control": "Pest control",
+  "Guest amenities|In-room amenities and equipment": "Room amenities",
+  "Guest amenities|amenity/bath_accessories": "Bath & spa",
+  "Guest amenities|amenity/toiletries": "Bath & spa",
+  "Furniture|Coffee tables": "Tables & desks",
+  "Furniture|chairs_stools": "Sofas & seating",
+  "Maintenance & engineering|Safety & PPE": "Safety and PPE",
+  "Packaging and disposables|Plastic trays and containers": "Cups, plates & containers"
+ }
+}
