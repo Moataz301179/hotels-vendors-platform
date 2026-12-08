@@ -1,28 +1,75 @@
 /* The solver surface. The accepted palette card, five values and nothing else:
    Rich Black #111111, Charcoal #232323, Warm Gray #9B9A9A, Stone Taupe #B4ACA1,
-   Ivory #F2EEE8. Gold #B6923B is decorative only and only on a dark ground, so
-   it has no job on this light section and is not used here. No white, no tints,
-   no rgba. Everything is logical-property based so the Arabic render mirrors. */
+   Ivory #F2EEE8. Gold #B6923B is decorative only and has no job here, so it is
+   not used. No white, no tints, no rgba.
+   The section is one dark matte field: a wash from charcoal at the top edge into
+   rich black at the bottom, the treatment the hero's layer carries. Ivory is the
+   type, and the hairline where a line has to carry weight. Taupe is every other
+   hairline and the transition tone. Warm gray is the muted meta. There is no
+   ivory panel anywhere on the surface: the plan card is the same wash at higher
+   density, not a second material, so the section reads as one field rather than
+   a light page with a dark card on it.
+   Everything is logical-property based so the Arabic render mirrors. */
 
 .svSection {
-  --sv-ground: #F2EEE8;
-  --sv-deep: #F2EEE8;
-  --sv-ink: #111111;
-  --sv-rule: #B4ACA1;
-  --sv-muted-dark: #9B9A9A;
-  --sv-warm: #9B9A9A;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --sv-black: #111111;
   --sv-charcoal: #232323;
+  --sv-taupe: #B4ACA1;
+  --sv-ivory: #F2EEE8;
+  --sv-warm: #9B9A9A;
+  --sv-ink: var(--sv-ivory);
+  --sv-rule: var(--sv-taupe);
+  --sv-muted: var(--sv-warm);
+  --sv-field: linear-gradient(180deg, #232323 0%, #111111 100%);
+  /* Two more values, both named by him at 14:31 and both narrow in scope. Gold
+     #B6923B carries money: the three totals on the card and the awarded unit price
+     in the comparison. Green #6E8A5E, a warm sage rather than a system green,
+     carries one state only: the supplier that was awarded. Neither appears
+     anywhere else, and neither is ever a background. */
+  --sv-gold: #B6923B;
+  --sv-green: #6E8A5E;
   --sv-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   --sv-serif: var(--font-editorial, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
   --sv-sans: var(--font-body, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif);
-  background: var(--sv-ground);
+  background-color: var(--sv-black);
+  background-image: var(--sv-field);
   color: var(--sv-ink);
   font-family: var(--sv-sans);
-  padding-block: clamp(48px, 6vw, 88px);
+  padding-block: clamp(56px, 7vw, 104px);
   border-top: 1px solid var(--sv-rule);
 }
 
+/* The hero's material, carried under the panels. The same photograph the hero
+   band uses, blurred and pulled down to a fraction of its strength, then veiled
+   with the card's own two darks, so what arrives is the light modelling of the
+   room and never the room itself. This is where the tone comes from; the colours
+   are the same five, they are just sitting on a material instead of a flat fill. */
+.svGround {
+  position: absolute;
+  inset: -90px;
+  z-index: -1;
+  background-image: var(--sv-ground-image);
+  background-size: cover;
+  background-position: center 42%;
+  filter: blur(2px);
+  opacity: 1;
+}
+.svGround::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* The ground box overscans the section by 90px so the blur has no edge. The
+     veil's stops are offset by the same amount, so its 0% lands on the section's
+     own first row: the plate arrives at the hero's own level at the seam and has
+     sunk into the field by the time the type starts. */
+  background: linear-gradient(180deg, rgba(35, 35, 35, 0.03) 0%, rgba(35, 35, 35, 0.03) 6%, rgba(35, 35, 35, 0.55) 13%, rgba(35, 35, 35, 0.88) 19%, rgba(35, 35, 35, 0.96) 26%, rgba(17, 17, 17, 0.97) 100%);
+}
+
 .svShell {
+  position: relative;
   width: min(1180px, 100% - 2 * clamp(18px, 4vw, 34px));
   margin-inline: auto;
 }
@@ -35,7 +82,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 600;
-  color: var(--sv-ink);
+  color: var(--sv-rule);
 }
 .svSection[data-lang="ar"] .svKicker { letter-spacing: 0; font-size: 13px; }
 .svTitle {
@@ -63,29 +110,65 @@
   max-inline-size: 60ch;
 }
 
-.svSteps { margin-block-start: clamp(36px, 4vw, 56px); border-top: 1px solid var(--sv-rule); }
-.svStep {
+/* The six stages are a tab strip, not a long column. All six labels are always
+   on the surface, so the arc is readable at a glance while one stage's panel is
+   open. The active label is ivory with an ivory hairline under it; the rest are
+   warm gray. No gold: the card allows it only as decoration on dark, and the
+   selection is already carried by the ivory. */
+.svTabs {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 32px;
-  padding-block: 34px;
-  border-bottom: 1px solid var(--sv-rule);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-block-start: clamp(30px, 3.4vw, 46px);
+  border-top: 1px solid var(--sv-rule);
 }
-.svLabel { display: flex; gap: 14px; align-items: baseline; }
-.svNum { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--sv-warm); }
-.svName { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sv-ink); font-weight: 600; }
-.svSection[data-lang="ar"] .svName { letter-spacing: 0; text-transform: none; font-size: 15px; }
-.svSay { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--sv-ink); max-inline-size: 30ch; }
-.svSection[data-lang="ar"] .svSay { font-size: 14.5px; line-height: 1.7; max-inline-size: 32ch; }
-.svBody { min-inline-size: 0; }
+.svTab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--sv-rule);
+  color: var(--sv-muted);
+  font-family: inherit;
+  padding: 15px 12px 14px;
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color 160ms ease, box-shadow 160ms ease;
+}
+.svTab:hover { color: var(--sv-ink); }
+.svTab:focus-visible { outline: 2px solid var(--sv-rule); outline-offset: -3px; }
+.svTab[aria-selected="true"] { color: var(--sv-ink); box-shadow: inset 0 -2px 0 var(--sv-ink); }
+.svTabN { font-family: var(--sv-mono); font-size: 11px; letter-spacing: 0.12em; color: inherit; opacity: 0.85; }
+.svTabName { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: inherit; }
+.svSection[data-lang="ar"] .svTabName { letter-spacing: 0; text-transform: none; font-size: 14.5px; }
+.svSection[data-lang="ar"] .svTabN { letter-spacing: 0; }
+
+.svPanels {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: clamp(24px, 2.8vw, 38px);
+  /* The panel area is one canvas for every stage: its height is the tallest panel,
+     measured on the client and handed in as --sv-panel-lock, so changing stage
+     never changes the page height and the action bar never moves. Below 860px the
+     lock is dropped, because a narrow screen scrolls anyway and a reserved canvas
+     there would only leave a hole. */
+  min-block-size: max(618px, var(--sv-panel-lock, 0px));
+}
+.svPanel[hidden] { display: none !important; }
+.svPanel { display: flex; flex-direction: column; flex: 1 1 auto; min-block-size: 0; }
+.svPanelInner { display: flex; flex-direction: column; flex: 1 1 auto; min-block-size: 0; }
+.svSay { margin: 0 0 clamp(20px, 2.2vw, 30px); font-size: clamp(14.5px, 1.4vw, 16.5px); line-height: 1.55; color: var(--sv-ink); max-inline-size: 62ch; }
+.svSection[data-lang="ar"] .svSay { font-size: 15.5px; line-height: 1.75; max-inline-size: 62ch; }
 
 .svCounts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
 .svCount { border-top: 1px solid var(--sv-rule); padding-block-start: 10px; }
-.svCount b { display: block; font-family: var(--sv-serif); font-size: 30px; font-weight: 400; line-height: 1; }
+.svCount b { display: block; font-family: var(--sv-serif); font-size: 30px; font-weight: 400; line-height: 1; color: var(--sv-ink); }
 .svSection[data-lang="ar"] .svCount b { font-family: var(--sv-sans); font-weight: 600; font-size: 27px; }
-.svCount span { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-block-start: 6px; }
+.svCount span { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-block-start: 6px; color: var(--sv-muted); }
 .svSection[data-lang="ar"] .svCount span { letter-spacing: 0; text-transform: none; font-size: 12px; }
-.svTotal { margin: 28px 0 0; font-size: 13px; line-height: 1.6; color: var(--sv-ink); }
+.svTotal { margin: 28px 0 0; font-size: 13px; line-height: 1.6; color: var(--sv-muted); }
 .svSection[data-lang="ar"] .svTotal { font-size: 13.5px; line-height: 1.8; }
 
 .svChips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -94,44 +177,50 @@
   border-radius: 999px;
   padding: 8px 14px;
   font-size: 13px;
-  color: var(--sv-ink);
+  color: var(--sv-muted);
   background: transparent;
 }
-.svChip em { font-style: normal; color: var(--sv-ink); }
+.svChip em { font-style: normal; color: var(--sv-ink); font-weight: 600; }
 .svSection[data-lang="ar"] .svChip { font-size: 13.5px; }
 
-.svCmp { display: grid; gap: 34px; }
-.svCmpRow { display: grid; gap: 2px; }
+.svCmp { display: grid; gap: 0; }
+.svCmpRow {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) 1fr;
+  gap: 8px 26px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--sv-rule);
+  padding-block: 11px;
+}
 .svCmpHead {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  border-bottom: 1px solid var(--sv-ink);
-  padding-block-end: 9px;
-  margin-block-end: 6px;
 }
-.svCmpHead strong { font-weight: 600; font-size: 16px; }
-.svCmpHead span { font-family: var(--sv-mono); font-size: 12px; color: var(--sv-ink); }
-.svOff {
-  display: grid;
-  grid-template-columns: minmax(0, 150px) 1fr auto;
-  gap: 16px;
+.svCmpHead strong { font-weight: 600; font-size: 15px; color: var(--sv-ink); }
+.svCmpHead span { font-family: var(--sv-mono); font-size: 12px; color: var(--sv-muted); }
+.svOffers { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.svOffer {
+  display: inline-flex;
   align-items: baseline;
-  font-size: 14px;
-  padding-block: 7px;
+  gap: 7px;
+  font-family: var(--sv-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--sv-muted);
+  padding-block-end: 2px;
 }
-.svOff .svWhy { font-size: 13px; color: var(--sv-ink); }
-.svOff .svPx { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; }
-.svOffWin {
-  background: var(--sv-deep);
-  border-inline-start: 2px solid var(--sv-rule);
-  padding-inline-start: 12px;
-  margin-inline-start: -14px;
+.svOfferWho { font-size: 11px; letter-spacing: 0.1em; }
+.svOfferWin {
+  color: var(--sv-ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--sv-rule);
 }
-.svOffWin .svWho { font-weight: 600; }
-.svOffWin .svWhy { color: var(--sv-ink); font-weight: 600; }
-.svFoot { margin: 16px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--sv-ink); }
+.svOfferWin .svOfferWho { color: var(--sv-green); font-weight: 600; }
+.svOfferWin .svOfferPx { color: var(--sv-gold); }
+.svSection[data-lang="ar"] .svCmpRow { grid-template-columns: minmax(0, 190px) 1fr; }
+.svFoot { margin: 16px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--sv-muted); }
 .svSection[data-lang="ar"] .svFoot { font-size: 13px; line-height: 1.8; }
 
 .svWinners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
@@ -145,9 +234,10 @@
   padding-block: 9px;
   border-bottom: 1px solid var(--sv-rule);
   font-size: 14px;
+  color: var(--sv-ink);
 }
-.svQty { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; color: var(--sv-ink); }
-.svSup { font-weight: 600; }
+.svQty { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; color: var(--sv-muted); }
+.svSup { font-weight: 600; color: var(--sv-ink); }
 
 .svTable { width: 100%; border-collapse: collapse; }
 .svTable th {
@@ -158,7 +248,7 @@
   text-align: end;
   padding: 0 0 8px;
   border-bottom: 1px solid var(--sv-rule);
-  color: var(--sv-ink);
+  color: var(--sv-muted);
 }
 .svTable th:first-child { text-align: start; }
 .svTable td {
@@ -167,11 +257,13 @@
   font-size: 14px;
   text-align: end;
   font-variant-numeric: tabular-nums;
+  color: var(--sv-ink);
 }
 .svTable td:first-child { text-align: start; }
 .svSection[data-lang="ar"] .svTable th { letter-spacing: 0; text-transform: none; font-size: 12px; }
 .svMono { font-family: var(--sv-mono); font-size: 13px; }
 .svSupInline { display: none; }
+.svSupCell { color: var(--sv-green); font-family: var(--sv-mono); font-size: 12.5px; }
 
 .svChecks { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 20px; }
 .svCheck {
@@ -184,23 +276,42 @@
 }
 .svSection[data-lang="ar"] .svCheck { letter-spacing: 0; font-size: 12.5px; }
 
-.svReturns { display: block; }
-/* The plan card is the section's dark mass, and it is not a flat panel. The
-   ground is a matte wash from charcoal at the top edge to rich black at the
-   bottom, both of them card values, with the taupe hairline as the transition
-   tone into the ivory and a charcoal halo instead of a hard black edge. Text on
-   it is ivory, hairlines taupe, the muted meta warm gray. */
+/* The close of the section. It is not a numbered step and it has no ivory panel:
+   the card is the field's own wash at higher density, from charcoal at its top
+   edge into rich black at its bottom, framed by the taupe hairline, so it reads
+   as the densest part of one dark field rather than a separate surface. */
+/* The action bar sits outside the panel and is sticky to the foot of the viewport
+   while the section is in view, so the ask is reachable from every stage and
+   changing stage never moves it. That is what stops the page jumping under the
+   reader's thumb when the panel heights differ. */
+.svCtaBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-block-start: clamp(26px, 3vw, 44px);
+  border-top: 1px solid var(--sv-rule);
+  background-color: var(--sv-black);
+  background-image: linear-gradient(180deg, var(--sv-charcoal) 0%, var(--sv-black) 100%);
+}
+.svCtaBarInner {
+  width: min(1180px, 100% - 2 * clamp(18px, 4vw, 34px));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding-block: 15px;
+}
 .svPlan {
   border: 1px solid var(--sv-rule);
-  background: linear-gradient(180deg, var(--sv-charcoal) 0%, var(--sv-ink) 100%);
+  background-color: var(--sv-black);
+  background-image: linear-gradient(180deg, var(--sv-charcoal) 0%, var(--sv-black) 100%);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 34px 80px -46px var(--sv-charcoal);
 }
 .svPlanTop {
-  background: transparent;
   border-bottom: 1px solid var(--sv-rule);
-  color: var(--sv-ground);
   padding: 20px 22px;
   display: flex;
   justify-content: space-between;
@@ -208,60 +319,146 @@
   gap: 16px;
   flex-wrap: wrap;
 }
-.svPlanTitle { font-family: var(--sv-serif); font-size: 22px; }
+.svPlanTitle { font-family: var(--sv-serif); font-size: 22px; color: var(--sv-ink); }
 .svSection[data-lang="ar"] .svPlanTitle { font-family: var(--sv-sans); font-weight: 600; font-size: 20px; }
-.svPlanMeta { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--sv-muted-dark); }
+.svPlanMeta { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--sv-muted); }
 .svPlanBody { padding: 8px 22px 22px; }
 .svTotals { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding-block-start: 16px; font-size: 14px; }
-.svK { color: var(--sv-ink); }
-.svV { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; text-align: end; }
+.svK { color: var(--sv-muted); }
+.svV { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; text-align: end; color: var(--sv-gold); }
 .svGrand {
   border-top: 1px solid var(--sv-ink);
   margin-block-start: 6px;
   padding-block-start: 12px;
   font-size: 17px;
   font-weight: 600;
-  color: var(--sv-ink);
 }
-.svV.svGrand { font-weight: 600; }
-.svPlan .svTable th { color: var(--sv-ground); }
-.svPlan .svTable td { color: var(--sv-ground); }
-.svPlan .svK, .svPlan .svV { color: var(--sv-ground); }
-.svPlan .svGrand { border-top-color: var(--sv-ground); color: var(--sv-ground); }
+.svK.svGrand { color: var(--sv-ink); }
+.svV.svGrand { font-weight: 600; color: var(--sv-gold); }
 
-
-.svClose { margin: 34px 0 0; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.6; max-inline-size: 54ch; color: var(--sv-ink); }
+.svClose { margin: 0; font-size: clamp(13.5px, 1.2vw, 15px); line-height: 1.5; max-inline-size: 56ch; color: var(--sv-ink); }
 .svCta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-block-start: 20px;
-  background: linear-gradient(180deg, var(--sv-charcoal) 0%, var(--sv-ink) 100%);
-  color: var(--sv-ground);
-  border: 1px solid var(--sv-ink);
+  margin-block-start: 0;
+  background-color: var(--sv-black);
+  background-image: linear-gradient(180deg, var(--sv-charcoal) 0%, var(--sv-black) 100%);
+  color: var(--sv-ink);
+  border: 1px solid var(--sv-rule);
   border-radius: 999px;
   padding: 12px 22px;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 18px 40px -30px var(--sv-charcoal);
 }
-.svCta:hover { background: var(--sv-charcoal); border-color: var(--sv-charcoal); }
+.svCta:hover { background-image: none; background-color: var(--sv-charcoal); border-color: var(--sv-ivory); }
 .svCta:focus-visible { outline: 2px solid var(--sv-rule); outline-offset: 3px; }
 
+/* On a wide screen the counts and the bounds are laid out to carry the canvas
+   rather than to sit at the top of it: six figures in two rows of three, and the
+   six limits in two columns. Same records, same words, more field. */
+@media (min-width: 861px) {
+  .svCounts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; flex: 1 1 auto; align-content: stretch; }
+  .svCount { padding-block-start: 14px; }
+  .svCount b { font-size: clamp(46px, 4.4vw, 68px); }
+  .svCount span { margin-block-start: 10px; }
+  .svChips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: space-between; flex: 1 1 auto; }
+  .svChip { padding: 16px 20px; font-size: 14px; border-radius: 12px; }
+}
+
+
+/* Reads is a picture with the figure it carries attached to it, not a row of
+   counters. The photograph is one of the hotel plates, kept at picture strength
+   and veiled with the card's darks so it sits in the same material as the ground. */
+.svRead {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  flex: 1 1 auto;
+  min-block-size: 300px;
+  border: 1px solid var(--sv-rule);
+  border-radius: 14px;
+}
+.svReadImg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--sv-read-image);
+  background-size: cover;
+  background-position: center 55%;
+}
+.svReadImg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.34) 0%, rgba(17, 17, 17, 0.66) 52%, rgba(17, 17, 17, 0.93) 100%);
+}
+.svReadFig { position: relative; display: flex; align-items: baseline; gap: 18px; padding: clamp(20px, 2.4vw, 34px); }
+.svReadNum { font-family: var(--sv-serif); font-size: clamp(72px, 8.4vw, 132px); line-height: 0.86; color: var(--sv-ink); }
+.svSection[data-lang="ar"] .svReadNum { font-family: var(--sv-sans); font-weight: 600; }
+.svReadLabel { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sv-rule); font-weight: 600; }
+.svSection[data-lang="ar"] .svReadLabel { letter-spacing: 0; text-transform: none; font-size: 13px; }
+
+/* Bounds is the space the limits leave: a rule with the used part drawn and the
+   tail left open, so the room that is left is the thing the eye reads. */
+.svLimits { display: flex; flex-direction: column; justify-content: space-between; flex: 1 1 auto; gap: 18px; }
+.svLimit { display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; align-items: baseline; }
+.svLimitLabel { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sv-muted); }
+.svSection[data-lang="ar"] .svLimitLabel { letter-spacing: 0; text-transform: none; font-size: 13.5px; }
+.svLimitVal { font-family: var(--sv-mono); font-size: 13px; color: var(--sv-ink); }
+.svLimitTrack { grid-column: 1 / -1; position: relative; block-size: 1px; background: var(--sv-rule); }
+.svLimitFill { position: absolute; inset-block-start: -1px; inset-inline-start: 0; block-size: 3px; background: var(--sv-ink); }
+.svLimitTick { position: absolute; inset-block-start: -4px; inline-size: 1px; block-size: 9px; background: var(--sv-rule); }
+
+/* Decides is one band of eight awards. The bar of each column rises with the
+   quantity it carries, so the shape of the band is the decision; the bar itself is
+   filled with the hotel plate rather than left hollow; the item is named under it
+   and the supplier that won it is lettered inside it, so nothing needs a legend. */
+.svBand { display: flex; align-items: stretch; gap: clamp(6px, 1vw, 14px); flex: 1 1 auto; min-block-size: 300px; }
+.svCol { flex: 1 1 0; min-inline-size: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.svColQty { font-family: var(--sv-mono); font-size: 12px; color: var(--sv-muted); text-align: center; margin-block-end: 6px; }
+.svBar {
+  position: relative;
+  inline-size: 100%;
+  border: 1px solid var(--sv-rule);
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+  background-image: var(--sv-block-image);
+  background-size: 520px auto;
+}
+.svBar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.42) 0%, rgba(17, 17, 17, 0.72) 100%);
+}
+.svBarLetter {
+  position: absolute;
+  inset-block-end: 7px;
+  inset-inline: 0;
+  z-index: 1;
+  text-align: center;
+  font-family: var(--sv-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sv-green);
+}
+.svColName { margin-block-start: 9px; font-size: 11.5px; line-height: 1.3; color: var(--sv-ink); text-align: center; min-block-size: 2.7em; }
+.svSection[data-lang="ar"] .svColName { font-size: 12px; }
+
 @media (max-width: 860px) {
-  .svStep { grid-template-columns: 1fr; gap: 16px; padding-block: 28px; }
-  .svSay { max-inline-size: none; }
+  .svPanels { min-block-size: 0; }
+  .svTabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .svTab { padding: 13px 10px 12px; }
+  .svTabName { font-size: 11.5px; letter-spacing: 0.1em; }
+  .svSection[data-lang="ar"] .svTabName { font-size: 13.5px; }
   .svCounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .svCmpRow { grid-template-columns: 1fr; gap: 4px; padding-block: 12px; }
+  .svSection[data-lang="ar"] .svCmpRow { grid-template-columns: 1fr; }
   .svWinners { grid-template-columns: 1fr; }
   .svWcol:first-child { padding-inline-end: 0; border-inline-end: 0; }
   .svWcol:last-child { padding-inline-start: 0; }
-  .svCmp { gap: 26px; }
-  .svOff { grid-template-columns: 1fr auto; row-gap: 2px; }
-  .svOff .svWho { grid-column: 1; grid-row: 1; }
-  .svOff .svPx { grid-column: 2; grid-row: 1; text-align: end; }
-  .svOff .svWhy { grid-column: 1 / -1; grid-row: 2; }
-  .svOffWin { margin-inline-start: -10px; padding-inline-start: 10px; }
   .svPlanBody { padding: 6px 14px 18px; }
   .svPlanTop { padding: 16px; }
   .svTable th { font-size: 10px; letter-spacing: 0.06em; }
@@ -279,4 +476,6 @@
   .svCount b { font-size: 24px; }
   .svTable td, .svTable th { font-size: 13px; }
   .svMono { font-size: 12.5px; }
+  .svOffers { gap: 4px 14px; }
+  .svOffer { font-size: 12.5px; }
 }
