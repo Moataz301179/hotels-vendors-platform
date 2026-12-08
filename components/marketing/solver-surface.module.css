@@ -185,9 +185,21 @@
 .svSection[data-lang="ar"] .svCheck { letter-spacing: 0; font-size: 12.5px; }
 
 .svReturns { display: block; }
-.svPlan { border: 1px solid var(--sv-rule); background: var(--sv-deep); border-radius: 14px; overflow: hidden; }
+/* The plan card is the section's dark mass, and it is not a flat panel. The
+   ground is a matte wash from charcoal at the top edge to rich black at the
+   bottom, both of them card values, with the taupe hairline as the transition
+   tone into the ivory and a charcoal halo instead of a hard black edge. Text on
+   it is ivory, hairlines taupe, the muted meta warm gray. */
+.svPlan {
+  border: 1px solid var(--sv-rule);
+  background: linear-gradient(180deg, var(--sv-charcoal) 0%, var(--sv-ink) 100%);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 34px 80px -46px var(--sv-charcoal);
+}
 .svPlanTop {
-  background: var(--sv-ink);
+  background: transparent;
+  border-bottom: 1px solid var(--sv-rule);
   color: var(--sv-ground);
   padding: 20px 22px;
   display: flex;
@@ -212,6 +224,11 @@
   color: var(--sv-ink);
 }
 .svV.svGrand { font-weight: 600; }
+.svPlan .svTable th { color: var(--sv-ground); }
+.svPlan .svTable td { color: var(--sv-ground); }
+.svPlan .svK, .svPlan .svV { color: var(--sv-ground); }
+.svPlan .svGrand { border-top-color: var(--sv-ground); color: var(--sv-ground); }
+
 
 .svClose { margin: 34px 0 0; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.6; max-inline-size: 54ch; color: var(--sv-ink); }
 .svCta {
@@ -219,7 +236,7 @@
   align-items: center;
   gap: 8px;
   margin-block-start: 20px;
-  background: var(--sv-ink);
+  background: linear-gradient(180deg, var(--sv-charcoal) 0%, var(--sv-ink) 100%);
   color: var(--sv-ground);
   border: 1px solid var(--sv-ink);
   border-radius: 999px;
@@ -227,6 +244,7 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  box-shadow: 0 18px 40px -30px var(--sv-charcoal);
 }
 .svCta:hover { background: var(--sv-charcoal); border-color: var(--sv-charcoal); }
 .svCta:focus-visible { outline: 2px solid var(--sv-rule); outline-offset: 3px; }
