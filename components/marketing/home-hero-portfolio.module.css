@@ -462,7 +462,7 @@
   padding: clamp(48px, 6vw, 96px) clamp(20px, 4vw, 64px) clamp(56px, 7vw, 110px);
   display: grid;
   gap: clamp(28px, 4vw, 56px);
-  align-content: space-between;
+  align-content: end;
   justify-items: center;
   text-align: center;
   min-height: clamp(520px, 66vh, 760px);
@@ -518,8 +518,11 @@
 /* The top of the hero is the brand's moment: the same mark and wordmark the header
    uses, at about twice the header size, centred, with the gold square before it. */
 .brandLockup {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
