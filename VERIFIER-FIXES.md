@@ -11,3 +11,10 @@ Also: OWNER role string with roleId pointing elsewhere not recognised as existin
 possible); onboarding route carries a duplicate copy of the same five permissions (can drift from owner-role
 module); guard requires company row to exist so a deleted company lets a second one through.
 No merge until re-audit.
+
+## Next on this branch, after the tests
+Funder readiness lane code fixes (patches held by agent-01M99QVNMFNMNC6V3PM0EWJ79M, main to relay):
+- components/v2/readiness-wizard.tsx:214 consent step returns early when no check exists, so the
+  selection route 409s every hotel (app/api/v2/funding/order-assignment/route.ts:92-97).
+- a READY_TO_APPLY record cannot be provisioned.
+- cover the 409 case with a test. Commercial side stays out of the code.

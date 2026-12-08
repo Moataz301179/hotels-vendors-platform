@@ -116,7 +116,7 @@ describe('pending tenant request path', () => {
     expect(m.tenant.mock.calls[0][0].where).toMatchObject({ verificationStatus: 'VERIFIED' });
   });
 
-  it('lets a pending tenant with no tax ID raise a request when the flag is on', async () => {
+  it('lets a pending tenant raise a request on its hotel row tax ID when the flag is on', async () => {
     process.env[FLAG] = 'true';
     const response = await createRfq(request());
     expect(response.status).toBe(201);
@@ -124,7 +124,17 @@ describe('pending tenant request path', () => {
     expect(m.rfqCreate.mock.calls[0][0].data).toMatchObject({ tenantId: 'tenant', productId: 'product', requestedQty: 2, matchingStatus: 'MATCHED' });
     expect(m.tenant.mock.calls[0][0].where).toMatchObject({ status: 'ACTIVE', verificationStatus: { in: ['VERIFIED', 'PENDING'] } });
     expect(m.tenant.mock.calls[0][0].where).not.toHaveProperty('taxId');
-    expect(m.hotel.mock.calls[0][0].where).not.toHaveProperty('taxId');
+    // The hotel row carries the tax ID the match is done against, so the pending path filters on it.
+    expect(m.hotel.mock.calls[0][0].where).toMatchObject({ taxId: { not: '' } });
+  });
+
+  it('refuses a pending tenant whose hotel row has no tax ID, even with the flag on', async () => {
+    process.env[FLAG] = 'true';
+    hotelRow = { taxId: '' };
+    const response = await createRfq(request());
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: 'HOTEL_TAX_ID_VERIFICATION_REQUIRED' });
+    expect(m.rfqCreate).not.toHaveBeenCalled();
   });
 
   it('still refuses a tenant that is not ACTIVE, even with the flag on', async () => {
@@ -176,12 +186,14 @@ describe('pending tenant request path', () => {
     expect(hotelWheres.some((w) => w && w.taxId && w.taxId.not === "")).toBe(true);
   });
 
-  it('leaves the supplier path unchanged when the flag is on', async () => {
+  it('does not open the path for a supplier when the flag is on', async () => {
     process.env[FLAG] = 'true';
-    m.supplier.mockResolvedValue(null);
     await expect(requireFinancialAccess({ tenantId: 'tenant', platformRole: 'SUPPLIER', supplierId: 'supplier' }, { allowPendingTenantRequest: pendingTenantRequestsEnabled() }))
       .rejects.toBeInstanceOf(FinancialAccessDeniedError);
-    expect(m.supplier.mock.calls[0][0].where).toMatchObject({ taxId: { not: '' }, isVerified: true });
+    // The relaxation is scoped to HOTEL, so a supplier tenant still has to be VERIFIED with a tax ID,
+    // and a pending one never reaches its own supplier check.
+    expect(m.tenant.mock.calls[0][0].where).toMatchObject({ verificationStatus: 'VERIFIED', taxId: { not: null } });
+    expect(m.supplier).not.toHaveBeenCalled();
   });
 
   it('does not open the path for a caller that never opts in', async () => {

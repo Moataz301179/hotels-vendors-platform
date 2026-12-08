@@ -58,7 +58,9 @@ export async function requireFinancialAccess(actor: FinancialActor, options: Fin
 
   // The tenant row's own tax ID is not required on the pending path. It is still
   // required for a VERIFIED tenant, and for a PENDING tenant reached by any other route.
-  const tenantTaxIdRequired = !(pendingHotelPath && tenant.verificationStatus === "PENDING");
+  // With the flag off the tenant lookup itself requires the tax ID, so nothing more is needed here.
+  // On the pending path the lookup cannot require it, so a VERIFIED tenant must still carry one.
+  const tenantTaxIdRequired = pendingHotelPath && tenant.verificationStatus !== "PENDING";
   if (tenantTaxIdRequired && !tenant.taxId) {
     throw new FinancialAccessDeniedError("TAX_ID_VERIFICATION_REQUIRED");
   }

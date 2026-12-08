@@ -51,11 +51,22 @@ function fakeTx(seed: { roles?: Role[]; permissions?: Permission[]; users: User[
       },
     },
     user: {
-      findFirst: async ({ where }: { where: { id?: string; tenantId?: string; roleId?: string } }) => {
-        const found = users.find((user) => (where.id ? user.id === where.id : true)
-          && (where.tenantId ? user.tenantId === where.tenantId : true)
-          && (where.roleId ? user.roleId === where.roleId : true));
-        return found ? { id: found.id, roleId: found.roleId } : null;
+      findFirst: async ({ where }: { where: any }) => {
+        // The module asks two different questions: who is this user, and who else already owns the
+        // tenant. The second one excludes the caller by id and matches an owner on roleId or role,
+        // so the fake has to read those the way the database would.
+        const found = users.find((user) => {
+          if (typeof where.id === "string" && user.id !== where.id) return false;
+          if (where.id && typeof where.id === "object" && where.id.not && user.id === where.id.not) return false;
+          if (where.tenantId && user.tenantId !== where.tenantId) return false;
+          if (where.roleId && user.roleId !== where.roleId) return false;
+          if (where.role && user.role !== where.role) return false;
+          if (Array.isArray(where.OR)) {
+            return where.OR.some((c: any) => (c.roleId && user.roleId === c.roleId) || (c.role && user.role === c.role));
+          }
+          return true;
+        });
+        return found ? { id: found.id, role: found.role, roleId: found.roleId } : null;
       },
       update: async ({ where, data }: { where: { id: string }; data: Partial<User> }) => {
         const found = users.find((user) => user.id === where.id);
