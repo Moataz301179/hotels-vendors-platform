@@ -33,13 +33,18 @@ export async function ensureHotelOwnerRole(
     });
   }
 
-  const current = await tx.user.findFirst({ where: { id: userId, tenantId, deletedAt: null }, select: { id: true, roleId: true } });
+  const current = await tx.user.findFirst({ where: { id: userId, tenantId, deletedAt: null }, select: { id: true, role: true, roleId: true } });
   if (!current) return { roleId: ownerRole.id, assigned: false };
-  if (current.roleId === ownerRole.id) return { roleId: ownerRole.id, assigned: true };
+  // An owner is recognised by the role string as well as the roleId: a user whose role says OWNER
+  // but whose roleId points somewhere else is still the tenant's owner, and a second owner must
+  // not be created beside them.
+  const existingOwner = await tx.user.findFirst({
+    where: { tenantId, deletedAt: null, id: { not: userId }, OR: [{ roleId: ownerRole.id }, { role: 'OWNER' }] },
+    select: { id: true },
+  });
+  if (existingOwner) return { roleId: ownerRole.id, assigned: current.roleId === ownerRole.id };
 
-  const existingOwner = await tx.user.findFirst({ where: { tenantId, roleId: ownerRole.id, deletedAt: null }, select: { id: true } });
-  if (existingOwner && existingOwner.id !== userId) return { roleId: ownerRole.id, assigned: false };
-
+  // This user is the tenant's owner, whether or not the roleId already points at the role.
   await tx.user.update({ where: { id: userId }, data: { role: 'OWNER', roleId: ownerRole.id } });
   return { roleId: ownerRole.id, assigned: true };
 }

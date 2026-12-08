@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { ensureHotelOwnerRole } from '@/lib/auth/hotel-owner-role';
 import { z } from 'zod';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
@@ -37,7 +38,10 @@ export async function POST(req: Request) {
   // An administrator-provisioned funder already belongs to its company. Submitting
   // the organisation form again would create a second company and re-point the
   // account away from the one the console and the audit entry name.
-  if (u.platformRole === 'FACTORING' && u.factoringCompanyId && await prisma.factoringCompany.findFirst({ where: { id: u.factoringCompanyId }, select: { id: true } })) return NextResponse.json({ error: 'Your funder profile is already connected. Refresh the page.' }, { status: 409 });
+  // The pointer on the user row is the fact that matters. Checking that the company row still
+  // exists let a dangling pointer, from a company deleted out from under the account, create a
+  // second company; a dangling pointer needs an administrator, not a duplicate.
+  if (u.platformRole === 'FACTORING' && u.factoringCompanyId) return NextResponse.json({ error: 'Your funder profile is already connected. Refresh the page.' }, { status: 409 });
   if (!['HOTEL', 'SUPPLIER', 'SHIPPING', 'FACTORING'].includes(u.platformRole)) return NextResponse.json({ error: 'Unsupported onboarding actor' }, { status: 400 });
   try {
   const result = await prisma.$transaction(async tx => {
@@ -50,13 +54,11 @@ export async function POST(req: Request) {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${u.tenantId}))`;
       if (await tx.hotel.findFirst({where:{tenantId:u.tenantId,deletedAt:null},select:{id:true}})) throw new Error('HOTEL_ALREADY_CONNECTED');
       const hotel = await tx.hotel.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, address: b.address || undefined, city: b.city, governorate: b.governorate, phone: b.phone || undefined, email: u.email } });
-      const ownerRole = await tx.role.upsert({where:{tenantId_name:{tenantId:u.tenantId,name:'HOTEL_OWNER'}},update:{},create:{tenantId:u.tenantId,name:'HOTEL_OWNER',isGlobal:false}});
-      for (const code of ['order:read','order:create','order:approve','order:reject','order:update']) {
-        const permission = await tx.permission.upsert({where:{code},update:{},create:{code,name:code}});
-        await tx.rolePermission.upsert({where:{roleId_permissionId:{roleId:ownerRole.id,permissionId:permission.id}},update:{},create:{roleId:ownerRole.id,permissionId:permission.id}});
-      }
+      // Role, permissions and the owner assignment come from the one owner-role module, so this
+      // route cannot drift from it. The hotel row is attached here; the module sets role and roleId.
+      const owner = await ensureHotelOwnerRole(tx, { tenantId: u.tenantId, userId: u.id });
       // Leave account status untouched: getActor denies operational access until verification.
-      await tx.user.update({ where: { id: u.id }, data: { hotelId: hotel.id, role:'OWNER', roleId:ownerRole.id } });
+      await tx.user.update({ where: { id: u.id }, data: { hotelId: hotel.id, role: 'OWNER', roleId: owner.roleId } });
       const policy = await tx.procurementApprovalPolicy.create({data:{tenantId:u.tenantId,primaryApproverId:u.id,createdById:u.id}});
       const authority = await tx.authorityRule.create({data:{tenantId:u.tenantId,hotelId:hotel.id,role:'OWNER',action:'APPROVE',name:'Hotel owner approves every order'}});
       await appendAuditEntry({entityName:'PROCUREMENT_APPROVAL_POLICY',entityId:policy.id,actionType:'CREATED',tenantId:u.tenantId,actorId:u.id,actorRole:u.platformRole,changes:{primaryApproverId:u.id,authorityRuleId:authority.id,role:'OWNER',activation:'ACCOUNT_VERIFICATION_REQUIRED'}},tx);
@@ -69,7 +71,11 @@ export async function POST(req: Request) {
       resource = await tx.carrierProfile.create({ data: { userId: u.id, tenantId: u.tenantId, city: b.city, governorate: b.governorate, address: b.address || undefined, taxId: b.taxId || undefined, vehicleCount: 1, zones: [], vehicleTypes: [], status: 'PENDING_VERIFICATION' } });
     } else {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${u.tenantId}))`;
-      if (u.factoringCompanyId && await tx.factoringCompany.findFirst({ where: { id: u.factoringCompanyId }, select: { id: true } })) throw new Error('FUNDER_ALREADY_CONNECTED');
+      // Re-read inside the transaction, after the lock: u was loaded before the transaction opened, so
+      // checking it here serialised the transactions while reading a stale snapshot and two concurrent
+      // submits each created a company.
+      const lockedUser = await tx.user.findFirst({ where: { id: u.id }, select: { factoringCompanyId: true } });
+      if (lockedUser?.factoringCompanyId) throw new Error('FUNDER_ALREADY_CONNECTED');
       resource = await tx.factoringCompany.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, contactEmail: u.email, contactPhone: b.phone || undefined } });
       await tx.user.update({ where: { id: u.id }, data: { factoringCompanyId: resource.id } });
     }

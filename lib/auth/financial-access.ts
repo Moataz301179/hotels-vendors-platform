@@ -24,9 +24,11 @@ export function pendingTenantRequestsEnabled(): boolean {
 
 export type FinancialAccessOptions = {
   /**
-   * Request-path only. When true, an ACTIVE tenant whose verification is still
-   * PENDING and which has no tax ID may raise a request. It never relaxes a
-   * VERIFIED tenant, never relaxes a supplier, and never authorises spending.
+   * Request-path only. When true, an ACTIVE PENDING HOTEL tenant may raise a request
+   * on the strength of its hotel rows tax ID. The hotel rows tax ID is the gate: the
+   * path opens when the hotel row carries one and stays shut when it does not, whatever
+   * the tenant row carries. It never relaxes a VERIFIED tenant, never relaxes a
+   * supplier, and never authorises spending.
    */
   allowPendingTenantRequest?: boolean;
 };
@@ -38,31 +40,38 @@ export type FinancialAccessOptions = {
  */
 export async function requireFinancialAccess(actor: FinancialActor, options: FinancialAccessOptions = {}) {
   // The switch is the environment flag. A caller may only narrow it, never open
-  // the path on its own, so the default stays exactly today's behaviour.
-  const allowPendingTenantRequest = options.allowPendingTenantRequest === true && pendingTenantRequestsEnabled();
+  // the path on its own, so the default stays exactly today's behaviour. The
+  // relaxation is scoped to the HOTEL role: the RFQ route is the only caller today,
+  // and a future supplier caller must not inherit the opening.
+  const pendingHotelPath =
+    options.allowPendingTenantRequest === true &&
+    pendingTenantRequestsEnabled() &&
+    actor.platformRole === "HOTEL";
 
   const tenant = await prisma.tenant.findFirst({
-    where: allowPendingTenantRequest
+    where: pendingHotelPath
       ? { id: actor.tenantId, status: "ACTIVE", verificationStatus: { in: ["VERIFIED", "PENDING"] }, deletedAt: null }
       : { id: actor.tenantId, status: "ACTIVE", verificationStatus: "VERIFIED", taxId: { not: null }, deletedAt: null },
     select: { id: true, verificationStatus: true, taxId: true },
   });
   if (!tenant) throw new FinancialAccessDeniedError("TAX_ID_VERIFICATION_REQUIRED");
 
-  // The pending-tenant path only covers a tenant that is genuinely undecided.
-  const pendingTenantWithoutTaxId =
-    allowPendingTenantRequest && tenant.verificationStatus === "PENDING" && !tenant.taxId;
-  if (allowPendingTenantRequest && !pendingTenantWithoutTaxId && !tenant.taxId) {
+  // The tenant row's own tax ID is not required on the pending path. It is still
+  // required for a VERIFIED tenant, and for a PENDING tenant reached by any other route.
+  const tenantTaxIdRequired = !(pendingHotelPath && tenant.verificationStatus === "PENDING");
+  if (tenantTaxIdRequired && !tenant.taxId) {
     throw new FinancialAccessDeniedError("TAX_ID_VERIFICATION_REQUIRED");
   }
 
   if (actor.platformRole === "HOTEL") {
+    // The hotel row always carries the tax ID the match is done against, on the pending
+    // path as much as the verified one. A hotel row without one keeps the request shut.
     const hotel = await prisma.hotel.findFirst({
       where: {
         tenantId: actor.tenantId,
         status: "ACTIVE",
         deletedAt: null,
-        ...(pendingTenantWithoutTaxId ? {} : { taxId: { not: "" } }),
+        taxId: { not: "" },
       },
       select: { id: true },
     });
