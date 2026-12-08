@@ -1,15 +1,17 @@
-/* The solver surface. Six colours only, taken from the closed palette:
-   ink #18181B, cream #F6F2EA, cream deep #EFECE3, light grey #CBC9C1,
-   green #1F5E46, gold #B6923B. No seventh colour, no tints, no rgba.
-   Everything is logical-property based so the Arabic render mirrors itself. */
+/* The solver surface. The accepted palette card, five values and nothing else:
+   Rich Black #111111, Charcoal #232323, Warm Gray #9B9A9A, Stone Taupe #B4ACA1,
+   Ivory #F2EEE8. Gold #B6923B is decorative only and only on a dark ground, so
+   it has no job on this light section and is not used here. No white, no tints,
+   no rgba. Everything is logical-property based so the Arabic render mirrors. */
 
 .svSection {
-  --sv-ground: #F6F2EA;
-  --sv-deep: #EFECE3;
-  --sv-ink: #18181B;
-  --sv-rule: #CBC9C1;
-  --sv-green: #1F5E46;
-  --sv-gold: #B6923B;
+  --sv-ground: #F2EEE8;
+  --sv-deep: #F2EEE8;
+  --sv-ink: #111111;
+  --sv-rule: #B4ACA1;
+  --sv-muted-dark: #9B9A9A;
+  --sv-warm: #9B9A9A;
+  --sv-charcoal: #232323;
   --sv-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   --sv-serif: var(--font-editorial, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
   --sv-sans: var(--font-body, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif);
@@ -26,7 +28,7 @@
 }
 
 .svHead { display: grid; justify-items: start; }
-.svRule { inline-size: 56px; block-size: 2px; background: var(--sv-gold); margin-block-end: 26px; }
+.svRule { inline-size: 56px; block-size: 2px; background: var(--sv-rule); margin-block-end: 26px; }
 .svKicker {
   margin: 0 0 10px;
   font-size: 11px;
@@ -70,7 +72,7 @@
   border-bottom: 1px solid var(--sv-rule);
 }
 .svLabel { display: flex; gap: 14px; align-items: baseline; }
-.svNum { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--sv-gold); }
+.svNum { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--sv-warm); }
 .svName { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sv-ink); font-weight: 600; }
 .svSection[data-lang="ar"] .svName { letter-spacing: 0; text-transform: none; font-size: 15px; }
 .svSay { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--sv-ink); max-inline-size: 30ch; }
@@ -123,12 +125,12 @@
 .svOff .svPx { font-family: var(--sv-mono); font-variant-numeric: tabular-nums; }
 .svOffWin {
   background: var(--sv-deep);
-  border-inline-start: 2px solid var(--sv-green);
+  border-inline-start: 2px solid var(--sv-rule);
   padding-inline-start: 12px;
   margin-inline-start: -14px;
 }
 .svOffWin .svWho { font-weight: 600; }
-.svOffWin .svWhy { color: var(--sv-green); font-weight: 600; }
+.svOffWin .svWhy { color: var(--sv-ink); font-weight: 600; }
 .svFoot { margin: 16px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--sv-ink); }
 .svSection[data-lang="ar"] .svFoot { font-size: 13px; line-height: 1.8; }
 
@@ -182,6 +184,7 @@
 }
 .svSection[data-lang="ar"] .svCheck { letter-spacing: 0; font-size: 12.5px; }
 
+.svReturns { display: block; }
 .svPlan { border: 1px solid var(--sv-rule); background: var(--sv-deep); border-radius: 14px; overflow: hidden; }
 .svPlanTop {
   background: var(--sv-ink);
@@ -195,7 +198,7 @@
 }
 .svPlanTitle { font-family: var(--sv-serif); font-size: 22px; }
 .svSection[data-lang="ar"] .svPlanTitle { font-family: var(--sv-sans); font-weight: 600; font-size: 20px; }
-.svPlanMeta { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--sv-rule); }
+.svPlanMeta { font-family: var(--sv-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--sv-muted-dark); }
 .svPlanBody { padding: 8px 22px 22px; }
 .svTotals { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding-block-start: 16px; font-size: 14px; }
 .svK { color: var(--sv-ink); }
@@ -225,8 +228,8 @@
   font-weight: 600;
   text-decoration: none;
 }
-.svCta:hover { background: var(--sv-green); border-color: var(--sv-green); }
-.svCta:focus-visible { outline: 2px solid var(--sv-green); outline-offset: 3px; }
+.svCta:hover { background: var(--sv-charcoal); border-color: var(--sv-charcoal); }
+.svCta:focus-visible { outline: 2px solid var(--sv-rule); outline-offset: 3px; }
 
 @media (max-width: 860px) {
   .svStep { grid-template-columns: 1fr; gap: 16px; padding-block: 28px; }

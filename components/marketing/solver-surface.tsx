@@ -16,7 +16,9 @@ import styles from "./solver-surface.module.css";
 // reader who never triggers a reveal still sees the whole section, and a reader
 // with reduced motion set sees it still. Motion moves things; it never hides them.
 //
-// One moving level per step. A group owns the trigger and the stagger and stays
+// One moving level per step, and the closing line travels inside the same unit as
+// the plan card it sits under, so no reveal state can slide the card onto it. A
+// group owns the trigger and the stagger and stays
 // in flow itself; only its items move. Nested groups used to stack their offsets,
 // so a reveal that had not fired yet pushed the counts onto the caption below
 // them and the plan card onto the closing line. Each item now clears the text
@@ -398,7 +400,8 @@ export function SolverSurface() {
               <p className={styles.svSay}>{copy.steps[5].say}</p>
             </div>
             <Rise className={styles.svBody}>
-              <RiseItem className={styles.svPlan}>
+              <RiseItem className={styles.svReturns}>
+                <div className={styles.svPlan}>
                 <div className={styles.svPlanTop}>
                   <span className={styles.svPlanTitle}>{copy.planTitle}</span>
                   <span className={styles.svPlanMeta}>{copy.planMeta}</span>
@@ -438,10 +441,11 @@ export function SolverSurface() {
                     <span className={`${styles.svV} ${styles.svGrand}`}>{money(allInTotal)}</span>
                   </div>
                 </div>
-              </RiseItem>
+                </div>
               <p className={styles.svClose}>{copy.close}</p>
               <p className={styles.svFoot}>{copy.note}</p>
               <Link href="/register" className={styles.svCta}>{copy.cta} <span aria-hidden="true">→</span></Link>
+              </RiseItem>
             </Rise>
           </section>
         </div>
