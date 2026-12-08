@@ -293,11 +293,24 @@ export function Notice({ children, tone = "paper" }: { children: string; tone?: 
   );
 }
 
-export function ScreenState({ title, action, onPress }: { title: string; action?: string; onPress?: () => void }) {
+export function ScreenState({
+  title,
+  action,
+  onPress,
+  secondaryAction,
+  onSecondaryPress,
+}: {
+  title: string;
+  action?: string;
+  onPress?: () => void;
+  secondaryAction?: string;
+  onSecondaryPress?: () => void;
+}) {
   return (
     <View style={{ flex: 1, backgroundColor: colors.paperDeep, padding: space.lg, justifyContent: "center", gap: space.md }}>
       <T kind="title">{title}</T>
       {action && onPress ? <Button label={action} onPress={onPress} /> : null}
+      {secondaryAction && onSecondaryPress ? <Button label={secondaryAction} onPress={onSecondaryPress} tone="quiet" /> : null}
     </View>
   );
 }

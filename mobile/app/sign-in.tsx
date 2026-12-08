@@ -1,4 +1,4 @@
-import { useSignIn } from "@clerk/expo";
+import { useAuth, useSignIn } from "@clerk/expo";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
@@ -45,6 +45,7 @@ function clerkErrorMessage(error: unknown) {
 export default function SignIn() {
   const { signIn, fetchStatus } = useSignIn();
   const router = useRouter();
+  const { isSignedIn } = useAuth();
   const { t } = useLocale();
   const [step, setStep] = useState<SignInStep>("email");
   const [email, setEmail] = useState("");
@@ -201,6 +202,15 @@ export default function SignIn() {
             </>
           )}
           {busy ? <ActivityIndicator color={colors.blue} /> : null}
+          {isSignedIn ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.replace("/")}
+              style={{ alignItems: "center", paddingVertical: space.xs }}
+            >
+              <Text style={{ color: colors.muted }}>{t("action.back")}</Text>
+            </Pressable>
+          ) : null}
         </Pan>
       </View>
     </FieldShade>

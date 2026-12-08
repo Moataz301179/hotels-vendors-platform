@@ -31,12 +31,43 @@ export default function PhoneLayout() {
     if (phone.home?.plan.workspace === "desk") router.replace("/desk");
   }, [phone.home, router]);
 
+  // A failed account load must never be a dead end. Signing out clears the
+  // stored Clerk session on this device and returns to the sign-in screen, so a
+  // bad or stale session can be dropped without reinstalling the app.
+  async function signOutToSignIn() {
+    try {
+      await phone.signOut();
+    } catch {
+      // The session is unusable either way; the sign-in screen is the way out.
+    } finally {
+      router.replace("/sign-in");
+    }
+  }
+
   if (!phone.isLoaded) return <BootSplash />;
   if (!phone.isSignedIn) return <Redirect href="/sign-in" />;
   if (phone.phase === "config") return <BootSplash />;
   if (phone.phase === "loading" || !phone.home) {
-    if (phone.phase === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
-    if (phone.phase === "error") return <ScreenState title={t("state.error")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
+    if (phone.phase === "offline")
+      return (
+        <ScreenState
+          title={t("state.offline")}
+          action={t("action.retry")}
+          onPress={() => void phone.refresh()}
+          secondaryAction={t("action.signOut")}
+          onSecondaryPress={() => void signOutToSignIn()}
+        />
+      );
+    if (phone.phase === "error")
+      return (
+        <ScreenState
+          title={t("state.error")}
+          action={t("action.retry")}
+          onPress={() => void phone.refresh()}
+          secondaryAction={t("action.signOut")}
+          onSecondaryPress={() => void signOutToSignIn()}
+        />
+      );
     return <BootSplash />;
   }
   if (phone.home.plan.workspace === "desk") return <BootSplash />;
