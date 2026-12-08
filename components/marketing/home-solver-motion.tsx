@@ -324,26 +324,6 @@ export function HomeSolverMotion({
                     <span className={styles.checksValue} style={{ opacity: checksIn > 0.02 ? 1 : 0 }}>
                       {Math.round(CHECKS * checksIn)}
                     </span>
-                    <span
-                      className={styles.comb}
-                      aria-hidden="true"
-                      style={{ opacity: checksIn > 0.01 ? 1 : 0 }}
-                    >
-                      {Array.from({ length: Math.ceil(CHECKS / 10) }, (_, g) => (
-                        <span key={g} className={styles.combGroup}>
-                          {Array.from({ length: Math.min(10, CHECKS - g * 10) }, (_, j) => {
-                            const i = g * 10 + j;
-                            return (
-                              <i
-                                key={i}
-                                className={styles.combTick}
-                                style={{ opacity: checksIn * CHECKS > i ? 1 : 0.12 }}
-                              />
-                            );
-                          })}
-                        </span>
-                      ))}
-                    </span>
                   </div>
                 </div>
               </div>

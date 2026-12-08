@@ -101,7 +101,17 @@
 .beatText {
   display: grid;
   gap: 5px;
+  flex: 1 1 auto;
   min-inline-size: 0;
+}
+
+.beatItem .beatLabel {
+  position: static;
+  block-size: auto;
+  margin-block-end: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .beatLabel {
@@ -137,7 +147,7 @@
   min-inline-size: 0;
 }
 
-.beatLabel {
+.stage .beatLabel {
   position: relative;
   block-size: 18px;
   margin-block-end: 10px;
@@ -408,7 +418,7 @@
     display: none;
   }
 
-  .beatLabel {
+  .stage .beatLabel {
     block-size: 16px;
     margin-block-end: 8px;
   }
@@ -466,7 +476,7 @@
 
   /* the beat list sits directly above the board at this width, so the stage
      label would say the same thing twice */
-  .beatLabel {
+  .stage .beatLabel {
     display: none;
   }
 
