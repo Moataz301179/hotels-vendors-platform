@@ -959,3 +959,19 @@
 .toggle { border-color:rgba(76,64,78,.4) !important; color:#18181b !important; }
 .mobile { border-top-color:rgba(76,64,78,.18) !important; }
 .mobile a { color:#18181b !important; }
+
+/* Gold A67C1E, exactly two places and nowhere else: the 8x8 square before the
+   wordmark, and the 2px underline under the active nav item. */
+.brand::before { content: ""; flex: none; display: block; width: 8px; height: 8px; background: #A67C1E; }
+.desktop details[data-active="1"] > summary { position: relative; }
+.desktop details[data-active="1"] > summary::after,
+.desktop a[data-active="1"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: #A67C1E;
+}
+.desktop a[data-active="1"] { position: relative; }

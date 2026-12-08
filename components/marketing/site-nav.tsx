@@ -144,6 +144,8 @@ export function SiteNav() {
     if (moreRef.current) moreRef.current.open = false;
   }, [pathname]);
   const joinClassName = `${styles.join}${pathname === "/hovin" ? ` ${styles.hovinJoin}` : ""}`;
+  const activeGroup = (...prefixes: string[]) =>
+    prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 
   function closeMenu() {
     setOpen(false);
@@ -230,14 +232,14 @@ export function SiteNav() {
         </Link>
 
         <div className={styles.desktop}>
-          <details ref={platformRef} className={styles.dropdown}>
+          <details ref={platformRef} className={styles.dropdown} data-active={activeGroup("/platform", "/eta-connect") ? "1" : undefined}>
             <summary>{t("nav.platform")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
               <Link href="/platform">{t("nav.howItWorks")}</Link>
               <Link href="/eta-connect">{t("nav.eInvoicing")}</Link>
             </div>
           </details>
-          <details ref={solutionsRef} className={styles.dropdown}>
+          <details ref={solutionsRef} className={styles.dropdown} data-active={activeGroup("/solutions", "/marketplace") ? "1" : undefined}>
             <summary>{t("nav.solutions")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
               {solutionLinks.map((link) => (
@@ -245,9 +247,9 @@ export function SiteNav() {
               ))}
             </div>
           </details>
-          <Link href="/catalog">{t("nav.catalogue")}</Link>
-          <Link href="/hovin">{t("nav.hovin")}</Link>
-          <details ref={moreRef} className={styles.dropdown}>
+          <Link href="/catalog" data-active={pathname === "/catalog" ? "1" : undefined}>{t("nav.catalogue")}</Link>
+          <Link href="/hovin" data-active={pathname === "/hovin" ? "1" : undefined}>{t("nav.hovin")}</Link>
+          <details ref={moreRef} className={styles.dropdown} data-active={activeGroup("/about", "/founder", "/investors", "/support", "/contact") ? "1" : undefined}>
             <summary>{t("nav.company")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
               {moreLinks.map((link) => (
