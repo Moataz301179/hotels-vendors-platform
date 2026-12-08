@@ -1,0 +1,1589 @@
+{
+ "generatedAt": "2026-12-08T22:34:35.954Z",
+ "rules": {
+  "Chilled & frozen -> Food/frozen": 61,
+  "Tea & coffee -> Beverages/coffee": 28,
+  "Dry goods & staples -> Food/ambient": 162,
+  "Tea & coffee -> Beverages/tea": 2,
+  "Fresh produce -> Food/fresh": 31,
+  "Water, juice & soft drinks -> Beverages/mixes": 1,
+  "Water, juice & soft drinks -> Beverages/soft drinks": 4,
+  "Water, juice & soft drinks -> Beverages/water": 1,
+  "Meat, poultry & seafood -> Food/frozen": 1,
+  "Dairy & cheese -> Food/chilled": 5,
+  "Meat, poultry & seafood -> Food/chilled": 4,
+  "Tea & coffee -> Beverages/mixes": 1
+ },
+ "flagged": [
+  {
+   "id": "hv-c3k-0864",
+   "name": "Chirripo Full Honey",
+   "from": "Tea & coffee",
+   "to": "Beverages/tea",
+   "why": "neither tea nor coffee signal in the name"
+  },
+  {
+   "id": "hv-c3k-0868",
+   "name": "Chirripo Yellow Honey",
+   "from": "Tea & coffee",
+   "to": "Beverages/tea",
+   "why": "neither tea nor coffee signal in the name"
+  },
+  {
+   "id": "hv-c3k-2933",
+   "name": "Elano 1.5L Shrink — 6 bottles",
+   "from": "Water, juice & soft drinks",
+   "to": "Beverages/soft drinks",
+   "why": "no drink type signal in the name"
+  },
+  {
+   "id": "hv-c3k-2934",
+   "name": "Elano 330ml Shrink — 20 bottles",
+   "from": "Water, juice & soft drinks",
+   "to": "Beverages/soft drinks",
+   "why": "no drink type signal in the name"
+  },
+  {
+   "id": "hv-c3k-2935",
+   "name": "Elano 600ml Shrink — 12 bottles",
+   "from": "Water, juice & soft drinks",
+   "to": "Beverages/soft drinks",
+   "why": "no drink type signal in the name"
+  },
+  {
+   "id": "hv-c3k-1098",
+   "name": "Cold Cuts",
+   "from": "Meat, poultry & seafood",
+   "to": "Food/chilled",
+   "why": "state not stated in the name"
+  },
+  {
+   "id": "hv-189-p156",
+   "name": "Lobster",
+   "from": "Meat, poultry & seafood",
+   "to": "Food/chilled",
+   "why": "state not stated in the name"
+  },
+  {
+   "id": "hv-189-p164",
+   "name": "Olieny",
+   "from": "Water, juice & soft drinks",
+   "to": "Beverages/soft drinks",
+   "why": "no drink type signal in the name"
+  },
+  {
+   "id": "hv-189-p171",
+   "name": "Poultry",
+   "from": "Meat, poultry & seafood",
+   "to": "Food/chilled",
+   "why": "state not stated in the name"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "hv-c3k-0247",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-0251",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-0253",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-0694",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-0696",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0697",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0698",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0699",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0700",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0701",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0854",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-0856",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-0858",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-0860",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0864",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / tea"
+  },
+  {
+   "id": "hv-c3k-0868",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / tea"
+  },
+  {
+   "id": "hv-c3k-0872",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0873",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-0877",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0878",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0879",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0880",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0885",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0886",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1640",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1661",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1685",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1689",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1691",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1692",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1693",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1702",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1703",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1704",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1706",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1707",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1711",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1717",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1727",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1728",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1730",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1731",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1732",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1733",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1734",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1735",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1736",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1737",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1738",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1739",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1740",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1741",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1744",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1745",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1746",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1747",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1748",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1749",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1750",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1751",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1752",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1755",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1756",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1758",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1762",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1942",
+   "from": "Food and beverage / Water, juice & soft drinks",
+   "to": "Beverages / mixes"
+  },
+  {
+   "id": "hv-c3k-1945",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2079",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2082",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2083",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2084",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2085",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2086",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2087",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2088",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2089",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2090",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2091",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2093",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2094",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2095",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2096",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2097",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-2933",
+   "from": "Food and beverage / Water, juice & soft drinks",
+   "to": "Beverages / soft drinks"
+  },
+  {
+   "id": "hv-c3k-2934",
+   "from": "Food and beverage / Water, juice & soft drinks",
+   "to": "Beverages / soft drinks"
+  },
+  {
+   "id": "hv-c3k-2935",
+   "from": "Food and beverage / Water, juice & soft drinks",
+   "to": "Beverages / soft drinks"
+  },
+  {
+   "id": "hv-c3k-2936",
+   "from": "Food and beverage / Water, juice & soft drinks",
+   "to": "Beverages / water"
+  },
+  {
+   "id": "hv-c3k-0366",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0368",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0369",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0370",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0371",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0372",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0373",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0375",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0377",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0378",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0380",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0381",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0383",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-0384",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-0386",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0388",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0390",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0392",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0394",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0395",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0396",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0398",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0400",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0402",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0403",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0404",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0406",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0407",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0408",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0409",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0411",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0413",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0414",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0415",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0417",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0421",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0422",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0424",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1075",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1076",
+   "from": "Food and beverage / Meat, poultry & seafood",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1078",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1079",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1080",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1081",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1082",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1083",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1084",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1085",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1086",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1088",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1089",
+   "from": "Food and beverage / Dairy & cheese",
+   "to": "Food / chilled"
+  },
+  {
+   "id": "hv-c3k-1090",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1091",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1093",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1094",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1095",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1096",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1097",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1098",
+   "from": "Food and beverage / Meat, poultry & seafood",
+   "to": "Food / chilled"
+  },
+  {
+   "id": "hv-c3k-1099",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1100",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1101",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1110",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1112",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1115",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1116",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1117",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1118",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1119",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1120",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1121",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1122",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1123",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1124",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1125",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1126",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1127",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1128",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1129",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1130",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1131",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1132",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1133",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1134",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1135",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1136",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1137",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1138",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1139",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1140",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1141",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1142",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1143",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1144",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1145",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1146",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1147",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1148",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1149",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1150",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1151",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1152",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1153",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1155",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1157",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1158",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1159",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1160",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1161",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1162",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1163",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1164",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1289",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1291",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1292",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1293",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1294",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1295",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1296",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1297",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1298",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1299",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1300",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1301",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1302",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1303",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1304",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1305",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1306",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1307",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1308",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1309",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1310",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1311",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1312",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1313",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1314",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1315",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1316",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1317",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1318",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1319",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1320",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1321",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1322",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1323",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1324",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1325",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1326",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1327",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1328",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1329",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1330",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1331",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1332",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1333",
+   "from": "Food and beverage / Chilled & frozen",
+   "to": "Food / frozen"
+  },
+  {
+   "id": "hv-c3k-1334",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1335",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1336",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1337",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1338",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1339",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1340",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1341",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1342",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1343",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1344",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1910",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1911",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1912",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1913",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1914",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1915",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-1916",
+   "from": "Food and beverage / Dairy & cheese",
+   "to": "Food / chilled"
+  },
+  {
+   "id": "hv-c3k-1917",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1918",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2898",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2899",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2900",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2901",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2902",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2903",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1542",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-1543",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-1544",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-1545",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-1546",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-1547",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / coffee"
+  },
+  {
+   "id": "hv-c3k-1548",
+   "from": "Food and beverage / Tea & coffee",
+   "to": "Beverages / mixes"
+  },
+  {
+   "id": "hv-c3k-1549",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1550",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2066",
+   "from": "Food and beverage / Dairy & cheese",
+   "to": "Food / chilled"
+  },
+  {
+   "id": "hv-c3k-2310",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2422",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2467",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2479",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2631",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-2869",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0919",
+   "from": "Food and beverage / Fresh produce",
+   "to": "Food / fresh"
+  },
+  {
+   "id": "hv-c3k-0922",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0930",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0933",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0935",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0936",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0937",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0938",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-0939",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-c3k-1218",
+   "from": "Food and beverage / Dry goods & staples",
+   "to": "Food / ambient"
+  },
+  {
+   "id": "hv-189-p104",
+   "from": "Food and beverage / Dairy & cheese",
+   "to": "Food / chilled"
+  },
+  {
+   "id": "hv-189-p107",
+   "from": "Food and beverage / Meat, poultry & seafood",
+   "to": "Food / chilled"
+  },
+  {
+   "id": "hv-189-p110",
+   "from": "Food and beverage / Dairy & cheese",
+   "to": "Food / chilled"
+  },
+  {
+   "id": "hv-189-p156",
+   "from": "Food and beverage / Meat, poultry & seafood",
+   "to": "Food / chilled"
+  },
+  {
+   "id": "hv-189-p164",
+   "from": "Food and beverage / Water, juice & soft drinks",
+   "to": "Beverages / soft drinks"
+  },
+  {
+   "id": "hv-189-p171",
+   "from": "Food and beverage / Meat, poultry & seafood",
+   "to": "Food / chilled"
+  }
+ ]
+}
