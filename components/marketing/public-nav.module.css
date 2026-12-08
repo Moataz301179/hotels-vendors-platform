@@ -475,6 +475,12 @@
   white-space: nowrap;
 }
 
+/* The homepage nav sits on the dark bar while the page wrapper carries dark ink,
+   so the toggle takes its own colour there. Other pages keep the inherited colour. */
+:global([data-homepage]) .language {
+  color: #F2EEE8;
+}
+
 .utilityIcon {
   display: block;
 }

@@ -1,7 +1,7 @@
 .band { background: #251F28; padding: clamp(28px, 4vw, 48px) 0; }
 .bandShell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 44px; }
 .bandShell h2 { margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; font-weight: 400; color: #FFFFFF; letter-spacing: -0.01em; }
-.wrap { height: 380vh; --hv-ground: #111111;
+.wrap { height: 240vh; --hv-ground: #111111;
   background: var(--hv-ground); }
 .sticky { position: sticky; top: 72px; height: calc(100vh - 72px); min-height: 640px; display: flex; align-items: center; }
 .shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
@@ -34,3 +34,8 @@
 .definition { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #B4ACA1; }
 .help { margin: 0 auto; padding: 32px 24px 56px; max-width: 1180px; font-size: 16px; line-height: 1.5; color: #B4ACA1; }
 .help a { color: #F2EEE8; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap { height: auto; padding: 48px 0; }
+  .sticky { position: static; height: auto; min-height: 0; }
+}
