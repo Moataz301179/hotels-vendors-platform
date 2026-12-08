@@ -17,16 +17,8 @@
 
 /** Sub-categories the catalogue is allowed to publish, per group (2026-12-09 data). */
 export const APPROVED_SUBCATEGORIES = {
-  'Food and beverage': [
-    'Chilled & frozen',
-    'Water, juice & soft drinks',
-    'Tea & coffee',
-    'Dry goods & staples',
-    'Fresh produce',
-    'Dairy & cheese',
-    'Meat, poultry & seafood',
-    'Bakery & pastry',
-  ],
+  Food: ['frozen', 'chilled', 'ambient', 'fresh'],
+  Beverages: ['water', 'soft drinks', 'juices', 'coffee', 'tea', 'mixes'],
   'Kitchen equipment': [
     'Cooking equipment',
     'Beverage equipment',
@@ -145,17 +137,17 @@ const REVIEW_RULES = [
 
 /** Mis-filed rows re-filed by id. */
 export const REFILE_IDS = new Map([
-  [1480, { subcategory: 'Chilled & frozen', reason: 'frozen edamame, haas.eg frozen range' }],
-  [2631, { subcategory: 'Dry goods & staples', reason: 'dried Siwi dates, ambient' }],
-  [864, { subcategory: 'Tea & coffee', reason: 'honey-processed coffee beans (darksolutioncoffee.com)' }],
-  [868, { subcategory: 'Tea & coffee', reason: 'honey-processed coffee beans (darksolutioncoffee.com)' }],
+  [1480, { group: 'Food', subcategory: 'frozen', reason: 'frozen edamame, haas.eg frozen range' }],
+  [2631, { group: 'Food', subcategory: 'ambient', reason: 'dried Siwi dates, ambient' }],
+  [864, { group: 'Beverages', subcategory: 'coffee', reason: 'honey-processed coffee beans (darksolutioncoffee.com)' }],
+  [868, { group: 'Beverages', subcategory: 'coffee', reason: 'honey-processed coffee beans (darksolutioncoffee.com)' }],
 ]);
 
 /** The same products caught by name, so a re-crawl lands in the right sub-category. */
 const REFILE_RULES = [
-  { name: /\bedamame\b/i, subcategory: 'Chilled & frozen', reason: 'frozen edamame' },
-  { name: /\b(siwi|medjool)\b.*\bdates?\b/i, subcategory: 'Dry goods & staples', reason: 'dried dates, ambient' },
-  { name: /^chirripo\b.*\bhoney\b/i, subcategory: 'Tea & coffee', reason: 'honey-processed coffee beans' },
+  { name: /\bedamame\b/i, group: 'Food', subcategory: 'frozen', reason: 'frozen edamame' },
+  { name: /\b(siwi|medjool)\b.*\bdates?\b/i, group: 'Food', subcategory: 'ambient', reason: 'dried dates, ambient' },
+  { name: /^chirripo\b.*\bhoney\b/i, group: 'Beverages', subcategory: 'coffee', reason: 'honey-processed coffee beans' },
 ];
 
 function numericIdOf(row) {
@@ -184,15 +176,18 @@ export function classifyRow(row) {
   }
   if (reason) return { action: 'reject', reason };
 
+  let group = row.group;
   let subcategory = row.subcategory;
   let refileReason;
   const byId = id !== null ? REFILE_IDS.get(id) : undefined;
   if (byId) {
+    group = byId.group ?? group;
     subcategory = byId.subcategory;
     refileReason = byId.reason;
   } else {
     const hit = REFILE_RULES.find((rule) => rule.name.test(name));
-    if (hit && hit.subcategory !== subcategory) {
+    if (hit && (hit.subcategory !== subcategory || (hit.group && hit.group !== group))) {
+      group = hit.group ?? group;
       subcategory = hit.subcategory;
       refileReason = hit.reason;
     }
@@ -204,13 +199,13 @@ export function classifyRow(row) {
       reason: `retired sub-category "${subcategory}": re-file this row to an approved sub-category`,
     };
   }
-  const allowed = APPROVED_SUBCATEGORIES[row.group];
-  if (!allowed) return { action: 'reject', reason: `group "${row.group}" is not in the approved structure` };
+  const allowed = APPROVED_SUBCATEGORIES[group];
+  if (!allowed) return { action: 'reject', reason: `group "${group}" is not in the approved structure` };
   if (!allowed.includes(subcategory)) {
     return { action: 'reject', reason: `sub-category "${subcategory}" is not in the approved structure` };
   }
-  if (subcategory !== row.subcategory) {
-    return { action: 'refile', row: { ...row, subcategory }, reason: refileReason };
+  if (subcategory !== row.subcategory || group !== row.group) {
+    return { action: 'refile', row: { ...row, group, subcategory }, reason: refileReason };
   }
 
   const review = REVIEW_RULES.find((rule) => rule.supplier.test(supplier) && rule.name.test(name));

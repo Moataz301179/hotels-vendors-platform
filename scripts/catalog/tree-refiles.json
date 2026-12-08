@@ -1,0 +1,276 @@
+{
+ "source": "hv_catalogue_violations_manifest-37bf46a1.csv",
+ "count": 54,
+ "refiles": {
+  "hv-c3k-1640": {
+   "group": "Kitchen equipment",
+   "subcategory": "Beverage equipment",
+   "target": "Kitchen equipment > beverage equipment"
+  },
+  "hv-c3k-1661": {
+   "group": "Kitchen equipment",
+   "subcategory": "Beverage equipment",
+   "target": "Kitchen equipment > beverage equipment"
+  },
+  "hv-c3k-1685": {
+   "group": "Tableware",
+   "subcategory": "Plates, bowls & sets",
+   "target": "Tableware > plates & bowls"
+  },
+  "hv-c3k-1689": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1691": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1692": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1693": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1702": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1703": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1704": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1706": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1707": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1711": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1717": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1727": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1728": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1730": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1731": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1732": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1733": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1734": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1735": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1736": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1737": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1739": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1740": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1744": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1745": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1746": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1747": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1748": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1749": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1750": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1751": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1752": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1755": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1756": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1758": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1762": {
+   "group": "Beverages",
+   "subcategory": "mixes",
+   "target": "Beverages > mixes"
+  },
+  "hv-c3k-1078": {
+   "group": "Kitchen equipment",
+   "subcategory": "Refrigeration",
+   "target": "Kitchen equipment > refrigeration"
+  },
+  "hv-c3k-1536": {
+   "group": "Packaging and disposables",
+   "subcategory": "Bags & films",
+   "target": "Packaging and disposables > bags & films"
+  },
+  "hv-c3k-1537": {
+   "group": "Packaging and disposables",
+   "subcategory": "Bags & films",
+   "target": "Packaging and disposables > bags & films"
+  },
+  "hv-c3k-2066": {
+   "group": "Furniture",
+   "subcategory": "Sofas & seating",
+   "target": "Furniture > sofas & seating"
+  },
+  "hv-c3k-2310": {
+   "group": "Furniture",
+   "subcategory": "Storage & shelving",
+   "target": "Furniture (storage / sofas)"
+  },
+  "hv-c3k-2422": {
+   "group": "Furniture",
+   "subcategory": "Storage & shelving",
+   "target": "Furniture (storage / sofas)"
+  },
+  "hv-c3k-2467": {
+   "group": "Furniture",
+   "subcategory": "Storage & shelving",
+   "target": "Furniture (storage / sofas)"
+  },
+  "hv-c3k-2479": {
+   "group": "Furniture",
+   "subcategory": "Storage & shelving",
+   "target": "Furniture (storage / sofas)"
+  },
+  "hv-c3k-0712": {
+   "group": "Housekeeping",
+   "subcategory": "Tissue & paper",
+   "target": "Housekeeping > tissue & paper"
+  },
+  "hv-c3k-0713": {
+   "group": "Housekeeping",
+   "subcategory": "Tissue & paper",
+   "target": "Housekeeping > tissue & paper"
+  },
+  "hv-c3k-0714": {
+   "group": "Housekeeping",
+   "subcategory": "Tissue & paper",
+   "target": "Housekeeping > tissue & paper"
+  },
+  "hv-c3k-2869": {
+   "group": "Packaging and disposables",
+   "subcategory": "Cups, plates & containers",
+   "target": "Packaging and disposables > cups, plates & containers"
+  },
+  "hv-c3k-0919": {
+   "group": "Kitchen equipment",
+   "subcategory": "Commercial kitchen",
+   "target": "Kitchen equipment"
+  },
+  "hv-c3k-0922": {
+   "group": "Kitchen equipment",
+   "subcategory": "Commercial kitchen",
+   "target": "Kitchen equipment"
+  },
+  "hv-c3k-1218": {
+   "group": "Kitchen equipment",
+   "subcategory": "Cooking equipment",
+   "target": "Kitchen equipment > cooking equipment"
+  }
+ }
+}

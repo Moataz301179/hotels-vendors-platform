@@ -37,9 +37,9 @@ for (const id of blockedIds) {
 }
 
 const expected = {
-  'hv-c3k-2631': 'Dry goods & staples',
-  'hv-c3k-0864': 'Tea & coffee',
-  'hv-c3k-0868': 'Tea & coffee',
+  'hv-c3k-2631': 'ambient',
+  'hv-c3k-0864': 'coffee',
+  'hv-c3k-0868': 'coffee',
 };
 for (const [id, subcategory] of Object.entries(expected)) {
   const row = items.find((item) => item.catalogId === id);
@@ -53,7 +53,8 @@ console.log(JSON.stringify({
   file: path,
   rows: items.length,
   groups: Object.fromEntries(tally),
-  foodSubcategories: [...new Set(items.filter((i) => i.group === 'Food and beverage').map((i) => i.subcategory))].sort(),
+  foodSubcategories: [...new Set(items.filter((i) => i.group === 'Food').map((i) => i.subcategory))].sort(),
+  beverageSubcategories: [...new Set(items.filter((i) => i.group === 'Beverages').map((i) => i.subcategory))].sort(),
   failures,
 }, null, 1));
 if (failures.length) process.exit(1);
