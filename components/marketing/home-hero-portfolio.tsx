@@ -2,32 +2,82 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-hero-portfolio.module.css";
 
 export type ListedSupplierPhoto = { name: string; image: string };
+
+/* The hero holds a set of the owner's plates and turns between them on a 3D plane.
+   Only plates that pass the colour test and carry no letterbox band are here:
+   hero-colour (mean saturation 0.175) and hero-colour2 (0.170). */
+const HERO_FRAMES = [
+  {
+    src: "/hero-chess-plate.png",
+    blurRight: true,
+    title: "Purchasing leads get quotes on one requirement, not on different specifications.",
+  },
+  {
+    src: "/hero-chess-plate-2.png",
+    blurRight: false,
+    title: "Accounting stops re-keying: one file, cost code and tax fields filled.",
+  },
+] as const;
 
 export function HomeHeroPortfolio({
   belowStage,
   counters,
 }: { belowStage?: ReactNode; counters?: { products: number; suppliers: number; areas: number } } = {}) {
   const { isArabic: ar } = useLanguage();
+  const [frameIndex, setFrameIndex] = useState(0);
+  const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const first = setTimeout(() => {
+      const id = setInterval(() => {
+        setFrameIndex((current) => {
+          const next = (current + 1) % HERO_FRAMES.length;
+          setOutgoingIndex(current);
+          settle = setTimeout(() => setOutgoingIndex(null), 1200);
+          return next;
+        });
+      }, 7000);
+      settle = id as unknown as ReturnType<typeof setTimeout>;
+    }, 4200);
+    return () => {
+      clearTimeout(first);
+      if (settle) clearTimeout(settle);
+    };
+  }, []);
   const T = (en: string, arText: string) => (ar ? arText : en);
 
   return (
     <section className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
       <div className={styles.ground} aria-hidden="true">
-        <Image
-          src="/hero-chess-plate.png"
-          alt=""
-          fill
-          priority
-          unoptimized
-          sizes="100vw"
-          className={styles.groundImg}
-        />
-        <div className={styles.blurLayer} aria-hidden="true" />
+        {HERO_FRAMES.map((frame, index) => (
+          <div
+            key={frame.src}
+            className={styles.frame}
+            data-active={index === frameIndex ? "true" : "false"}
+            data-out={index === outgoingIndex ? "true" : "false"}
+          >
+            <Image
+              src={frame.src}
+              alt=""
+              fill
+              priority={index === 0}
+              unoptimized
+              sizes="100vw"
+              className={styles.frameImg}
+            />
+            {frame.blurRight ? (
+              <div className={styles.frameBlur} style={{ backgroundImage: `url(${frame.src})` }} />
+            ) : null}
+          </div>
+        ))}
         <div className={styles.tint} />
       </div>
 
@@ -39,11 +89,9 @@ export function HomeHeroPortfolio({
             Quotes arrive on different specifications, so the lowest price is not the lowest cost, and you pay the
             difference on the invoice.
           </p>
-          <ul className={styles.capabilities}>
-            <li>Quotes priced against the same requirement.</li>
-            <li>Five to ten quotes per requirement.</li>
-            <li>Accounting receives one file, cost code and tax fields complete.</li>
-          </ul>
+          <p className={styles.frameTitle} aria-live="polite" data-frame={frameIndex}>
+            {HERO_FRAMES[frameIndex].title}
+          </p>
           <p className={styles.proof}>The order, receipt and invoice match line by line.</p>
           <Link className={styles.cta} href="/register?type=hotel">
             Create your hotel account

@@ -990,3 +990,7 @@
   background: #A67C1E;
 }
 .desktop a[data-active="1"] { position: relative; }
+
+/* The menu toggle and any icon button in the dark header read in ivory. */
+.nav :global(.nav-menu-toggle) { color:#F2EEE8 !important; border-color:rgba(180,172,161,.45) !important; background:transparent !important; }
+.nav button svg, .nav a svg { color:#F2EEE8 !important; stroke:#F2EEE8 !important; }

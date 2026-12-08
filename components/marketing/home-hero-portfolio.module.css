@@ -409,14 +409,30 @@
 /* Full-bleed: the photograph runs the whole width of the hero and the tint does the
    work of keeping the type legible. The file is 600x670, so it is served at its own
    size (unoptimized) and scaled by the browser rather than resampled up by the server. */
-.ground { position: absolute; inset: 0; z-index: 0; }
-.groundImg { object-fit: cover; object-position: 50% 42%; }
-/* A glimpse of depth on the right only: a second copy of the plate, blurred and
-   masked so the hotel side stays sharp and the type is never touched. */
-.blurLayer {
+.ground { position: absolute; inset: 0; z-index: 0; perspective: 1600px; }
+.frameImg { object-fit: cover; object-position: 50% 42%; }
+/* The set turns on a vertical axis: the outgoing frame rotates away and the next
+   turns in, meeting at the turn. The type layer above never moves. */
+.frame {
   position: absolute;
   inset: 0;
-  background-image: url("/hero-chess-plate.png");
+  transform-origin: 50% 50%;
+  transform: rotateY(14deg) scale(.97);
+  opacity: 0;
+  backface-visibility: hidden;
+  transition: transform 1.2s cubic-bezier(.4,0,.2,1), opacity 1.2s cubic-bezier(.4,0,.2,1);
+}
+.frame[data-active="true"] { opacity: 1; transform: rotateY(0deg) scale(1); }
+.frame[data-out="true"] { opacity: 0; transform: rotateY(-14deg) scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .frame { transition: none; }
+  .frame[data-active="false"] { opacity: 0; }
+}
+/* A glimpse of depth on the right only, on the frame that carries the knight:
+   a masked, blurred copy of that frame, never a filter on the type. */
+.frameBlur {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: 50% 42%;
   filter: blur(3.5px);
@@ -431,11 +447,9 @@
   /* Scrim behind the type block only: the plate keeps its own brightness and the
      darkening falls to nothing well before the right side, where the chess pieces
      and the reception sit. */
-  /* The type is centred now, so the scrim sits behind the middle of the frame and
-     thins towards the edges, leaving the plate's colour and the sharp hotel side visible. */
-  background:
-    radial-gradient(120% 78% at 50% 62%, rgba(17,17,17,.86) 0%, rgba(17,17,17,.80) 34%, rgba(17,17,17,.52) 58%, rgba(17,17,17,.10) 82%, rgba(17,17,17,0) 100%),
-    linear-gradient(180deg, rgba(17,17,17,.35) 0%, rgba(17,17,17,.10) 30%, rgba(17,17,17,.30) 88%, rgba(17,17,17,.55) 100%);
+  /* The photograph keeps its own brightness. Only a light vignette at the top and
+     bottom of the frame, so the header and the counters sit on something calm. */
+  background: linear-gradient(180deg, rgba(17,17,17,.30) 0%, rgba(17,17,17,0) 20%, rgba(17,17,17,0) 74%, rgba(17,17,17,.55) 100%);
 }
 .inner {
   position: relative;
@@ -477,7 +491,17 @@
   color: #F2EEE8;
 }
 .stepText span { font-size: 13.5px; color: #B4ACA1; }
-.base { display: grid; gap: 14px; max-width: 900px; justify-items: center; margin-inline: auto; }
+.base { position: relative; display: grid; gap: 14px; max-width: 900px; justify-items: center; margin-inline: auto; }
+/* A soft-edged scrim sized to the type block: it sits behind the type and nothing
+   else, and its edges fade to nothing so no panel edge is visible. */
+.base::before {
+  content: "";
+  position: absolute;
+  inset: -6% -16% -8%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(17,17,17,.90) 0%, rgba(17,17,17,.88) 52%, rgba(17,17,17,.62) 76%, rgba(17,17,17,.18) 92%, rgba(17,17,17,0) 100%);
+  pointer-events: none;
+}
 .rule { display: block; width: 64px; height: 1px; background: #A67C1E; margin-inline: auto; }
 .base h1 {
   margin: 0;
@@ -488,9 +512,21 @@
   color: #F2EEE8;
 }
 .sub { margin: 0; max-width: 62ch; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.55; color: #B4ACA1; text-wrap: balance; }
+/* Per-frame title slot: it fades with the frame and never moves, rotates or blurs.
+   Two lines are reserved so the block does not jump between frames. */
+.frameTitle {
+  margin: 4px 0 0;
+  min-height: 2.6em;
+  max-width: 60ch;
+  color: #F2EEE8;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.3;
+  text-wrap: balance;
+  transition: opacity .45s ease;
+}
 /* The three capability lines read as one tight group, not three paragraphs. */
 .capabilities { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 2px; color: #F2EEE8; font-size: clamp(13px, 1.05vw, 15px); line-height: 1.45; }
-.capabilities li { margin: 0; }
+.capabilities li { margin: 0; text-wrap: balance; }
 .proof { margin: 6px 0 0; color: #9B9A9A; font-size: clamp(12px, .95vw, 13.5px); }
 .cta {
   display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 16px;
@@ -519,6 +555,7 @@
 .counters > div { display: flex; align-items: baseline; gap: 8px; }
 .counters dt { color: #9B9A9A; }
 .counters dd { margin: 0; color: #F2EEE8; letter-spacing: .1em; }
+.counters::before { content: ""; position: absolute; inset: -40% -6%; z-index: -1; background: radial-gradient(closest-side, rgba(17,17,17,.82) 0%, rgba(17,17,17,.55) 60%, rgba(17,17,17,0) 100%); pointer-events: none; }
 
 @media (max-width: 900px) {
   .hero { aspect-ratio: auto; min-height: 92svh; }
