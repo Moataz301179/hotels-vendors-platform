@@ -140,3 +140,7 @@
 :global([data-hovin-set="final"]) .doneRow i { background:var(--f-ok);color:var(--f-screen); }
 :global([data-hovin-set="final"]) .sheet em { color:var(--f-ok); }
 :global([data-hovin-set="final"]) .cta em { color:var(--f-ok); }
+
+/* control, not status: the receipt button stays neutral */
+:global([data-hovin-set="final"]) .sheet button { background: #2A2A2A; color: #F6F2EA; }
+:global([data-hovin-set="final"]) .sheet button[data-press="1"] { background: #B4ACA1; color: #232323; }
