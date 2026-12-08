@@ -179,8 +179,8 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
   const T = (en: string, arText: string) => (ar ? arText : en);
 
   return (
-    <div className={styles.strip} aria-label={T("Listed suppliers", "موردون مدرجون")}>
-      <p className={styles.stripLabel}>{T("Listed suppliers on the HotelsVendors registry. Photos are the suppliers' own product shots.", "موردون مدرجون في سجل HotelsVendors. الصور من منتجات الموردين.")}</p>
+    <div className={styles.strip} data-section="supplier-strip" data-empty={listedSuppliers.length === 0 ? "true" : "false"} aria-label={T("Listed suppliers", "موردون مدرجون")}>
+      {listedSuppliers.length > 0 && <p className={styles.stripLabel}>{T("Listed suppliers on the HotelsVendors registry. Photos are the suppliers' own product shots.", "موردون مدرجون في سجل HotelsVendors. الصور من منتجات الموردين.")}</p>}
       <div className={styles.viewport}>
         <div className={styles.track}>
           {[...listedSuppliers, ...listedSuppliers].map((sup, i) => (

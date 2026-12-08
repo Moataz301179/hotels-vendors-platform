@@ -373,6 +373,7 @@ export function HomepageEditorial({
 
       <HomeIntegration locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      <HomeSupplierStrip listedSuppliers={[]} />
 
       <HomeAudience />
 
