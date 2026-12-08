@@ -830,3 +830,41 @@
     margin-block-end: 2px;
   }
 }
+
+
+/* the phone layout of the offer table: one supplier block at a time, each
+   money line on its own row with its own label, so the comparison survives */
+.mLabel { display: none; font-style: normal; }
+
+@media (max-width: 900px) {
+  .offerHead { display: none; }
+  .offerRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    padding-block: 12px;
+    border-block-start: 1px solid var(--card-hair);
+  }
+  .offerWho { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .offerGoods,
+  .offerDelivery,
+  .offerMoney {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .mLabel {
+    display: inline;
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--card-quiet);
+  }
+}
+
+/* card 03: the headers inside the dark band need real contrast and must sit
+   over their own columns */
+.matchHead > span:not(:first-child):not(:last-child) {
+  color: #F6F2EA;
+  font-weight: 700;
+}

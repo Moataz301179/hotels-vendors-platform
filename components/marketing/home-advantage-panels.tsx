@@ -246,9 +246,16 @@ function OffersScreen({ t }: { t: Copy["offers"] }) {
               {row.state === "awarded" ? <span className={styles.offerState}>{t.awarded}</span> : null}
               {row.state === "lowest" ? <span className={styles.offerState}>{t.lowestLabel}</span> : null}
             </div>
-            <span className={styles.offerGoods}>{row.goods}</span>
-            <span className={styles.offerDelivery}>{row.delivery}</span>
+            <span className={styles.offerGoods}>
+              <i className={styles.mLabel}>{t.columns.goods}</i>
+              {row.goods}
+            </span>
+            <span className={styles.offerDelivery}>
+              <i className={styles.mLabel}>{t.columns.delivery}</i>
+              {row.delivery}
+            </span>
             <span className={styles.offerMoney}>
+              <i className={styles.mLabel}>{t.columns.delivered}</i>
               <b>{row.delivered}</b>
             </span>
           </div>
