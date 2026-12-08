@@ -29,3 +29,7 @@
   .scale { height: 460px; }
 }
 @media (prefers-reduced-motion: reduce) { .slot { transition: none; } }
+
+.definition { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #B4ACA1; }
+.help { margin: 0 auto; padding: 32px 24px 56px; max-width: 1180px; font-size: 16px; line-height: 1.5; color: #B4ACA1; }
+.help a { color: #F2EEE8; text-decoration: underline; text-underline-offset: 3px; }

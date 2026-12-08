@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { HovinReceivingDemo, HovinCatalogueDemo, HovinSettingsDemo } from "./home-hovin-screens";
@@ -58,7 +59,7 @@ export function HomeHovinSection() {
 
   return (
     <>
-    <div className={styles.band}><div className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Receiving and ordering on mobile with HOVIN"}</h2></div></div>
+    <div className={styles.band}><div className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Receiving and ordering on mobile with HOVIN"}</h2>{!isArabic ? <p className={styles.definition}>The phone app where your team orders, receives and approves.</p> : null}</div></div>
     <section className={styles.wrap} ref={ref} aria-labelledby="home-hovin-title">
       <div className={styles.sticky}>
         <div className={styles.shell}>
@@ -93,3 +94,13 @@ export function HomeHovinSection() {
   );
 }
 
+
+export function HomeHelpLine() {
+  const { isArabic } = useLanguage();
+  if (isArabic) return null;
+  return (
+    <p className={styles.help}>
+      Questions about your account or an order? <Link href="/contact">Contact us</Link>.
+    </p>
+  );
+}

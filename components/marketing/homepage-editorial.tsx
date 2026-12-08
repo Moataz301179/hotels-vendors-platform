@@ -36,7 +36,7 @@ import {
 } from "./home-hero-portfolio";
 import { HomeIntegration } from "./home-integration";
 import { HomeSolverMotion } from "./home-solver-motion";
-import { HomeHovinSection } from "./home-hovin";
+import { HomeHovinSection, HomeHelpLine } from "./home-hovin";
 
 type FeaturedProduct = {
   id: string;
@@ -380,6 +380,7 @@ export function HomepageEditorial({
       <HomeCategoryStrip areas={operatingAreas} />
 
       <HomeHovinSection />
+      <HomeHelpLine />
 
     </div>
   );
