@@ -52,7 +52,9 @@ const CSS = `
 .hvch-line{position:absolute;left:0;right:0;bottom:calc(26px * var(--k));margin:0;font:600 calc(20px * var(--k))/1.2 "HVPJS",system-ui,sans-serif;color:#F7F5EE;text-align:center;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 
 }
-.hvch-marks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;max-width:calc(1040px * var(--k));margin:0 auto;gap:calc(10px * var(--k)) calc(26px * var(--k));padding:calc(18px * var(--k)) calc(24px * var(--k)) calc(34px * var(--k));font:500 calc(11px * var(--k))/1 "HVPJS",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8478}
+.hvch-marks{display:block;max-width:calc(1120px * var(--k));margin:0 auto;padding:calc(18px * var(--k)) calc(24px * var(--k)) calc(34px * var(--k));font:500 calc(11px * var(--k))/1 "HVPJS",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8478}
+.hvch-markrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:calc(8px * var(--k)) calc(26px * var(--k))}
+.hvch-markrow + .hvch-markrow{margin-top:calc(10px * var(--k))}
 .hvch-marks span{white-space:nowrap}
 .hvch-marks i{font-style:normal;color:#DDD7C8}
 @media (max-width:820px){
@@ -71,7 +73,9 @@ const CSS = `
   .hvch-shot{position:relative;left:auto;transform:none;height:auto;width:100%}
   .hvch-shot img{width:100%;height:auto}
   .hvch-line{position:relative;bottom:auto;margin:10px 0 0;color:#171615;text-shadow:none;font-size:14px}
-  .hvch-marks{max-width:100%;padding-left:14px;padding-right:14px;gap:8px 16px}
+  .hvch-marks{max-width:100%;padding-left:14px;padding-right:14px}
+  .hvch-markrow{flex-direction:column;gap:6px}
+  .hvch-markrow + .hvch-markrow{margin-top:6px}
 `;
 
 export function HomeHeroCollage({
@@ -185,7 +189,7 @@ export function HomeHeroCollage({
     const narrow = () => window.matchMedia("(max-width: 640px)").matches;
 
     const onScroll = () => {
-      if (pin) pin.style.height = `${(N - 1) * PER + Math.round(window.innerHeight * 0.92)}px`;
+      if (pin) pin.style.height = narrow() ? "" : `${(N - 1) * PER + Math.round(window.innerHeight * 0.92)}px`;
       if (narrow()) {
         prog = 0;
         place(0);
@@ -338,8 +342,12 @@ export function HomeHeroCollage({
         </div>
         </div>
         <div className="hvch-marks">
-          {marks.slice(0, 6).map((m) => (
-            <span key={m}>{m}</span>
+          {[marks.slice(0, 3), marks.slice(3, 6)].map((row, ri) => (
+            <div className="hvch-markrow" key={ri}>
+              {row.map((m) => (
+                <span key={m}>{m}</span>
+              ))}
+            </div>
           ))}
         </div>
       </div>
