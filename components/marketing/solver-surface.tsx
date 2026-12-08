@@ -99,7 +99,10 @@ export function SolverSurface() {
 
   const awardedSuppliers = [...unitsBySupplier.keys()];
   const deliveryTotal = awardedSuppliers.reduce((sum, ref) => sum + (feeBySupplier.get(ref) ?? 0), 0);
-  const linesTotal = Number(run.nominalSpendEgp);
+  // Lines is the sum of the eight rows on the card, not the run's recorded
+  // nominal spend. On this run the two agree to the piastre, and deriving it
+  // from the rows means the column above always adds up to the figure below.
+  const linesTotal = run.allocation.reduce((sum, line) => sum + Math.round(Number(line.line_total_egp) * 100), 0) / 100;
   const allInTotal = linesTotal + deliveryTotal;
 
   const atPar = run.request.filter((row) => row.opening + (awardedBySku.get(row.sku) ?? 0) === row.demandTotal + row.parMin).length;
