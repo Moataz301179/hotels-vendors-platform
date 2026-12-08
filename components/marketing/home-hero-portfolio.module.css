@@ -952,3 +952,13 @@
   .panRow { padding-top: 12px; }
   .panAccount .counters { max-width: none; margin-inline: 0; }
 }
+
+/* Owner pass 2026-12-09 (second): no sign plate over the photograph; the
+   stacked brand sits clear at the top-left corner over the dark canopy. */
+.brandBlock { background: transparent; border: 0; padding: 0; }
+.brandMark { height: clamp(40px, 6vh, 56px); }
+.brandName { font-size: clamp(20px, 2.4vw, 30px); letter-spacing: .08em; }
+@media (max-width: 900px) {
+  .brandMark { height: 34px; }
+  .brandName { font-size: 19px; letter-spacing: .06em; }
+}

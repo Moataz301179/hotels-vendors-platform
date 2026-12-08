@@ -1,6 +1,7 @@
 import 'server-only';
 
 import catalogJson from '@/data/verified-supplier-products.json';
+import liveCatalogJson from '@/data/catalog-3k.json';
 import { operatingCategory } from '@/lib/directory/operating-category';
 import { registryCategoryMeta } from '@/lib/registry/supplier-registry';
 import { SCRAPED_SUPPLIER_MEDIA_ENABLED } from '@/lib/catalog/scraped-media-gate';
@@ -92,13 +93,15 @@ export type PublicCatalogueTotals = {
 };
 
 /**
- * Counts the same eligible records that feed the public catalogue preview.
- * Supplier uniqueness is by trimmed supplier name, so overlapping product
- * categories never inflate the supplier total.
+ * Counts from the live catalogue data file (catalog-3k.json, the same rows
+ * the catalogue pages render): every row counts as a product, and suppliers
+ * are the distinct supplier values among those rows. Nothing is hardcoded;
+ * the numbers move with the data file at build time.
  */
 export function getPublicCatalogueTotals(): PublicCatalogueTotals {
+  const liveItems = (liveCatalogJson as { items?: Array<{ supplier?: string }> }).items ?? [];
   const suppliers = new Set(
-    allProducts.map((product) => product.supplierName.trim().toLocaleLowerCase("en")),
+    liveItems.map((item) => (item.supplier ?? "").trim().toLocaleLowerCase("en")).filter(Boolean),
   );
   const updatedLabel = new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
@@ -109,7 +112,7 @@ export function getPublicCatalogueTotals(): PublicCatalogueTotals {
 
   return {
     supplierCount: suppliers.size,
-    productCount: allProducts.length,
+    productCount: liveItems.length,
     updatedLabel,
   };
 }

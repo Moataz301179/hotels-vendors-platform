@@ -413,11 +413,11 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
   ];
 
   return <section className={styles.root} data-section="five-cards" dir={locale === "ar" ? "rtl" : "ltr"}>
-    <div className={styles.deckShell}><CinemaPlate src="/buffet-line.jpg" sizes="100vw" className={styles.plate} /><StackedFeatureCarousel scrollLinked label={t.panels[0].h3} slides={t.panels.map((panel,index) => ({
+    <div className={styles.deckShell}><StackedFeatureCarousel scrollLinked label={t.panels[0].h3} slides={t.panels.map((panel,index) => ({
       src: panel.number,
       alt: panel.h3,
       caption: [COPY.en.panels[index].h3, COPY.ar.panels[index].h3],
-      visual: <div className={styles.panelInner} data-tone="paper"><p className={styles.line}>{panel.line}</p><div className={styles.stage}>{screens[index]}</div></div>,
+      visual: <div className={styles.panelInner} data-tone="paper"><p className={styles.line}>{panel.line}</p>{index === 0 ? <CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 100vw, 1100px" className={styles.plate} /> : null}<div className={styles.stage}>{screens[index]}</div></div>,
     }))} /></div>
   </section>;
 }

@@ -108,12 +108,33 @@ describe("approved homepage product story", () => {
     expect(page).not.toContain("/catalog/safety.jpg");
     expect(page).not.toContain("/catalog/uniforms.jpg");
     expect(page).not.toContain("/category-guest-supplies.webp");
-    expect(page).toContain("/src-albatros-entrance.webp");
-    expect(page).toContain("/src-joudyan-restaurant.webp");
+    expect(page).not.toContain("/category-engineering-ffe.webp");
+    expect(page).not.toContain("/src-albatros-entrance.webp");
+    expect(page).not.toContain("/src-joudyan-restaurant.webp");
     expect(page).toContain("/hero-clean.jpeg");
+    expect(page).toContain("/atelier-people.webp");
+    expect(page).toContain("/hovin-delivery-verification.png");
+    expect(page).toContain("/hv-procurement-team.webp");
     for (const src of [hero, solver, hovin, scroll, panels, editorial]) {
       expect(src).not.toContain("hero-chess-plate");
       expect(src).not.toContain("knight-icon");
+    }
+  });
+
+  it("reads hero counters from the live catalogue rows and scopes the HOVIN purple to the HOVIN section", () => {
+    const catalogLib = readFileSync("lib/catalog/real-supplier-catalog.ts", "utf8");
+    const page = readFileSync("app/(marketing)/page.tsx", "utf8");
+    expect(catalogLib).toContain("data/catalog-3k.json");
+    expect(page).not.toContain("registrySupplierCount: supplierVisuals.supplierCount");
+    const palette = readFileSync("app/palette.css", "utf8");
+    expect(palette).toContain("--hovin-brand: #7A4E9C");
+    const hovinCss = readFileSync("components/marketing/home-hovin.module.css", "utf8");
+    const hovinScreensCss = readFileSync("components/marketing/home-hovin-screens.module.css", "utf8");
+    expect(hovinCss).toContain("var(--hovin-brand)");
+    expect(hovinScreensCss).toContain("var(--hovin-brand)");
+    for (const file of ["home-hero-portfolio.module.css", "home-solver-motion.module.css", "home-scroll-story.module.css", "homepage-editorial.module.css", "public-nav.module.css"]) {
+      expect(readFileSync("components/marketing/" + file, "utf8")).not.toContain("7A4E9C");
+      expect(readFileSync("components/marketing/" + file, "utf8")).not.toContain("hovin-brand");
     }
   });
 

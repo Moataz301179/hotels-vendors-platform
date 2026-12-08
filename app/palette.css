@@ -9,6 +9,7 @@
   --pal-ivory: #F2EEE8;      /* Ivory        - light ground, text on dark */
   --pal-sage: #6E8A5E;       /* Sage Green   - approved totals, ticks, awarded supplier */
   --pal-gold: #A67C1E;       /* Gold         - selected navigation and nav hover only; wordmark square is taupe */
+  --hovin-brand: #7A4E9C;    /* HOVIN only   - the purple of the previous HOVIN wordmark tick (wordmark-purple.png); no other surface may use it */
 
   /* Status colour, only where the content shows the state. */
   --status-ready: #6E8A5E;     /* owner sage - matched or ready */

@@ -882,4 +882,4 @@
 @media(max-width:720px) { .panelInner { padding:16px; } }
 
 /* Owner pass 2026-12-09: buffet plate above the deck. */
-.plate { height: clamp(220px, 34vh, 320px); margin-bottom: 20px; }
+.plate { height: clamp(170px, 26vh, 240px); margin: 14px 0 18px; }

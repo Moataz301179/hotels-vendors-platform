@@ -106,8 +106,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Engineering & maintenance",
     categories: [],
     subcategories: ["Replacement parts", "Building systems"],
-    image: "/category-engineering-ffe.webp",
-    imageAlt: "Hotel engineering parts, tools and technical drawings on a workbench",
+    image: "/atelier-people.webp",
+    imageAlt: "Hotel team member reviewing maintenance systems on a laptop",
   },
   {
     code: "05",
@@ -136,8 +136,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Safety & compliance",
     categories: [],
     subcategories: ["Fire safety", "First aid"],
-    image: "/src-albatros-entrance.webp",
-    imageAlt: "Egyptian hotel entrance at dusk",
+    image: "/hovin-delivery-verification.png",
+    imageAlt: "Hotel staff inspecting a delivery at the entrance",
   },
   {
     code: "08",
@@ -156,8 +156,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Uniforms & workwear",
     categories: ["STAFF_UNIFORMS"],
     subcategories: ["Staff uniforms", "Workwear"],
-    image: "/src-joudyan-restaurant.webp",
-    imageAlt: "Hotel restaurant set for service",
+    image: "/hv-procurement-team.webp",
+    imageAlt: "Hotel staff in workwear reviewing an order together",
   },
 ];
 
@@ -200,7 +200,7 @@ export default function MarketingPage() {
       featuredProducts={getRealSupplierProductsByIds(HOMEPAGE_PREVIEW_PRODUCT_IDS)}
       supplierMarks={getHomepageCuratedSupplierMarks()}
       listedSuppliers={getListedSupplierPhotos()}
-      catalogueTotals={{ ...getPublicCatalogueTotals(), registrySupplierCount: supplierVisuals.supplierCount }}
+      catalogueTotals={getPublicCatalogueTotals()}
     />
   );
 }

@@ -112,7 +112,7 @@
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-elevated);
   color: var(--hv-text-primary);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
@@ -167,12 +167,12 @@
 
 .statRow strong {
   color: var(--hv-text-primary);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .statRow span {
   color: var(--hv-text-secondary);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -196,13 +196,13 @@
 .handoffCard > strong,
 .requestCard > strong {
   color: var(--hv-text-primary);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .handoffCard > small,
 .requestCard > small {
   color: var(--hv-text-secondary);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .handoffCard button,
@@ -221,7 +221,7 @@
   padding-block: 4px;
   border-block-start: 1px solid var(--hv-border-subtle);
   color: var(--hv-text-primary);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .checkRow svg {
@@ -235,7 +235,7 @@
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-surface);
   color: var(--hv-text-secondary);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .productGrid {
@@ -269,7 +269,7 @@
   padding: 4px 4px 0;
   overflow: hidden;
   color: var(--hv-text-primary);
-  font-size: 11px;
+  font-size: 15px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -288,7 +288,7 @@
 .nav span {
   padding: 6px 2px;
   color: var(--hv-text-secondary);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   text-align: center;
 }
@@ -338,7 +338,7 @@
 
 .cameraTopline strong {
   color: var(--hovin-logo-blue);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .cameraView {
@@ -457,7 +457,7 @@
   inset: auto 0 9px;
   margin: 0;
   color: var(--pal-ivory);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 700;
   text-align: center;
 }
@@ -471,8 +471,8 @@
 }
 
 .scanResult span { color: var(--hovin-logo-blue); font: 700 11px var(--font-mono); letter-spacing: 0.08em; }
-.scanResult strong { color: var(--pal-ivory); font-size: 11px; }
-.scanResult small { color: var(--pal-ivory); font-size: 11px; }
+.scanResult strong { color: var(--pal-ivory); font-size: 15px; }
+.scanResult small { color: var(--pal-ivory); font-size: 15px; }
 
 .shutter {
   display: grid;
@@ -568,7 +568,7 @@ background: var(--pal-charcoal);
   display: block;
   padding: 1px 4px 0;
   color: var(--hv-text-secondary);
-  font-size: 11px;
+  font-size: 15px;
 }
 
 /* iPhone-shaped frame: rounded titanium body, thin even bezel, Dynamic Island, home indicator, side buttons */
@@ -601,6 +601,6 @@ background: var(--pal-charcoal);
 
 .phone { width:280px; min-height:560px; height:auto; box-sizing:border-box; background:var(--pal-charcoal); border:1px solid var(--pal-gray); }
 .screen { min-height:548px; overflow:visible; border:1px solid var(--pal-gray); }
-.statusBar { font-size:11px; padding-top:26px; }
+.statusBar { font-size:15px; padding-top:26px; }
 .screen :is(p,li) { font-size:15px; }
 
