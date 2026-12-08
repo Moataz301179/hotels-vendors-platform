@@ -145,6 +145,7 @@ export function HomeHeroCollage({
       a.style.opacity = "1";
       a.style.pointerEvents = "auto";
       a.style.zIndex = "3";
+      a.style.backfaceVisibility = "visible";
       a.style.transform = `rotateY(${sign * 360 * ease}deg) rotateX(${-TILT * 0.5 * shade}deg)`;
       const as = shades[1 + base];
       if (as) {
@@ -154,6 +155,7 @@ export function HomeHeroCollage({
       if (b && ease > 0.001) {
         b.style.display = "block";
         b.style.opacity = "1";
+        b.style.backfaceVisibility = "visible";
         b.style.transform = `translateZ(${-DEPTH * (1 - ease)}px)`;
         const bs = shades[2 + base];
         if (bs) {
