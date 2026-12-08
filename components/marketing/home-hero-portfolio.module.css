@@ -591,6 +591,9 @@
   .counters { display: grid; gap: 0; max-width: 300px; margin-inline: auto; padding: 0 20px 26px; font-size: 12px; }
   .counters > div { display: flex; justify-content: space-between; gap: 18px; padding: 7px 0; border-top: 1px solid rgba(180,172,161,.30); }
   .counters > div:first-child { border-top: 0; padding-top: 0; }
+  /* Narrow widths: the control leaves the frame and sits under the counters, so it
+     cannot land on top of the last counter row. */
+  .pauseToggle { position: static; display: block; margin: 14px auto 24px; }
 }
 
 /* Pause control for the rotation: visible, keyboard reachable, out of the type block. */

@@ -137,17 +137,6 @@ export function HomeHeroPortfolio({
         </div>
       </div>
 
-      {!reduced && HERO_FRAMES.length > 1 ? (
-        <button
-          type="button"
-          className={styles.pauseToggle}
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-        >
-          {paused ? T("Play rotation", "شغّل التبديل") : T("Pause rotation", "أوقف التبديل")}
-        </button>
-      ) : null}
-
       {counters ? (
         <dl className={styles.counters}>
           <div>
@@ -163,6 +152,17 @@ export function HomeHeroPortfolio({
             <dd>{counters.areas.toLocaleString("en-US")}</dd>
           </div>
         </dl>
+      ) : null}
+
+      {!reduced && HERO_FRAMES.length > 1 ? (
+        <button
+          type="button"
+          className={styles.pauseToggle}
+          aria-pressed={paused}
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? T("Play rotation", "شغّل التبديل") : T("Pause rotation", "أوقف التبديل")}
+        </button>
       ) : null}
 
       {belowStage}
