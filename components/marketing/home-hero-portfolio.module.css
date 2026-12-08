@@ -414,7 +414,7 @@
   /* Scrim behind the type block only: the plate keeps its own brightness and the
      darkening falls to nothing well before the right side, where the chess pieces
      and the reception sit. */
-  background: linear-gradient(90deg, rgba(17,17,17,.86) 0%, rgba(17,17,17,.78) 22%, rgba(17,17,17,.52) 38%, rgba(17,17,17,.16) 50%, rgba(17,17,17,0) 60%);
+  background: linear-gradient(90deg, rgba(17,17,17,.80) 0%, rgba(17,17,17,.70) 22%, rgba(17,17,17,.44) 38%, rgba(17,17,17,.12) 50%, rgba(17,17,17,0) 58%);
 }
 .inner {
   position: relative;
