@@ -50,8 +50,8 @@ const CSS = `
 .hvch-line{position:absolute;left:0;right:0;bottom:calc(26px * var(--k));margin:0;font:600 calc(20px * var(--k))/1.2 "HVPJS",system-ui,sans-serif;color:#F7F5EE;text-align:center;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 
 }
-.hvch-marks{display:grid;grid-template-columns:repeat(3,max-content);align-items:center;justify-content:center;max-width:calc(1180px * var(--k));margin:0 auto;gap:calc(12px * var(--k)) calc(40px * var(--k));padding:calc(18px * var(--k)) calc(24px * var(--k)) calc(34px * var(--k));font:500 calc(11px * var(--k))/1 "HVPJS",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8478}
-.hvch-marks span{white-space:nowrap}
+.hvch-marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:center;max-width:calc(1080px * var(--k));margin:0 auto;gap:calc(12px * var(--k)) calc(28px * var(--k));padding:calc(18px * var(--k)) calc(24px * var(--k)) calc(34px * var(--k));font:500 calc(11px * var(--k))/1 "HVPJS",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A8478}
+.hvch-marks span{white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}
 .hvch-marks i{font-style:normal;color:#DDD7C8}
 @media (max-width:820px){
   .hvch h1{font-size:30px;max-width:340px}
@@ -69,7 +69,7 @@ const CSS = `
   .hvch-shot{position:relative;left:auto;transform:none;height:auto;width:100%}
   .hvch-shot img{width:100%;height:auto}
   .hvch-line{position:relative;bottom:auto;margin:10px 0 0;color:#171615;text-shadow:none;font-size:14px}
-  .hvch-marks{max-width:100%;padding-left:14px;padding-right:14px;grid-template-columns:repeat(2,max-content);gap:10px 22px}
+  .hvch-marks{max-width:100%;padding-left:14px;padding-right:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
 `;
 
 export function HomeHeroCollage({
