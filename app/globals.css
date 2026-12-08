@@ -8485,3 +8485,31 @@ html:has(.hv-notfound-page) > body {
 .hv-notfound-page {
   background-color: #F2EEE8;
 }
+
+/* ===== Homepage ground: the page is dark end to end. Ivory is surface and text only. ===== */
+html:has([data-homepage]), html:has([data-homepage]) > body { background:#111111 !important; }
+.hv-marketing-shell:has([data-homepage]) { --hv-canvas:#111111; --hv-bg-canvas:#111111; --hv-bg-surface:#232323; background:#111111 !important; }
+[data-homepage] {
+  --hv-canvas:#111111; --hv-bg-canvas:#111111; --hv-bg-surface:#232323; --hv-bg-elevated:#232323;
+  --hv-text-primary:#F2EEE8; --hv-text-secondary:#B4ACA1; --hv-text-muted:#9B9A9A;
+  --hv-border-subtle:rgba(180,172,161,.35);
+  background:#111111 !important; color:#F2EEE8;
+}
+[class*="homepage-editorial-module"][class*="__page"],
+[class*="home-hovin-module"][class*="__wrap"],
+[class*="home-advantage-panels-module"][class*="__root"],
+[class*="home-product-tour-module"][class*="__section"],
+[class*="home-product-tour-module"][class*="__ground"],
+[class*="home-scroll-story-module"][class*="__cats"],
+[class*="home-solver-motion-module"][class*="__root"],
+[class*="home-workspace-module"][class*="__root"],
+[class*="home-integration-module"][class*="__root"] { background:#111111 !important; }
+[class*="home-advantage-panels-module"][class*="__panel"] { background:#232323 !important; }
+
+/* Headings on the dark ground are ivory; headings that sit inside an ivory surface keep dark ink. */
+[data-homepage] :is(h1,h2,h3,h4) { color:#F2EEE8 !important; }
+[class*="home-product-tour-module"][class*="__frame"] :is(h1,h2,h3,h4),
+[class*="home-product-tour-module"][class*="__mockCard"] :is(h1,h2,h3,h4),
+[class*="home-hovin-screens-module"] :is(h1,h2,h3,h4),
+[class*="home-advantage-panels-module"][class*="__card"] :is(h1,h2,h3,h4),
+[class*="home-advantage-panels-module"][class*="__panel"] :is(h1,h2,h3,h4) { color:#111111 !important; }
