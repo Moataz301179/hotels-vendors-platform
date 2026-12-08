@@ -9,13 +9,13 @@ import { useEffect, useRef, type ReactNode } from "react";
 type Card = { id: string; src: string; w: number; h: number; fw: number; fh: number; x: number; y: number; r: number };
 
 const CARDS: Card[] = [
-  { id: "m6", src: "/hv-hero/m6.jpeg", w: 186, h: 124, fw: 735, fh: 490, x: -53, y: 93, r: -5 },
-  { id: "m1", src: "/hv-hero/m1.jpeg", w: 146, h: 195, fw: 736, fh: 981, x: 67, y: 7, r: 4 },
-  { id: "m2", src: "/hv-hero/m2.jpeg", w: 139, h: 208, fw: 736, fh: 1104, x: 184, y: 48, r: -4 },
-  { id: "m3", src: "/hv-hero/m3.jpeg", w: 144, h: 216, fw: 736, fh: 1104, x: 305, y: 11, r: 3 },
-  { id: "m4", src: "/hv-hero/m4.jpeg", w: 141, h: 212, fw: 736, fh: 1104, x: 558, y: 6, r: -3 },
-  { id: "m7", src: "/hv-hero/m7.jpeg", w: 151, h: 189, fw: 736, fh: 920, x: 668, y: 57, r: 4 },
-  { id: "m5", src: "/hv-hero/m5.jpeg", w: 148, h: 197, fw: 736, fh: 981, x: 792, y: 5, r: -4 },
+  { id: "m6", src: "/hv-hero/m6.jpeg", w: 186, h: 124, fw: 735, fh: 490, x: 0, y: 86, r: -5 },
+  { id: "m1", src: "/hv-hero/m1.jpeg", w: 146, h: 195, fw: 736, fh: 981, x: 118, y: 8, r: 4 },
+  { id: "m2", src: "/hv-hero/m2.jpeg", w: 139, h: 208, fw: 736, fh: 1104, x: 232, y: 46, r: -4 },
+  { id: "m3", src: "/hv-hero/m3.jpeg", w: 144, h: 216, fw: 736, fh: 1104, x: 350, y: 12, r: 3 },
+  { id: "m4", src: "/hv-hero/m4.jpeg", w: 141, h: 212, fw: 736, fh: 1104, x: 596, y: 8, r: -3 },
+  { id: "m7", src: "/hv-hero/m7.jpeg", w: 151, h: 189, fw: 736, fh: 920, x: 706, y: 52, r: 4 },
+  { id: "m5", src: "/hv-hero/m5.jpeg", w: 148, h: 197, fw: 736, fh: 981, x: 830, y: 6, r: -4 },
 ];
 
 const FACES = [
@@ -51,13 +51,14 @@ const CSS = `
 .hvch-card{position:absolute;margin:0;overflow:hidden;border-radius:0;background:#18181B;outline:1px solid #2F2F35;outline-offset:-1px}
 .hvch-card img{display:block;width:100%;height:100%;object-fit:contain}
 .hvch-pin{position:relative}
-.hvch-stage{position:sticky;top:0;height:100svh;min-height:560px;display:flex;align-items:center;justify-content:center;perspective:1300px;perspective-origin:50% 50%;overflow:hidden;padding:20px 24px}
+.hvch-stage{position:sticky;top:0;height:0;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1300px;perspective-origin:50% 50%;overflow:hidden;padding:0 24px;visibility:hidden}
+.hvch-stage.is-on{height:100svh;min-height:560px;padding:20px 24px;visibility:visible}
 .hvch-layout{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;width:min(1260px,100%);min-height:100%}
 .hvch-face{position:relative;grid-area:1/1;justify-self:center;align-self:center;margin:0;display:flex;flex-direction:column;align-items:flex-start;transform-origin:50% 50%;backface-visibility:visible;opacity:0;pointer-events:none;will-change:transform}
 .hvch-shot{position:relative;display:block;margin:0;overflow:hidden;background:#18181B;outline:1px solid #2F2F35;outline-offset:-1px;flex:0 0 auto}
 .hvch-shot img{display:block;width:100%;height:100%;object-fit:contain}
 .hvch-shade{position:absolute;inset:0;pointer-events:none;opacity:0}
-.hvch-line{margin-top:16px;font:400 clamp(18px,1.8vw,28px)/1.35 "HVPJS",system-ui,-apple-system,sans-serif;letter-spacing:-0.01em;color:#F7F5EE;text-wrap:balance;text-align:left;max-width:520px}
+.hvch-line{margin-top:16px;font:400 clamp(18px,1.8vw,28px)/1.35 "HVPJS",system-ui,-apple-system,sans-serif;letter-spacing:-0.01em;color:#F7F5EE;text-wrap:balance;text-align:left;max-width:520px;opacity:0;transition:opacity 120ms linear;will-change:opacity}
 .hvch-line-note{display:block;margin-top:10px;font:500 10px/1.4 "HVMONO",ui-monospace,SFMono-Regular,monospace;letter-spacing:0.16em;text-transform:uppercase;color:#B8B2A6}
 .hvch-marks{max-width:1120px;margin:0 auto;padding:10px 0 28px}
 .hvch-rule{height:1px;background:#B6923B;max-width:1120px;margin:0 auto}
@@ -129,13 +130,23 @@ export function HomeHeroCollage({
     if (!host) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pin = host.querySelector<HTMLElement>(".hvch-pin");
+    const stage = host.querySelector<HTMLElement>(".hvch-stage");
     const faces = Array.from(host.querySelectorAll<HTMLElement>(".hvch-face"));
     const shades = faces.map((f) => f.querySelector<HTMLElement>(".hvch-shade"));
-    if (reduce || !pin || faces.length < 2) return;
+    const lines = faces.map((f) => f.querySelector<HTMLElement>(".hvch-line"));
+    if (reduce || !pin || !stage || faces.length < 2) return;
 
     let prog = 0;
     let settle = 0;
     let raf = 0;
+    let baseTop = -1;
+
+    const lineFor = (i: number, a: number) => {
+      const el = lines[i];
+      if (!el) return;
+      const v = Math.max(0, Math.min(1, a));
+      el.style.opacity = v > 0.01 ? String(v) : "0";
+    };
 
     const place = (p: number) => {
       faces.forEach((f, i) => {
@@ -144,6 +155,7 @@ export function HomeHeroCollage({
         f.style.zIndex = "1";
         f.style.transition = "";
         if (shades[i]) shades[i]!.style.opacity = "0";
+        lineFor(i, 0);
       });
       const q = Math.max(0, Math.min(p, faces.length - 1));
       const base = Math.floor(q);
@@ -154,8 +166,6 @@ export function HomeHeroCollage({
       const b = faces[base + 1];
       if (!a) return;
       const shade = Math.sin(Math.PI * ease);
-      const activeIndex = t > 0.5 && b ? base + 1 : base;
-      void activeIndex;
 
       a.style.display = "block";
       a.style.opacity = "1";
@@ -167,10 +177,12 @@ export function HomeHeroCollage({
         as.style.opacity = String(0.55 * shade);
         as.style.backgroundImage = `linear-gradient(${sign > 0 ? 90 : 270}deg, rgba(23,22,21,0.82), rgba(23,22,21,0) 74%)`;
       }
+      lineFor(base, 1 - ease);
 
       if (b && t > 0.001) {
         b.style.display = "block";
         b.style.opacity = "1";
+        b.style.pointerEvents = "none";
         b.style.zIndex = "2";
         b.style.transform = `translateZ(${-DEPTH * (1 - ease)}px) rotateY(0deg) rotateX(0deg)`;
         const bs = shades[base + 1];
@@ -178,7 +190,22 @@ export function HomeHeroCollage({
           bs.style.opacity = String(0.28 * (1 - ease));
           bs.style.backgroundImage = `linear-gradient(${sign > 0 ? 90 : 270}deg, rgba(23,22,21,0.82), rgba(23,22,21,0) 74%)`;
         }
+        lineFor(base + 1, ease);
       }
+    };
+
+    const showOnly = (idx: number) => {
+      faces.forEach((f, i) => {
+        const show = i === idx;
+        f.style.display = "block";
+        f.style.opacity = show ? "1" : "0";
+        f.style.pointerEvents = show ? "auto" : "none";
+        f.style.transition = "";
+        f.style.zIndex = show ? "3" : "1";
+        f.style.transform = show ? "translateZ(0px) rotateY(0deg) rotateX(0deg)" : "translateZ(-120px)";
+        if (shades[i]) shades[i]!.style.opacity = "0";
+        lineFor(i, show ? 1 : 0);
+      });
     };
 
     const overshoot = (idx: number, sign: number) => {
@@ -197,9 +224,13 @@ export function HomeHeroCollage({
 
     const snap = () => {
       const target = Math.max(0, Math.min(faces.length - 1, Math.round(prog)));
-      if (Math.abs(prog - target) < 0.001) return;
+      if (Math.abs(prog - target) < 0.001) {
+        prog = target;
+        showOnly(target);
+        return;
+      }
       prog = target;
-      place(prog);
+      showOnly(prog);
       const sign = target % 2 === 0 ? 1 : -1;
       if (target > 0) overshoot(target, sign);
     };
@@ -207,38 +238,58 @@ export function HomeHeroCollage({
     const onScroll = () => {
       const narrow = window.matchMedia("(max-width: 767px)").matches;
       if (narrow) {
-        pin.style.height = "";
+        pin.style.height = "0px";
+        stage.classList.remove("is-on");
+        baseTop = -1;
         prog = 0;
-        place(0);
+        showOnly(0);
+        faces.forEach((f) => { f.style.opacity = "0"; });
+        lines.forEach((l) => { if (l) l.style.opacity = "0"; });
         return;
       }
-      pin.style.height = `${HOLD + (faces.length - 1) * PER + Math.round(window.innerHeight * 1.0)}px`;
-      const top = pin.offsetTop;
+
+      const range = HOLD + (faces.length - 1) * PER + Math.round(window.innerHeight * 0.6);
+      if (baseTop < 0) baseTop = pin.offsetTop;
+      const yRaw = window.scrollY - baseTop;
+      if (yRaw < 4) {
+        // before the turn: no empty band, keep opening collage fully visible
+        pin.style.height = "0px";
+        stage.classList.remove("is-on");
+        baseTop = pin.offsetTop; // re-measure in natural layout
+        prog = 0;
+        window.clearTimeout(settle);
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = 0;
+        faces.forEach((f, i) => {
+          f.style.opacity = "0";
+          f.style.pointerEvents = "none";
+          f.style.transition = "";
+          f.style.zIndex = "1";
+          f.style.transform = "translateZ(-120px)";
+          if (shades[i]) shades[i]!.style.opacity = "0";
+          lineFor(i, 0);
+        });
+        return;
+      }
+
+      // engaged: give the pin its scroll range and show the stage
+      if (pin.style.height !== `${range}px`) pin.style.height = `${range}px`;
+      stage.classList.add("is-on");
+      // after height change, baseTop is the stable layout anchor
+      const top = baseTop;
       const y = Math.max(0, window.scrollY - top);
       if (y < HOLD) {
         prog = 0;
         window.clearTimeout(settle);
         if (raf) window.cancelAnimationFrame(raf);
         raf = 0;
-        const stuck = window.scrollY + 1 >= top;
-        faces.forEach((f, i) => {
-          const show = stuck && i === 0;
-          f.style.opacity = show ? "1" : "0";
-          f.style.pointerEvents = show ? "auto" : "none";
-          f.style.transition = "";
-          f.style.zIndex = show ? "3" : "1";
-          f.style.transform = show ? "translateZ(0px) rotateY(0deg) rotateX(0deg)" : "";
-          if (shades[i]) shades[i]!.style.opacity = "0";
-        });
+        showOnly(0);
         return;
       }
       prog = Math.min(faces.length - 1, (y - HOLD) / PER);
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
         raf = 0;
-        faces.forEach((f) => {
-          f.style.transition = "";
-        });
         place(prog);
       });
       window.clearTimeout(settle);
@@ -248,14 +299,16 @@ export function HomeHeroCollage({
     faces.forEach((f, i) => {
       f.style.opacity = "0";
       f.style.pointerEvents = "none";
+      f.style.transform = "translateZ(-120px)";
       if (shades[i]) shades[i]!.style.opacity = "0";
+      lineFor(i, 0);
     });
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", () => { baseTop = -1; onScroll(); });
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", () => { baseTop = -1; onScroll(); });
       window.clearTimeout(settle);
       if (raf) window.cancelAnimationFrame(raf);
     };
@@ -298,17 +351,17 @@ export function HomeHeroCollage({
         </div>
 
         <div className="hvch-pin">
-          <div className="hvch-stage" aria-hidden="true">
+          <div className="hvch-stage" aria-label="Procurement scenes">
             <div className="hvch-layout">
               {FACES.map((f, i) => (
                 <figure className="hvch-face" data-face={i} key={f.src}>
                   <div className="hvch-shot" style={faceStyle(f.fw, f.fh)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={f.src} width={f.fw} height={f.fh} alt="" loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                    <img src={f.src} width={f.fw} height={f.fh} alt={f.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
                     <span className="hvch-shade" aria-hidden="true" />
                   </div>
                   <figcaption className="hvch-line">
-                    {(f as { line: string }).line}
+                    {f.line}
                     <span className="hvch-line-note">HotelsVendors</span>
                   </figcaption>
                 </figure>
