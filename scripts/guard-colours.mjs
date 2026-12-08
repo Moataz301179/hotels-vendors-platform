@@ -27,4 +27,7 @@ if (bad.length) {
   for (const b of bad.slice(0, 40)) console.error("  " + b);
   process.exit(1);
 }
-console.log(`palette guard: PASS, ${SURFACES.length} homepage surfaces read colour only from ${TOKENS}`);
+import { execFileSync } from "node:child_process";
+let sha = "unknown";
+try { sha = execFileSync("git", ["rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim(); } catch {}
+console.log(`palette guard: PASS, ${SURFACES.length} homepage surfaces read colour only from ${TOKENS}, commit ${sha}`);
