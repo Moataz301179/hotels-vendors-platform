@@ -8508,3 +8508,7 @@ html:has(.hv-notfound-page) > body {
 [class*="home-hero-portfolio-module"][class*="__infoPanel"] p,
 [class*="home-hero-portfolio-module"][class*="__infoPanel"] span { color:#B4ACA1 !important; }
 [class*="home-hero-portfolio-module"][class*="__infoPanel"] a { color:#F2EEE8 !important; }
+
+/* The nav bar sits outside the page wrapper, so it cannot inherit the page ink:
+   on the homepage the language toggle takes its own colour on the dark bar. */
+.hv-marketing-shell:has([data-homepage]) [class*="public-nav-module"][class*="__language"] { color:#F2EEE8; }
