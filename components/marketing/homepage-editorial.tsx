@@ -1,6 +1,5 @@
 "use client";
 
-import { HomeProductTour } from "@/components/marketing/home-product-tour";
 import { ArrowRight } from "@/components/ui/editorial-marks";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,9 +35,7 @@ import {
   type ListedSupplierPhoto,
 } from "./home-hero-portfolio";
 import { HomeIntegration } from "./home-integration";
-import { HomeWorkspace } from "./home-workspace";
 import { HomeSolverMotion } from "./home-solver-motion";
-import { HomeAdvantagePanels } from "./home-advantage-panels";
 import { HomeHovinSection } from "./home-hovin";
 
 type FeaturedProduct = {
@@ -375,20 +372,13 @@ export function HomepageEditorial({
       />
 
       <HomeIntegration locale={isArabic ? "ar" : "en"} />
-      <HomeWorkspace locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
-      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
-
 
       <HomeAudience />
 
-      <HomeProductTour />
-
       <HomeCategoryStrip areas={operatingAreas} />
 
-
       <HomeHovinSection />
-
 
     </div>
   );
