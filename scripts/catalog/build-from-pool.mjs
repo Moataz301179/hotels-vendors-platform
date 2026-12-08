@@ -57,7 +57,9 @@ function main() {
     console.error(`POOL_MISSING ${poolPath}`);
     process.exit(66);
   }
-  const pool = readPool(poolPath);
+  const poolAll = readPool(poolPath);
+  const holds = poolAll.filter((r) => r.status && r.status !== 'gated_clean');
+  const pool = poolAll.filter((r) => !r.status || r.status === 'gated_clean');
   const catalogue = JSON.parse(fs.readFileSync(CATALOGUE, 'utf8'));
   const items = catalogue.items ?? [];
   const seenUrls = new Set(items.map((i) => i.source).filter(Boolean));
@@ -65,7 +67,7 @@ function main() {
   let nextId = Math.max(...items.map((i) => Number(String(i.catalogId ?? '').replace(/\D/g, '')) || 0)) + 1;
   let nextRank = Math.max(...items.map((i) => Number(i.rank) || 0)) + 1;
 
-  const report = { pool: poolPath, staged: pool.length, passed: 0, skipped: [], blocked: [], rejected: [], reviewed: [], refiled: 0, imported: [] };
+  const report = { pool: poolPath, staged: poolAll.length, holds: holds.map((r) => ({ supplier: r.supplier, name: r.name, status: r.status, reason: r.hold_reason })), passed: 0, skipped: [], blocked: [], rejected: [], reviewed: [], refiled: 0, imported: [] };
 
   const normalised = pool.map((row) => {
     const catalogId = row.catalogId ?? 'hv-c3k-' + String(nextId++).padStart(4, '0');
@@ -110,7 +112,7 @@ function main() {
 
   const out = { ...catalogue, count: items.length, items };
   console.log(JSON.stringify({
-    pool: report.pool, staged: report.staged, passed: report.passed, blocked: report.blocked.length,
+    pool: report.pool, staged: report.staged, holds: holds.length, passed: report.passed, blocked: report.blocked.length,
     rejected: report.rejected.length, skipped: report.skipped.length, reviewed: report.reviewed.length,
     refiled: report.refiled, catalogue_rows: items.length,
   }, null, 1));
