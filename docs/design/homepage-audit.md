@@ -287,3 +287,47 @@ Crop decision (design skill): wide frames use the landscape sea-view suite
 frame at native width with the doorway subject whole. Headline sits over the bright
 top of the wide plate in Ink and over the dark canopy of the portrait plate in Ivory;
 both measured against sampled pixels above.
+
+
+## Evidence counts correction
+
+The first implementation counted the tenant Product table (39 active products,
+1 supplier with stock, 5 enum categories). That measured availability in the
+operational database, not the catalogue. Corrected measures, each labelled with
+exactly what it counts:
+
+| Figure | Before | After | Query |
+|---|---|---|---|
+| Products listed | 39 | 2,939 | Distinct `catalogId` in data/catalog-3k.json `items`, no filter on stock, price, availability or status (2,939 items, 2,939 distinct ids) |
+| Suppliers in the registry | (was "Suppliers with stock": 1) | 326 | Every record in data/supplier-visuals.json `suppliers` array (matches its `supplierCount` field) |
+| Suppliers with catalogue products | — | 70 | Registry suppliers whose normalised name appears as `supplier` on at least one catalogue row (catalogue distinct suppliers on their own: 95) |
+| Areas of supply | 5 | 11 | Distinct catalogue `group` values with at least one product: Beverages, Food, Furniture, Guest amenities, Housekeeping, Kitchen equipment, Linen, Maintenance & engineering, Packaging and disposables, Pool and outdoor, Tableware |
+
+Rendering: figures are server-rendered into the homepage HTML from the same
+computed counts (crawler-visible, no blank client-only state), then refreshed
+on the client from /api/v1/public-counts, which recomputes from the same
+sources per request and returns the readAt timestamp shown in the caption
+("Counted from the catalogue and the supplier registry · Read {date/time}").
+Note: the Postgres NetworkCatalogItem table is empty in production; the
+catalogue of record is data/catalog-3k.json as bundled in the release, which
+is the file counted. The operational Product table was not used.
+
+
+## Rest-of-release results (hero excluded)
+
+The hero change from the 14:50 block was discarded before commit: no hero file
+differs between this release and the live build it replaces. The ten-photograph
+hero from the 18:17 "PROMPT TO YOUR AGENT" block could not be built because that
+block is not in the agent's context or files (searched Downloads, Desktop,
+Documents and the repo on 2026-12-09; newest file is hv-live-audit.md 15:02) — no
+images were chosen by the agent. Hero work resumes only when that file list is
+supplied, and deploys only when cleared.
+
+| Item | Result | Evidence |
+|---|---|---|
+| Counters measure | PASS | Products listed 2,939 = distinct `catalogId` in data/catalog-3k.json `items`, unfiltered; Suppliers in the registry 326 = every record in data/supplier-visuals.json `suppliers`; Suppliers with catalogue products 70 = registry names also present as catalogue `supplier` (catalogue distinct suppliers 95); Areas of supply 11 = distinct catalogue `group` values with at least one product (named in the counts correction above). Before: 39 / 1 / 5 from the tenant Product table |
+| Counter labels | PASS | "Products listed", "Suppliers in the registry", "Suppliers with catalogue products", "Areas of supply" — each names its measure; no availability-based figure remains |
+| Counter render | PASS | Figures server-rendered into the homepage HTML from the same computed counts; client refresh from /api/v1/public-counts; no blank state |
+| Category tiles | PASS | Five scene photographs restored (affa5d84, deployed here); the other six tiles carry label and subcategories with no image element until approved photographs exist; /category-hotel-technology.webp remains unreferenced (no technology group in the catalogue) |
+| Registry search | PASS | Deep link /suppliers/registry?q=Mostafa server-renders 2 entries; typed search filters live (Mostafa: 2 of 326) |
+| Locale (report only) | REPORTED | The counters block is meant to follow the page locale like every other homepage heading (the section heading already does). Its three figure labels are currently English-only hardcodes while the heading renders in Arabic on the Arabic page — that mismatch is the observed defect. Copy unchanged per instruction |

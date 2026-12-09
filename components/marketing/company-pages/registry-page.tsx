@@ -100,14 +100,14 @@ const A: ReadonlyArray<readonly [string, string]> = [
   ["Clear plastic cups and food containers from a supplier's packaging range", "أكواب بلاستيكية شفافة وعلب حفظ طعام من مجموعة تغليف لمورّد"],
 ];
 
-export function RegistryPage({ entries }: { entries: RegistryEntry[] }) {
+export function RegistryPage({ entries, initialQuery = '' }: { entries: RegistryEntry[]; initialQuery?: string }) {
   const { locale } = useLanguage();
   const ar = locale === 'ar';
   const i = ar ? 1 : 0;
   const t = (n: number) => T[n][i];
   const a = (n: number) => A[n][i];
 
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<string | null>(null);
 
   const categories = useMemo(() => {

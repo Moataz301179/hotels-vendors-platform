@@ -1,33 +1,19 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { getPublicCatalogueCounts } from "@/lib/catalog/public-counts";
 
 /**
- * Public aggregate counts for the homepage evidence block.
- *
- * Counts only, read from the live database at request time:
- * - products: active, non-deleted catalogue products;
- * - suppliersWithStock: distinct suppliers holding stock on those products;
- * - areas: distinct catalogue categories present on those products.
+ * Public aggregate counts for the homepage evidence block, read from the
+ * catalogue and supplier registry at request time. Counts only:
+ * - products: distinct catalogId values in the catalogue, unfiltered;
+ * - registrySuppliers: every supplier record in the registry;
+ * - suppliersWithCatalogueRows: registry suppliers with at least one
+ *   catalogue row;
+ * - areas: catalogue groups holding at least one product.
  * No row-level data leaves this route.
  */
 export async function GET() {
-  const where = { deletedAt: null, status: "ACTIVE" as const };
-  const [products, suppliers, areas] = await Promise.all([
-    prisma.product.count({ where }),
-    prisma.product.groupBy({
-      by: ["supplierId"],
-      where: { ...where, stockQuantity: { gt: 0 } },
-    }),
-    prisma.product.groupBy({ by: ["category"], where }),
-  ]);
-
-  return NextResponse.json(
-    {
-      products,
-      suppliersWithStock: suppliers.length,
-      areas: areas.length,
-      readAt: new Date().toISOString(),
-    },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+  const counts = getPublicCatalogueCounts();
+  return NextResponse.json(counts, {
+    headers: { "Cache-Control": "no-store" },
+  });
 }

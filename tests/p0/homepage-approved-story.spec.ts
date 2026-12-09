@@ -108,9 +108,12 @@ describe("approved homepage product story", () => {
     const page = readFileSync("app/(marketing)/page.tsx", "utf8");
     expect(page).not.toContain("/catalog/safety.jpg");
     expect(page).not.toContain("/catalog/uniforms.jpg");
-    expect(page).not.toContain("/category-guest-supplies.webp");
-    expect(page).not.toContain("/category-engineering-ffe.webp");
-    expect(page).toContain("/catalog-approved-3k/");
+    expect(page).toContain("/category-guest-supplies.webp");
+    expect(page).toContain("/category-engineering-ffe.webp");
+    expect(page).toContain("/category-food-beverage-v2.jpg");
+    expect(page).toContain("/category-housekeeping.png");
+    expect(page).toContain("/category-furniture-fixtures-v2.jpg");
+    expect(page).not.toContain("/catalog-approved-3k/");
     expect(page).not.toContain("/src-albatros-entrance.webp");
     expect(page).not.toContain("/src-joudyan-restaurant.webp");
     expect(page).toContain("/hero-clean.jpeg");

@@ -1,7 +1,7 @@
-/* Evidence counts: live catalogue figures on the dark evidence ground. */
+/* Evidence counts: live catalogue and registry figures on the dark ground.
+   Server-rendered first paint, refreshed on the client. */
 
 .root {
-  min-height: 132px;
   padding: clamp(24px, 3vw, 36px) clamp(20px, 4vw, 64px) 0;
 }
 
@@ -9,7 +9,7 @@
   max-width: 1180px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(16px, 3vw, 40px);
 }
 
@@ -38,6 +38,10 @@
 }
 
 @media (max-width: 719px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .grid dd {
     font-size: 24px;
   }
