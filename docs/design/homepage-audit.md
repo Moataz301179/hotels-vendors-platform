@@ -385,3 +385,25 @@ tilt +/-1deg, applied to the img only, with crossfades between frames.
 Drawn width at desktop exceeds small source files by the owner's explicit
 instruction to fill the sides; this supersedes the earlier no-upscale note
 for the hero frame only.
+
+## PM/QC pass results (owner instruction, 2026-12-10)
+
+Deck (home-advantage-panels): panel 02 heading now names its visual (price
+checked before approval); panel 03 heading corrected to the matching story
+(you pay only for what arrived) with a process line and an in-card explainer
+(ordered, received, then invoiced) plus a released/held summary. Quantity
+columns centred under their headers at desktop; at 390px headers no longer
+collide (ORDER/RECEIPT) and long item names never slide under the quantity
+columns. Every screen card now fills the shared stack height with its rows
+spread and its foot pinned, so no card carries an empty band (measured:
+gap inside every card 1px at 1440 and 390; uniform 850px card width).
+
+Suppliers strip: branded logos return to a moving strap (duplicated list,
+55s linear infinite loop, pause on hover/focus, static wrapped row under
+reduced motion). Measured live in dev: animation running, transform moves,
+50 tiles (25 duplicated, duplicates aria-hidden).
+
+HOVIN phone: receiving rows now enter vertically (no horizontal exit past
+the screen edge; measured 0 clipped descendants on all three screens at
+1440 and 390), and the camera carton sits fully inside its scan frame.
+Arabic deck verified in RTL with the same explainer and summary.

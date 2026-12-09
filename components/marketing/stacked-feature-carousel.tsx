@@ -73,7 +73,7 @@ export function StackedFeatureCarousel({ slides, scrollLinked = false, label }: 
                 
               </figcaption>
               {s.visual ? (
-                <div role="img" aria-label={front ? s.alt : undefined}>{s.visual}</div>
+                <div role="img" aria-label={front ? s.alt : undefined} className={styles.visualWrap}>{s.visual}</div>
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img className={styles.shot} src={s.src} alt={front ? s.alt : ""} loading="lazy" draggable={false} />
