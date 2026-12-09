@@ -372,3 +372,16 @@ drawn image box equals the frame box at rest at both widths, and no plate is
 drawn wider than its source file. Measured live on the branch: active frame
 advances 0-2-4-6-8 across the track at both widths; reduced motion holds
 frame one (chess floor) after 9.5s of scrolling.
+
+
+### Revision (owner instruction, 2026-12-10)
+
+Frame enlarged to fill the content column (100% width, height capped at
+min(750px, viewport minus 190px); mobile clamp 360-440px). Frame one is the
+hotel entrance photograph (/hero-entrance.jpg, 720x900), replacing the chess
+floor, which is removed from the hero. Motion is now a camera inside each
+image: dolly scale 1.18-to-1.00 alternating per frame, pan +/-4% / +/-2%,
+tilt +/-1deg, applied to the img only, with crossfades between frames.
+Drawn width at desktop exceeds small source files by the owner's explicit
+instruction to fill the sides; this supersedes the earlier no-upscale note
+for the hero frame only.

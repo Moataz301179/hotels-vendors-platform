@@ -1112,3 +1112,12 @@
   .heroPin { height: auto; }
   .heroSticky { position: relative; height: auto; padding-block: 84px 24px; overflow: visible; }
 }
+
+/* Hero group, enlarged: the frame fills the content column at every width.
+   The camera moves inside each image (dolly/pan on the image itself); the
+   frame and page stay still. Drawn width exceeds small source files at
+   desktop widths by the owner's explicit instruction to fill the sides. */
+.ground { width: 100%; height: min(750px, calc(100svh - 190px)); aspect-ratio: auto; }
+@media (max-width: 720px) {
+  .ground { height: clamp(360px, 50svh, 440px); }
+}

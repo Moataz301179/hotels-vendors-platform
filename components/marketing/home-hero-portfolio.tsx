@@ -9,11 +9,12 @@ import styles from "./home-hero-portfolio.module.css";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
-/* The hero group: nine owner photographs in the order supplied, chess floor
-   first. One plate is drawn at a time inside a frame sized to the smallest
-   file (600px), so nothing is ever upscaled and no subject is cropped out. */
+/* The hero group: the hotel entrance first, then the remaining owner
+   photographs in supplied order. The frame fills the content column so the
+   sides are never empty (owner instruction, 2026-12-10); the camera moves
+   inside each image while the frame and page stay still. */
 const HERO_FRAMES = [
-  { src: "/hero/source/chess-floor.jpeg", title: "Hotel lobby, at the door." },
+  { src: "/hero-entrance.jpg", title: "Hotel entrance, arrival." },
   { src: "/hero/source/buffet-line.jpeg", title: "Buffet service, ready before guests arrive." },
   { src: "/hero/source/juice-dispensers.jpeg", title: "Juice dispensers, breakfast service." },
   { src: "/hero/source/kitchen-cold.jpeg", title: "Cold kitchen, preparation for service." },
@@ -46,10 +47,11 @@ export function HomeHeroPortfolio({
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
-  /* Scroll cinema: progress through the tall hero track drives the camera.
-     Each frame dollies and sweeps in 3D while it crosses, crossfading to the
-     next; the last frame rests, then the page releases into the pans below.
-     Pausing freezes the camera where it is; reduced motion never starts it. */
+  /* Scroll cinema: progress through the tall hero track drives a camera
+     inside each image (dolly scale plus gentle pan/tilt on the image itself,
+     never on the slide or frame), crossfading to the next; the last frame
+     rests, then the page releases into the pans below. Pausing freezes the
+     camera where it is; reduced motion never starts it. */
   useEffect(() => {
     if (typeof window === "undefined" || reduced) return;
     let raf = 0;
@@ -73,10 +75,15 @@ export function HomeHeroPortfolio({
         const local = Math.min(1, Math.max(0, pos - i + 0.5));
         const opacity = Math.min(1, Math.max(0, 1 - Math.abs(pos - i)));
         slide.style.opacity = opacity.toFixed(3);
+        slide.style.transform = "";
+        const img = slide.querySelector("img");
+        if (!img) return;
         const zoomIn = i % 2 === 0;
-        const scale = zoomIn ? 1.12 - 0.12 * local : 1 + 0.12 * local;
-        const rot = -8 + 16 * local;
-        slide.style.transform = `perspective(1200px) rotateY(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        const scale = zoomIn ? 1.18 - 0.18 * local : 1 + 0.18 * local;
+        const tx = (0.5 - local) * 4;
+        const ty = (0.5 - local) * 2;
+        const rot = (local - 0.5) * 2;
+        img.style.transform = `scale(${scale.toFixed(4)}) translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%) rotate(${rot.toFixed(2)}deg)`;
       });
       const active = Math.round(pos);
       setFrameIndex((current) => (current === active ? current : active));
@@ -110,7 +117,7 @@ export function HomeHeroPortfolio({
             <CinemaPlate
               src={frame.src}
               priority={index === 0}
-              sizes="(max-width: 720px) 100vw, 600px"
+              sizes="100vw"
               style={{ height: "100%" }}
             />
           </div>
