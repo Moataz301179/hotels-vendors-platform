@@ -427,11 +427,11 @@ jobs:
           )
           (
             cd "$RELEASE"
-            HV_RUNTIME_ENV_FILE="$RELEASE/.runtime-env" HV_RELEASE_ID="github-${GITHUB_SHA}" HV_SOURCE_SHA="$GITHUB_SHA" PORT=3010 HOSTNAME=127.0.0.1 NODE_ENV=production bash deploy/pm2/start-protected.sh > preflight.log 2>&1 &
+            HV_RUNTIME_ENV_FILE="$RELEASE/.runtime-env" HV_RELEASE_ID="github-${GITHUB_SHA}" HV_SOURCE_SHA="$GITHUB_SHA" PORT=3310 HOSTNAME=127.0.0.1 NODE_ENV=production bash deploy/pm2/start-protected.sh > preflight.log 2>&1 &
             preflight_pid=$!
             trap 'kill "$preflight_pid" 2>/dev/null || true' EXIT
             for attempt in 1 2 3 4 5 6 7 8 9 10; do
-              health="$(curl -fsS http://127.0.0.1:3010/api/health 2>/dev/null || true)"
+              health="$(curl -fsS http://127.0.0.1:3310/api/health 2>/dev/null || true)"
               test -n "$health" && break
               sleep 1
             done
@@ -443,7 +443,7 @@ jobs:
             then
               exit 1
             fi
-            preflight_headers="$(curl -fsSI --max-time 10 http://127.0.0.1:3010/ 2>/dev/null)"
+            preflight_headers="$(curl -fsSI --max-time 10 http://127.0.0.1:3310/ 2>/dev/null)"
             if ! node - "$preflight_headers" <<'VERIFY_PREFLIGHT_CSP'
             const headers = process.argv[2]
               .split(/\r?\n/)
