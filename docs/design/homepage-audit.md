@@ -356,3 +356,19 @@ hero-entrance.jpg and hero-clean.jpeg no longer appear in the hero (both files
 remain in the repo; hero-clean remains the social preview). solver-decision.jpg
 is untouched in the solver. This commit is not merged and not deployed pending
 owner clearance.
+
+
+## Scroll cinema hero results
+
+The timer rotation is replaced by a scroll-driven camera: a 320vh sticky stage
+in which scroll progress drives each of the nine plates through a dolly
+(scale 1.12-to-1.00 or 1.00-to-1.12 alternating per frame) and a rotateY sweep
+(-8deg to +8deg across each frame's dwell) with 1.2s crossfades between
+frames. The tint is a brightness filter on the image itself, so it moves with
+the plate. Pausing freezes the camera; reduced motion disables the track
+(static first frame, no rotation). Frame is sized to the smallest plate:
+600x750 at desktop widths (viewport-height capped), 390x488 at 390px; the
+drawn image box equals the frame box at rest at both widths, and no plate is
+drawn wider than its source file. Measured live on the branch: active frame
+advances 0-2-4-6-8 across the track at both widths; reduced motion holds
+frame one (chess floor) after 9.5s of scrolling.

@@ -1098,3 +1098,17 @@
 .ground .frameSlide .plate[data-seen="1"] img, .ground .frameSlide img { transform: none; }
 .ground .frameSlide [data-seen="1"] img { transform: none; }
 .titleStrip { margin-top: 84px; }
+
+/* Scroll cinema: a tall track with a sticky stage. Progress through the track
+   drives the camera (see the effect in the component). The frame is sized to
+   the smallest plate and to the viewport height, so it never upscales. */
+.hero { height: auto; overflow: clip; }
+.heroPin { height: 320vh; }
+.heroSticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; overflow: hidden; }
+.heroStage { position: relative; inset: auto; height: auto; }
+.titleStrip { margin-top: 0; }
+.ground { width: min(600px, 100%, calc((100svh - 190px) * 0.8)); }
+@media (prefers-reduced-motion: reduce) {
+  .heroPin { height: auto; }
+  .heroSticky { position: relative; height: auto; padding-block: 84px 24px; overflow: visible; }
+}

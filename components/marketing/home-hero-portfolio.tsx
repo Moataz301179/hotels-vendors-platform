@@ -29,32 +29,12 @@ export function HomeHeroPortfolio({
 }: { belowStage?: ReactNode } = {}) {
   const { isArabic: ar } = useLanguage();
   const [frameIndex, setFrameIndex] = useState(0);
-  const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const groundRef = useRef<HTMLDivElement>(null);
-  /* The plate settles as the page scrolls away: a small translate on the
-     ground wrapper, transform only, off under reduced motion. */
-  useEffect(() => {
-    if (reduced) return;
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = groundRef.current;
-        if (!el) return;
-        const y = Math.min(window.scrollY * 0.06, 48);
-        el.style.transform = `translateY(${y.toFixed(1)}px)`;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, [reduced]);
-
+  const pinRef = useRef<HTMLDivElement>(null);
+  const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
   /* The rotation is a moving thing on the page, so it can be paused (WCAG 2.2.2) and it
      never starts when the reader asks for reduced motion. */
   useEffect(() => {
@@ -66,28 +46,50 @@ export function HomeHeroPortfolio({
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
+  /* Scroll cinema: progress through the tall hero track drives the camera.
+     Each frame dollies and sweeps in 3D while it crosses, crossfading to the
+     next; the last frame rests, then the page releases into the pans below.
+     Pausing freezes the camera where it is; reduced motion never starts it. */
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (reduced || paused || HERO_FRAMES.length < 2) return;
-    let interval: ReturnType<typeof setInterval> | undefined;
-    let settle: ReturnType<typeof setTimeout> | undefined;
-    const first = setTimeout(() => {
-      interval = setInterval(() => {
-        setFrameIndex((current) => {
-          const next = (current + 1) % HERO_FRAMES.length;
-          setOutgoingIndex(current);
-          if (settle) clearTimeout(settle);
-          settle = setTimeout(() => setOutgoingIndex(null), 1800);
-          return next;
-        });
-      }, 7000);
-    }, 4200);
+    if (typeof window === "undefined" || reduced) return;
+    let raf = 0;
+    let frozen = -1;
+    const apply = () => {
+      const track = pinRef.current;
+      if (!track) return;
+      const span = track.offsetHeight - window.innerHeight;
+      let p = span > 0 ? -track.getBoundingClientRect().top / span : 0;
+      p = Math.min(1, Math.max(0, p));
+      if (paused) {
+        if (frozen < 0) frozen = p;
+        p = frozen;
+      } else {
+        frozen = -1;
+      }
+      const count = HERO_FRAMES.length;
+      const pos = p * (count - 1);
+      slideRefs.current.forEach((slide, i) => {
+        if (!slide) return;
+        const local = Math.min(1, Math.max(0, pos - i + 0.5));
+        const opacity = Math.min(1, Math.max(0, 1 - Math.abs(pos - i)));
+        slide.style.opacity = opacity.toFixed(3);
+        const zoomIn = i % 2 === 0;
+        const scale = zoomIn ? 1.12 - 0.12 * local : 1 + 0.12 * local;
+        const rot = -8 + 16 * local;
+        slide.style.transform = `perspective(1200px) rotateY(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      });
+      const active = Math.round(pos);
+      setFrameIndex((current) => (current === active ? current : active));
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(apply);
+    };
+    apply();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      /* Both handles are cleared here. The old version overwrote the interval id
-         with the settle timeout, so pausing stopped nothing after the first swap. */
-      clearTimeout(first);
-      if (interval) clearInterval(interval);
-      if (settle) clearTimeout(settle);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
     };
   }, [paused, reduced]);
   const T = (en: string, arText: string) => (ar ? arText : en);
@@ -100,9 +102,11 @@ export function HomeHeroPortfolio({
       data-hero-portfolio
     >
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
+      <div ref={pinRef} className={styles.heroPin}>
+        <div className={styles.heroSticky}>
       <div ref={groundRef} className={styles.ground} aria-hidden="true">
         {HERO_FRAMES.map((frame, index) => (
-          <div key={frame.src} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
+          <div key={frame.src} ref={(el) => { slideRefs.current[index] = el; }} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
             <CinemaPlate
               src={frame.src}
               priority={index === 0}
@@ -117,6 +121,8 @@ export function HomeHeroPortfolio({
         <div className={styles.titleStrip}>
           <span className={styles.rule} aria-hidden="true" />
           <h1 id="home-hero-title">One requirement, priced by every supplier, before you commit.</h1>
+        </div>
+      </div>
         </div>
       </div>
 
