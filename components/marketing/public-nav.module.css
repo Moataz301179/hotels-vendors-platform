@@ -1024,3 +1024,9 @@
 @media (max-width: 899px) {
   .drawerHeader button svg { color: var(--pal-black) !important; stroke: var(--pal-black) !important; }
 }
+
+/* Contrast fix (2026-12-10): the header actions sit on the charcoal bar,
+   so their text is ivory like every other header control. The drawer
+   actions keep their own ground and colours. */
+.actions .utilityButton { color: var(--pal-ivory) !important; border-color: var(--pal-taupe) !important; background: transparent !important; }
+.actions .utilityButton:hover { color: var(--pal-ivory) !important; background: var(--pal-black) !important; border-color: var(--pal-ivory) !important; }
