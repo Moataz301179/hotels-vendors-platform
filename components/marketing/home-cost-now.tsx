@@ -3,6 +3,7 @@
 /**
  * Block B: what it costs you now. The leakage stated as mechanism, no figures:
  * every line is something a hotel buyer can verify from their own desk today.
+ * Numbered hairline rows, the theme's list treatment.
  */
 
 import styles from "./home-cost-now.module.css";
@@ -38,13 +39,16 @@ export function HomeCostNow({ locale = "en" }: { locale?: Locale }) {
         <h2 id="home-cost-now-title" className={styles.title}>
           {t.title}
         </h2>
-        <ul className={styles.lines}>
-          {t.lines.map((line) => (
-            <li key={line} className={styles.line}>
-              {line}
+        <ol className={styles.rows}>
+          {t.lines.map((line, index) => (
+            <li key={line} className={styles.row}>
+              <span className={styles.num} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className={styles.line}>{line}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

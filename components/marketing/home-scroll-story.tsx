@@ -45,7 +45,7 @@ const SLIDES: Slide[] = [
   {
     id: "threads",
     tag: ["Hotels", "الفنادق"],
-    title: ["Less purchasing in chat threads", "تقليل الشراء عبر رسائل الدردشة"],
+    title: ["Less purchasing in chat threads.", "تقليل الشراء عبر رسائل الدردشة"],
     line: [
       "Requests, offers and status live on the purchase record, not across messages.",
       "الطلبات والعروض والحالة على سجل الشراء، لا موزعة على الرسائل.",

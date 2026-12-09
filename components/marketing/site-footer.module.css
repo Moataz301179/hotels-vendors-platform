@@ -223,3 +223,5 @@
 /* One flat stroke for every social icon on the dark ground. */
 .socialInstagram { stroke: var(--hv-footer-text); }
 .socialLink:hover .socialInstagram { stroke: var(--pal-taupe); }
+
+.socialIcon, .socialIconStroke { fill: none; }

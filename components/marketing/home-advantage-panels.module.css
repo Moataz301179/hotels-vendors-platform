@@ -888,3 +888,9 @@
 .plateRow { justify-content: center; }
 .plate { flex: 0 1 736px; width: min(736px, 100%); }
 .plate { flex-basis: 720px; width: min(720px, 100%); }
+
+.plate { flex: 0 0 auto; width: min(722px, 100%); }
+.plate img { transform: none !important; }
+.check path { stroke: var(--card-ink); fill: none; }
+
+.check { fill: none; }

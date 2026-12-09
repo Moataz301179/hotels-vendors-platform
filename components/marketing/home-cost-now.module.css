@@ -1,5 +1,6 @@
-/* Block B: the leakage, stated as mechanism. Rich Black ground, ivory type,
-   Stone Taupe rules. One idea per line. */
+/* Block B: the leakage, stated as mechanism. Rich Black ground separated from
+   the hero by a hairline; numbered rows with hairline rules. Gold appears only as the
+   square marker before each numeral, on the dark ground. */
 
 .root {
   background: var(--pal-black);
@@ -11,36 +12,65 @@
 .shell {
   max-width: 1180px;
   margin: 0 auto;
-  padding: clamp(44px, 6vw, 72px) clamp(20px, 4vw, 44px);
+  padding: clamp(36px, 4vw, 48px) clamp(20px, 4vw, 44px);
 }
 
-.title {
-  margin: 0 0 28px;
+.root .title {
+  margin: 0 0 24px;
+  color: var(--pal-ivory);
   font-size: clamp(28px, 3.4vw, 44px);
   line-height: 1.08;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
 
-.lines {
+.rows {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(28px, 4vw, 56px);
 }
 
-.line {
-  margin: 0;
-  padding: 18px 0;
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
   border-top: 1px solid var(--pal-taupe);
-  font-size: clamp(17px, 1.8vw, 21px);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--pal-taupe);
+}
+
+.num {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pal-ivory);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding-top: 5px;
+}
+
+.num::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--pal-gold);
+}
+
+.root .line {
+  margin: 0;
+  color: var(--pal-ivory);
+  font-size: clamp(17px, 1.9vw, 22px);
   line-height: 1.45;
 }
 
-@media (max-width: 899px) {
-  .lines {
-    grid-template-columns: 1fr;
+@media (max-width: 719px) {
+  .row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
   }
 }

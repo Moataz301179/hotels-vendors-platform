@@ -28,6 +28,9 @@ const COPY = {
     beats: ["The requirement", "Every supplier quote", "One plan"],
     stages: ["Requirement", "Stock data", "Supplier quotes", "Checks", "Awarded plan"],
     stagesLabel: "Solver stages",
+    stageTitles: ["The requirement", "Stock and par levels", "Supplier quotes", "Checks", "Awarded plan"],
+    opening: "Opening stock",
+    linesCount: (count: number) => `${count} lines in the plan.`,
     beatLines: [
       "Each line with its quantity and delivery date.",
       "Every approved supplier quotes on the same list.",
@@ -55,6 +58,9 @@ const COPY = {
     beats: ["المتطلب", "عرض كل مورد", "خطة واحدة"],
     stages: ["المتطلب", "بيانات المخزون", "عروض الموردين", "الفحوص", "الخطة المعتمدة"],
     stagesLabel: "مراحل المحرك",
+    stageTitles: ["المتطلب", "المخزون وحدود المخزون", "عروض الموردين", "الفحوص", "الخطة المعتمدة"],
+    opening: "المخزون الافتتاحي",
+    linesCount: (count: number) => `${count} بنود في الخطة.`,
     beatLines: [
       "كل بند بكميته وموعد تسليمه.",
       "كل مورد معتمد يعرض على القائمة نفسها.",
@@ -88,6 +94,7 @@ const LINES = SOLVER_DEMO_RUN.allocation.map((line) => {
     unit: Number(line.unit_price_egp),
     supplier: String.fromCharCode(65 + Number(line.supplier_ref.slice(-1))),
     parMin: request?.parMin ?? 1,
+    opening: request?.opening ?? 0,
   };
 });
 
@@ -143,11 +150,13 @@ export function HomeSolverMotion({
       aria-labelledby="solver-motion-title"
     >
       <div className={styles.shell}>
-        <div className={styles.copy}>
+        <div className={styles.headBlock}>
           <h2 id="solver-motion-title" className={styles.title}>
             {t.title}
           </h2>
           <p className={styles.line}>{t.line}</p>
+        </div>
+        <div className={styles.copy}>
           <ol className={styles.beats}>
             {t.beats.map((label, index) => (
               <li key={label} className={styles.beatItem}>
@@ -164,6 +173,7 @@ export function HomeSolverMotion({
         </div>
 
         <div className={styles.board} data-stage={stage}>
+          <h3 className={styles.stageTitle}>{t.stageTitles[stage]}</h3>
           <div className={styles.stages} role="group" aria-label={t.stagesLabel}>
             {t.stages.map((label, index) => (
               <button key={label} type="button" className={styles.stageBtn} aria-pressed={stage === index} data-on={stage === index ? "1" : "0"} onClick={() => setStage(index)}>
@@ -215,7 +225,7 @@ export function HomeSolverMotion({
               const name = locale === "ar" ? row.nameAr : row.nameEn;
               return (
                 <div className={styles.row} key={row.sku}>
-                  <span className={styles.cellItem}>{name}</span>
+                  <span className={styles.cellItem}>{name}<span className={styles.cellOpening}>{t.opening} {row.opening} · {t.cols[5]} {row.parMin}</span></span>
                   <span className={styles.stepper}>
                     <button
                       type="button"
@@ -265,6 +275,7 @@ export function HomeSolverMotion({
               <p data-ok={belowCount === 0 ? "1" : "0"}>
                 {belowCount === 0 ? t.allMeet : t.someBelow(belowCount)}
               </p>
+              <p>{t.linesCount(rows.length)}</p>
             </div>
             <Link className={styles.create} href="/register?type=hotel">
               {t.createAccount}

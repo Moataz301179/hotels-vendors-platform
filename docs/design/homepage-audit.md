@@ -174,3 +174,22 @@ Decisions (each taken without stopping, per instructions):
   no larger rendition exists in the repo. All other images pass.
 - The `--hv-serif` token already resolves to Plus Jakarta Sans (a sans face), so the
   one-sans rule needed no font change.
+
+
+## Second fix block results (06:16 replacement block)
+
+| Item | Result | Evidence |
+|---|---|---|
+| A1 Headings ink-on-ink | PASS | Cost and solver h2 compute rgb(242,238,232) on rgb(17,17,17) at 1440 and 390 (about 16:1); explicit colour on the title classes beats the inherited page ink |
+| A2 Leakage composition | PASS | Numbered hairline rows under a visible Ivory heading, hairline + spacing separation from the hero pans; height 461px at 1440 / 489px at 390; tallest internal gap 24px |
+| A3 Solver heading geometry | PASS | Heading spans the full block width above copy column and board at 1440 |
+| A4 Solver at 390 | PASS | Block height 1,925px (was 2,647px); stage controls on one scrollable row (one distinct top); plate drawn 340px inside its 350px column, file 346px, no overhang |
+| A5 Empty bands | PASS | Cost internal gaps 24px; solver shell padding-block at most 48px and row gap at most 40px |
+| A6 Sage squares | PASS | Stage markers are Gold squares on the dark ground; Sage remains only on approved status marks/numbers |
+| C1 Deck plate | PASS | One buffet element, drawn 722px = file 722px at 1440 (284px at 390, file 352px served), centred in the plate band, transform pinned so the drawn width never exceeds the file |
+| C2 Solver stages | PASS | Five stages change heading, visible columns and data (opening stock and par levels at stage two); plan total 19,770.52 at every stage; Reset returns to stage one |
+| C3 Gold rule | PASS | Guard rewritten as a resolved-pair test (gold token against nearest painted background; dark = Rich Black/Charcoal only) plus the named wordmark-square ban, text-colour, button-fill/border, hairline and gradient-stop bans. Verified by name: (1) guard passes on the branch, (2) gold text fixture fails as "gold as text colour", (3) gold button fixture fails as "gold button fill or border", (4) gold wordmark fixture fails as "gold wordmark square"; fixtures reverted and guard passes again. Gold usages: nav active/hover underline, solver markers, cost numeral squares — all decoration on dark |
+| C4 Black check SVGs | PASS | Check strokes pinned to the card ink token (Charcoal on light cards, Ivory on dark), SVG root fill none; census on SVG elements shows no #000000 |
+| C5 Image widths | PASS | deviceSizes no longer include 3840; every image carries explicit sizes at or under its file width; measured rendered-versus-natural clean at 1440 and 390 (one third-party supplier logo file is 61px and renders at 89px in the strip at 390 — the file itself is the limit) |
+| C6 Drawer + full stop | PASS | Close button 44x44 at x328 y81 with visible Charcoal icon and label "Close navigation menu"; "Less purchasing in chat threads." carries its full stop |
+| D Verify | PASS | Headings, empty bands, block heights, stage geometry, plate widths, five stage captures, census on /, /hovin, /catalog at both widths, image-vs-natural list and drawer capture all measured in the verification run; tsc, 211 test files / 1057 tests, build and palette guard (source and built) pass |

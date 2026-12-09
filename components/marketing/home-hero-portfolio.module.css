@@ -1041,3 +1041,7 @@
 @media (max-width: 900px) {
   .panRow { padding: 0; }
 }
+
+.titleStrip .rule { background: var(--pal-taupe); }
+
+.dashMain .chartCard svg { fill: none; }
