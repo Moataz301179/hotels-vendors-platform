@@ -1121,3 +1121,15 @@
 @media (max-width: 720px) {
   .ground { height: clamp(360px, 50svh, 440px); }
 }
+
+/* PM/QC pass 2026-12-10: supplier brands return to a moving strap. The
+   list is duplicated in markup for a seamless loop; hovering pauses it,
+   and reduced motion lays it out as a static wrapped row. */
+.strip .viewport { overflow: hidden; }
+.strip .track { display: flex; flex-wrap: nowrap; gap: 0; width: max-content; animation: heroMarquee 55s linear infinite; }
+.strip .tile { margin-inline-end: 10px; }
+[dir="rtl"] .strip .track { animation-name: heroMarqueeRtl; }
+.strip .viewport:hover .track, .strip .viewport:focus-within .track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .strip .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+}

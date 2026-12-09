@@ -52,13 +52,13 @@ const COPY = {
       },
       {
         number: "02",
-        h3: "The plan is built from what you already hold and what you can pay.",
+        h3: "The price is checked before you approve it.",
         line: "Each line is shown against the contract rate and the last price paid, before it goes to an approver.",
       },
       {
         number: "03",
-        h3: "You approve once, and the order is placed.",
-        line: "The invoice is compared with the order and the receipt, line by line, before it is released.",
+        h3: "You pay only for what arrived.",
+        line: "Each invoice line is checked against your order and the goods receipt. Anything short is held from payment until it is resolved.",
       },
       {
         number: "04",
@@ -108,6 +108,8 @@ const COPY = {
         { item: "Mayonnaise 3kg", qty: ["6", "6", "6"], state: "released", note: "Released" },
       ],
       foot: "EGP 370.00 of this invoice is held until the two cans are resolved.",
+      explain: "Ordered, received, then invoiced. On every line, the three quantities must agree before that line is released for payment.",
+      summary: "Released: tomatoes and mayonnaise. Held: tuna, two cans short.",
     },
 
     eta: {
@@ -195,6 +197,8 @@ const COPY = {
         { item: "مايونيز 3 كجم", qty: ["6", "6", "6"], state: "released", note: "مُفرج عنها" },
       ],
       foot: "يبقى 370.00 جنيهاً من هذه الفاتورة محتجزاً حتى تُسوّى العلبتان.",
+      explain: "طلب، ثم استلام، ثم فاتورة. يجب أن تتطابق الكميات الثلاث في كل بند قبل إفراج الدفع عن ذلك البند.",
+      summary: "أُفرج عن الطماطم والمايونيز. وحُجزت التونة: علبتان ناقصتان.",
     },
 
     eta: {
@@ -315,7 +319,7 @@ function DocLabel({ text }: { text: string }) {
 
 function MatchingScreen({ t }: { t: Copy["matching"] }) {
   return (
-    <div className={styles.card}>
+    <div className={styles.card + " " + styles.matchCard}>
       <header className={styles.cardHead}>
         <div className={styles.docSet} aria-hidden="true">
           {t.documents.map((doc) => (
@@ -325,6 +329,7 @@ function MatchingScreen({ t }: { t: Copy["matching"] }) {
           ))}
         </div>
       </header>
+      <p className={styles.cardExplain}>{t.explain}</p>
       <div className={styles.matchHead} aria-hidden="true">
         <span />
         {t.columns.map((column) => (
@@ -347,6 +352,7 @@ function MatchingScreen({ t }: { t: Copy["matching"] }) {
           <span className={styles.matchState}>{row.note}</span>
         </div>
       ))}
+      <div className={styles.cardSummary}>{t.summary}</div>
       {t.foot ? <div className={styles.cardFoot}>{t.foot}</div> : null}
     </div>
   );

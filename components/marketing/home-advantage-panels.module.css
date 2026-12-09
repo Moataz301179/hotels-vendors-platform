@@ -894,3 +894,64 @@
 .check path { stroke: var(--card-ink); fill: none; }
 
 .check { fill: none; }
+
+/* PM/QC pass 2026-12-10: the matching card explains its own process, fills
+   its stage instead of floating in empty band, and its quantity columns
+   stay centred under their headers at every width. */
+.matchCard { display: flex; flex-direction: column; min-height: 420px; }
+.matchCard .matchRow { flex: 1; }
+.matchCard .cardFoot { margin-top: auto; }
+.cardExplain { margin: 0; padding: 12px 20px 2px; font-size: 13px; line-height: 1.5; color: var(--card-quiet); }
+.cardSummary { padding: 10px 20px; font-size: 12.5px; line-height: 1.45; color: var(--card-ink); border-block-start: 1px solid var(--card-hair); }
+.matchHead, .matchRow { grid-template-columns: minmax(0, 1.2fr) repeat(3, 64px) minmax(0, 1fr); }
+.matchHead > span:not(:first-child):not(:last-child), .matchQty { justify-content: center; text-align: center; }
+.plate { height: clamp(140px, 20vh, 190px); }
+@media (max-width: 720px) {
+  .matchHead, .matchRow { grid-template-columns: minmax(0, 1fr) repeat(3, 42px) minmax(0, 0.85fr); gap: 3px; padding-inline: 10px; }
+  .matchHead { font-size: 9px; letter-spacing: 0; }
+  .matchHead > span:not(:first-child):not(:last-child) { padding-inline: 1px; }
+  .matchQty { padding-inline: 2px; }
+  .matchCard { min-height: 360px; }
+  .cardExplain, .cardSummary { padding-inline: 14px; }
+}
+
+/* PM/QC round 2 (2026-12-10): the stack draws every card at the tallest
+   panel height, so each panel stretches to fill it and its foot pins to
+   the bottom instead of leaving an empty taupe band under the card. */
+.panelInner { flex: 1; display: flex; flex-direction: column; }
+.stage { flex: 1; display: flex; flex-direction: column; }
+.stage .card { flex: 1; }
+.cardFoot, .cardState { margin-top: auto; }
+.matchCard { min-height: 0; }
+@media (max-width: 720px) {
+  .matchCard { min-height: 0; }
+}
+
+/* PM/QC round 3 (2026-12-10): stretch (not centre) the panel column, make
+   every screen card a flex column, and spread each screen's rows over the
+   card height so no card carries a dead band inside it. */
+.panelInner { align-items: stretch; }
+.stage .card { display: flex; flex-direction: column; }
+.checkList { flex: 1; display: flex; flex-direction: column; }
+.checkRow { flex: 1; align-items: center; }
+.costBody { flex: 1; display: flex; flex-direction: column; }
+.costRow { flex: 1; align-items: center; }
+.delta { margin-top: auto; }
+.fundingAmount { flex: 1; display: flex; align-items: center; }
+
+/* PM/QC round 4 (2026-12-10): auto margins defeat flex stretch, so the
+   stage takes an explicit capped width and every screen card is the same
+   width. The cost rows spread over the card height. */
+.stage { width: min(850px, 100%); }
+.costRows { flex: 1; display: flex; flex-direction: column; }
+.costRow { flex: 1; align-items: stretch; }
+
+/* PM/QC round 5 (2026-12-10): long item names must never slide under the
+   quantity columns at mobile widths. */
+@media (max-width: 720px) {
+  .matchRow { font-size: 12px; }
+  .matchItem { padding-inline-end: 4px; overflow-wrap: anywhere; }
+}
+@media (max-width: 720px) {
+  .matchHead, .matchRow { grid-template-columns: minmax(0, 1fr) repeat(3, 38px) minmax(0, 0.85fr); }
+}

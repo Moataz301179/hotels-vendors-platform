@@ -7,7 +7,7 @@
 .stats span { font-size: 15px; letter-spacing: .12em; color: var(--pal-gray); }
 .stats div[data-ex="1"] strong { color: var(--pal-black); }
 .list { display: grid; gap: 4px; }
-.item { display: flex; justify-content: space-between; align-items: center; background: var(--pal-ivory); border: 1px solid var(--pal-taupe); border-radius: 8px; padding: 7px 9px; font-size: 15px; color: var(--pal-charcoal); opacity: 0; transform: translateX(16px); transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+.item { display: flex; justify-content: space-between; align-items: center; background: var(--pal-ivory); border: 1px solid var(--pal-taupe); border-radius: 8px; padding: 7px 9px; font-size: 15px; color: var(--pal-charcoal); opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
 .item[data-on="1"] { opacity: 1; transform: none; }
 .item em { font-style: normal; font-size: 15px; padding: 2px 6px; border-radius: 999px; border: 1px solid var(--pal-charcoal); color: var(--pal-charcoal); }
 .item[data-ex="1"] em { border-color: var(--pal-black); color: var(--pal-black); }

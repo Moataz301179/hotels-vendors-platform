@@ -177,8 +177,8 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
         <h3 id="supplier-strip-title" className={styles.stripTitle}>{T("Listed suppliers in the HV registry.", "موردون مدرجون في سجل HV")}</h3>
         <div className={styles.viewport}>
           <div className={styles.track}>
-            {listedSuppliers.map((sup) => (
-              <figure key={sup.name} className={styles.tile} title={sup.name}>
+            {[...listedSuppliers, ...listedSuppliers].map((sup, index) => (
+              <figure key={`${sup.name}-${index}`} className={styles.tile} title={sup.name} aria-hidden={index >= listedSuppliers.length || undefined}>
                 <Image src={sup.image} alt={sup.name} width={150} height={40} sizes="105px" className={styles.tilePhoto} />
               </figure>
             ))}
