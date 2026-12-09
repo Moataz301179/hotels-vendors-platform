@@ -6,24 +6,20 @@ const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8"
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
-  it("hero is the nine-photograph group (chess-floor.jpeg first): rotation machinery retained, a pause control that stops it, a preload", () => {
+  it("hero is the nine-photograph group (chess-floor.jpeg first): scroll cinema machinery retained, a pause control that freezes it, a preload", () => {
     const frames = hero.match(/src: "(\/[^"]+)"/g) ?? [];
-    // One plate by the owner's design pass (2026-12-08): the rotation code stays
-    // for a second frame, but a single frame is the shipped plate.
+    // Nine owner photographs in supplied order; the existing rotation state
+    // machinery now derives the active frame from scroll progress.
     expect(frames.length).toBeGreaterThanOrEqual(1);
     for (const entry of frames) {
       const path = entry.replace('src: "', "").replace('"', "");
       expect(existsSync("public" + path)).toBe(true);
     }
-    // rotation: a first swap, then a fixed interval, and a settle that ends the outgoing plate
-    expect(hero).toContain("}, 7000);");
-    expect(hero).toContain("}, 4200);");
-    expect(hero).toContain("setOutgoingIndex(null), 1800");
-    // pause: the effect stops while paused or reduced, and its cleanup clears every handle it owns
-    expect(hero).toContain("if (reduced || paused || HERO_FRAMES.length < 2) return;");
-    expect(hero).toContain("clearTimeout(first);");
-    expect(hero).toContain("if (interval) clearInterval(interval);");
-    expect(hero).toContain("if (settle) clearTimeout(settle);");
+    // scroll cinema: progress through the pinned track drives dolly + rotateY sweep
+    expect(hero).toContain("addEventListener("scroll"");
+    expect(hero).toContain("perspective(1200px) rotateY(");
+    expect(hero).toContain("if (paused) {");
+    expect(hero).not.toContain("setInterval");
     expect(hero).toContain("aria-pressed={paused}");
     expect(hero).toContain("styles.pauseToggle");
     // the first plate is preloaded and the title carries the live frame index
