@@ -65,8 +65,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Food",
     categories: [],
     subcategories: ["ambient", "frozen", "fresh"],
-    image: "/catalog-approved-3k/p0001.webp",
-    imageAlt: "Premium Egyptian Strawberries export packaging and IQF frozen fruit",
+    image: "/category-food-beverage-v2.jpg",
+    imageAlt: "Chef preparing fresh produce in a professional hotel kitchen",
   },
   {
     code: "02",
@@ -105,8 +105,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Guest amenities",
     categories: [],
     subcategories: ["Room amenities", "Bath & spa"],
-    image: "/catalog-approved-3k/p0071.webp",
-    imageAlt: "2-piece stainless steel bathroom sign set",
+    image: "/category-guest-supplies.webp",
+    imageAlt: "Guest amenities including towels, toiletries and slippers",
   },
   {
     code: "06",
@@ -115,8 +115,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Maintenance & engineering",
     categories: [],
     subcategories: ["Adhesives, sealants & epoxies", "Safety and PPE", "Hand & power tools"],
-    image: "/catalog-approved-3k/p0612.webp",
-    imageAlt: "128 E2 Chemapoxy grey kit 4 kg",
+    image: "/category-engineering-ffe.webp",
+    imageAlt: "Plumbing fittings, filters and maintenance tools on a workshop bench",
   },
   {
     code: "07",
@@ -125,8 +125,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Furniture",
     categories: [],
     subcategories: ["Sofas & seating", "Furniture sets & other", "Tables & desks"],
-    image: "/catalog-approved-3k/p0804.webp",
-    imageAlt: "Living room set curved Off White with chairs dotted",
+    image: "/category-furniture-fixtures-v2.jpg",
+    imageAlt: "Interior designer reviewing furniture and textiles in a hotel lounge",
   },
   {
     code: "08",
@@ -165,8 +165,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Housekeeping",
     categories: [],
     subcategories: ["Cleaning chemicals", "Tools & maintenance", "Waste bins"],
-    image: "/catalog-approved-3k/p0998.webp",
-    imageAlt: "Waste bin 120 L with wheels and lid – black",
+    image: "/category-housekeeping.png",
+    imageAlt: "Hotel housekeeping linens, cleaning supplies and service cart",
   },
 ];
 
