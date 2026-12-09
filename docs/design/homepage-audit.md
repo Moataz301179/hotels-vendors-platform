@@ -287,3 +287,27 @@ Crop decision (design skill): wide frames use the landscape sea-view suite
 frame at native width with the doorway subject whole. Headline sits over the bright
 top of the wide plate in Ink and over the dark canopy of the portrait plate in Ivory;
 both measured against sampled pixels above.
+
+
+## Evidence counts correction
+
+The first implementation counted the tenant Product table (39 active products,
+1 supplier with stock, 5 enum categories). That measured availability in the
+operational database, not the catalogue. Corrected measures, each labelled with
+exactly what it counts:
+
+| Figure | Before | After | Query |
+|---|---|---|---|
+| Products listed | 39 | 2,939 | Distinct `catalogId` in data/catalog-3k.json `items`, no filter on stock, price, availability or status (2,939 items, 2,939 distinct ids) |
+| Suppliers in the registry | (was "Suppliers with stock": 1) | 326 | Every record in data/supplier-visuals.json `suppliers` array (matches its `supplierCount` field) |
+| Suppliers with catalogue products | — | 70 | Registry suppliers whose normalised name appears as `supplier` on at least one catalogue row (catalogue distinct suppliers on their own: 95) |
+| Areas of supply | 5 | 11 | Distinct catalogue `group` values with at least one product: Beverages, Food, Furniture, Guest amenities, Housekeeping, Kitchen equipment, Linen, Maintenance & engineering, Packaging and disposables, Pool and outdoor, Tableware |
+
+Rendering: figures are server-rendered into the homepage HTML from the same
+computed counts (crawler-visible, no blank client-only state), then refreshed
+on the client from /api/v1/public-counts, which recomputes from the same
+sources per request and returns the readAt timestamp shown in the caption
+("Counted from the catalogue and the supplier registry · Read {date/time}").
+Note: the Postgres NetworkCatalogItem table is empty in production; the
+catalogue of record is data/catalog-3k.json as bundled in the release, which
+is the file counted. The operational Product table was not used.

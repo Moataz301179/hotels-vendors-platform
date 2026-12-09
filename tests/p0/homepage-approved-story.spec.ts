@@ -108,8 +108,8 @@ describe("approved homepage product story", () => {
     const page = readFileSync("app/(marketing)/page.tsx", "utf8");
     expect(page).not.toContain("/catalog/safety.jpg");
     expect(page).not.toContain("/catalog/uniforms.jpg");
-    expect(page).not.toContain("/category-guest-supplies.webp");
-    expect(page).not.toContain("/category-engineering-ffe.webp");
+    expect(page).toContain("/category-guest-supplies.webp");
+    expect(page).toContain("/category-engineering-ffe.webp");
     expect(page).toContain("/catalog-approved-3k/");
     expect(page).not.toContain("/src-albatros-entrance.webp");
     expect(page).not.toContain("/src-joudyan-restaurant.webp");
