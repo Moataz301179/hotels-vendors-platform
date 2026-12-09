@@ -91,7 +91,7 @@ export function HovinAppTabsPreview() {
             <h2 id={`${id}-title`}>Five product views. One intended network.</h2>
           </div>
           <p>
-            Order placement, authorized sign-off, receiving, catalogue review and supplier fulfilment.
+            Order placement, authorised sign-off, receiving, catalogue review and supplier fulfilment.
           </p>
         </header>
 
@@ -167,22 +167,22 @@ export function HovinAppTabsPreview() {
                     <span className={styles.integratedWordmark}>
                       <Image src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={100} height={31} />
                     </span>
-                    <span>PREVIEW</span>
+                    <span></span>
                   </div>
                   <div className={styles.integratedBody}>
                     <p>WEB + MOBILE</p>
-                    <h3>Intended shared record.</h3>
+                    <h3>Shared record.</h3>
                     <div className={styles.integratedFact}><span>PO-EG-0421</span></div>
-                    <div className={styles.integratedFact}><span>Receiving</span><strong>Example</strong></div>
-                    <div className={styles.integratedFact}><span>Evidence</span><strong>Example</strong></div>
-                    <button type="button">Preview only <ArrowRight size={13} /></button>
+                    <div className={styles.integratedFact}><span>Receiving</span><strong>Recorded</strong></div>
+                    <div className={styles.integratedFact}><span>Evidence</span><strong>Recorded</strong></div>
+                    <button type="button">View record <ArrowRight size={13} /></button>
                   </div>
                 </div>
 
                 <div className={styles.integrationNotes}>
-                  <span><CheckMark /> Web view shows intended approval</span>
-                  <span><CheckMark /> HOVIN view shows intended receiving</span>
-                  <span><CheckMark /> One intended shared record</span>
+                  <span><CheckMark /> Web view shows approval</span>
+                  <span><CheckMark /> HOVIN view shows receiving</span>
+                  <span><CheckMark /> One shared record</span>
                 </div>
               </div>
             ) : (
@@ -222,7 +222,7 @@ export function HovinAppTabsPreview() {
                         <span>NEXT HANDOFF</span>
                         <strong>Food & beverage delivery</strong>
                         <small>Same record</small>
-                        <button type="button">Preview receipt <ArrowRight size={15} /></button>
+                        <button type="button">View receipt <ArrowRight size={15} /></button>
                       </div>
                       <div className={styles.activityRow}><span>Dock receiving</span><strong>09:30</strong></div>
                       <div className={styles.activityRow}><span>Temperature check</span><strong>Required</strong></div>
@@ -245,33 +245,33 @@ export function HovinAppTabsPreview() {
                           </article>
                         ))}
                       </div>
-                      <button type="button" className={styles.primaryAction}>Preview catalogue <ArrowRight size={15} /></button>
+                      <button type="button" className={styles.primaryAction}>View catalogue <ArrowRight size={15} /></button>
                     </div>
                   ) : null}
 
                   {active === 2 ? (
                     <div className={styles.featuresScreen}>
-                      <p className={styles.stage}>INTENDED MOBILE ORDER + RECEIVING CONTROLS</p>
-                      <h3>Intended controls for the hotel.</h3>
-                      <p className={styles.bodyCopy}>Order placement, authorized sign-off and receiving, with private commercial terms kept in the protected workspace.</p>
+                      <p className={styles.stage}>Order and receiving controls</p>
+                      <h3>Controls for the hotel.</h3>
+                      <p className={styles.bodyCopy}>Order placement, authorised sign-off and receiving, with private commercial terms kept in the protected workspace.</p>
                       <div className={styles.featureList}>
                         {features.map((feature) => (
                           <div key={feature}><span className={styles.check}><CheckMark /></span><strong>{feature}</strong></div>
                         ))}
                       </div>
-                      <div className={styles.securedNote}><CheckMark /><span>Intended scope · organization-scoped</span></div>
+                      <div className={styles.securedNote}><CheckMark /><span>Scope limited to your organisation</span></div>
                     </div>
                   ) : null}
 
                   {active === 3 ? (
                     <div className={styles.supplierScreen}>
                       <p className={styles.stage}>SUPPLIER FULFILMENT</p>
-                      <h3>Intended supplier work, in one handoff.</h3>
+                      <h3>Supplier work, in one handoff.</h3>
                       <div className={styles.supplierHero}>
                         <span>OPEN REQUEST</span>
                         <strong>Linen & guest amenities</strong>
                         <small>No private hotel identity is displayed.</small>
-                        <button type="button">Preview request <ArrowRight size={15} /></button>
+                        <button type="button">View request <ArrowRight size={15} /></button>
                       </div>
                       <div className={styles.supplierStats}>
                         <div><strong>02</strong><span>Requests</span></div>

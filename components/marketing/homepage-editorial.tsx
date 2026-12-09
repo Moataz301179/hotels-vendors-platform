@@ -95,10 +95,10 @@ const procurementStages = [
       ["400 Egyptian Cotton Bath Towels", "Specification and receiving site attached"],
       ["Commercial Espresso System", "Installation scope and acceptance terms fixed"],
     ],
-    meta: "3 line items · 1 authorized buyer · vendor identity withheld",
+    meta: "3 line items · 1 authorised buyer · vendor identity withheld",
     controls: [
       ["Supplier identity", "Masked"],
-      ["Buyer authorization", "Pending"],
+      ["Buyer authorisation", "Pending"],
       ["Sealed brief", "Requirement locked"],
     ],
     eta: "ETA STATUS · AWAITING ISSUED INVOICE",
@@ -140,7 +140,7 @@ const procurementStages = [
     controls: [
       ["HOVIN dock receipt", "3 / 3 verified"],
       ["Condition evidence", "Attached"],
-      ["Buyer authorization", "Confirmed"],
+      ["Buyer authorisation", "Confirmed"],
     ],
     eta: "ETA STATUS · VERIFICATION READY",
   },
@@ -290,7 +290,7 @@ const atelierSteps = [
     labelAr: "موافقة",
     headingEn: "Approve",
     headingAr: "موافقة",
-    bodyEn: "The accountable authorized reviewer reviews the proposed purchase.",
+    bodyEn: "The accountable authorised reviewer reviews the proposed purchase.",
     bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
   },
   {
@@ -300,7 +300,7 @@ const atelierSteps = [
     labelAr: "طلبية",
     headingEn: "Order",
     headingAr: "طلبية",
-    bodyEn: "Record the authorized purchase against the same purchase record.",
+    bodyEn: "Record the authorised purchase against the same purchase record.",
     bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
   },
   {

@@ -16,7 +16,7 @@ const HERO_FRAMES = [
   {
     src: "/hero-entrance.jpg",
     blurRight: false,
-    title: "Accounting stops re-keying: one file, cost code and tax fields filled.",
+    title: "Accounting stops re-keying. One file, cost code and tax fields filled.",
   },
 ] as const;
 

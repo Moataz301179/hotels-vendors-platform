@@ -3,7 +3,7 @@ import "../company-pages.css";
 
 export const metadata = {
   title: "Connect ETA E-Invoices | HOTELSVENDORS",
-  description: "Prepare an organization-authorized Egyptian Tax Authority e-invoicing connection and retain clear control over invoice evidence.",
+  description: "Prepare an organisation-authorised Egyptian Tax Authority e-invoicing connection and retain clear control over invoice evidence.",
 };
 
 export default function EtaConnect() {

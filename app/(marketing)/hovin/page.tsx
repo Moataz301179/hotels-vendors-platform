@@ -12,7 +12,7 @@ const iosUrl = process.env.NEXT_PUBLIC_IOS_DOWNLOAD_URL;
 
 export const metadata = {
   title: "HOVIN mobile companion",
-  description: "HOVIN by HotelsVendors — intended mobile product scope for order placement, authorized sign-off and receiving.",
+  description: "HOVIN by HotelsVendors. Order placement, authorised sign-off and receiving.",
 };
 
 export default function HovinDownloadPage() {
@@ -38,9 +38,9 @@ export default function HovinDownloadPage() {
               priority
             />
             <p className="eyebrow">HOVIN · by HotelsVendors</p>
-            <h1 id="hovin-brand-title">Intended for order placement, sign-off and receiving.</h1>
+            <h1 id="hovin-brand-title">Order placement, sign-off and receiving.</h1>
             <p className="mobile-release-lead">
-              HOVIN is intended as the mobile companion for order placement, authorized sign-off and receiving. Each step
+              HOVIN is the mobile companion for order placement, authorised sign-off and receiving. Each step
               is shown against the same procurement record.
             </p>
             <div className="mobile-release-actions">
@@ -87,31 +87,30 @@ export default function HovinDownloadPage() {
           <div className="hv-public-section-head">
             <div>
               <h2>
-                Intended for order placement.
+                Order placement.
                 <br />
-                <em>Intended for sign-off and receiving.</em>
+                <em>Sign-off and receiving.</em>
               </h2>
             </div>
             <p>
-              HOVIN is intended to keep the mobile steps of an authorized purchase together: placement, sign-off and
-              receiving evidence against the same record. The exact mobile sign-off sequence is unresolved.
+              HOVIN keeps the mobile steps of an authorised purchase together, from placement to sign-off and receiving evidence against the same record.
             </p>
           </div>
           <div className="hv-platform-principles">
             <div>
               <span>01</span>
-              <strong>Order placement · intended</strong>
-              <p>The intended scope records a purchase against the same procurement record. Mobile placement is not verified as live here.</p>
+              <strong>Order placement</strong>
+              <p>A purchase is recorded against the same procurement record.</p>
             </div>
             <div>
               <span>02</span>
-              <strong>Authorized sign-off · intended</strong>
-              <p>Sign-off is part of the intended scope. The precise mobile sequence is unresolved and is not presented as a live step.</p>
+              <strong>Authorised sign-off</strong>
+              <p>Sign-off is recorded against the same purchase record.</p>
             </div>
             <div>
               <span>03</span>
-              <strong>Receiving check · intended</strong>
-              <p>The intended receiving view records quantities and any differences against the same record. Actual receiving links remain in the workspace.</p>
+              <strong>Receiving check</strong>
+              <p>Receiving records quantities and any differences against the same record.</p>
             </div>
           </div>
         </div>

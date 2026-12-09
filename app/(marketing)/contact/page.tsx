@@ -20,7 +20,7 @@ export default function ContactPage() {
         <div className="shell hv-public-hero-inner">
           <div>
             <p className="eyebrow">Contact</p>
-            <h1>Start with the organization that owns the work.</h1>
+            <h1>Start with the organisation that owns the work.</h1>
             <p>HOTELSVENDORS is operated in Egypt for hospitality purchasing. Tell us which side of the record you represent, and use the path that matches it.</p>
             <div className="hv-public-actions">
               <a className="btn btn-blue" href="mailto:support@hotelsvendors.com">support@hotelsvendors.com <ArrowRight size={16} /></a>

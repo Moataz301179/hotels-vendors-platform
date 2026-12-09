@@ -18,7 +18,7 @@ import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplie
  */
 export const metadata: Metadata = {
   openGraph: {
-    title: "HOTELSVENDORS — Hotel Procurement in Egypt",
+    title: "HOTELSVENDORS. Hotel procurement in Egypt.",
     description:
       "Connect hotel purchasing with suppliers, compare commercial terms and follow the purchase through delivery.",
     type: "website",
@@ -161,17 +161,17 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
   },
 ];
 
-// Stable, balanced homepage preview. Only existing curated product IDs are
+// Stable, balanced homepage selection. Only existing curated product IDs are
 // used; supplier records, ordering rules and registry ranking stay untouched.
 const HOMEPAGE_PREVIEW_PRODUCT_IDS = [
-  "34167b5886de2bd5fd18f78218cf56b1", // Housekeeping — rinse aid & dryer
-  "181fcbcc9e9556eb99d075ba1256a2b5", // Housekeeping — tissues / paper disposables
-  "032e7675a7395845334e6ab377a8fc76", // Linen — premium bathrobe
-  "9b062488ecac2fa415fd8aab222250ee", // Beverages — classic tea
-  "f9b1878bff8a564424a91e54b846eb9c", // Commercial kitchen — two-door refrigerator
-  "60ecb7e3abe1861521525200ebc236cd", // Packaging — 700 ml PP cup
-  "cbdaa25be32abf4508871fbfa89e6d83", // Tableware — porcelain plate
-  "3dd978fc421db5484e47170fb56b9b13", // FF&E — dining table
+  "34167b5886de2bd5fd18f78218cf56b1", // Housekeeping - rinse aid and dryer
+  "181fcbcc9e9556eb99d075ba1256a2b5", // Housekeeping - tissues and paper disposables
+  "032e7675a7395845334e6ab377a8fc76", // Linen - premium bathrobe
+  "9b062488ecac2fa415fd8aab222250ee", // Beverages - classic tea
+  "f9b1878bff8a564424a91e54b846eb9c", // Commercial kitchen - two-door refrigerator
+  "60ecb7e3abe1861521525200ebc236cd", // Packaging - 700 ml PP cup
+  "cbdaa25be32abf4508871fbfa89e6d83", // Tableware - porcelain plate
+  "3dd978fc421db5484e47170fb56b9b13", // FF&E - dining table
 ] as const;
 
 function buildOperatingAreas() {

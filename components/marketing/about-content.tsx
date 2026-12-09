@@ -11,10 +11,10 @@ function Reveal({ children, className }: { children: ReactNode; className?: stri
 }
 
 const pillars = [
-  ["01", "Sealed Demand & Commercial Integrity", "Hotels lock specifications, quantities, and receiving criteria upfront while vendor identities and private terms stay protected until the right commercial stage."],
-  ["02", "Supplier Access", "Suppliers listed in the registry across Restaurants & Bars, Housekeeping & Laundry, Guest Rooms & Amenities, Engineering & Maintenance, Furniture, Fixtures & Outdoor, Hotel Technology, and Hotel Services receive qualified, structured demand—not noisy public price threads."],
-  ["03", "Handoffs & Dock Evidence", "Carriers and receiving teams record real movement and dock-receipt milestones on one shared operational trail, without exposing another organisation’s private pricing."],
-  ["04", "Accountable Settlement & Financing Evidence", "Verified dock and invoice records, aligned with 48h settlement workflows and ETA e-invoicing readiness, give independent funders cleaner evidence while credit decisions, pricing, and disbursements remain strictly with the funder."],
+  ["01", "Sealed demand and commercial integrity.", "Hotels lock specifications, quantities, and receiving criteria upfront while vendor identities and private terms stay protected until the right commercial stage."],
+  ["02", "Supplier access.", "Suppliers listed in the registry across Restaurants & Bars, Housekeeping & Laundry, Guest Rooms & Amenities, Engineering & Maintenance, Furniture, Fixtures & Outdoor, Hotel Technology, and Hotel Services receive qualified, structured demand, not noisy public price threads."],
+  ["03", "Handoffs and dock evidence.", "Carriers and receiving teams record real movement and dock-receipt milestones on one shared operational trail, without exposing another organisation’s private terms."],
+  ["04", "Accountable settlement and financing evidence.", "Verified dock and invoice records give independent funders cleaner evidence while credit decisions and disbursements remain strictly with the funder."],
 ] as const;
 
 export function AboutContent() {
@@ -22,8 +22,8 @@ export function AboutContent() {
   return <main className={styles.page} data-i18n-skip>
     <section className={styles.hero} aria-labelledby="about-hero-title"><div className={styles.container}><Reveal>
       <p className={styles.eyebrow}>{tx("ABOUT HOTELSVENDORS · EGYPT HOSPITALITY PROCUREMENT")}</p>
-      <h1 id="about-hero-title">{tx("Hospitality Procurement, Fintech Reimagined.")}</h1>
-      <p className={styles.lead}>{tx("One protected commercial record connecting Egyptian hotels, suppliers, carriers, and independent funders—from sealed requirement to dock receipt and accountable settlement.")}</p>
+      <h1 id="about-hero-title">{tx("Hospitality procurement for Egyptian hotels.")}</h1>
+      <p className={styles.lead}>{tx("One protected commercial record connecting Egyptian hotels, suppliers, carriers and independent funders, from sealed requirement to dock receipt and accountable settlement.")}</p>
       <div className={styles.actions}><Link href="/register" className={styles.primary}>{tx("Open a Workspace")}</Link><Link href="/catalog" className={styles.secondary}>{tx("Explore Catalogue")}</Link></div>
     </Reveal></div></section>
 
@@ -40,6 +40,6 @@ export function AboutContent() {
       <p>{t("about.founder.today")}</p>
     </div></Reveal></div></section>
 
-    <section className={styles.closing} aria-labelledby="closing-title"><div className={[styles.container, styles.closingInner].join(" ")}><Reveal><h2 id="closing-title">{tx("Work Inside an Accountable Supply Network")}</h2><p>{tx("Hotels and suppliers can register directly. Carriers and funders connect through controlled onboarding so each workspace is clear about who can act, what is verified, and what remains private.")}</p></Reveal><Link href="/contact" className={styles.primary}>{tx("Contact the team")}</Link></div></section>
+    <section className={styles.closing} aria-labelledby="closing-title"><div className={[styles.container, styles.closingInner].join(" ")}><Reveal><h2 id="closing-title">{tx("Work inside an accountable supply network.")}</h2><p>{tx("Hotels and suppliers can register directly. Carriers and funders connect through controlled onboarding so each workspace is clear about who can act, what is verified, and what remains private.")}</p></Reveal><Link href="/contact" className={styles.primary}>{tx("Contact the team")}</Link></div></section>
   </main>;
 }

@@ -47,8 +47,8 @@ const COPY = {
     panels: [
       {
         number: "01",
-        h3: "Every supplier prices the same requirement.",
-        line: "One requirement goes to every supplier, and every offer prices it, so no supplier quotes a different specification.",
+        h3: "One requirement goes to every supplier, so the quotes compare on the same list.",
+        line: "Every supplier answers the same list, so no supplier quotes a different specification.",
       },
       {
         number: "02",
@@ -134,8 +134,8 @@ const COPY = {
     panels: [
       {
         number: "01",
-        h3: "كل مورد يسعّر المتطلب نفسه.",
-        line: "يُرسل متطلب واحد إلى كل الموردين، ويسعّره كل عرض، فلا يقدّم أي مورد مواصفة مختلفة.",
+        h3: "يصل متطلب واحد إلى كل مورد، فتُقارن العروض على القائمة نفسها.",
+        line: "يجيب كل مورد على القائمة نفسها، فلا يقدّم أي مورد مواصفة مختلفة.",
       },
       {
         number: "02",
