@@ -342,3 +342,43 @@
   .stageBtn { transition: none; }
 }
 .plate { max-width: 340px; }
+
+/* Second-ruleset fixes: heading colour explicit (page-level h2 rules win over
+   inheritance), heading spans the block, stages change the panel, gold markers. */
+.root .title { color: var(--pal-ivory); }
+.root .line { color: var(--pal-taupe); }
+.shell { grid-template-areas: "head head" "copy board"; padding-block: clamp(36px, 4vw, 56px); }
+.headBlock { grid-area: head; }
+.headBlock .title { margin-bottom: 12px; }
+.headBlock .line { margin-bottom: 0; max-width: 720px; }
+.copy { grid-area: copy; }
+.board { grid-area: board; }
+.stageTitle { margin: 0 0 14px; font-size: 20px; font-weight: 600; color: var(--pal-charcoal); }
+.cellOpening { display: none; }
+.board[data-stage="1"] .cellOpening { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--pal-gray); }
+.board[data-stage="0"] :is(.cellUnit, .cellTotal, .cellSupplier, .cellStatus) { display: none; }
+.board[data-stage="1"] :is(.cellUnit, .cellTotal, .cellSupplier, .cellStatus) { display: none; }
+.board[data-stage="2"] :is(.cellTotal, .cellStatus) { opacity: .35; }
+.board[data-stage="3"] :is(.cellUnit, .cellSupplier) { opacity: .35; }
+.stages { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+.stageBtn { flex: 0 0 auto; }
+.beatMark { background: var(--pal-gold); }
+.plate { margin-inline: auto; }
+.plate img { transform: none !important; }
+@media (max-width: 980px) {
+  .shell { grid-template-areas: "head" "copy" "board"; }
+}
+@media (max-width: 719px) {
+  .row { grid-template-columns: minmax(0, 1fr) 148px 84px; grid-template-areas: "item qty total"; }
+  .cellUnit, .cellSupplier, .cellStatus { display: none; }
+}
+
+/* Grid track must be allowed to shrink below item min-content at small widths. */
+.shell > * { min-width: 0; }
+@media (max-width: 980px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Second fix block: no empty band over 48px inside the solver block. */
+.shell { gap: clamp(24px, 3vw, 40px); padding-block: clamp(36px, 3.4vw, 48px); }

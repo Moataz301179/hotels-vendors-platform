@@ -1020,3 +1020,7 @@
   .searchFormCompact input { flex: 1; min-width: 0; }
   .searchFormCompact button { flex: none; }
 }
+
+@media (max-width: 899px) {
+  .drawerHeader button svg { color: var(--pal-black) !important; stroke: var(--pal-black) !important; }
+}
