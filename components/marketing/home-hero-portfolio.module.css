@@ -1031,3 +1031,13 @@
 @media (max-width: 900px) {
   .titleStrip { width: min(720px, 86vw); }
 }
+
+/* Pan repair 2026-12-09: flush pans edge to edge. No boxed cards, no gap
+   between the pans, no stretched empty account panel. */
+.panRow { width: 100%; max-width: none; margin: 0; padding: 0; gap: 0; }
+.panCopy, .panAccount { border: 0; padding: clamp(28px, 3.4vw, 44px) clamp(20px, 4vw, 64px); }
+.panAccount { align-content: start; grid-template-rows: none; }
+.panAccount .cta { align-self: stretch; height: auto; min-height: 56px; }
+@media (max-width: 900px) {
+  .panRow { padding: 0; }
+}
