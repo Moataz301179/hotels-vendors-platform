@@ -38,6 +38,7 @@ import {
 import { HomeWorkspace } from "./home-workspace";
 import { HomeIntegration } from "./home-integration";
 import { HomeSolverMotion } from "./home-solver-motion";
+import { HomeEvidenceCounts } from "./home-evidence-counts";
 import { HomeCostNow } from "./home-cost-now";
 import { HomeHovinSection, HomeHelpLine } from "./home-hovin";
 
@@ -366,13 +367,7 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <HomeHeroPortfolio
-        counters={{
-          products: catalogueTotals.productCount,
-          suppliers: catalogueTotals.registrySupplierCount ?? catalogueTotals.supplierCount,
-          areas: operatingAreas.length,
-        }}
-      />
+      <HomeHeroPortfolio />
 
       <HomeCostNow locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
@@ -384,6 +379,7 @@ export function HomepageEditorial({
       </div>
       <div data-section="evidence">
         <h2 className={styles.evidenceTitle}>{isArabic ? "معدود من الكتالوج والسجل الخاصين بنا." : "Counted from our own catalogue and registry."}</h2>
+        <HomeEvidenceCounts />
         <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
         <HomeCategoryStrip areas={operatingAreas} />
       </div>

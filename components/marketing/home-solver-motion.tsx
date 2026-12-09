@@ -65,7 +65,6 @@ const COPY = {
     someBelow: (count: number) => `${count} ${count === 1 ? "line" : "lines"} below the stock minimum.`,
     reset: "Reset",
     createAccount: "Create account",
-    provenance: "Prices and awards come from the recorded engine run.",
   },
   ar: {
     title: "تعود الخطة ضمن ميزانيتك ومخزونك وموعد تسليمك.",
@@ -110,7 +109,6 @@ const COPY = {
     someBelow: (count: number) => `${count} من البنود دون الحد الأدنى للمخزون.`,
     reset: "إعادة تعيين",
     createAccount: "إنشاء حساب",
-    provenance: "الأسعار والترسيات من التشغيل المسجل للمحرك.",
   },
 } as const;
 
@@ -382,7 +380,6 @@ export function HomeSolverMotion({
             </Link>
           </div>
           <span className={styles.srOnly} aria-live="polite">{announce}</span>
-          <p className={styles.provenance}>{t.provenance}</p>
         </div>
       </div>
     </section>

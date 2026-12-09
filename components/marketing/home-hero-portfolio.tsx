@@ -13,15 +13,14 @@ export type ListedSupplierPhoto = { name: string; image: string };
    photograph. Served through next/image capped at its native 720px width. */
 const HERO_FRAMES = [
   {
-    src: "/hero-entrance.jpg",
+    src: "/hero-clean.jpeg",
     title: "Accounting stops re-keying. One file, cost code and tax fields filled.",
   },
 ] as const;
 
 export function HomeHeroPortfolio({
   belowStage,
-  counters,
-}: { belowStage?: ReactNode; counters?: { products: number; suppliers: number; areas: number } } = {}) {
+}: { belowStage?: ReactNode } = {}) {
   const { isArabic: ar } = useLanguage();
   const [frameIndex, setFrameIndex] = useState(0);
   const [outgoingIndex, setOutgoingIndex] = useState<number | null>(null);
@@ -97,10 +96,16 @@ export function HomeHeroPortfolio({
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div ref={groundRef} className={styles.ground} aria-hidden="true">
         <CinemaPlate
-          key={HERO_FRAMES[frameIndex].src}
-          src={HERO_FRAMES[frameIndex].src}
+          src="/hero-clean.jpeg"
           priority
-          sizes="(max-width: 900px) 92vw, 720px"
+          sizes="100vw"
+          className={styles.frameWide}
+          style={{ height: "100%" }}
+        />
+        <CinemaPlate
+          src="/hero-entrance.jpg"
+          sizes="100vw"
+          className={styles.frameNarrow}
           style={{ height: "100%" }}
         />
       </div>
@@ -126,22 +131,7 @@ export function HomeHeroPortfolio({
           <Link className={styles.cta} href="/register?type=hotel">
             Create account
           </Link>
-          {counters ? (
-            <dl className={styles.counters}>
-              <div>
-                <dt>{T("Products", "منتجات")}</dt>
-                <dd>{counters.products.toLocaleString("en-US")}</dd>
-              </div>
-              <div>
-                <dt>{T("Suppliers", "موردون")}</dt>
-                <dd>{counters.suppliers.toLocaleString("en-US")}</dd>
-              </div>
-              <div>
-                <dt>{T("Areas of supply", "مجالات التوريد")}</dt>
-                <dd>{counters.areas.toLocaleString("en-US")}</dd>
-              </div>
-            </dl>
-          ) : null}
+
         </div>
       </div>
 

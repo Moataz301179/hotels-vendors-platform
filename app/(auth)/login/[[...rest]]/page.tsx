@@ -8,7 +8,7 @@ type LoginProps = { searchParams: Promise<{ redirect_url?: string }> };
 
 export default async function Login({ searchParams }: LoginProps) {
   const params = await searchParams;
-  const returnTo = safeReturnPath(params.redirect_url);
+  const returnTo = safeReturnPath(params.redirect_url, "/");
   const continueUrl = `/auth/continue?returnTo=${encodeURIComponent(returnTo)}`;
 
   return (

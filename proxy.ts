@@ -21,7 +21,7 @@ const PUBLIC_PATHS = new Set([
   // normal marketing page via the default non-protected pass-through.
   // Release proof is public by design: the verifier reads it with no credentials.
   "/deploy-proof.json",
-  "/api/health", "/api/v1/products",
+  "/api/health", "/api/v1/products", "/api/v1/public-counts",
   "/api/v1/contact", "/api/v1/cms/content", "/api/v1/leads/capture",
 ]);
 const PUBLIC_PREFIXES = ["/_next", "/static", "/favicon", "/logo", "/videos", "/manifest.json", "/sw.js", "/robots.txt", "/sitemap", "/api/webhooks"];

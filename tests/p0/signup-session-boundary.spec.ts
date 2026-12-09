@@ -20,12 +20,13 @@ describe('public signup session boundary', () => {
   });
 
   it.each([
-    ['hotel', HotelSignup],
-    ['vendor', VendorSignup],
-  ])('sends an existing Clerk session through the role-aware handoff on %s signup', async (_name, page) => {
+    ['hotel', HotelSignup, 'HOTEL'],
+    ['vendor', VendorSignup, 'SUPPLIER'],
+  ])('serves the %s form to an existing Clerk session instead of redirecting', async (_name, page, role) => {
     m.auth.mockResolvedValue({ userId: 'user_existing' });
-    await expect(page()).rejects.toThrow('redirected');
-    expect(m.redirect).toHaveBeenCalledWith('/auth/continue');
+    const element = await page();
+    expect(element.props.role).toBe(role);
+    expect(m.redirect).not.toHaveBeenCalled();
   });
 
   it.each([
