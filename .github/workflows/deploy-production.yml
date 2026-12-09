@@ -104,7 +104,7 @@ jobs:
     environment:
       name: production
     env:
-      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/hv_scratch
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
       CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
       ETA_API_URL: ${{ secrets.ETA_API_URL }}
@@ -128,7 +128,7 @@ jobs:
     services:
       postgres:
         image: postgres:16
-        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci, POSTGRES_DB: ci }
+        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci, POSTGRES_DB: hv_scratch }
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U ci -d ci"
