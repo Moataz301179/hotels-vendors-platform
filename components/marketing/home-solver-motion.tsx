@@ -28,6 +28,21 @@ const COPY = {
     beats: ["The requirement", "Every supplier quote", "One plan"],
     stages: ["Requirement", "Stock data", "Supplier quotes", "Checks", "Awarded plan"],
     stagesLabel: "Solver stages",
+    annotations: [
+      "You send one list: every line, its quantity and its delivery date.",
+      "The solver reads what you already hold, line by line, against each stock minimum.",
+      "Every approved supplier prices the same list, line by line.",
+      "Each quoted line is checked against your stock minimum, the budget and the delivery window.",
+      "One plan comes back: every line covered, inside budget, ready for approval.",
+    ],
+    stageTitlesAnn: "Stage announcement",
+    play: "Play",
+    pause: "Pause",
+    step: "Step forward",
+    finalAnnounce: (total: string, within: boolean) =>
+      within
+        ? `Awarded plan total ${total} Egyptian pounds. Within budget.`
+        : `Awarded plan total ${total} Egyptian pounds. Over budget.`,
     stageTitles: ["The requirement", "Stock and par levels", "Supplier quotes", "Checks", "Awarded plan"],
     opening: "Opening stock",
     linesCount: (count: number) => `${count} lines in the plan.`,
@@ -58,6 +73,21 @@ const COPY = {
     beats: ["المتطلب", "عرض كل مورد", "خطة واحدة"],
     stages: ["المتطلب", "بيانات المخزون", "عروض الموردين", "الفحوص", "الخطة المعتمدة"],
     stagesLabel: "مراحل المحرك",
+    annotations: [
+      "ترسل قائمة واحدة: كل بند وكميته وموعد تسليمه.",
+      "يقرأ المحرك ما لديك الآن، بنداً ببند، مقابل الحد الأدنى للمخزون لكل بند.",
+      "كل مورد معتمد يسعّر القائمة نفسها، بنداً ببند.",
+      "يُفحص كل بند معروض مقابل الحد الأدنى للمخزون والميزانية ونافذة التسليم.",
+      "تعود خطة واحدة: كل البنود مغطاة، ضمن الميزانية، جاهزة للاعتماد.",
+    ],
+    stageTitlesAnn: "إعلان المرحلة",
+    play: "تشغيل",
+    pause: "إيقاف مؤقت",
+    step: "خطوة إلى الأمام",
+    finalAnnounce: (total: string, within: boolean) =>
+      within
+        ? `إجمالي الخطة المعتمدة ${total} جنيه. ضمن الميزانية.`
+        : `إجمالي الخطة المعتمدة ${total} جنيه. تجاوز الميزانية.`,
     stageTitles: ["المتطلب", "المخزون وحدود المخزون", "عروض الموردين", "الفحوص", "الخطة المعتمدة"],
     opening: "المخزون الافتتاحي",
     linesCount: (count: number) => `${count} بنود في الخطة.`,
@@ -135,6 +165,32 @@ export function HomeSolverMotion({
       [sku]: Number.isFinite(value) ? Math.max(0, Math.min(999, Math.trunc(value))) : 0,
     }));
 
+  const [playing, setPlaying] = useState(false);
+  const [announce, setAnnounce] = useState("");
+
+  useEffect(() => {
+    if (!playing) return;
+    if (stage >= 4) {
+      setPlaying(false);
+      return;
+    }
+    const id = window.setTimeout(() => setStage((current) => Math.min(4, current + 1)), 2100);
+    return () => window.clearTimeout(id);
+  }, [playing, stage]);
+
+  const togglePlay = () => {
+    if (!playing && stage >= 4) setStage(0);
+    setPlaying((current) => !current);
+  };
+  const stepForward = () => {
+    setPlaying(false);
+    setStage((current) => Math.min(4, current + 1));
+  };
+  const handleStage = (index: number) => {
+    setPlaying(false);
+    setStage(index);
+  };
+
   const [displayedTotal, setDisplayedTotal] = useState(planTotal);
   const landedRef = useRef(false);
 
@@ -145,26 +201,33 @@ export function HomeSolverMotion({
     if (stage !== 4) {
       landedRef.current = false;
       setDisplayedTotal(planTotal);
+      setAnnounce("");
       return;
     }
     if (landedRef.current) {
       setDisplayedTotal(planTotal);
+      setAnnounce(t.finalAnnounce(money(planTotal), planTotal <= budgetValue));
       return;
     }
     landedRef.current = true;
     const target = planTotal;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDisplayedTotal(target);
+      setAnnounce(t.finalAnnounce(money(target), target <= budgetValue));
       return;
     }
     const from = Number(SOLVER_DEMO_RUN.objectiveEgp);
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 320);
+      const p = Math.min(1, (now - start) / 1200);
       const eased = 1 - Math.pow(1 - p, 3);
       setDisplayedTotal(from + (target - from) * eased);
-      if (p < 1) raf = requestAnimationFrame(tick);
+      if (p < 1) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        setAnnounce(t.finalAnnounce(money(target), target <= budgetValue));
+      }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -192,15 +255,12 @@ export function HomeSolverMotion({
           <p className={styles.line}>{t.line}</p>
         </div>
         <div className={styles.copy}>
-          <ol className={styles.beats} data-activebeat={stage <= 1 ? 0 : stage === 2 ? 1 : 2}>
-            {t.beats.map((label, index) => (
-              <li key={label} className={styles.beatItem}>
-                <span className={styles.beatMark} aria-hidden="true" />
-                <span className={styles.beatText}>
-                  <span className={styles.beatLabel}>{label}</span>
-                  <span className={styles.beatLine}>{t.beatLines[index]}</span>
-                </span>
-              </li>
+          <p className={styles.annotationLive} aria-live="polite" aria-atomic="true">
+            {t.annotations[stage]}
+          </p>
+          <ol className={styles.annotationsAll}>
+            {t.annotations.map((line) => (
+              <li key={line}>{line}</li>
             ))}
           </ol>
           <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 420px" className={styles.plate} />
@@ -210,12 +270,18 @@ export function HomeSolverMotion({
           <h3 className={styles.stageTitle}>{t.stageTitles[stage]}</h3>
           <div className={styles.stages} role="group" aria-label={t.stagesLabel}>
             {t.stages.map((label, index) => (
-              <button key={label} type="button" className={styles.stageBtn} aria-pressed={stage === index} data-on={stage === index ? "1" : "0"} onClick={() => setStage(index)}>
+              <button key={label} type="button" className={styles.stageBtn} aria-pressed={stage === index} data-on={stage === index ? "1" : "0"} onClick={() => handleStage(index)}>
                 {index < stage ? "✓ " : ""}{label}
               </button>
             ))}
           </div>
           <div className={styles.controls}>
+            <button type="button" className={styles.transportBtn} onClick={togglePlay} aria-pressed={playing}>
+              {playing ? t.pause : t.play}
+            </button>
+            <button type="button" className={styles.transportBtn} onClick={stepForward} disabled={stage >= 4}>
+              {t.step}
+            </button>
             <label className={styles.field}>
               <span>{t.budget}</span>
               <input
@@ -254,7 +320,7 @@ export function HomeSolverMotion({
             <span>{t.cols[5]}</span>
           </div>
 
-          <div className={styles.rows}>
+          <div className={styles.rows} key={stage}>
             {rows.map((row) => {
               const name = locale === "ar" ? row.nameAr : row.nameEn;
               return (
@@ -300,7 +366,7 @@ export function HomeSolverMotion({
           <div className={styles.foot}>
             <div className={styles.totalBlock}>
               <span className={styles.footLabel}>{t.planTotal}</span>
-              <span className={styles.totalValue}>{money(displayedTotal)}</span>
+              <span className={styles.totalValue} aria-hidden="true">{money(displayedTotal)}</span>
             </div>
             <div className={styles.statusBlock} aria-live="polite">
               <p data-ok={overBy <= 0 ? "1" : "0"}>
@@ -315,6 +381,7 @@ export function HomeSolverMotion({
               {t.createAccount}
             </Link>
           </div>
+          <span className={styles.srOnly} aria-live="polite">{announce}</span>
           <p className={styles.provenance}>{t.provenance}</p>
         </div>
       </div>

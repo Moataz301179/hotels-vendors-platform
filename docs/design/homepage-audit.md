@@ -227,3 +227,34 @@ Benchmark decisions: the plan-area box is fixed-height at both widths (520px des
 Note on defect 2/3 measurement: with settled waits the live build already measured
 identical rect heights; the pins above make that invariant structural rather than
 metric-dependent. Categories band, page plates and all other sections untouched.
+
+
+## Solver demo, final — results
+
+Recording replayed: the recorded engine run in `solver-demo-run.ts` (source string in
+file: "hvccp engine run, gen --hotels 1 --skus 8 --periods 3 --seed 42 then decide
+--mode exact"; certificate PASS, 103 checks, objective 20,040.96, awarded 19,770.52).
+The page states this in plain words under the board ("Prices and awards come from the
+recorded engine run."); every figure shown is from that run or arithmetic on the
+visitor's own quantity/budget inputs against its awarded unit prices.
+
+Measured durations: stage dwell during play 2,100ms (transitions observed at
+2,276–2,301ms, 4,307–4,328ms, 6,443–6,553ms, 8,485–8,591ms from Play at 250ms poll
+granularity); stage-change transition 500ms (.5s cubic-bezier(.2,0,0,1), M3 standard
+decelerate, on the rows box); count 1,200ms ease-out (cubic-bezier(0,0,0.2,1) via
+1-(1-p)^3), first moving sample at +62ms already descending from the objective.
+
+| Behaviour | Result | How checked |
+|---|---|---|
+| 1 Recorded figures, stated plainly | PASS | Figures and awards are the recorded run's; plan total always equals the line sum (19,770.52 at defaults); provenance sentence under the board |
+| 2 Visitor controls it | PASS | Play advances stages, Pause holds (verified: stage unchanged 2.6s after pausing), Step forward advances exactly one stage; nothing autoplays on load |
+| 3 One annotation per stage, reserved space outside canvas | PASS | Single live annotation in an 84px-minimum reserved block beside/above the board, text per stage in hotelier language; canvas never covered |
+| 4 Motion carries meaning | PASS | Rows transition 500ms per stage change; count is the only other motion, 1,200ms; no loops (sweep/plate motion untouched elsewhere) |
+| 5 Reduced motion static story | PASS | All five annotations visible statically, transport hidden, rows animation off, awarded figure final at 60ms |
+| 6 Stable end state | PASS | Awarded stage rests in the benchmark fixed frame: heights and total box identical across stages (see benchmark table) |
+| 7 Keyboard and screen reader | PASS | All controls are native buttons (reachable, focusable); annotation container is aria-live polite and updates per stage; total is aria-hidden during the count and the announcer speaks once at completion ("Awarded plan total 19,770.52 Egyptian pounds. Within budget.") |
+
+Screenshots: resting frame and mid-run stages (Supplier quotes, mid-count) at 1440
+and 390 captured in the verification run; block heights during play identical at
+every stage (1,290px at 1440, 1,575px at 390 with transport controls, under the
+1,600px ceiling).
