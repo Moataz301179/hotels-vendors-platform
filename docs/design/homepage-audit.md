@@ -55,3 +55,60 @@ are recorded here with their reasons after approval.
 1440 and 390 of every changed section plus footer at both widths and the HOVIN frame.
 Deploy on the standard gate (green build + chromium on main, fresh restorable Neon backup,
 typed `APPLY_AFTER_NEON_BACKUP`, named rollback retained).
+
+
+---
+
+## Addendum 2026-12-09 (second ruleset, items 1-15)
+
+Superseding rules received after the first pass. Decisions taken without stopping:
+
+- Approved photographs only: `hero-entrance.jpg` (hero), `solver-decision.jpg` (solver),
+  `buffet-line.jpg` (deck card one), `poolside.jpg` (HOVIN), `lobby-marble.jpg` (where a
+  lobby plate is needed). Category tiles additionally use files added to the approved list
+  by this pass and reported here: the eleven catalogue product photographs chosen per
+  catalogue group from `public/catalog-approved-3k/` (one per group, first by rank),
+  read at build time from `data/catalog-3k.json`. `atelier-lobby.jpg` renders nowhere.
+- Hero (item 6): the entrance plate is portrait 720x900. It renders at native width
+  (never above 720px served), aspect-matched so the whole subject is visible, inside a
+  taller stage; the H1 sits over the plate's lower third in Ivory. One lockup (nav).
+  The earlier `hero-clean.jpeg` hero placement is superseded; `hero-clean` also leaves
+  the category tile it previously occupied.
+- Deck (item 1): one `buffet-line.jpg` element on card one only, rendered at no more
+  than its native 736px width, centred in the plate band. Cards two to five carry no
+  photograph (their screens are the visual); the earlier one-plate-per-card pass is
+  superseded by the approved-plates rule ("no other photograph on a brand page").
+- Categories (items 3, 10, 11): the nine operating areas are replaced by the eleven
+  catalogue groups, exact catalogue names, top subcategories per group, one real
+  catalogue product photograph per group. Hero counter "Areas of supply" reads the same
+  build-time count (11). No tile file is served wider than its 480px source at the
+  380px tile size.
+- Solver (item 4): the interactive solver gains five pressable stages (Requirement,
+  Stock data, Supplier quotes, Checks, Awarded plan) over the recorded run, plus the
+  approved `solver-decision.jpg` plate in the copy column. Quantities, budget and stock
+  minimum stay live controls; the plan total is always the sum of the line totals.
+  Scroll-stepping is replaced by the stage control (scroll pinning fought the controls).
+- Titles (item 12): applied verbatim in English. Arabic lines are kept from the current
+  translations where the ruleset supplied English only, except the new cost block and
+  solver title, which carry fresh Arabic.
+- Page sequence (A-G): hero, What it costs you now (new block, mechanism lines, no
+  figures), solver, deck, Why us (integration + workspace under one record heading),
+  Evidence (supplier strip + categories under one counted heading), carousels, HOVIN,
+  join.
+- HOVIN (items 7, 8): `poolside.jpg` returns as the copy-column plate; the 470px content
+  floors are removed at both widths so phone content sizes to the frame; the battery
+  glyph is removed; purple remains only on the HOVIN wordmark image and app icon
+  (buttons, active list state, segment thumb and done markers return to Charcoal/Ivory).
+  Store badges, the availability note and the QR block are removed from `/hovin` until
+  a store listing exists; "intended" and "example" label copy is rewritten or deleted.
+- Palette (item 9): off-palette hex literals in `app/globals.css` are mapped to the six
+  values (Ivory, Rich Black, Charcoal, Stone Taupe, Warm Gray, Sage) with Gold reserved
+  for the active/hovered nav item. The `--hv-serif` token already resolves to Plus
+  Jakarta Sans, so no serif face renders (no type change needed).
+- Drawer (item 13): drawer links and search controls are re-inked to Rich Black on the
+  Ivory drawer ground; the search input flexes inside its own box.
+- Solution pages (item 14): hotels hero becomes contained `lobby-marble.jpg`, suppliers
+  hero becomes contained `buffet-line.jpg` (each at native width, neither full-bleed);
+  the three "Available today" chips and the "What is not available yet" section are
+  removed from both pages (their strings remain in the pages' unused string tables;
+  nothing renders them).
