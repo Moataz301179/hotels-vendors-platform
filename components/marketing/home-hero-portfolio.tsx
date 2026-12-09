@@ -4,24 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
-import { Brand } from "@/components/v2/brand";
+import { CinemaPlate } from "./cinema-plate";
 import styles from "./home-hero-portfolio.module.css";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
-/* The hero holds a set of the owner's plates and turns between them on a 3D plane.
-   Only plates that pass the colour test and carry no letterbox band are here:
-   hero-colour (mean saturation 0.175) and hero-colour2 (0.170). */
+/* One plate, the owner's: hero-entrance.jpg, portrait. The stylesheet caps it at
+   736px so it can never stretch across the band, and the type sits on a charcoal
+   plate that meets it. No scrim, no second plate. */
 const HERO_FRAMES = [
   {
-    src: "/hero-chess-plate.png",
-    blurRight: true,
-    title: "Purchasing leads get quotes on one requirement, not on different specifications.",
-  },
-  {
-    src: "/hero-chess-plate-2.png",
+    src: "/hero-entrance.jpg",
     blurRight: false,
-    title: "Accounting stops re-keying: one file, cost code and tax fields filled.",
+    title: "Accounting stops re-keying. One file, cost code and tax fields filled.",
   },
 ] as const;
 
@@ -101,33 +96,36 @@ export function HomeHeroPortfolio({
     <section
       ref={heroRef}
       className={styles.hero}
-      style={{ backgroundImage: `url(${HERO_POSTER})` }}
       aria-labelledby="home-hero-title"
       data-hero-portfolio
     >
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div className={styles.ground} aria-hidden="true">
-        <Image
+        <CinemaPlate
           key={HERO_FRAMES[frameIndex].src}
           src={HERO_FRAMES[frameIndex].src}
-          alt=""
-          fill
           priority
           unoptimized
           sizes="100vw"
-          className={styles.frameImg}
+          style={{ height: "100%" }}
         />
-        <div className={styles.tint} />
       </div>
 
-      <div className={styles.inner}>
-        <div className={styles.brandLockup}>
-          <Brand />
+      <div className={styles.heroStage}>
+        <div className={styles.brandBlock}>
+          <Image src="/logo-icon.svg" alt="" width={48} height={48} className={styles.brandMark} />
+          <span className={styles.brandName}>HOTELS VENDORS</span>
+          <span className={styles.brandTag}>THE MARKET CHANGER</span>
         </div>
 
-        <div className={styles.base}>
+        <div className={styles.titleStrip}>
           <span className={styles.rule} aria-hidden="true" />
           <h1 id="home-hero-title">Know what suppliers charge before you approve the purchase.</h1>
+        </div>
+      </div>
+
+      <div className={styles.panRow}>
+        <div className={styles.panCopy}>
           <p className={styles.sub}>
             The lowest price is not the lowest cost, and you pay the difference on the invoice.
           </p>
@@ -135,28 +133,29 @@ export function HomeHeroPortfolio({
             {HERO_FRAMES[frameIndex].title}
           </p>
           <p className={styles.proof}>The order, receipt and invoice match line by line.</p>
+        </div>
+        <div className={styles.panAccount}>
           <Link className={styles.cta} href="/register?type=hotel">
             Create account
           </Link>
+          {counters ? (
+            <dl className={styles.counters}>
+              <div>
+                <dt>{T("Products", "منتجات")}</dt>
+                <dd>{counters.products.toLocaleString("en-US")}</dd>
+              </div>
+              <div>
+                <dt>{T("Suppliers", "موردون")}</dt>
+                <dd>{counters.suppliers.toLocaleString("en-US")}</dd>
+              </div>
+              <div>
+                <dt>{T("Areas of supply", "مجالات التوريد")}</dt>
+                <dd>{counters.areas.toLocaleString("en-US")}</dd>
+              </div>
+            </dl>
+          ) : null}
         </div>
       </div>
-
-      {counters ? (
-        <dl className={styles.counters}>
-          <div>
-            <dt>{T("Products", "منتجات")}</dt>
-            <dd>{counters.products.toLocaleString("en-US")}</dd>
-          </div>
-          <div>
-            <dt>{T("Suppliers", "موردون")}</dt>
-            <dd>{counters.suppliers.toLocaleString("en-US")}</dd>
-          </div>
-          <div>
-            <dt>{T("Areas of supply", "مجالات التوريد")}</dt>
-            <dd>{counters.areas.toLocaleString("en-US")}</dd>
-          </div>
-        </dl>
-      ) : null}
 
       {!reduced && HERO_FRAMES.length > 1 ? (
         <button
@@ -179,18 +178,28 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
   const T = (en: string, arText: string) => (ar ? arText : en);
 
   return (
-    <div className={styles.strip} data-section="supplier-strip" data-empty={listedSuppliers.length === 0 ? "true" : "false"} aria-label={T("Listed suppliers", "موردون مدرجون")}>
-      <div className={styles.viewport}>
-        <div className={styles.track}>
-          {[...listedSuppliers, ...listedSuppliers].map((sup, i) => (
-            <figure key={`${sup.name}-${i}`} className={styles.tile} title={sup.name} aria-hidden={i >= listedSuppliers.length ? true : undefined}>
-              <Image src={sup.image} alt={i >= listedSuppliers.length ? "" : sup.name} width={150} height={40} sizes="150px" className={styles.tilePhoto} />
-            </figure>
-          ))}
+    <section className={styles.strip} data-section="supplier-strip" data-empty={listedSuppliers.length === 0 ? "true" : "false"} aria-labelledby="supplier-strip-title">
+      <div className={styles.stripInner}>
+        <h2 id="supplier-strip-title" className={styles.stripTitle}>{T("Listed suppliers in the HV registry", "موردون مدرجون في سجل HV")}</h2>
+        <div className={styles.viewport}>
+          <div className={styles.track}>
+            {listedSuppliers.map((sup) => (
+              <figure key={sup.name} className={styles.tile} title={sup.name}>
+                <Image src={sup.image} alt={sup.name} width={150} height={40} sizes="150px" className={styles.tilePhoto} />
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+      <HomeAudience />
+    </section>
   );
+}
+
+export function HomeJoinNetwork() {
+  const { isArabic: ar } = useLanguage();
+  const T = (en: string, arText: string) => ar ? arText : en;
+  return <section className={styles.join} data-section="join-network"><div className={styles.stripInner}><h2 className={styles.stripTitle}>{T("Join the biggest supplier network for the hospitality sector in Egypt", "انضم إلى أكبر شبكة موردين لقطاع الضيافة في مصر")}</h2><Link href="/register">{T("Create account", "إنشاء حساب")}</Link></div></section>;
 }
 
 export function HomeAudience() {
@@ -200,12 +209,10 @@ export function HomeAudience() {
     <div className={styles.belowFold}>
       <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
         <article className={styles.infoPanel}>
-          <p>{T("For hotel teams", "لفرق الفنادق")}</p>
           <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
           <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
         </article>
         <article className={styles.infoPanel}>
-          <p>{T("For the supply network", "لشبكة التوريد")}</p>
           <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
           <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
         </article>

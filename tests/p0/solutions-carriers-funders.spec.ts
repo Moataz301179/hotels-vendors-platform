@@ -15,7 +15,7 @@ describe("carriers and funders solutions honesty", () => {
     expect(carriers).toContain("Live courier booking is not switched on.");
     expect(carriers).toContain("does not mean live booking today");
     expect(carriers).toContain("adapter is switched on");
-    expect(carriers).toContain("Planned");
+    expect(carriers).toContain("Scheduled");
     expect(carriers).toContain("Bosta");
     // the guard the old contract carried: never claim booking or tracking is live
     expect(carriers).not.toMatch(/live courier booking is available/i);

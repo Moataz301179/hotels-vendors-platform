@@ -6,7 +6,7 @@ for (const path of ['/dashboard','/onboarding']) {
  test('protects '+path, async ({page}) => {await page.goto(path); await expect.poll(()=>new URL(page.url()).pathname).not.toBe(path);});
 }
 
-test('public chrome uses a light paper header, a dark footer and no rejected homepage copy', async ({ page }) => {
+test('public chrome uses a charcoal header, a dark footer and no rejected homepage copy', async ({ page }) => {
   await page.goto('/');
   const header = page.locator('nav[aria-label="Main navigation"]');
   const footer = page.locator('footer.hv-site-footer');
@@ -29,14 +29,14 @@ test('public chrome uses a light paper header, a dark footer and no rejected hom
     const value = await locator.evaluate((el) => getComputedStyle(el).backgroundColor);
     const { alpha, rgb } = parseBg(value);
     expect(alpha).toBeGreaterThan(0);
-    // Approved design contract (editorial port): light paper header, dark
+    // Approved design contract (homepage rebuild): charcoal header, dark
     // charcoal footer. No exact rgb() output is asserted, only the tone:
     // light = R,G,B all above 200; dark = all below the #6E6E6E threshold.
     if (rgb) {
       [0, 1, 2].forEach((i) => (tone === 'light' ? expect(rgb[i]).toBeGreaterThan(200) : expect(rgb[i]).toBeLessThan(110)));
     }
   };
-  await verifyBg(header, 'light');
+  await verifyBg(header, 'dark');
   await verifyBg(footer, 'dark');
   await expect(page.locator('body')).not.toContainText('Take the receiving work with you');
   await expect(page.locator('body')).not.toContainText('Before you get started');

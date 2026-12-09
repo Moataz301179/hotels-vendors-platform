@@ -23,8 +23,7 @@ function useLoop(play: boolean, durs: number[], still: number) {
     const run = () => {
       setStep(k);
       id = window.setTimeout(() => {
-        k = (k + 1) % durs.length;
-        run();
+        if (k < durs.length - 1) { k += 1; run(); }
       }, durs[k]);
     };
     run();

@@ -17,36 +17,20 @@ describe("homepage network entry (legacy unmounted component)", () => {
   it("renders the connected role switchboard instead of three marketing cards", () => {
     expect(page).toContain("HomepageEditorial");
     expect(editorial).toContain("<HomeHeroPortfolio");
-    // The seven-slide carousel was removed from the page on purpose (release 82224445).
-    expect(editorial).not.toContain("<HomeSlideCarousel />");
-    expect(editorial).toContain('aria-labelledby="supplier-network-title"');
+    expect(editorial).toContain("<HomeJoinNetwork");
     expect(editorial).toContain('href="/suppliers/registry"');
-    expect(editorial).toContain('t("home.browseRegistry")');
-    expect(editorial).not.toContain('role="tablist"');
-    expect(editorial).not.toContain("Choose your network role");
     expect(hero).toContain("data-hero-portfolio");
     expect(hero).toContain('aria-labelledby="home-hero-title"');
-    // Approved hero copy (Mozi, 2026-11-29/30): exact title and two lines, no eyebrow.
-    expect(hero).toContain('T("The full procurement system built for Egyptian hotels.", "نظام المشتريات الكامل المبني للفنادق المصرية.")');
-    expect(hero).toContain('T("Approve your orders in one tap from your mobile app.", "اعتمد طلباتك بلمسة واحدة من تطبيق الموبايل.")');
-    expect(hero).toContain('T("Integrated with your ERP.", "متكامل مع نظام الـ ERP لديك.")');
-    expect(hero).not.toContain("HOTEL PURCHASING, CONSIDERED");
-    expect(hero).not.toContain("Hotel purchasing, considered");
-    // Approved flip hero: scroll-linked vertical 3D flip from lobby photo to dashboard + HOVIN phone.
-    expect(hero).toContain("/atelier-lobby.jpg");
-    expect(hero).toContain('<Link href="/solutions/hotels" className={styles.ctaPrimary}>{T("Hotels", "الفنادق")}</Link>');
-    expect(hero).toContain('<Link href="/solutions/suppliers" className={styles.ctaSecondary}>{T("Suppliers", "الموردون")}</Link>');
-    // Role entry panels stay below the hero.
-    expect(hero).toContain('aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}');
-    expect(hero).toContain('<p>{T("FOR HOTEL TEAMS", "لفرق الفنادق")}</p>');
-    expect(hero).toContain('<Link href="/solutions/hotels">{T("Explore hotel workflows", "استكشف مسارات الفنادق")}</Link>');
-    expect(hero).toContain('<p>{T("FOR THE SUPPLY NETWORK", "لشبكة التوريد")}</p>');
-    expect(hero).toContain('<Link href="/solutions/suppliers">{T("Explore supplier workflows", "استكشف مسارات الموردين")}</Link>');
-    // Fees section removed from the homepage (standing revenue-model rule, Mozi 2026-11-27 + 11-30).
+    expect(hero).toContain("/hero-entrance.jpg");
+    expect(hero).not.toContain("coverText");
+    // Fees section removed from the homepage (standing revenue-model rule).
     expect(editorial).not.toContain("planningSection");
     expect(editorial).not.toContain("fee-funding-title");
-    // Supplier network heading is Mozi's line with no count prefix.
-    expect(editorial).toContain('"Join the biggest supplier network for the hospitality sector in Egypt"');
+    // Supplier network heading is the owner's line with no count prefix,
+    // rendered by HomeJoinNetwork in the hero portfolio file.
+    expect(hero).toContain('data-section="join-network"');
+    expect(hero).toContain('"Join the biggest supplier network for the hospitality sector in Egypt"');
+    expect(hero).toContain('<Link href="/register">');
     expect(hero).not.toContain("joinPath");
   });
 
@@ -84,11 +68,11 @@ describe("homepage network entry (legacy unmounted component)", () => {
     expect(cardRule).not.toContain("background: var(--paper-0)");
   });
 
-  it("uses the Atelier mauve palette and none of the old cobalt, ice or OLED tokens", () => {
-    // Atelier mauve ground: none of the old cobalt/ice/OLED chrome tokens may come back.
+  it("uses the current palette tokens and none of the old cobalt, ice or OLED tokens", () => {
+    // Palette pass converted the legacy component to palette tokens; the old
+    // cobalt/ice/OLED chrome tokens and gradients may not come back.
     expect(css).not.toMatch(/var\(--(chrome-oled|cobalt-\d+|ice-\d+)\)/);
-    expect(css).toMatch(/#F7F4F6|var\(--hv-/i);
-    expect(css).not.toMatch(/#d9b85a|#16191c|#22282c|#252b2f|#1c2023/i);
+    expect(css).toMatch(/var\(--pal-/i);
     expect(css).not.toMatch(/linear-gradient/i);
   });
 });

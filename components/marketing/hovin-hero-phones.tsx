@@ -88,7 +88,7 @@ export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogP
       </div>
 
       <div className={styles.phoneMain}>
-        <PhoneShell label="HOVIN hotel receiving preview">
+        <PhoneShell label="HOVIN hotel receiving">
           <div className={styles.body}>
             <p className={styles.kicker}>HOTEL RECEIVING</p>
             <h3>Receiving is ready.</h3>
@@ -111,7 +111,7 @@ export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogP
       </div>
 
       <div className={styles.phoneFront}>
-        <PhoneShell label="HOVIN hospitality catalogue preview">
+        <PhoneShell label="HOVIN hospitality catalogue">
           <div className={styles.body}>
             <p className={styles.kicker}>HOSPITALITY CATALOGUE</p>
             <h3>Product references.</h3>
@@ -175,7 +175,7 @@ export function HovinScreenCamera() {
 
 export function HovinScreenReceiving() {
   return (
-<PhoneShell label="HOVIN hotel receiving preview">
+<PhoneShell label="HOVIN hotel receiving">
           <div className={styles.body}>
             <p className={styles.kicker}>HOTEL RECEIVING</p>
             <h3>Receiving is ready.</h3>
@@ -201,7 +201,7 @@ export function HovinScreenReceiving() {
 export function HovinScreenCatalogue({ catalogProducts = [] }: { catalogProducts?: CatalogProduct[] }) {
   const { t } = useLanguage();
   return (
-<PhoneShell label="HOVIN hospitality catalogue preview">
+<PhoneShell label="HOVIN hospitality catalogue">
           <div className={styles.body}>
             <p className={styles.kicker}>HOSPITALITY CATALOGUE</p>
             <h3>Product references.</h3>

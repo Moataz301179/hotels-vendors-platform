@@ -18,7 +18,7 @@ import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplie
  */
 export const metadata: Metadata = {
   openGraph: {
-    title: "HOTELSVENDORS — Hotel Procurement in Egypt",
+    title: "HOTELSVENDORS. Hotel procurement in Egypt.",
     description:
       "Connect hotel purchasing with suppliers, compare commercial terms and follow the purchase through delivery.",
     type: "website",
@@ -96,8 +96,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Guest rooms & amenities",
     categories: ["GUEST_AMENITIES", "IN_ROOM_EQUIPMENT"],
     subcategories: ["Guest amenities", "Room replenishment"],
-    image: "/category-guest-supplies.webp",
-    imageAlt: "Guest room amenities arranged on a polished bathroom counter",
+    image: "/hero-clean.jpeg",
+    imageAlt: "Hotel guest room with a sea view",
   },
   {
     code: "04",
@@ -106,8 +106,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Engineering & maintenance",
     categories: [],
     subcategories: ["Replacement parts", "Building systems"],
-    image: "/category-engineering-ffe.webp",
-    imageAlt: "Hotel engineering parts, tools and technical drawings on a workbench",
+    image: "/atelier-lobby.jpg",
+    imageAlt: "Grand hotel lobby interior",
   },
   {
     code: "05",
@@ -126,8 +126,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Hotel services",
     categories: [],
     subcategories: ["Staffing", "Specialist services"],
-    image: "/catalog/facility-service.jpg",
-    imageAlt: "Hospitality specialist reviewing service linens and tableware",
+    image: "/hv-procurement-team.webp",
+    imageAlt: "Hotel staff reviewing an order together",
   },
   {
     code: "07",
@@ -136,8 +136,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Safety & compliance",
     categories: [],
     subcategories: ["Fire safety", "First aid"],
-    image: "/catalog/safety.jpg",
-    imageAlt: "Hotel fire safety and first-aid equipment",
+    image: "/atelier-people.webp",
+    imageAlt: "Hotel team member reviewing records on a laptop",
   },
   {
     code: "08",
@@ -156,22 +156,22 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Uniforms & workwear",
     categories: ["STAFF_UNIFORMS"],
     subcategories: ["Staff uniforms", "Workwear"],
-    image: "/catalog/uniforms.jpg",
-    imageAlt: "Hotel staff uniforms and workwear",
+    image: "/hovin-delivery-verification.png",
+    imageAlt: "Hotel staff in uniform inspecting a delivery",
   },
 ];
 
-// Stable, balanced homepage preview. Only existing curated product IDs are
+// Stable, balanced homepage selection. Only existing curated product IDs are
 // used; supplier records, ordering rules and registry ranking stay untouched.
 const HOMEPAGE_PREVIEW_PRODUCT_IDS = [
-  "34167b5886de2bd5fd18f78218cf56b1", // Housekeeping — rinse aid & dryer
-  "181fcbcc9e9556eb99d075ba1256a2b5", // Housekeeping — tissues / paper disposables
-  "032e7675a7395845334e6ab377a8fc76", // Linen — premium bathrobe
-  "9b062488ecac2fa415fd8aab222250ee", // Beverages — classic tea
-  "f9b1878bff8a564424a91e54b846eb9c", // Commercial kitchen — two-door refrigerator
-  "60ecb7e3abe1861521525200ebc236cd", // Packaging — 700 ml PP cup
-  "cbdaa25be32abf4508871fbfa89e6d83", // Tableware — porcelain plate
-  "3dd978fc421db5484e47170fb56b9b13", // FF&E — dining table
+  "34167b5886de2bd5fd18f78218cf56b1", // Housekeeping - rinse aid and dryer
+  "181fcbcc9e9556eb99d075ba1256a2b5", // Housekeeping - tissues and paper disposables
+  "032e7675a7395845334e6ab377a8fc76", // Linen - premium bathrobe
+  "9b062488ecac2fa415fd8aab222250ee", // Beverages - classic tea
+  "f9b1878bff8a564424a91e54b846eb9c", // Commercial kitchen - two-door refrigerator
+  "60ecb7e3abe1861521525200ebc236cd", // Packaging - 700 ml PP cup
+  "cbdaa25be32abf4508871fbfa89e6d83", // Tableware - porcelain plate
+  "3dd978fc421db5484e47170fb56b9b13", // FF&E - dining table
 ] as const;
 
 function buildOperatingAreas() {
@@ -200,7 +200,7 @@ export default function MarketingPage() {
       featuredProducts={getRealSupplierProductsByIds(HOMEPAGE_PREVIEW_PRODUCT_IDS)}
       supplierMarks={getHomepageCuratedSupplierMarks()}
       listedSuppliers={getListedSupplierPhotos()}
-      catalogueTotals={{ ...getPublicCatalogueTotals(), registrySupplierCount: supplierVisuals.supplierCount }}
+      catalogueTotals={getPublicCatalogueTotals()}
     />
   );
 }

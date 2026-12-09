@@ -1,19 +1,19 @@
-.band { background: #251F28; padding: clamp(28px, 4vw, 48px) 0; }
+.band { background: var(--pal-black); padding: clamp(28px, 4vw, 48px) 0; }
 .bandShell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 44px; }
-.bandShell h2 { margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; font-weight: 400; color: #FFFFFF; letter-spacing: -0.01em; }
-.wrap { height: 240vh; --hv-ground: #111111;
+.bandShell h2 { margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.08; font-weight: 400; color: var(--pal-ivory); letter-spacing: -0.01em; }
+.wrap { height: 240vh; --hv-ground: var(--pal-black);
   background: var(--hv-ground); }
 .sticky { position: sticky; top: 72px; height: calc(100vh - 72px); min-height: 640px; display: flex; align-items: center; }
 .shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-.logo { display: block; width: min(320px, 70%); height: auto; mix-blend-mode: multiply; margin-bottom: 22px; }
+.logo { display: block; width: clamp(132px, 16vw, 176px); height: auto; margin-bottom: 22px; }
 
 .list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 4px; }
-.list button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 14px 0 14px 18px; border-inline-start: 2px solid rgba(180,172,161,.35); transition: opacity .3s, border-color .3s; }
-.list button.on { border-color: #F2EEE8; }
-.list strong { display: block; font-size: 18px; font-weight: 500; color: #F2EEE8; margin-bottom: 4px; }
-.list span { display: block; font-size: 15px; line-height: 1.5; color: #B4ACA1; max-width: 430px; }
-.note { margin: 0 0 18px; font-size: 12px; color: #B4ACA1; }
-.link { display: inline-block; padding: 11px 20px; border-radius: 10px; background: #F2EEE8; color: #111111; font-size: 14px; text-decoration: none; }
+.list button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 14px 0 14px 18px; border-inline-start: 2px solid var(--pal-taupe); transition: opacity .3s, border-color .3s; }
+.list button.on { border-color: var(--pal-ivory); }
+.list strong { display: block; font-size: 18.0px; font-weight: 500; color: var(--pal-ivory); margin-bottom: 4px; }
+.list span { display: block; font-size: 15.0px; line-height: 1.5; color: var(--pal-taupe); max-width: 430px; }
+.note { margin: 0 0 18px; font-size: 12.0px; color: var(--pal-taupe); }
+.link { display: inline-block; padding: 11px 20px; border-radius: 10px; background: var(--pal-ivory); color: var(--pal-black); font-size: 14.0px; text-decoration: none; }
 .stage { display: grid; place-items: center; height: 640px; }
 .scale { position: relative; width: 300px; height: 620px; }
 .slot { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .6s; }
@@ -31,11 +31,60 @@
 }
 @media (prefers-reduced-motion: reduce) { .slot { transition: none; } }
 
-.definition { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: #B4ACA1; }
-.help { margin: 0 auto; padding: 32px 24px 56px; max-width: 1180px; font-size: 16px; line-height: 1.5; color: #B4ACA1; }
-.help a { color: #F2EEE8; text-decoration: underline; text-underline-offset: 3px; }
+.definition { margin: 12px 0 0; font-size: 16.0px; line-height: 1.5; color: var(--pal-taupe); }
+.help { margin: 0 auto; padding: 32px 24px 56px; max-width: 1180px; font-size: 16.0px; line-height: 1.5; color: var(--pal-taupe); }
+.help a { color: var(--pal-ivory); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .wrap { height: auto; padding: 48px 0; }
   .sticky { position: static; height: auto; min-height: 0; }
 }
+
+/* Ivory strip above the HOVIN body: heading and definition read in ink. */
+.band h2 { color: var(--pal-black) !important; }
+.band .definition { color: var(--pal-charcoal) !important; }
+
+/* ===== Design pass 2026-12-08: the help line is the band between two darks ====
+   Band 9. Ivory, so the black HOVIN band and the black footer never touch. */
+.help {
+  max-width: none; margin: 0;
+  padding-block: clamp(24px, 3.4vw, 40px);
+  padding-inline: max(clamp(20px, 4.5vw, 64px), calc((100% - 1240px) / 2));
+  background: var(--pal-ivory); color: var(--pal-black);
+  font-size: 15.0px;
+}
+.help a { color: var(--pal-black); text-decoration-color: var(--pal-taupe); text-underline-offset: 3px; }
+.list button { border-inline-start-width: 1px; }
+
+/* Owner design application, 2026-12-08. */
+
+.wrap { height:auto; padding-block:64px; }
+.sticky { position:static; height:auto; min-height:0; }
+.stage { height:auto; min-height:620px; }
+.scale { width:280px; height:auto; min-height:620px; }
+.slot { position:relative; display:none; transform:none !important; }
+.slot[data-pos="now"] { display:block; opacity:1; }
+.slot > div { transform:none; }
+.band h2 { text-wrap:balance; }
+.note,.definition,.list span { font-size:15px; }
+
+
+.band {background:var(--pal-ivory);}
+
+/* Owner pass 2026-12-09: poolside plate in the copy column. */
+.plate { margin-top: 26px; }
+
+/* Owner pass 2026-12-09: no tick rules beside the list items. */
+.list button { border-inline-start: 0; padding-left: 0; }
+.list button.on span { color: var(--pal-ivory); }
+
+/* Owner pass 2026-12-09 (second): HOVIN brand purple, this section only. */
+.link { background: var(--hovin-brand); color: var(--pal-ivory); }
+.link:hover { background: var(--hovin-brand); color: var(--pal-ivory); }
+
+/* Owner pass 2026-12-09 (third): HOVIN purple on the wordmark sign and the
+   active list state. The wordmark PNG is the previous purple version, set on
+   ivory so its slate letters stay readable. */
+.logo { background: var(--pal-ivory); padding: 10px 14px; }
+.list button.on { background: var(--hovin-brand); }
+.list button.on strong, .list button.on span { color: var(--pal-ivory); }

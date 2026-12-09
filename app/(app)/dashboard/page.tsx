@@ -38,7 +38,7 @@ function HotelOpsBand({ ops }: { ops: HotelOps }) {
   {count:ops.stages.awaitingApproval,label:'Awaiting approval',href:'/orders?view=approval',note:'Purchase records at the authority gate.'},
   {count:ops.stages.inMotion,label:'In motion',href:'/orders?view=receiving',note:'Approved, confirmed or arriving.'},
   {count:ops.stages.delivered30,label:'Received · 30 days',href:'/orders',note:'Delivered with recorded receipt evidence.'},
-  {count:ops.stages.exceptions,label:'Disputes',href:'/orders?view=receiving',note:'Receipts under dispute—resolve before settlement.'},
+  {count:ops.stages.exceptions,label:'Disputes',href:'/orders?view=receiving',note:'Receipts under dispute, resolve before settlement.'},
  ];
  const spendSeries=ops.spend.series.map(point=>Number(point.amount));
  const hasActivity=ops.stages.awaitingApproval+ops.stages.inMotion+ops.stages.delivered30+ops.stages.exceptions>0||spendSeries.some(amount=>amount>0)||ops.urgent.length>0;
@@ -70,7 +70,7 @@ function HotelOpsBand({ ops }: { ops: HotelOps }) {
    {ops.urgent.length>0?<ul className="action-queue-list ops-urgent">{ops.urgent.map(item=><li key={item.title}><Link href={item.href} className="action-queue-item is-urgent"><ArrowRight aria-hidden="true" style={{transform:'rotate(90deg)'}}/><span className="action-queue-text"><strong>{item.title}</strong><small>{item.detail}</small></span><ArrowRight aria-hidden="true"/></Link></li>)}</ul>:null}
    <p className="ops-disclaimer">{tx('HOTELSVENDORS records procurement workflow evidence. External parties retain their own decision, contracting and settlement obligations.')}</p>
   </>:<div className="ops-band-empty">
-   <div><strong>{tx('Your operating rail is clear.')}</strong><p>{tx('Approvals, deliveries and disputes appear here only as recorded events—nothing is estimated or invented.')}</p></div>
+   <div><strong>{tx('Your operating rail is clear.')}</strong><p>{tx('Approvals, deliveries and disputes appear here only as recorded events, nothing is estimated or invented.')}</p></div>
    <div className="ops-band-empty-actions"><Link href="/workspace/marketplace" className="btn btn-blue">{tx('Frame a requirement')}</Link><Link href="/demand-aggregation" className="btn btn-ghost">{tx('Plan recurring demand')}</Link></div>
   </div>}
  </section>;
@@ -89,7 +89,7 @@ function roleMetrics(role:WorkspaceRole,metrics:Metrics):RoleMetric[]{
  if(role==='SUPPLIER')return[{label:'Open assigned RFQs',value:metrics.rfqs,href:'/suppliers#vendor-rfq-title',detail:'Allocated to your organization and still open. Includes ones you have already answered.',trend:'rfqs'},{label:'Active catalogue records',value:metrics.activeProducts,href:'/suppliers',detail:'Vendor-owned records with their own publication status.'},{label:'Orders to fulfil',value:metrics.orders,href:'/orders',detail:'Confirmed work requiring a controlled handoff.',trend:'orders'}];
  if(role==='SHIPPING')return[{label:'Delivery tasks',value:metrics.shipments,href:'/carrier',detail:'Assigned movements and recorded handoffs.'},{label:'Order handoffs',value:metrics.orders,href:'/orders',detail:'Authorized order context for carrier actions.',trend:'orders'}];
  if(role==='FACTORING')return[{label:'Funding records',value:metrics.fundingRequests,href:'/funding',detail:'Records released for your independent review.'},{label:'Authorized orders',value:metrics.orders,href:'/orders',detail:'Commercial evidence available to your organization.',trend:'orders'}];
- return[{label:'Review queue',value:metrics.rfqs,href:'/admin',detail:'Governance indicators—not marketplace tasks.',trend:'rfqs'},{label:'Audit-ready orders',value:metrics.orders,href:'/audit',detail:'Recorded transaction lifecycle activity.',trend:'orders'}];
+ return[{label:'Review queue',value:metrics.rfqs,href:'/admin',detail:'Governance indicators, not marketplace tasks.',trend:'rfqs'},{label:'Audit-ready orders',value:metrics.orders,href:'/audit',detail:'Recorded transaction lifecycle activity.',trend:'orders'}];
 }
 export default function Dashboard(){
  const { isSignedIn }=useAuth();

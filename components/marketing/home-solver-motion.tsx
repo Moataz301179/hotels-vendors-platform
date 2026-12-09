@@ -26,6 +26,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { CinemaPlate } from "./cinema-plate";
 import styles from "./home-solver-motion.module.css";
 
 type Locale = "en" | "ar";
@@ -58,29 +59,29 @@ const CHECKS = 103;
 const COPY = {
   en: {
     title: "The solver returns one plan.",
-    line: "You enter the requirement. Every supplier prices it. The solver returns one plan that meets the budget, the stock position and the delivery window.",
-    beats: ["The requirement", "Every offer", "One plan"],
+    line: "One requirement goes to every supplier on the same list. The solver returns one plan that meets the budget, the stock minimum and the delivery window.",
+    beats: ["The requirement", "Every supplier quote", "One plan"],
     beatLines: [
       "Each line with its quantity and delivery date.",
-      "Every approved supplier prices the same requirement.",
+      "Every approved supplier quotes on the same list.",
       "Every line meets the stock minimum and the budget, and all checks pass.",
     ],
     close: "One plan, ready for approval.",
-    cols: ["Item", "Qty", "Unit", "Line total"],
+    cols: ["Requested item", "Quantity", "Unit quoted", "Line total"],
     awarded: "Awarded total",
     checks: "Checks passed",
   },
   ar: {
     title: "المحرك يعيد خطة واحدة.",
-    line: "تدخل المتطلب. ويسعّره كل مورد. ويعيد المحرك خطة واحدة تستوفي الميزانية ووضع المخزون ونافذة التسليم.",
-    beats: ["المتطلب", "كل عرض", "خطة واحدة"],
+    line: "يصل متطلب واحد إلى كل مورد على القائمة نفسها. ويعيد المحرك خطة واحدة تستوفي الميزانية والحد الأدنى للمخزون ونافذة التسليم.",
+    beats: ["المتطلب", "عرض كل مورد", "خطة واحدة"],
     beatLines: [
       "كل بند بكميته وموعد تسليمه.",
-      "كل مورد معتمد يسعّر المتطلب نفسه.",
+      "كل مورد معتمد يعرض على القائمة نفسها.",
       "كل بند يستوفي الحد الأدنى للمخزون والميزانية، وتنجح كل الفحوص.",
     ],
     close: "خطة واحدة، جاهزة للاعتماد.",
-    cols: ["الصنف", "الكمية", "الوحدة", "إجمالي البند"],
+    cols: ["البند المطلوب", "الكمية", "سعر الوحدة المعروض", "إجمالي البند"],
     awarded: "إجمالي الترسية",
     checks: "الفحوص الناجحة",
   },
@@ -232,6 +233,7 @@ export function HomeSolverMotion({
                   </li>
                 ))}
               </ol>
+              <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 560px" className={styles.plate} style={{ height: 210 }} />
             </div>
 
             <figure className={styles.stage}>

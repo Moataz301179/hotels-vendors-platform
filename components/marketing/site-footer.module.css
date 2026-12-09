@@ -1,13 +1,13 @@
 .footer {
-  --hv-footer-bg: #151215;
-  --hv-footer-text: #FFFFFF;
-  --hv-footer-muted: #B4ACA1;
-  --hv-footer-border: #9B9A9A;
-  --footer-social-facebook: #917694;
-  --footer-social-instagram: #EE2A7B;
-  --footer-social-instagram-gold: #F9CE34;
-  --footer-social-instagram-purple: #8C708F;
-  --footer-social-linkedin: #705A72;
+  --hv-footer-bg: var(--pal-black);
+  --hv-footer-text: var(--pal-ivory);
+  --hv-footer-muted: var(--pal-taupe);
+  --hv-footer-border: var(--pal-gray);
+  --footer-social-facebook: var(--pal-taupe);
+  --footer-social-instagram: var(--pal-taupe);
+  --footer-social-instagram-gold: var(--pal-taupe);
+  --footer-social-instagram-purple: var(--pal-charcoal);
+  --footer-social-linkedin: var(--pal-gray);
 
   padding: 56px 20px 24px;
 
@@ -33,7 +33,7 @@
 }
 
 .brandCol :global(.hv-brand-lockup > img) {
-  filter: brightness(0) invert(1);
+  filter: none;
 }
 
 .footer :global(.hv-brand-lockup > .hv-brand-logo-ink) {
@@ -45,7 +45,7 @@
 }
 
 .footer :global(.hv-brand-lockup > img) {
-  filter: brightness(0) invert(1) !important;
+  filter: none;
 }
 
 .brandText {
@@ -53,7 +53,7 @@
   margin-block: 18px 0;
   margin-inline: 0;
   color: var(--hv-footer-muted);
-  font-size: 13px;
+  font-size: 13.0px;
   line-height: 1.75;
 }
 
@@ -86,7 +86,7 @@
 .socialLabel,
 .heading {
   color: var(--hv-footer-text);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0;
   text-transform: none;
@@ -182,7 +182,7 @@
   padding-block-start: 20px;
   border-block-start: 1px solid var(--hv-footer-border);
   color: var(--hv-footer-muted);
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .footer a:focus-visible {
@@ -215,3 +215,7 @@
     line-height: 1.6;
   }
 }
+
+/* ===== Design pass 2026-12-08: label floor and one rule weight =============== */
+.socialLabel, .heading { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.footer { border-top: 1px solid color-mix(in srgb, var(--pal-gray) 30%, var(--pal-black)); }

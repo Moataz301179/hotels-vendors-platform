@@ -6,9 +6,11 @@ const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8"
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
-  it("hero is the owner reference: two plates that turn on a timer, a pause control that stops it, a poster preload", () => {
+  it("hero is one plate (hero-entrance.jpg): rotation machinery retained, a pause control that stops it, a poster preload", () => {
     const frames = hero.match(/src: "(\/[^"]+)"/g) ?? [];
-    expect(frames.length).toBeGreaterThanOrEqual(2);
+    // One plate by the owner's design pass (2026-12-08): the rotation code stays
+    // for a second frame, but a single frame is the shipped plate.
+    expect(frames.length).toBeGreaterThanOrEqual(1);
     for (const entry of frames) {
       const path = entry.replace('src: "', "").replace('"', "");
       expect(existsSync("public" + path)).toBe(true);
@@ -32,20 +34,26 @@ describe("approved homepage product story", () => {
     expect(hero).not.toContain("coverText");
   });
 
-  it("renders the owner spine in order: hero, ETA invoicing, solver, supplier strip, categories, HOVIN", () => {
+  it("renders the spine in order: hero, solver, ETA invoicing, workspace, five cards, supplier strip, categories, purchase-record carousels, HOVIN, join network, help line", () => {
     const order = [
       "<HomeHeroPortfolio",
-      "<HomeIntegration",
       "<HomeSolverMotion",
+      "<HomeIntegration",
+      "<HomeWorkspace",
+      "<HomeAdvantagePanels",
       "<HomeSupplierStrip",
       "<HomeCategoryStrip",
+      "<HomeScrollStory",
       "<HomeHovinSection",
+      "<HomeJoinNetwork",
+      "<HomeHelpLine",
     ].map((tag) => editorial.indexOf(tag));
     for (const position of order) expect(position).toBeGreaterThan(-1);
     expect([...order].sort((x, y) => x - y)).toEqual(order);
-    // HomeAudience is kept by the owner; it sits between the strip and the categories.
-    expect(editorial.indexOf("<HomeAudience")).toBeGreaterThan(editorial.indexOf("<HomeSupplierStrip"));
-    expect(editorial.indexOf("<HomeAudience")).toBeLessThan(editorial.indexOf("<HomeCategoryStrip"));
+    // HomeAudience is kept by the owner; HomeSupplierStrip renders it after the
+    // strip (in home-hero-portfolio.tsx), before the categories band.
+    expect(hero).toContain("<HomeAudience />");
+    expect(hero).toContain("export function HomeAudience");
   });
 
   it("keeps the supplier strip a real section with empty data until the owner supplies marks", () => {
@@ -54,20 +62,79 @@ describe("approved homepage product story", () => {
     expect(hero).toContain("data-empty");
   });
 
-  it("has removed the workspace, advantage panels and product tour from the page and from disk", () => {
-    for (const name of ["HomeWorkspace", "HomeAdvantagePanels", "HomeProductTour"]) {
-      expect(editorial).not.toContain(name);
+  it("restores the workspace and the five advantage panels (deleted by f877ac40), numbered 01 to 05; the product tour stays removed", () => {
+    // Deliberate reversal of the earlier removal assertion (2026-12-08 brief):
+    // the five historical cards and the workspace block are back on the page.
+    for (const name of ["HomeWorkspace", "HomeAdvantagePanels"]) {
+      expect(editorial).toContain("<" + name);
     }
-    for (const file of ["home-workspace", "home-advantage-panels", "home-product-tour"]) {
-      expect(existsSync("components/marketing/" + file + ".tsx")).toBe(false);
-      expect(existsSync("components/marketing/" + file + ".module.css")).toBe(false);
+    expect(editorial).not.toContain("HomeProductTour");
+    for (const file of ["home-workspace", "home-advantage-panels"]) {
+      expect(existsSync("components/marketing/" + file + ".tsx")).toBe(true);
+      expect(existsSync("components/marketing/" + file + ".module.css")).toBe(true);
     }
+    expect(existsSync("components/marketing/home-product-tour.tsx")).toBe(false);
+    expect(existsSync("components/marketing/home-product-tour.module.css")).toBe(false);
+    const panels = readFileSync("components/marketing/home-advantage-panels.tsx", "utf8");
+    for (const number of ['"01"', '"02"', '"03"', '"04"', '"05"']) {
+      expect(panels).toContain(`number: ${number}`);
+    }
+    expect(panels).toContain('data-section="five-cards"');
   });
 
   it("holds the palette lock in the homepage sections: no indigo or blue", () => {
     for (const file of ["home-solver-motion", "home-integration", "home-hovin"]) {
       const css = readFileSync("components/marketing/" + file + ".module.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
       expect(css).not.toMatch(/blue|indigo/i);
+    }
+  });
+
+  it("assigns one photograph plate per named section, none to categories, and no chess plate anywhere", () => {
+    const solver = readFileSync("components/marketing/home-solver-motion.tsx", "utf8");
+    const hovin = readFileSync("components/marketing/home-hovin.tsx", "utf8");
+    const scroll = readFileSync("components/marketing/home-scroll-story.tsx", "utf8");
+    const panels = readFileSync("components/marketing/home-advantage-panels.tsx", "utf8");
+    expect(hero).toContain("/hero-entrance.jpg");
+    expect(solver).toContain("/solver-decision.jpg");
+    expect(existsSync("public/solver-decision.jpg")).toBe(true);
+    expect(panels).toContain("/buffet-line.jpg");
+    expect(hovin).toContain("/hovin-receiving-field.jpg");
+    expect(hovin).not.toContain("/poolside.jpg");
+    // Categories carry hospitality photography (scene imagery), never catalogue
+    // product shots: images come from the page's operating-area definitions.
+    expect(scroll).toContain("a.image");
+    expect(scroll).toContain("catImg");
+    const page = readFileSync("app/(marketing)/page.tsx", "utf8");
+    expect(page).not.toContain("/catalog/safety.jpg");
+    expect(page).not.toContain("/catalog/uniforms.jpg");
+    expect(page).not.toContain("/category-guest-supplies.webp");
+    expect(page).not.toContain("/category-engineering-ffe.webp");
+    expect(page).not.toContain("/src-albatros-entrance.webp");
+    expect(page).not.toContain("/src-joudyan-restaurant.webp");
+    expect(page).toContain("/hero-clean.jpeg");
+    expect(page).toContain("/atelier-people.webp");
+    expect(page).toContain("/hovin-delivery-verification.png");
+    expect(page).toContain("/hv-procurement-team.webp");
+    for (const src of [hero, solver, hovin, scroll, panels, editorial]) {
+      expect(src).not.toContain("hero-chess-plate");
+      expect(src).not.toContain("knight-icon");
+    }
+  });
+
+  it("reads hero counters from the live catalogue rows and scopes the HOVIN purple to the HOVIN section", () => {
+    const catalogLib = readFileSync("lib/catalog/real-supplier-catalog.ts", "utf8");
+    const page = readFileSync("app/(marketing)/page.tsx", "utf8");
+    expect(catalogLib).toContain("data/catalog-3k.json");
+    expect(page).not.toContain("registrySupplierCount: supplierVisuals.supplierCount");
+    const palette = readFileSync("app/palette.css", "utf8");
+    expect(palette).toContain("--hovin-brand: #7A4E9C");
+    const hovinCss = readFileSync("components/marketing/home-hovin.module.css", "utf8");
+    const hovinScreensCss = readFileSync("components/marketing/home-hovin-screens.module.css", "utf8");
+    expect(hovinCss).toContain("var(--hovin-brand)");
+    expect(hovinScreensCss).toContain("var(--hovin-brand)");
+    for (const file of ["home-hero-portfolio.module.css", "home-solver-motion.module.css", "home-scroll-story.module.css", "homepage-editorial.module.css", "public-nav.module.css"]) {
+      expect(readFileSync("components/marketing/" + file, "utf8")).not.toContain("7A4E9C");
+      expect(readFileSync("components/marketing/" + file, "utf8")).not.toContain("hovin-brand");
     }
   });
 

@@ -5,7 +5,7 @@ import { RegistryPage } from "@/components/marketing/company-pages/registry-page
 import "../../company-pages.css";
 
 export const metadata: Metadata = publicPageMetadata(
-  "Supplier Registry — Hospitality suppliers in Egypt",
+  "Supplier registry. Hospitality suppliers in Egypt",
   "Browse real Egyptian hospitality suppliers across the consumables hotels reorder every week: food and beverage, cleaning chemicals, guest amenities, linen and packaging.",
   "/suppliers/registry",
 );
@@ -14,7 +14,7 @@ export const metadata: Metadata = publicPageMetadata(
  * Public supplier registry, ported to the company-pages design.
  *
  * Entries are public references to supplier websites. Verification is a
- * legitimacy badge only (real, operating business — not spam); it is never a
+ * legitimacy badge only (real, operating business, not spam); it is never a
  * funding approval, a price check or an HV endorsement.
  */
 export default function SupplierRegistryRoute() {

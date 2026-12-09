@@ -25,7 +25,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
   const params = await searchParams;
   const choosing = params.choose === '1';
   // Development-only review path for environments without Clerk. Never active
-  // in a production build, and it writes no organization or identity record.
+  // in a production build, and it writes no organisation or identity record.
   const localPreview = process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_HOVIN_LOCAL_PREVIEW === '1';
   return (
     <>
@@ -35,7 +35,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
           <div className="shell hv-register-intro-inner">
             <div className="hv-register-copy">
               <span className="hv-register-eyebrow"><Tx text="HotelsVendors · Egypt" /></span>
-              <h1 id="register-title"><Tx text="Put the right organization on the right side of the commercial record." /></h1>
+              <h1 id="register-title"><Tx text="Put the right organisation on the right side of the commercial record." /></h1>
               <p><Tx text="Hotels create controlled demand and approvals. Vendors receive only the sourcing work they are eligible to fulfil." /></p>
             </div>
             <div className="hv-register-photo" role="img" aria-label="A bright, premium hotel suite overlooking the sea" />
@@ -49,7 +49,7 @@ export default async function Register({ searchParams }: { searchParams: Promise
                 <span className="hv-register-eyebrow"><Tx text="Get started" /></span>
                 <h2 id="workspace-title"><Tx text="Choose your operating workspace" /></h2>
               </div>
-              <p><Tx text="Public registration is limited to the two organizations that create and respond to procurement work." /></p>
+              <p><Tx text="Public registration is limited to the two organisations that create and respond to procurement work." /></p>
             </div>
             <div className="hv-register-layer" aria-labelledby="procurement-roles-title">
               <div className="hv-register-layer-heading">

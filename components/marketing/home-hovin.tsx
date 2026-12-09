@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { HovinReceivingDemo, HovinCatalogueDemo, HovinSettingsDemo } from "./home-hovin-screens";
 import { HovinCameraDemo } from "./home-hovin-camera";
+import { CinemaPlate } from "./cinema-plate";
 import styles from "./home-hovin.module.css";
 
 const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
@@ -35,25 +36,6 @@ export function HomeHovinSection() {
   const setTheme = (v: boolean) => { if (!forced.current) setDark(v); };
   const ref = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const onScroll = () => {
-      if (window.innerWidth < 900) return;
-      const r = el.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
-      if (total <= 0) return;
-      const p = Math.min(0.999, Math.max(0, -r.top / total));
-      setActive(Math.floor(p * ITEMS.length));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
 
   const screens = [<HovinCameraDemo key="c" play={active === 0} dark={dark} />, <HovinReceivingDemo key="r" play={active === 1} dark={dark} />, <HovinCatalogueDemo key="p" play={active === 2} dark={dark} />, <HovinSettingsDemo key="s" play={active === 3} dark={dark} onTheme={setTheme} />];
 
@@ -65,7 +47,7 @@ export function HomeHovinSection() {
         <div className={styles.shell}>
           <div className={styles.copy}>
             <Image className={styles.logo} src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={900} height={276} priority />
-            <p className={styles.note}>Preview how dock teams and buyers interact with purchase records on mobile.</p>
+            <p className={styles.note}>See how dock teams and buyers interact with purchase records on mobile.</p>
             <ul className={styles.list}>
               {ITEMS.map((it, i) => (
                 <li key={i}>
@@ -77,6 +59,7 @@ export function HomeHovinSection() {
               ))}
             </ul>
             <a className={styles.link} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more about HOVIN"}</a>
+            <CinemaPlate src="/hovin-receiving-field.jpg" sizes="(max-width: 900px) 100vw, 480px" className={styles.plate} style={{ height: 230 }} />
           </div>
           <div className={styles.stage} aria-hidden="true">
             <div className={styles.scale}>

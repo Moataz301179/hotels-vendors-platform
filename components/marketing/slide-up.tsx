@@ -12,7 +12,7 @@ function useSlideUp() {
   const gentle = useGentleReveal<HTMLElement>();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 82%"] });
   const y = useTransform(scrollYProgress, [0, 1], ["100%", "0%"], { clamp: true });
-  if (reduce) return { ref: gentle.ref, style: gentle.style };
+  if (reduce) return { ref: gentle.ref, style: { opacity: 1, transform: "none" } };
   return { ref, style: { y } };
 }
 
@@ -21,7 +21,7 @@ function useSlideUp() {
    replaces the scroll-linked slide, so the page still reads as alive without the travel. */
 export function useGentleReveal<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(true);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { PhoneShell } from "./hovin-hero-phones";
@@ -37,10 +36,9 @@ export function HovinCameraDemo({ play, dark = false }: { play: boolean; dark?: 
   }, [play]);
 
   return (
-    <PhoneShell dark={dark} label={t("HOVIN receiving, illustrative animation", "استلام HOVIN، رسم متحرك توضيحي")}>
+    <PhoneShell dark={dark} label={t("HOVIN receiving", "استلام HOVIN")}>
       <div className={s.body} data-step={step}>
         <div className={s.splash} data-on={step === 0 ? "1" : "0"}>
-          <Image src="/brand/hovin/app-icon-purple.png" alt="" width={64} height={67} />
           <b>HOVIN</b>
         </div>
         <div className={s.cam} data-on={step >= 1 ? "1" : "0"}>

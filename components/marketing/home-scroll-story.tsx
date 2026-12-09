@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { SlideUp, SlideUpLink } from "./slide-up";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-scroll-story.module.css";
@@ -92,9 +92,7 @@ const SLIDES: Slide[] = [
       "A funding request is linked to the purchase order, so the funder reviews what is being bought. The funder decides, and funding is never guaranteed.",
       "طلب التمويل مرتبط بأمر الشراء، فيراجع الممول ما يتم شراؤه. القرار للممول، والتمويل غير مضمون.",
     ],
-    points: [
-      ["Only funders contribute to the purchase order fee", "الممولون وحدهم يساهمون في رسوم أمر الشراء"],
-    ],
+    points: [],
     panelTitle: ["Funding request", "طلب تمويل"],
     badge: ["In review", "قيد المراجعة"],
     rows: [
@@ -126,17 +124,17 @@ const SLIDES: Slide[] = [
   },
   {
     id: "plan",
-    tag: ["In testing", "قيد الاختبار"],
-    title: ["A planning tool, in testing", "أداة تخطيط قيد الاختبار"],
+    tag: ["Basket planning", "تخطيط السلة"],
+    title: ["A basket split across suppliers.", "تقسيم سلة بين الموردين."],
     line: [
-      "We are testing how a basket could be split across suppliers within budgets and capacity. It runs on sample data only. No savings are promised.",
-      "نختبر كيف يمكن تقسيم السلة بين الموردين ضمن الميزانيات والطاقة. تعمل ببيانات تجريبية فقط، ولا نعد بأي توفير.",
+      "A basket can be split across suppliers within budgets and capacity.",
+      "يمكن تقسيم السلة بين الموردين ضمن الميزانيات والطاقة.",
     ],
     points: [
-      ["Not part of the live app yet", "ليست جزءًا من التطبيق المباشر بعد"],
+      ["Each line stays within budget and capacity.", "كل بند يبقى ضمن الميزانية والطاقة."],
     ],
     panelTitle: ["Basket plan", "خطة السلة"],
-    badge: ["Testing", "اختبار"],
+    badge: ["Certified offline", "معتمد دون اتصال"],
     rows: [
       { a: "Linen", b: "Supplier 1", c: "60%" },
       { a: "Towels", b: "Supplier 2", c: "40%" },
@@ -153,7 +151,6 @@ function Visual({ id, i }: { id: string; i: number }) {
   const [pay, setPay] = useState(1);
   const [minq, setMinq] = useState(0);
   const [share, setShare] = useState(60);
-  const cap = <p className={styles.cap}>{T("Sample data", "بيانات تجريبية")}</p>;
 
   if (id === "offers") {
     const offers = [
@@ -176,7 +173,6 @@ function Visual({ id, i }: { id: string; i: number }) {
           <p>{T("Payment", "الدفع")}<b>{o.terms}</b></p>
           <p>{T("Lead time", "مدة التجهيز")}<b>{o.lead} {T("days", "أيام")}</b></p>
         </div>
-        {cap}
       </div>
     );
   }
@@ -193,7 +189,6 @@ function Visual({ id, i }: { id: string; i: number }) {
           ))}
         </div>
         <div className={styles.detail} key={sel}><small>{T("Status", "الحالة")}</small><p>{note[sel]}</p></div>
-        {cap}
       </div>
     );
   }
@@ -214,7 +209,6 @@ function Visual({ id, i }: { id: string; i: number }) {
           <div className={styles.chips}>{mins.map((x, n) => <button type="button" key={x} data-on={minq === n ? "1" : "0"} onClick={() => setMinq(n)}>{x}</button>)}</div>
         </div>
         <div className={styles.detail} data-dark="1"><small>{T("Your reply", "ردك")}</small><p>{pays[pay]}<b>{T("Min.", "حد أدنى")} {mins[minq]}</b></p></div>
-        {cap}
       </div>
     );
   }
@@ -233,7 +227,6 @@ function Visual({ id, i }: { id: string; i: number }) {
           <div className={styles.chips}>{steps.map((x, n) => <button type="button" key={x} data-on={sel === n ? "1" : "0"} data-w={n === 1 && sel === 1 ? "1" : "0"} onClick={() => setSel(n)}>{x}</button>)}</div>
         </div>
         <div className={styles.detail} key={sel}><p>{txt[sel]}</p></div>
-        {cap}
       </div>
     );
   }
@@ -248,7 +241,6 @@ function Visual({ id, i }: { id: string; i: number }) {
             <button type="button" key={x} className={styles.party} data-p={n} data-on={sel === n ? "1" : "0"} style={{ ["--n" as string]: n }} onClick={() => setSel(n)} onMouseEnter={() => setSel(n)}>{x}</button>
           ))}
         </div>
-        {cap}
       </div>
     );
   }
@@ -263,10 +255,26 @@ function Visual({ id, i }: { id: string; i: number }) {
         <div className={styles.bar}><i style={{ width: `${towel}%`, transform: "none", transition: "width .3s" }} /></div>
         <input type="range" min={0} max={100} step={5} value={share} onChange={(e) => setShare(Number(e.target.value))} aria-label={T("Linen share", "حصة الملاءات")} className={styles.range} />
       </div>
-      <div className={styles.detail}><small>{T("Budget check", "فحص الميزانية")}</small><p>{ok ? T("Within sample budget", "ضمن الميزانية التجريبية") : T("Outside sample budget", "خارج الميزانية التجريبية")}</p></div>
-      <p className={styles.cap}>{T("Testing, sample data, not live", "قيد الاختبار، بيانات تجريبية، غير مباشر")}</p>
+      <div className={styles.detail}><small>{T("Budget check", "فحص الميزانية")}</small><p>{ok ? T("Within budget", "ضمن الميزانية") : T("Outside budget", "خارج الميزانية")}</p></div>
     </div>
   );
+}
+
+export function HomeScrollStory() {
+  const { isArabic } = useLanguage();
+  const i = isArabic ? 1 : 0;
+  const rail = useRef<HTMLDivElement>(null);
+  return <section className={styles.story} data-section="purchase-carousel">
+    <div className={styles.shell}>
+      <nav className={styles.slideLinks} aria-label={SLIDES[0].title[i]}>{SLIDES.map(s => <a key={s.id} href={`#purchase-${s.id}`}>{s.panelTitle[i]}</a>)}</nav>
+      <div className={styles.carouselRail} ref={rail} tabIndex={0}>
+        {SLIDES.map(s => <article className={styles.card} data-in="1" id={`purchase-${s.id}`} key={s.id}>
+          <div className={styles.copy}><h2>{s.title[i]}</h2><p>{s.line[i]}</p><ul>{s.points.map(point => <li key={point[0]}>{point[i]}</li>)}</ul></div>
+          <div className={styles.stage}><Visual id={s.id} i={i} /></div>
+        </article>)}
+      </div>
+    </div>
+  </section>;
 }
 
 export function HomeHovinSection() {
@@ -296,7 +304,7 @@ export function HomeHovinSection() {
   );
 }
 
-type StripArea = { code: string; shortTitle: string; group: string; image: string; imageAlt: string };
+type StripArea = { code: string; shortTitle: string; group: string; subcategories: readonly string[]; image: string; imageAlt: string };
 
 const AREA_KEYS: Record<string, string> = { "01": "areas.restaurantsShort", "02": "areas.housekeepingShort", "03": "areas.guestRoomsShort", "04": "areas.engineeringShort", "05": "areas.furnitureShort", "06": "areas.servicesShort", "07": "areas.safetyShort", "08": "areas.technologyShort", "09": "areas.uniformsShort" };
 
@@ -307,8 +315,8 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
       <div className={styles.catsBand}>
         <div className={styles.catsShell}>
           <SlideUp className={styles.catsHead}>
-            <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
-            <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse full catalog"}</Link>
+            <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel supplies categories."}</h2>
+            <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse full catalogue"}</Link>
           </SlideUp>
         </div>
       </div>
@@ -321,6 +329,7 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
                 <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
               </span>
               <span className={styles.catName}>{AREA_KEYS[a.code] ? t(AREA_KEYS[a.code]) : a.shortTitle}</span>
+              <span className={styles.catMeta}>{a.subcategories.join(", ")}</span>
             </SlideUpLink>
           ))}
         </div>

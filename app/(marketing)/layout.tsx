@@ -4,9 +4,9 @@ import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 
 export const metadata: Metadata = {
-  title: "HOTELSVENDORS — Hotel Procurement in Egypt",
+  title: "HOTELSVENDORS. Hotel procurement in Egypt",
   description:
-    "Hotel procurement in Egypt: connect a requirement to supplier terms, purchase approval and receiving evidence in a protected organization workspace.",
+    "Hotel procurement in Egypt: connect a requirement to supplier terms, purchase approval and receiving evidence in a protected organisation workspace.",
   keywords: [
     "B2B hospitality procurement Egypt",
     "automated factoring lines Cairo",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "سلسلة التوريد الفندقية",
   ],
   openGraph: {
-    title: "HOTELSVENDORS — Hotel Procurement in Egypt",
+    title: "HOTELSVENDORS. Hotel procurement in Egypt",
     description:
       "Connect hotel purchasing with suppliers, compare commercial terms and follow the purchase through delivery.",
     type: "website",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "HOTELSVENDORS — Hotel Procurement in Egypt",
+    title: "HOTELSVENDORS. Hotel procurement in Egypt",
     description:
       "Evidence-backed procurement signals, savings opportunities and commercial connections across the hospitality network.",
   },
@@ -57,7 +57,7 @@ const JSON_LD = {
       "description":
         "Hospitality procurement network connecting hotels, suppliers, carriers and external funders.",
       "inLanguage": "en",
-      "publisher": { "@id": "https://www.hotelsvendors.com/#organization" },
+      "publisher": { "@id": "https://www.hotelsvendors.com/#organisation" },
     },
     {
       "@type": "SearchAction",
@@ -70,8 +70,8 @@ const JSON_LD = {
       "query-input": "required name=search_term_string",
     },
     {
-      "@type": "Organization",
-      "@id": "https://www.hotelsvendors.com/#organization",
+      "@type": "Organisation",
+      "@id": "https://www.hotelsvendors.com/#organisation",
   "name": "HOTELSVENDORS",
   "legalName": "Hotels Vendors",
   "taxID": "704226146",

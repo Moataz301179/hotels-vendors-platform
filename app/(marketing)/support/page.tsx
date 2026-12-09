@@ -3,13 +3,13 @@ import { ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "Support | HOTELSVENDORS",
-  description: "How to open a HotelsVendors workspace, finish organization setup, and get help with access.",
+  description: "How to open a HotelsVendors workspace, finish organisation setup, and get help with access.",
 };
 
 const paths = [
   ["Create the right workspace", "Use Join the network and choose Hotel or Vendor. Carrier and funder access is provisioned by HOTELSVENDORS. It is not a public sign-up.", "Open the choice", "/register"],
-  ["Finish organization setup", "After sign-up, the next screen is the organization profile. Submit the legal name, tax registration, city and governorate. Purchasing stays closed until that profile is verified.", "See the setup path", "/getting-started"],
-  ["Return to an existing account", "Sign in with the same email. If the browser is already signed in, choose Open workspace. Do not create a second account for the same organization.", "Sign in", "/login?redirect_url=%2Fauth%2Fcontinue"],
+  ["Finish organisation setup", "After sign-up, the next screen is the organisation profile. Submit the legal name, tax registration, city and governorate. Purchasing stays closed until that profile is verified.", "See the setup path", "/getting-started"],
+  ["Return to an existing account", "Sign in with the same email. If the browser is already signed in, choose Open workspace. Do not create a second account for the same organisation.", "Sign in", "/login?redirect_url=%2Fauth%2Fcontinue"],
   ["Use the catalogue", "The public catalogue shows supplier product photos. Add a product to the requirement, then continue inside the hotel workspace. Prices, stock and vendor names are not shown there.", "Open the catalogue", "/catalog"],
 ];
 
@@ -21,7 +21,7 @@ export default function SupportPage() {
           <div>
             <p className="eyebrow">Support</p>
             <h1>Get into the workspace, then stay on the record.</h1>
-            <p>Support covers access, organization setup and where a task lives. It does not change an approval, a price, or another organization's data.</p>
+            <p>Support covers access, organisation setup and where a task lives. It does not change an approval, a price, or another organisation's data.</p>
             <div className="hv-public-actions">
               <Link className="btn btn-blue" href="/login?redirect_url=%2Fauth%2Fcontinue">Open workspace <ArrowRight size={16} /></Link>
               <a className="hv-public-text-link" href="mailto:support@hotelsvendors.com">Email support@hotelsvendors.com</a>
@@ -50,7 +50,7 @@ export default function SupportPage() {
         <div className="shell">
           <div>
             <h2>What to include in a support email.</h2>
-            <p>Send the workspace email, whether the organization is a hotel or a vendor, and the page you were on. Do not send passwords, payment credentials, or another company's commercial terms.</p>
+            <p>Send the workspace email, whether the organisation is a hotel or a vendor, and the page you were on. Do not send passwords, payment credentials, or another company's commercial terms.</p>
           </div>
           <Link className="btn btn-blue" href="/contact">Contact the team <ArrowRight size={16} /></Link>
         </div>

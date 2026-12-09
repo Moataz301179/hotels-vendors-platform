@@ -198,11 +198,11 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
                 </span>
               ) : lowStock ? (
                 <span className="px-3 py-1.5 rounded-lg text-xs font-medium text-amber-400 bg-amber-500/10 border border-amber-500/20">
-                  {tc("lowStock")} — {product.stockQuantity} {t("unitsLeft")}
+                  {tc("lowStock")}: {product.stockQuantity} {t("unitsLeft")}
                 </span>
               ) : (
                 <span className="px-3 py-1.5 rounded-lg text-xs font-medium text-stone-400 bg-stone-500/10 border border-stone-500/20">
-                  {tc("inStock")} — {product.stockQuantity} {t("unitsAvailable")}
+                  {tc("inStock")}: {product.stockQuantity} {t("unitsAvailable")}
                 </span>
               )}
               <span className="text-xs text-white/25">{t("moq")}: {product.minOrderQty} {product.unitOfMeasure}</span>

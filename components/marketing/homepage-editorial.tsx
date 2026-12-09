@@ -27,13 +27,15 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
-import { HomeCategoryStrip } from "./home-scroll-story";
+import { HomeAdvantagePanels } from "./home-advantage-panels";
+import { HomeJoinNetwork } from "./home-hero-portfolio";
+import { HomeCategoryStrip, HomeScrollStory } from "./home-scroll-story";
 import {
-  HomeAudience,
   HomeHeroPortfolio,
   HomeSupplierStrip,
   type ListedSupplierPhoto,
 } from "./home-hero-portfolio";
+import { HomeWorkspace } from "./home-workspace";
 import { HomeIntegration } from "./home-integration";
 import { HomeSolverMotion } from "./home-solver-motion";
 import { HomeHovinSection, HomeHelpLine } from "./home-hovin";
@@ -93,10 +95,10 @@ const procurementStages = [
       ["400 Egyptian Cotton Bath Towels", "Specification and receiving site attached"],
       ["Commercial Espresso System", "Installation scope and acceptance terms fixed"],
     ],
-    meta: "3 line items · 1 authorized buyer · vendor identity withheld",
+    meta: "3 line items · 1 authorised buyer · vendor identity withheld",
     controls: [
       ["Supplier identity", "Masked"],
-      ["Buyer authorization", "Pending"],
+      ["Buyer authorisation", "Pending"],
       ["Sealed brief", "Requirement locked"],
     ],
     eta: "ETA STATUS · AWAITING ISSUED INVOICE",
@@ -138,7 +140,7 @@ const procurementStages = [
     controls: [
       ["HOVIN dock receipt", "3 / 3 verified"],
       ["Condition evidence", "Attached"],
-      ["Buyer authorization", "Confirmed"],
+      ["Buyer authorisation", "Confirmed"],
     ],
     eta: "ETA STATUS · VERIFICATION READY",
   },
@@ -288,7 +290,7 @@ const atelierSteps = [
     labelAr: "موافقة",
     headingEn: "Approve",
     headingAr: "موافقة",
-    bodyEn: "The accountable authorized reviewer reviews the proposed purchase.",
+    bodyEn: "The accountable authorised reviewer reviews the proposed purchase.",
     bodyAr: "يراجع المراجع المخول المسؤول طلب الشراء المقترح.",
   },
   {
@@ -298,7 +300,7 @@ const atelierSteps = [
     labelAr: "طلبية",
     headingEn: "Order",
     headingAr: "طلبية",
-    bodyEn: "Record the authorized purchase against the same purchase record.",
+    bodyEn: "Record the authorised purchase against the same purchase record.",
     bodyAr: "تسجيل الشراء المخول مقابل سجل الشراء نفسه.",
   },
   {
@@ -371,38 +373,27 @@ export function HomepageEditorial({
         }}
       />
 
-      <HomeIntegration locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      <div data-section="integration-workspace">
+        <HomeIntegration locale={isArabic ? "ar" : "en"} />
+        <HomeWorkspace locale={isArabic ? "ar" : "en"} />
+      </div>
+      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
       <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
 
-      <HomeAudience />
 
       <HomeCategoryStrip areas={operatingAreas} />
 
+      <HomeScrollStory />
       <HomeHovinSection />
+      <HomeJoinNetwork />
       <HomeHelpLine />
 
     </div>
   );
 }
 
-function SupplierNetwork({ marks }: { marks: SupplierMark[] }) {
-  const { isArabic, t } = useLanguage();
-  return <section className={styles.supplierSection} aria-labelledby="supplier-network-title">
-    <div className={styles.headBand}>
-    <div className={styles.sectionShell}>
-      <EditorialReveal className={styles.sectionHeading}>
-        <div><p className={styles.kicker}>{t("home.supplierNetworkKicker")}</p><h2 id="supplier-network-title">{isArabic ? "انضم إلى أكبر شبكة موردين لقطاع الضيافة في مصر" : "Join the biggest supplier network for the hospitality sector in Egypt"}</h2><p className={styles.supplierBasis}>{isArabic ? t("home.supplierNetworkBasis") : "Browse suppliers listed on the HotelsVendors registry as of 21 Nov 2026. A directory listing reflects catalog or registry presence only—not a confirmed partnership, endorsement, or completed onboarding."}</p></div>
-        <Link href="/suppliers/registry" className={styles.textLink}>{isArabic ? t("home.browseRegistry") : "Browse registry"} <ArrowRight size={15} aria-hidden="true" /></Link>
-      </EditorialReveal>
-    </div>
-    </div>
-    <div className={`${styles.sectionShell} ${styles.supplierBody}`}>
-      <p className={styles.supplierBasis}>Status: Directory listed</p>
-      {marks.length ? <><SupplierMarquee marks={marks} /><p className={styles.supplierBasis}>{isArabic ? t("home.supplierMarksNote") : "Supplier names and product photos belong to their respective owners."}</p></> : null}
-    </div>
-  </section>;
-}
+
 
 function OperatingAreas({ areas }: { areas: OperatingArea[] }) {
   const { t } = useLanguage();

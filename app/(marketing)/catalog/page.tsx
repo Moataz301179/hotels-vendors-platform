@@ -49,7 +49,7 @@ export default async function CatalogPage({
   return (
     <main className={`hv-public-page ${styles.page}`}>
       <section className={styles.head}>
-        <h1>Hotel supply catalogue</h1>
+        <h1>Hotel supply catalogue.</h1>
         <p>
           {items.length.toLocaleString('en-GB')} listed products from {supplierCount} Egyptian
           suppliers. Photos come from the listed suppliers. Prices, stock and commercial terms are

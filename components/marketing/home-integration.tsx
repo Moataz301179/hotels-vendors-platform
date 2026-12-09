@@ -18,22 +18,24 @@ type Locale = "en" | "ar";
 
 const COPY = {
   en: {
-    title: "ETA-compliant invoices from the order file.",
+    title: "Invoices from the order file.",
     line: "Accounting receives one file with the cost code and tax fields already completed.",
     record: "What accounting receives",
     ids: ["PO-2481", "GRN-0412", "INV-2481"],
     fields: ["Cost code", "Department", "Supplier", "Tax number"],
     out: "One file, no re-keying",
+    section: "ETA Invoicing",
   },
   ar: {
     title: "احتفظ بالأنظمة التي تستخدمها.",
     /* Final Arabic heading, held until the whole homepage is Arabic. Not rendered yet. */
-    titleHeld: "فواتير متوافقة مع ETA من ملف الطلب.",
+    titleHeld: "فواتير من ملف الطلب.",
     line: "تستلم المحاسبة ملفاً واحداً ورمز التكلفة والبيانات الضريبية مكتملة فيه.",
     record: "ما تستلمه المحاسبة",
     ids: ["PO-2481", "GRN-0412", "INV-2481"],
     fields: ["رمز التكلفة", "القسم", "المورد", "الرقم الضريبي"],
     out: "ملف واحد، دون إدخال مكرر",
+    section: "فوترة ETA",
   },
 };
 

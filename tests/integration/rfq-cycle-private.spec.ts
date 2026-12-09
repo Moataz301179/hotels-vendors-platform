@@ -379,38 +379,34 @@ describe.sequential('existing RFQ cycle against the disposable database (schema-
       expect((await prisma.rfqRequest.findUniqueOrThrow({ where: { id: rfqId } })).status).toBe('QUOTED');
     });
 
-    it('early selection with an exception reason: order for the chosen supplier only, other quote stays SUBMITTED, no loser record', async () => {
+    it('early selection on a multi-supplier request is refused even with an exception reason; a single-supplier request may be selected early', async () => {
       const ordersBefore = await orderMetric(who.s1);
       const openBefore = await openRfqMetric(who.s1);
       const { rfqId, q1, q2 } = await twoQuotes();
       expect(await openRfqMetric(who.s1)).toBe(openBefore + 1);
       const reason = 'Early selection recorded for the isolated acceptance run';
       const res = await accept(who.h1, q1, reason);
-      expect(res.status).toBe(201);
-      expect(res.body.order).toBeTruthy();
-      expect('supplierId' in res.body.order).toBe(false); // buyer payload omits the supplier id
+      expect(res.status).toBe(409);
+      expect(res.body.error).toBe('RFQ_EARLY_EXCEPTION_NOT_PERMITTED');
       const rfq = await prisma.rfqRequest.findUniqueOrThrow({ where: { id: rfqId } });
-      expect(rfq.status).toBe('CONVERTED_TO_ORDER');
-      expect(rfq.exceptionReason).toBe(reason);
-      expect((await prisma.procurementQuote.findUniqueOrThrow({ where: { id: q1 } })).status).toBe('ACCEPTED');
+      expect(rfq.status).toBe('QUOTED');
+      expect(rfq.exceptionReason).toBeNull();
+      expect((await prisma.procurementQuote.findUniqueOrThrow({ where: { id: q1 } })).status).toBe('SUBMITTED');
       expect((await prisma.procurementQuote.findUniqueOrThrow({ where: { id: q2 } })).status).toBe('SUBMITTED');
-      const orders = await prisma.order.findMany({ where: { id: res.body.order.id } });
-      expect(orders).toHaveLength(1);
-      expect(orders[0].supplierId).toBe(supplierId.s1);
-      expect(orders[0].tenantId).toBe(who.h1.tenant);
+      expect(await orderMetric(who.s1)).toBe(ordersBefore);
 
-      // A second accept on the same RFQ is refused and creates nothing.
-      const second = await accept(who.h1, q2, 'A second selection on a converted RFQ must fail');
-      expect(second.status).toBe(409);
-      expect(await prisma.procurementQuote.count({ where: { rfqId, status: 'ACCEPTED' } })).toBe(1);
-
-      // Supplier-side outcome evidence, from each supplier's own rows only.
-      const s1Quotes = (await listQuotes(who.s1)).body.quotes.filter((q: any) => q.rfqId === rfqId);
-      const s2Quotes = (await listQuotes(who.s2)).body.quotes.filter((q: any) => q.rfqId === rfqId);
-      expect(s1Quotes.map((q: any) => [q.status, q.rfq.status])).toEqual([['ACCEPTED', 'CONVERTED_TO_ORDER']]);
-      expect(s2Quotes.map((q: any) => [q.status, q.rfq.status])).toEqual([['SUBMITTED', 'CONVERTED_TO_ORDER']]);
+      // A request assigned to a single supplier may be selected early with a reason.
+      const singleId = await freshMatchedRfq(['s1']);
+      const singleQuote = await quote(who.s1, singleId);
+      expect(singleQuote.status).toBe(201);
+      const early = await accept(who.h1, singleQuote.body.quote.id, reason);
+      expect(early.status).toBe(201);
+      expect(early.body.order).toBeTruthy();
+      const singleRfq = await prisma.rfqRequest.findUniqueOrThrow({ where: { id: singleId } });
+      expect(singleRfq.status).toBe('CONVERTED_TO_ORDER');
+      expect(singleRfq.exceptionReason).toBe(reason);
+      expect((await prisma.procurementQuote.findUniqueOrThrow({ where: { id: singleQuote.body.quote.id } })).status).toBe('ACCEPTED');
       expect(await orderMetric(who.s1)).toBe(ordersBefore + 1);
-      expect(await openRfqMetric(who.s1)).toBe(openBefore);
     });
 
     it('after the deadline, acceptance needs no exception reason and records none', async () => {
@@ -495,7 +491,8 @@ describe.sequential('existing RFQ cycle against the disposable database (schema-
       expect((await viewFor(who.s1, rfqId)).label).toBe('Response submitted');
       expect((await viewFor(who.s2, rfqId)).label).toBe('Response submitted');
 
-      const res = await accept(who.h1, q1.body.quote.id, 'Early selection recorded for the derivation walk-through');
+      await pastDeadline(rfqId);
+      const res = await accept(who.h1, q1.body.quote.id);
       expect(res.status).toBe(201);
       const winner = await viewFor(who.s1, rfqId);
       expect(winner.label).toContain('Awarded to you');

@@ -1,19 +1,19 @@
 /* Section 1, the integration.
-   Approved palette only: Paper #F2EEE8 · Surface #F6F2EA · Ink #18181b ·
-   Stone #B4ACA1 · Secondary #9B9A9A · Tint #B4ACA1.
+   Approved palette only: Paper var(--pal-ivory) · Surface var(--pal-ivory) · Ink var(--pal-black) ·
+   Stone var(--pal-taupe) · Secondary var(--pal-gray) · Tint var(--pal-taupe).
    Logical properties throughout: the Arabic layout is a real RTL layout. */
 
 .root {
-  --paper: #f2eee8;
-  --surface: #f6f2ea;
-  --ink: #18181b;
-  --stone: #b4aca1;
-  --quiet: #9b9a9a;
-  --tint: #b4aca1;
+  --paper: var(--pal-ivory);
+  --surface: var(--pal-ivory);
+  --ink: var(--pal-black);
+  --stone: var(--pal-taupe);
+  --quiet: var(--pal-gray);
+  --tint: var(--pal-taupe);
   --serif: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --hv-ground: #111111;
+  --hv-ground: var(--pal-black);
   background: var(--hv-ground);
   color: var(--ink);
   font-family: var(--sans);
@@ -47,7 +47,7 @@
 
 .line {
   margin: 16px 0 0;
-  font-size: 15px;
+  font-size: 15.0px;
   line-height: 1.5;
   color: var(--quiet);
   max-inline-size: 44ch;
@@ -74,7 +74,7 @@
   background: var(--surface);
   font-size: 11.5px;
   letter-spacing: 0.05em;
-  color: #232323;
+  color: var(--pal-charcoal);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -102,7 +102,7 @@
   margin: 0;
   padding: 14px 18px;
   border-block-end: 1px solid var(--stone);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -120,9 +120,9 @@
   font-size: 11px;
   letter-spacing: 0;
   text-transform: none;
-  color: #232323;
-  border-block-end: 1px solid rgb(216 208 194 / 55%);
-  border-inline-end: 1px solid rgb(216 208 194 / 55%);
+  color: var(--pal-charcoal);
+  border-block-end: 1px solid var(--pal-taupe);
+  border-inline-end: 1px solid var(--pal-taupe);
 }
 
 .field:nth-child(2n) {
@@ -142,7 +142,7 @@
   border-block-start: 0;
   background: var(--ink);
   color: var(--surface);
-  font-size: 13px;
+  font-size: 13.0px;
   font-weight: 500;
 }
 
@@ -181,7 +181,7 @@
 
   .chip {
     padding: 6px 10px;
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .bus {
@@ -195,7 +195,7 @@
 
   .field {
     padding: 10px 14px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .out {
@@ -205,5 +205,38 @@
 }
 
 /* Section title carries its own colour from the ground, independent of any blanket heading rule */
-.root { --on-ground: #F2EEE8; }
-.title { color: var(--on-ground); }
+.root { --on-ground: var(--pal-ivory); }
+.title { color: var(--pal-black); }
+
+/* Ivory band: text reads in ink, never in ivory or taupe. */
+.line { color: var(--pal-charcoal) !important; }
+
+/* ===== Design pass 2026-12-08: band 3, ivory with a stone taupe mat ==========
+   The flow sits on stone taupe so the sheet and the chips are the light surface,
+   and the section names itself ETA Invoicing in the copy column. */
+.root { background: var(--pal-ivory); color: var(--pal-black); border-block-start: 0; }
+.sectionName {
+  margin: 0 0 14px; padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--pal-taupe);
+  font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--pal-charcoal);
+}
+.title { color: var(--pal-black); font-weight: 500; }
+.line { color: var(--pal-charcoal); }
+.stage { background: var(--pal-taupe); padding: clamp(18px, 2.6vw, 32px); }
+.chip { background: var(--pal-ivory); border-color: var(--pal-charcoal); color: var(--pal-black); font-size: 12.0px; }
+.bus { stroke: var(--pal-charcoal); }
+.record { background: var(--pal-ivory); border-color: var(--pal-charcoal); }
+.recordHead { color: var(--pal-black); border-block-end-color: var(--pal-taupe); }
+.field { color: var(--pal-charcoal); font-size: 12.0px; }
+
+/* Specificity pass: the lane's blanket heading rules sit on the root, so the
+   section title is named by id here rather than left to cascade order. */
+#integration-title { color: var(--pal-black) !important; }
+
+/* Owner design application, 2026-12-08. */
+
+.root { --hv-ground:var(--pal-ivory); color:var(--pal-black); }
+.title { color:var(--pal-black); text-wrap:balance; }
+.line { color:var(--pal-charcoal); font-size:15px; }
+
