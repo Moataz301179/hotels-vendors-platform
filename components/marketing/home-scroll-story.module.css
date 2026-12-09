@@ -204,3 +204,10 @@ button.offer { display: block; }
 .carouselControls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .carouselBtn { min-width: 44px; min-height: 44px; padding: 0 18px; border: 1px solid var(--pal-taupe); border-radius: 8px; background: transparent; color: var(--pal-ivory); font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s; }
 .carouselBtn:hover { background: var(--pal-charcoal); }
+
+/* Contrast fix (2026-12-10): small labels on ivory cards go charcoal, and
+   trail node titles on the charcoal ground go ivory. The dark detail
+   variant keeps its taupe labels on black. */
+.detail small, .sheet small, .core small, .gap { color: var(--pal-charcoal); }
+.detail[data-dark="1"] small { color: var(--pal-taupe); }
+.node p { color: var(--pal-ivory); }
