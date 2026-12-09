@@ -427,3 +427,21 @@
   .cellItem { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .plate { width: min(100%, 346px); margin-inline: auto; }
 }
+
+/* Defect fixes: pinned region heights (identical block and total position at
+   every stage), board labels at Charcoal on Ivory, unclipped quantity inputs. */
+.stageTitle { height: 25px; }
+.headRow { color: var(--pal-charcoal); }
+.footLabel { color: var(--pal-charcoal); }
+.cellOpening { color: var(--pal-charcoal); }
+.cellStatus { white-space: nowrap; height: 44px; display: flex; align-items: center; }
+.cellItem { white-space: nowrap; overflow: hidden; }
+.stepper input { flex: none; appearance: textfield; -moz-appearance: textfield; padding: 0 2px; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+@media (min-width: 720px) {
+  .controls { height: 70px; }
+  .headRow { height: 30px; align-items: center; }
+  .foot { height: 161px; align-content: start; }
+}
+.board .provenance { min-height: 23px; }
+.board[data-stage="1"] .cellOpening { color: var(--pal-charcoal); }

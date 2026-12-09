@@ -211,3 +211,19 @@ Decisions (each taken without stopping, per instructions):
 | Block height at 390 | PASS | 1,543px, under the 1,600px target, every stage working with nothing behind a toggle |
 
 Benchmark decisions: the plan-area box is fixed-height at both widths (520px desktop rows area, 328px at 390) and scrolls internally only on the small screen; the plate fills its column by flex at 1440 and is the 346x260 band at 390 directly above the board; the single authored animation is the 320ms ease-out count on landing at the awarded stage, with the winning supplier cells taking the Sage mark at that stage; all other transitions removed.
+
+
+## Four-defect block results (on e2d5005b)
+
+| # | Result | Evidence |
+|---|---|---|
+| 1 Leakage empty band | PASS | Bottom band 24px at 1440 and 16px at 390 (ceilings after trimming 45px and 40px of bottom space); tallest internal gap 24px at both widths |
+| 2 Solver height across stages | PASS | 1,290px at all five stages at 1440 and 1,543px at all five at 390, live and dev; every board region height is now pinned (stage title 25px, controls 70px, header row 30px, rows box 520px/328px, foot 161px desktop), so no stage can grow the block regardless of font metrics |
+| 3 Total box position | PASS | Total block rect identical at all five stages at each width (1440: x632 y2492 w178 h70; 390: x38 w133 h58, page-absolute y constant across stages in the same scroll position) |
+| 4 Board label contrast | PASS | Every board label measures 13.6:1 (Charcoal #232323 on Ivory #F2EEE8): column headers, Plan total label, field labels, stage title, opening-stock lines, status lines; surface colour unchanged |
+| 5 Count proof | PASS | In-page 50ms recorder from the Awarded click: 19,968.91 at +62ms descending monotonically through 19,882.63 / 19,825.89 / 19,792.49 / 19,776.28 to 19,770.52 at +353ms, then flat to +850ms at both widths (first frame is the 20,040.96 objective in code); totals during the other three stages sampled constant at 19,770.52 — the count runs once, on the awarded stage only |
+| 6 Quantity fields | PASS | Native spinners removed; all ten number inputs (8 quantity + budget + floor) measure scrollWidth <= clientWidth at both widths, zero clipped |
+
+Note on defect 2/3 measurement: with settled waits the live build already measured
+identical rect heights; the pins above make that invariant structural rather than
+metric-dependent. Categories band, page plates and all other sections untouched.

@@ -74,3 +74,10 @@
     gap: 12px;
   }
 }
+
+/* Defect fix: bottom space trimmed so the tallest empty band inside the
+   section stays at or under 48px at both widths. */
+.shell { padding-block-end: 24px; }
+@media (max-width: 719px) {
+  .shell { padding-block-end: 16px; }
+}
