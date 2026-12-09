@@ -331,3 +331,44 @@ supplied, and deploys only when cleared.
 | Category tiles | PASS | Five scene photographs restored (affa5d84, deployed here); the other six tiles carry label and subcategories with no image element until approved photographs exist; /category-hotel-technology.webp remains unreferenced (no technology group in the catalogue) |
 | Registry search | PASS | Deep link /suppliers/registry?q=Mostafa server-renders 2 entries; typed search filters live (Mostafa: 2 of 326) |
 | Locale (report only) | REPORTED | The counters block is meant to follow the page locale like every other homepage heading (the section heading already does). Its three figure labels are currently English-only hardcodes while the heading renders in Arabic on the Arabic page — that mismatch is the observed defect. Copy unchanged per instruction |
+
+
+## Hero group (nine owner photographs) — built, not deployed
+
+All nine files downloaded from the supplied URLs into public/hero/source/ under
+the supplied filenames; every file's dimensions verified against the list
+(chess-floor 960x960, buffet-line 736x981, juice-dispensers 736x1104,
+kitchen-cold 736x1104, amenity-tray 736x1104, poolside 736x981,
+terrace-table 735x490, linen-store 736x920, lobby-marble 600x670). All nine are
+used, in the supplied order, chess-floor first. None was skipped: every download
+returned 200 at the stated dimensions, and the 600px frame cap fits every file
+at native width or below with no subject cropped out (cover crop is symmetric
+and central subjects survive in all nine; the terrace landscape plate crops its
+side margins in the portrait frame, table centre retained).
+
+Frame: 600x750 at desktop widths (aspect 4/5), 390x488 at 390px. Drawn image
+box equals the frame box at rest at both widths (settle transform pinned to
+none at rest; pointer tilt still applies on hover). Rotation reuses the existing
+pauseable machinery (first swap 4.2s, then 7s cadence, crossfade 1.2s,
+cubic-bezier(.22,.61,.36,1)); the tint is a brightness filter on the image
+itself so it moves with the plate; reduced motion holds the first frame.
+hero-entrance.jpg and hero-clean.jpeg no longer appear in the hero (both files
+remain in the repo; hero-clean remains the social preview). solver-decision.jpg
+is untouched in the solver. This commit is not merged and not deployed pending
+owner clearance.
+
+
+## Scroll cinema hero results
+
+The timer rotation is replaced by a scroll-driven camera: a 320vh sticky stage
+in which scroll progress drives each of the nine plates through a dolly
+(scale 1.12-to-1.00 or 1.00-to-1.12 alternating per frame) and a rotateY sweep
+(-8deg to +8deg across each frame's dwell) with 1.2s crossfades between
+frames. The tint is a brightness filter on the image itself, so it moves with
+the plate. Pausing freezes the camera; reduced motion disables the track
+(static first frame, no rotation). Frame is sized to the smallest plate:
+600x750 at desktop widths (viewport-height capped), 390x488 at 390px; the
+drawn image box equals the frame box at rest at both widths, and no plate is
+drawn wider than its source file. Measured live on the branch: active frame
+advances 0-2-4-6-8 across the track at both widths; reduced motion holds
+frame one (chess floor) after 9.5s of scrolling.
