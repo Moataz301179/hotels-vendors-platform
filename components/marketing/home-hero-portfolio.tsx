@@ -9,13 +9,19 @@ import styles from "./home-hero-portfolio.module.css";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
-/* One plate: the hotel entrance, portrait 720 by 900, the approved hero
-   photograph. Served through next/image capped at its native 720px width. */
+/* The hero group: nine owner photographs in the order supplied, chess floor
+   first. One plate is drawn at a time inside a frame sized to the smallest
+   file (600px), so nothing is ever upscaled and no subject is cropped out. */
 const HERO_FRAMES = [
-  {
-    src: "/hero-clean.jpeg",
-    title: "Accounting stops re-keying. One file, cost code and tax fields filled.",
-  },
+  { src: "/hero/source/chess-floor.jpeg", title: "Hotel lobby, at the door." },
+  { src: "/hero/source/buffet-line.jpeg", title: "Buffet service, ready before guests arrive." },
+  { src: "/hero/source/juice-dispensers.jpeg", title: "Juice dispensers, breakfast service." },
+  { src: "/hero/source/kitchen-cold.jpeg", title: "Cold kitchen, preparation for service." },
+  { src: "/hero/source/amenity-tray.jpeg", title: "Guest amenities, prepared for arrival." },
+  { src: "/hero/source/poolside.jpeg", title: "Poolside service." },
+  { src: "/hero/source/terrace-table.jpeg", title: "Terrace dining." },
+  { src: "/hero/source/linen-store.jpeg", title: "Linen store, folded and counted." },
+  { src: "/hero/source/lobby-marble.jpeg", title: "Marble lobby desk." },
 ] as const;
 
 export function HomeHeroPortfolio({
@@ -95,19 +101,16 @@ export function HomeHeroPortfolio({
     >
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div ref={groundRef} className={styles.ground} aria-hidden="true">
-        <CinemaPlate
-          src="/hero-clean.jpeg"
-          priority
-          sizes="100vw"
-          className={styles.frameWide}
-          style={{ height: "100%" }}
-        />
-        <CinemaPlate
-          src="/hero-entrance.jpg"
-          sizes="100vw"
-          className={styles.frameNarrow}
-          style={{ height: "100%" }}
-        />
+        {HERO_FRAMES.map((frame, index) => (
+          <div key={frame.src} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
+            <CinemaPlate
+              src={frame.src}
+              priority={index === 0}
+              sizes="(max-width: 720px) 100vw, 600px"
+              style={{ height: "100%" }}
+            />
+          </div>
+        ))}
       </div>
 
       <div className={styles.heroStage}>

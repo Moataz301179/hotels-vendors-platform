@@ -1066,7 +1066,7 @@
 /* Hero frame job: drawn width equals the column exactly (no settle scale on
    the hero plates); the portrait file only where its native 720px can fill
    the frame, the landscape file above that width. */
-.ground img { transform: none !important; }
+
 @media (max-width: 720px) {
   .frameWide { display: none; }
   .frameNarrow { display: block; }
@@ -1077,3 +1077,24 @@
   .frameNarrow { display: none; }
   .titleStrip h1 { color: var(--pal-black); }
 }
+
+/* Hero group: one frame sized to the smallest plate (600px wide, 4/5), nine
+   plates crossfading on the rotation clock. The tint is a brightness filter
+   on the image itself, so it moves with the plate and never separately.
+   The headline sits on its own black band over the plate top. */
+.ground { width: min(600px, 100%); height: auto; aspect-ratio: 4 / 5; margin-inline: auto; }
+.frameSlide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s cubic-bezier(.22, .61, .36, 1); pointer-events: none; }
+.frameSlide[data-on="1"] { opacity: 1; pointer-events: auto; }
+.frameSlide .plate { height: 100%; }
+.ground img { filter: brightness(.86); object-position: 50% 50%; }
+.titleStrip { width: fit-content; max-width: calc(100% - 32px); margin-inline: auto; background: var(--pal-black); padding: 18px 24px; }
+.titleStrip h1 { color: var(--pal-ivory); }
+@media (prefers-reduced-motion: reduce) {
+  .frameSlide { transition: none; }
+}
+.ground .frameSlide img { transform: none; }
+/* Hero group rest state: drawn box equals the frame exactly; the pointer
+   tilt (inline transform) still applies on hover. */
+.ground .frameSlide .plate[data-seen="1"] img, .ground .frameSlide img { transform: none; }
+.ground .frameSlide [data-seen="1"] img { transform: none; }
+.titleStrip { margin-top: 84px; }
