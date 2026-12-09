@@ -193,3 +193,21 @@ Decisions (each taken without stopping, per instructions):
 | C5 Image widths | PASS | deviceSizes no longer include 3840; every image carries explicit sizes at or under its file width; measured rendered-versus-natural clean at 1440 and 390 (one third-party supplier logo file is 61px and renders at 89px in the strip at 390 — the file itself is the limit) |
 | C6 Drawer + full stop | PASS | Close button 44x44 at x328 y81 with visible Charcoal icon and label "Close navigation menu"; "Less purchasing in chat threads." carries its full stop |
 | D Verify | PASS | Headings, empty bands, block heights, stage geometry, plate widths, five stage captures, census on /, /hovin, /catalog at both widths, image-vs-natural list and drawer capture all measured in the verification run; tsc, 211 test files / 1057 tests, build and palette guard (source and built) pass |
+
+
+## Solver benchmark results
+
+| Acceptance | Result | Evidence |
+|---|---|---|
+| Block height identical across five stages | PASS | 1,288px at 1440 and 1,543px at 390 at every stage; document height constant (no reflow) |
+| Total bounding box identical | PASS | x, width and height identical at every stage at both widths (y differs only by page scroll position between first measure and later clicks) |
+| Count runs once, only on awarded | PASS | Mid-count samples 19,865.28 (1440) and 19,842.77 (390) between the 20,040.96 objective and the 19,770.52 awarded figure at about 80ms; final at 500ms; reduced-motion context shows 19,770.52 at 60ms |
+| No loading/skeleton elements | PASS | 0 elements with skeleton/spinner/loading classes |
+| Plate geometry | PASS | 1440: drawn 390px = column 390px, height fills the column beside the board (bottom 20px above board bottom, the board padding); 390: 346x260px drawn = file rendition 346px, inside its 350px column |
+| Stage rail one row at 390 | PASS | One distinct button top at both widths; rail is a single track line with completed stages check-marked |
+| Tallest empty band in block | PASS | 20px at both widths |
+| Beats at 390 | PASS | Exactly one beat visible (the current stage's), the rest kept in the DOM for wider widths; all beats visible at 1440 |
+| Plan rows at 390 | PASS | Eight rows at 40px pitch, stepper buttons 32px, inside the fixed 328px scroll box (the only scroller in the block) |
+| Block height at 390 | PASS | 1,543px, under the 1,600px target, every stage working with nothing behind a toggle |
+
+Benchmark decisions: the plan-area box is fixed-height at both widths (520px desktop rows area, 328px at 390) and scrolls internally only on the small screen; the plate fills its column by flex at 1440 and is the 346x260 band at 390 directly above the board; the single authored animation is the 320ms ease-out count on landing at the awarded stage, with the winning supplier cells taking the Sage mark at that stage; all other transitions removed.

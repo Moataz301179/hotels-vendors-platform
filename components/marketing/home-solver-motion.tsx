@@ -12,7 +12,7 @@
  * live-engine claim, no status label.
  */
 
-import { useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { CinemaPlate } from "./cinema-plate";
 
@@ -135,6 +135,41 @@ export function HomeSolverMotion({
       [sku]: Number.isFinite(value) ? Math.max(0, Math.min(999, Math.trunc(value))) : 0,
     }));
 
+  const [displayedTotal, setDisplayedTotal] = useState(planTotal);
+  const landedRef = useRef(false);
+
+  /* The one authored moment: on landing on the awarded stage, the total counts
+     once from the pre-award objective to the awarded figure, 320ms ease-out.
+     Reduced motion shows the final figure at once. Nothing else animates. */
+  useEffect(() => {
+    if (stage !== 4) {
+      landedRef.current = false;
+      setDisplayedTotal(planTotal);
+      return;
+    }
+    if (landedRef.current) {
+      setDisplayedTotal(planTotal);
+      return;
+    }
+    landedRef.current = true;
+    const target = planTotal;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplayedTotal(target);
+      return;
+    }
+    const from = Number(SOLVER_DEMO_RUN.objectiveEgp);
+    const start = performance.now();
+    let raf = 0;
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / 320);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setDisplayedTotal(from + (target - from) * eased);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [stage, planTotal]);
+
   const reset = () => {
     setQuantities(initialQuantities());
     setBudget(String(DEFAULT_BUDGET));
@@ -157,7 +192,7 @@ export function HomeSolverMotion({
           <p className={styles.line}>{t.line}</p>
         </div>
         <div className={styles.copy}>
-          <ol className={styles.beats}>
+          <ol className={styles.beats} data-activebeat={stage <= 1 ? 0 : stage === 2 ? 1 : 2}>
             {t.beats.map((label, index) => (
               <li key={label} className={styles.beatItem}>
                 <span className={styles.beatMark} aria-hidden="true" />
@@ -168,8 +203,7 @@ export function HomeSolverMotion({
               </li>
             ))}
           </ol>
-          <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 420px" className={styles.plate} style={{ height: 210 }} />
-          <p className={styles.provenance}>{t.provenance}</p>
+          <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 420px" className={styles.plate} />
         </div>
 
         <div className={styles.board} data-stage={stage}>
@@ -177,7 +211,7 @@ export function HomeSolverMotion({
           <div className={styles.stages} role="group" aria-label={t.stagesLabel}>
             {t.stages.map((label, index) => (
               <button key={label} type="button" className={styles.stageBtn} aria-pressed={stage === index} data-on={stage === index ? "1" : "0"} onClick={() => setStage(index)}>
-                {label}
+                {index < stage ? "✓ " : ""}{label}
               </button>
             ))}
           </div>
@@ -266,7 +300,7 @@ export function HomeSolverMotion({
           <div className={styles.foot}>
             <div className={styles.totalBlock}>
               <span className={styles.footLabel}>{t.planTotal}</span>
-              <span className={styles.totalValue}>{money(planTotal)}</span>
+              <span className={styles.totalValue}>{money(displayedTotal)}</span>
             </div>
             <div className={styles.statusBlock} aria-live="polite">
               <p data-ok={overBy <= 0 ? "1" : "0"}>
@@ -281,6 +315,7 @@ export function HomeSolverMotion({
               {t.createAccount}
             </Link>
           </div>
+          <p className={styles.provenance}>{t.provenance}</p>
         </div>
       </div>
     </section>
