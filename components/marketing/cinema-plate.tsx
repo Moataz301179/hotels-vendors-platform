@@ -18,6 +18,7 @@ export function CinemaPlate({
   priority = false,
   sizes = "100vw",
   unoptimized = false,
+  objectPosition,
 }: {
   src: string;
   alt?: string;
@@ -26,6 +27,7 @@ export function CinemaPlate({
   priority?: boolean;
   sizes?: string;
   unoptimized?: boolean;
+  objectPosition?: string;
 }) {
   const plateRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -60,7 +62,7 @@ export function CinemaPlate({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
     >
-      <Image ref={imgRef} src={src} alt={alt} fill priority={priority} sizes={sizes} unoptimized={unoptimized} className={styles.img} />
+      <Image ref={imgRef} src={src} alt={alt} fill priority={priority} sizes={sizes} unoptimized={unoptimized} className={styles.img} style={objectPosition ? { objectPosition } : undefined} />
     </div>
   );
 }

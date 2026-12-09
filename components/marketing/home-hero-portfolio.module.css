@@ -962,3 +962,11 @@
   .brandMark { height: 34px; }
   .brandName { font-size: 19px; letter-spacing: .06em; }
 }
+
+/* Owner pass 2026-12-09 (third): hero fits a 900px viewport. */
+.hero { --heroStageH: clamp(340px, 44vh, 460px); }
+.titleStrip { padding-block: 16px 20px; }
+
+@media (max-width: 900px) {
+  .hero { --heroStageH: clamp(300px, 38svh, 340px); }
+}

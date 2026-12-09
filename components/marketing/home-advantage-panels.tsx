@@ -47,8 +47,8 @@ const COPY = {
     panels: [
       {
         number: "01",
-        h3: "One requirement goes to every supplier, so the quotes compare on the same list.",
-        line: "Every supplier answers the same list, so no supplier quotes a different specification.",
+        h3: "Every supplier prices the same requirement.",
+        line: "One requirement goes to every supplier, and every offer prices it, so no supplier quotes a different specification.",
       },
       {
         number: "02",
@@ -134,8 +134,8 @@ const COPY = {
     panels: [
       {
         number: "01",
-        h3: "يصل متطلب واحد إلى كل مورد، فتُقارن العروض على القائمة نفسها.",
-        line: "يجيب كل مورد على القائمة نفسها، فلا يقدّم أي مورد مواصفة مختلفة.",
+        h3: "كل مورد يسعّر المتطلب نفسه.",
+        line: "يُرسل متطلب واحد إلى كل الموردين، ويسعّره كل عرض، فلا يقدّم أي مورد مواصفة مختلفة.",
       },
       {
         number: "02",
@@ -417,7 +417,7 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
       src: panel.number,
       alt: panel.h3,
       caption: [COPY.en.panels[index].h3, COPY.ar.panels[index].h3],
-      visual: <div className={styles.panelInner} data-tone="paper"><p className={styles.line}>{panel.line}</p>{index === 0 ? <CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 100vw, 1100px" className={styles.plate} /> : null}<div className={styles.stage}>{screens[index]}</div></div>,
+      visual: <div className={styles.panelInner} data-tone="paper"><p className={styles.line}>{panel.line}</p>{index === 0 ? <div className={styles.plateRow}><CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 50vw, 560px" className={styles.plate} objectPosition="18% 38%" /><CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 50vw, 560px" className={styles.plate} objectPosition="82% 38%" /></div> : null}<div className={styles.stage}>{screens[index]}</div></div>,
     }))} /></div>
   </section>;
 }

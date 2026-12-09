@@ -106,8 +106,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Engineering & maintenance",
     categories: [],
     subcategories: ["Replacement parts", "Building systems"],
-    image: "/atelier-people.webp",
-    imageAlt: "Hotel team member reviewing maintenance systems on a laptop",
+    image: "/atelier-lobby.jpg",
+    imageAlt: "Grand hotel lobby interior",
   },
   {
     code: "05",
@@ -126,8 +126,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Hotel services",
     categories: [],
     subcategories: ["Staffing", "Specialist services"],
-    image: "/catalog/facility-service.jpg",
-    imageAlt: "Hospitality specialist reviewing service linens and tableware",
+    image: "/hv-procurement-team.webp",
+    imageAlt: "Hotel staff reviewing an order together",
   },
   {
     code: "07",
@@ -136,8 +136,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Safety & compliance",
     categories: [],
     subcategories: ["Fire safety", "First aid"],
-    image: "/hovin-delivery-verification.png",
-    imageAlt: "Hotel staff inspecting a delivery at the entrance",
+    image: "/atelier-people.webp",
+    imageAlt: "Hotel team member reviewing records on a laptop",
   },
   {
     code: "08",
@@ -156,8 +156,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Uniforms & workwear",
     categories: ["STAFF_UNIFORMS"],
     subcategories: ["Staff uniforms", "Workwear"],
-    image: "/hv-procurement-team.webp",
-    imageAlt: "Hotel staff in workwear reviewing an order together",
+    image: "/hovin-delivery-verification.png",
+    imageAlt: "Hotel staff in uniform inspecting a delivery",
   },
 ];
 

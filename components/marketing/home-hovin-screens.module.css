@@ -152,3 +152,5 @@
 .item { min-height:44px; }
 .search i { animation:none; }
 
+/* Owner pass 2026-12-09 (third): active phone segment takes the brand purple. */
+.seg i { background: var(--hovin-brand); }

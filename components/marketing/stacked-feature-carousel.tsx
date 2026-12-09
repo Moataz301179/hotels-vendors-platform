@@ -27,7 +27,7 @@ function pose(offset: number, count: number) {
     // the card that just left the front flips to the back of the stack
     return { y: 0, opacity: 0 };
   }
-  return { y: -o * 8, opacity: offset === 0 ? 1 : 0 };
+  return { y: 0, opacity: offset === 0 ? 1 : 0 };
 }
 
 export function StackedFeatureCarousel({ slides, scrollLinked = false, label }: Props) {

@@ -28,3 +28,7 @@
 .root { padding-top: 0; }
 .stack { justify-items: stretch; }
 .card { width: 100%; }
+
+/* Owner pass 2026-12-09 (third): one deck, aligned rails. */
+.stack { align-items: stretch; }
+.card { align-self: stretch; }

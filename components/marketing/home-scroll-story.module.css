@@ -194,3 +194,8 @@ button.offer { display: block; }
 /* Owner pass 2026-12-09: categories carry no photograph; typographic rows. */
 .cat { padding: 16px 0; }
 .catMeta { display: block; padding-top: 6px; font-size: 13px; color: var(--pal-charcoal); }
+
+/* Owner pass 2026-12-09 (third): categories size to content, no clipping. */
+.catsBand { overflow: visible; margin-bottom: 0; padding-block: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px); }
+.cats { padding-bottom: clamp(40px, 5vw, 64px); }
+.catsIntro { margin-bottom: 20px; }

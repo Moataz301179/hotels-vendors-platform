@@ -65,3 +65,7 @@
 .cam { min-height:470px; height:auto; }
 .cam :is(p,li) { font-size:15px; }
 
+/* Owner pass 2026-12-09 (third): item card stays on the phone screen. */
+.card { transform: none; }
+.splash b { color: var(--hovin-brand); }
+.card button { background: var(--hovin-brand); color: var(--pal-ivory); }

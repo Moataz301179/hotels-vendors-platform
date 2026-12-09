@@ -46,7 +46,7 @@ export function HomeHovinSection() {
       <div className={styles.sticky}>
         <div className={styles.shell}>
           <div className={styles.copy}>
-            <Image className={styles.logo} src="/brand/hovin/wordmark-ivory.png" alt="HOVIN" width={900} height={276} priority />
+            <Image className={styles.logo} src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={900} height={276} priority />
             <p className={styles.note}>See how dock teams and buyers interact with purchase records on mobile.</p>
             <ul className={styles.list}>
               {ITEMS.map((it, i) => (
@@ -83,7 +83,7 @@ export function HomeHelpLine() {
   if (isArabic) return null;
   return (
     <p className={styles.help}>
-      For questions about your account or an order, <Link href="/contact">contact us</Link>.
+      Questions about your account or an order? <Link href="/contact">Contact us</Link>.
     </p>
   );
 }
