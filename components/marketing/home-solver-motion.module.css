@@ -382,3 +382,48 @@
 
 /* Second fix block: no empty band over 48px inside the solver block. */
 .shell { gap: clamp(24px, 3vw, 40px); padding-block: clamp(36px, 3.4vw, 48px); }
+
+/* Benchmark frame: fixed plan-area box, reserved digit widths, one track rail,
+   plate fills its column, compact 40px rows at 390. Nothing reflows per stage. */
+.shell { align-items: stretch; }
+.copy { display: flex; flex-direction: column; }
+.plate { flex: 1 1 auto; min-height: 220px; width: 100%; max-width: none; margin-inline: 0; pointer-events: none; }
+.rows { height: 520px; overflow-y: auto; }
+.cellUnit, .cellTotal { font-variant-numeric: tabular-nums; }
+.cellTotal { min-width: 8ch; }
+.totalValue { font-variant-numeric: tabular-nums; min-width: 10ch; display: inline-block; }
+.stepper button, .stageBtn, .create, .reset { transition: none; }
+.board[data-stage="4"] .cellSupplier { background: var(--pal-sage); color: var(--pal-black); border-radius: 6px; padding: 6px 0; font-weight: 700; }
+.stages { position: relative; }
+.stages::before { content: ""; position: absolute; left: 12px; right: 12px; top: 50%; height: 2px; background: var(--pal-taupe); }
+.stageBtn { position: relative; background: var(--pal-ivory); }
+.stageBtn[data-on="1"] { background: var(--pal-charcoal); }
+.board .provenance { color: var(--pal-charcoal); margin-top: 12px; }
+@media (max-width: 719px) {
+  .beats { min-height: 96px; }
+  .beatItem { display: none; }
+  .beats[data-activebeat="0"] .beatItem:nth-child(1) { display: flex; }
+  .beats[data-activebeat="1"] .beatItem:nth-child(2) { display: flex; }
+  .beats[data-activebeat="2"] .beatItem:nth-child(3) { display: flex; }
+  .plate { flex: none; height: 260px; min-height: 0; }
+  .rows { height: 328px; }
+  .row { padding: 4px 0; min-height: 40px; }
+  .stepper { width: 112px; }
+  .stepper button { width: 32px; min-height: 32px; }
+  .stepper input { width: 48px; min-height: 32px; }
+}
+
+/* Benchmark trims at 390: compact chrome so the block stays under 1600px,
+   rows at a true 40px pitch, plate drawn at its file width (346px). */
+@media (max-width: 719px) {
+  .shell { padding-block: 24px; gap: 16px; }
+  .beats { min-height: 78px; }
+  .board { padding: 18px; }
+  .controls { gap: 10px; }
+  .field { flex: 1 1 110px; }
+  .field input { width: 100%; }
+  .reset { padding: 0 14px; }
+  .row { height: 40px; padding: 4px 0; }
+  .cellItem { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plate { width: min(100%, 346px); margin-inline: auto; }
+}
