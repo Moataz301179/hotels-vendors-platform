@@ -8488,3 +8488,9 @@ html:has(.hv-notfound-page) > body {
 }
 
 /* Homepage colours are owned by app/palette.css and the section modules. */
+
+/* Register tone: dark intro over light options, locked colours only. */
+.hv-register-intro { background: var(--pal-black); }
+.hv-register-intro .hv-register-copy h1 { color: var(--pal-ivory); }
+.hv-register-intro .hv-register-copy p { color: var(--pal-taupe); }
+.hv-register-intro .hv-register-eyebrow { color: var(--pal-taupe); }

@@ -258,3 +258,32 @@ Screenshots: resting frame and mid-run stages (Supplier quotes, mid-count) at 14
 and 390 captured in the verification run; block heights during play identical at
 every stage (1,290px at 1440, 1,575px at 390 with transport controls, under the
 1,600px ceiling).
+
+
+## Hero, panel, register tone and signup routes results
+
+Decision (Job 2): the counters panel does not belong in the hero. The hero states the
+solution and the single sign-up action; counts are evidence and now sit in the Evidence
+block, read live from the database at request time with each label naming what it counts
+plus the read date. The live database catalogue is small (39 active products today);
+the 2,939-row public catalogue lives only in data/catalog-3k.json (NetworkCatalogItem
+is empty in the database), so the evidence figures are database-true, not JSON-derived.
+
+| # | Result | Evidence |
+|---|---|---|
+| 1 Hero width | PASS | Image drawn width equals hero width at 1440 (1440), 1024 (1024) and 390 (390), within 0px |
+| 2 Zero side gaps | PASS | Left and right offsets 0px at all three widths |
+| 3 Sampled contrast | PASS | Median sampled pixels behind the H1: 17.8:1 at 1440 (Ink on bright wall/sky), 14.0:1 at 1024, 7.0:1 at 390 (Ivory over the dark canopy) |
+| 4 Hero height | PASS | 923px at 1440 (unchanged from the live build), 734px at 390 (under 1,600) |
+| 5 Panel decision | PASS | Removed from hero (reads as a signup box; register is one click away); figures relocated to Evidence with live labels and read date |
+| 6 Live values | PASS | /api/v1/public-counts reads the database at request time (39 products, 1 supplier with stock, 5 areas at last read); served homepage HTML contains no hardcoded figures; values carry labels plus "Counted live from the catalogue database · Read {date/time}" |
+| 7 Register tone | PASS | Intro paints Rich Black #111111 with Ivory heading; options paint Ivory #F2EEE8, at 1440 and 390 |
+| 8 Provenance string | PASS | Zero occurrences rendered on / (English); solver copy keys deleted in both locales |
+| 9 Signup routes | PASS | Both signup pages no longer consult the session and serve their forms signed-in or out (contract spec updated); /login passes redirect_url through with "/" as the non-dashboard default; all three routes serve 200 to signed-out visits and the login handoff carries returnTo=/catalog when supplied |
+
+Crop decision (design skill): wide frames use the landscape sea-view suite
+(1920x1080) cropped to the frame at 50% 42% — the whole room subject survives a
+1.95:1 frame; at 720px and below the portrait entrance plate (720x900) fills its
+frame at native width with the doorway subject whole. Headline sits over the bright
+top of the wide plate in Ink and over the dark canopy of the portrait plate in Ivory;
+both measured against sampled pixels above.

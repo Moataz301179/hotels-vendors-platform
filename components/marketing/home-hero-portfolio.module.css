@@ -1045,3 +1045,35 @@
 .titleStrip .rule { background: var(--pal-taupe); }
 
 .dashMain .chartCard svg { fill: none; }
+
+/* Hero frame job: the plate fills the content column at every width. Wide
+   frames take the landscape file cropped to the frame; mobile takes the
+   portrait file. The headline sits over the bright top of the wide plate
+   (Ink) and over the dark canopy of the portrait plate (Ivory). */
+.ground { width: 100%; height: min(730px, calc(100svh - 170px)); aspect-ratio: auto; margin-inline: 0; }
+.frameWide { display: block; }
+.frameNarrow { display: none; }
+.ground img { object-position: 50% 42%; }
+.titleStrip { width: min(760px, calc(100% - 40px)); margin-inline: auto; justify-items: center; text-align: center; }
+.titleStrip h1 { color: var(--pal-black); }
+@media (max-width: 900px) {
+  .ground { height: clamp(360px, 50svh, 440px); }
+  .frameWide { display: none; }
+  .frameNarrow { display: block; }
+  .titleStrip h1 { color: var(--pal-ivory); }
+}
+
+/* Hero frame job: drawn width equals the column exactly (no settle scale on
+   the hero plates); the portrait file only where its native 720px can fill
+   the frame, the landscape file above that width. */
+.ground img { transform: none !important; }
+@media (max-width: 720px) {
+  .frameWide { display: none; }
+  .frameNarrow { display: block; }
+  .titleStrip h1 { color: var(--pal-ivory); }
+}
+@media (min-width: 721px) {
+  .frameWide { display: block; }
+  .frameNarrow { display: none; }
+  .titleStrip h1 { color: var(--pal-black); }
+}

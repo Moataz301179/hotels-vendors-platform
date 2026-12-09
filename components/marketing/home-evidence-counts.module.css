@@ -1,0 +1,44 @@
+/* Evidence counts: live catalogue figures on the dark evidence ground. */
+
+.root {
+  min-height: 132px;
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 4vw, 64px) 0;
+}
+
+.grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+}
+
+.grid dt {
+  margin: 0 0 6px;
+  color: var(--pal-taupe);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.grid dd {
+  margin: 0;
+  color: var(--pal-ivory);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  max-width: 1180px;
+  margin: 14px auto 0;
+  color: var(--pal-gray);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 719px) {
+  .grid dd {
+    font-size: 24px;
+  }
+}
