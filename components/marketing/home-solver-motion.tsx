@@ -1,329 +1,274 @@
 "use client";
 
 /**
- * Section 3 of the reordered deck: the solver, as motion.
+ * The solver, operable.
  *
- * One recorded run, three beats, on one board. Nothing is replaced between
- * beats: the same eight lines stay, the five answers arrive on them, and the
- * plan settles onto the same lines. That is the point of the section, so the
- * layout must not swap screens.
- *
- * Labels are limited to the six the copy defines: Item, Qty, Unit, Line total,
- * Awarded total, Checks passed. No option cards, no comparison grid, no status
- * chips, no disclaimers.
- *
- * The run data is the same recorded run the removed solver demo used (eight lines,
- * five suppliers A-E, awarded 19,770.52, 103 checks). It is repeated here
- * rather than imported so this section can ship without touching the demo.
- *
- * Scroll drives it through a CSS custom property-free path: a rAF-throttled
- * scroll listener writes one progress value and everything is derived from it.
- * `progress` is a prop so a static frame can be rendered for reduced motion,
- * for a still, or for a frame grab.
- *
- * Locale is a prop; the layout is real RTL through logical properties.
+ * One requirement goes to every supplier on the same list. The visitor changes
+ * the requirement here: quantity per line, the budget, and the minimum quantity
+ * per line. The plan recomputes from the recorded engine run behind this page
+ * (solver-demo-run): awarded unit prices and suppliers per line, stock minimums
+ * from the recorded request, budget checked against the plan total.
+ * Nothing is claimed beyond what the inputs produce: no savings figure, no
+ * live-engine claim, no status label.
  */
 
-import { useEffect, useRef, useState } from "react";
-
+import { useState } from "react";
+import Link from "next/link";
 import { CinemaPlate } from "./cinema-plate";
+
+import { SOLVER_DEMO_RUN } from "./solver-demo-run";
 import styles from "./home-solver-motion.module.css";
 
 type Locale = "en" | "ar";
 
-type Line = {
-  id: string;
-  name: { en: string; ar: string };
-  qty: number;
-  unit: number;
-  total: number;
-  /** index of the supplier (0-4 = A-E) that won this line */
-  awarded: number;
-};
-
-/* The recorded run. Eight lines in, five suppliers back, one plan out. */
-const LINES: Line[] = [
-  { id: "towels", name: { en: "Towels", ar: "مناشف" }, qty: 11, unit: 221.16, total: 2432.76, awarded: 3 },
-  { id: "chicken", name: { en: "Chicken", ar: "دجاج" }, qty: 43, unit: 208.97, total: 8985.71, awarded: 1 },
-  { id: "eggs", name: { en: "Eggs", ar: "بيض" }, qty: 22, unit: 4.65, total: 102.3, awarded: 1 },
-  { id: "oil", name: { en: "Sunflower oil", ar: "زيت عباد الشمس" }, qty: 15, unit: 76.67, total: 1150.05, awarded: 1 },
-  { id: "rice", name: { en: "Rice", ar: "أرز" }, qty: 39, unit: 29.16, total: 1137.24, awarded: 1 },
-  { id: "sheets", name: { en: "Bed sheets", ar: "شراشف سرير" }, qty: 18, unit: 300.96, total: 5417.28, awarded: 1 },
-  { id: "soap", name: { en: "Soap", ar: "صابون" }, qty: 50, unit: 6.64, total: 332, awarded: 1 },
-  { id: "tomatoes", name: { en: "Tomatoes", ar: "طماطم" }, qty: 11, unit: 19.38, total: 213.18, awarded: 3 },
-];
-
-const AWARDED_TOTAL = 19770.52;
-const CHECKS = 103;
-
 const COPY = {
   en: {
-    title: "The solver returns one plan.",
+    title: "The plan comes back inside your budget, your stock and your delivery date.",
     line: "One requirement goes to every supplier on the same list. The solver returns one plan that meets the budget, the stock minimum and the delivery window.",
     beats: ["The requirement", "Every supplier quote", "One plan"],
+    stages: ["Requirement", "Stock data", "Supplier quotes", "Checks", "Awarded plan"],
+    stagesLabel: "Solver stages",
     beatLines: [
       "Each line with its quantity and delivery date.",
       "Every approved supplier quotes on the same list.",
       "Every line meets the stock minimum and the budget, and all checks pass.",
     ],
-    close: "One plan, ready for approval.",
-    cols: ["Requested item", "Quantity", "Unit quoted", "Line total"],
-    awarded: "Awarded total",
-    checks: "Checks passed",
+    cols: ["Requested item", "Quantity", "Unit quoted", "Line total", "Supplier", "Stock minimum"],
+    budget: "Budget (EGP)",
+    floor: "Minimum quantity per line",
+    decrease: "Decrease quantity",
+    increase: "Increase quantity",
+    planTotal: "Plan total",
+    withinBudget: "Within budget",
+    overBudget: (amount: string) => `Over budget by EGP ${amount}`,
+    meetsMin: "Meets the stock minimum",
+    belowMin: "Below the stock minimum",
+    allMeet: "Every line meets the stock minimum.",
+    someBelow: (count: number) => `${count} ${count === 1 ? "line" : "lines"} below the stock minimum.`,
+    reset: "Reset",
+    createAccount: "Create account",
+    provenance: "Prices and awards come from the recorded engine run.",
   },
   ar: {
-    title: "المحرك يعيد خطة واحدة.",
+    title: "تعود الخطة ضمن ميزانيتك ومخزونك وموعد تسليمك.",
     line: "يصل متطلب واحد إلى كل مورد على القائمة نفسها. ويعيد المحرك خطة واحدة تستوفي الميزانية والحد الأدنى للمخزون ونافذة التسليم.",
     beats: ["المتطلب", "عرض كل مورد", "خطة واحدة"],
+    stages: ["المتطلب", "بيانات المخزون", "عروض الموردين", "الفحوص", "الخطة المعتمدة"],
+    stagesLabel: "مراحل المحرك",
     beatLines: [
       "كل بند بكميته وموعد تسليمه.",
       "كل مورد معتمد يعرض على القائمة نفسها.",
       "كل بند يستوفي الحد الأدنى للمخزون والميزانية، وتنجح كل الفحوص.",
     ],
-    close: "خطة واحدة، جاهزة للاعتماد.",
-    cols: ["البند المطلوب", "الكمية", "سعر الوحدة المعروض", "إجمالي البند"],
-    awarded: "إجمالي الترسية",
-    checks: "الفحوص الناجحة",
+    cols: ["البند المطلوب", "الكمية", "سعر الوحدة المعروض", "إجمالي البند", "المورد", "الحد الأدنى للمخزون"],
+    budget: "الميزانية (جنيه)",
+    floor: "الحد الأدنى للكمية لكل بند",
+    decrease: "إنقاص الكمية",
+    increase: "زيادة الكمية",
+    planTotal: "إجمالي الخطة",
+    withinBudget: "ضمن الميزانية",
+    overBudget: (amount: string) => `تجاوز الميزانية بمبلغ ${amount} جنيه`,
+    meetsMin: "يستوفي الحد الأدنى للمخزون",
+    belowMin: "دون الحد الأدنى للمخزون",
+    allMeet: "كل البنود تستوفي الحد الأدنى للمخزون.",
+    someBelow: (count: number) => `${count} من البنود دون الحد الأدنى للمخزون.`,
+    reset: "إعادة تعيين",
+    createAccount: "إنشاء حساب",
+    provenance: "الأسعار والترسيات من التشغيل المسجل للمحرك.",
   },
-};
+} as const;
 
-const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
-const seg = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
-const ease = (t: number) => 1 - Math.pow(1 - t, 3);
-const money = (v: number) =>
-  v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const LINES = SOLVER_DEMO_RUN.allocation.map((line) => {
+  const request = SOLVER_DEMO_RUN.request.find((item) => item.sku === line.sku);
+  return {
+    sku: line.sku,
+    nameEn: line.nameEn,
+    nameAr: request?.nameAr ?? line.nameEn,
+    qty0: line.qty,
+    unit: Number(line.unit_price_egp),
+    supplier: String.fromCharCode(65 + Number(line.supplier_ref.slice(-1))),
+    parMin: request?.parMin ?? 1,
+  };
+});
 
-/* ---------- the progress map, all of it in one place ---------- */
-const MAP = {
-  head: [0.0, 0.04],
-  rows: [0.0, 0.05], // first row in, last row in
-  rowStagger: 0.013,
-  /* 0.14 - 0.28 holds: the requirement alone on screen */
-  offers: [0.28, 0.042], // first supplier, per-supplier stagger
-  offersSpan: 0.05,
-  /* 0.50 - 0.62 holds: five answers sitting on the lines */
-  plan: [0.62, 0.012], // first row, per-row stagger
-  planSpan: 0.10,
-  collapse: [0.66, 0.80],
-  total: [0.80, 0.95], // the count to the awarded total gets 0.15 of the track
-  note: [0.86, 0.95],
-  checks: [0.84, 0.97],
-  close: [0.94, 1.0],
-  beat1Out: [0.25, 0.30],
-  beat2In: [0.25, 0.30],
-  beat2Out: [0.57, 0.62],
-  beat3In: [0.57, 0.62],
-};
+const DEFAULT_BUDGET = Number(SOLVER_DEMO_RUN.objectiveEgp);
+const DEFAULT_FLOOR = 1;
+
+const initialQuantities = () =>
+  Object.fromEntries(LINES.map((line) => [line.sku, line.qty0]));
+
+const money = (value: number) =>
+  value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function HomeSolverMotion({
   locale = "en",
-  progress,
 }: {
   locale?: Locale;
   progress?: number;
 }) {
   const t = COPY[locale];
-  const rootRef = useRef<HTMLElement | null>(null);
-  const [scrolled, setScrolled] = useState(0);
+  const [quantities, setQuantities] = useState<Record<string, number>>(initialQuantities);
+  const [budget, setBudget] = useState(String(DEFAULT_BUDGET));
+  const [floor, setFloor] = useState(DEFAULT_FLOOR);
+  const [stage, setStage] = useState(0);
 
-  useEffect(() => {
-    if (progress !== undefined) return;
-    const el = rootRef.current;
-    if (!el) return;
+  const budgetValue = Number(budget) || 0;
+  const rows = LINES.map((line) => {
+    const qty = quantities[line.sku] ?? line.qty0;
+    const minimum = Math.max(line.parMin, floor);
+    return { ...line, qty, minimum, total: qty * line.unit, meets: qty >= minimum };
+  });
+  const planTotal = rows.reduce((sum, row) => sum + row.total, 0);
+  const overBy = planTotal - budgetValue;
+  const belowCount = rows.filter((row) => !row.meets).length;
 
-    const reduced =
-      typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setScrolled(1);
-      return;
-    }
+  const setQty = (sku: string, value: number) =>
+    setQuantities((current) => ({
+      ...current,
+      [sku]: Number.isFinite(value) ? Math.max(0, Math.min(999, Math.trunc(value))) : 0,
+    }));
 
-    // The motion plays once, inside the section, when it comes into view.
-    // No tall track and no pinned full screen: the section keeps its own height.
-    let raf = 0;
-    let started = 0;
-    let finished = false;
-    const DURATION = 1800;
-    const tick = (ts: number) => {
-      if (!started) started = ts;
-      const t = Math.min(1, (ts - started) / DURATION);
-      setScrolled(t);
-      if (t < 1) raf = window.requestAnimationFrame(tick);
-      else finished = true;
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && !finished && !raf) {
-            raf = window.requestAnimationFrame(tick);
-          }
-        }
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, [progress]);
-
-  const p = clamp01(progress !== undefined ? progress : scrolled);
-  const staticMode = progress !== undefined;
-
-  const headIn = ease(seg(p, MAP.head[0], MAP.head[1]));
-  const rowsIn = LINES.map((_, i) =>
-    ease(seg(p, MAP.rows[0] + i * MAP.rowStagger, MAP.rows[1] + i * MAP.rowStagger)),
-  );
-  const offerIn = (supplier: number) =>
-    ease(seg(p, MAP.offers[0] + supplier * MAP.offers[1], MAP.offers[0] + supplier * MAP.offers[1] + MAP.offersSpan));
-  const planIn = LINES.map((_, i) =>
-    ease(seg(p, MAP.plan[0] + i * MAP.plan[1], MAP.plan[0] + i * MAP.plan[1] + MAP.planSpan)),
-  );
-  const collapse = ease(seg(p, MAP.collapse[0], MAP.collapse[1]));
-  const totalIn = ease(seg(p, MAP.total[0], MAP.total[1]));
-  const noteIn = ease(seg(p, MAP.note[0], MAP.note[1]));
-  const checksIn = ease(seg(p, MAP.checks[0], MAP.checks[1]));
-  const closeIn = ease(seg(p, MAP.close[0], MAP.close[1]));
-
-  const beat0 = 1 - ease(seg(p, MAP.beat1Out[0], MAP.beat1Out[1]));
-  const beat1 = ease(seg(p, MAP.beat2In[0], MAP.beat2In[1])) * (1 - ease(seg(p, MAP.beat2Out[0], MAP.beat2Out[1])));
-  const beat2 = ease(seg(p, MAP.beat3In[0], MAP.beat3In[1]));
-  const beatOpacity = [beat0, beat1, beat2];
-
-  const shownTotal = AWARDED_TOTAL * totalIn;
+  const reset = () => {
+    setQuantities(initialQuantities());
+    setBudget(String(DEFAULT_BUDGET));
+    setFloor(DEFAULT_FLOOR);
+    setStage(0);
+  };
 
   return (
     <section
-      ref={rootRef}
       className={styles.root}
       dir={locale === "ar" ? "rtl" : "ltr"}
       lang={locale}
-      data-static={staticMode ? "true" : "false"}
       aria-labelledby="solver-motion-title"
     >
-      <div className={styles.track}>
-        <div className={styles.pin}>
-          <div className={styles.shell}>
-            <div className={styles.copy}>
-              <h2 id="solver-motion-title" className={styles.title}>
-                {t.title}
-              </h2>
-              <p className={styles.line}>{t.line}</p>
-              <ol className={styles.beats}>
-                {t.beats.map((label, index) => (
-                  <li
-                    key={label}
-                    className={styles.beatItem}
-                    data-active={beatOpacity[index] > 0.5}
-                    style={{ opacity: 1 }}
-                  >
-                    <span className={styles.beatMark} aria-hidden="true" style={{ transform: `scaleY(${0.35 + beatOpacity[index] * 0.65})` }} />
-                    <span className={styles.beatText}>
-                      <span className={styles.beatLabel}>{label}</span>
-                      <span
-                        className={styles.beatLine}
-                        style={{ opacity: 1 }}
-                      >
-                        {t.beatLines[index]}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 560px" className={styles.plate} style={{ height: 210 }} />
-            </div>
+      <div className={styles.shell}>
+        <div className={styles.copy}>
+          <h2 id="solver-motion-title" className={styles.title}>
+            {t.title}
+          </h2>
+          <p className={styles.line}>{t.line}</p>
+          <ol className={styles.beats}>
+            {t.beats.map((label, index) => (
+              <li key={label} className={styles.beatItem}>
+                <span className={styles.beatMark} aria-hidden="true" />
+                <span className={styles.beatText}>
+                  <span className={styles.beatLabel}>{label}</span>
+                  <span className={styles.beatLine}>{t.beatLines[index]}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 420px" className={styles.plate} style={{ height: 210 }} />
+          <p className={styles.provenance}>{t.provenance}</p>
+        </div>
 
-            <figure className={styles.stage}>
-              <div className={styles.beatLabel} aria-hidden="true">
-                {t.beats.map((label, index) => (
-                  <span key={label} className={styles.beatLabelText} style={{ opacity: beatOpacity[index] }}>
-                    {label}
-                  </span>
-                ))}
-              </div>
+        <div className={styles.board} data-stage={stage}>
+          <div className={styles.stages} role="group" aria-label={t.stagesLabel}>
+            {t.stages.map((label, index) => (
+              <button key={label} type="button" className={styles.stageBtn} aria-pressed={stage === index} data-on={stage === index ? "1" : "0"} onClick={() => setStage(index)}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className={styles.controls}>
+            <label className={styles.field}>
+              <span>{t.budget}</span>
+              <input
+                type="number"
+                inputMode="decimal"
+                min="0"
+                step="100"
+                value={budget}
+                onChange={(event) => setBudget(event.target.value)}
+              />
+            </label>
+            <label className={styles.field}>
+              <span>{t.floor}</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min="0"
+                step="1"
+                value={floor}
+                onChange={(event) =>
+                  setFloor(Math.max(0, Math.min(999, Number(event.target.value) || 0)))
+                }
+              />
+            </label>
+            <button type="button" className={styles.reset} onClick={reset}>
+              {t.reset}
+            </button>
+          </div>
 
-              <div className={styles.board}>
-                <div className={styles.headRow} style={{ opacity: headIn }}>
-                  <span className={styles.colItem}>{t.cols[0]}</span>
-                  <span className={styles.colNum}>{t.cols[1]}</span>
-                  <span className={styles.colNum} style={{ opacity: planIn[0] > 0 ? 1 : 0 }}>
-                    {t.cols[2]}
-                  </span>
-                  <span className={styles.colNum} style={{ opacity: planIn[0] > 0 ? 1 : 0 }}>
-                    {t.cols[3]}
-                  </span>
-                  <span className={styles.colTicks} />
-                </div>
+          <div className={styles.headRow} aria-hidden="true">
+            <span>{t.cols[0]}</span>
+            <span>{t.cols[1]}</span>
+            <span>{t.cols[2]}</span>
+            <span>{t.cols[3]}</span>
+            <span>{t.cols[4]}</span>
+            <span>{t.cols[5]}</span>
+          </div>
 
-                <div className={styles.rows}>
-                  {LINES.map((row, i) => (
-                    <div
-                      className={styles.row}
-                      key={row.id}
-                      style={{
-                        opacity: rowsIn[i],
-                        transform: `translateY(${(1 - rowsIn[i]) * 10}px)`,
-                      }}
+          <div className={styles.rows}>
+            {rows.map((row) => {
+              const name = locale === "ar" ? row.nameAr : row.nameEn;
+              return (
+                <div className={styles.row} key={row.sku}>
+                  <span className={styles.cellItem}>{name}</span>
+                  <span className={styles.stepper}>
+                    <button
+                      type="button"
+                      aria-label={`${t.decrease} ${name}`}
+                      onClick={() => setQty(row.sku, row.qty - 1)}
                     >
-                      <span className={styles.colItem}>{row.name[locale]}</span>
-                      <span className={`${styles.colNum} ${styles.qty}`}>{row.qty}</span>
-                      <span
-                        className={`${styles.colNum} ${styles.unit}`}
-                        style={{ opacity: planIn[i], transform: `translateY(${(1 - planIn[i]) * 6}px)` }}
-                      >
-                        {money(row.unit)}
-                      </span>
-                      <span
-                        className={`${styles.colNum} ${styles.total}`}
-                        style={{ opacity: planIn[i], transform: `translateY(${(1 - planIn[i]) * 6}px)` }}
-                      >
-                        {money(row.total)}
-                      </span>
-                      <span className={styles.colTicks} aria-hidden="true">
-                        {[0, 1, 2, 3, 4].map((supplier) => {
-                          const arrived = offerIn(supplier);
-                          const won = row.awarded === supplier;
-                          const opacity = won
-                            ? arrived * 0.42 + collapse * 0.58
-                            : arrived * 0.42 * (1 - collapse * 0.74);
-                          return (
-                            <i
-                              key={supplier}
-                              className={styles.tick}
-                              data-won={won && collapse > 0.5 ? "true" : "false"}
-                              style={{ opacity, transform: `scaleY(${0.5 + arrived * 0.5})` }}
-                            />
-                          );
-                        })}
-                      </span>
-                    </div>
-                  ))}
+                      −
+                    </button>
+                    <input
+                      type="number"
+                      inputMode="numeric"
+                      min="0"
+                      max="999"
+                      aria-label={`${t.cols[1]} ${name}`}
+                      value={row.qty}
+                      onChange={(event) => setQty(row.sku, Number(event.target.value))}
+                    />
+                    <button
+                      type="button"
+                      aria-label={`${t.increase} ${name}`}
+                      onClick={() => setQty(row.sku, row.qty + 1)}
+                    >
+                      +
+                    </button>
+                  </span>
+                  <span className={styles.cellUnit}>{money(row.unit)}</span>
+                  <span className={styles.cellTotal}>{money(row.total)}</span>
+                  <span className={styles.cellSupplier}>{row.supplier}</span>
+                  <span className={styles.cellStatus} data-ok={row.meets ? "1" : "0"}>
+                    <span aria-hidden="true">{row.meets ? "✓" : "✕"}</span>{" "}
+                    {row.meets ? t.meetsMin : t.belowMin}
+                  </span>
                 </div>
+              );
+            })}
+          </div>
 
-                <div className={styles.footRow}>
-                  <div className={styles.totalBlock}>
-                    <span className={styles.footLabel}>{t.awarded}</span>
-                    <span className={styles.totalValue} style={{ opacity: totalIn > 0.02 ? 1 : 0 }}>
-                      {money(shownTotal)}
-                    </span>
-                  </div>
-                  <div className={styles.checksBlock}>
-                    <span className={styles.footLabel}>{t.checks}</span>
-                    <span className={styles.checksValue} style={{ opacity: checksIn > 0.02 ? 1 : 0 }}>
-                      {Math.round(CHECKS * checksIn)}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-            </figure>
-
-            <p className={styles.close} style={{ opacity: closeIn, transform: `translateY(${(1 - closeIn) * 12}px)` }}>
-              {t.close}
-            </p>
+          <div className={styles.foot}>
+            <div className={styles.totalBlock}>
+              <span className={styles.footLabel}>{t.planTotal}</span>
+              <span className={styles.totalValue}>{money(planTotal)}</span>
+            </div>
+            <div className={styles.statusBlock} aria-live="polite">
+              <p data-ok={overBy <= 0 ? "1" : "0"}>
+                {overBy <= 0 ? t.withinBudget : t.overBudget(money(overBy))}
+              </p>
+              <p data-ok={belowCount === 0 ? "1" : "0"}>
+                {belowCount === 0 ? t.allMeet : t.someBelow(belowCount)}
+              </p>
+            </div>
+            <Link className={styles.create} href="/register?type=hotel">
+              {t.createAccount}
+            </Link>
           </div>
         </div>
       </div>

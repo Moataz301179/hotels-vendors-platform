@@ -25,7 +25,7 @@ function pose(offset: number, count: number) {
   const o = Math.min(offset, 3);
   if (offset === count - 1 && count > 2) {
     // the card that just left the front flips to the back of the stack
-    return { y: 0, opacity: 0 };
+    return { y: -28, opacity: 0 };
   }
   return { y: 0, opacity: offset === 0 ? 1 : 0 };
 }
@@ -37,6 +37,7 @@ export function StackedFeatureCarousel({ slides, scrollLinked = false, label }: 
   const root = useRef<HTMLDivElement | null>(null);
   const n = slides.length;
   const next = useCallback(() => setActive((a) => Math.min(a + 1, n - 1)), [n]);
+  const prev = useCallback(() => setActive((a) => Math.max(a - 1, 0)), []);
 
   const { scrollYProgress } = useScroll({ target: root, offset: ["start 0.85", "end 0.25"] });
   useMotionValueEvent(scrollYProgress, "change", (v) => {
@@ -81,6 +82,7 @@ export function StackedFeatureCarousel({ slides, scrollLinked = false, label }: 
           );
         })}
         <div className={styles.dots} role="tablist" aria-label={label} onClick={(event) => event.stopPropagation()}>
+        <button type="button" className={styles.navBtn} onClick={prev} aria-label={ar ? "السابق" : "Previous"}>← {ar ? "السابق" : "Previous"}</button>
         <AnimatePresence initial={false}>
           {slides.map((s, i) => (
             <button
@@ -95,6 +97,8 @@ export function StackedFeatureCarousel({ slides, scrollLinked = false, label }: 
             />
           ))}
         </AnimatePresence>
+        <button type="button" className={styles.navBtn} onClick={next} aria-label={ar ? "التالي" : "Next"}>{ar ? "التالي" : "Next"} →</button>
+        <span className={styles.count}>{ar ? `بطاقة ${active + 1} من ${n}` : `Card ${active + 1} of ${n}`}</span>
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@ const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8"
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
-  it("hero is one plate (hero-entrance.jpg): rotation machinery retained, a pause control that stops it, a poster preload", () => {
+  it("hero is one plate (hero-clean.jpeg): rotation machinery retained, a pause control that stops it, a preload", () => {
     const frames = hero.match(/src: "(\/[^"]+)"/g) ?? [];
     // One plate by the owner's design pass (2026-12-08): the rotation code stays
     // for a second frame, but a single frame is the shipped plate.
@@ -34,13 +34,14 @@ describe("approved homepage product story", () => {
     expect(hero).not.toContain("coverText");
   });
 
-  it("renders the spine in order: hero, solver, ETA invoicing, workspace, five cards, supplier strip, categories, purchase-record carousels, HOVIN, join network, help line", () => {
+  it("renders the spine in order: hero, what it costs you now, solver, five cards, ETA invoicing, workspace, supplier strip, categories, purchase-record carousels, HOVIN, join network, help line", () => {
     const order = [
       "<HomeHeroPortfolio",
+      "<HomeCostNow",
       "<HomeSolverMotion",
+      "<HomeAdvantagePanels",
       "<HomeIntegration",
       "<HomeWorkspace",
-      "<HomeAdvantagePanels",
       "<HomeSupplierStrip",
       "<HomeCategoryStrip",
       "<HomeScrollStory",
@@ -89,17 +90,17 @@ describe("approved homepage product story", () => {
     }
   });
 
-  it("assigns one photograph plate per named section, none to categories, and no chess plate anywhere", () => {
+  it("assigns the approved plates: hero entrance, solver decision, one buffet plate on deck card one, poolside on HOVIN, and no chess or lobby plate anywhere", () => {
     const solver = readFileSync("components/marketing/home-solver-motion.tsx", "utf8");
     const hovin = readFileSync("components/marketing/home-hovin.tsx", "utf8");
     const scroll = readFileSync("components/marketing/home-scroll-story.tsx", "utf8");
     const panels = readFileSync("components/marketing/home-advantage-panels.tsx", "utf8");
     expect(hero).toContain("/hero-entrance.jpg");
     expect(solver).toContain("/solver-decision.jpg");
-    expect(existsSync("public/solver-decision.jpg")).toBe(true);
+    expect(solver).toContain("SOLVER_DEMO_RUN");
     expect(panels).toContain("/buffet-line.jpg");
-    expect(hovin).toContain("/hovin-receiving-field.jpg");
-    expect(hovin).not.toContain("/poolside.jpg");
+    expect(hovin).not.toContain("/hovin-receiving-field.jpg");
+    expect(hovin).toContain("/poolside.jpg");
     // Categories carry hospitality photography (scene imagery), never catalogue
     // product shots: images come from the page's operating-area definitions.
     expect(scroll).toContain("a.image");
@@ -109,19 +110,21 @@ describe("approved homepage product story", () => {
     expect(page).not.toContain("/catalog/uniforms.jpg");
     expect(page).not.toContain("/category-guest-supplies.webp");
     expect(page).not.toContain("/category-engineering-ffe.webp");
+    expect(page).toContain("/catalog-approved-3k/");
     expect(page).not.toContain("/src-albatros-entrance.webp");
     expect(page).not.toContain("/src-joudyan-restaurant.webp");
     expect(page).toContain("/hero-clean.jpeg");
-    expect(page).toContain("/atelier-people.webp");
-    expect(page).toContain("/hovin-delivery-verification.png");
-    expect(page).toContain("/hv-procurement-team.webp");
+    expect(page).not.toContain("/atelier-people.webp");
+    expect(page).not.toContain("/hovin-delivery-verification.png");
+    expect(page).not.toContain("/hv-procurement-team.webp");
     for (const src of [hero, solver, hovin, scroll, panels, editorial]) {
       expect(src).not.toContain("hero-chess-plate");
+      expect(src).not.toContain("atelier-lobby");
       expect(src).not.toContain("knight-icon");
     }
   });
 
-  it("reads hero counters from the live catalogue rows and scopes the HOVIN purple to the HOVIN section", () => {
+  it("reads hero counters from the live catalogue rows and scopes the HOVIN purple to the wordmark and app icon", () => {
     const catalogLib = readFileSync("lib/catalog/real-supplier-catalog.ts", "utf8");
     const page = readFileSync("app/(marketing)/page.tsx", "utf8");
     expect(catalogLib).toContain("data/catalog-3k.json");
@@ -130,8 +133,8 @@ describe("approved homepage product story", () => {
     expect(palette).toContain("--hovin-brand: #7A4E9C");
     const hovinCss = readFileSync("components/marketing/home-hovin.module.css", "utf8");
     const hovinScreensCss = readFileSync("components/marketing/home-hovin-screens.module.css", "utf8");
-    expect(hovinCss).toContain("var(--hovin-brand)");
-    expect(hovinScreensCss).toContain("var(--hovin-brand)");
+    expect(hovinCss).not.toContain("var(--hovin-brand)");
+    expect(hovinScreensCss).not.toContain("var(--hovin-brand)");
     for (const file of ["home-hero-portfolio.module.css", "home-solver-motion.module.css", "home-scroll-story.module.css", "homepage-editorial.module.css", "public-nav.module.css"]) {
       expect(readFileSync("components/marketing/" + file, "utf8")).not.toContain("7A4E9C");
       expect(readFileSync("components/marketing/" + file, "utf8")).not.toContain("hovin-brand");

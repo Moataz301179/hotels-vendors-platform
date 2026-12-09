@@ -37,6 +37,24 @@ export function CinemaPlate({
     reducedRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, []);
 
+  useEffect(() => {
+    const plate = plateRef.current;
+    if (!plate || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            plate.dataset.seen = "1";
+            io.disconnect();
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(plate);
+    return () => io.disconnect();
+  }, []);
+
   const onMove = (event: PointerEvent<HTMLDivElement>) => {
     if (reducedRef.current) return;
     if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
@@ -47,11 +65,11 @@ export function CinemaPlate({
     if (rect.width === 0 || rect.height === 0) return;
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
-    img.style.transform = `scale(1.07) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translate3d(${(-px * 10).toFixed(1)}px, ${(-py * 8).toFixed(1)}px, 0)`;
+    img.style.transform = `scale(1.03) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translate3d(${(-px * 10).toFixed(1)}px, ${(-py * 8).toFixed(1)}px, 0)`;
   };
 
   const onLeave = () => {
-    if (imgRef.current) imgRef.current.style.transform = "scale(1.07)";
+    if (imgRef.current) imgRef.current.style.transform = "scale(1.03)";
   };
 
   return (

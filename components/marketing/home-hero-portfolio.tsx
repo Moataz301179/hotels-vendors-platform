@@ -9,20 +9,14 @@ import styles from "./home-hero-portfolio.module.css";
 
 export type ListedSupplierPhoto = { name: string; image: string };
 
-/* One plate, the owner's: hero-entrance.jpg, portrait. The stylesheet caps it at
-   736px so it can never stretch across the band, and the type sits on a charcoal
-   plate that meets it. No scrim, no second plate. */
+/* One plate: the hotel entrance, portrait 720 by 900, the approved hero
+   photograph. Served through next/image capped at its native 720px width. */
 const HERO_FRAMES = [
   {
     src: "/hero-entrance.jpg",
-    blurRight: false,
     title: "Accounting stops re-keying. One file, cost code and tax fields filled.",
   },
 ] as const;
-
-/* A 32x20 stand-in for the first plate, inlined in the page, so a cold load paints
-   the room straight away instead of a black frame while the full plate decodes. */
-const HERO_POSTER = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAUACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDOkZorcOSHOcZB4NLEzNGJMdBnGaSZlFkqc7iS3TtuFXIIQtvglfu461JRSszJczxS7VGJVVQeM963X2tbISqFvKToee9YKiWOzkBC7hLgHscL1HtV62nMmiQzLsMgAyemADg+tNEsqRjzAA5JB7VbLlY/8aKKQypG23nAI3gbSOMVJpt2V05yIoxiLd37seOtFFNAz//Z";
 
 export function HomeHeroPortfolio({
   belowStage,
@@ -34,26 +28,27 @@ export function HomeHeroPortfolio({
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
-  /* One brand per screen: while the hero is on screen its own lockup is the only
-     mark shown; the header keeps its menu, search and buttons and gets the mark
-     back once the hero leaves the viewport. */
+  const groundRef = useRef<HTMLDivElement>(null);
+  /* The plate settles as the page scrolls away: a small translate on the
+     ground wrapper, transform only, off under reduced motion. */
   useEffect(() => {
-    const el = heroRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          document.documentElement.dataset.heroInView = entry.isIntersecting ? "1" : "0";
-        }
-      },
-      { threshold: 0.12 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      delete document.documentElement.dataset.heroInView;
+    if (reduced) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = groundRef.current;
+        if (!el) return;
+        const y = Math.min(window.scrollY * 0.06, 48);
+        el.style.transform = `translateY(${y.toFixed(1)}px)`;
+      });
     };
-  }, []);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced]);
 
   /* The rotation is a moving thing on the page, so it can be paused (WCAG 2.2.2) and it
      never starts when the reader asks for reduced motion. */
@@ -100,27 +95,20 @@ export function HomeHeroPortfolio({
       data-hero-portfolio
     >
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
-      <div className={styles.ground} aria-hidden="true">
+      <div ref={groundRef} className={styles.ground} aria-hidden="true">
         <CinemaPlate
           key={HERO_FRAMES[frameIndex].src}
           src={HERO_FRAMES[frameIndex].src}
           priority
-          unoptimized
-          sizes="100vw"
+          sizes="(max-width: 900px) 92vw, 720px"
           style={{ height: "100%" }}
         />
       </div>
 
       <div className={styles.heroStage}>
-        <div className={styles.brandBlock}>
-          <Image src="/logo-icon.svg" alt="" width={48} height={48} className={styles.brandMark} />
-          <span className={styles.brandName}>HOTELS VENDORS</span>
-          <span className={styles.brandTag}>THE MARKET CHANGER</span>
-        </div>
-
         <div className={styles.titleStrip}>
           <span className={styles.rule} aria-hidden="true" />
-          <h1 id="home-hero-title">Know what suppliers charge before you approve the purchase.</h1>
+          <h1 id="home-hero-title">One requirement, priced by every supplier, before you commit.</h1>
         </div>
       </div>
 
@@ -180,12 +168,12 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
   return (
     <section className={styles.strip} data-section="supplier-strip" data-empty={listedSuppliers.length === 0 ? "true" : "false"} aria-labelledby="supplier-strip-title">
       <div className={styles.stripInner}>
-        <h2 id="supplier-strip-title" className={styles.stripTitle}>{T("Listed suppliers in the HV registry", "موردون مدرجون في سجل HV")}</h2>
+        <h3 id="supplier-strip-title" className={styles.stripTitle}>{T("Listed suppliers in the HV registry.", "موردون مدرجون في سجل HV")}</h3>
         <div className={styles.viewport}>
           <div className={styles.track}>
             {listedSuppliers.map((sup) => (
               <figure key={sup.name} className={styles.tile} title={sup.name}>
-                <Image src={sup.image} alt={sup.name} width={150} height={40} sizes="150px" className={styles.tilePhoto} />
+                <Image src={sup.image} alt={sup.name} width={150} height={40} sizes="105px" className={styles.tilePhoto} />
               </figure>
             ))}
           </div>
@@ -199,7 +187,7 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
 export function HomeJoinNetwork() {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => ar ? arText : en;
-  return <section className={styles.join} data-section="join-network"><div className={styles.stripInner}><h2 className={styles.stripTitle}>{T("Join the biggest supplier network for the hospitality sector in Egypt", "انضم إلى أكبر شبكة موردين لقطاع الضيافة في مصر")}</h2><Link href="/register">{T("Create account", "إنشاء حساب")}</Link></div></section>;
+  return <section className={styles.join} data-section="join-network"><div className={styles.stripInner}><h2 className={styles.stripTitle}>{T("Post one requirement and see every supplier's price against the same list.", "انشر متطلبًا واحدًا وشاهد أسعار كل مورد على القائمة نفسها.")}</h2><Link href="/register">{T("Create account", "إنشاء حساب")}</Link></div></section>;
 }
 
 export function HomeAudience() {

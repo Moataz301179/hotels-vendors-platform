@@ -996,8 +996,6 @@
 .nav :global(.nav-menu-toggle) { color:var(--pal-ivory) !important; border-color:var(--pal-taupe) !important; background:transparent !important; }
 .nav button svg, .nav a svg { color:var(--pal-ivory) !important; stroke:var(--pal-ivory) !important; }
 
-/* One brand per screen: while the hero is in view, its lockup is the only mark. */
-:global(html[data-hero-in-view="1"]) .brand { opacity: 0 !important; pointer-events: none !important; }
 
 
 /* Gold is the nav accent and nothing else: the selected item and the hover.
@@ -1009,4 +1007,16 @@
 .nav :is(a, summary)[data-active="1"]:not(.brand)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px;
   background: var(--pal-gold);
+}
+
+/* Homepage audit item 13: drawer links and search ink override the dark-header
+   ivory rules; the drawer ground is ivory, so drawer text is Rich Black. */
+@media (max-width: 899px) {
+  .drawerLinks a { color: var(--pal-black) !important; }
+  .drawerHeader strong { color: var(--pal-black) !important; }
+  .drawerSearch .searchForm { color: var(--pal-black) !important; border-color: var(--pal-taupe) !important; background: var(--pal-ivory) !important; }
+  .drawerSearch .searchForm input { color: var(--pal-black) !important; }
+  .drawerSearch .searchForm button { color: var(--pal-black) !important; border-color: var(--pal-charcoal) !important; }
+  .searchFormCompact input { flex: 1; min-width: 0; }
+  .searchFormCompact button { flex: none; }
 }

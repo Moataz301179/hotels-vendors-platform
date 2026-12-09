@@ -970,3 +970,64 @@
 @media (max-width: 900px) {
   .hero { --heroStageH: clamp(300px, 38svh, 340px); }
 }
+
+/* Homepage audit 2026-12-09: the plate carries the headline. Full-bleed ground,
+   taller stage, charcoal scrim rising from the bottom edge, no opaque strip. */
+.hero { --heroStageH: clamp(500px, 64vh, 680px); }
+.ground img {
+  object-position: 50% 45%;
+  transition: none;
+  animation: heroDrift 18s ease-in-out infinite alternate;
+}
+@keyframes heroDrift {
+  from { transform: scale(1.05) translate(0.7%, 0); }
+  to { transform: scale(1.05) translate(-0.7%, 0); }
+}
+.titleStrip { background: transparent; border-top: 0; margin-top: clamp(84px, 13vh, 124px); }
+.titleStrip .rule { background: var(--pal-charcoal); }
+.titleStrip h1 { color: var(--pal-black); }
+.strip .tile { background: var(--pal-ivory); border: 1px solid var(--pal-taupe); }
+@media (prefers-reduced-motion: reduce) {
+  .ground img { animation: none; }
+}
+@media (max-width: 900px) {
+  .hero { --heroStageH: clamp(380px, 54svh, 500px); }
+  .titleStrip { margin-top: 76px; }
+}
+
+/* Audit item 6 (second ruleset): portrait plate at native width with the whole
+   subject visible, headline over the plate, no strip, one lockup. */
+.hero { --heroStageH: auto; }
+.ground {
+  position: relative;
+  inset: auto;
+  width: min(720px, 92vw, calc((100svh - 170px) * 0.8));
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+}
+.ground img { object-position: 50% 50%; animation: none; }
+.heroStage { position: absolute; inset: 0; height: auto; justify-content: flex-end; }
+.titleStrip { margin-top: 0; background: transparent; border-top: 0; padding: clamp(16px, 3vh, 28px) clamp(18px, 3vw, 36px); }
+.titleStrip .rule { background: var(--pal-taupe); }
+.titleStrip h1 { color: var(--pal-ivory); }
+@media (max-width: 900px) {
+  .ground { width: min(720px, 92vw); }
+}
+
+/* Audit fix: the headline sits over the dark canopy at the top of the plate,
+   where Ivory type reads against the photograph. */
+.heroStage { justify-content: flex-start; }
+.titleStrip { margin-top: clamp(84px, 12vh, 124px); }
+@media (max-width: 900px) {
+  .ground { width: min(720px, 86vw); }
+  .titleStrip { margin-top: 80px; }
+}
+
+/* Audit fix: the title block takes the plate width and centres with it, so the
+   headline sits over the photograph, not beside it. */
+.titleStrip { width: min(720px, 92vw, calc((100svh - 170px) * 0.8)); margin-inline: auto; }
+.tilePhoto { max-width: 104px; }
+@media (max-width: 900px) {
+  .titleStrip { width: min(720px, 86vw); }
+}

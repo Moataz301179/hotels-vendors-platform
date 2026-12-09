@@ -566,5 +566,5 @@
 .title{font-family:var(--hv-serif);font-weight:500;letter-spacing:-.02em}
 
 /* rel3b */
-.masthead{background:#251F28;border-color:#251F28;color:#fff;--hv-text-primary:#fff;--hv-text-secondary:#C9C0B2;--hv-text-muted:#C9C0B2}
-.masthead .title{color:#fff}
+.masthead{background:#111111;border-color:#111111;color:#F2EEE8;--hv-text-primary:#F2EEE8;--hv-text-secondary:#B4ACA1;--hv-text-muted:#B4ACA1}
+.masthead .title{color:#F2EEE8}

@@ -20,7 +20,7 @@
 .sheet button, .cta button { all: unset; box-sizing: border-box; text-align: center; padding: 6px; border-radius: 8px; background: var(--pal-charcoal); color: var(--pal-ivory); font-size: 15px; font-weight: 600; transition: transform .2s, background .2s; }
 .sheet button[data-press="1"], .cta button[data-press="1"] { background: var(--pal-taupe); color: var(--pal-charcoal); transform: scale(.95); }
 .doneRow { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
-.doneRow i { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--hovin-brand); color: var(--pal-ivory); display: grid; place-items: center; font-style: normal; font-size: 13.0px; animation: pop .5s cubic-bezier(.2,.7,.2,1); }
+.doneRow i { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--pal-charcoal); color: var(--pal-ivory); display: grid; place-items: center; font-style: normal; font-size: 13.0px; animation: pop .5s cubic-bezier(.2,.7,.2,1); }
 .doneRow div { display: grid; gap: 1px; }
 .doneRow strong { font-size: 15px; color: var(--pal-charcoal); }
 .doneRow span { font-size: 15px; color: var(--pal-gray); }
@@ -147,10 +147,10 @@
 
 /* Owner design application, 2026-12-08. */
 
-.body { min-height:470px; height:auto; overflow:visible; }
+.body { min-height:0; height:auto; overflow:visible; }
 .body :is(p,li) { font-size:15px; }
 .item { min-height:44px; }
 .search i { animation:none; }
 
 /* Owner pass 2026-12-09 (third): active phone segment takes the brand purple. */
-.seg i { background: var(--hovin-brand); }
+.seg i { background: var(--pal-charcoal); }

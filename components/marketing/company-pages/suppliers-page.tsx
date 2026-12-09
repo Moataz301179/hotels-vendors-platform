@@ -99,13 +99,13 @@ export function SuppliersPage() {
 
 
 <section className="hero hero--img">
-<div className="hero-media"><img src="/category-engineering-ffe.webp" srcSet="/category-engineering-ffe-960.webp 960w, /category-engineering-ffe.webp 1920w" sizes="100vw" alt={a(0)} width="1448" height="1086" decoding="async" /></div>
+<div className="hero-media" style={{ position: "relative", inset: "auto", height: "auto" }}><img src="/buffet-line.jpg" alt={ar ? "بوفيه الفندق" : "Hotel buffet counters"} width="736" height="981" decoding="async" style={{ width: "min(736px, 100%)", height: "auto", display: "block", margin: "0 auto" }} /></div>
 <div className="hero-band"><div className="wrap">
 <p className="eyebrow">{t(0)}</p><h1 className="hv">{t(1)}</h1><p className="lead">{t(2)}</p>
 </div></div>
 </section>
 <section className="sec rule"><div className="wrap split split--top split--text">
-<div><div className="smark">{t(3)}</div><h2 className="hv">{t(4)}<span className="g">{t(5)}</span>{t(6)}</h2><p className="lead">{t(7)}</p><div className="points"><div><div className="pth"><b>{t(8)}</b><span className="chip chip--ok ">{t(9)}</span></div><span>{t(10)}</span></div><div><div className="pth"><b>{t(11)}</b><span className="chip chip--ok ">{t(12)}</span></div><span>{t(13)}</span></div><div><div className="pth"><b>{t(14)}</b><span className="chip chip--ok ">{t(15)}</span></div><span>{t(16)}</span></div></div></div>
+<div><div className="smark">{t(3)}</div><h2 className="hv">{t(4)}<span className="g">{t(5)}</span>{t(6)}</h2><p className="lead">{t(7)}</p><div className="points"><div><div className="pth"><b>{t(8)}</b></div><span>{t(10)}</span></div><div><div className="pth"><b>{t(11)}</b></div><span>{t(13)}</span></div><div><div className="pth"><b>{t(14)}</b></div><span>{t(16)}</span></div></div></div>
 <div className="stack2">
 <div className="plate"><div className="plate-h"><span className="lbl">{t(17)}</span></div>
 <div className="rec-body"><div className="parties" style={{marginTop: '0'}}><div className="party"><b>{t(19)}</b><span>{t(20)}</span></div><div className="party"><b>{t(21)}</b><span>{t(22)}</span></div><div className="party"><b>{t(23)}</b><span>{t(24)}</span></div></div></div>
@@ -130,11 +130,7 @@ export function SuppliersPage() {
 </ul>
 </div>
 </div></section>
-<section className="sec sec--surface rule"><div className="wrap split split--top">
-<div><div className="smark">{t(51)}</div><h2 className="hv">{t(52)}<span className="g">{t(53)}</span>{t(54)}</h2><p className="lead">{t(55)}</p>
-<div className="notice">{t(56)}</div></div>
-<div className="points"><div><b>{t(57)}</b><span>{t(58)}</span></div><div><b>{t(59)}</b><span>{t(60)}</span></div><div><b>{t(61)}</b><span>{t(62)}</span></div></div>
-</div></section>
+
 <section className="sec sec--dark"><div className="wrap split split--top split--close">
 <div><div className="smark">{t(63)}</div><h2 className="hv">{t(64)}<span className="g">{t(65)}</span>{t(66)}</h2><p className="lead">{t(67)}</p></div>
 <div className="actions actions--stack"><Link className="btn btn--primary" href="/signup?role=vendor">{t(68)}</Link><Link className="btn btn--secondary" href="/solutions">{t(69)}</Link><Link className="btn btn--secondary" href="/security-overview">{t(70)}</Link></div>

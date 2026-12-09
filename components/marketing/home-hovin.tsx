@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { CinemaPlate } from "./cinema-plate";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { HovinReceivingDemo, HovinCatalogueDemo, HovinSettingsDemo } from "./home-hovin-screens";
 import { HovinCameraDemo } from "./home-hovin-camera";
-import { CinemaPlate } from "./cinema-plate";
 import styles from "./home-hovin.module.css";
 
 const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
@@ -41,7 +41,7 @@ export function HomeHovinSection() {
 
   return (
     <>
-    <div className={styles.band}><div className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Receiving and ordering on mobile with HOVIN"}</h2>{!isArabic ? <p className={styles.definition}>The phone app where your team orders, receives and approves.</p> : null}</div></div>
+    <div className={styles.band}><div className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Your team receives against the order from the phone."}</h2>{!isArabic ? <p className={styles.definition}>The phone app where your team orders, receives and approves.</p> : null}</div></div>
     <section className={styles.wrap} ref={ref} aria-labelledby="home-hovin-title">
       <div className={styles.sticky}>
         <div className={styles.shell}>
@@ -58,8 +58,8 @@ export function HomeHovinSection() {
                 </li>
               ))}
             </ul>
+            <CinemaPlate src="/poolside.jpg" sizes="(max-width: 900px) 100vw, 480px" className={styles.plate} style={{ height: 230 }} />
             <a className={styles.link} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more about HOVIN"}</a>
-            <CinemaPlate src="/hovin-receiving-field.jpg" sizes="(max-width: 900px) 100vw, 480px" className={styles.plate} style={{ height: 230 }} />
           </div>
           <div className={styles.stage} aria-hidden="true">
             <div className={styles.scale}>

@@ -29,7 +29,7 @@ describe("homepage network entry (legacy unmounted component)", () => {
     // Supplier network heading is the owner's line with no count prefix,
     // rendered by HomeJoinNetwork in the hero portfolio file.
     expect(hero).toContain('data-section="join-network"');
-    expect(hero).toContain('"Join the biggest supplier network for the hospitality sector in Egypt"');
+    expect(hero).toContain('"Post one requirement and see every supplier\'s price against the same list."');
     expect(hero).toContain('<Link href="/register">');
     expect(hero).not.toContain("joinPath");
   });

@@ -112,3 +112,65 @@ Superseding rules received after the first pass. Decisions taken without stoppin
   the three "Available today" chips and the "What is not available yet" section are
   removed from both pages (their strings remain in the pages' unused string tables;
   nothing renders them).
+
+
+## Results (second ruleset, verified locally before deploy)
+
+Skills per fix: item 1 unslop/brand-guardian; 2 brand-guardian; 3 brand-guardian +
+ui-designer; 4 ui-designer + impeccable (animate); 5 ui-ux-audit + impeccable (animate);
+6 user measurement + brand-guardian; 7 ui-designer + ui-ux-audit; 8 copywriting
+(marketingskills closest); 9 ui-ux-audit census; 10 ui-designer; 11 ui-ux-audit;
+12 copywriting; 13 ui-ux-audit; 14 brand-guardian; 15 all gates.
+
+| Item | Result | Evidence |
+|---|---|---|
+| 1 Deck photograph | PASS | One `buffet-line.jpg` img on card one, width capped at 720px (served rendition 722px), no seam, src appears once on the homepage |
+| 2 Footer logo | PASS | Paper lockup at header size on Rich Black; footer screenshots at 1440 and 390 |
+| 3 Category tiles | PASS | Eleven catalogue-group tiles, each showing its own group's product photograph (files added to the approved list, see addendum) |
+| 4 Solver | PASS | Pressable stages + quantity/budget controls; plan total is the line sum (19,770.52 before, 20,397.43 after +3 x 208.97 on Chicken); no zero state |
+| 5 Motion | PASS | Hero plate translate on scroll, deck leaving card slides, carousel scrolls sideways, plates settle on entry; reduced-motion paths keep every element visible |
+| 6 Hero | PASS | One lockup; entrance plate served at most 720px wide, aspect-matched whole subject; H1 over the plate; no strip |
+| 7 HOVIN mobile | PASS | No clipped element and no horizontal overflow measured at 390 or 1440; `poolside.jpg` plate renders; purple only on wordmark and app-icon images; battery glyph removed |
+| 8 Copy | PASS | Deck card one title replaced; every heading ends with a full stop; store badges, availability note and QR block removed from /hovin; intended/example copy rewritten or deleted; dead second HOVIN block removed |
+| 9 Palette repair | PASS | Computed-colour census on /, /hovin, /catalog at 1440 and 390: only the six values plus Gold and status tokens (see census note) |
+| 10 Carousels and categories | PASS | Carousel section heading plus Previous/Next controls and anchor links reach every slide; category count, names and hero counter all read 11 from the catalogue definitions |
+| 11 Images | PASS* | No homepage plate or tile served wider than its file at 1440 (*one exception in Decisions) |
+| 12 Titles | PASS | Item 12 lines applied verbatim in English across hero, cost block, solver, deck, why-us, evidence, HOVIN and join |
+| 13 Corner menu | PASS | Drawer links Rich Black on Ivory (about 13:1 measured), search button inside its field, label clear of the field at 390 |
+| 14 Solution pages | PASS | Hotels carries contained `lobby-marble.jpg`, suppliers contained `buffet-line.jpg`; zero "Available today" or "available yet" strings rendered on either page |
+| 15 Verify and ship | PASS (gates) | tsc clean; 211 test files / 1057 tests pass; production build pass; palette guard pass (source and built, 1861 rules); screenshots at 1440 and 390 for every changed section, footer both widths, HOVIN frame. Deploy on the standard gate follows in the same pass; its run is reported in chat |
+
+Census note: the only computed values outside the six-plus-gold set on the three pages
+are the browser-default SVG `fill` (rgb(0,0,0)) reported on plain DIVs (not a painted
+colour) and the dev-server portal element (#757575), which does not exist in the
+production build. Gold appears only on the active/hovered nav item; Sage only on
+approved status marks and numbers.
+
+Decisions (each taken without stopping, per instructions):
+
+- Approved photographs are the five named plates plus the eleven catalogue tile
+  photographs listed in the addendum; `atelier-lobby.jpg` renders nowhere.
+- Hero plate is centred at native width with black ground either side; the headline
+  sits over the dark canopy at the plate top, block width matched to the plate.
+- Deck plates two to five are removed (approved-plates rule wins over the earlier
+  one-plate-per-card pass); the deck plate band caps at 720px so the served rendition
+  is never upscaled.
+- Categories follow the catalogue exactly (11 groups): names, subcategory lists and one
+  real product photograph per group, all read from `data/catalog-3k.json` at build time.
+- Solver stages are stepped by pressable segmented controls (scroll pinning removed
+  because it fought the controls); delivery-window compliance stays a recorded-run
+  fact, stated in the section copy, with no live-engine or savings claim.
+- Arabic headings keep their current translations where the ruleset supplied English
+  only; the new cost block, solver title, why-us and evidence headings carry fresh Arabic.
+- The dead second HOVIN block in home-scroll-story is deleted rather than repaired.
+- Store badges and the availability note are deleted outright (components removed);
+  the conditional QR block on /hovin is removed with them.
+- Solution-page hero plates are contained at native width instead of full-bleed
+  (no approved plate is wide enough to bleed without upscaling).
+- Palette repair maps neighbouring legacy hexes to the nearest of the six values in
+  globals.css, catalog.module.css and the hovin/registry surfaces.
+- Item 11 exception: one third-party supplier logo (egyptian-swiss-group, 61px file)
+  renders at 89px in the strip at 390px; the file itself is smaller than the slot and
+  no larger rendition exists in the repo. All other images pass.
+- The `--hv-serif` token already resolves to Plus Jakarta Sans (a sans face), so the
+  one-sans rule needed no font change.

@@ -98,7 +98,7 @@ export function MarketingNav() {
               <Link
                 href="/register"
                 className="flex-1 text-center py-2.5 text-[13px] font-medium rounded-lg transition-all"
-                style={{ backgroundColor: "var(--accent-base)", color: "#000000" }}
+                style={{ backgroundColor: "var(--accent-base)", color: "#111111" }}
               >
                 Get Started
               </Link>
