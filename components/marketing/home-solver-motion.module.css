@@ -445,3 +445,34 @@
 }
 .board .provenance { min-height: 23px; }
 .board[data-stage="1"] .cellOpening { color: var(--pal-charcoal); }
+
+/* The demo: one annotation in reserved space outside the canvas, a single
+   500ms stage transition, transport controls. Reduced motion shows the whole
+   story statically with no animation at all. */
+.annotationLive { margin: 0 0 20px; min-height: 84px; font-size: 17px; line-height: 1.5; color: var(--pal-ivory); }
+.annotationsAll { display: none; }
+.rows { animation: stageIn .5s cubic-bezier(.2, 0, 0, 1); }
+@keyframes stageIn { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.transportBtn { min-height: 44px; padding: 0 18px; border: 1px solid var(--pal-charcoal); border-radius: 8px; background: var(--pal-charcoal); color: var(--pal-ivory); font-size: 15px; font-weight: 600; cursor: pointer; }
+.transportBtn:disabled { opacity: .45; cursor: default; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .annotationLive { display: none; }
+  .annotationsAll { display: grid; gap: 10px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; color: var(--pal-ivory); }
+  .rows { animation: none !important; }
+  .transportBtn { display: none; }
+}
+
+/* Demo fixes: controls fit one desktop row inside the pinned height; stage
+   rail fits the board width; mobile rows keep names and hide unit/supplier/
+   status cells (the flex status pin must not resurrect them). */
+.transportBtn { padding: 0 14px; }
+.stageBtn { padding: 0 12px; font-size: 13px; }
+@media (min-width: 720px) {
+  .field input { width: 124px; }
+}
+@media (max-width: 719px) {
+  .cellUnit, .cellSupplier, .cellStatus { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr) 112px 84px; }
+  .cellItem { font-size: 13px; }
+}
