@@ -6,7 +6,7 @@ const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8"
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
-  it("hero is the nine-photograph group (chess-floor.jpeg first): scroll cinema machinery retained, a pause control that freezes it, a preload", () => {
+  it("hero is the nine-photograph group (hotel entrance first): scroll cinema machinery retained, a pause control that freezes it, a preload", () => {
     const frames = hero.match(/src: "(\/[^"]+)"/g) ?? [];
     // Nine owner photographs in supplied order; the existing rotation state
     // machinery now derives the active frame from scroll progress.
@@ -15,9 +15,10 @@ describe("approved homepage product story", () => {
       const path = entry.replace('src: "', "").replace('"', "");
       expect(existsSync("public" + path)).toBe(true);
     }
-    // scroll cinema: progress through the pinned track drives dolly + rotateY sweep
+    // scroll cinema: progress through the pinned track drives a camera inside each image
     expect(hero).toContain('addEventListener("scroll"');
-    expect(hero).toContain("perspective(1200px) rotateY(");
+    expect(hero).toContain("img.style.transform = `scale(");
+    expect(hero).not.toContain("perspective(1200px) rotateY(");
     expect(hero).toContain("if (paused) {");
     expect(hero).not.toContain("setInterval");
     expect(hero).toContain("aria-pressed={paused}");
@@ -91,8 +92,8 @@ describe("approved homepage product story", () => {
     const hovin = readFileSync("components/marketing/home-hovin.tsx", "utf8");
     const scroll = readFileSync("components/marketing/home-scroll-story.tsx", "utf8");
     const panels = readFileSync("components/marketing/home-advantage-panels.tsx", "utf8");
-    expect(hero).toContain("/hero/source/chess-floor.jpeg");
-    expect(hero).not.toContain("/hero-entrance.jpg");
+    expect(hero).toContain("/hero-entrance.jpg");
+    expect(hero).not.toContain("/hero/source/chess-floor.jpeg");
     expect(hero).not.toContain("/hero-clean.jpeg");
     expect(solver).toContain("/solver-decision.jpg");
     expect(solver).toContain("SOLVER_DEMO_RUN");
