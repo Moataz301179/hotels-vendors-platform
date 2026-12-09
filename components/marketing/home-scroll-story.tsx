@@ -308,9 +308,11 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
         <div className={styles.catsGrid}>
           {areas.map((a, i) => (
             <SlideUpLink key={a.code} href="/catalog" className={styles.cat}>
-              <span className={styles.catImg}>
-                <Image src={a.image} alt={a.imageAlt} fill priority={i < 3} sizes="(max-width: 560px) 167px, (max-width: 899px) 50vw, 380px" />
-              </span>
+              {a.image ? (
+                <span className={styles.catImg}>
+                  <Image src={a.image} alt={a.imageAlt} fill priority={i < 3} sizes="(max-width: 560px) 167px, (max-width: 899px) 50vw, 380px" />
+                </span>
+              ) : null}
               <span className={styles.catName}>{a.shortTitle}</span>
               <span className={styles.catMeta}>{a.subcategories.join(", ")}</span>
             </SlideUpLink>

@@ -17,6 +17,7 @@ export const metadata: Metadata = publicPageMetadata(
  * legitimacy badge only (real, operating business, not spam); it is never a
  * funding approval, a price check or an HV endorsement.
  */
-export default function SupplierRegistryRoute() {
-  return <RegistryPage entries={REGISTRY_ENTRIES} />;
+export default async function SupplierRegistryRoute({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const params = await searchParams;
+  return <RegistryPage entries={REGISTRY_ENTRIES} initialQuery={params.q ?? ""} />;
 }
