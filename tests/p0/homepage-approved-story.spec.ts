@@ -16,7 +16,7 @@ describe("approved homepage product story", () => {
       expect(existsSync("public" + path)).toBe(true);
     }
     // scroll cinema: progress through the pinned track drives dolly + rotateY sweep
-    expect(hero).toContain("addEventListener("scroll"");
+    expect(hero).toContain('addEventListener("scroll"');
     expect(hero).toContain("perspective(1200px) rotateY(");
     expect(hero).toContain("if (paused) {");
     expect(hero).not.toContain("setInterval");
