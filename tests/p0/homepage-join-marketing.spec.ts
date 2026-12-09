@@ -21,7 +21,7 @@ describe("homepage network entry (legacy unmounted component)", () => {
     expect(editorial).toContain('href="/suppliers/registry"');
     expect(hero).toContain("data-hero-portfolio");
     expect(hero).toContain('aria-labelledby="home-hero-title"');
-    expect(hero).toContain("/hero-entrance.jpg");
+    expect(hero).toContain("/hero/source/chess-floor.jpeg");
     expect(hero).not.toContain("coverText");
     // Fees section removed from the homepage (standing revenue-model rule).
     expect(editorial).not.toContain("planningSection");

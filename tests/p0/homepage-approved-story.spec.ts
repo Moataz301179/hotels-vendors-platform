@@ -6,7 +6,7 @@ const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8"
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
-  it("hero is one plate (hero-clean.jpeg): rotation machinery retained, a pause control that stops it, a preload", () => {
+  it("hero is the nine-photograph group (chess-floor.jpeg first): rotation machinery retained, a pause control that stops it, a preload", () => {
     const frames = hero.match(/src: "(\/[^"]+)"/g) ?? [];
     // One plate by the owner's design pass (2026-12-08): the rotation code stays
     // for a second frame, but a single frame is the shipped plate.
@@ -95,7 +95,9 @@ describe("approved homepage product story", () => {
     const hovin = readFileSync("components/marketing/home-hovin.tsx", "utf8");
     const scroll = readFileSync("components/marketing/home-scroll-story.tsx", "utf8");
     const panels = readFileSync("components/marketing/home-advantage-panels.tsx", "utf8");
-    expect(hero).toContain("/hero-entrance.jpg");
+    expect(hero).toContain("/hero/source/chess-floor.jpeg");
+    expect(hero).not.toContain("/hero-entrance.jpg");
+    expect(hero).not.toContain("/hero-clean.jpeg");
     expect(solver).toContain("/solver-decision.jpg");
     expect(solver).toContain("SOLVER_DEMO_RUN");
     expect(panels).toContain("/buffet-line.jpg");
