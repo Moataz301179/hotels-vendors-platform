@@ -1,14 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HovinStoreBadges } from "@/components/marketing/hovin-store-badges";
 import { HovinAppTabsPreview } from "@/components/marketing/hovin-app-tabs-preview";
 import { HovinHeroPhones } from "@/components/marketing/hovin-hero-phones";
-import { HovinAvailabilityNote } from "@/components/marketing/hovin-availability-note";
-import { DownloadQR } from "@/components/marketing/download-qr";
 import { getRealSupplierProducts } from "@/lib/catalog/real-supplier-catalog";
 
-const androidUrl = process.env.NEXT_PUBLIC_ANDROID_DOWNLOAD_URL;
-const iosUrl = process.env.NEXT_PUBLIC_IOS_DOWNLOAD_URL;
 
 export const metadata = {
   title: "HOVIN mobile companion",
@@ -21,8 +16,6 @@ export default function HovinDownloadPage() {
     label: product.productTitle,
     supplier: product.supplierName,
   }));
-  // Only a configured store link can be an install target. Never fall back to this page.
-  const appDownloadUrl = iosUrl || androidUrl || null;
 
   return (
     <div className="mobile-release-page">
@@ -51,26 +44,7 @@ export default function HovinDownloadPage() {
                 How an order is recorded
               </Link>
             </div>
-            <div className="hovin-store-row">
-              <Image
-                src="/brand/hovin/app-icon-purple.png"
-                alt="HOVIN app icon"
-                width={64}
-                height={67}
-                className="hovin-app-icon"
-              />
-              <div>
-                <p className="hovin-store-caption">Get the companion app</p>
-                <HovinStoreBadges />
-                <HovinAvailabilityNote available={Boolean(appDownloadUrl)} />
-              </div>
-              {appDownloadUrl ? (
-                <div className="hovin-install-qr">
-                  <DownloadQR value={appDownloadUrl} size={78} label="Scan to install" />
-                </div>
-              ) : null}
-            </div>
-          </div>
+                      </div>
           <figure className="hovin-brand-visual">
             <HovinHeroPhones catalogProducts={catalogProducts} />
             <figcaption>

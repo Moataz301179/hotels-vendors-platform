@@ -551,14 +551,14 @@
   display: block;
   width: 4px;
   border-radius: 999px;
-  background: #1b1b1b;
+  background: #111111;
 }
 
 .volumeButtons {
   inset-block-start: 145px;
   inset-inline-start: -7px;
   height: 86px;
-  box-shadow: 0 98px 0 #1b1b1b;
+  box-shadow: 0 98px 0 #111111;
 }
 
 .powerButton {

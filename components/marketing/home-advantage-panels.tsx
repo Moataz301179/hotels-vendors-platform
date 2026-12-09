@@ -47,27 +47,27 @@ const COPY = {
     panels: [
       {
         number: "01",
-        h3: "Every supplier prices the same requirement.",
+        h3: "Same list to every supplier, so the prices compare.",
         line: "One requirement goes to every supplier, and every offer prices it, so no supplier quotes a different specification.",
       },
       {
         number: "02",
-        h3: "The price is checked before you approve it.",
+        h3: "The plan is built from what you already hold and what you can pay.",
         line: "Each line is shown against the contract rate and the last price paid, before it goes to an approver.",
       },
       {
         number: "03",
-        h3: "You pay for what arrived.",
+        h3: "You approve once, and the order is placed.",
         line: "The invoice is compared with the order and the receipt, line by line, before it is released.",
       },
       {
         number: "04",
-        h3: "The invoice is checked against ETA before payment.",
+        h3: "The receipt and the ETA invoice are matched before you pay.",
         line: "The invoice UUID and both tax numbers are compared with the record, and any mismatch is resolved before settlement.",
       },
       {
         number: "05",
-        h3: "A funder sees the documents behind the invoice.",
+        h3: "A funder pays against that record, so your cash stays in the hotel.",
         line: "The order, the receipt and the e-invoice are attached to the request, so the funder decides on the documents.",
       },
     ] as Panel[],
@@ -417,7 +417,7 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
       src: panel.number,
       alt: panel.h3,
       caption: [COPY.en.panels[index].h3, COPY.ar.panels[index].h3],
-      visual: <div className={styles.panelInner} data-tone="paper"><p className={styles.line}>{panel.line}</p>{index === 0 ? <div className={styles.plateRow}><CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 50vw, 560px" className={styles.plate} objectPosition="18% 38%" /><CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 50vw, 560px" className={styles.plate} objectPosition="82% 38%" /></div> : null}<div className={styles.stage}>{screens[index]}</div></div>,
+      visual: <div className={styles.panelInner} data-tone="paper"><p className={styles.line}>{panel.line}</p>{index === 0 ? <div className={styles.plateRow}><CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 92vw, 736px" className={styles.plate} objectPosition="50% 42%" /></div> : null}<div className={styles.stage}>{screens[index]}</div></div>,
     }))} /></div>
   </section>;
 }

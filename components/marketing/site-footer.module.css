@@ -37,11 +37,11 @@
 }
 
 .footer :global(.hv-brand-lockup > .hv-brand-logo-ink) {
-  display: block !important;
+  display: none !important;
 }
 
 .footer :global(.hv-brand-lockup > .hv-brand-logo-paper) {
-  display: none !important;
+  display: block !important;
 }
 
 .footer :global(.hv-brand-lockup > img) {
@@ -219,3 +219,7 @@
 /* ===== Design pass 2026-12-08: label floor and one rule weight =============== */
 .socialLabel, .heading { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .footer { border-top: 1px solid color-mix(in srgb, var(--pal-gray) 30%, var(--pal-black)); }
+
+/* One flat stroke for every social icon on the dark ground. */
+.socialInstagram { stroke: var(--hv-footer-text); }
+.socialLink:hover .socialInstagram { stroke: var(--pal-taupe); }

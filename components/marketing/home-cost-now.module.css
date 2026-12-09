@@ -1,0 +1,46 @@
+/* Block B: the leakage, stated as mechanism. Rich Black ground, ivory type,
+   Stone Taupe rules. One idea per line. */
+
+.root {
+  background: var(--pal-black);
+  color: var(--pal-ivory);
+  border-block-start: 1px solid var(--pal-taupe);
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(44px, 6vw, 72px) clamp(20px, 4vw, 44px);
+}
+
+.title {
+  margin: 0 0 28px;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(28px, 4vw, 56px);
+}
+
+.line {
+  margin: 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--pal-taupe);
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.45;
+}
+
+@media (max-width: 899px) {
+  .lines {
+    grid-template-columns: 1fr;
+  }
+}

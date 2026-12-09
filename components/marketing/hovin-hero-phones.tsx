@@ -28,7 +28,7 @@ export function PhoneShell({ children, label, dark = false, set }: { children: R
         <div className={styles.dynamicIsland} aria-hidden="true" />
         <div className={styles.statusBar}>
           <span>9:41</span>
-          <span>5G ▮</span>
+          <span>5G</span>
         </div>
         <div className={styles.appHeader}>
           <span className={styles.wordmark}>
@@ -44,13 +44,13 @@ export function PhoneShell({ children, label, dark = false, set }: { children: R
 }
 
 /** Clearly synthetic placeholders used when no licensed product imagery is available. */
-const EXAMPLE_IMG: Record<string, [string, string]> = {
+const CATALOGUE_IMG: Record<string, [string, string]> = {
   "hovin.example.tea": ["/catalog/tea.jpg", "50% 50%"],
   "hovin.example.linen": ["/catalog/bed-linen.jpg", "50% 50%"],
   "hovin.example.amenities": ["/catalog/guest-amenities.jpg", "50% 50%"],
   "hovin.example.cleaning": ["/catalog/cleaning-supplies.jpg", "50% 50%"],
 };
-const EXAMPLE_ITEMS = ["hovin.example.tea", "hovin.example.linen", "hovin.example.amenities", "hovin.example.cleaning"] as const;
+const CATALOGUE_ITEMS = ["hovin.example.tea", "hovin.example.linen", "hovin.example.amenities", "hovin.example.cleaning"] as const;
 
 export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogProduct[] }) {
   const { t } = useLanguage();
@@ -124,9 +124,9 @@ export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogP
                       <strong>{product.label}</strong>
                     </div>
                   ))
-                : EXAMPLE_ITEMS.map((key) => (
+                : CATALOGUE_ITEMS.map((key) => (
                     <div key={key} className={styles.productTile}>
-                      <span aria-hidden="true" style={{ position: "relative" }}><Image src={EXAMPLE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: EXAMPLE_IMG[key][1] }} /></span>
+                      <span aria-hidden="true" style={{ position: "relative" }}><Image src={CATALOGUE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: CATALOGUE_IMG[key][1] }} /></span>
                       <strong>{t(key)}</strong>
                     </div>
                   ))}
@@ -214,9 +214,9 @@ export function HovinScreenCatalogue({ catalogProducts = [] }: { catalogProducts
                       <strong>{product.label}</strong>
                     </div>
                   ))
-                : EXAMPLE_ITEMS.map((key) => (
+                : CATALOGUE_ITEMS.map((key) => (
                     <div key={key} className={styles.productTile}>
-                      <span aria-hidden="true" style={{ position: "relative" }}><Image src={EXAMPLE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: EXAMPLE_IMG[key][1] }} /></span>
+                      <span aria-hidden="true" style={{ position: "relative" }}><Image src={CATALOGUE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: CATALOGUE_IMG[key][1] }} /></span>
                       <strong>{t(key)}</strong>
                     </div>
                   ))}

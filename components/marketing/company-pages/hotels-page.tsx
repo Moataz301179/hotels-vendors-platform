@@ -105,13 +105,13 @@ export function HotelsPage() {
 
 
 <section className="hero hero--img hero--scrim">
-<div className="hero-media"><img src="/hero-clean.webp" srcSet="/hero-clean-960.webp 960w, /hero-clean.webp 1920w" sizes="100vw" alt={a(0)} width="1920" height="1080" decoding="async" /></div>
+<div className="hero-media" style={{ position: "relative", inset: "auto", height: "auto" }}><img src="/lobby-marble.jpg" alt={ar ? "بهو فندق من الرخام" : "Marble hotel lobby"} width="600" height="670" decoding="async" style={{ width: "min(600px, 100%)", height: "auto", display: "block", margin: "0 auto" }} /></div>
 <div className="hero-band"><div className="wrap">
 <p className="eyebrow">{t(0)}</p><h1 className="hv">{t(1)}</h1><p className="lead">{t(2)}</p>
 </div></div>
 </section>
 <section className="sec rule"><div className="wrap split split--top split--text">
-<div><div className="smark">{t(3)}</div><h2 className="hv">{t(4)}<span className="g">{t(5)}</span>{t(6)}</h2><p className="lead">{t(7)}</p><div className="points"><div><div className="pth"><b>{t(8)}</b><span className="chip chip--ok ">{t(9)}</span></div><span>{t(10)}</span></div><div><div className="pth"><b>{t(11)}</b><span className="chip chip--ok ">{t(12)}</span></div><span>{t(13)}</span></div><div><div className="pth"><b>{t(14)}</b><span className="chip chip--ok ">{t(15)}</span></div><span>{t(16)}</span></div></div></div>
+<div><div className="smark">{t(3)}</div><h2 className="hv">{t(4)}<span className="g">{t(5)}</span>{t(6)}</h2><p className="lead">{t(7)}</p><div className="points"><div><div className="pth"><b>{t(8)}</b></div><span>{t(10)}</span></div><div><div className="pth"><b>{t(11)}</b></div><span>{t(13)}</span></div><div><div className="pth"><b>{t(14)}</b></div><span>{t(16)}</span></div></div></div>
 <div className="stack2">
 <div className="plate"><div className="plate-h"><span className="lbl">{t(17)}</span></div>
 <div className="rec-body"><div className="parties" style={{marginTop: '0'}}><div className="party"><b>{t(19)}</b><span>{t(20)}</span></div><div className="party"><b>{t(21)}</b><span>{t(22)}</span></div><div className="party"><b>{t(23)}</b><span>{t(24)}</span></div></div></div>
@@ -136,11 +136,7 @@ export function HotelsPage() {
 </ul>
 </div>
 </div></section>
-<section className="sec sec--surface rule"><div className="wrap split split--top">
-<div><div className="smark">{t(57)}</div><h2 className="hv">{t(58)}<span className="g">{t(59)}</span>{t(60)}</h2><p className="lead">{t(61)}</p>
-<div className="notice">{t(62)}</div></div>
-<div className="points"><div><b>{t(63)}</b><span>{t(64)}</span></div><div><b>{t(65)}</b><span>{t(66)}</span></div><div><b>{t(67)}</b><span>{t(68)}</span></div></div>
-</div></section>
+
 <section className="sec sec--dark"><div className="wrap split split--top split--close">
 <div><div className="smark">{t(69)}</div><h2 className="hv">{t(70)}<span className="g">{t(71)}</span>{t(72)}</h2><p className="lead">{t(73)}</p></div>
 <div className="actions actions--stack"><Link className="btn btn--primary" href="/signup?role=hotel">{t(74)}</Link><Link className="btn btn--secondary" href="/solutions">{t(75)}</Link><Link className="btn btn--secondary" href="/security-overview">{t(76)}</Link></div>

@@ -26,35 +26,35 @@ const screens = [
     code: "01",
     tab: "Hotel",
     eyebrow: "Receiving workspace",
-    title: "The intended hotel view shows work that is ready.",
+    title: "The hotel view shows work that is ready.",
     nav: ["Inbound", "Scan", "Exceptions", "Handoff"],
   },
   {
     code: "02",
     tab: "Products",
     eyebrow: "Hospitality catalogue",
-    title: "Review product-reference examples.",
+    title: "Review product references.",
     nav: ["Catalogue", "Search", "Requests", "Account"],
   },
   {
     code: "03",
     tab: "Features",
     eyebrow: "Hotel controls",
-    title: "Intended receiving controls stay visible.",
+    title: "Receiving controls stay visible.",
     nav: ["Overview", "Benefits", "Controls", "Support"],
   },
   {
     code: "04",
     tab: "Supplier",
     eyebrow: "Supplier workspace",
-    title: "Intended response, preparation and handoff views.",
+    title: "Response, preparation and handoff views.",
     nav: ["Today", "Requests", "Track", "Updates"],
   },
   {
     code: "05",
     tab: "Integration",
     eyebrow: "Web + mobile",
-    title: "The intended record moves between desk and dock.",
+    title: "The record moves between desk and dock.",
     nav: ["Web desk", "HOVIN", "Shared", "Audit"],
   },
 ] as const;
@@ -87,8 +87,8 @@ export function HovinAppTabsPreview() {
       <div className={styles.shell}>
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>Inside the intended HOVIN app</p>
-            <h2 id={`${id}-title`}>Five product views. One intended network.</h2>
+            <p className={styles.eyebrow}>HOVIN on the phone</p>
+            <h2 id={`${id}-title`}>Five product views. One network.</h2>
           </div>
           <p>
             Order placement, authorised sign-off, receiving, catalogue review and supplier fulfilment.
@@ -212,7 +212,7 @@ export function HovinAppTabsPreview() {
                     <div className={styles.hotelScreen}>
                       <p className={styles.stage}>GOOD MORNING · CAIRO</p>
                       <h3>Receiving view.</h3>
-                      <p className={styles.bodyCopy}>The intended view shows assigned handoffs, counted quantities and evidence against the same record.</p>
+                      <p className={styles.bodyCopy}>The view shows assigned handoffs, counted quantities and evidence against the same record.</p>
                       <div className={styles.metricRow}>
                         <div><strong>03</strong><span>Ready</span></div>
                         <div><strong>01</strong><span>Exception</span></div>

@@ -32,3 +32,7 @@
 /* Owner pass 2026-12-09 (third): one deck, aligned rails. */
 .stack { align-items: stretch; }
 .card { align-self: stretch; }
+
+.navBtn { min-width: 44px; min-height: 44px; padding: 0 16px; background: var(--pal-ivory); color: var(--pal-black); border: 1px solid var(--pal-taupe); border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.count { align-self: center; background: var(--pal-charcoal); color: var(--pal-ivory); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dots { align-items: center; flex-wrap: wrap; }

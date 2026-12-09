@@ -884,3 +884,7 @@
 /* Owner pass 2026-12-09: buffet plate above the deck. */
 .plateRow { display: flex; gap: 16px; margin: 14px 0 18px; }
 .plate { flex: 1 1 0; height: clamp(170px, 26vh, 240px); }
+
+.plateRow { justify-content: center; }
+.plate { flex: 0 1 736px; width: min(736px, 100%); }
+.plate { flex-basis: 720px; width: min(720px, 100%); }

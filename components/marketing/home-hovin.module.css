@@ -79,12 +79,26 @@
 .list button.on span { color: var(--pal-ivory); }
 
 /* Owner pass 2026-12-09 (second): HOVIN brand purple, this section only. */
-.link { background: var(--hovin-brand); color: var(--pal-ivory); }
-.link:hover { background: var(--hovin-brand); color: var(--pal-ivory); }
+.link { background: var(--pal-ivory); color: var(--pal-black); }
+.link:hover { background: var(--pal-taupe); color: var(--pal-black); }
 
 /* Owner pass 2026-12-09 (third): HOVIN purple on the wordmark sign and the
    active list state. The wordmark PNG is the previous purple version, set on
    ivory so its slate letters stay readable. */
 .logo { background: var(--pal-ivory); padding: 10px 14px; }
-.list button.on { background: var(--hovin-brand); }
+.list button.on { background: var(--pal-charcoal); }
 .list button.on strong, .list button.on span { color: var(--pal-ivory); }
+
+/* Homepage audit 2026-12-09: one mobile ruleset for the phone. The well takes
+   the phone width and the phone takes its own height; nothing is scaled or
+   translated, so the top screen cannot render out of frame at 390. */
+.slot > div { margin-inline: auto; }
+@media (max-width: 899px) {
+  .stage { height: auto; min-height: 0; }
+  .scale { width: min(280px, calc(100vw - 40px)); height: auto; min-height: 0; }
+  .slot > div { transform: none; }
+}
+.plate { max-width: 480px; }
+@media (max-width: 899px) {
+  .plate { max-width: 346px; }
+}

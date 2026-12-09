@@ -24,7 +24,7 @@ const SLIDES: Slide[] = [
   {
     id: "offers",
     tag: ["Hotels", "الفنادق"],
-    title: ["Every supplier offer in one place", "كل عروض الموردين في مكان واحد"],
+    title: ["Every supplier offer in one place.", "كل عروض الموردين في مكان واحد"],
     line: [
       "Offers to the same request sit side by side, so the team compares instead of chasing replies.",
       "عروض الطلب نفسه جنبًا إلى جنب، فيقارن الفريق بدل ملاحقة الردود.",
@@ -66,7 +66,7 @@ const SLIDES: Slide[] = [
   {
     id: "suppliers",
     tag: ["Suppliers", "الموردون"],
-    title: ["Clear requests, answered on your terms", "طلبات واضحة، وتردّ عليها بشروطك"],
+    title: ["Clear requests, answered on your terms.", "طلبات واضحة، وتردّ عليها بشروطك"],
     line: [
       "Suppliers see items, quantities and delivery area in one format and reply with their own prices and terms.",
       "يرى الموردون الأصناف والكميات ومنطقة التسليم بصيغة واحدة ويردّون بأسعارهم وشروطهم.",
@@ -87,7 +87,7 @@ const SLIDES: Slide[] = [
   {
     id: "funders",
     tag: ["Funders", "الممولون"],
-    title: ["Funders see the purchase record", "يرى الممولون سجل الشراء"],
+    title: ["Funders see the purchase record.", "يرى الممولون سجل الشراء"],
     line: [
       "A funding request is linked to the purchase order, so the funder reviews what is being bought. The funder decides, and funding is never guaranteed.",
       "طلب التمويل مرتبط بأمر الشراء، فيراجع الممول ما يتم شراؤه. القرار للممول، والتمويل غير مضمون.",
@@ -105,7 +105,7 @@ const SLIDES: Slide[] = [
   {
     id: "record",
     tag: ["Everyone", "الجميع"],
-    title: ["One shared record with a clear trail", "سجل مشترك واحد بمسار واضح"],
+    title: ["One shared record with a clear trail.", "سجل مشترك واحد بمسار واضح"],
     line: [
       "Hotel, supplier, funder and carrier see the same purchase order and its status. Delivery is handled separately when needed.",
       "يرى الفندق والمورد والممول وشركة النقل أمر الشراء نفسه وحالته. ويُدار التوصيل منفصلًا عند الحاجة.",
@@ -264,8 +264,19 @@ export function HomeScrollStory() {
   const { isArabic } = useLanguage();
   const i = isArabic ? 1 : 0;
   const rail = useRef<HTMLDivElement>(null);
+  const slideBy = (dir: number) => {
+    const el = rail.current;
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * el.clientWidth, behavior: reduced ? "auto" : "smooth" });
+  };
   return <section className={styles.story} data-section="purchase-carousel">
     <div className={styles.shell}>
+      <h2 className={styles.carouselTitle}>{isArabic ? "من المتطلب إلى الاستلام." : "From requirement to receipt."}</h2>
+      <div className={styles.carouselControls}>
+        <button type="button" className={styles.carouselBtn} onClick={() => slideBy(-1)} aria-label={isArabic ? "الشريحة السابقة" : "Previous slide"}>← {isArabic ? "السابق" : "Previous"}</button>
+        <button type="button" className={styles.carouselBtn} onClick={() => slideBy(1)} aria-label={isArabic ? "الشريحة التالية" : "Next slide"}>{isArabic ? "التالي" : "Next"} →</button>
+      </div>
       <nav className={styles.slideLinks} aria-label={SLIDES[0].title[i]}>{SLIDES.map(s => <a key={s.id} href={`#purchase-${s.id}`}>{s.panelTitle[i]}</a>)}</nav>
       <div className={styles.carouselRail} ref={rail} tabIndex={0}>
         {SLIDES.map(s => <article className={styles.card} data-in="1" id={`purchase-${s.id}`} key={s.id}>
@@ -277,36 +288,8 @@ export function HomeScrollStory() {
   </section>;
 }
 
-export function HomeHovinSection() {
-  const { isArabic } = useLanguage();
-  return (
-    <section className={styles.hovin} aria-labelledby="home-hovin-title">
-      <div className={styles.hovinShell}>
-        <div>
-          <span className={styles.tag}>HOVIN</span>
-          <h2 id="home-hovin-title">{isArabic ? "تطبيق HOVIN للجوال" : "HOVIN, the mobile companion"}</h2>
-          <p>
-            {isArabic
-              ? "مخصص لإرسال الطلبات والموافقة والاستلام من الهاتف. لم يُعرض بعد كخدمة مباشرة."
-              : "Intended for order placement, sign-off and receiving from a phone. It is not presented as live yet."}
-          </p>
-          <a className={styles.hovinLink} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more"}</a>
-        </div>
-        <div className={styles.phone} aria-hidden="true">
-          <div className={styles.phoneBar} />
-          <div className={styles.phoneRow}><span>PO-1042</span><em>{isArabic ? "للاستلام" : "To receive"}</em></div>
-          <div className={styles.phoneRow}><span>{isArabic ? "ملاءات سرير" : "Bed linen"}</span><em>120</em></div>
-          <div className={styles.phoneRow}><span>{isArabic ? "مناشف" : "Bath towels"}</span><em>300</em></div>
-          <div className={styles.phoneBtn}>{isArabic ? "تأكيد الاستلام" : "Confirm receipt"}</div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 type StripArea = { code: string; shortTitle: string; group: string; subcategories: readonly string[]; image: string; imageAlt: string };
 
-const AREA_KEYS: Record<string, string> = { "01": "areas.restaurantsShort", "02": "areas.housekeepingShort", "03": "areas.guestRoomsShort", "04": "areas.engineeringShort", "05": "areas.furnitureShort", "06": "areas.servicesShort", "07": "areas.safetyShort", "08": "areas.technologyShort", "09": "areas.uniformsShort" };
 
 export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
   const { isArabic, t } = useLanguage();
@@ -321,14 +304,14 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
         </div>
       </div>
       <div className={styles.catsShell}>
-        <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse any product, we bring you the prices from different suppliers."}</p>
+        <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse any product. Every supplier offer sits on the same list."}</p>
         <div className={styles.catsGrid}>
-          {areas.map((a) => (
+          {areas.map((a, i) => (
             <SlideUpLink key={a.code} href="/catalog" className={styles.cat}>
               <span className={styles.catImg}>
-                <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
+                <Image src={a.image} alt={a.imageAlt} fill priority={i < 3} sizes="(max-width: 560px) 167px, (max-width: 899px) 50vw, 380px" />
               </span>
-              <span className={styles.catName}>{AREA_KEYS[a.code] ? t(AREA_KEYS[a.code]) : a.shortTitle}</span>
+              <span className={styles.catName}>{a.shortTitle}</span>
               <span className={styles.catMeta}>{a.subcategories.join(", ")}</span>
             </SlideUpLink>
           ))}

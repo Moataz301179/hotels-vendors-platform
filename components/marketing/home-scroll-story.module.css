@@ -199,3 +199,8 @@ button.offer { display: block; }
 .catsBand { overflow: visible; margin-bottom: 0; padding-block: clamp(36px, 4vw, 56px) clamp(20px, 2.4vw, 32px); }
 .cats { padding-bottom: clamp(40px, 5vw, 64px); }
 .catsIntro { margin-bottom: 20px; }
+
+.carouselTitle { margin: 0 0 18px; color: var(--pal-ivory); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; font-weight: 500; letter-spacing: -0.01em; }
+.carouselControls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.carouselBtn { min-width: 44px; min-height: 44px; padding: 0 18px; border: 1px solid var(--pal-taupe); border-radius: 8px; background: transparent; color: var(--pal-ivory); font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s; }
+.carouselBtn:hover { background: var(--pal-charcoal); }
