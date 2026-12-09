@@ -14,7 +14,7 @@ function run(nodeScript: string, args: string[]) {
 describe("DevOps recovery — CI workflow contract", () => {
   it("parses the CI workflow YAML and asserts the smoke-test homepage markers", () => {
     const yaml = readFileSync(join(REPO, ".github/workflows/ci.yml"), "utf8");
-    expect(yaml).toContain("grep -Fq 'Approve your orders in one tap' /tmp/hv-home.html");
+    expect(yaml).toContain("grep -Fq 'Know what suppliers charge before you approve the purchase' /tmp/hv-home.html");
     expect(yaml).toContain("grep -Fq 'Fees follow the purchase order' /tmp/hv-home.html");
   });
 
