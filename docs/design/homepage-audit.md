@@ -486,3 +486,10 @@ column is blank under its header. The plate fills the sticky copy column
 (void below plate = 20px bottom padding, measured 1440/390). Mobile
 stacks copy above the board full-width. Ana /whatsapp without the env
 var returns a branded fallback page (503) instead of bare text.
+
+Governance card rhythm (owner screenshot follow-up, 2026-12-10): card 02
+"Contract rate" and "Quoted" sat ~160px apart because an earlier round
+stretched every cost row over the card height. Rows now keep their own
+height and the pair reads as one block, centred in the card, with the
+delta pinned to the foot; ETA check rows get the same treatment. Measured
+at 1440/390: row gaps 0, card 01/02 both 779, no horizontal overflow.

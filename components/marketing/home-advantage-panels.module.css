@@ -1007,3 +1007,13 @@
 .fundingNote { margin: 0; font-size: 12.5px; color: var(--pal-gray); }
 
 .fundingNote { color: var(--pal-charcoal); }
+
+/* Governance card rhythm (owner screenshot, 2026-12-10): the earlier round
+   spread every cost row and check row over the full card height, so a card
+   holding two rows opened dead bands between "Contract rate" and "Quoted".
+   Rows now keep their own height and the block centres inside the card,
+   with the delta / cleared state pinned to the foot as before. */
+.costRows { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.costRow { flex: 0 0 auto; min-height: 56px; align-items: stretch; }
+.checkList { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.checkRow { flex: 0 0 auto; min-height: 52px; align-items: center; }
