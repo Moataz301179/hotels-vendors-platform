@@ -415,16 +415,48 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
     <CostScreen key="cost" t={t.cost} />,
     <MatchingScreen key="matching" t={t.matching} />,
     <EtaScreen key="eta" t={t.eta} />,
-    <FundingScreen key="funding" t={t.funding} />,
   ];
+  const gridTitle = locale === "ar" ? "ضوابط مدمجة لهامش الربح والاستلام والضرائب." : "Built-in margin, receiving, and tax controls.";
+  const fundingTitle = locale === "ar" ? "يمول الممول مقابل ذلك السجل، فيبقى نقدك داخل الفندق." : "A funder pays against that record, so your cash stays in the hotel.";
+  const hotelBenefit = locale === "ar"
+    ? "للفنادق: يُسرَّع الدفع من التمويل ويبقى نقدك التشغيلي داخل الفندق."
+    : "Hotels: payment is funded against the verified record, so operating cash stays in the hotel.";
+  const supplierBenefit = locale === "ar"
+    ? "للموردين: تسوية خلال 48 ساعة مقابل سجل موثّق، دون انتظار شروط دفع طويلة."
+    : "Suppliers: settle in 48 hours against a verified record, instead of waiting out long payment terms.";
+  const fundingCta = locale === "ar" ? "إنشاء حساب" : "Create account";
 
-  return <section className={styles.root} data-section="five-cards" dir={locale === "ar" ? "rtl" : "ltr"}>
-    <div className={styles.deckShell}><StackedFeatureCarousel scrollLinked label={t.panels[0].h3} slides={t.panels.map((panel,index) => ({
-      src: panel.number,
-      alt: panel.h3,
-      caption: [COPY.en.panels[index].h3, COPY.ar.panels[index].h3],
-      visual: <div className={styles.panelInner} data-tone="paper"><p className={styles.line}>{panel.line}</p>{index === 0 ? <div className={styles.plateRow}><CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 92vw, 736px" className={styles.plate} objectPosition="50% 42%" /></div> : null}<div className={styles.stage}>{screens[index]}</div></div>,
-    }))} /></div>
-  </section>;
+  return (
+    <section className={styles.root} data-section="five-cards" dir={locale === "ar" ? "rtl" : "ltr"}>
+      <div className={styles.deckShell}>
+        <h2 className={styles.gridTitle}>{gridTitle}</h2>
+        <div className={styles.govGrid}>
+          {t.panels.slice(0, 4).map((panel, index) => (
+            <article className={styles.govCell} key={panel.number}>
+              <p className={styles.govKicker}>{panel.number}</p>
+              <h3 className={styles.govTitle}>{panel.h3}</h3>
+              <p className={styles.line}>{panel.line}</p>
+              {index === 0 ? (
+                <div className={styles.plateRow}>
+                  <CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 92vw, 736px" className={styles.plate} objectPosition="50% 42%" />
+                </div>
+              ) : null}
+              <div className={styles.stage}>{screens[index]}</div>
+            </article>
+          ))}
+        </div>
+        <article className={styles.fundingShowcase}>
+          <div className={styles.fundingCopy}>
+            <p className={styles.govKicker}>05</p>
+            <h3 className={styles.govTitle}>{fundingTitle}</h3>
+            <p className={styles.fundingBenefit}>{hotelBenefit}</p>
+            <p className={styles.fundingBenefit}>{supplierBenefit}</p>
+            <a className={styles.fundingCta} href="/register?type=hotel">{fundingCta}</a>
+          </div>
+          <div className={styles.stage}>{<FundingScreen t={t.funding} />}</div>
+        </article>
+      </div>
+    </section>
+  );
 }
 export default HomeAdvantagePanels;

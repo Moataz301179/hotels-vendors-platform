@@ -70,18 +70,32 @@ export function HomeHeroPortfolio({
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div className={styles.heroSplit}>
         <div className={styles.heroCopy}>
-          <span className={styles.rule} aria-hidden="true" />
-          <h1 id="home-hero-title">One requirement, priced by every supplier, before you commit.</h1>
-          <p className={styles.sub}>
-            The lowest price is not the lowest cost, and you pay the difference on the invoice.
-          </p>
+          <div className={styles.heroLockup} role="img" aria-label="Hotels Vendors, the market changer">
+            <span className={styles.heroLockupName}>Hotels Vendors</span>
+            <span className={styles.heroLockupTag}>Leaping the market</span>
+          </div>
+          <h1 id="home-hero-title">Control your margins. Accelerate your cash flow.</h1>
+          <div className={styles.heroDual}>
+            <p>
+              <strong>For hotels:</strong> one requirement priced by every supplier on the same list, and every
+              invoice matched to the order and the receipt before you pay.
+            </p>
+            <p>
+              <strong>For suppliers:</strong> win the requirement at your fixed price, get paid against a verified
+              record, and settle in 48 hours through embedded funding.
+            </p>
+          </div>
           <p className={styles.frameTitle} data-frame={frameIndex} aria-live="off">
             {HERO_FRAMES[frameIndex].title}
           </p>
-          <p className={styles.proof}>The order, receipt and invoice match line by line.</p>
-          <Link className={styles.cta} href="/register?type=hotel">
-            Create account
-          </Link>
+          <div className={styles.heroCtas}>
+            <Link className={styles.cta} href="/register?type=hotel">
+              Create Hotel Account
+            </Link>
+            <Link className={styles.heroCtaSecondary} href="/register?type=supplier">
+              Join as a Supplier
+            </Link>
+          </div>
         </div>
         <div ref={groundRef} className={styles.ground} aria-hidden="true">
           {HERO_FRAMES.map((frame, index) => (
@@ -138,7 +152,7 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
 export function HomeJoinNetwork() {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => ar ? arText : en;
-  return <section className={styles.join} data-section="join-network"><div className={styles.stripInner}><h2 className={styles.stripTitle}>{T("Post one requirement and see every supplier's price against the same list.", "انشر متطلبًا واحدًا وشاهد أسعار كل مورد على القائمة نفسها.")}</h2><Link href="/register">{T("Create account", "إنشاء حساب")}</Link></div></section>;
+  return <section className={styles.join} data-section="join-network"><div className={styles.stripInner}><h2 className={styles.stripTitle}>{T("Post one requirement and see every supplier's price against the same list.", "انشر متطلبًا واحدًا وشاهد أسعار كل مورد على القائمة نفسها.")}</h2><div className={styles.joinCtas}><Link href="/register?type=hotel">{T("Create Hotel Account", "إنشاء حساب فندق")}</Link><Link href="/register?type=supplier">{T("Join as a Supplier", "انضم كمورد")}</Link></div></div></section>;
 }
 
 export function HomeAudience() {

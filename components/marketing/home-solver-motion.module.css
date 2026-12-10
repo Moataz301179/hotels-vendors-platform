@@ -476,3 +476,10 @@
   .row { grid-template-columns: minmax(0, 1fr) 112px 84px; }
   .cellItem { font-size: 13px; }
 }
+
+/* Executive solver layout (owner instruction, 2026-12-10): the five-step
+   workflow column sticks while the simulator board carries the demo. */
+.shell { max-width: 1280px; grid-template-columns: 35fr 65fr; grid-template-areas: "head head" "copy board"; }
+.copy { position: sticky; top: 88px; align-self: start; max-height: calc(100svh - 112px); overflow-y: auto; }
+.board { border: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent); border-radius: 12px; }
+@media (max-width: 980px) { .copy { position: static; max-height: none; overflow: visible; } }

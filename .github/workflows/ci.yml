@@ -103,7 +103,7 @@ jobs:
           # Assert current, user-visible homepage markers rather than stale
           # launch copy. This confirms the packaged route rendered without
           # tying the release gate to an obsolete marketing sentence.
-          grep -Fq 'One requirement, priced by every supplier, before you commit.' /tmp/hv-home.html
+          grep -Fq 'Control your margins. Accelerate your cash flow.' /tmp/hv-home.html
           # Fees section was removed from the homepage (owner-approved 2026-11-30); assert absence.
           ! grep -Fq 'Fees follow the purchase order' /tmp/hv-home.html
           for path in /audit /security; do

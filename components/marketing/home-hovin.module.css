@@ -102,3 +102,15 @@
 @media (max-width: 899px) {
   .plate { max-width: 346px; }
 }
+
+/* Executive HOVIN showcase (owner instruction, 2026-12-10): all four device
+   screens side by side on desktop under the feature bullets; the rotating
+   single phone remains the mobile presentation. */
+.deviceRow { display: none; }
+@media (min-width: 1100px) {
+  .shell { grid-template-columns: 1fr; gap: 32px; max-width: 1280px; }
+  .deviceRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .deviceCell { display: flex; justify-content: center; }
+  .deviceCell > div { transform: scale(0.92); transform-origin: top center; }
+  .stage { display: none; }
+}

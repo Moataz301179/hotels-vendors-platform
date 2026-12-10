@@ -369,23 +369,17 @@ export function HomepageEditorial({
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio />
 
-      <HomeCostNow locale={isArabic ? "ar" : "en"} />
-      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
-      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
-      <div data-section="integration-workspace">
-        <h2 className={styles.whyUsTitle}>{isArabic ? "سجل واحد من المتطلب إلى الدفع." : "One record from requirement to payment."}</h2>
-        <HomeIntegration locale={isArabic ? "ar" : "en"} />
-        <HomeWorkspace locale={isArabic ? "ar" : "en"} />
-      </div>
       <div data-section="evidence">
         <h2 className={styles.evidenceTitle}>{isArabic ? "معدود من الكتالوج والسجل الخاصين بنا." : "Counted from our own catalogue and registry."}</h2>
         <HomeEvidenceCounts />
         <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
-        <HomeCategoryStrip areas={operatingAreas} />
       </div>
 
-      <HomeScrollStory />
+      <HomeCostNow locale={isArabic ? "ar" : "en"} />
+      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
       <HomeHovinSection />
+      <HomeCategoryStrip areas={operatingAreas} />
       <HomeJoinNetwork />
       <HomeHelpLine />
 
