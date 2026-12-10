@@ -438,3 +438,28 @@ relaxed for this headline only) and the 48-hour settlement claim, stated
 as a verified SLA. Tagline reads Leaping the market per the brief,
 superseding The Market Changer in the hero lockup only. Container cap is
 1280px across the reorganized sections (hero split stays 1240px).
+
+
+## Precision executive upgrade (owner instruction, 2026-12-10)
+
+Hero rebuilt on solid ivory with 1px charcoal hairlines and 0-2px corners,
+no blur/glow/shadow: eyebrow pill, H1, dual-sided sub-headline, dual CTAs,
+six-slide crossfade (entrance, buffet, cold kitchen, linen, amenities,
+lobby) inside a 1px frame, three status badges (Contract Rate Match, ETA
+E-Invoice Sync, HOVIN Dock Lock), and a synced caption bar with an
+01/06-style indicator. Header lockup is Montserrat SemiBold with Leaping
+the Market centred beneath at 8.5px/7.5px, 0.24em tracking (Montserrat
+500/600/700 loaded for lockup/hero only, per owner approval). Proof bar
+cells hairline-bordered. Leakage cards carry stakeholder tags and hard
+costs. Solver summary badges are computed from the recorded run: EGP
+270.44 under cap (20,040.96 - 19,770.52), 8/8 lines at/above minimum, 1
+unified plan vs 2 awarded suppliers (the brief's 16 manual calls figure
+is not in the recorded data and was not stated). Governance callout: EGP
+442.00 protected (72.00 variance + 370.00 hold); funding showcase retains
+the funder-decision note. HOVIN devices carry problem-solved captions.
+Categories note supplier identity masking until PO award. Footer bio
+updated to the owner text. Floating Ana launcher links only to
+/whatsapp; the number comes from the server-only ANA_WHATSAPP_NUMBER env
+var (503 when unset); no number in UI or source. Verified: contrast
+census 0 failures, no overflow at 1440/390, tsc/tests/build/palette guard
+green. Section colours below the hero unchanged.

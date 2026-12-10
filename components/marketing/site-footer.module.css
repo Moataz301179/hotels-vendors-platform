@@ -225,3 +225,10 @@
 .socialLink:hover .socialInstagram { stroke: var(--pal-taupe); }
 
 .socialIcon, .socialIconStroke { fill: none; }
+
+/* Executive lockup in footer (2026-12-10): ivory wordmark on the black
+   footer ground; knight mark ink variant hidden, paper variant shown. */
+.footer .brandCol :global(.hv-brand-lockup-v2) :global(.hv-brand-name) { color: var(--pal-ivory) !important; }
+.footer .brandCol :global(.hv-brand-lockup-v2) :global(.hv-brand-tag) { color: var(--pal-taupe) !important; }
+.footer .brandCol :global(.hv-brand-lockup-v2) :global(.hv-brand-logo-ink) { display: none !important; }
+.footer .brandCol :global(.hv-brand-lockup-v2) :global(.hv-brand-logo-paper) { display: block !important; }

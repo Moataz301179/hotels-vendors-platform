@@ -24,6 +24,21 @@ const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
   },
 ];
 
+const DEVICE_CAPTIONS: { en: string[]; ar: string[] } = {
+  en: [
+    "Problem solved: barcode + photo proof at the dock replaces blind paper sign-offs.",
+    "Problem solved: every delivery line is matched to its order before signing.",
+    "Problem solved: search verified references instead of chasing chat threads.",
+    "Problem solved: account and theme settings saved to your profile, not the device.",
+  ],
+  ar: [
+    "المشكلة المحلولة: إثبات بالباركود والصورة عند الرصيف بدل التوقيع الورقي الأعمى.",
+    "المشكلة المحلولة: كل بند تسليم يُطابق طلبه قبل التوقيع.",
+    "المشكلة المحلولة: ابحث في مراجع موثّقة بدل مطاردة سلاسل المحادثات.",
+    "المشكلة المحلولة: تُحفظ إعدادات الحساب والمظهر في ملفك، لا على الجهاز.",
+  ],
+};
+
 export function HomeHovinSection() {
   const { isArabic } = useLanguage();
   const [active, setActive] = useState(0);
@@ -63,7 +78,10 @@ export function HomeHovinSection() {
           </div>
           <div className={styles.deviceRow} aria-hidden="true">
             {screens.map((s, i) => (
-              <div key={i} className={styles.deviceCell}>{s}</div>
+              <figure key={i} className={styles.deviceCell}>
+                {s}
+                <figcaption className={styles.deviceCaption}>{(isArabic ? DEVICE_CAPTIONS.ar : DEVICE_CAPTIONS.en)[i]}</figcaption>
+              </figure>
             ))}
           </div>
           <div className={styles.stage} aria-hidden="true">

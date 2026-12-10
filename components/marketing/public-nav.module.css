@@ -1030,3 +1030,22 @@
    actions keep their own ground and colours. */
 .actions .utilityButton { color: var(--pal-ivory) !important; border-color: var(--pal-taupe) !important; background: transparent !important; }
 .actions .utilityButton:hover { color: var(--pal-ivory) !important; background: var(--pal-black) !important; border-color: var(--pal-ivory) !important; }
+
+/* Executive lockup on the charcoal header (2026-12-10): ivory Montserrat
+   wordmark; knight mark only (SVG wordmarks hidden inside the v2 lockup). */
+.brand .hv-brand-lockup-v2 .hv-brand-name { color: var(--pal-ivory) !important; }
+.brand .hv-brand-lockup-v2 .hv-brand-tag { color: var(--pal-taupe) !important; }
+.brand .hv-brand-lockup-v2 .hv-brand-logo { display: none !important; }
+.brand .hv-brand-lockup-v2 .hv-brand-logo:first-child { display: block !important; }
+
+/* Executive lockup header colour (2026-12-10, final): scoped through the
+   nav brand anchor so it wins in the compiled cascade. */
+.brand .hv-brand-lockup-v2 .hv-brand-words .hv-brand-name { color: var(--pal-ivory) !important; }
+.brand .hv-brand-lockup-v2 .hv-brand-words .hv-brand-tag { color: var(--pal-taupe) !important; }
+
+/* Executive lockup header colour, module-correct (2026-12-10): global
+   lockup classes wrapped in :global() so the hashes do not break matching. */
+.brand :global(.hv-brand-lockup-v2) :global(.hv-brand-name) { color: var(--pal-ivory) !important; }
+.brand :global(.hv-brand-lockup-v2) :global(.hv-brand-tag) { color: var(--pal-taupe) !important; }
+.brand :global(.hv-brand-lockup-v2) :global(.hv-brand-logo) { display: none !important; }
+.brand :global(.hv-brand-lockup-v2) :global(.hv-brand-logo):first-child { display: block !important; }

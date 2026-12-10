@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
+import { AnaWhatsAppLauncher } from "@/components/marketing/ana-whatsapp-launcher";
 
 export const metadata: Metadata = {
   title: "HOTELSVENDORS. Hotel procurement in Egypt",
@@ -135,6 +136,7 @@ export default function MarketingLayout({
       <SiteNav />
       <main id="main-content" className="hv-marketing-shell" data-public-chrome>{children}</main>
       <SiteFooter />
+      <AnaWhatsAppLauncher />
     </ThemeProvider>
   );
 }

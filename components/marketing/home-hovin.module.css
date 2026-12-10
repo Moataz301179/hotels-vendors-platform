@@ -114,3 +114,8 @@
   .deviceCell > div { transform: scale(0.92); transform-origin: top center; }
   .stage { display: none; }
 }
+
+/* Precision HOVIN captions (2026-12-10): problem-solved line under each
+   device in the desktop showcase. Phone grounds unchanged. */
+.deviceCell { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.deviceCaption { max-width: 280px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--pal-taupe); }

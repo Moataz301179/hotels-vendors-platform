@@ -46,3 +46,7 @@
     font-size: 24px;
   }
 }
+
+/* Precision proof bar (2026-12-10): 1px hairline cells on the existing
+   dark ground. Colours unchanged. */
+.grid > div { border: 1px solid color-mix(in srgb, var(--pal-taupe) 55%, transparent); border-radius: 2px; padding: 16px 18px; background: color-mix(in srgb, var(--pal-charcoal) 45%, var(--pal-black)); }

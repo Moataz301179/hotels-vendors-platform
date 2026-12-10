@@ -483,3 +483,15 @@
 .copy { position: sticky; top: 88px; align-self: start; max-height: calc(100svh - 112px); overflow-y: auto; }
 .board { border: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent); border-radius: 12px; }
 @media (max-width: 980px) { .copy { position: static; max-height: none; overflow: visible; } }
+
+/* Precision solver summary (2026-12-10): three flat badges above the table,
+   computed from the recorded run inputs. Grounds unchanged. */
+.summaryStrip { grid-area: head; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.summaryStrip span { border: 1px solid var(--pal-taupe); border-radius: 2px; background: var(--pal-charcoal); color: var(--pal-ivory); font-size: 13.5px; font-weight: 700; text-align: center; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+@media (max-width: 719px) { .summaryStrip { grid-template-columns: 1fr; } }
+
+/* Precision solver summary placement (2026-12-10): own row above the head
+   block; the head block keeps the second row. */
+.summaryStrip { grid-area: auto; }
+.shell { grid-template-areas: "summary summary" "head head" "copy board"; }
+.headBlock { grid-area: head; }
