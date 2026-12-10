@@ -513,3 +513,12 @@ taupe, sage money, ivory labels -- instead of ivory cells on a charcoal
 band. The card theme variables are set on the card itself so the card no
 longer depends on a wrapper. Pause control on the stone hero is ivory
 (taupe on stone measured 3.96:1 at 11px). Contrast census: 0 failures.
+
+Brand slogan (owner review, 2026-12-10): the lockup still read THE MARKET
+CHANGER in the header and the footer. The slogan inside the SVG is vector
+artwork, not text, so it was rebuilt as paths: Lato Light, cap height 3.04
+of the 21.15 viewBox unit, ink spanning x 28.17 to 83.92, exactly where the
+old line sat, so the wordmark, mark and spacing are untouched. Applied to
+logo-nav-ink, logo-nav-paper, logo-nav-black and logo-white. The accessible
+name on the lockup now reads LEAPING THE MARKET, and the unused tagline
+string in the older BrandLogo no longer says THE MARKET CHANGER.
