@@ -10,9 +10,11 @@ import styles from "./home-hero-portfolio.module.css";
 export type ListedSupplierPhoto = { name: string; image: string };
 
 /* The hero group: the hotel entrance first, then the remaining owner
-   photographs in supplied order. The frame fills the content column so the
-   sides are never empty (owner instruction, 2026-12-10); the camera moves
-   inside each image while the frame and page stay still. */
+   photographs in supplied order. Calm crossfade rotation at fixed cover
+   framing: no zoom, pan, tilt, or pinned scroll track (owner instruction,
+   2026-12-10). The text panel sits beside the photograph panel inside a
+   1240px cap, so every image displays near its native width and its pixels
+   stay proportional. */
 const HERO_FRAMES = [
   { src: "/hero-entrance.jpg", title: "Hotel entrance, arrival." },
   { src: "/hero/source/buffet-line.jpeg", title: "Buffet service, ready before guests arrive." },
@@ -34,8 +36,6 @@ export function HomeHeroPortfolio({
   const [reduced, setReduced] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const groundRef = useRef<HTMLDivElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
-  const slideRefs = useRef<Array<HTMLDivElement | null>>([]);
   /* The rotation is a moving thing on the page, so it can be paused (WCAG 2.2.2) and it
      never starts when the reader asks for reduced motion. */
   useEffect(() => {
@@ -47,57 +47,16 @@ export function HomeHeroPortfolio({
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
-  /* Scroll cinema: progress through the tall hero track drives a camera
-     inside each image (dolly scale plus gentle pan/tilt on the image itself,
-     never on the slide or frame), crossfading to the next; the last frame
-     rests, then the page releases into the pans below. Pausing freezes the
-     camera where it is; reduced motion never starts it. */
+  /* Calm rotation: one plate every 6 seconds, crossfading over 1.5 seconds,
+     so each photograph is fully settled and readable for 4.5 seconds. The
+     pause control holds the current plate; reduced motion never starts the
+     rotation. The page scrolls normally past the hero. */
   useEffect(() => {
-    if (typeof window === "undefined" || reduced) return;
-    let raf = 0;
-    let frozen = -1;
-    const apply = () => {
-      const track = pinRef.current;
-      if (!track) return;
-      const span = track.offsetHeight - window.innerHeight;
-      let p = span > 0 ? -track.getBoundingClientRect().top / span : 0;
-      p = Math.min(1, Math.max(0, p));
-      if (paused) {
-        if (frozen < 0) frozen = p;
-        p = frozen;
-      } else {
-        frozen = -1;
-      }
-      const count = HERO_FRAMES.length;
-      const pos = p * (count - 1);
-      slideRefs.current.forEach((slide, i) => {
-        if (!slide) return;
-        const local = Math.min(1, Math.max(0, pos - i + 0.5));
-        const opacity = Math.min(1, Math.max(0, 1 - Math.abs(pos - i)));
-        slide.style.opacity = opacity.toFixed(3);
-        slide.style.transform = "";
-        const img = slide.querySelector("img");
-        if (!img) return;
-        const zoomIn = i % 2 === 0;
-        const scale = zoomIn ? 1.18 - 0.18 * local : 1 + 0.18 * local;
-        const tx = (0.5 - local) * 4;
-        const ty = (0.5 - local) * 2;
-        const rot = (local - 0.5) * 2;
-        img.style.transform = `scale(${scale.toFixed(4)}) translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%) rotate(${rot.toFixed(2)}deg)`;
-      });
-      const active = Math.round(pos);
-      setFrameIndex((current) => (current === active ? current : active));
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(apply);
-    };
-    apply();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      cancelAnimationFrame(raf);
-    };
+    if (typeof window === "undefined" || reduced || paused || HERO_FRAMES.length < 2) return;
+    const id = setInterval(() => {
+      setFrameIndex((current) => (current + 1) % HERO_FRAMES.length);
+    }, 6000);
+    return () => clearInterval(id);
   }, [paused, reduced]);
   const T = (en: string, arText: string) => (ar ? arText : en);
 
@@ -109,32 +68,10 @@ export function HomeHeroPortfolio({
       data-hero-portfolio
     >
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
-      <div ref={pinRef} className={styles.heroPin}>
-        <div className={styles.heroSticky}>
-      <div ref={groundRef} className={styles.ground} aria-hidden="true">
-        {HERO_FRAMES.map((frame, index) => (
-          <div key={frame.src} ref={(el) => { slideRefs.current[index] = el; }} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
-            <CinemaPlate
-              src={frame.src}
-              priority={index === 0}
-              sizes="100vw"
-              style={{ height: "100%" }}
-            />
-          </div>
-        ))}
-      </div>
-
-      <div className={styles.heroStage}>
-        <div className={styles.titleStrip}>
+      <div className={styles.heroSplit}>
+        <div className={styles.heroCopy}>
           <span className={styles.rule} aria-hidden="true" />
           <h1 id="home-hero-title">One requirement, priced by every supplier, before you commit.</h1>
-        </div>
-      </div>
-        </div>
-      </div>
-
-      <div className={styles.panRow}>
-        <div className={styles.panCopy}>
           <p className={styles.sub}>
             The lowest price is not the lowest cost, and you pay the difference on the invoice.
           </p>
@@ -142,15 +79,23 @@ export function HomeHeroPortfolio({
             {HERO_FRAMES[frameIndex].title}
           </p>
           <p className={styles.proof}>The order, receipt and invoice match line by line.</p>
-        </div>
-        <div className={styles.panAccount}>
           <Link className={styles.cta} href="/register?type=hotel">
             Create account
           </Link>
-
+        </div>
+        <div ref={groundRef} className={styles.ground} aria-hidden="true">
+          {HERO_FRAMES.map((frame, index) => (
+            <div key={frame.src} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
+              <CinemaPlate
+                src={frame.src}
+                priority={index === 0}
+                sizes="(max-width: 900px) 100vw, 720px"
+                style={{ height: "100%" }}
+              />
+            </div>
+          ))}
         </div>
       </div>
-
       {!reduced && HERO_FRAMES.length > 1 ? (
         <button
           type="button"

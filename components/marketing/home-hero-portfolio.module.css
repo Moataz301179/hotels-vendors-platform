@@ -1133,3 +1133,27 @@
 @media (prefers-reduced-motion: reduce) {
   .strip .track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
 }
+
+/* Hero rebuilt (owner instruction, 2026-12-10): the scroll cinema is removed.
+   Split text/photo panels inside a 1240px cap, calm 1.5s crossfade at fixed
+   cover framing, no zoom, pan, tilt, or pinned track. Images display near
+   native width, so pixels stay proportional and depth is preserved. */
+.heroSplit { width: min(1240px, calc(100% - 40px)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(24px, 3.5vw, 56px); align-items: center; padding-block: clamp(20px, 4vh, 44px); }
+.heroCopy { display: grid; gap: 14px; justify-items: start; }
+.heroCopy .rule { margin-inline: 0; }
+.heroCopy h1 { margin: 0; color: var(--pal-ivory); font-size: clamp(30px, 3.2vw, 48px); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.hero .ground { position: relative; inset: auto; width: 100%; max-width: 720px; justify-self: end; height: min(640px, calc(100svh - 240px)); aspect-ratio: auto; margin-inline: 0; }
+.hero .ground img { filter: none; animation: none; transform: none; object-position: 50% 50%; }
+.hero .frameSlide { transition: opacity 1.5s cubic-bezier(.22, .61, .36, 1); }
+.hero .frameSlide img { transform: none !important; }
+@media (max-width: 900px) {
+  .heroSplit { grid-template-columns: 1fr; width: calc(100% - 32px); gap: 20px; padding-block: 28px 20px; }
+  .hero .ground { justify-self: stretch; max-width: none; height: clamp(320px, 46svh, 430px); }
+  .panRow { padding-top: 0; }
+}
+
+/* Hero rebuilt round 2 (2026-12-10): the account pan is gone (its CTA lives
+   in the copy panel), so the pan row renders nothing. The pause control sits
+   in normal flow under the split, right-aligned. */
+.panRow { display: none; }
+.hero .pauseToggle { position: static; display: block; margin: 0 auto clamp(16px, 3vh, 28px); }

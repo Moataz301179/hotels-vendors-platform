@@ -6,21 +6,20 @@ const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8"
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
-  it("hero is the nine-photograph group (hotel entrance first): scroll cinema machinery retained, a pause control that freezes it, a preload", () => {
+  it("hero is the nine-photograph group (hotel entrance first): calm crossfade rotation retained, a pause control that holds it, a preload", () => {
     const frames = hero.match(/src: "(\/[^"]+)"/g) ?? [];
-    // Nine owner photographs in supplied order; the existing rotation state
-    // machinery now derives the active frame from scroll progress.
+    // Nine owner photographs in supplied order; calm timed crossfade rotation.
     expect(frames.length).toBeGreaterThanOrEqual(1);
     for (const entry of frames) {
       const path = entry.replace('src: "', "").replace('"', "");
       expect(existsSync("public" + path)).toBe(true);
     }
-    // scroll cinema: progress through the pinned track drives a camera inside each image
-    expect(hero).toContain('addEventListener("scroll"');
-    expect(hero).toContain("img.style.transform = `scale(");
+    // calm rotation: 6s interval, pause holds the plate, no scroll cinema machinery
+    expect(hero).toContain("6000");
+    expect(hero).toContain("if (typeof window === \"undefined\" || reduced || paused || HERO_FRAMES.length < 2) return;");
+    expect(hero).not.toContain('addEventListener("scroll"');
     expect(hero).not.toContain("perspective(1200px) rotateY(");
-    expect(hero).toContain("if (paused) {");
-    expect(hero).not.toContain("setInterval");
+    expect(hero).not.toContain("heroPin");
     expect(hero).toContain("aria-pressed={paused}");
     expect(hero).toContain("styles.pauseToggle");
     // the first plate is preloaded and the title carries the live frame index
