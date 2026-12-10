@@ -407,3 +407,15 @@ HOVIN phone: receiving rows now enter vertically (no horizontal exit past
 the screen edge; measured 0 clipped descendants on all three screens at
 1440 and 390), and the camera carton sits fully inside its scan frame.
 Arabic deck verified in RTL with the same explainer and summary.
+
+
+### Hero motion removed (owner instruction, 2026-12-10, second revision)
+
+The scroll cinema (pinned 320vh track, dolly scale to 1.18, pan, tilt) is
+removed: on full-width upscaled sources it visibly destroyed resolution and
+depth. The hero is now a calm crossfade rotation (6s cycle, 1.5s fade, 4.5s
+settled per plate) at fixed cover framing with no zoom, pan, or tilt, in
+normal page flow with no pinned track. Layout is split text/photo panels
+inside a 1240px cap; the photo panel caps at 720px so every source displays
+near native width. Pause control retained; reduced motion holds the
+entrance frame statically.
