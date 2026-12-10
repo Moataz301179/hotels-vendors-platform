@@ -1017,3 +1017,39 @@
 .costRow { flex: 0 0 auto; min-height: 56px; align-items: stretch; }
 .checkList { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .checkRow { flex: 0 0 auto; min-height: 52px; align-items: center; }
+
+/* Governance ground (owner card, 2026-12-10): the owner's card sits on a
+   taupe band with the charcoal proof card directly on it -- no ivory cell
+   between. Sage stays on the money figures, which are large; the small
+   state line goes ivory so it stays legible at 11.5px. */
+.govGrid { background: var(--pal-taupe); }
+.govCell { background: transparent; border-color: var(--pal-black); }
+.govKicker { color: var(--pal-black); }
+.govTitle { color: var(--pal-black); }
+.govCell .line { color: var(--pal-black); }
+.govCell .offerMoney b { color: var(--pal-ivory); }
+.govCell .offerRow[data-state="awarded"] .offerMoney { background: var(--pal-black); }
+.govCell .offerRow[data-state="awarded"] .offerMoney b { color: var(--pal-sage); }
+.govCell .matchHead > span:not(:first-child):not(:last-child) { color: var(--pal-ivory); }
+.govCell .cardState { color: var(--pal-ivory); }
+
+/* The proof card keeps its own charcoal theme inside the cell, so it no
+   longer depends on a wrapper that sets the card variables. Money figures
+   sit on the black accent block in sage; labels are ivory; quiet text is
+   taupe (6.6:1 on charcoal). */
+.govCell .card {
+  --card-bg: var(--pal-charcoal);
+  --card-ink: var(--pal-ivory);
+  --card-quiet: var(--pal-taupe);
+  --card-line: var(--pal-charcoal);
+  --card-hair: var(--pal-taupe);
+  --card-accent-bg: var(--pal-black);
+  --card-accent-ink: var(--pal-sage);
+  --card-accent-quiet: var(--pal-taupe);
+  background: var(--pal-charcoal);
+  color: var(--pal-ivory);
+  border-color: var(--pal-charcoal);
+}
+.govCell .cardHead { border-color: var(--pal-taupe); }
+.govCell .cardState { color: var(--pal-ivory); }
+.govCell .matchHead > span:not(:first-child):not(:last-child) { color: var(--pal-ivory); }

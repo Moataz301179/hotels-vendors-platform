@@ -506,3 +506,10 @@ wordmark, so the duplicate lockup is removed; the control chips moved
 inside the panel; both CTAs are one size; and the photograph and panel
 share one height. Measured 1440: panel 595, image 595, both CTAs 232x48.
 At 390 the two columns stack and each CTA is 316x48.
+
+Governance ground (owner card, 2026-12-10): the proof cards sit on the
+taupe band as in the owner's mayonnaise card -- charcoal card directly on
+taupe, sage money, ivory labels -- instead of ivory cells on a charcoal
+band. The card theme variables are set on the card itself so the card no
+longer depends on a wrapper. Pause control on the stone hero is ivory
+(taupe on stone measured 3.96:1 at 11px). Contrast census: 0 failures.
