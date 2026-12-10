@@ -1251,3 +1251,10 @@
   .heroCopy .cta,
   .heroCtaSecondary { min-width: 0; flex: 1 1 160px; }
 }
+
+/* On the stone hero ground the pause control needs ivory type: taupe on
+   stone measures 3.96:1 at 11px. */
+.pauseToggle { color: var(--pal-ivory); border-color: var(--pal-ivory); }
+
+/* stone ground: the pause control needs ivory type at 11px. */
+.hero .pauseToggle { color: var(--pal-ivory); border-color: var(--pal-ivory); }
