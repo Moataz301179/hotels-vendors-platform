@@ -29,7 +29,7 @@ const GROUPS: NavGroup[] = [
     children: [
       { href: "/rfq", icon: Gavel, label: "RFQ Auctions", desc: "Volume bids, multi-vendor pricing" },
       { href: "/ai-catalog", icon: FileUp, label: "AI Ingestion", desc: "Upload price sheets, auto-mapped" },
-      { href: "/erp-integrations", icon: Cpu, label: "ERP Sync", desc: "SAP, Odoo, Oracle Opera" },
+      { href: "/platform", icon: Cpu, label: "One Record", desc: "Order, invoice & payment, one file" },
       { href: "/flow", icon: Store, label: "How It Works", desc: "Order to payment in 48 hours" },
       { href: "/hovin", icon: PackageSearch, label: "Exploring HOVIN", desc: "The mobile app for the field, up close" },
     ],
