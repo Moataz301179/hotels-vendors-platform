@@ -30,27 +30,28 @@ describe("approved homepage product story", () => {
     expect(hero).not.toContain("coverText");
   });
 
-  it("renders the spine in order: hero, what it costs you now, solver, five cards, ETA invoicing, workspace, supplier strip, categories, purchase-record carousels, HOVIN, join network, help line", () => {
+  it("renders the executive spine in order: hero, trust strip, what it costs you now, solver, governance suite, HOVIN, categories, join network, help line", () => {
     const order = [
       "<HomeHeroPortfolio",
+      "<HomeEvidenceCounts",
+      "<HomeSupplierStrip",
       "<HomeCostNow",
       "<HomeSolverMotion",
       "<HomeAdvantagePanels",
-      "<HomeIntegration",
-      "<HomeWorkspace",
-      "<HomeSupplierStrip",
-      "<HomeCategoryStrip",
-      "<HomeScrollStory",
       "<HomeHovinSection",
+      "<HomeCategoryStrip",
       "<HomeJoinNetwork",
       "<HomeHelpLine",
     ].map((tag) => editorial.indexOf(tag));
     for (const position of order) expect(position).toBeGreaterThan(-1);
     expect([...order].sort((x, y) => x - y)).toEqual(order);
-    // HomeAudience is kept by the owner; HomeSupplierStrip renders it after the
-    // strip (in home-hero-portfolio.tsx), before the categories band.
-    expect(hero).toContain("<HomeAudience />");
-    expect(hero).toContain("export function HomeAudience");
+    // Executive layout (owner instruction, 2026-12-10): the integration,
+    // workspace and purchase-record carousels are consolidated out of the
+    // homepage spine; their components stay in the repo off-page.
+    expect(editorial).not.toContain("<HomeIntegration");
+    expect(editorial).not.toContain("<HomeWorkspace");
+    expect(editorial).not.toContain("<HomeScrollStory");
+    expect(hero).toContain("Control your margins. Accelerate your cash flow.");
   });
 
   it("keeps the supplier strip a real section with empty data until the owner supplies marks", () => {
@@ -59,10 +60,10 @@ describe("approved homepage product story", () => {
     expect(hero).toContain("data-empty");
   });
 
-  it("restores the workspace and the five advantage panels (deleted by f877ac40), numbered 01 to 05; the product tour stays removed", () => {
-    // Deliberate reversal of the earlier removal assertion (2026-12-08 brief):
-    // the five historical cards and the workspace block are back on the page.
-    for (const name of ["HomeWorkspace", "HomeAdvantagePanels"]) {
+  it("renders the five advantage modules (01 to 05) as the governance grid plus funding showcase; the product tour stays removed", () => {
+    // Executive layout (owner instruction, 2026-12-10): panels 01-04 form the
+    // 2x2 governance grid, 05 is the working-capital showcase.
+    for (const name of ["HomeAdvantagePanels"]) {
       expect(editorial).toContain("<" + name);
     }
     expect(editorial).not.toContain("HomeProductTour");

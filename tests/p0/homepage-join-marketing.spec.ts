@@ -30,7 +30,8 @@ describe("homepage network entry (legacy unmounted component)", () => {
     // rendered by HomeJoinNetwork in the hero portfolio file.
     expect(hero).toContain('data-section="join-network"');
     expect(hero).toContain('"Post one requirement and see every supplier\'s price against the same list."');
-    expect(hero).toContain('<Link href="/register">');
+    expect(hero).toContain('<Link href="/register?type=hotel">');
+    expect(hero).toContain('<Link href="/register?type=supplier">');
     expect(hero).not.toContain("joinPath");
   });
 

@@ -955,3 +955,48 @@
 @media (max-width: 720px) {
   .matchHead, .matchRow { grid-template-columns: minmax(0, 1fr) repeat(3, 38px) minmax(0, 0.85fr); }
 }
+
+/* Executive governance suite (owner instruction, 2026-12-10): one heading,
+   a 2x2 grid of margin/receiving/tax proof cards, then a full-width
+   working-capital split showcase. Palette and card styling unchanged. */
+.gridTitle { margin: 0 0 clamp(20px, 3vw, 32px); color: var(--pal-black); font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -0.01em; }
+.govGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); align-items: stretch; }
+.govCell { display: flex; flex-direction: column; gap: 8px; padding: clamp(18px, 2.2vw, 28px); border: 1px solid var(--pal-taupe); border-radius: 10px; background: var(--pal-ivory); }
+.govKicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--pal-gray); font-variant-numeric: tabular-nums; }
+.govTitle { margin: 0; color: var(--pal-black); font-size: clamp(20px, 2vw, 27px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.govCell .stage { flex: 1; display: flex; flex-direction: column; }
+.fundingShowcase { margin-top: clamp(20px, 2.6vw, 36px); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 44px); align-items: center; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--pal-taupe); border-radius: 12px; background: var(--pal-charcoal); }
+.fundingCopy { display: grid; gap: 12px; align-content: start; }
+.fundingShowcase .govKicker { color: var(--pal-taupe); }
+.fundingShowcase .govTitle { color: var(--pal-ivory); }
+.fundingBenefit { margin: 0; color: var(--pal-taupe); font-size: 15px; line-height: 1.55; }
+.fundingCta { justify-self: start; display: inline-flex; align-items: center; min-height: 46px; padding: 0 26px; margin-top: 6px; background: var(--pal-ivory); color: var(--pal-black); border: 1px solid var(--pal-ivory); font-size: 14px; font-weight: 700; text-decoration: none; }
+.fundingCta:hover { background: var(--pal-taupe); border-color: var(--pal-taupe); }
+@media (max-width: 900px) {
+  .govGrid { grid-template-columns: 1fr; }
+  .fundingShowcase { grid-template-columns: 1fr; }
+}
+
+/* Executive grid grounding (2026-12-10): the governance cells sit on the
+   charcoal ground so the dark proof cards read as designed panels, not
+   floating paper. The funding showcase keeps its ivory ground. */
+.govGrid { padding: clamp(16px, 2vw, 28px); border-radius: 12px; background: var(--pal-charcoal); }
+.fundingShowcase { background: var(--pal-ivory); }
+.fundingShowcase .govKicker { color: var(--pal-gray); }
+.fundingShowcase .govTitle { color: var(--pal-black); }
+.fundingBenefit { color: var(--pal-charcoal); }
+.fundingCta { background: var(--pal-black); color: var(--pal-ivory); border-color: var(--pal-black); }
+.fundingCta:hover { background: var(--pal-charcoal); border-color: var(--pal-charcoal); color: var(--pal-ivory); }
+
+/* Contrast on the executive grid (2026-12-10): cell grounds are ivory, so
+   money values go black, match headers go charcoal, the sage state lines go
+   charcoal, and the panel kickers go charcoal. Dark card internals keep
+   their accent blocks. */
+.govKicker { color: var(--pal-charcoal); }
+.fundingShowcase .govKicker { color: var(--pal-charcoal); }
+.govCell .offerMoney b { color: var(--pal-black); }
+.govCell .offerRow[data-state="awarded"] .offerMoney b { color: var(--pal-black); }
+.govCell .offerRow[data-state="awarded"] .offerMoney { background: var(--pal-taupe); }
+.govCell .matchHead > span:not(:first-child):not(:last-child) { color: var(--pal-charcoal); }
+.govCell .cardState { color: var(--pal-charcoal); }
+.fundingShowcase .cardState { color: var(--pal-charcoal); }

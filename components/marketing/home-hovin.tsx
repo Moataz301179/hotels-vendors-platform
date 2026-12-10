@@ -61,6 +61,11 @@ export function HomeHovinSection() {
             <CinemaPlate src="/poolside.jpg" sizes="(max-width: 900px) 100vw, 480px" className={styles.plate} style={{ height: 230 }} />
             <a className={styles.link} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more about HOVIN"}</a>
           </div>
+          <div className={styles.deviceRow} aria-hidden="true">
+            {screens.map((s, i) => (
+              <div key={i} className={styles.deviceCell}>{s}</div>
+            ))}
+          </div>
           <div className={styles.stage} aria-hidden="true">
             <div className={styles.scale}>
               {screens.map((s, i) => (

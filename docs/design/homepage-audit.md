@@ -419,3 +419,22 @@ normal page flow with no pinned track. Layout is split text/photo panels
 inside a 1240px cap; the photo panel caps at 720px so every source displays
 near native width. Pause control retained; reduced motion holds the
 entrance frame statically.
+
+
+## Executive homepage reorganization (owner instruction, 2026-12-10)
+
+Order is now: hero (lockup, Control your margins. Accelerate your cash
+flow. H1, dual hotel/supplier sub-headline, dual CTAs, calm 6s crossfade),
+trust bar (evidence counters + supplier marquee moved up), leakage grid
+(4 cards desktop, 2 tablet, 1 mobile), solver with sticky 35fr workflow
+column beside the 65fr board, governance 2x2 grid (offers, cost, matching,
+ETA) plus a full-width working-capital funding showcase, HOVIN (bullets
+with a four-device horizontal showcase on desktop, rotating single phone
+on mobile), categories, dual-CTA conversion banner, footer. Integration,
+workspace, and purchase-record carousel sections are consolidated out of
+the homepage spine (components retained off-page). Two spec items were
+confirmed by the owner before applying: the Title Case H1 (case rule
+relaxed for this headline only) and the 48-hour settlement claim, stated
+as a verified SLA. Tagline reads Leaping the market per the brief,
+superseding The Market Changer in the hero lockup only. Container cap is
+1280px across the reorganized sections (hero split stays 1240px).
