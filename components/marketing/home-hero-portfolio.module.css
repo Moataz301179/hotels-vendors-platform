@@ -1258,3 +1258,9 @@
 
 /* stone ground: the pause control needs ivory type at 11px. */
 .hero .pauseToggle { color: var(--pal-ivory); border-color: var(--pal-ivory); }
+
+/* Hero calm (owner review, 2026-12-10): the three control chips read as one
+   set, so none of them is filled against the other two. The eyebrow line is
+   gone from the markup; the panel now opens on the headline. */
+.heroBadges li:nth-child(2) { background: var(--pal-charcoal); color: var(--pal-ivory); }
+.heroSub { max-width: 46ch; }

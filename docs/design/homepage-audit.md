@@ -522,3 +522,12 @@ old line sat, so the wordmark, mark and spacing are untouched. Applied to
 logo-nav-ink, logo-nav-paper, logo-nav-black and logo-white. The accessible
 name on the lockup now reads LEAPING THE MARKET, and the unused tagline
 string in the older BrandLogo no longer says THE MARKET CHANGER.
+
+Hero copy panel (owner review, 2026-12-10): the hero read as packed. The
+eyebrow line above the headline repeated the sub-head, and the middle chip
+was filled ivory, so it looked like a fourth call to action between the two
+real ones. The eyebrow is removed, all three chips are charcoal with ivory
+labels, the sub-head is capped at 46ch, and frame 01's caption now describes
+the photograph instead of repeating the sub-head. The stone ground, the
+panel/image parity and the equal CTA sizes are unchanged and re-measured on
+the production build.

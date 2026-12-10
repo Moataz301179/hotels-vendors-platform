@@ -16,7 +16,7 @@ export type ListedSupplierPhoto = { name: string; image: string };
    1240px cap, so every image displays near its native width and its pixels
    stay proportional. */
 const HERO_FRAMES = [
-  { src: "/hero-entrance.jpg", caption: "Protected spend for hotels. Faster cash for suppliers." },
+  { src: "/hero-entrance.jpg", caption: "Hotel entrance. Deliveries are checked against the order at the door." },
   { src: "/hero/source/buffet-line.jpeg", caption: "Hotels: Compare every supplier side by side — and award the best total value before you commit." },
   { src: "/hero/source/kitchen-cold.jpeg", caption: "Suppliers: Compete on clear hotel specifications — no back-door undercutting, no wasted sales chases." },
   { src: "/hero/source/linen-store.jpeg", caption: "Hotels: Pay only for what arrives at your dock — shortages and ETA mismatches hold automatically." },
@@ -69,11 +69,10 @@ export function HomeHeroPortfolio({
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div className={styles.heroSplit}>
         <div className={styles.heroCopy}>
-          <p className={styles.heroEyebrow}>Egypt hospitality procurement &amp; working capital network</p>
           <h1 id="home-hero-title">Control your margins. Accelerate your cash flow.</h1>
           <p className={styles.heroSub}>
-            Protected spend for hotels. Faster cash for suppliers. One sealed commercial record connecting
-            competitive bidding, mobile dock verification, ETA e-invoicing, and 48-hour settlement.
+            Protected spend for hotels. Faster cash for suppliers. One sealed commercial record from request
+            to settlement.
           </p>
           <div className={styles.heroCtas}>
             <Link className={styles.cta} href="/register?type=hotel">
