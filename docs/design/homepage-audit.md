@@ -493,3 +493,10 @@ stretched every cost row over the card height. Rows now keep their own
 height and the pair reads as one block, centred in the card, with the
 delta pinned to the foot; ETA check rows get the same treatment. Measured
 at 1440/390: row gaps 0, card 01/02 both 779, no horizontal overflow.
+
+Hero ground (owner card, 2026-12-10): the owner replaced the hero black
+with stone #4A4A48 and asked for that exact value. Added --pal-stone to
+app/palette.css (the only file holding colour literals) and pointed the
+hero ground at it. Measured on the built page: hero background
+rgb(74,74,72) at 1440 and 390, no gradient, copy panel unchanged
+charcoal #232323.
