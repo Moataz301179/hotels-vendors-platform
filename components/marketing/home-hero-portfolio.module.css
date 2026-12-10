@@ -1220,6 +1220,9 @@
 .captionBar { width: min(1280px, calc(100% - 40px)); margin: 0 auto clamp(20px, 3vh, 36px); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; }
 .captionBar .frameTitle { margin: 0; min-height: 0; }
 @media (max-width: 900px) { .captionBar { width: calc(100% - 32px); } }
+/* Seam alignment: at phone widths the caption is the plate's footer, so it
+   takes exactly the plate's inset and sits flush under it. */
+@media (max-width: 560px) { .captionBar { width: calc(100% - 32px); margin: 0 auto 18px; } }
 
 /* Hero panel parity (owner review, 2026-12-10): the copy panel repeated the
    wordmark the header already carries, so that lockup is gone. The control
@@ -1264,3 +1267,50 @@
    gone from the markup; the panel now opens on the headline. */
 .heroBadges li:nth-child(2) { background: var(--pal-charcoal); color: var(--pal-ivory); }
 .heroSub { max-width: 46ch; }
+
+/* Hero contrast (owner review, 2026-12-10): the sub-head and the outline
+   button read washed out on the charcoal panel even though taupe measures
+   7.0:1 at 15px. Both are lifted toward ivory while staying warm, and the
+   outline border is drawn at the same presence as its label. Palette tokens
+   only; no new literal. */
+.heroSub { color: color-mix(in srgb, var(--pal-ivory) 82%, var(--pal-taupe)); }
+.heroCtaSecondary { border-color: color-mix(in srgb, var(--pal-ivory) 70%, var(--pal-taupe)); }
+.heroCtaSecondary:hover { background: var(--pal-taupe); border-color: var(--pal-taupe); color: var(--pal-black); }
+
+/* Mobile pairing (owner review, 2026-12-10): the photograph sat below the
+   copy panel as a detached 388px block. At phone widths the plate is drawn
+   shorter, the gap above it tightens, and the caption bar is welded to the
+   plate's bottom border so photograph + caption read as one figure under
+   the panel instead of a free-floating image. No claim is added to the
+   picture; the caption already describes what it shows. */
+@media (max-width: 560px) {
+  .heroSplit { gap: 12px; padding-block: 20px 0; }
+  .heroCopy { padding: 18px 16px 20px; gap: 12px; }
+  .heroPhotoCol { height: auto; gap: 0; }
+  .heroPhotoCol .ground { height: clamp(196px, 54vw, 280px); border-bottom: 0; }
+  .captionBar { margin: 0 auto; padding: 10px 12px; gap: 10px; }
+  .captionBar .frameTitle { font-size: 12.5px; line-height: 1.45; }
+}
+
+/* Systems alignment band: one slim dark strip between the stone hero and the
+   ivory supplier band, so the page steps stone -> charcoal -> ivory instead
+   of jumping straight from dark to light. */
+.fitStrip { background: var(--pal-charcoal); color: var(--pal-ivory); border-top: 1px solid var(--pal-taupe); }
+.fitInner {
+  width: min(1240px, calc(100% - 40px));
+  margin-inline: auto;
+  padding: clamp(14px, 1.6vw, 20px) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+}
+.fitLabel { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: color-mix(in srgb, var(--pal-ivory) 62%, var(--pal-taupe)); }
+.fitNames { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; font-weight: 600; color: var(--pal-ivory); }
+.fitNote { margin: 0; flex: 1 1 320px; font-size: 12.5px; line-height: 1.5; color: color-mix(in srgb, var(--pal-ivory) 78%, var(--pal-taupe)); }
+@media (max-width: 560px) {
+  .fitInner { width: calc(100% - 32px); gap: 6px 12px; padding: 12px 0; }
+  .fitLabel { font-size: 10px; letter-spacing: 0.14em; }
+  .fitNames { font-size: 12px; gap: 4px 12px; }
+  .fitNote { flex: 1 1 100%; font-size: 12px; line-height: 1.45; }
+}

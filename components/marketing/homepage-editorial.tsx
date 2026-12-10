@@ -31,6 +31,7 @@ import { HomeAdvantagePanels } from "./home-advantage-panels";
 import { HomeJoinNetwork } from "./home-hero-portfolio";
 import { HomeCategoryStrip, HomeScrollStory } from "./home-scroll-story";
 import {
+  HomeFitStrip,
   HomeHeroPortfolio,
   HomeSupplierStrip,
   type ListedSupplierPhoto,
@@ -368,6 +369,7 @@ export function HomepageEditorial({
   return (
     <div className={styles.page} data-homepage>
       <HomeHeroPortfolio />
+      <HomeFitStrip />
 
       <div data-section="evidence">
         <h2 className={styles.evidenceTitle}>{isArabic ? "معدود من الكتالوج والسجل الخاصين بنا." : "Counted from our own catalogue and registry."}</h2>

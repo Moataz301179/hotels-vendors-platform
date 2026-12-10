@@ -127,6 +127,34 @@ export function HomeHeroPortfolio({
   );
 }
 
+export function HomeFitStrip() {
+  const { isArabic: ar } = useLanguage();
+  const T = (en: string, arText: string) => (ar ? arText : en);
+  /* Systems alignment, not an integration claim. What the product actually
+     does is export an approved order as CSV/XLSX and issue the ETA e-invoice
+     against that same record (app/api/v2/orders/export, lib/eta). The ERP
+     names are the ledgers those files land in, so the line says so. */
+  const NAMES = ["SunSystems", "Oracle / Materials Control", "SAP", "Odoo", "ETA e-invoicing"];
+  return (
+    <aside className={styles.fitStrip} aria-label={T("Systems alignment", "التوافق مع الأنظمة")}>
+      <div className={styles.fitInner}>
+        <p className={styles.fitLabel}>{T("Sits beside what you already run", "يعمل إلى جانب ما تستخدمونه بالفعل")}</p>
+        <ul className={styles.fitNames}>
+          {NAMES.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+        <p className={styles.fitNote}>
+          {T(
+            "Approved orders leave as CSV/XLSX for your ledger; the ETA e-invoice is issued from the same record.",
+            "تخرج الطلبات المعتمدة بصيغة CSV/XLSX إلى دفتركم، وتصدر فاتورة ETA الإلكترونية من السجل نفسه.",
+          )}
+        </p>
+      </div>
+    </aside>
+  );
+}
+
 export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: ListedSupplierPhoto[] }) {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => (ar ? arText : en);
