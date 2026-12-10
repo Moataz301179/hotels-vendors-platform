@@ -478,3 +478,11 @@ computed scan finds zero rgb(255,255,255)/rgb(0,0,0) elements at
 1440/390; lights are ivory/taupe, darks are charcoal/Rich Black. Layout,
 copy, Montserrat hero type, solver badges, governance callout, HOVIN
 captions, Ana launcher are kept. Contrast census 0 failures.
+
+Solver stage fix (owner screenshot, 2026-12-10): stage 0/1 no longer hide
+Unit quoted, Line total, Supplier and Stock minimum with display:none.
+Values render at 0.38 opacity until their stage reveals them, so no
+column is blank under its header. The plate fills the sticky copy column
+(void below plate = 20px bottom padding, measured 1440/390). Mobile
+stacks copy above the board full-width. Ana /whatsapp without the env
+var returns a branded fallback page (503) instead of bare text.

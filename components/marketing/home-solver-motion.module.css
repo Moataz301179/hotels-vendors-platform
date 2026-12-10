@@ -495,3 +495,24 @@
 .summaryStrip { grid-area: auto; }
 .shell { grid-template-areas: "summary summary" "head head" "copy board"; }
 .headBlock { grid-area: head; }
+
+/* Solver stage legibility (owner instruction, 2026-12-10): stage 0 and 1
+   keep every column visible but reveal progressively -- not-yet-revealed
+   values render at reduced opacity instead of display:none, so no column
+   ever renders blank under its header. The plate fills the sticky copy
+   column height so no void sits beneath it. */
+.board[data-stage="0"] :is(.cellUnit, .cellTotal, .cellSupplier, .cellStatus) { display: flex; opacity: .38; }
+.board[data-stage="1"] :is(.cellUnit, .cellTotal, .cellSupplier, .cellStatus) { display: flex; opacity: .38; }
+.copy { height: 100%; }
+.plate { flex: 1 1 auto; min-height: 0; }
+@media (max-width: 980px) { .copy { height: auto; } .plate { flex: none; height: 260px; } }
+
+/* Solver mobile stack (2026-12-10): below 980px the copy column goes full
+   width above the board; the plate is a full-width 260px band. */
+@media (max-width: 980px) {
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "summary" "head" "copy" "board"; }
+  .summaryStrip { grid-area: summary; }
+  .headBlock { grid-area: head; }
+  .copy { grid-area: copy; height: auto; }
+  .plate { width: 100%; height: 260px; flex: none; }
+}
