@@ -531,3 +531,27 @@ labels, the sub-head is capped at 46ch, and frame 01's caption now describes
 the photograph instead of repeating the sub-head. The stone ground, the
 panel/image parity and the equal CTA sizes are unchanged and re-measured on
 the production build.
+
+Hero contrast, mobile plate, systems fit (owner review, 2026-12-10): the
+sub-head sat on taupe at 7.00:1, which passes and still read faint at 15px,
+so it and the supplier CTA moved to an ivory mix -- sub-head 12.2:1, CTA
+label 13.6:1, and the outline border drawn at the same presence as its
+label. At 390 the plate was a 388px block below the panel; it is now
+clamp(196px, 54vw, 280px) with the gap above it at 12px, and the caption bar
+takes the plate inset and sits flush, so the seam measures 0px and the two
+widths match at 358. The whole hero now ends at 815 of 844, inside one
+screen. No claim was added to the picture; the caption already describes it.
+
+The systems-fit band sits between the stone hero and the evidence counts. It
+names the ledgers customers run -- SunSystems, Oracle / Materials Control,
+SAP, Odoo, ETA e-invoicing -- and states only what the product does: an
+approved order leaves as CSV/XLSX for that ledger, and the ETA e-invoice
+issues from the same record. It is deliberately not an integration or
+certification claim, and tests/p0/homepage-fit-strip.spec.ts fails the build
+if the wording drifts toward one. Label 10.76:1, note 11.86:1 on charcoal;
+86px tall at 1440, 165px at 390.
+
+Header: /erp-integrations was a live 404 behind the "ERP Sync" tab. That
+entry is now One Record -> /platform, and no /erp-integrations reference
+remains in the repo. The wider menu still carries stale entries -- see the
+open question recorded below.
