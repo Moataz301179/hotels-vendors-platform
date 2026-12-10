@@ -61,7 +61,7 @@ export function BrandLogo({
                 fontFamily: "var(--font-display), system-ui, sans-serif",
               }}
             >
-              The Market Changer
+              Leaping the Market
             </span>
           )}
         </div>
