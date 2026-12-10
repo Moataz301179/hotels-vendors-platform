@@ -8,7 +8,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, X, ChevronDown, Store, Gavel, FileUp, ShieldCheck, Banknote, Cpu, PackageSearch, Hotel, Factory } from "lucide-react";
+import { Menu, X, ChevronDown, Store, ShieldCheck, Banknote, Cpu, PackageSearch, Hotel, Factory } from "lucide-react";
 
 /* ── The single rotating strap line (tier 1) — cycles our app's product features only ── */
 const STRAP_LINES = [
@@ -27,10 +27,8 @@ const GROUPS: NavGroup[] = [
   {
     label: "Platform",
     children: [
-      { href: "/rfq", icon: Gavel, label: "RFQ Auctions", desc: "Volume bids, multi-vendor pricing" },
-      { href: "/ai-catalog", icon: FileUp, label: "AI Ingestion", desc: "Upload price sheets, auto-mapped" },
       { href: "/platform", icon: Cpu, label: "One Record", desc: "Order, invoice & payment, one file" },
-      { href: "/flow", icon: Store, label: "How It Works", desc: "Order to payment in 48 hours" },
+      { href: "/walkthrough", icon: Store, label: "How It Works", desc: "One sourcing workflow, six handoffs" },
       { href: "/hovin", icon: PackageSearch, label: "Exploring HOVIN", desc: "The mobile app for the field, up close" },
     ],
   },
@@ -38,16 +36,14 @@ const GROUPS: NavGroup[] = [
     label: "Marketplace",
     children: [
       { href: "/marketplace", icon: Store, label: "Marketplace", desc: "Browse real supplier SKUs by category" },
-      { href: "/categories", icon: Store, label: "Categories", desc: "10 hospitality procurement categories" },
+      { href: "/catalog", icon: Store, label: "Catalogue", desc: "The full hotel supply catalogue" },
     ],
   },
   {
     label: "Fintech",
     children: [
-      { href: "/financing", icon: Banknote, label: "48 Hrs", desc: "Fast 48-hour payout on approved orders" },
-      { href: "/ai-catalog", icon: Cpu, label: "Swarm Agents", desc: "Autonomous AI agents for your operations" },
-      { href: "/fra-shield", icon: ShieldCheck, label: "FRA Shield", desc: "Non-duplication registry checks" },
-      { href: "/eta-compliance", icon: ShieldCheck, label: "ETA Compliance", desc: "e-Invoicing & e-waybill, no rejected lines" },
+      { href: "/solutions/funders", icon: Banknote, label: "Payout", desc: "48-hour early payout, funder-decided" },
+      { href: "/eta-connect", icon: ShieldCheck, label: "ETA Connect", desc: "e-Invoicing & e-waybill, no rejected lines" },
       { href: "/hotels/join", icon: Hotel, label: "For Hotels", desc: "Approval matrix, budget locks" },
       { href: "/suppliers/join", icon: Factory, label: "For Suppliers", desc: "HOVIN app, 48h cash-out" },
     ],
