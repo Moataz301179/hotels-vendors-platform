@@ -500,3 +500,9 @@ app/palette.css (the only file holding colour literals) and pointed the
 hero ground at it. Measured on the built page: hero background
 rgb(74,74,72) at 1440 and 390, no gradient, copy panel unchanged
 charcoal #232323.
+
+Hero parity (owner review, 2026-12-10): the panel repeated the header
+wordmark, so the duplicate lockup is removed; the control chips moved
+inside the panel; both CTAs are one size; and the photograph and panel
+share one height. Measured 1440: panel 595, image 595, both CTAs 232x48.
+At 390 the two columns stack and each CTA is 316x48.

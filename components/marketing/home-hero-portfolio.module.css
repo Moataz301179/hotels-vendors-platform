@@ -1220,3 +1220,34 @@
 .captionBar { width: min(1280px, calc(100% - 40px)); margin: 0 auto clamp(20px, 3vh, 36px); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; }
 .captionBar .frameTitle { margin: 0; min-height: 0; }
 @media (max-width: 900px) { .captionBar { width: calc(100% - 32px); } }
+
+/* Hero panel parity (owner review, 2026-12-10): the copy panel repeated the
+   wordmark the header already carries, so that lockup is gone. The control
+   chips moved inside the panel, which lets the photograph and the panel
+   share one height: the photograph stretches to the panel, never shorter.
+   Both CTA buttons take one width, height and weight. */
+.heroSplit { align-items: stretch; }
+.heroCopy { align-content: space-between; height: 100%; box-sizing: border-box; }
+.heroPhotoCol { height: 100%; min-height: 0; }
+.hero .ground { flex: 1 1 auto; height: auto; min-height: clamp(320px, 46svh, 480px); }
+.heroCtas { align-items: stretch; }
+.heroCopy .cta,
+.heroCtaSecondary {
+  min-width: 232px;
+  min-height: 48px;
+  padding: 0 26px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border-radius: 2px;
+}
+.heroBadges { margin-top: 4px; }
+@media (max-width: 900px) {
+  .heroSplit { align-items: start; }
+  .heroCopy { height: auto; align-content: start; }
+  .heroPhotoCol { height: auto; }
+  .hero .ground { min-height: 0; height: clamp(320px, 46svh, 430px); }
+  .heroCopy .cta,
+  .heroCtaSecondary { min-width: 0; flex: 1 1 160px; }
+}
