@@ -987,3 +987,16 @@
 .fundingBenefit { color: var(--pal-charcoal); }
 .fundingCta { background: var(--pal-black); color: var(--pal-ivory); border-color: var(--pal-black); }
 .fundingCta:hover { background: var(--pal-charcoal); border-color: var(--pal-charcoal); color: var(--pal-ivory); }
+
+/* Contrast on the executive grid (2026-12-10): cell grounds are ivory, so
+   money values go black, match headers go charcoal, the sage state lines go
+   charcoal, and the panel kickers go charcoal. Dark card internals keep
+   their accent blocks. */
+.govKicker { color: var(--pal-charcoal); }
+.fundingShowcase .govKicker { color: var(--pal-charcoal); }
+.govCell .offerMoney b { color: var(--pal-black); }
+.govCell .offerRow[data-state="awarded"] .offerMoney b { color: var(--pal-black); }
+.govCell .offerRow[data-state="awarded"] .offerMoney { background: var(--pal-taupe); }
+.govCell .matchHead > span:not(:first-child):not(:last-child) { color: var(--pal-charcoal); }
+.govCell .cardState { color: var(--pal-charcoal); }
+.fundingShowcase .cardState { color: var(--pal-charcoal); }
