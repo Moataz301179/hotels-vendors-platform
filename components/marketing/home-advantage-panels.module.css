@@ -1000,3 +1000,10 @@
 .govCell .matchHead > span:not(:first-child):not(:last-child) { color: var(--pal-charcoal); }
 .govCell .cardState { color: var(--pal-charcoal); }
 .fundingShowcase .cardState { color: var(--pal-charcoal); }
+
+/* Precision governance (2026-12-10): protected-amount callout and funding
+   legal note. Card colours unchanged. */
+.protectedCallout { margin: 12px 0 0; border: 1px solid var(--pal-charcoal); border-radius: 2px; background: var(--pal-taupe); color: var(--pal-black); font-size: 13.5px; font-weight: 700; line-height: 1.45; padding: 10px 14px; }
+.fundingNote { margin: 0; font-size: 12.5px; color: var(--pal-gray); }
+
+.fundingNote { color: var(--pal-charcoal); }

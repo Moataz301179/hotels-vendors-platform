@@ -16,16 +16,15 @@ export type ListedSupplierPhoto = { name: string; image: string };
    1240px cap, so every image displays near its native width and its pixels
    stay proportional. */
 const HERO_FRAMES = [
-  { src: "/hero-entrance.jpg", title: "Hotel entrance, arrival." },
-  { src: "/hero/source/buffet-line.jpeg", title: "Buffet service, ready before guests arrive." },
-  { src: "/hero/source/juice-dispensers.jpeg", title: "Juice dispensers, breakfast service." },
-  { src: "/hero/source/kitchen-cold.jpeg", title: "Cold kitchen, preparation for service." },
-  { src: "/hero/source/amenity-tray.jpeg", title: "Guest amenities, prepared for arrival." },
-  { src: "/hero/source/poolside.jpeg", title: "Poolside service." },
-  { src: "/hero/source/terrace-table.jpeg", title: "Terrace dining." },
-  { src: "/hero/source/linen-store.jpeg", title: "Linen store, folded and counted." },
-  { src: "/hero/source/lobby-marble.jpeg", title: "Marble lobby desk." },
+  { src: "/hero-entrance.jpg", caption: "Protected spend for hotels. Faster cash for suppliers." },
+  { src: "/hero/source/buffet-line.jpeg", caption: "Hotels: Compare every supplier side by side — and award the best total value before you commit." },
+  { src: "/hero/source/kitchen-cold.jpeg", caption: "Suppliers: Compete on clear hotel specifications — no back-door undercutting, no wasted sales chases." },
+  { src: "/hero/source/linen-store.jpeg", caption: "Hotels: Pay only for what arrives at your dock — shortages and ETA mismatches hold automatically." },
+  { src: "/hero/source/amenity-tray.jpeg", caption: "Suppliers: Turn verified hotel deliveries into cash in 48 hours instead of waiting 90 days (subject to funder underwriting)." },
+  { src: "/hero/source/lobby-marble.jpeg", caption: "Leaping the market — one protected commercial record connecting hotels, suppliers, carriers, and funders." },
 ] as const;
+
+const HERO_BADGES = ["Contract Rate Match", "ETA E-Invoice Sync", "HOVIN Dock Lock"] as const;
 
 export function HomeHeroPortfolio({
   belowStage,
@@ -70,23 +69,15 @@ export function HomeHeroPortfolio({
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div className={styles.heroSplit}>
         <div className={styles.heroCopy}>
-          <div className={styles.heroLockup} role="img" aria-label="Hotels Vendors, the market changer">
+          <div className={styles.heroLockup} role="img" aria-label="Hotels Vendors, Leaping the Market">
             <span className={styles.heroLockupName}>Hotels Vendors</span>
             <span className={styles.heroLockupTag}>Leaping the market</span>
           </div>
+          <p className={styles.heroEyebrow}>Egypt hospitality procurement &amp; working capital network</p>
           <h1 id="home-hero-title">Control your margins. Accelerate your cash flow.</h1>
-          <div className={styles.heroDual}>
-            <p>
-              <strong>For hotels:</strong> one requirement priced by every supplier on the same list, and every
-              invoice matched to the order and the receipt before you pay.
-            </p>
-            <p>
-              <strong>For suppliers:</strong> win the requirement at your fixed price, get paid against a verified
-              record, and settle in 48 hours through embedded funding.
-            </p>
-          </div>
-          <p className={styles.frameTitle} data-frame={frameIndex} aria-live="off">
-            {HERO_FRAMES[frameIndex].title}
+          <p className={styles.heroSub}>
+            Protected spend for hotels. Faster cash for suppliers. One sealed commercial record connecting
+            competitive bidding, mobile dock verification, ETA e-invoicing, and 48-hour settlement.
           </p>
           <div className={styles.heroCtas}>
             <Link className={styles.cta} href="/register?type=hotel">
@@ -97,18 +88,33 @@ export function HomeHeroPortfolio({
             </Link>
           </div>
         </div>
-        <div ref={groundRef} className={styles.ground} aria-hidden="true">
-          {HERO_FRAMES.map((frame, index) => (
-            <div key={frame.src} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
-              <CinemaPlate
-                src={frame.src}
-                priority={index === 0}
-                sizes="(max-width: 900px) 100vw, 720px"
-                style={{ height: "100%" }}
-              />
-            </div>
-          ))}
+        <div className={styles.heroPhotoCol}>
+          <div ref={groundRef} className={styles.ground} aria-hidden="true">
+            {HERO_FRAMES.map((frame, index) => (
+              <div key={frame.src} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
+                <CinemaPlate
+                  src={frame.src}
+                  priority={index === 0}
+                  sizes="(max-width: 900px) 100vw, 720px"
+                  style={{ height: "100%" }}
+                />
+              </div>
+            ))}
+          </div>
+          <ul className={styles.heroBadges} aria-label={T("Platform controls", "ضوابط المنصة")}>
+            {HERO_BADGES.map((badge) => (
+              <li key={badge}>{badge}</li>
+            ))}
+          </ul>
         </div>
+      </div>
+      <div className={styles.captionBar}>
+        <p className={styles.frameTitle} data-frame={frameIndex} aria-live="off">
+          {HERO_FRAMES[frameIndex].caption}
+        </p>
+        <span className={styles.captionIndex} aria-hidden="true">
+          {String(frameIndex + 1).padStart(2, "0")} / {String(HERO_FRAMES.length).padStart(2, "0")}
+        </span>
       </div>
       {!reduced && HERO_FRAMES.length > 1 ? (
         <button

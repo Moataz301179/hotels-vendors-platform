@@ -243,7 +243,7 @@ const en = {
   "auth.publicRegistration": "Public registration is limited to the two organisations that create and respond to procurement work.",
   "auth.commercialWorkspaces": "Commercial workspaces",
   "auth.workspaceConnection": "One protected workflow connects the hotel requirement and the eligible Vendor response.",
-  "footer.brand": "One network for hotel requirements, reviewed supply capacity and accountable receiving.",
+  "footer.brand": "HotelsVendors — Leaping the Market. The protected B2B commercial and fintech network for hospitality — giving hotels total spend and dock control while giving verified suppliers transparent demand and 48-hour invoice settlement.",
   "footer.follow": "Follow us",
   "footer.platform": "Platform",
   "footer.partners": "Network",

@@ -425,6 +425,9 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
     ? "للموردين: تسوية خلال 48 ساعة مقابل سجل موثّق، دون انتظار شروط دفع طويلة."
     : "Suppliers: settle in 48 hours against a verified record, instead of waiting out long payment terms.";
   const fundingCta = locale === "ar" ? "إنشاء حساب" : "Create account";
+  const fundingNote = locale === "ar"
+    ? "قرار التمويل يبقى للممول."
+    : "Funding decisions rest with the funder.";
 
   return (
     <section className={styles.root} data-section="five-cards" dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -442,15 +445,23 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
                 </div>
               ) : null}
               <div className={styles.stage}>{screens[index]}</div>
+              {index === 1 ? (
+                <p className={styles.protectedCallout}>
+                  {locale === "ar"
+                    ? "محمي قبل الدفع: 442.00 جنيه — انحراف المايونيز 72.00 جنيه + احتجاز التونة 370.00 جنيه."
+                    : "Protected before payment: EGP 442.00 — mayonnaise variance EGP 72.00 + tuna hold EGP 370.00."}
+                </p>
+              ) : null}
             </article>
           ))}
         </div>
-        <article className={styles.fundingShowcase}>
+        <article className={styles.fundingShowcase} aria-label="INV-2481">
           <div className={styles.fundingCopy}>
             <p className={styles.govKicker}>05</p>
             <h3 className={styles.govTitle}>{fundingTitle}</h3>
             <p className={styles.fundingBenefit}>{hotelBenefit}</p>
             <p className={styles.fundingBenefit}>{supplierBenefit}</p>
+            <p className={styles.fundingNote}>{fundingNote}</p>
             <a className={styles.fundingCta} href="/register?type=hotel">{fundingCta}</a>
           </div>
           <div className={styles.stage}>{<FundingScreen t={t.funding} />}</div>

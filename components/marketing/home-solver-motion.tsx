@@ -238,6 +238,10 @@ export function HomeSolverMotion({
     setStage(0);
   };
 
+  const underCap = DEFAULT_BUDGET - planTotal;
+  const meetsCount = rows.filter((row) => row.meets).length;
+  const awardedSuppliers = new Set(rows.map((row) => row.supplier)).size;
+
   return (
     <section
       className={styles.root}
@@ -246,6 +250,11 @@ export function HomeSolverMotion({
       aria-labelledby="solver-motion-title"
     >
       <div className={styles.shell}>
+        <div className={styles.summaryStrip} aria-label={t.stagesLabel}>
+          <span>{money(underCap)} EGP Under Budget Cap</span>
+          <span>{meetsCount}/{rows.length} Lines Above Stock Minimum</span>
+          <span>1 Unified Plan vs. {awardedSuppliers} Awarded Suppliers</span>
+        </div>
         <div className={styles.headBlock}>
           <h2 id="solver-motion-title" className={styles.title}>
             {t.title}

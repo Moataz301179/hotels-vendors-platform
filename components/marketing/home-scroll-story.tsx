@@ -304,7 +304,7 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
         </div>
       </div>
       <div className={styles.catsShell}>
-        <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse any product. Every supplier offer sits on the same list."}</p>
+        <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين. تظهر المنتجات بالعلامات والمواصفات الموثّقة مع إخفاء هوية المورد حتى منح أمر الشراء، منعًا للتجاوز خارج المنصة." : "Browse any product. Every supplier offer sits on the same list. Catalogue products show verified brands and specifications with supplier identities masked until PO award, to prevent off-platform bypass."}</p>
         <div className={styles.catsGrid}>
           {areas.map((a, i) => (
             <SlideUpLink key={a.code} href="/catalog" className={styles.cat}>
