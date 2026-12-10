@@ -69,10 +69,6 @@ export function HomeHeroPortfolio({
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div className={styles.heroSplit}>
         <div className={styles.heroCopy}>
-          <div className={styles.heroLockup} role="img" aria-label="Hotels Vendors, Leaping the Market">
-            <span className={styles.heroLockupName}>Hotels Vendors</span>
-            <span className={styles.heroLockupTag}>Leaping the market</span>
-          </div>
           <p className={styles.heroEyebrow}>Egypt hospitality procurement &amp; working capital network</p>
           <h1 id="home-hero-title">Control your margins. Accelerate your cash flow.</h1>
           <p className={styles.heroSub}>
@@ -87,6 +83,11 @@ export function HomeHeroPortfolio({
               Join as a Supplier
             </Link>
           </div>
+          <ul className={styles.heroBadges} aria-label={T("Platform controls", "ضوابط المنصة")}>
+            {HERO_BADGES.map((badge) => (
+              <li key={badge}>{badge}</li>
+            ))}
+          </ul>
         </div>
         <div className={styles.heroPhotoCol}>
           <div ref={groundRef} className={styles.ground} aria-hidden="true">
@@ -101,11 +102,6 @@ export function HomeHeroPortfolio({
               </div>
             ))}
           </div>
-          <ul className={styles.heroBadges} aria-label={T("Platform controls", "ضوابط المنصة")}>
-            {HERO_BADGES.map((badge) => (
-              <li key={badge}>{badge}</li>
-            ))}
-          </ul>
         </div>
       </div>
       <div className={styles.captionBar}>
