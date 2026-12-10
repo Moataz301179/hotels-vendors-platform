@@ -1182,7 +1182,7 @@
    charcoal panels). Warm tokens only -- no pure white, no pure black.
    New precision elements (eyebrow, sub, badges, caption bar) bind to the
    same original tokens. */
-.hero { background: var(--pal-black); color: var(--pal-ivory); }
+.hero { background: var(--pal-stone); color: var(--pal-ivory); }
 .heroCopy { background: var(--pal-charcoal); border: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent); border-radius: 2px; padding: clamp(20px, 3vw, 40px); align-content: start; }
 .heroCopy h1 { color: var(--pal-ivory); }
 .heroEyebrow { border: 1px solid var(--pal-taupe); color: var(--pal-taupe); background: transparent; }

@@ -3,6 +3,7 @@
    Source: the user's card, 12-08 17:16, which supersedes the 12-05 lock. */
 :root {
   --pal-black: #111111;      /* Rich Black   - dark ground, dark bands */
+  --pal-stone: #4A4A48;      /* Stone        - hero ground (owner card 2026-12-10, replaces rich black behind the hero only) */
   --pal-charcoal: #232323;   /* Charcoal     - second dark, nav surface */
   --pal-gray: #9B9A9A;       /* Warm Gray    - muted text on dark */
   --pal-taupe: #B4ACA1;      /* Stone Taupe  - borders, muted text on ivory */
