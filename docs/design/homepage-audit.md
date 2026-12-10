@@ -463,3 +463,26 @@ updated to the owner text. Floating Ana launcher links only to
 var (503 when unset); no number in UI or source. Verified: contrast
 census 0 failures, no overflow at 1440/390, tsc/tests/build/palette guard
 green. Section colours below the hero unchanged.
+
+## Palette and logo restoration (owner instruction, 2026-12-10, urgent)
+
+The precision pass flipped the hero to ivory and replaced the SVG lockup
+with a text lockup, which the owner rejected. Restored from the last
+approved version: the original knight + wordmark SVG lockup
+(components/v2/brand.tsx identical to da6ff0b4), the Rich Black hero with
+charcoal copy panel, the ivory trust band with taupe counter cells, and
+taupe leakage cards on the Rich Black band. app/palette.css was never
+changed by any deploy (verified identical e2d5005b..HEAD); the failure
+was allocation, not tokens. No pure white and no pure black anywhere:
+computed scan finds zero rgb(255,255,255)/rgb(0,0,0) elements at
+1440/390; lights are ivory/taupe, darks are charcoal/Rich Black. Layout,
+copy, Montserrat hero type, solver badges, governance callout, HOVIN
+captions, Ana launcher are kept. Contrast census 0 failures.
+
+Solver stage fix (owner screenshot, 2026-12-10): stage 0/1 no longer hide
+Unit quoted, Line total, Supplier and Stock minimum with display:none.
+Values render at 0.38 opacity until their stage reveals them, so no
+column is blank under its header. The plate fills the sticky copy column
+(void below plate = 20px bottom padding, measured 1440/390). Mobile
+stacks copy above the board full-width. Ana /whatsapp without the env
+var returns a branded fallback page (503) instead of bare text.
