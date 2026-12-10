@@ -8494,34 +8494,3 @@ html:has(.hv-notfound-page) > body {
 .hv-register-intro .hv-register-copy h1 { color: var(--pal-ivory); }
 .hv-register-intro .hv-register-copy p { color: var(--pal-taupe); }
 .hv-register-intro .hv-register-eyebrow { color: var(--pal-taupe); }
-
-/* Executive lockup (owner instruction, 2026-12-10): knight mark + Montserrat
-   wordmark, tagline centred to the wordmark width. Scoped to the v2 lockup;
-   the legacy SVG-only lockup elsewhere is untouched. */
-.hv-brand-lockup-v2 { display: inline-flex; align-items: center; gap: 10px; }
-.hv-brand-lockup-v2 .hv-brand-logo { width: 30px !important; height: 36px !important; flex: none; }
-.hv-brand-words { display: inline-grid; justify-items: center; gap: 1px; min-width: 0; }
-.hv-brand-name { font-family: Montserrat, var(--font-display), sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
-.hv-brand-tag { font-family: Montserrat, var(--font-display), sans-serif; font-size: 8.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
-@media (max-width: 720px) { .hv-brand-tag { font-size: 7.5px; } .hv-brand-name { font-size: 14px; } }
-
-/* Executive lockup contrast (2026-12-10): the header bar is charcoal, so
-   the Montserrat wordmark is ivory there; the legacy SVG pair is hidden
-   inside the v2 lockup (knight mark only). Light surfaces keep ink text
-   via the body-level rule below the header scope. */
-.hv-brand-lockup-v2 .hv-brand-logo { display: none !important; }
-.hv-brand-lockup-v2 .hv-brand-logo:first-child { display: block !important; width: 30px !important; height: 36px !important; }
-body:has(.nav) .hv-brand-lockup-v2 { color: var(--pal-ivory); }
-body:has(.nav) .hv-brand-lockup-v2 .hv-brand-name { color: var(--pal-ivory); }
-body:has(.nav) .hv-brand-lockup-v2 .hv-brand-tag { color: var(--pal-taupe); }
-
-/* Executive lockup final cascade (2026-12-10): colour lives on the name
-   and tag spans themselves so global lockup rules cannot darken them on
-   the charcoal header. */
-.hv-brand-name { color: var(--pal-black); }
-.hv-brand-tag { color: var(--pal-charcoal); }
-body:has(.nav) .hv-brand-name { color: var(--pal-ivory) !important; }
-body:has(.nav) .hv-brand-tag { color: var(--pal-taupe) !important; }
-
-.hv-brand-lockup-v2 .hv-brand-name { color: var(--pal-black); }
-.hv-brand-lockup-v2 .hv-brand-tag { color: var(--pal-charcoal); }

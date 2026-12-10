@@ -50,3 +50,10 @@
 /* Precision proof bar (2026-12-10): 1px hairline cells on the existing
    dark ground. Colours unchanged. */
 .grid > div { border: 1px solid color-mix(in srgb, var(--pal-taupe) 55%, transparent); border-radius: 2px; padding: 16px 18px; background: color-mix(in srgb, var(--pal-charcoal) 45%, var(--pal-black)); }
+
+/* Allocation restoration: counts read ink-on-ivory on stone-taupe cells
+   with charcoal hairlines. */
+.grid > div { background: var(--pal-taupe); border: 1px solid var(--pal-charcoal); }
+.grid dt { color: var(--pal-charcoal); }
+.grid dd { color: var(--pal-black); }
+.caption { color: var(--pal-charcoal); }

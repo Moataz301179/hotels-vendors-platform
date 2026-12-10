@@ -95,3 +95,11 @@
    leakage card. Grounds and numerals unchanged. */
 .tag { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pal-taupe); }
 .cost { margin: 0; font-size: 14px; line-height: 1.5; color: var(--pal-gray); }
+
+/* Allocation restoration: leakage cards are stone-taupe panels with ink
+   type on the Rich Black band (original section ground preserved). */
+.row { background: var(--pal-taupe); border: 1px solid var(--pal-taupe); }
+.row .num { color: var(--pal-black); }
+.row .tag { color: var(--pal-charcoal); }
+.row .line { color: var(--pal-black); }
+.row .cost { color: var(--pal-charcoal); }

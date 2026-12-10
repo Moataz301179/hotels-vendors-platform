@@ -463,3 +463,18 @@ updated to the owner text. Floating Ana launcher links only to
 var (503 when unset); no number in UI or source. Verified: contrast
 census 0 failures, no overflow at 1440/390, tsc/tests/build/palette guard
 green. Section colours below the hero unchanged.
+
+## Palette and logo restoration (owner instruction, 2026-12-10, urgent)
+
+The precision pass flipped the hero to ivory and replaced the SVG lockup
+with a text lockup, which the owner rejected. Restored from the last
+approved version: the original knight + wordmark SVG lockup
+(components/v2/brand.tsx identical to da6ff0b4), the Rich Black hero with
+charcoal copy panel, the ivory trust band with taupe counter cells, and
+taupe leakage cards on the Rich Black band. app/palette.css was never
+changed by any deploy (verified identical e2d5005b..HEAD); the failure
+was allocation, not tokens. No pure white and no pure black anywhere:
+computed scan finds zero rgb(255,255,255)/rgb(0,0,0) elements at
+1440/390; lights are ivory/taupe, darks are charcoal/Rich Black. Layout,
+copy, Montserrat hero type, solver badges, governance callout, HOVIN
+captions, Ana launcher are kept. Contrast census 0 failures.
