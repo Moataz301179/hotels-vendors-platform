@@ -652,3 +652,91 @@ the unverified "Suez Canal Bank" line out of the live tree.
 No solver stage, recorded run, API route, palette token, type token, registry
 metric or route. The two switches are presentation over data the panels
 already carried.
+
+---
+
+## Round 6 — the tablet band, 720px to 1150px (2026-12-11)
+
+Round 4 recorded this defect and left it for a tablet pass. The owner supplied
+the patch shape: one media query, no desktop rule and no phone rule touched.
+
+### What was wrong
+
+Measured on production before the change:
+
+| Width | Board | Table it must hold | Page |
+|---|---|---|---|
+| 1024 | 537 | 670 | overflow 30px |
+| 1151 | 611 | 670 | 0, scrolls inside the plan |
+| 1440 | 691 | 725 | 0, scrolls inside the plan |
+
+The six-track row needs about 590px. Between 981px and 1150px the two-column
+split left the board 522–620px, so the row pushed past its column, below about
+1050px even the head row pushed the page sideways, and the plan box — already a
+520px `overflow-y: auto` scroller — became a nested horizontal one with 16px of
+hidden vertical overflow on top.
+
+### What changed
+
+One block appended to `home-solver-motion.module.css`, scoped to
+`@media (min-width: 720px) and (max-width: 1150px)`:
+
+- the copy stacks above the board (same grid areas as the phone stack), copy
+  static, the plate a 260px band;
+- six compacted tracks, `minmax(84px, 1.2fr) 148px 62px 80px 52px minmax(118px, 1fr)`
+  with 8px gaps, and `min-width: 0` on every cell so nothing pushes its track;
+- item and supplier truncate with an ellipsis, the verdict wraps instead of
+  spilling;
+- the plan box releases the nested scroller: `height: auto; max-height: none;
+  overflow: visible`.
+
+Nothing outside the band moved: the desktop tracks, the sticky copy, the 980px
+blocks and the phone card layout are byte-identical.
+
+### Measured after
+
+Local production build (`next start`), Chromium 1255:
+
+| Width | Board | Table | Plan box | Page |
+|---|---|---|---|---|
+| 390 | 350 | 312 | 872, visible | 0 |
+| 719 | 662 | 624 | 872, visible | 0 |
+| 720 | 662 | 623 | 536, visible | 0 |
+| 800 | 736 | 692 | 536, visible | 0 |
+| 981 | 903 | 850 | 536, visible | 0 |
+| 1024 | 942 | 887 | 536, visible | 0 |
+| 1150 | 1062 | 1004 | 536, visible | 0 |
+| 1151 | 669 | 611 | 520, auto | 0 |
+| 1440 | 749 | 691 | 520, auto | 0 |
+
+Stepper 44×44 at every width; presets on one 44px row (three rows at 390 by the
+phone layout); the verdict cell 230px at 1024 and 118px at 720, wrapping in
+both; no nested vertical scroller anywhere in the section; nothing wider than
+its box except the stage strip, which is a control and scrolls by design.
+
+Both languages: `dir="rtl"` at 720, 1024 and 1150, the Arabic verdict
+`✓ يستوفي الحد الأدنى للمخزون` wraps in place, totals unchanged (recorded
+19,770.52; linen 9,448.88; weekly 12,451.40), stage tabs still switch
+`data-stage` without moving a total.
+
+### Known, pre-existing, still open above 1150px
+
+The desktop row asks for 636px of tracks while the verdict needs 158px and its
+track's minimum is 124px. At 1280 and 1440 the board gives the table 691px, so
+the verdict overflows its column by 34px and the plan box keeps a horizontal
+scroller (production, 1440: 691px inside, 725px of content). This round does
+not touch it: the owner's patch is the band, and the desktop layout was signed
+off in Round 5. It needs its own decision — widen the last track to
+`minmax(158px, 1fr)`, or let the verdict wrap above 1150 as it now does inside
+the band. Recorded so it is not lost.
+
+### Guard
+
+`tests/p0/solver-tablet-band.spec.ts` holds six checks: exactly one band and it
+sits between the phone and desktop blocks; the stack; the compacted tracks and
+shrinkable cells; no nested scroller; 44px stepper and wrapping presets; the
+desktop tracks still exactly
+`minmax(96px, 1.2fr) 148px minmax(70px, 0.7fr) minmax(86px, 0.8fr) 52px minmax(124px, 1fr)`.
+
+No solver stage, recorded run, API route, palette token, type token, registry
+metric or route changed.
