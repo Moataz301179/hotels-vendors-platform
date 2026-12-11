@@ -574,3 +574,68 @@
   .field input { width: 100%; }
   .reset { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* Tablet band 720px to 1150px (owner round, 2026-12-11). The six-column plan
+   row needs about 590px of board. Between 981px and 1150px the two-column
+   desktop split left the board only 522px to 620px, so the row pushed past its
+   column: .rows, already overflow-y: auto at 520px, became a nested scroller
+   and between 981px and 1050px the head row even pushed the page itself
+   sideways. The band now stacks the copy above the board like the phone
+   layout, compacts the six tracks to the narrowest board in the band, lets
+   every cell shrink below its content, and shows the whole plan instead of
+   scrolling inside it. Below 720px the phone card layout applies; above
+   1150px the desktop tracks and sticky copy are untouched. */
+@media (min-width: 720px) and (max-width: 1150px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "summary" "head" "copy" "board";
+  }
+
+  .copy {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .plate {
+    flex: none;
+    height: 260px;
+  }
+
+  .headRow,
+  .row {
+    grid-template-columns: minmax(84px, 1.2fr) 148px 62px 80px 52px minmax(118px, 1fr);
+    gap: 8px;
+  }
+
+  /* A cell that refuses to shrink below its content is what pushes the row
+     past its track. */
+  .headRow > *,
+  .row > * {
+    min-width: 0;
+  }
+
+  .cellItem {
+    text-overflow: ellipsis;
+  }
+
+  .cellSupplier {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The verdict keeps its words and wraps instead of spilling out of the row. */
+  .cellStatus {
+    white-space: normal;
+  }
+
+  /* Eight lines at these sizes fit well inside the band, so the plan is not a
+     scroll box here. */
+  .rows {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
