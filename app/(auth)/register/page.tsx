@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { ArrowRight, Building2, Handshake } from 'lucide-react';
 import { SiteNav } from '@/components/marketing/site-nav';
 import { WorkspaceChoice } from '@/components/v2/workspace-choice';
@@ -11,6 +12,7 @@ const workspaces = [
     href: '/hotels/signup',
     action: 'Start hotel registration',
     icon: Building2,
+    role: 'hotel',
   },
   {
     title: 'Vendors',
@@ -18,12 +20,22 @@ const workspaces = [
     href: '/suppliers/signup',
     action: 'Start vendor registration',
     icon: Handshake,
+    role: 'supplier',
   },
 ];
 
-export default async function Register({ searchParams }: { searchParams: Promise<{ choose?: string; reason?: string }> }) {
+export default async function Register({ searchParams }: { searchParams: Promise<{ choose?: string; reason?: string; type?: string }> }) {
   const params = await searchParams;
   const choosing = params.choose === '1';
+  const type = params.type;
+
+  // Direct role entry: a typed link (e.g. /register?type=supplier) sends the
+  // user straight into the Clerk signup flow for that role. The role is baked
+  // into Clerk unsafeMetadata by ActorSignup, so they are never asked to pick
+  // Hotel vs Supplier a second time.
+  if (type === 'hotel') return redirect('/hotels/signup');
+  if (type === 'supplier') return redirect('/suppliers/signup');
+
   // Development-only review path for environments without Clerk. Never active
   // in a production build, and it writes no organisation or identity record.
   const localPreview = process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_HOVIN_LOCAL_PREVIEW === '1';
@@ -56,9 +68,9 @@ export default async function Register({ searchParams }: { searchParams: Promise
                 <span className="hv-register-layer-index">01</span>
                 <div><h3 id="procurement-roles-title"><Tx text="Commercial workspaces" /></h3><p><Tx text="One protected workflow connects the hotel requirement and the eligible Vendor response." /></p></div>
               </div>
-              <div className="hv-register-card-grid">
-                {choosing ? <WorkspaceChoice reason={params.reason} preview={localPreview} /> : workspaces.slice(0, 2).map(({ title, description, href, action, icon: Icon }) => (
-                  <Link className="card entry-card hv-register-card" href={href} key={title}>
+              <div className="hv-register-card-grid" aria-label="Choose a workspace">
+                {choosing ? <WorkspaceChoice reason={params.reason} preview={localPreview} /> : workspaces.map(({ title, description, href, action, icon: Icon, role }) => (
+                  <Link className="card entry-card hv-register-card" href={href} key={role} aria-label={title}>
                     <span className="hv-register-icon"><Icon size={21} aria-hidden="true" /></span>
                     <h3><Tx text={title} /></h3>
                     <p><Tx text={description} /></p>
