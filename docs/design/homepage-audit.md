@@ -555,3 +555,100 @@ Header: /erp-integrations was a live 404 behind the "ERP Sync" tab. That
 entry is now One Record -> /platform, and no /erp-integrations reference
 remains in the repo. The wider menu still carries stale entries -- see the
 open question recorded below.
+
+---
+
+## Round 4 — Solver presets and phone ergonomics (2026-12-10)
+
+**Scope.** The plan simulator on the homepage, front-end only. No change to
+`solver-demo-run.ts`, to the recorded engine run, or to any solver/API route.
+
+### Request presets
+
+Three question-shaped starting points sit under the controls, above the table:
+
+| Preset | Quantities | Result against the recorded plan |
+|---|---|---|
+| Weekly F&B restock | Food and beverage at recorded quantities, linen at its stock minimum | under the budget cap |
+| Housekeeping linen order | Linen at recorded quantities, food and beverage at its stock minimum | under the budget cap |
+| Banquet surge | Food and beverage at one and a half times the recorded quantities, linen unchanged | over the budget cap, so the budget check visibly fires |
+
+A preset rewrites quantities only. Unit prices, supplier awards and the plan
+total all come from the same recorded run the page cites, so no preset can
+invent a quote the engine never made. The preset is a starting point, not a
+solver run: one quiet line under the chips says so in both languages, and the
+summaries now read in the page's own language instead of switching to English
+on the Arabic page.
+
+`tests/p0/solver-presets.spec.ts` fails the build if a preset starts touching
+prices or awards, if any preset drops a line below its stock minimum, or if
+none of the presets demonstrates the over-budget state.
+
+### Phone layout (≤ 719px)
+
+The plan is a stack of cards instead of a squeezed table:
+
+- line 1 — item name (wrapping) and the line total;
+- line 2 — a 44×44 stepper and the awarded supplier, labelled;
+- line 3 — the stock-minimum pill, only while a line is below its minimum or
+  the checks stage is open.
+
+The plan area no longer scrolls inside the page on a phone (`height: auto`,
+`overflow: visible`), the two numeric fields share one row, and the reset
+button spans the width beneath them. Measured at 390: no page overflow, rows
+137px tall across all 8 lines, stepper 44×44, supplier 70px wide, no row
+overflow, and the warning pill renders when a quantity is driven below the
+minimum. Arabic mirrors correctly (dir `rtl`, supplier and pill on the same
+edges, totals tabular).
+
+### Known, pre-existing, not addressed here
+
+Between roughly 720px and 1150px the six-column table is wider than its
+column, so the plan area keeps a nested horizontal scroller (measured on
+production at 1024: 670px of table inside 537px). It predates this round and
+belongs with a tablet pass, not with the preset work.
+
+---
+
+## Round 5 — the two controls that showed only one side of their claim (2026-12-11)
+
+The owner's objection was not about colour or copy. It was that panels 03 and
+04 present a *conclusion* and never show the other side of it, so a reader
+cannot tell a working control from a still picture.
+
+### Control 03 — held ↔ resolved
+
+`Held` is the recorded state: tuna invoiced 14, ordered 12, received 12, and
+EGP 370.00 of the invoice held. `Resolved` shows the credit note: the invoice
+line comes back to 12, the line is released, and the panel says nothing is
+held. The resolved column is the order column that is already on the panel —
+no quantity is invented, and the held figure is the recorded one.
+
+### Control 04 — matched ↔ mismatch
+
+`Matched` is today's cleared state. `Mismatch` fails one comparison only, the
+buyer tax number, with a cross mark and a bold row, and holds settlement until
+that number is corrected. The panel names the three compared fields and prints
+**no identifier** — an invented UUID or tax number on a public page would be a
+claim we cannot support. Real values would have to come from the ETA sandbox.
+
+### Rules both switches follow
+
+- `role="group"` with `aria-pressed` on each button, 44px tall, keyboard
+  reachable, palette tokens only, no colour-only signal.
+- Local `useState` over numbers the panel already prints: no fetch, no API
+  route, no solver call.
+- Both languages, both directions; verdict lines are `aria-live="polite"`.
+- Reduced motion removes the transition.
+
+`tests/p0/advantage-panels-states.spec.ts` holds both panels to those rules.
+`tests/p0/unmounted-claims.spec.ts` keeps the four claim-bearing dead
+components (`trust-security-grid`, `interactive-sandbox`, `audience-router`,
+`legal-disclaimer`) from being mounted again without a copy review, and keeps
+the unverified "Suez Canal Bank" line out of the live tree.
+
+### What this round did not change
+
+No solver stage, recorded run, API route, palette token, type token, registry
+metric or route. The two switches are presentation over data the panels
+already carried.

@@ -1053,3 +1053,55 @@
 .govCell .cardHead { border-color: var(--pal-taupe); }
 .govCell .cardState { color: var(--pal-ivory); }
 .govCell .matchHead > span:not(:first-child):not(:last-child) { color: var(--pal-ivory); }
+
+/* ---------- 03 / 04 state switches (owner round, 2026-12-11) ----------
+   The panel's claim is that a short line waits and a mismatch is caught, so
+   each panel now shows both sides of that claim. Two 44px switches, palette
+   tokens only, and the failure marked by glyph and weight so it never depends
+   on colour alone. */
+.panelToggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px 6px;
+}
+
+.toggleBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--card-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--card-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggleBtn[data-on="1"] {
+  background: var(--card-ink);
+  color: var(--card-bg);
+}
+
+.toggleBtn:focus-visible {
+  outline: 2px solid var(--card-ink);
+  outline-offset: 2px;
+}
+
+.checkRow[data-fail="true"] {
+  font-weight: 700;
+}
+
+.checkRow[data-fail="true"] .checkMark {
+  color: var(--card-ink);
+}
+
+.cardState[data-fail="true"] {
+  color: var(--card-ink);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggleBtn { transition: none; }
+}

@@ -65,6 +65,26 @@ const COPY = {
     someBelow: (count: number) => `${count} ${count === 1 ? "line" : "lines"} below the stock minimum.`,
     reset: "Reset",
     createAccount: "Create account",
+    capUnder: (amount: string) => `${amount} EGP under the budget cap`,
+    capOver: (amount: string) => `${amount} EGP over the budget cap`,
+    meetsSummary: (meets: number, total: number) => `${meets} of ${total} lines above the stock minimum`,
+    planSummary: (suppliers: number) => `One plan across ${suppliers} awarded suppliers`,
+    presetsLabel: "Request presets",
+    presets: [
+      {
+        label: "Weekly F&B restock",
+        note: "Food and beverage at the recorded quantities, linen topped up to its stock minimum.",
+      },
+      {
+        label: "Housekeeping linen order",
+        note: "Linen at the recorded quantities, food topped up to its stock minimum.",
+      },
+      {
+        label: "Banquet surge",
+        note: "Food and beverage increased by half for a banquet; linen unchanged.",
+      },
+    ],
+    presetNote: "A preset changes quantities only. Unit prices and supplier awards stay the recorded engine run.",
   },
   ar: {
     title: "تعود الخطة ضمن ميزانيتك ومخزونك وموعد تسليمك.",
@@ -109,6 +129,26 @@ const COPY = {
     someBelow: (count: number) => `${count} من البنود دون الحد الأدنى للمخزون.`,
     reset: "إعادة تعيين",
     createAccount: "إنشاء حساب",
+    capUnder: (amount: string) => `${amount} جنيه أقل من سقف الميزانية`,
+    capOver: (amount: string) => `${amount} جنيه أعلى من سقف الميزانية`,
+    meetsSummary: (meets: number, total: number) => `${meets} من ${total} بنود فوق الحد الأدنى للمخزون`,
+    planSummary: (suppliers: number) => `خطة واحدة عبر ${suppliers} من الموردين المُرسّى عليهم`,
+    presetsLabel: "إعدادات مسبقة للطلب",
+    presets: [
+      {
+        label: "تعبئة أسبوعية للأغذية والمشروبات",
+        note: "الأغذية والمشروبات بالكميات المسجّلة، والبياضات إلى الحد الأدنى للمخزون.",
+      },
+      {
+        label: "طلب بياضات التدبير المنزلي",
+        note: "البياضات بالكميات المسجّلة، والأغذية إلى الحد الأدنى للمخزون.",
+      },
+      {
+        label: "ذروة حفل كبير",
+        note: "الأغذية والمشروبات بزيادة النصف لحفل كبير، والبياضات دون تغيير.",
+      },
+    ],
+    presetNote: "الإعداد المسبق يغيّر الكميات فقط. أسعار الوحدات وترسيات الموردين من التشغيل المسجّل.",
   },
 } as const;
 
@@ -131,6 +171,31 @@ const DEFAULT_FLOOR = 1;
 
 const initialQuantities = () =>
   Object.fromEntries(LINES.map((line) => [line.sku, line.qty0]));
+
+const isFood = (sku: string) => sku.startsWith("FNB-");
+
+type PresetId = "weekly" | "linen" | "banquet";
+
+/* A preset rebuilds the request from the same recorded run: a line is its
+   recorded quantity, its stock minimum, or the recorded quantity plus half.
+   Prices, suppliers and awards are never touched, so no preset can invent a
+   quote the engine did not make. */
+const PRESET_QUANTITIES: Record<PresetId, Record<string, number>> = {
+  weekly: Object.fromEntries(
+    LINES.map((line) => [line.sku, isFood(line.sku) ? line.qty0 : line.parMin]),
+  ),
+  linen: Object.fromEntries(
+    LINES.map((line) => [line.sku, isFood(line.sku) ? line.parMin : line.qty0]),
+  ),
+  banquet: Object.fromEntries(
+    LINES.map((line) => [
+      line.sku,
+      isFood(line.sku) ? Math.round(line.qty0 * 1.5) : line.qty0,
+    ]),
+  ),
+};
+
+const PRESET_IDS: PresetId[] = ["weekly", "linen", "banquet"];
 
 const money = (value: number) =>
   value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -156,6 +221,12 @@ export function HomeSolverMotion({
   const planTotal = rows.reduce((sum, row) => sum + row.total, 0);
   const overBy = planTotal - budgetValue;
   const belowCount = rows.filter((row) => !row.meets).length;
+  const activePreset = PRESET_IDS.find((id) =>
+    LINES.every(
+      (line) =>
+        (quantities[line.sku] ?? line.qty0) === PRESET_QUANTITIES[id][line.sku],
+    ),
+  );
 
   const setQty = (sku: string, value: number) =>
     setQuantities((current) => ({
@@ -251,9 +322,9 @@ export function HomeSolverMotion({
     >
       <div className={styles.shell}>
         <div className={styles.summaryStrip} aria-label={t.stagesLabel}>
-          <span>{money(underCap)} EGP Under Budget Cap</span>
-          <span>{meetsCount}/{rows.length} Lines Above Stock Minimum</span>
-          <span>1 Unified Plan vs. {awardedSuppliers} Awarded Suppliers</span>
+          <span>{underCap >= 0 ? t.capUnder(money(underCap)) : t.capOver(money(-underCap))}</span>
+          <span>{t.meetsSummary(meetsCount, rows.length)}</span>
+          <span>{t.planSummary(awardedSuppliers)}</span>
         </div>
         <div className={styles.headBlock}>
           <h2 id="solver-motion-title" className={styles.title}>
@@ -318,6 +389,23 @@ export function HomeSolverMotion({
             </button>
           </div>
 
+          <div className={styles.presets} role="group" aria-label={t.presetsLabel}>
+            {PRESET_IDS.map((id, index) => (
+              <button
+                key={id}
+                type="button"
+                className={styles.presetBtn}
+                aria-pressed={activePreset === id}
+                data-on={activePreset === id ? "1" : "0"}
+                title={t.presets[index].note}
+                onClick={() => setQuantities({ ...PRESET_QUANTITIES[id] })}
+              >
+                {t.presets[index].label}
+              </button>
+            ))}
+          </div>
+          <p className={styles.presetNote}>{t.presetNote}</p>
+
           <div className={styles.headRow} aria-hidden="true">
             <span>{t.cols[0]}</span>
             <span>{t.cols[1]}</span>
@@ -360,7 +448,10 @@ export function HomeSolverMotion({
                   </span>
                   <span className={styles.cellUnit}>{money(row.unit)}</span>
                   <span className={styles.cellTotal}>{money(row.total)}</span>
-                  <span className={styles.cellSupplier}>{row.supplier}</span>
+                  <span className={styles.cellSupplier}>
+                    <span className={styles.supplierLabel}>{t.cols[4]}</span>{" "}
+                    {row.supplier}
+                  </span>
                   <span className={styles.cellStatus} data-ok={row.meets ? "1" : "0"}>
                     <span aria-hidden="true">{row.meets ? "✓" : "✕"}</span>{" "}
                     {row.meets ? t.meetsMin : t.belowMin}

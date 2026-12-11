@@ -373,6 +373,25 @@
   .cellUnit, .cellSupplier, .cellStatus { display: none; }
 }
 
+/* Request presets (2026-12-10): three question-shaped starting points above
+   the table. Each one sets quantities only, and says so in one quiet line. */
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.presetBtn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--pal-charcoal);
+  border-radius: 999px;
+  background: var(--pal-ivory);
+  color: var(--pal-charcoal);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.presetBtn[data-on="1"] { background: var(--pal-charcoal); color: var(--pal-ivory); }
+.board .presetNote { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: var(--pal-charcoal); opacity: .78; }
+.supplierLabel { display: none; }
+@media (prefers-reduced-motion: reduce) { .presetBtn { transition: none; } }
+
 /* Grid track must be allowed to shrink below item min-content at small widths. */
 .shell > * { min-width: 0; }
 @media (max-width: 980px) {
@@ -406,11 +425,7 @@
   .beats[data-activebeat="1"] .beatItem:nth-child(2) { display: flex; }
   .beats[data-activebeat="2"] .beatItem:nth-child(3) { display: flex; }
   .plate { flex: none; height: 260px; min-height: 0; }
-  .rows { height: 328px; }
-  .row { padding: 4px 0; min-height: 40px; }
-  .stepper { width: 112px; }
-  .stepper button { width: 32px; min-height: 32px; }
-  .stepper input { width: 48px; min-height: 32px; }
+  .row { min-height: 0; }
 }
 
 /* Benchmark trims at 390: compact chrome so the block stays under 1600px,
@@ -423,7 +438,6 @@
   .field { flex: 1 1 110px; }
   .field input { width: 100%; }
   .reset { padding: 0 14px; }
-  .row { height: 40px; padding: 4px 0; }
   .cellItem { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .plate { width: min(100%, 346px); margin-inline: auto; }
 }
@@ -471,11 +485,7 @@
 @media (min-width: 720px) {
   .field input { width: 124px; }
 }
-@media (max-width: 719px) {
-  .cellUnit, .cellSupplier, .cellStatus { display: none; }
-  .row { grid-template-columns: minmax(0, 1fr) 112px 84px; }
-  .cellItem { font-size: 13px; }
-}
+
 
 /* Executive solver layout (owner instruction, 2026-12-10): the five-step
    workflow column sticks while the simulator board carries the demo. */
@@ -515,4 +525,52 @@
   .headBlock { grid-area: head; }
   .copy { grid-area: copy; height: auto; }
   .plate { width: 100%; height: 260px; flex: none; }
+}
+
+/* Phone layout (owner round, 2026-12-10): the plan is a stack of cards, not a
+   squeezed table. Name and line total on the first line, a 44px stepper and
+   the awarded supplier on the second, and the stock-minimum warning on a
+   third line that only exists while a line is below its minimum. The table
+   no longer scrolls inside the page, so nothing is trapped behind a nested
+   scroll area on a phone. */
+@media (max-width: 719px) {
+  .rows { height: auto; overflow: visible; }
+  .row {
+    height: auto;
+    padding: 14px 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "item total"
+      "qty supplier";
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: center;
+  }
+  .cellItem {
+    grid-area: item;
+    font-size: 15px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .stepper { grid-area: qty; width: auto; justify-self: start; }
+  .stepper button { width: 44px; min-height: 44px; font-size: 20px; }
+  .stepper input { width: 56px; min-height: 44px; font-size: 16px; }
+  .cellTotal { grid-area: total; font-size: 16px; }
+  .cellSupplier { grid-area: supplier; justify-self: end; white-space: nowrap; display: flex; align-items: center; }
+  .supplierLabel { display: inline; font-weight: 400; color: var(--pal-charcoal); opacity: .7; margin-inline-end: 4px; }
+  .cellUnit { display: none; }
+  .cellStatus { grid-area: auto; grid-column: 1 / -1; height: auto; justify-self: start; display: none; }
+  .board[data-stage="2"] .cellStatus,
+  .board[data-stage="3"] .cellStatus,
+  .board[data-stage="4"] .cellStatus { display: inline-flex; }
+  .cellStatus[data-ok="0"] { padding: 6px 10px; }
+  .board[data-stage="0"] :is(.cellUnit, .cellSupplier, .cellStatus),
+  .board[data-stage="1"] :is(.cellUnit, .cellSupplier, .cellStatus) { display: none; }
+
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+  .controls > * { min-width: 0; }
+  .field { flex: none; }
+  .field input { width: 100%; }
+  .reset { grid-column: 1 / -1; justify-self: start; }
 }
