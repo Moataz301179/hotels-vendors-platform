@@ -9,7 +9,7 @@ const good = { sku: "A1", supplierSku: "S-A1", quantity: "12", unitOfMeasure: "b
 
 describe("supplier stock upload contract (matches POST /api/v2/supplier/stock)", () => {
   it("template headers are exactly the endpoint fields", () => {
-    expect([...STOCK_TEMPLATE_HEADERS]).toEqual(["sku", "supplierSku", "quantity", "unitOfMeasure", "location", "barcode", "gtin", "unspsc", "remarks"]);
+    expect([...STOCK_TEMPLATE_HEADERS]).toEqual(["sku", "supplierSku", "quantity", "unitOfMeasure", "location", "barcode", "gtin", "unspsc", "description", "images", "remarks"]);
   });
 
   it("accepts a valid row and maps header aliases, with optional fields only when present", () => {

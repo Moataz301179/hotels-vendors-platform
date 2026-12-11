@@ -12,7 +12,7 @@ import styles from './supplier-stock.module.css';
  */
 
 export const STOCK_TEMPLATE_HEADERS = [
-  'sku', 'supplierSku', 'quantity', 'unitOfMeasure', 'location', 'barcode', 'gtin', 'unspsc', 'remarks',
+  'sku', 'supplierSku', 'quantity', 'unitOfMeasure', 'location', 'barcode', 'gtin', 'unspsc', 'description', 'images', 'remarks',
 ] as const;
 export const STOCK_MAX_ROWS = 1000;
 
@@ -25,6 +25,8 @@ export type StockItem = {
   barcode?: string;
   gtin?: string;
   unspsc?: string;
+  description?: string;
+  images?: string[];
   remarks?: string;
 };
 
@@ -39,6 +41,8 @@ const ALIASES: Record<string, string> = {
   unitofmeasure: 'unitOfMeasure', uom: 'unitOfMeasure', unit: 'unitOfMeasure', 'unit of measure': 'unitOfMeasure', 'unit_of_measure': 'unitOfMeasure',
   location: 'location', warehouse: 'location',
   barcode: 'barcode', gtin: 'gtin', unspsc: 'unspsc', remarks: 'remarks', notes: 'remarks',
+  description: 'description', 'item description': 'description', product_description: 'description',
+  images: 'images', 'image urls': 'images', product_images: 'images',
 };
 
 function normaliseRow(raw: Record<string, unknown>): Record<string, string> {
@@ -66,11 +70,28 @@ export function validateStockRows(rows: Record<string, unknown>[]): { valid: Par
     if ((r.barcode ?? '').length > 50) { errors.push(`Row ${line}: barcode is longer than 50 characters`); continue; }
     if ((r.gtin ?? '').length > 14) { errors.push(`Row ${line}: gtin is longer than 14 characters`); continue; }
     if ((r.unspsc ?? '').length > 8) { errors.push(`Row ${line}: unspsc is longer than 8 characters`); continue; }
+    if ((r.description ?? '').length > 1000) { errors.push(`Row ${line}: description is longer than 1000 characters`); continue; }
+    if ((r.images ?? '')) {
+      try {
+        const parsed = JSON.parse(r.images);
+        if (!Array.isArray(parsed) || parsed.some((u: string) => typeof u !== 'string' || !u.startsWith('http'))) {
+          errors.push(`Row ${line}: images must be a JSON array of URL strings`);
+        } else if (parsed.length > 10) {
+          errors.push(`Row ${line}: images must have at most 10 entries`);
+        }
+      } catch {
+        errors.push(`Row ${line}: images must be a JSON array of URL strings, e.g. ["https://example.com/img.jpg"]`);
+      }
+    }
     if ((r.remarks ?? '').length > 500) { errors.push(`Row ${line}: remarks are longer than 500 characters`); continue; }
     const item: StockItem = { sku: r.sku, supplierSku: r.supplierSku, quantity, unitOfMeasure: r.unitOfMeasure, location: r.location };
     if (r.barcode) item.barcode = r.barcode;
     if (r.gtin) item.gtin = r.gtin;
     if (r.unspsc) item.unspsc = r.unspsc;
+    if (r.description) item.description = r.description;
+    if (r.images) {
+      try { item.images = JSON.parse(r.images); } catch { /* invalid images handled by error above */ }
+    }
     if (r.remarks) item.remarks = r.remarks;
     valid.push({ line, item });
   }
@@ -93,6 +114,8 @@ function downloadTemplate() {
 export type SavedStockItem = {
   stockId: string; sku: string; supplierSku: string; quantity: number;
   unitOfMeasure: string; location: string | null; status: string; capturedAt: string;
+  description?: string | null;
+  images?: string[] | null;
 };
 type SavedStockState =
   | { phase: 'loading' }
@@ -219,7 +242,7 @@ export function SupplierStockClient() {
         <div>
           <span className="eyebrow">Step 1 and 2</span>
           <h2 id="excel-upload-title">Choose your file and check it</h2>
-          <p>Required columns: sku, supplierSku, quantity (whole number), unitOfMeasure, location. Optional: barcode, gtin, unspsc, remarks. Up to {STOCK_MAX_ROWS} rows per file. Row 1 holds the headers.</p>
+          <p>Required columns: sku, supplierSku, quantity (whole number), unitOfMeasure, location. Optional: barcode, gtin, unspsc, description, images (JSON array of URLs), remarks. Up to {STOCK_MAX_ROWS} rows per file. Row 1 holds the headers.</p>
         </div>
         <FileSpreadsheet size={24} aria-hidden="true" />
       </div>
@@ -257,7 +280,7 @@ export function SupplierStockClient() {
         <div className={styles.table}>
           <table className="table">
             <thead>
-              <tr><th>SKU</th><th>Supplier SKU</th><th>Quantity</th><th>Unit</th><th>Location</th><th>Barcode</th></tr>
+              <tr><th>SKU</th><th>Supplier SKU</th><th>Quantity</th><th>Unit</th><th>Location</th><th>Description</th><th>Images</th><th>Barcode</th></tr>
             </thead>
             <tbody>
               {rows.slice(0, 200).map(({ item, line }) => (
@@ -265,6 +288,8 @@ export function SupplierStockClient() {
                   <td>{item.sku}</td><td>{item.supplierSku}</td>
                   <td className={styles.numeric}>{item.quantity}</td>
                   <td>{item.unitOfMeasure}</td><td>{item.location}</td>
+                  <td style={{ maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.description ?? '—'}</td>
+                  <td style={{ maxWidth: 150, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.images?.length ? `${item.images.length} image(s)` : '—'}</td>
                   <td className={styles.uuid}>{item.barcode ?? '—'}</td>
                 </tr>
               ))}
@@ -307,13 +332,15 @@ export function SupplierStockClient() {
         ? <p className={styles.empty}>No saved stock found on this account.</p>
         : <div className={styles.table}>
             <table className="table">
-              <thead><tr><th>SKU</th><th>Supplier SKU</th><th>Quantity</th><th>Unit</th><th>Location</th><th>Saved</th></tr></thead>
+              <thead><tr><th>SKU</th><th>Supplier SKU</th><th>Quantity</th><th>Unit</th><th>Location</th><th>Description</th><th>Images</th><th>Saved</th></tr></thead>
               <tbody>
                 {savedStock.items.slice(0, 100).map((it) => (
                   <tr key={it.stockId}>
                     <td>{it.sku}</td><td>{it.supplierSku}</td>
                     <td className={styles.numeric}>{it.quantity}</td>
                     <td>{it.unitOfMeasure}</td><td>{it.location ?? '—'}</td>
+                    <td style={{ maxWidth: 150, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.description ?? '—'}</td>
+                    <td style={{ maxWidth: 120, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{it.images?.length ? `${it.images.length} image(s)` : '—'}</td>
                     <td>{String(it.capturedAt).slice(0, 10)}</td>
                   </tr>
                 ))}

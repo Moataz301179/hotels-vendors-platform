@@ -31,6 +31,8 @@ const stockUploadItemSchema = z.object({
   creditPrice: z.number().finite().positive().max(10000000).optional(),
   cashPrice: z.number().finite().min(0).max(10000000).optional(),
   remarks: z.string().max(500).nullish(),
+  description: z.string().max(1000).nullish(),
+  images: z.array(z.string().url().max(2000)).max(10).nullish(),
   capturedAt: z.string().datetime().optional(),
 });
 
@@ -130,6 +132,8 @@ export async function POST(request: Request) {
             gtin: item.gtin ?? null,
             supplierSku: item.supplierSku,
             unspsc: item.unspsc ?? null,
+            description: item.description ?? null,
+            images: item.images ? JSON.stringify(item.images) : null,
             quantity: item.quantity,
             unitOfMeasure: item.unitOfMeasure,
             location: item.location,
@@ -146,7 +150,7 @@ export async function POST(request: Request) {
           tenantId: actor.tenantId!,
           actorId: actor.id,
           actorRole: actor.platformRole,
-          changes: { event: "SUPPLIER_STOCK_UPLOADED", sku: item.sku, quantity: item.quantity, location: item.location, source: data.source, notes: data.notes },
+          changes: { event: "SUPPLIER_STOCK_UPLOADED", sku: item.sku, quantity: item.quantity, location: item.location, source: data.source, notes: data.notes, description: item.description ?? null, images: item.images ?? null },
         }, tx);
         return created;
       });
@@ -199,6 +203,7 @@ async function saveWithPreview({ data, actor, supplier }: {
     const bufferBps = bufferBpsFor(item);
     try {
       const existing = await prisma.supplierStock.findFirst({ where: { tenantId: supplier.tenantId, supplierSku: item.supplierSku }, select: { id: true } });
+      const imagesValue = item.images ? JSON.stringify(item.images) : null;
       const payload = {
         tenantId: supplier.tenantId,
         supplierId: supplier.id,
@@ -207,6 +212,8 @@ async function saveWithPreview({ data, actor, supplier }: {
         barcode: item.barcode ?? null,
         gtin: item.gtin ?? null,
         unspsc: item.unspsc ?? null,
+        description: item.description ?? null,
+        images: imagesValue,
         size: item.size ?? null,
         batch: item.batch ?? null,
         expiry: item.expiry ?? null,
@@ -233,7 +240,7 @@ async function saveWithPreview({ data, actor, supplier }: {
         tenantId: supplier.tenantId,
         actorId: actor.id,
         actorRole: actor.platformRole,
-        changes: { event: "SUPPLIER_STOCK_UPLOADED", sku: item.sku, quantity: item.quantity, creditPrice: item.creditPrice, cashPrice: item.cashPrice, bufferBps, location: item.location, source: data.source, notes: data.notes },
+        changes: { event: "SUPPLIER_STOCK_UPLOADED", sku: item.sku, quantity: item.quantity, creditPrice: item.creditPrice, cashPrice: item.cashPrice, bufferBps, location: item.location, source: data.source, notes: data.notes, description: item.description ?? null, images: item.images ?? null },
       });
     } catch (err) {
       errors.push({ sku: item.sku, supplierSku: item.supplierSku, error: (err as { code?: string })?.code === "P2002" ? "DUPLICATE_SUPPLIER_SKU" : "ROW_REJECTED" });
@@ -272,6 +279,8 @@ export async function GET() {
       gtin: true,
       supplierSku: true,
       unspsc: true,
+      description: true,
+      images: true,
       size: true,
       batch: true,
       expiry: true,
@@ -288,27 +297,35 @@ export async function GET() {
     },
   });
 
-  const formatted = inventory.map((entry) => ({
-    stockId: entry.id,
-    sku: entry.sku,
-    barcode: entry.barcode ?? null,
-    gtin: entry.gtin ?? null,
-    supplierSku: entry.supplierSku,
-    unspsc: entry.unspsc ?? null,
-    size: entry.size ?? null,
-    batch: entry.batch ?? null,
-    expiry: entry.expiry ?? null,
-    quantity: entry.quantity,
-    unitOfMeasure: entry.unitOfMeasure,
-    location: entry.location ?? null,
-    creditPrice: entry.creditPrice ? Number(entry.creditPrice) : null,
-    cashPrice: entry.cashPrice ? Number(entry.cashPrice) : null,
-    bufferBps: entry.bufferBps ?? null,
-    remarks: entry.remarks ?? null,
-    source: entry.source,
-    status: entry.status,
-    capturedAt: entry.capturedAt.toISOString(),
-  }));
+  const formatted = inventory.map((entry) => {
+    let imagesParsed: string[] | null = null;
+    if (entry.images) {
+      try { imagesParsed = JSON.parse(entry.images); } catch { imagesParsed = null; }
+    }
+    return ({
+      stockId: entry.id,
+      sku: entry.sku,
+      barcode: entry.barcode ?? null,
+      gtin: entry.gtin ?? null,
+      supplierSku: entry.supplierSku,
+      unspsc: entry.unspsc ?? null,
+      description: entry.description ?? null,
+      images: imagesParsed,
+      size: entry.size ?? null,
+      batch: entry.batch ?? null,
+      expiry: entry.expiry ?? null,
+      quantity: entry.quantity,
+      unitOfMeasure: entry.unitOfMeasure,
+      location: entry.location ?? null,
+      creditPrice: entry.creditPrice ? Number(entry.creditPrice) : null,
+      cashPrice: entry.cashPrice ? Number(entry.cashPrice) : null,
+      bufferBps: entry.bufferBps ?? null,
+      remarks: entry.remarks ?? null,
+      source: entry.source,
+      status: entry.status,
+      capturedAt: entry.capturedAt.toISOString(),
+    });
+  });
 
   // Uploaded stock is private to this tenant. No buyer-facing reader of SupplierStock exists;
   // buyer-visible listings are Products published only through admin catalog review.

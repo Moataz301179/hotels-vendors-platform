@@ -1840,6 +1840,8 @@ model SupplierStock {
   unitOfMeasure   String
   location        String?
   remarks         String?
+  description     String?
+  images          String?
   source          String   @default("EXCEL")
   status          String   @default("VERIFIED")
   capturedAt      DateTime @default(now())
