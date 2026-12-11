@@ -22,6 +22,8 @@
  * Locale is a prop so the Arabic page is a real RTL layout, not a runtime flip.
  */
 
+import { useState } from "react";
+
 import { CinemaPlate } from "./cinema-plate";
 import { StackedFeatureCarousel } from "./stacked-feature-carousel";
 import styles from "./home-advantage-panels.module.css";
@@ -110,6 +112,11 @@ const COPY = {
       foot: "EGP 370.00 of this invoice is held until the two cans are resolved.",
       explain: "Ordered, received, then invoiced. On every line, the three quantities must agree before that line is released for payment.",
       summary: "Released: tomatoes and mayonnaise. Held: tuna, two cans short.",
+      toggle: { label: "Shortage state", held: "Held", resolved: "Resolved" },
+      releasedNote: "Released",
+      footResolved:
+        "Nothing is held. The credit note brings the invoice back to the receipt, and the line is released.",
+      summaryResolved: "Released: all three lines. Nothing held.",
     },
 
     eta: {
@@ -118,6 +125,9 @@ const COPY = {
       buyer: "Hurghada Resort",
       checks: ["UUID matched", "Supplier tax number matched", "Buyer tax number matched"],
       cleared: "Cleared for settlement",
+      toggle: { label: "Comparison state", matched: "Matched", mismatch: "Mismatch" },
+      mismatchChecks: ["UUID matched", "Supplier tax number matched", "Buyer tax number does not match"],
+      mismatchState: "Held until the buyer tax number is corrected.",
     },
 
     funding: {
@@ -199,6 +209,10 @@ const COPY = {
       foot: "يبقى 370.00 جنيهاً من هذه الفاتورة محتجزاً حتى تُسوّى العلبتان.",
       explain: "طلب، ثم استلام، ثم فاتورة. يجب أن تتطابق الكميات الثلاث في كل بند قبل إفراج الدفع عن ذلك البند.",
       summary: "أُفرج عن الطماطم والمايونيز. وحُجزت التونة: علبتان ناقصتان.",
+      toggle: { label: "حالة النقص", held: "محتجز", resolved: "مُسوّى" },
+      releasedNote: "مُفرج عنها",
+      footResolved: "لا شيء محتجز. يُعيد إشعار الدائن الفاتورة إلى المحضر، ويُفرج عن البند.",
+      summaryResolved: "أُفرج عن البنود الثلاثة. لا شيء محتجز.",
     },
 
     eta: {
@@ -207,6 +221,9 @@ const COPY = {
       buyer: "منتجع الغردقة",
       checks: ["رقم UUID مطابق في ETA", "الرقم الضريبي للمورد مطابق", "الرقم الضريبي للمشتري مطابق"],
       cleared: "مفرج عنها للتسوية",
+      toggle: { label: "حالة المطابقة", matched: "مطابق", mismatch: "غير مطابق" },
+      mismatchChecks: ["رقم UUID مطابق في ETA", "الرقم الضريبي للمورد مطابق", "الرقم الضريبي للمشتري غير مطابق"],
+      mismatchState: "محتجز حتى يُصحَّح الرقم الضريبي للمشتري.",
     },
 
     funding: {
@@ -301,6 +318,15 @@ function CostScreen({ t }: { t: Copy["cost"] }) {
    fusing into one token. The copy string itself is untouched. */
 const LATIN_RUN = /([A-Za-z0-9][A-Za-z0-9._/-]*)/g;
 
+/* The mismatch mark. Glyph and weight carry the state, never colour alone. */
+function Cross() {
+  return (
+    <svg className={styles.check} width="13" height="13" viewBox="0 0 13 13" aria-hidden="true" focusable="false">
+      <path d="M3 3l7 7M10 3l-7 7" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
 function DocLabel({ text }: { text: string }) {
   return (
     <>
@@ -318,8 +344,18 @@ function DocLabel({ text }: { text: string }) {
 }
 
 function MatchingScreen({ t }: { t: Copy["matching"] }) {
+  const [resolved, setResolved] = useState(false);
+  /* Resolving a short line is a credit note, not a new delivery: the invoice
+     comes back to the quantity that was ordered and received, and the held
+     amount goes to nothing. No figure is invented here — the resolved column
+     is the order column that is already on the panel. */
+  const rows = t.rows.map((row) =>
+    resolved && row.state === "held"
+      ? { ...row, qty: [row.qty[1], row.qty[1], row.qty[1]], state: "released", note: t.releasedNote }
+      : row,
+  );
   return (
-    <div className={styles.card + " " + styles.matchCard}>
+    <div className={styles.card + " " + styles.matchCard} data-resolved={resolved ? "1" : "0"}>
       <header className={styles.cardHead}>
         <div className={styles.docSet} aria-hidden="true">
           {t.documents.map((doc) => (
@@ -330,6 +366,26 @@ function MatchingScreen({ t }: { t: Copy["matching"] }) {
         </div>
       </header>
       <p className={styles.cardExplain}>{t.explain}</p>
+      <div className={styles.panelToggle} role="group" aria-label={t.toggle.label}>
+        <button
+          type="button"
+          className={styles.toggleBtn}
+          aria-pressed={!resolved}
+          data-on={!resolved ? "1" : "0"}
+          onClick={() => setResolved(false)}
+        >
+          {t.toggle.held}
+        </button>
+        <button
+          type="button"
+          className={styles.toggleBtn}
+          aria-pressed={resolved}
+          data-on={resolved ? "1" : "0"}
+          onClick={() => setResolved(true)}
+        >
+          {t.toggle.resolved}
+        </button>
+      </div>
       <div className={styles.matchHead} aria-hidden="true">
         <span />
         {t.columns.map((column) => (
@@ -337,7 +393,7 @@ function MatchingScreen({ t }: { t: Copy["matching"] }) {
         ))}
         <span />
       </div>
-      {t.rows.map((row) => (
+      {rows.map((row) => (
         <div className={styles.matchRow} key={row.item} data-state={row.state}>
           <span className={styles.matchItem}>{row.item}</span>
           {row.qty.map((q, index) => (
@@ -352,32 +408,65 @@ function MatchingScreen({ t }: { t: Copy["matching"] }) {
           <span className={styles.matchState}>{row.note}</span>
         </div>
       ))}
-      <div className={styles.cardSummary}>{t.summary}</div>
-      {t.foot ? <div className={styles.cardFoot}>{t.foot}</div> : null}
+      <div className={styles.cardSummary} aria-live="polite">
+        {resolved ? t.summaryResolved : t.summary}
+      </div>
+      <div className={styles.cardFoot} aria-live="polite">
+        {resolved ? t.footResolved : t.foot}
+      </div>
     </div>
   );
 }
 
 function EtaScreen({ t }: { t: Copy["eta"] }) {
+  const [mismatch, setMismatch] = useState(false);
+  /* The buyer tax number is the comparison that fails: the invoice UUID and the
+     supplier number still agree with the record, so the mismatch is one field,
+     not a broken document. No identifier is printed here — the panel names the
+     three fields it compares and shows which one does not hold. */
+  const checks = mismatch ? t.mismatchChecks : t.checks;
   return (
-    <div className={styles.card}>
+    <div className={styles.card} data-mismatch={mismatch ? "1" : "0"}>
       <header className={styles.cardHead}>
         <span className={styles.cardTitle}>{t.invoice}</span>
         <span className={styles.cardMeta}>
           {t.supplier} · {t.buyer}
         </span>
       </header>
-      <div className={styles.checkList}>
-        {t.checks.map((check) => (
-          <div className={styles.checkRow} key={check}>
-            <span className={styles.checkMark}>
-              <Check />
-            </span>
-            <span>{check}</span>
-          </div>
-        ))}
+      <div className={styles.panelToggle} role="group" aria-label={t.toggle.label}>
+        <button
+          type="button"
+          className={styles.toggleBtn}
+          aria-pressed={!mismatch}
+          data-on={!mismatch ? "1" : "0"}
+          onClick={() => setMismatch(false)}
+        >
+          {t.toggle.matched}
+        </button>
+        <button
+          type="button"
+          className={styles.toggleBtn}
+          aria-pressed={mismatch}
+          data-on={mismatch ? "1" : "0"}
+          onClick={() => setMismatch(true)}
+        >
+          {t.toggle.mismatch}
+        </button>
       </div>
-      <div className={styles.cardState}>{t.cleared}</div>
+      <div className={styles.checkList}>
+        {checks.map((check, index) => {
+          const fails = mismatch && index === checks.length - 1;
+          return (
+            <div className={styles.checkRow} key={check} data-fail={fails ? "true" : "false"}>
+              <span className={styles.checkMark}>{fails ? <Cross /> : <Check />}</span>
+              <span>{check}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div className={styles.cardState} data-fail={mismatch ? "true" : "false"} aria-live="polite">
+        {mismatch ? t.mismatchState : t.cleared}
+      </div>
     </div>
   );
 }
