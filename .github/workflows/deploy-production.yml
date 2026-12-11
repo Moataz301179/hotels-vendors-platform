@@ -123,6 +123,8 @@ jobs:
       XAI_MODEL: ${{ vars.XAI_MODEL }}
       OLLAMA_URL: ${{ vars.OLLAMA_URL }}
       OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
+      # Ana onboarding launcher (app/whatsapp/route.ts) — server-only destination.
+      ANA_WHATSAPP_NUMBER: ${{ secrets.ANA_WHATSAPP_NUMBER }}
       SESSION_SECRET: ci-only-not-used-by-clerk
       REDIS_URL: redis://127.0.0.1:6379
     services:
@@ -239,6 +241,7 @@ jobs:
             if [ -n "${XAI_MODEL:-}" ]; then printf 'XAI_MODEL=%q\n' "$XAI_MODEL"; fi
             if [ -n "${OLLAMA_URL:-}" ]; then printf 'OLLAMA_URL=%q\n' "$OLLAMA_URL"; fi
             if [ -n "${OLLAMA_MODEL:-}" ]; then printf 'OLLAMA_MODEL=%q\n' "$OLLAMA_MODEL"; fi
+            if [ -n "${ANA_WHATSAPP_NUMBER:-}" ]; then printf 'ANA_WHATSAPP_NUMBER=%q\n' "$ANA_WHATSAPP_NUMBER"; fi
           } > hv-runtime.env
           scp hv-runtime.env "$VPS_USER@$VPS_HOST:/tmp/hv-runtime-${GITHUB_SHA}.env"
           rm -f hv-runtime.env
