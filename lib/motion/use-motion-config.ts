@@ -5,6 +5,8 @@
    degrade when the user prefers reduced motion.
    ────────────────────────────────────────────────────────────── */
 
+"use client";
+
 import { useEffect } from "react";
 import { useReducedMotion } from "./use-reduced-motion";
 
