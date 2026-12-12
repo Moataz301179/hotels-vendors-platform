@@ -2,8 +2,10 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ArrowRight, Building2, Handshake } from 'lucide-react';
 import { SiteNav } from '@/components/marketing/site-nav';
+import { Brand } from '@/components/v2/brand';
 import { WorkspaceChoice } from '@/components/v2/workspace-choice';
 import { Tx } from '@/components/i18n/tx';
+import { ShieldCheck } from 'lucide-react';
 
 const workspaces = [
   {
@@ -39,6 +41,37 @@ export default async function Register({ searchParams }: { searchParams: Promise
   // Development-only review path for environments without Clerk. Never active
   // in a production build, and it writes no organisation or identity record.
   const localPreview = process.env.NODE_ENV !== 'production' && process.env.NEXT_PUBLIC_HOVIN_LOCAL_PREVIEW === '1';
+
+  // A signed-in account with no workspace is already inside the auth journey.
+  // Do not show the public marketing header or ask them to sign up / sign in
+  // again. This is one continuation step: choose the workspace to provision.
+  if (choosing) {
+    return (
+      <main className="hv-auth-page">
+        <div className="hv-auth-shell hv-auth-shell-login">
+          <section className="hv-auth-story">
+            <Link href="/" className="hv-auth-logo" aria-label="HOTELSVENDORS home"><Brand /></Link>
+            <div className="hv-auth-story-copy">
+              <h1>One last step to open your workspace.</h1>
+              <p>Your account is signed in. Choose the type of organisation that owns this workspace, then complete its organisation profile.</p>
+            </div>
+            <div className="hv-auth-trust">
+              <span><ShieldCheck size={17} /></span>
+              <div><strong>Your sign-in is already valid.</strong><p>You do not need to create another account or sign in again.</p></div>
+            </div>
+          </section>
+          <section className="hv-auth-form-panel" aria-labelledby="workspace-choice-title">
+            <div className="hv-auth-form-heading">
+              <h2 id="workspace-choice-title">Choose your workspace.</h2>
+              <p>Select the organisation type for this account. Public registration is limited to hotels and vendors.</p>
+            </div>
+            <WorkspaceChoice reason={params.reason} preview={localPreview} />
+          </section>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <>
       <SiteNav />
