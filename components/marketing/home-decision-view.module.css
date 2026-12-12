@@ -1,11 +1,11 @@
 .hero {
-  --ink: #251F27;
+  --ink: #232323;
   --muted: #9B9A9A;
   --soft: #9B9A9A;
-  --line: #D9D0C1;
-  --rule: #D9D0C1;
+  --line: #F2EEE8;
+  --rule: #F2EEE8;
   --paper: #F2EEE8;
-  --sheet: #DAD8D8;
+  --sheet: #F2EEE8;
   box-sizing: border-box;
   width: 100%;
   margin: 0;
@@ -29,7 +29,7 @@
   text-decoration: none;
   transition: top .2s;
 }
-.skipLink:focus-visible { top: 12px; outline: 2px solid #D9D0C1; outline-offset: 2px; }
+.skipLink:focus-visible { top: 12px; outline: 2px solid #F2EEE8; outline-offset: 2px; }
 
 /* ===== head: approved deck copy, preserved hero composition ===== */
 .head {
@@ -45,7 +45,7 @@
   margin: 0 0 16px;
   max-width: 880px;
   color: var(--ink);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(38px, 5.6vw, 64px);
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -64,9 +64,9 @@
 .tagline {
   margin: 0;
   color: var(--ink);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(19px, 2.4vw, 26px);
-  font-style: italic;
+  font-style: normal;
 }
 .ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
 .ctaPrimary, .ctaSecondary {
@@ -88,21 +88,21 @@
   height: 100vh; height: 100svh;
   width: 100%; max-width: none; margin: 0; padding: 0;
   overflow: clip;
-  background: #DCD6CA;
+  background: #F2EEE8;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
 .cover {
   position: absolute; inset: 0; z-index: 3;
-  background: #251F27;
+  background: #232323;
   will-change: transform, opacity;
 }
 .coverPhoto { object-fit: cover; object-position: 50% 45%; }
-.coverScrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,24,30,.04) 0%, rgba(29,24,30,.18) 58%, rgba(29,24,30,.58) 100%); }
+.coverScrim { position: absolute; inset: 0; background: linear-gradient(180deg, #232323 0%, #232323 58%, #232323 100%); }
 .scrollHint {
   position: absolute; z-index: 1; inset-inline: 0; bottom: 30px; margin: 0; text-align: center;
-  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #F2EEE8;
+  font-family: "Plus Jakarta Sans", sans-serif; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #F2EEE8;
 }
 
 /* ===== executive decision view: paper ground, ink text ===== */
@@ -124,11 +124,11 @@
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
-  background: #DAD8D8;
+  background: #F2EEE8;
   color: var(--ink);
-  border: 1px solid #D9D0C1;
+  border: 1px solid #F2EEE8;
   border-radius: 4px;
-  box-shadow: 0 20px 48px -24px rgba(37,31,39,.12);
+  box-shadow: 0 20px 48px -24px #232323;
   font-size: 13px;
   line-height: 1.4;
 }
@@ -141,7 +141,7 @@
   gap: 8px;
   padding: 8px 14px;
   border-bottom: 1px solid var(--rule);
-  background: #DAD8D8;
+  background: #F2EEE8;
   color: var(--muted);
   font-size: 11px;
 }
@@ -164,19 +164,19 @@
 .execTop {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
   padding: 14px 16px 12px;
-  border-bottom: 1px solid #D9D0C1;
-  background: #251F27;
+  border-bottom: 1px solid #F2EEE8;
+  background: #232323;
   color: #F2EEE8;
 }
 .execKicker {
   margin: 0 0 4px;
-  color: #D9D0C1;
-  font-family: var(--font-mono), monospace;
+  color: #F2EEE8;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
 }
 .execTitle {
   margin: 0;
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 500;
   letter-spacing: -.02em;
@@ -186,7 +186,7 @@
 .execSub { margin: 4px 0 0; max-width: 72ch; color: #F2EEE8; opacity: .84; font-size: 12px; line-height: 1.4; }
 .execBadge {
   flex: none;
-  border: 1px solid #D9D0C1;
+  border: 1px solid #F2EEE8;
   border-radius: 999px;
   padding: 4px 10px;
   color: #F2EEE8;
@@ -208,7 +208,7 @@
   background: transparent;
   color: var(--muted);
   padding: 5px 14px;
-  font-family: inherit;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 12px; font-weight: 700;
   cursor: pointer;
   transition: background .2s, color .2s, border-color .2s;
@@ -216,7 +216,7 @@
 .execPropBtn:hover { background: var(--sheet); }
 .execPropBtn[aria-pressed="true"] {
   background: var(--ink); border-color: var(--ink); color: var(--paper);
-  box-shadow: inset 0 -2px 0 #D9D0C1;
+  box-shadow: inset 0 -2px 0 #F2EEE8;
 }
 
 .execRibbon {
@@ -230,12 +230,12 @@
 .execInput { display: grid; gap: 2px; min-width: 0; min-height: 44px; align-content: center; }
 .execInput span {
   color: var(--muted);
-  font-family: var(--font-mono), monospace;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
   white-space: nowrap;
 }
 .execInput b { color: var(--ink); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.execInput b[data-rule="1"] { display: inline-flex; width: fit-content; padding-bottom: 2px; border-bottom: 2px solid #251F27; }
+.execInput b[data-rule="1"] { display: inline-flex; width: fit-content; padding-bottom: 2px; border-bottom: 2px solid #232323; }
 .execInputBadge { display: inline-flex; width: fit-content; border: 1px solid var(--muted); border-radius: 999px; padding: 2px 8px; font-size: 11px !important; }
 
 .execBody {
@@ -268,7 +268,7 @@
   padding: 8px 10px;
 }
 .panelHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.panelTitle { margin: 0; font-family: var(--hv-serif); font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.panelTitle { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 .panelMeta { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
 
 .planHead, .planRow {
@@ -292,14 +292,14 @@
   background: transparent;
   color: var(--ink);
   padding: 5px 4px;
-  font-family: inherit;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   text-align: start;
   cursor: pointer;
 }
-.planRow:hover { background: rgba(246,242,234,.6); }
-.planRow[aria-pressed="true"] { background: var(--sheet); box-shadow: inset 3px 0 0 #251F27; }
-[dir="rtl"] .planRow[aria-pressed="true"] { box-shadow: inset -3px 0 0 #251F27; }
+.planRow:hover { background: #F2EEE8; }
+.planRow[aria-pressed="true"] { background: var(--sheet); box-shadow: inset 3px 0 0 #232323; }
+[dir="rtl"] .planRow[aria-pressed="true"] { box-shadow: inset -3px 0 0 #232323; }
 .planLine { min-width: 0; overflow-wrap: anywhere; font-weight: 650; }
 .planNum { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -313,7 +313,7 @@
 }
 .badgeReady { color: var(--ink); border-color: var(--muted); }
 .badgeHeld { color: var(--paper); background: var(--ink); border-color: var(--ink); }
-.badgeMatched { color: #251F27; border-color: #251F27; background: #DAD8D8; }
+.badgeMatched { color: #232323; border-color: #232323; background: #F2EEE8; }
 
 .whyText { margin: 0; max-width: 52ch; color: var(--muted); font-size: 13px; line-height: 1.5; }
 .tokens { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
@@ -348,16 +348,16 @@
   border-bottom: 1px solid var(--rule);
   background: transparent;
   color: var(--ink);
-  font-family: inherit;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10.5px;
   text-align: start;
 }
-.ledgerRow[data-held="1"] { background: var(--sheet); box-shadow: inset 3px 0 0 #251F27; cursor: pointer; }
-[dir="rtl"] .ledgerRow[data-held="1"] { box-shadow: inset -3px 0 0 #251F27; }
-.ledgerRow[data-selected="1"]:not([data-held="1"]) { background: rgba(246,242,234,.6); }
+.ledgerRow[data-held="1"] { background: var(--sheet); box-shadow: inset 3px 0 0 #232323; cursor: pointer; }
+[dir="rtl"] .ledgerRow[data-held="1"] { box-shadow: inset -3px 0 0 #232323; }
+.ledgerRow[data-selected="1"]:not([data-held="1"]) { background: #F2EEE8; }
 .ledgerItem { min-width: 0; overflow-wrap: anywhere; font-weight: 650; }
 .ledgerNum { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ledgerNum[data-tone="variance"] { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-color: #251F27; text-underline-offset: 3px; }
+.ledgerNum[data-tone="variance"] { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-color: #232323; text-underline-offset: 3px; }
 .ledgerRow[data-held="1"] .ledgerNum:last-child { color: var(--paper); background: var(--ink); border-radius: 999px; padding: 2px 6px; font-weight: 800; }
 
 .exceptionSlot { min-height: 72px; padding-top: 8px; }
@@ -367,7 +367,7 @@
   gap: 3px;
   padding: 8px 10px;
   border: 1px solid var(--rule);
-  border-inline-start: 3px solid #251F27;
+  border-inline-start: 3px solid #232323;
   background: var(--paper);
   font-size: 11px;
 }
@@ -382,7 +382,7 @@
   border-radius: 4px;
   background: transparent;
   color: var(--ink);
-  font-family: inherit;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
@@ -417,7 +417,7 @@
   font-size: 9px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase;
   white-space: nowrap;
 }
-.etaValue { color: var(--ink); font-family: var(--font-mono), monospace; font-size: 11px; word-break: break-word; }
+.etaValue { color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif; font-size: 11px; word-break: break-word; }
 .badgeNeutral { color: var(--muted); border-color: var(--line); background: transparent; }
 .heldLine { margin: 6px 0 0; color: var(--ink); font-size: 11px; font-weight: 700; }
 
@@ -456,7 +456,7 @@
   white-space: normal;
   max-width: 100%;
 }
-.gateReady { border: 1px solid #251F27; color: var(--ink); }
+.gateReady { border: 1px solid #232323; color: var(--ink); }
 .gateHeld { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
 .gateBlock small { max-width: 34ch; color: var(--muted); font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 
@@ -496,14 +496,14 @@
   grid-column: 1 / -1;
   margin: 0;
   color: var(--muted);
-  font-family: var(--font-mono), monospace;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px;
   font-weight: 750;
   letter-spacing: .14em;
 }
 .infoPanel h2 {
   margin: 0;
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(24px, 2.4vw, 34px);
   font-weight: 400;
   line-height: 1.12;
@@ -617,7 +617,7 @@
     border-radius: 4px;
     background: transparent;
     color: var(--ink);
-    font-family: inherit;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;

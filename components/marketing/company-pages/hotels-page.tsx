@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandPlate } from "../brand-plate";
 import Link from 'next/link';
 import { useLanguage } from '@/lib/i18n/language-context';
 
@@ -95,17 +96,11 @@ export function HotelsPage() {
   const a = (n: number) => A[n][i];
   return (
     <main className="hv-page">
-      {ar && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
-          precedence="default"
-        />
-      )}
+      
 
 
 <section className="hero hero--img hero--scrim">
-<div className="hero-media"><img src="/hero-clean.webp" srcSet="/hero-clean-960.webp 960w, /hero-clean.webp 1920w" sizes="100vw" alt={a(0)} width="1920" height="1080" decoding="async" /></div>
+<div className="hero-media"><BrandPlate plate="buffet" /></div>
 <div className="hero-band"><div className="wrap">
 <p className="eyebrow">{t(0)}</p><h1 className="hv">{t(1)}</h1><p className="lead">{t(2)}</p>
 </div></div>

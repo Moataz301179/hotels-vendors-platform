@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandPlate } from "../brand-plate";
 import Link from 'next/link';
 import { useLanguage } from '@/lib/i18n/language-context';
 
@@ -113,17 +114,11 @@ export function PlatformPage() {
   const a = (n: number) => A[n][i];
   return (
     <main className="hv-page">
-      {ar && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
-          precedence="default"
-        />
-      )}
+      
 
 
 <section className="hero hero--img">
-<div className="hero-media"><img src="/category-hotel-technology.webp" srcSet="/category-hotel-technology-960.webp 960w, /category-hotel-technology.webp 1920w" sizes="100vw" alt={a(0)} width="1672" height="941" decoding="async" /></div>
+<div className="hero-media"><BrandPlate plate="solver" /></div>
 <div className="hero-band"><div className="wrap">
 <p className="eyebrow">{t(0)}</p><h1 className="hv">{t(1)}</h1><p className="lead">{t(2)}</p>
 </div></div>
@@ -137,7 +132,7 @@ export function PlatformPage() {
 <div className="rec-foot">{t(20)}</div></div></div>
 </div>
 <div className="quad" style={{marginTop: 'clamp(24px,3.4vw,40px)'}}><div className="role"><div className="rh"><b>{t(21)}</b><span className="chip chip--ok ">{t(22)}</span></div><p>{t(23)}</p></div><div className="role"><div className="rh"><b>{t(24)}</b><span className="chip chip--ok ">{t(25)}</span></div><p>{t(26)}</p></div><div className="role"><div className="rh"><b>{t(27)}</b><span className="chip chip--ok ">{t(28)}</span></div><p>{t(29)}</p></div><div className="role"><div className="rh"><b>{t(30)}</b></div><p>{t(32)}</p></div></div>
-</div></section>
+</div><div className="wrap"><BrandPlate plate="lobby" /></div></section>
 <section className="sec sec--dark"><div className="wrap">
 <div className="shead"><div className="smark">{t(33)}</div><h2 className="hv">{t(34)}<span className="g">{t(35)}</span>{t(36)}</h2><p className="lead">{t(37)}</p></div>
 <div className="steps steps--five"><div className="step"><span className="n">{t(38)}</span><b>{t(39)}</b><p>{t(40)}</p><span className="who">{t(41)}</span></div><div className="step"><span className="n">{t(42)}</span><b>{t(43)}</b><p>{t(44)}</p><span className="who">{t(45)}</span></div><div className="step"><span className="n">{t(46)}</span><b>{t(47)}</b><p>{t(48)}</p><span className="who">{t(49)}</span></div><div className="step"><span className="n">{t(50)}</span><b>{t(51)}</b><p>{t(52)}</p><span className="who">{t(53)}</span></div><div className="step"><span className="n">{t(54)}</span><b>{t(55)}</b><p>{t(56)}</p><span className="who">{t(57)}</span></div></div>

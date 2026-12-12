@@ -226,19 +226,19 @@ export function SiteNav() {
     <nav className={styles.nav} aria-label={t("nav.mainNavigation")} data-public-chrome>
       <div className={styles.inner}>
         <Link href="/" className={styles.brand} aria-label="HOTELSVENDORS home" data-i18n-skip>
-          <Brand />
+          <span className="brand-wordmark"><i aria-hidden="true" />HOTELSVENDORS</span>
         </Link>
 
         <div className={styles.desktop}>
           <details ref={platformRef} className={styles.dropdown}>
-            <summary>{t("nav.platform")} <span aria-hidden="true">▾</span></summary>
+            <summary aria-current={pathname === "/" || pathname === "/platform" || pathname === "/eta-connect" ? "page" : undefined}>{t("nav.platform")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
               <Link href="/platform">{t("nav.howItWorks")}</Link>
               <Link href="/eta-connect">{t("nav.eInvoicing")}</Link>
             </div>
           </details>
           <details ref={solutionsRef} className={styles.dropdown}>
-            <summary>{t("nav.solutions")} <span aria-hidden="true">▾</span></summary>
+            <summary aria-current={pathname.startsWith("/solutions") ? "page" : undefined}>{t("nav.solutions")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>
               {solutionLinks.map((link) => (
                 <Link key={link.href} href={link.href}>{t(link.label)}</Link>
@@ -246,7 +246,7 @@ export function SiteNav() {
             </div>
           </details>
           <Link href="/catalog">{t("nav.catalogue")}</Link>
-          <Link href="/hovin">{t("nav.hovin")}</Link>
+          <Link href="/hovin" aria-current={pathname === "/hovin" ? "page" : undefined}>{t("nav.hovin")}</Link>
           <details ref={moreRef} className={styles.dropdown}>
             <summary>{t("nav.company")} <span aria-hidden="true">▾</span></summary>
             <div className={styles.dropdownPanel}>

@@ -22,6 +22,8 @@
  * Locale is a prop so the Arabic page is a real RTL layout, not a runtime flip.
  */
 
+import { BrandCarousel } from "./brand-carousel";
+import { BrandPlate } from "./brand-plate";
 import styles from "./home-advantage-panels.module.css";
 
 type Locale = "en" | "ar";
@@ -417,8 +419,9 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
       lang={locale}
       aria-label={locale === "ar" ? "ما تحمله المنصة" : "What the record covers"}
     >
+      <div className="brand-shell"><p className="brand-label">Purchasing controls</p><h2>Check the cost, delivery and invoice before payment.</h2><BrandPlate plate="buffet" /><BrandCarousel label="Purchasing controls">
       {t.panels.map((panel, index) => (
-        <article className={styles.panel} data-tone={TONES[index]} key={panel.number}>
+        <article className={styles.panel} data-tone="paper" key={panel.number}>
           <div className={styles.panelInner}>
             <div className={styles.copy}>
               <span className={styles.number} aria-hidden="true">
@@ -431,6 +434,7 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
           </div>
         </article>
       ))}
+      </BrandCarousel></div>
     </section>
   );
 }

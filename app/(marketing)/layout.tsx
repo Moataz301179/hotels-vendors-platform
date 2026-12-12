@@ -1,3 +1,6 @@
+import "./brand-inherited.css";
+import { BrandMotion } from "@/components/marketing/brand-motion";
+import "./brand-theme.css";
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { SiteNav } from "@/components/marketing/site-nav";
@@ -133,6 +136,7 @@ export default function MarketingLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
+      <BrandMotion />
       <SiteNav />
       <main id="main-content" className="hv-marketing-shell" data-public-chrome>{children}</main>
       <SiteFooter />

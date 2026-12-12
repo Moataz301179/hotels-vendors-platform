@@ -12,9 +12,12 @@ if (!process.env.SESSION_SECRET) {
 }
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   allowedDevOrigins: ["127.0.0.1"],
   output: "standalone",
   images: {
+    deviceSizes: [390, 480, 600],
+    imageSizes: [16, 32, 48, 64, 72, 96, 128, 256],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "**.unsplash.com" },

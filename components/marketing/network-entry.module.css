@@ -1,24 +1,24 @@
-.join{background:#F7F4F6;color:#2E2630;padding:112px 0;border-top:1px solid #D9D0DA}
+.join{background:#F2EEE8;color:#232323;padding:112px 0;border-top:1px solid #F2EEE8}
 .shell{width:min(1120px,100% - 64px);margin:0 auto}
 .heading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:end;margin-bottom:56px}
-.heading h2{font-family:var(--font-display,Georgia,'Times New Roman',serif);font-weight:300;font-size:clamp(30px,3.6vw,50px);line-height:1.1;color:#18181b;margin:0}
-.heading p{margin:0;color:#6B5F6D;line-height:1.75}
-.tabs{display:flex;gap:40px;border-bottom:1px solid #D9D0DA}
-.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 16px;cursor:pointer;display:flex;gap:12px;align-items:baseline;color:#6B5F6D;font:inherit}
+.heading h2{font-family: "Plus Jakarta Sans", sans-serif;font-weight:300;font-size:clamp(30px,3.6vw,50px);line-height:1.1;color:#232323;margin:0}
+.heading p{margin:0;color:#232323;line-height:1.75}
+.tabs{display:flex;gap:40px;border-bottom:1px solid #F2EEE8}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 16px;cursor:pointer;display:flex;gap:12px;align-items:baseline;color:#232323;font:inherit}
 .tab small{font-size:12px;letter-spacing:.14em}
 .tab strong{font-size:17px;font-weight:500}
-.tab[data-active="true"]{color:#18181b;border-bottom-color:#18181b}
-.tab:focus-visible{outline:2px solid #18181b;outline-offset:4px}
-.console{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;padding:56px 0;border-bottom:1px solid #D9D0DA}
-.console h3{font-family:var(--font-display,Georgia,'Times New Roman',serif);font-weight:300;font-size:clamp(26px,2.8vw,38px);line-height:1.18;color:#18181b;margin:0 0 20px}
-.detail{color:#6B5F6D;line-height:1.75;margin:0 0 32px;max-width:52ch}
-.action{display:inline-flex;gap:10px;align-items:center;background:#18181b;color:#fff;padding:14px 24px;font-size:14px;letter-spacing:.04em;text-decoration:none}
-.action:hover{background:#3A303C}
-.facts{list-style:none;margin:0;padding:0;border-top:1px solid #D9D0DA;align-self:start}
-.facts li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid #D9D0DA}
-.facts span{font-size:12px;letter-spacing:.14em;color:#6B5F6D;padding-top:3px}
+.tab[data-active="true"]{color:#232323;border-bottom-color:#232323}
+.tab:focus-visible{outline:2px solid #232323;outline-offset:4px}
+.console{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;padding:56px 0;border-bottom:1px solid #F2EEE8}
+.console h3{font-family: "Plus Jakarta Sans", sans-serif;font-weight:300;font-size:clamp(26px,2.8vw,38px);line-height:1.18;color:#232323;margin:0 0 20px}
+.detail{color:#232323;line-height:1.75;margin:0 0 32px;max-width:52ch}
+.action{display:inline-flex;gap:10px;align-items:center;background:#232323;color:#F2EEE8;padding:14px 24px;font-size:14px;letter-spacing:.04em;text-decoration:none}
+.action:hover{background:#232323}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid #F2EEE8;align-self:start}
+.facts li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid #F2EEE8}
+.facts span{font-size:12px;letter-spacing:.14em;color:#232323;padding-top:3px}
 .facts strong{font-weight:500;line-height:1.5}
-.rail{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #D9D0DA;color:#6B5F6D;font-size:14px}
-.rail a{color:#18181b;text-decoration:none;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid #18181b}
+.rail{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #F2EEE8;color:#232323;font-size:14px}
+.rail a{color:#232323;text-decoration:none;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid #232323}
 @media(max-width:900px){.heading,.console{grid-template-columns:1fr;gap:32px}.join{padding:72px 0}}
 @media(max-width:640px){.shell{width:calc(100% - 40px)}.tabs{gap:24px;overflow-x:auto}}

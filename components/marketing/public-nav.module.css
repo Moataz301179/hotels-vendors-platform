@@ -1,36 +1,36 @@
 :global(html):has(.nav) {
-  background: #E9E8EC !important;
+  background: #F2EEE8 !important;
   color-scheme: light !important;
 }
 
 :global(html[data-theme="dark"]):has(.nav) {
-  background: #202027 !important;
+  background: #232323 !important;
   color-scheme: dark !important;
 }
 
 :global(body):has(.nav) {
-  --hv-header: #E9E8EC;
-  --hv-canvas: #E9E8EC;
-  --hv-surface: #FFFFFF;
-  --hv-border: #D8D5DB;
-  --hv-text-primary: #18181b;
+  --hv-header: #F2EEE8;
+  --hv-canvas: #F2EEE8;
+  --hv-surface: #F2EEE8;
+  --hv-border: #F2EEE8;
+  --hv-text-primary: #232323;
   --hv-text-secondary: #9B9A9A;
   --hv-text-muted: #9B9A9A;
-  --hv-button-bg: #18181b;
-  --hv-button-text: #FFFFFF;
-  --hv-action-blue: #18181b;
-  --hv-action-blue-text: #FFFFFF;
-  --hv-footer-bg: #18181b;
-  --hv-footer-text: #FFFFFF;
+  --hv-button-bg: #232323;
+  --hv-button-text: #F2EEE8;
+  --hv-action-blue: #232323;
+  --hv-action-blue-text: #F2EEE8;
+  --hv-footer-bg: #232323;
+  --hv-footer-text: #F2EEE8;
   --hv-footer-muted: #B4ACA1;
-  --hv-bg-canvas: #E9E8EC;
-  --hv-bg-surface: #FFFFFF;
-  --hv-bg-elevated: #FFFFFF;
-  --hv-border-subtle: #D8D5DB;
-  --hv-logo-plate: #FFFFFF;
+  --hv-bg-canvas: #F2EEE8;
+  --hv-bg-surface: #F2EEE8;
+  --hv-bg-elevated: #F2EEE8;
+  --hv-border-subtle: #F2EEE8;
+  --hv-logo-plate: #F2EEE8;
   --hv-surface-secondary: #9B9A9A;
   --hv-surface-muted: #9B9A9A;
-  --hv-accent-focus: #18181b;
+  --hv-accent-focus: #232323;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -56,32 +56,32 @@
   --color-foreground-secondary: var(--hv-text-secondary);
   --color-border-subtle: var(--hv-border);
   --color-accent-base: var(--hv-button-bg);
-  background: #E9E8EC;
-  color: #18181b;
+  background: #F2EEE8;
+  color: #232323;
 }
 
 :global(html[data-theme="dark"] body):has(.nav) {
-  --hv-header: #202027;
-  --hv-canvas: #202027;
-  --hv-surface: #18181b;
-  --hv-border: #C4C4C4;
-  --hv-text-primary: #F2F2F2;
-  --hv-text-secondary: #C4C4C4;
-  --hv-text-muted: #C4C4C4;
+  --hv-header: #232323;
+  --hv-canvas: #232323;
+  --hv-surface: #232323;
+  --hv-border: #B4ACA1;
+  --hv-text-primary: #F2EEE8;
+  --hv-text-secondary: #B4ACA1;
+  --hv-text-muted: #B4ACA1;
   --hv-button-bg: #B4ACA1;
-  --hv-button-text: #18181b;
+  --hv-button-text: #232323;
   --hv-action-blue: #B4ACA1;
-  --hv-action-blue-text: #18181b;
+  --hv-action-blue-text: #232323;
   --hv-footer-bg: #B4ACA1;
-  --hv-footer-text: #18181b;
-  --hv-footer-muted: #18181b;
-  --hv-bg-canvas: #202027;
-  --hv-bg-surface: #18181b;
-  --hv-bg-elevated: #18181b;
-  --hv-border-subtle: color-mix(in srgb, #C4C4C4 42%, transparent);
-  --hv-logo-plate: #18181b;
-  --hv-surface-secondary: #18181b;
-  --hv-surface-muted: #18181b;
+  --hv-footer-text: #232323;
+  --hv-footer-muted: #232323;
+  --hv-bg-canvas: #232323;
+  --hv-bg-surface: #232323;
+  --hv-bg-elevated: #232323;
+  --hv-border-subtle: color-mix(in srgb, #B4ACA1 42%, transparent);
+  --hv-logo-plate: #232323;
+  --hv-surface-secondary: #232323;
+  --hv-surface-muted: #232323;
   --hv-accent-focus: #B4ACA1;
   --success: #B4ACA1;
   --bg: var(--hv-canvas);
@@ -109,32 +109,32 @@
   --color-foreground-secondary: var(--hv-text-secondary);
   --color-border-subtle: var(--hv-border);
   --color-accent-base: var(--hv-button-bg);
-  background: #202027;
-  color: #F2F2F2;
+  background: #232323;
+  color: #F2EEE8;
 }
 
 /* HOVIN keeps its approved light identity and phone previews in both themes. */
 :global(html[data-theme="dark"] body):has(.nav) :global(.mobile-release-page) {
-  --hv-header: #E9E8EC;
-  --hv-canvas: #E9E8EC;
-  --hv-surface: #FFFFFF;
-  --hv-border: #D8D5DB;
-  --hv-text-primary: #18181b;
+  --hv-header: #F2EEE8;
+  --hv-canvas: #F2EEE8;
+  --hv-surface: #F2EEE8;
+  --hv-border: #F2EEE8;
+  --hv-text-primary: #232323;
   --hv-text-secondary: #9B9A9A;
   --hv-text-muted: #9B9A9A;
-  --hv-button-bg: #18181b;
-  --hv-button-text: #FFFFFF;
-  --hv-action-blue: #18181b;
-  --hv-action-blue-text: #FFFFFF;
-  --hv-bg-canvas: #E9E8EC;
-  --hv-bg-surface: #FFFFFF;
-  --hv-bg-elevated: #FFFFFF;
-  --hv-border-subtle: #D8D5DB;
-  --hv-logo-plate: #FFFFFF;
+  --hv-button-bg: #232323;
+  --hv-button-text: #F2EEE8;
+  --hv-action-blue: #232323;
+  --hv-action-blue-text: #F2EEE8;
+  --hv-bg-canvas: #F2EEE8;
+  --hv-bg-surface: #F2EEE8;
+  --hv-bg-elevated: #F2EEE8;
+  --hv-border-subtle: #F2EEE8;
+  --hv-logo-plate: #F2EEE8;
   --hv-surface-secondary: #9B9A9A;
   --hv-surface-muted: #9B9A9A;
-  --hv-accent-focus: #18181b;
-  --success: #18181b;
+  --hv-accent-focus: #232323;
+  --success: #232323;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -160,21 +160,21 @@
   --color-foreground-secondary: var(--hv-text-secondary);
   --color-border-subtle: var(--hv-border);
   --color-accent-base: var(--hv-button-bg);
-  background: #E9E8EC;
-  color: #18181b;
+  background: #F2EEE8;
+  color: #232323;
 }
 
 :global(html):has(.nav) :global(.hv-public-chat) {
-  --hv-surface: #202027;
-  --hv-canvas: #18181b;
-  --hv-text-primary: #F2F2F2;
-  --hv-text-secondary: #C4C4C4;
-  --hv-text-muted: #C4C4C4;
-  --hv-border: #C4C4C4;
-  --hv-border-subtle: #C4C4C4;
+  --hv-surface: #232323;
+  --hv-canvas: #232323;
+  --hv-text-primary: #F2EEE8;
+  --hv-text-secondary: #B4ACA1;
+  --hv-text-muted: #B4ACA1;
+  --hv-border: #B4ACA1;
+  --hv-border-subtle: #B4ACA1;
   --hv-button-bg: #B4ACA1;
-  --hv-button-text: #18181b;
-  --hv-bg-elevated: #18181b;
+  --hv-button-text: #232323;
+  --hv-bg-elevated: #232323;
   --hv-accent-focus: #B4ACA1;
   --status-verified: #B4ACA1;
   --success: #B4ACA1;
@@ -206,19 +206,19 @@
 }
 
 :global(html[data-theme="dark"]):has(.nav) :global(.hv-public-chat) {
-  --hv-surface: #FFFFFF;
-  --hv-canvas: #E9E8EC;
-  --hv-text-primary: #18181b;
+  --hv-surface: #F2EEE8;
+  --hv-canvas: #F2EEE8;
+  --hv-text-primary: #232323;
   --hv-text-secondary: #9B9A9A;
   --hv-text-muted: #9B9A9A;
-  --hv-border: #D8D5DB;
-  --hv-border-subtle: #D8D5DB;
-  --hv-button-bg: #18181b;
-  --hv-button-text: #FFFFFF;
-  --hv-bg-elevated: #FFFFFF;
-  --hv-accent-focus: #18181b;
-  --status-verified: #18181b;
-  --success: #18181b;
+  --hv-border: #F2EEE8;
+  --hv-border-subtle: #F2EEE8;
+  --hv-button-bg: #232323;
+  --hv-button-text: #F2EEE8;
+  --hv-bg-elevated: #F2EEE8;
+  --hv-accent-focus: #232323;
+  --status-verified: #232323;
+  --success: #232323;
   --bg: var(--hv-canvas);
   --paper-0: var(--hv-canvas);
   --paper-50: var(--hv-surface);
@@ -248,16 +248,16 @@
 
 /* HOVIN's page stays light, so its chat stays dark even under a dark preference. */
 :global(html[data-theme="dark"] body):has(.nav) :global(.mobile-release-page) :global(.hv-public-chat) {
-  --hv-surface: #202027;
-  --hv-canvas: #18181b;
-  --hv-text-primary: #F2F2F2;
-  --hv-text-secondary: #C4C4C4;
-  --hv-text-muted: #C4C4C4;
-  --hv-border: #C4C4C4;
-  --hv-border-subtle: #C4C4C4;
+  --hv-surface: #232323;
+  --hv-canvas: #232323;
+  --hv-text-primary: #F2EEE8;
+  --hv-text-secondary: #B4ACA1;
+  --hv-text-muted: #B4ACA1;
+  --hv-border: #B4ACA1;
+  --hv-border-subtle: #B4ACA1;
   --hv-button-bg: #B4ACA1;
-  --hv-button-text: #18181b;
-  --hv-bg-elevated: #18181b;
+  --hv-button-text: #232323;
+  --hv-bg-elevated: #232323;
   --hv-accent-focus: #B4ACA1;
   --status-verified: #B4ACA1;
   --success: #B4ACA1;
@@ -302,7 +302,7 @@
   border-bottom: 1px solid var(--hv-border-subtle);
   background: var(--hv-header);
   color: var(--hv-text-primary);
-  font-family: var(--font-display), sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 :global(body:has([data-homepage])) .nav {
@@ -416,7 +416,7 @@
   border: 0;
   background: transparent;
   color: inherit;
-  font-family: inherit;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 12px;
   font-weight: 600;
 }
@@ -433,7 +433,7 @@
   border: 1px solid var(--hv-button-bg);
   background: var(--hv-button-bg);
   color: var(--hv-button-text);
-  font-family: inherit;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 800;
   cursor: pointer;
@@ -494,7 +494,7 @@
 
 .unavailableMoreItem small {
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono), monospace;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -700,7 +700,7 @@
   .drawerSearchLabel {
     margin: 0;
     color: var(--hv-text-secondary);
-    font-family: var(--font-mono);
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -948,14 +948,14 @@
 }
 
 /* light header, mauve ink */
-.nav { background:#F7F3F0 !important; color:#18181b !important; border-bottom:1px solid rgba(76,64,78,.18) !important; }
-.nav .brand, .brand { color:#18181b !important; }
+.nav { background:#F2EEE8 !important; color:#232323 !important; border-bottom:1px solid #232323 !important; }
+.nav .brand, .brand { color:#232323 !important; }
 .nav :global(.hv-brand-lockup)>img, .brand :global(.hv-brand-lockup)>img { filter:brightness(0) !important; opacity:.82; }
-.desktop a { color:#18181b !important; } .desktop a:hover { color:#000 !important; text-decoration:underline; }
-.signIn { background:transparent !important; color:#18181b !important; border:1px solid rgba(76,64,78,.4); }
-.signIn:hover { background:#EDE7EE !important; }
-.dropdownPanel { background:#F7F3F0 !important; border-color:rgba(76,64,78,.2) !important; box-shadow:0 8px 20px rgba(76,64,78,.12) !important; }
-.dropdownPanel a:hover,.mobile a:hover { background:#EDE7EE !important; }
-.toggle { border-color:rgba(76,64,78,.4) !important; color:#18181b !important; }
-.mobile { border-top-color:rgba(76,64,78,.18) !important; }
-.mobile a { color:#18181b !important; }
+.desktop a { color:#232323 !important; } .desktop a:hover { color:#111111 !important; text-decoration:underline; }
+.signIn { background:transparent !important; color:#232323 !important; border:1px solid #232323; }
+.signIn:hover { background:#F2EEE8 !important; }
+.dropdownPanel { background:#F2EEE8 !important; border-color:#232323 !important; box-shadow:0 8px 20px #232323 !important; }
+.dropdownPanel a:hover,.mobile a:hover { background:#F2EEE8 !important; }
+.toggle { border-color:#232323 !important; color:#232323 !important; }
+.mobile { border-top-color:#232323 !important; }
+.mobile a { color:#232323 !important; }

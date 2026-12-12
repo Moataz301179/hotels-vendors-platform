@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandPlate } from "../brand-plate";
 import Link from 'next/link';
 import { useLanguage } from '@/lib/i18n/language-context';
 
@@ -92,13 +93,7 @@ export function WalkthroughPage() {
   const a = (n: number) => A[n][i];
   return (
     <main className="hv-page">
-      {ar && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
-          precedence="default"
-        />
-      )}
+      
 
 
 <section className="hero"><div className="wrap hero-in">
@@ -108,7 +103,7 @@ export function WalkthroughPage() {
 <div className="plate-h"><span className="lbl">{t(3)}</span><span className="chip chip--dark ">{t(4)}</span></div>
 <div className="chain chain--tight"><div className="cn"><span className="dot">{t(5)}</span><div><b>{t(6)}</b><em>{t(7)}</em></div></div><div className="cn"><span className="dot">{t(8)}</span><div><b>{t(9)}</b><em>{t(10)}</em></div></div><div className="cn"><span className="dot">{t(11)}</span><div><b>{t(12)}</b><em>{t(13)}</em></div></div><div className="cn"><span className="dot">{t(14)}</span><div><b>{t(15)}</b><em>{t(16)}</em></div></div><div className="cn"><span className="dot">{t(17)}</span><div><b>{t(18)}</b><em>{t(19)}</em></div></div><div className="cn"><span className="dot">{t(20)}</span><div><b>{t(21)}</b><em>{t(22)}</em></div></div></div>
 <div className="rec-foot">{t(23)}</div></div></div>
-</div></section>
+</div><div className="wrap brand-inner-photo"><BrandPlate plate="solver" /></div></section>
 <section className="sec rule"><div className="wrap">
 <div className="sec-head"><div><h2 className="hv">{t(24)}</h2></div><p className="lead" style={{margin: '0'}}>{t(25)}</p></div>
 <div className="flow6"><div className="fs"><span className="fn">{t(26)}</span><b>{t(27)}</b><p>{t(28)}</p><span className="who">{t(29)}</span></div><div className="fs"><span className="fn">{t(30)}</span><b>{t(31)}</b><p>{t(32)}</p><span className="who">{t(33)}</span></div><div className="fs"><span className="fn">{t(34)}</span><b>{t(35)}</b><p>{t(36)}</p><span className="who">{t(37)}</span></div><div className="fs"><span className="fn">{t(38)}</span><b>{t(39)}</b><p>{t(40)}</p><span className="who">{t(41)}</span></div><div className="fs"><span className="fn">{t(42)}</span><b>{t(43)}</b><p>{t(44)}</p><span className="who">{t(45)}</span></div><div className="fs"><span className="fn">{t(46)}</span><b>{t(47)}</b><p>{t(48)}</p><span className="who">{t(49)}</span></div></div>

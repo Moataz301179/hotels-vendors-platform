@@ -1,3 +1,4 @@
+import { BrandPlate } from "@/components/marketing/brand-plate";
 import Image from "next/image";
 import Link from "next/link";
 import { HovinStoreBadges } from "@/components/marketing/hovin-store-badges";
@@ -29,16 +30,9 @@ export default function HovinDownloadPage() {
       <section className="hovin-brand-hero" aria-labelledby="hovin-brand-title">
         <div className="shell hovin-brand-hero-grid">
           <div className="hovin-brand-copy">
-            <Image
-              src="/brand/hovin/wordmark-purple.png"
-              alt="HOVIN"
-              width={280}
-              height={86}
-              className="hovin-brand-wordmark"
-              priority
-            />
+            <span className="brand-hovin-mark" aria-hidden="true">H</span>
             <p className="eyebrow">HOVIN · by HotelsVendors</p>
-            <h1 id="hovin-brand-title">Intended for order placement, sign-off and receiving.</h1>
+            <h1 id="hovin-brand-title">Keep purchasing work close to the delivery.</h1>
             <p className="mobile-release-lead">
               HOVIN is intended as the mobile companion for order placement, authorized sign-off and receiving. Each step
               is shown against the same procurement record.
@@ -52,13 +46,7 @@ export default function HovinDownloadPage() {
               </Link>
             </div>
             <div className="hovin-store-row">
-              <Image
-                src="/brand/hovin/app-icon-purple.png"
-                alt="HOVIN app icon"
-                width={64}
-                height={67}
-                className="hovin-app-icon"
-              />
+              <span className="brand-hovin-mark" aria-hidden="true">H</span>
               <div>
                 <p className="hovin-store-caption">Get the companion app</p>
                 <HovinStoreBadges />
@@ -78,7 +66,7 @@ export default function HovinDownloadPage() {
             </figcaption>
           </figure>
         </div>
-      </section>
+      <div className="shell"><BrandPlate plate="poolside" /></div></section>
 
       <HovinAppTabsPreview />
 
@@ -87,9 +75,9 @@ export default function HovinDownloadPage() {
           <div className="hv-public-section-head">
             <div>
               <h2>
-                Intended for order placement.
+                Review the purchase.
                 <br />
-                <em>Intended for sign-off and receiving.</em>
+                <em>Record the delivery.</em>
               </h2>
             </div>
             <p>

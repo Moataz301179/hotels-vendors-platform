@@ -379,30 +379,9 @@ const AREA_KEYS: Record<string, string> = { "01": "areas.restaurantsShort", "02"
 
 export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
   const { isArabic, t } = useLanguage();
-  return (
-    <section className={styles.cats} aria-labelledby="home-cats-title">
-      <div className={styles.catsBand}>
-        <div className={styles.catsShell}>
-          <SlideUp className={styles.catsHead}>
-            <h2 id="home-cats-title">{isArabic ? "فئات مستلزمات الفنادق" : "Hotel Supplies Categories"}</h2>
-            <Link href="/catalog" className={styles.catsAll}>{isArabic ? "تصفح الكتالوج" : "Browse full catalog"}</Link>
-          </SlideUp>
-        </div>
-      </div>
-      <div className={styles.catsShell}>
-        <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين." : "Browse any product, we bring you the prices from different suppliers."}</p>
-        <div className={styles.catsGrid}>
-          {areas.map((a) => (
-            <SlideUpLink key={a.code} href="/catalog" className={styles.cat}>
-              <span className={styles.catImg}>
-                <Image src={a.image} alt={a.imageAlt} fill sizes="(max-width: 899px) 50vw, 380px" />
-              </span>
-              <span className={styles.catName}>{AREA_KEYS[a.code] ? t(AREA_KEYS[a.code]) : a.shortTitle}</span>
-            </SlideUpLink>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <section data-brand-section="categories" className="brand-categories" aria-labelledby="home-cats-title"><div className="brand-shell">
+    <p className="brand-label">Categories</p><h2 id="home-cats-title">Find the supplies each department needs.</h2>
+    <div className="brand-category-grid">{areas.map(a => <Link key={a.code} href={`/marketplace?category=${encodeURIComponent(a.group)}`}><span className="brand-label">{a.code}</span><h3>{AREA_KEYS[a.code] ? t(AREA_KEYS[a.code]) : a.shortTitle}</h3><span aria-hidden="true">↗</span></Link>)}</div>
+    <Link href="/catalog">Browse the catalogue →</Link>
+  </div></section>;
 }
-

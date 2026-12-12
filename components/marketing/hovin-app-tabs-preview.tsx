@@ -165,7 +165,7 @@ export function HovinAppTabsPreview() {
                   <div className={styles.integratedStatus}><span>9:41</span><span>HOVIN</span></div>
                   <div className={styles.integratedHeader}>
                     <span className={styles.integratedWordmark}>
-                      <Image src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={100} height={31} />
+                      <span className="brand-hovin-mark" aria-hidden="true">H</span>
                     </span>
                     <span>PREVIEW</span>
                   </div>
@@ -198,7 +198,7 @@ export function HovinAppTabsPreview() {
 
                 <div className={styles.appHeader}>
                   <span className={styles.wordmark}>
-                    <Image src="/brand/hovin/wordmark-purple.png" alt="HOVIN" width={160} height={49} />
+                    <span className="brand-hovin-mark" aria-hidden="true">H</span>
                   </span>
                   <div className={styles.headerContext}>
                     <strong>{screen.eyebrow}</strong>
@@ -238,7 +238,7 @@ export function HovinAppTabsPreview() {
                         {products.map((product) => (
                           <article key={product.name} className={styles.productCard}>
                             <div className={styles.productImage}>
-                              <Image src={product.image} alt="" width={180} height={120} />
+                              <span className="brand-hovin-mark" aria-hidden="true">H</span>
                             </div>
                             <strong>{product.name}</strong>
                             <span>{product.detail}</span>

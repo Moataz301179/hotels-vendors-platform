@@ -124,7 +124,7 @@ export function HomeSolverMotion({
 }) {
   const t = COPY[locale];
   const rootRef = useRef<HTMLElement | null>(null);
-  const [scrolled, setScrolled] = useState(0);
+  const [scrolled, setScrolled] = useState(1);
 
   useEffect(() => {
     if (progress !== undefined) return;
@@ -135,7 +135,7 @@ export function HomeSolverMotion({
       typeof window !== "undefined" &&
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (reduced || typeof IntersectionObserver === "undefined") {
       setScrolled(1);
       return;
     }
@@ -157,11 +157,12 @@ export function HomeSolverMotion({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting && !finished && !raf) {
+            setScrolled(0);
             raf = window.requestAnimationFrame(tick);
           }
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.08 },
     );
     io.observe(el);
     return () => {
@@ -235,12 +236,12 @@ export function HomeSolverMotion({
               </ol>
             <figure className={styles.plate}>
               <Image
-                src="/buffet-line.jpg"
+                src="/solver-decision.jpg"
                 width={736}
-                height={981}
+                height={1104}
                 sizes="(max-width: 900px) 100vw, 280px"
                 className={styles.plateImg}
-                alt="Buffet line with warm serving dishes in a hotel restaurant"
+                alt="Giant chess pieces on a marble floor"
               />
             </figure>
             </div>

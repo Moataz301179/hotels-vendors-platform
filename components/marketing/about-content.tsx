@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandPlate } from "./brand-plate";
 import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/language-context";
 import type { ReactNode } from "react";
@@ -22,13 +23,13 @@ export function AboutContent() {
   return <main className={styles.page} data-i18n-skip>
     <section className={styles.hero} aria-labelledby="about-hero-title"><div className={styles.container}><Reveal>
       <p className={styles.eyebrow}>{tx("ABOUT HOTELSVENDORS · EGYPT HOSPITALITY PROCUREMENT")}</p>
-      <h1 id="about-hero-title">{tx("Hospitality Procurement, Fintech Reimagined.")}</h1>
+      <h1 id="about-hero-title">{tx("Connect hotel purchasing with accountable records.")}</h1>
       <p className={styles.lead}>{tx("One protected commercial record connecting Egyptian hotels, suppliers, carriers, and independent funders—from sealed requirement to dock receipt and accountable settlement.")}</p>
       <div className={styles.actions}><Link href="/register" className={styles.primary}>{tx("Open a Workspace")}</Link><Link href="/catalog" className={styles.secondary}>{tx("Explore Catalogue")}</Link></div>
-    </Reveal></div></section>
+    </Reveal><BrandPlate plate="lobby" /></div></section>
 
     <section className={styles.impact} aria-labelledby="impact-title"><div className={styles.container}>
-      <div className={styles.sectionLead}><Reveal><h2 id="impact-title">{tx("Where legacy procurement breaks, accountable proof takes over.")}</h2></Reveal><Reveal delay={.05}><p>{tx("HotelsVendors replaces fragmented chats, informal quotes, and missing dock evidence with a controlled record that moves cleanly between the parties who need it.")}</p></Reveal></div>
+      <div className={styles.sectionLead}><Reveal><h2 id="impact-title">{tx("Keep evidence with every purchase.")}</h2></Reveal><Reveal delay={.05}><p>{tx("HotelsVendors replaces fragmented chats, informal quotes, and missing dock evidence with a controlled record that moves cleanly between the parties who need it.")}</p></Reveal></div>
       <div className={styles.pillarGrid}>{pillars.map(([number, title, body], index) => <Reveal key={number} delay={index * .04} className={styles.pillar}><span>{number}</span><h3>{tx(title)}</h3><p>{tx(body)}</p></Reveal>)}</div>
     </div></section>
 
@@ -40,6 +41,6 @@ export function AboutContent() {
       <p>{t("about.founder.today")}</p>
     </div></Reveal></div></section>
 
-    <section className={styles.closing} aria-labelledby="closing-title"><div className={[styles.container, styles.closingInner].join(" ")}><Reveal><h2 id="closing-title">{tx("Work Inside an Accountable Supply Network")}</h2><p>{tx("Hotels and suppliers can register directly. Carriers and funders connect through controlled onboarding so each workspace is clear about who can act, what is verified, and what remains private.")}</p></Reveal><Link href="/contact" className={styles.primary}>{tx("Contact the team")}</Link></div></section>
+    <section className={styles.closing} aria-labelledby="closing-title"><div className={[styles.container, styles.closingInner].join(" ")}><Reveal><h2 id="closing-title">{tx("Join an accountable supply network.")}</h2><p>{tx("Hotels and suppliers can register directly. Carriers and funders connect through controlled onboarding so each workspace is clear about who can act, what is verified, and what remains private.")}</p></Reveal><Link href="/contact" className={styles.primary}>{tx("Contact the team")}</Link></div></section>
   </main>;
 }

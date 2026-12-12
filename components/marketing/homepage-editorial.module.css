@@ -1,10 +1,10 @@
 .page {
   --font-editorial: var(--font-display, "Plus Jakarta Sans", "SF Pro Display", "SF Pro", sans-serif);
   --home-paper: #F2EEE8;
-  --home-ink: #18181b;
+  --home-ink: #232323;
   --home-stone: #B4ACA1;
   --home-olive: #9B9A9A;
-  --home-brass: #18181b;
+  --home-brass: #232323;
   background: var(--home-paper);
   color: var(--home-ink);
   overflow: clip;
@@ -13,26 +13,26 @@
 :global(body):has(.page) {
   --hv-header: #F2EEE8;
   --hv-canvas: #F2EEE8;
-  --hv-surface: #F6F2EA;
+  --hv-surface: #F2EEE8;
   --hv-border: #B4ACA1;
-  --hv-text-primary: #18181b;
+  --hv-text-primary: #232323;
   --hv-text-secondary: #9B9A9A;
   --hv-text-muted: #9B9A9A;
-  --hv-button-bg: #18181b;
-  --hv-button-text: #FFFFFF;
-  --hv-action-blue: #18181b;
-  --hv-action-blue-text: #FFFFFF;
-  --hv-footer-bg: #18181b;
-  --hv-footer-text: #FFFFFF;
+  --hv-button-bg: #232323;
+  --hv-button-text: #F2EEE8;
+  --hv-action-blue: #232323;
+  --hv-action-blue-text: #F2EEE8;
+  --hv-footer-bg: #232323;
+  --hv-footer-text: #F2EEE8;
   --hv-footer-muted: #B4ACA1;
   --hv-bg-canvas: #F2EEE8;
-  --hv-bg-surface: #F6F2EA;
-  --hv-bg-elevated: #F6F2EA;
+  --hv-bg-surface: #F2EEE8;
+  --hv-bg-elevated: #F2EEE8;
   --hv-border-subtle: #B4ACA1;
-  --hv-logo-plate: #FFFFFF;
+  --hv-logo-plate: #F2EEE8;
   --hv-surface-secondary: #9B9A9A;
   --hv-surface-muted: #9B9A9A;
-  --hv-accent-focus: #18181b;
+  --hv-accent-focus: #232323;
 }
 
 :global(html):has(.page),
@@ -42,14 +42,14 @@
 
 :global(html[data-theme="dark"]):has(.page),
 :global(html[data-theme="dark"] body):has(.page) {
-  background: #202027;
+  background: #232323;
 }
 
 :global(html[data-theme="dark"]) .page {
-  --home-paper: #202027;
-  --home-ink: #F2F2F2;
-  --home-stone: #C4C4C4;
-  --home-olive: #C4C4C4;
+  --home-paper: #232323;
+  --home-ink: #F2EEE8;
+  --home-stone: #B4ACA1;
+  --home-olive: #B4ACA1;
   --home-brass: #B4ACA1;
 }
 
@@ -73,33 +73,33 @@
   .productSecondaryAction,
   .planningSection
 ) {
-  --hv-bg-surface: #202027;
-  --hv-bg-elevated: #18181b;
-  --hv-text-primary: #F2F2F2;
-  --hv-text-secondary: #C4C4C4;
-  --hv-text-muted: #C4C4C4;
-  --hv-border-subtle: #C4C4C4;
+  --hv-bg-surface: #232323;
+  --hv-bg-elevated: #232323;
+  --hv-text-primary: #F2EEE8;
+  --hv-text-secondary: #B4ACA1;
+  --hv-text-muted: #B4ACA1;
+  --hv-border-subtle: #B4ACA1;
   --hv-accent-focus: #B4ACA1;
 }
 
 /* Selected upper content panels are true white with dark mauve ink. */
 :global(html[data-theme="dark"]) .page :is(.atelierRoles, .atelierFlow) {
-  --hv-bg-surface: #FFFFFF;
-  --hv-bg-elevated: #FFFFFF;
-  --hv-text-primary: #18181b;
-  --hv-text-secondary: #18181b;
-  --hv-text-muted: #18181b;
-  --hv-border-subtle: #18181b;
-  --hv-accent-focus: #18181b;
-  --hv-button-bg: #18181b;
-  --hv-button-text: #FFFFFF;
-  background: #FFFFFF;
-  color: #18181b;
-  border-color: #18181b;
+  --hv-bg-surface: #F2EEE8;
+  --hv-bg-elevated: #F2EEE8;
+  --hv-text-primary: #232323;
+  --hv-text-secondary: #232323;
+  --hv-text-muted: #232323;
+  --hv-border-subtle: #232323;
+  --hv-accent-focus: #232323;
+  --hv-button-bg: #232323;
+  --hv-button-text: #F2EEE8;
+  background: #F2EEE8;
+  color: #232323;
+  border-color: #232323;
 }
 
 :global(html[data-theme="dark"]) .page :is(.atelierRoleTabs, .atelierFlowDetail) {
-  border: 1px solid #18181b;
+  border: 1px solid #232323;
 }
 
 :global(html[data-theme="dark"]) .page :is(
@@ -108,14 +108,14 @@
   .atelierRoleCopy,
   .atelierFlowDetail
 ):focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid #232323;
   outline-offset: 2px;
 }
 
 :global(html[data-theme="dark"]) .page .areaRow:hover,
 :global(html[data-theme="dark"]) .page .areaRow:focus-visible {
-  background: #18181b;
-  color: #F2F2F2;
+  background: #232323;
+  color: #F2EEE8;
 }
 
 .page *,
@@ -147,7 +147,7 @@
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-surface);
   color: var(--hv-text-primary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -190,7 +190,7 @@
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-elevated);
   color: var(--hv-text-primary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -217,7 +217,7 @@
   max-width: 13ch;
   margin: 0;
   color: var(--home-ink);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(28px, 3.2vw, 52px);
   font-weight: 600;
   letter-spacing: -0.045em;
@@ -269,7 +269,7 @@
 
 .atelierEyebrow {
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -281,7 +281,7 @@
   max-width: 660px;
   margin: 30px 0 24px;
   color: var(--hv-text-primary);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(34px, 5vw, 58px);
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -291,7 +291,7 @@
 
 .atelierTitle h1 em {
   color: var(--hv-text-secondary);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
 }
 
@@ -341,7 +341,7 @@
 .atelierFigure figcaption {
   padding-top: 10px;
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -360,7 +360,7 @@
 .atelierNote strong {
   display: block;
   color: var(--hv-text-primary);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 40px;
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -398,7 +398,7 @@
 
 .atelierSectionLabel {
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -450,7 +450,7 @@
 
 .atelierRoleCopy h3 {
   color: var(--hv-text-primary);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 34px;
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -494,7 +494,7 @@
 }
 
 .atelierFlowButton span {
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 9px;
 }
 
@@ -518,13 +518,13 @@
 
 .atelierFlowDetail > span {
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px;
 }
 
 .atelierFlowDetail h3 {
   color: var(--hv-text-primary);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 29px;
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -710,7 +710,7 @@
   padding: 18px 7px;
   background: var(--home-paper);
   color: var(--home-ink);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.11em;
@@ -748,14 +748,14 @@
 
 .directoryIndex span {
   color: var(--home-brass);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .1em;
 }
 
 .directoryIndex strong {
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -.025em;
@@ -803,7 +803,7 @@
 .trailSticky h2,
 .sectionHeading h2 {
   color: var(--hv-text-primary);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(30px, 3.4vw, 46px);
   font-weight: 600;
   letter-spacing: -0.05em;
@@ -836,7 +836,7 @@
   border-bottom: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-surface);
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -901,7 +901,7 @@
   padding-inline: 20px;
   border-bottom: 1px solid var(--hv-border-subtle);
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -931,7 +931,7 @@
 
 .ledgerHead > div:first-child > span {
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -942,7 +942,7 @@
   max-width: 21ch;
   margin-block: 12px 12px;
   color: var(--hv-text-primary);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(28px, 3vw, 43px);
   font-weight: 600;
   letter-spacing: -0.045em;
@@ -966,7 +966,7 @@
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-surface);
   color: var(--hv-text-primary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -995,7 +995,7 @@
 
 .trailControls span {
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1028,7 +1028,7 @@
   min-height: 38px;
   padding-inline: 0;
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1046,7 +1046,7 @@
 
 .lineIndex {
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 9px;
 }
 
@@ -1079,7 +1079,7 @@
 .ledgerFoot p {
   max-width: 42ch;
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 9px;
   line-height: 1.6;
 }
@@ -1093,7 +1093,7 @@
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-surface);
   color: var(--hv-text-primary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1179,7 +1179,7 @@
 
 .areaCode {
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1228,7 +1228,7 @@
 .areaTitle strong {
   overflow-wrap: anywhere;
   color: var(--hv-text-primary);
-  font-family: var(--hv-serif);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1254,7 +1254,7 @@
 
 .areaCount strong {
   color: var(--hv-text-primary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
@@ -1337,7 +1337,7 @@
 
 .catalogueTotal strong {
   color: var(--hv-text-primary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 20px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -1473,7 +1473,7 @@
 .productUnit b {
   margin-inline-end: 4px;
   color: var(--hv-text-secondary);
-  font-family: var(--font-mono);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1555,7 +1555,7 @@
   position: relative;
   overflow: hidden;
   border-block: 1px solid var(--hv-border-subtle);
-  background: #FFFFFF;
+  background: #F2EEE8;
 }
 
 .marqueeTrack {
@@ -1573,7 +1573,7 @@
   padding: 12px 18px;
   border-right: 1px solid var(--hv-border-subtle);
   border-bottom: 1px solid var(--hv-border-subtle);
-  background: #FFFFFF;
+  background: #F2EEE8;
 }
 
 .marqueeMark:focus-visible {
@@ -1959,8 +1959,8 @@
 /* Purchase planning and fee sections: mauve premium ground (approved preview). */
 .planningSection {
   padding: clamp(48px, 5vw, 72px) 20px;
-  border-bottom: 1px solid #B9AABF;
-  background: linear-gradient(180deg, #E2D9E4 0%, #D4C8D8 100%);
+  border-bottom: 1px solid #B4ACA1;
+  background: linear-gradient(180deg, #F2EEE8 0%, #F2EEE8 100%);
 }
 
 .planningList {
@@ -1968,14 +1968,14 @@
   gap: 0;
   margin: 28px 0 0;
   padding: 0;
-  border-top: 1px solid #B9AABF;
+  border-top: 1px solid #B4ACA1;
   list-style: none;
 }
 
 .planningList li {
   padding: 16px 0;
-  border-bottom: 1px solid #B9AABF;
-  color: #18181b;
+  border-bottom: 1px solid #B4ACA1;
+  color: #232323;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -1983,7 +1983,7 @@
 .planningNote {
   max-width: 62ch;
   margin: 30px 0 0;
-  color: #18181b;
+  color: #232323;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -2001,9 +2001,9 @@
 
 /* Supplier network: dark heading band on the warm ground. */
 .supplierSection { padding: 0; background: #F2EEE8; }
-.headBand { background: #251F28; padding: clamp(36px, 4vw, 56px) 20px; }
-.headBand .sectionHeading h2 { color: #FFFFFF; }
-.headBand .kicker { color: #C9C0B2; border-color: #7D7468; background: transparent; }
-.headBand .supplierBasis { color: #C9C0B2; }
-.headBand .textLink { color: #F2EEE8; text-decoration-color: #C9C0B2; }
+.headBand { background: #232323; padding: clamp(36px, 4vw, 56px) 20px; }
+.headBand .sectionHeading h2 { color: #F2EEE8; }
+.headBand .kicker { color: #B4ACA1; border-color: #9B9A9A; background: transparent; }
+.headBand .supplierBasis { color: #B4ACA1; }
+.headBand .textLink { color: #F2EEE8; text-decoration-color: #B4ACA1; }
 .supplierBody { padding: clamp(28px, 3.5vw, 44px) 20px clamp(40px, 5vw, 64px); }

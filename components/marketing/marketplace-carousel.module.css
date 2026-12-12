@@ -2,8 +2,8 @@
   position: relative;
   height: clamp(220px, 32vw, 320px);
   overflow: hidden;
-  background: #282429;
-  color: #f7f4ee;
+  background: #232323;
+  color: #F2EEE8;
 }
 .viewport { height: 100%; overflow: hidden; }
 .track {
@@ -23,7 +23,7 @@
   cursor: pointer;
   color: inherit;
   text-align: left;
-  background: #282429;
+  background: #232323;
 }
 .slide img { object-fit: cover; }
 .slide span {
@@ -35,11 +35,11 @@
   gap: 4px;
   max-width: min(520px, calc(100% - 48px));
   padding: 14px 16px;
-  background: rgba(28,25,29, 0.78);
+  background: #232323;
 }
-.slide small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #E4DFE5; }
+.slide small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #F2EEE8; }
 .slide strong { font-size: clamp(26px, 3vw, 40px); letter-spacing: -.04em; line-height: 1.05; }
-.slide em { font-style: normal; font-size: 14px; color: #e7e1d6; }
+.slide em { font-style: normal; font-size: 14px; color: #F2EEE8; }
 .nav {
   position: absolute;
   top: 50%;
@@ -50,9 +50,9 @@
   width: 36px;
   height: 36px;
   transform: translateY(-50%);
-  border: 1px solid rgba(255,255,255,.4);
-  background: rgba(28,25,29, 0.55);
-  color: #fff;
+  border: 1px solid #F2EEE8;
+  background: #232323;
+  color: #F2EEE8;
   cursor: pointer;
 }
 .next { left: auto; right: 12px; }
@@ -69,7 +69,7 @@
   height: 8px;
   border: 0;
   border-radius: 99px;
-  background: rgba(255,255,255,.45);
+  background: #F2EEE8;
   cursor: pointer;
 }
-.dots button[aria-selected="true"] { background: #fff; width: 18px; }
+.dots button[aria-selected="true"] { background: #F2EEE8; width: 18px; }

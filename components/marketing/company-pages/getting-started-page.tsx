@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandPlate } from "../brand-plate";
 import Link from 'next/link';
 import { useLanguage } from '@/lib/i18n/language-context';
 
@@ -87,13 +88,7 @@ export function GettingStartedPage() {
   const a = (n: number) => A[n][i];
   return (
     <main className="hv-page">
-      {ar && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
-          precedence="default"
-        />
-      )}
+      
 
 
 <section className="hero"><div className="wrap hero-in">
@@ -103,7 +98,7 @@ export function GettingStartedPage() {
 <div className="plate-h"><span className="lbl">{t(3)}</span><span className="chip chip--dark ">{t(4)}</span></div>
 <div className="rec-body"><div className="parties" style={{marginTop: '0'}}><div className="party"><b>{t(5)}</b><span>{t(6)}</span></div><div className="party"><b>{t(7)}</b><span>{t(8)}</span></div><div className="party"><b>{t(9)}</b><span>{t(10)}</span></div><div className="party"><b>{t(11)}</b><span>{t(12)}</span></div></div></div>
 <div className="rec-foot">{t(13)}</div></div></div>
-</div></section>
+</div><div className="wrap brand-inner-photo"><BrandPlate plate="entrance" /></div></section>
 <section className="sec rule"><div className="wrap">
 <div className="sec-head"><div><h2 className="hv">{t(14)}</h2></div><p className="lead" style={{margin: '0'}}>{t(15)}</p></div>
 <div className="rolegrid rolegrid--3"><div className="rc"><div className="rh"><b>{t(16)}</b><span className="chip chip--ok ">{t(17)}</span></div><p className="sub">{t(18)}</p><ul><li>{t(19)}</li><li>{t(20)}</li><li>{t(21)}</li></ul><Link className="go" href="/solutions/hotels"><span>{t(22)}</span><em>{t(23)}</em></Link></div><div className="rc"><div className="rh"><b>{t(24)}</b><span className="chip chip--ok ">{t(25)}</span></div><p className="sub">{t(26)}</p><ul><li>{t(27)}</li><li>{t(28)}</li><li>{t(29)}</li></ul><Link className="go" href="/solutions/suppliers"><span>{t(30)}</span><em>{t(31)}</em></Link></div><div className="rc"><div className="rh"><b>{t(32)}</b><span className="chip chip--warn ">{t(33)}</span></div><p className="sub">{t(34)}</p><ul><li>{t(35)}</li><li>{t(36)}</li><li>{t(37)}</li></ul><Link className="go" href="/contact"><span>{t(38)}</span><em>{t(39)}</em></Link></div></div>

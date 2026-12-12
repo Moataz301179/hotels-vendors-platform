@@ -1092,3 +1092,27 @@ The owner asked to review the classification itself without Clerk sign-in. Added
 Local previews: web `http://localhost:3000`; Expo web `http://localhost:8081/review?screen=tabs|handoff|receive|hotel-home|orders|alerts` (watermarked, no Clerk). Rendered all review screens at 390px and the tabs preview at 390px + 1440px: zero runtime/console errors, horizontal overflow 0. Computed tab-bar styles verified: bar `#101010`, top hairline `rgba(255,255,255,0.12)`, 58px height, active label `#5090F0`, inactive `#C4C4C4`, 11px Plus Jakarta Medium / 0.2px tracking, badge `#5090F0` with black type. Contrast: active 16.70:1, inactive 10.91:1, badge 6.59:1. Mobile `tsc --noEmit` clean. Screenshots saved to `/tmp/hovin-tabs-phone.png` and `/tmp/hovin-tabs-desktop.png` for owner inspection.
 
 Exact next action: owner to review the `?screen=tabs` and `?screen=handoff` previews and either approve or request specific changes; then commit only after G7 sign-off is recorded. Do not deploy this pass.
+
+
+## Hero layout investigation — 2026-12-09
+
+Verified production revision `0112a2f8954bab6d449967843342faa748ed88b4`, PM2 `hotels-vendors-production`, release `/var/www/hv-releases/github-0112a2f8954bab6d449967843342faa748ed88b4`, Nginx upstream `127.0.0.1:3008`, BUILD_ID `JwQ7R4MVFbWCiy6h78-C-` matching the live response. `/deploy-proof.json` returns 404. Official workspace remains on `codex/brand-rebuild-20261208` at `1424da89` with extensive pre-existing changes; not reconciled.
+
+Prepared a CSS-only proposal against production, previewed by browser-local style injection (not deployed). At 1440x900 and 390x900: no horizontal overflow; create-account action bottom at 607px and 503px respectively. Existing copy, typography and palette preserved. Proposal and screenshots: `/Users/Moatazi/Documents/Codex/2026-12-09/fix-the-hero-section/outputs/`. No application source changed, no build or deployment claimed. Next action: owner approval for isolated worktree (or explicit selection of local redesign) before implementation, then full responsive verification and release gates.
+
+
+# HotelsVendors continuation check — 2026-12-09
+
+Verified current production: commit `940a356cdea01b74c9e196e0e9beb8f89f653cf5`, PM2 process `hotels-vendors-production` online, release `/var/www/hv-releases/github-940a356cdea01b74c9e196e0e9beb8f89f653cf5`, Nginx upstream `127.0.0.1:3008`. Build ID `SAo_4htmz4INz-QgFKdjJ` matches live homepage HTML.
+
+Official workspace `/Users/Moatazi/hotels-vendors-new` remains on `codex/brand-rebuild-20261208` at `1424da89`, with extensive pre-existing changes. No source edits, worktree creation, or deployment performed. Fetched origin/main for source verification.
+
+Read Hermes local session records without modifying them. Latest build-probe report explicitly says it could not execute checks; it is not build evidence. Repository release notes and direct runtime checks establish the current state.
+
+## Hero verification
+
+Live browser checks at 1440, 1024 and 390 pixels: HTTP 200, no page JavaScript exceptions, hero images loaded and exactly viewport-wide. No horizontal overflow at 1440 or 390; at 1024 document width is 1072 (48px overflow), requiring follow-up diagnosis. Screenshots saved beside this report.
+
+Earlier CSS proposal against `0112a2f8` is superseded by the deployed full-width hero. Do not apply it blindly. Current `docs/design/homepage-audit.md` records a pending ten-photograph hero request whose approved file list was unavailable to the releasing agent. It explicitly requires that list before resuming hero work and clearance before deployment.
+
+Next action: obtain the approved ten-photo brief or explicit selection of a different remaining task. Diagnose tablet overflow before the next release. Preserve existing redesign work.

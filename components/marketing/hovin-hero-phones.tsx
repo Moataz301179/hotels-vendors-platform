@@ -32,7 +32,7 @@ export function PhoneShell({ children, label, dark = false, set }: { children: R
         </div>
         <div className={styles.appHeader}>
           <span className={styles.wordmark}>
-            <Image src={set === "final" && !dark ? "/brand/hovin/app-icon-light-grey.png" : "/brand/hovin/app-icon-purple.png"} alt="HOVIN" width={22} height={23} />
+            <span className="brand-hovin-mark" aria-hidden="true">H</span>
           </span>
           
         </div>
@@ -120,13 +120,13 @@ export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogP
               {catalogProducts.length
                 ? catalogProducts.map((product) => (
                     <div key={product.label} className={styles.productTile}>
-                      <span><Image src={product.image} alt="" width={120} height={80} /></span>
+                      <span><span className="brand-hovin-mark" aria-hidden="true">H</span></span>
                       <strong>{product.label}</strong>
                     </div>
                   ))
                 : EXAMPLE_ITEMS.map((key) => (
                     <div key={key} className={styles.productTile}>
-                      <span aria-hidden="true" style={{ position: "relative" }}><Image src={EXAMPLE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: EXAMPLE_IMG[key][1] }} /></span>
+                      <span aria-hidden="true" style={{ position: "relative" }}><span className="brand-hovin-mark" aria-hidden="true">H</span></span>
                       <strong>{t(key)}</strong>
                     </div>
                   ))}
@@ -210,13 +210,13 @@ export function HovinScreenCatalogue({ catalogProducts = [] }: { catalogProducts
               {catalogProducts.length
                 ? catalogProducts.map((product) => (
                     <div key={product.label} className={styles.productTile}>
-                      <span><Image src={product.image} alt="" width={120} height={80} /></span>
+                      <span><span className="brand-hovin-mark" aria-hidden="true">H</span></span>
                       <strong>{product.label}</strong>
                     </div>
                   ))
                 : EXAMPLE_ITEMS.map((key) => (
                     <div key={key} className={styles.productTile}>
-                      <span aria-hidden="true" style={{ position: "relative" }}><Image src={EXAMPLE_IMG[key][0]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: EXAMPLE_IMG[key][1] }} /></span>
+                      <span aria-hidden="true" style={{ position: "relative" }}><span className="brand-hovin-mark" aria-hidden="true">H</span></span>
                       <strong>{t(key)}</strong>
                     </div>
                   ))}

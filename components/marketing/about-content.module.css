@@ -4,7 +4,7 @@
 .page section { padding: clamp(56px, 7vw, 96px) 0; border-bottom: 1px solid var(--about-line); }
 .hero, .roles, .closing { background: var(--hv-bg-surface); }.impact, .founder { background: var(--hv-bg-canvas); }
 .eyebrow { margin: 0 0 18px; color: var(--hv-text-secondary); font-size: 11px; font-weight: 800; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; }
-.hero h1, .page h2 { max-width: 18ch; margin: 0; color: var(--hv-text-primary); font-family: var(--font-editorial, Georgia, serif); font-weight: 600; letter-spacing: -.04em; line-height: 1.06; text-wrap: balance; }.hero h1 { font-size: clamp(42px, 6vw, 74px); }.page h2 { font-size: clamp(30px, 3.8vw, 52px); }
+.hero h1, .page h2 { max-width: 18ch; margin: 0; color: var(--hv-text-primary); font-family: "Plus Jakarta Sans", sans-serif; font-weight: 600; letter-spacing: -.04em; line-height: 1.06; text-wrap: balance; }.hero h1 { font-size: clamp(42px, 6vw, 74px); }.page h2 { font-size: clamp(30px, 3.8vw, 52px); }
 .lead { max-width: 65ch; margin: 26px 0 0; color: var(--hv-text-secondary); font-size: clamp(16px, 1.6vw, 19px); line-height: 1.65; }.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .primary, .secondary { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 11px 16px; border: 1px solid var(--about-line); font-size: 13px; font-weight: 750; text-decoration: none; transition: background .18s ease, color .18s ease, transform .18s ease; }.primary { background: var(--hv-action-blue, var(--hv-button-bg)); color: var(--hv-action-blue-text, var(--hv-button-text)); }.secondary { background: transparent; color: var(--hv-text-primary); }.primary:hover, .secondary:hover { transform: translateY(-1px); background: var(--hv-bg-elevated); color: var(--hv-text-primary); }
 .sectionLead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: clamp(28px, 7vw, 96px); align-items: end; margin-bottom: 32px; }.sectionLead p, .founderIntro p, .closing p { max-width: 65ch; margin: 0; color: var(--hv-text-secondary); font-size: 15px; line-height: 1.7; }
@@ -17,10 +17,10 @@
 @media (prefers-reduced-motion: reduce) { .primary, .secondary, .role { transition: none; }.primary:hover, .secondary:hover { transform: none; } }
 
 /* rel3 inner-pages pass */
-.page{--hv-bg-canvas:#F2EEE8;--hv-bg-surface:#F6F2EA;--about-line:#B4ACA1}
-.hero{background:#251F28}
-.hero h1{color:#fff;font-family:var(--hv-serif);font-weight:500}
-.hero .eyebrow,.hero .lead{color:#C9C0B2}
-.hero .primary{background:#F2EEE8;color:#251F28;border-color:#F2EEE8}
-.hero .secondary{background:transparent;color:#F2EEE8;border-color:#C9C0B2}
-.page h2{font-family:var(--hv-serif);font-weight:500}
+.page{--hv-bg-canvas:#F2EEE8;--hv-bg-surface:#F2EEE8;--about-line:#B4ACA1}
+.hero{background:#232323}
+.hero h1{color:#F2EEE8;font-family: "Plus Jakarta Sans", sans-serif;font-weight:500}
+.hero .eyebrow,.hero .lead{color:#B4ACA1}
+.hero .primary{background:#F2EEE8;color:#232323;border-color:#F2EEE8}
+.hero .secondary{background:transparent;color:#F2EEE8;border-color:#B4ACA1}
+.page h2{font-family: "Plus Jakarta Sans", sans-serif;font-weight:500}

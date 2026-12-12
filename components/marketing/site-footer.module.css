@@ -1,13 +1,13 @@
 .footer {
-  --hv-footer-bg: #151215;
-  --hv-footer-text: #FFFFFF;
+  --hv-footer-bg: #111111;
+  --hv-footer-text: #F2EEE8;
   --hv-footer-muted: #B4ACA1;
   --hv-footer-border: #9B9A9A;
-  --footer-social-facebook: #917694;
-  --footer-social-instagram: #EE2A7B;
-  --footer-social-instagram-gold: #F9CE34;
-  --footer-social-instagram-purple: #8C708F;
-  --footer-social-linkedin: #705A72;
+  --footer-social-facebook: #9B9A9A;
+  --footer-social-instagram: #9B9A9A;
+  --footer-social-instagram-gold: #B4ACA1;
+  --footer-social-instagram-purple: #9B9A9A;
+  --footer-social-linkedin: #232323;
 
   padding: 56px 20px 24px;
 

@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     alternateLocale: "ar_EG",
     images: [
       {
-        url: "https://www.hotelsvendors.com/hero-clean.jpeg",
-        width: 1920,
-        height: 1080,
-        alt: "Hotel suite representing the HotelsVendors hospitality network",
+        url: "https://www.hotelsvendors.com/hero-entrance.jpg",
+        width: 720,
+        height: 900,
+        alt: "Hotel entrance lit at night",
       },
     ],
   },

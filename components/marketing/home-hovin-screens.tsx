@@ -127,7 +127,7 @@ export function HovinCatalogueDemo({ play, dark = false }: { play: boolean; dark
             const hit = x[1] === "linen";
             return (
               <div key={k} className={s.tile} data-hide={filtered && !hit ? "1" : "0"} data-sel={step >= 7 && k === 0 ? "1" : "0"}>
-                <span className={s.frame} aria-hidden="true"><Image src={x[2]} alt="" fill sizes="120px" style={{ objectFit: "cover", objectPosition: x[3] }} /></span>
+                <span className={s.frame} aria-hidden="true"><span className="brand-hovin-mark" aria-hidden="true">H</span></span>
                 <strong>{x[0][i]}</strong>
               </div>
             );

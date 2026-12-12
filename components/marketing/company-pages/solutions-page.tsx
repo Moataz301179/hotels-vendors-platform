@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandPlate } from "../brand-plate";
 import Link from 'next/link';
 import { useLanguage } from '@/lib/i18n/language-context';
 
@@ -97,13 +98,7 @@ export function SolutionsPage() {
   const a = (n: number) => A[n][i];
   return (
     <main className="hv-page">
-      {ar && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
-          precedence="default"
-        />
-      )}
+      
 
 
 <section className="hero"><div className="wrap hero-in">
@@ -113,7 +108,7 @@ export function SolutionsPage() {
 <div className="plate-h"><span className="lbl">{t(3)}</span><span className="chip chip--dark ">{t(4)}</span></div>
 <div className="chain"><div className="cn"><span className="dot">{t(5)}</span><div><b>{t(6)}</b><em>{t(7)}</em></div></div><div className="cn"><span className="dot">{t(8)}</span><div><b>{t(9)}</b><em>{t(10)}</em></div></div><div className="cn"><span className="dot">{t(11)}</span><div><b>{t(12)}</b><em>{t(13)}</em></div></div><div className="cn"><span className="dot">{t(14)}</span><div><b>{t(15)}</b><em>{t(16)}</em></div></div></div>
 <div className="rec-foot">{t(17)}</div></div></div>
-</div></section>
+</div><div className="wrap brand-inner-photo"><BrandPlate plate="lobby" /></div></section>
 <section className="sec rule"><div className="wrap">
 <div className="sec-head"><div><h2 className="hv">{t(18)}</h2></div><p className="lead" style={{margin: '0'}}>{t(19)}</p></div>
 <div className="rolegrid"><div className="rc"><div className="rh"><b>{t(20)}</b><span className="chip chip--ok ">{t(21)}</span></div><p className="sub">{t(22)}</p><ul><li>{t(23)}</li><li>{t(24)}</li><li>{t(25)}</li></ul><Link className="go" href="/solutions/hotels"><span>{t(26)}</span><em>{t(27)}</em></Link></div><div className="rc"><div className="rh"><b>{t(28)}</b><span className="chip chip--ok ">{t(29)}</span></div><p className="sub">{t(30)}</p><ul><li>{t(31)}</li><li>{t(32)}</li><li>{t(33)}</li></ul><Link className="go" href="/solutions/suppliers"><span>{t(34)}</span><em>{t(35)}</em></Link></div><div className="rc"><div className="rh"><b>{t(36)}</b><span className="chip chip--ok ">{t(37)}</span></div><p className="sub">{t(38)}</p><ul><li>{t(39)}</li><li>{t(40)}</li><li>{t(41)}</li></ul><Link className="go" href="/solutions/carriers"><span>{t(42)}</span><em>{t(43)}</em></Link></div><div className="rc"><div className="rh"><b>{t(44)}</b></div><p className="sub">{t(46)}</p><ul><li>{t(47)}</li><li>{t(48)}</li><li>{t(49)}</li></ul><Link className="go" href="/solutions/funders"><span>{t(50)}</span><em>{t(51)}</em></Link></div></div>

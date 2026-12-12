@@ -39,7 +39,7 @@ import { HomeIntegration } from "./home-integration";
 import { HomeWorkspace } from "./home-workspace";
 import { HomeSolverMotion } from "./home-solver-motion";
 import { HomeAdvantagePanels } from "./home-advantage-panels";
-import { HomeDecisionView } from "./home-decision-view";
+
 import { HomeHovinSection } from "./home-hovin";
 
 type FeaturedProduct = {
@@ -367,24 +367,22 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <HomeHeroPortfolio belowStage={<HomeSupplierStrip listedSuppliers={listedSuppliers} />} />
+      <HomeHeroPortfolio />
 
       <HomeIntegration locale={isArabic ? "ar" : "en"} />
       <HomeWorkspace locale={isArabic ? "ar" : "en"} />
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
       <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
 
-      <HomeDecisionView />
 
-      <HomeAudience />
-
-      <HomeProductTour />
-
+      <section data-brand-section="suppliers" className="brand-suppliers">
+        <div className="brand-shell"><p className="brand-label">Suppliers</p><h2>Find suppliers for your hotel’s requirements.</h2><p>Browse by operating category, define quantities and delivery needs, and keep the response with the purchase record.</p><Link href="/suppliers/registry">Browse suppliers →</Link></div>
+        <HomeAudience />
+      </section>
       <HomeCategoryStrip areas={operatingAreas} />
-
-      <SupplierNetwork marks={supplierMarks} />
-
+      <HomeProductTour />
       <HomeHovinSection />
+      <SupplierNetwork marks={supplierMarks} />
 
 
     </div>
@@ -392,19 +390,14 @@ export function HomepageEditorial({
 }
 
 function SupplierNetwork({ marks }: { marks: SupplierMark[] }) {
-  const { isArabic, t } = useLanguage();
-  return <section className={styles.supplierSection} aria-labelledby="supplier-network-title">
-    <div className={styles.headBand}>
-    <div className={styles.sectionShell}>
-      <EditorialReveal className={styles.sectionHeading}>
-        <div><p className={styles.kicker}>{t("home.supplierNetworkKicker")}</p><h2 id="supplier-network-title">{isArabic ? "انضم إلى أكبر شبكة موردين لقطاع الضيافة في مصر" : "Join the biggest supplier network for the hospitality sector in Egypt"}</h2><p className={styles.supplierBasis}>{isArabic ? t("home.supplierNetworkBasis") : "Browse suppliers listed on the HotelsVendors registry as of 21 Nov 2026. A directory listing reflects catalog or registry presence only—not a confirmed partnership, endorsement, or completed onboarding."}</p></div>
-        <Link href="/suppliers/registry" className={styles.textLink}>{isArabic ? t("home.browseRegistry") : "Browse registry"} <ArrowRight size={15} aria-hidden="true" /></Link>
-      </EditorialReveal>
-    </div>
-    </div>
-    <div className={`${styles.sectionShell} ${styles.supplierBody}`}>
-      <p className={styles.supplierBasis}>Status: Directory listed</p>
-      {marks.length ? <><SupplierMarquee marks={marks} /><p className={styles.supplierBasis}>{isArabic ? t("home.supplierMarksNote") : "Supplier names and product photos belong to their respective owners."}</p></> : null}
+  const { isArabic } = useLanguage();
+  return <section data-brand-section="join" className="brand-join" aria-labelledby="supplier-network-title">
+    <div className="brand-shell">
+      <p className="brand-label">HotelsVendors · Supplier network</p>
+      <h2 id="supplier-network-title">{isArabic ? "انضم إلى شبكة موردي الضيافة." : "Join the hospitality supplier network."}</h2>
+      <p>{isArabic ? "قدم شركتك وفئات منتجاتك ومناطق التسليم لبدء مراجعة ملفك." : "Submit your business details, product categories and delivery areas to begin your supplier review."}</p>
+      <Link href="/suppliers/signup" className="brand-button">{isArabic ? "ابدأ ملف المورد" : "Start your supplier profile"} →</Link>
+      <Link href="/contact">Contact the team →</Link>
     </div>
   </section>;
 }

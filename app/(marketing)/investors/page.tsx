@@ -1,3 +1,4 @@
+import { BrandPlate } from "@/components/marketing/brand-plate";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck, Building2, Network, Handshake, LineChart } from "lucide-react";
 
@@ -54,7 +55,7 @@ function Section({ icon, eyebrow, title, intro, items }: {
   intro: string;
   items: string[][];
 }) {
-  return <section className="hv-public-section"><div className="shell"><div className="hv-public-section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div><p>{intro}</p></div><div className="grid gap-4 md:grid-cols-2">{items.map(([t, d]) => <article key={t} className="card p-6"><div className="flex items-center gap-3">{icon}<h3 className="text-lg font-semibold">{t}</h3></div><p className="mt-3 text-slate-600 leading-7">{d}</p></article>)}</div></div></section>;
+  return <section className="hv-public-section"><div className="shell"><div className="hv-public-section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div><p>{intro}</p></div><div className="grid gap-4 md:grid-cols-2">{items.map(([t, d]) => <article key={t} className="card p-6"><div className="flex items-center gap-3">{icon}<h3 className="text-lg font-semibold">{t}</h3></div><p className="mt-3 text-slate-600 leading-7">{d}</p></article>)}</div></div><div className="shell"><BrandPlate plate="lobby" /></div></section>;
 }
 
 export default function InvestorsPage() {

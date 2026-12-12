@@ -35,7 +35,7 @@
   max-width: 19ch;
   margin: 0;
   color: var(--hv-text-primary);
-  font-family: var(--font-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(30px, 3.6vw, 46px);
   letter-spacing: -0.05em;
   line-height: 1.05;
@@ -136,8 +136,8 @@
   aspect-ratio: 342 / 700;
   padding: 9px;
   border-radius: 54px;
-  background: #050505;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  background: #111111;
+  box-shadow: 0 24px 50px #111111, inset 0 0 0 1px #F2EEE8;
 }
 
 .deviceScreen {
@@ -159,7 +159,7 @@
   width: 104px;
   height: 27px;
   border-radius: 999px;
-  background: #000000;
+  background: #111111;
   transform: translateX(-50%);
 }
 
@@ -195,7 +195,7 @@
   place-items: center;
   overflow: hidden;
   border: 1px solid var(--hv-border-subtle);
-  background: #ffffff;
+  background: #F2EEE8;
 }
 
 .wordmark img {
@@ -256,7 +256,7 @@
 .screenBody h3 {
   margin: 0;
   color: var(--hv-text-primary);
-  font-family: var(--font-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 23px;
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -374,7 +374,7 @@
 .primaryAction {
   border-color: var(--hovin-logo-blue);
   background: var(--hovin-logo-blue);
-  color: #050505;
+  color: #111111;
 }
 
 .receiptCard button:hover,
@@ -551,14 +551,14 @@
   display: block;
   width: 4px;
   border-radius: 999px;
-  background: #1b1b1b;
+  background: #232323;
 }
 
 .volumeButtons {
   inset-block-start: 145px;
   inset-inline-start: -7px;
   height: 86px;
-  box-shadow: 0 98px 0 #1b1b1b;
+  box-shadow: 0 98px 0 #232323;
 }
 
 .powerButton {
@@ -586,7 +586,7 @@
   overflow: hidden;
   border: 1px solid var(--hv-border-subtle);
   background: var(--hv-bg-surface);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 18px 42px #111111;
 }
 
 .browserBar {
@@ -688,7 +688,7 @@
 
 .desktopMain h3 {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 18px;
   letter-spacing: -0.04em;
 }
@@ -713,7 +713,7 @@
 
 .desktopStages .desktopStageActive {
   background: var(--hovin-logo-blue);
-  color: #050505;
+  color: #111111;
   font-weight: 800;
 }
 
@@ -771,10 +771,10 @@
   position: relative;
   width: 180px;
   overflow: hidden;
-  border: 6px solid #050505;
+  border: 6px solid #111111;
   border-radius: 29px;
   background: var(--hv-bg-canvas);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 14px 28px #111111;
 }
 
 .miniIsland {
@@ -785,7 +785,7 @@
   width: 54px;
   height: 15px;
   border-radius: 999px;
-  background: #000000;
+  background: #111111;
   transform: translateX(-50%);
 }
 
@@ -813,7 +813,7 @@
   height: 24px;
   place-items: center;
   overflow: hidden;
-  background: #ffffff;
+  background: #F2EEE8;
 }
 
 .integratedWordmark img {
@@ -844,7 +844,7 @@
 .integratedBody h3 {
   margin: 0;
   color: var(--hv-text-primary);
-  font-family: var(--font-heading);
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 13px;
   letter-spacing: -0.04em;
   line-height: 1.05;
@@ -869,7 +869,7 @@
   min-height: 28px;
   border: 1px solid var(--hovin-logo-blue);
   background: var(--hovin-logo-blue);
-  color: #050505;
+  color: #111111;
   font: 750 5.5px var(--font-body);
 }
 

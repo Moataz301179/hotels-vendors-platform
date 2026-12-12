@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "r
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 import { useLanguage } from "@/lib/i18n/language-context";
+import { BrandCarousel } from "./brand-carousel";
 import styles from "./home-product-tour.module.css";
 
 type Step = {
@@ -93,7 +94,7 @@ function RequestMock({ T }: { T: TFn }) {
         <p className={styles.mockKicker}>HURGHADA RESORT · HOUSEKEEPING</p>
         <div className={styles.mockRequest}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/catalog-approved/p003.webp" alt="" width={44} height={44} loading="lazy" />
+          
           <span>{T("200 hotel bath towels · 70×140", "100 منشفة حمام فندقية")}</span>
           <em>{T("3 offers", "3 عروض")}</em>
         </div>
@@ -255,118 +256,16 @@ function DeckCard({
 
 export function HomeProductTour() {
   const { isArabic: ar } = useLanguage();
-  const reduce = useReducedMotion();
-  const [deck, setDeck] = useState(false);
-  const [active, setActive] = useState(0);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const touch = useRef<{ x: number; y: number } | null>(null);
   const T = (en: string, arText: string) => (ar ? arText : en);
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
-
-  useEffect(() => {
-    setDeck(!reduce);
-  }, [reduce]);
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (deck) setActive(indexFor(p));
-  });
-
-  function goTo(i: number) {
-    const el = trackRef.current;
-    if (!el) return;
-    const next = Math.max(0, Math.min(TOTAL - 1, i));
-    const target = next === 0 ? 0 : FROM(next - 1) + STEP_SPAN + 0.01;
-    const top = el.getBoundingClientRect().top + window.scrollY + target * (el.offsetHeight - window.innerHeight);
-    window.scrollTo({ top, behavior: "smooth" });
-  }
-
-  function onLabel(event: MouseEvent<HTMLAnchorElement>, i: number) {
-    if (!deck) return;
-    event.preventDefault();
-    goTo(i);
-  }
-
-  function onTouchStart(event: TouchEvent<HTMLDivElement>) {
-    const t = event.touches[0];
-    touch.current = { x: t.clientX, y: t.clientY };
-  }
-
-  function onTouchEnd(event: TouchEvent<HTMLDivElement>) {
-    const s = touch.current;
-    touch.current = null;
-    if (!s || !deck) return;
-    const t = event.changedTouches[0];
-    const dx = t.clientX - s.x;
-    const dy = t.clientY - s.y;
-    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    const forward = ar ? dx > 0 : dx < 0;
-    goTo(active + (forward ? 1 : -1));
-  }
-
-  return (
-    <section className={styles.section} aria-labelledby="home-tour-title">
-      <div className={styles.band}>
-        <div className={styles.shell}>
-          <div className={styles.head}>
-            <p className={styles.kicker}>{T("THE PURCHASE RECORD, END TO END", "سجل الشراء من أوله إلى آخره")}</p>
-            <h2 id="home-tour-title">{T("How a Purchase Record Moves", "سجل واحد، خمس خطوات.")}</h2>
-            <p className={styles.headSub}>Follow a single item record from initial request through invoice reconciliation.</p>
-          </div>
-        </div>
-      </div>
-
-      <div className={styles.ground}>
-        <div className={styles.shell}>
-          <div ref={trackRef} className={deck ? styles.track : styles.trackList} style={deck ? { height: `${TOTAL * 72}vh` } : undefined}>
-            <div className={deck ? styles.sticky : styles.flow}>
-              <nav className={styles.tabs} aria-label={T("Purchase steps", "خطوات الشراء")}>
-                {STEPS.map((s, i) => (
-                  <a
-                    key={s.id}
-                    href={`#tour-step-${s.id}`}
-                    aria-current={i === active ? "step" : undefined}
-                    className={`${styles.tab} ${i === active ? styles.tabOn : ""}`}
-                    onClick={(event) => onLabel(event, i)}
-                  >
-                    <span className={styles.tabNum}>{s.number}</span>
-                    <span>{ar ? s.labelAr : s.labelEn}</span>
-                  </a>
-                ))}
-              </nav>
-
-              <div className={deck ? styles.stack : styles.list} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-                {STEPS.map((s, i) => {
-                  const Mock = MOCKS[s.id] ?? RequestMock;
-                  return (
-                    <DeckCard key={s.id} id={s.id} index={i} progress={scrollYProgress} deck={deck} active={i === active}>
-                      <div className={styles.frame}>
-                        <div className={styles.bar}>
-                          <i />
-                          <i />
-                          <i />
-                          <span>app.hotelsvendors.com / purchase-record</span>
-                        </div>
-                        <div className={styles.body}>
-                          <div className={styles.visual}>
-                            <div className={styles.stage} role="img" aria-label={ar ? s.altAr : s.altEn}>
-                              <Mock T={T} />
-                            </div>
-                          </div>
-                          <div className={styles.copy}>
-                            <p className={styles.stepNum}>{s.number}</p>
-                            <h3>{ar ? s.headingAr : s.headingEn}</h3>
-                            <p>{ar ? s.bodyAr : s.bodyEn}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </DeckCard>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <section data-brand-section="how-it-moves" className="brand-tour" aria-labelledby="home-tour-title">
+    <div className="brand-shell"><p className="brand-label">How it moves</p><h2 id="home-tour-title">Keep each purchase connected from request to receipt.</h2><p>Follow the requirement, authorization, order, delivery and invoice in sequence.</p>
+      <BrandCarousel label="Purchase record steps">
+        {STEPS.map(s => { const Mock = MOCKS[s.id]; return <article key={s.id} className="brand-tour-card" id={`tour-step-${s.id}`}>
+          <p className="brand-label">{s.number} · {ar ? s.labelAr : s.labelEn}</p>
+          <h3>{({request:"Specify what the property needs.",approve:"Approve before the order is issued.",order:"Keep the agreed quantities on record.",receive:"Record what actually arrived.",reconcile:"Resolve differences before payment."})[s.id]}</h3>
+          <p>{ar ? s.bodyAr : s.bodyEn}</p><Mock T={T} />
+        </article>; })}
+      </BrandCarousel>
+    </div>
+  </section>;
 }

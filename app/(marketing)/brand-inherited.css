@@ -1,0 +1,34 @@
+/* Public overrides for inherited global colours. Dashboard rules stay unchanged. */
+body:has(.hv-marketing-shell) {--color-bg-dark:#111111 !important;--color-secondary:#232323 !important;--color-text-heading:#F2EEE8 !important;--color-text-body:#F2EEE8 !important;--color-primary:#9B9A9A !important;--color-primary-shade:#9B9A9A !important;--color-accent:#B4ACA1 !important;--color-highlight:#9B9A9A !important;}
+body:has(.hv-marketing-shell),body:has(.hv-marketing-shell) [data-theme="light"] {--hv-header:#F2EEE8 !important;--hv-canvas:#B4ACA1 !important;--hv-surface:#F2EEE8 !important;--hv-border:#9B9A9A !important;--hv-accent-focus:#9B9A9A !important;--hv-text-primary:#232323 !important;--hv-text-secondary:#232323 !important;--hv-button-bg:#9B9A9A !important;--hv-button-text:#F2EEE8 !important;--hv-action-blue:#9B9A9A !important;--hv-action-blue-text:#F2EEE8 !important;--hv-footer-bg:#232323 !important;--hv-footer-text:#F2EEE8 !important;--hv-footer-muted:#F2EEE8 !important;--hv-badge-bg:#B4ACA1 !important;--hv-badge-text:#111111 !important;--hv-logo-plate:#F2EEE8 !important;--hovin-logo-blue:#9B9A9A !important;--hovin-logo-blue-hover:#B4ACA1 !important;--status-verified:#232323 !important;--red-600:#232323 !important;}
+body:has(.hv-marketing-shell) .hovin-store-badge {--store-bg:#111111 !important;--store-fg:#F2EEE8 !important;border:1px solid #111111 !important;}
+body:has(.hv-marketing-shell) .hovin-store-badge:hover,body:has(.hv-marketing-shell) .hovin-store-badge:focus-visible {border-color:#F2EEE8 !important;background:#111111 !important;}
+body:has(.hv-marketing-shell) html[data-theme="dark"] {--hv-badge-bg:#B4ACA1 !important;--hv-badge-text:#111111 !important;--hv-logo-plate:#F2EEE8 !important;--hovin-logo-blue:#9B9A9A !important;--hovin-logo-blue-hover:#B4ACA1 !important;--status-verified:#232323 !important;--red-600:#232323 !important;}
+body:has(.hv-marketing-shell) .app-shell {--color-secondary:#232323 !important;--color-primary:#232323 !important;--color-primary-shade:#232323 !important;--hv-canvas:#F2EEE8 !important;--hv-border:#B4ACA1 !important;--hv-accent-focus:#232323 !important;--hv-text-primary:#232323 !important;--hv-text-secondary:#232323 !important;--hv-button-bg:#232323 !important;--hv-button-text:#F2EEE8 !important;--hv-action-blue:#232323 !important;--hv-action-blue-text:#F2EEE8 !important;--error:#232323 !important;--error-bg:#F2EEE8 !important;--warning:#232323 !important;--warning-bg:#F2EEE8 !important;--amber:#232323 !important;--amber-soft:#F2EEE8 !important;--info:#232323 !important;--workspace-canvas:#F2EEE8 !important;--workspace-panel:#F2EEE8 !important;background:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .app-shell .app-top {border-bottom:1px solid #B4ACA1 !important;}
+body:has(.hv-marketing-shell) .app-shell .app-top-search {border-color:#B4ACA1 !important;background:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .app-shell .app-top-search:hover,body:has(.hv-marketing-shell) .app-shell .app-top-search:focus-visible {border-color:#232323 !important;background:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .app-shell .app-top-icon {border-color:#B4ACA1 !important;}
+body:has(.hv-marketing-shell) .app-shell .app-top-primary,body:has(.hv-marketing-shell) .app-shell .app-top-primary:hover {background:#232323 !important;border-color:#232323 !important;color:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .app-shell .btn-blue,body:has(.hv-marketing-shell) .app-shell .btn-accent,body:has(.hv-marketing-shell) .app-shell .btn-primary,body:has(.hv-marketing-shell) .app-shell .btn-blue:hover,body:has(.hv-marketing-shell) .app-shell .btn-accent:hover {background:#232323 !important;border-color:#232323 !important;color:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .app-shell .card,body:has(.hv-marketing-shell) .app-shell .workspace-panel,body:has(.hv-marketing-shell) .app-shell a.card {background:#F2EEE8 !important;border-color:#B4ACA1 !important;}
+body:has(.hv-marketing-shell) html:has(.app-shell),body:has(.hv-marketing-shell) body:has(.app-shell) {background:#F2EEE8 !important;}
+@media (max-width: 900px) {body:has(.hv-marketing-shell) .app-shell .side .side-toggle {border:1px solid #232323 !important;color:#F2EEE8 !important;}
+}
+@media (max-width: 900px) {body:has(.hv-marketing-shell) .app-shell .side .side-group + .side-group {border-top:1px solid #232323 !important;}
+}
+body:has(.hv-marketing-shell) {--blue:#232323 !important;--blue-strong:#232323 !important;--cobalt-600:#232323 !important;--cobalt-700:#232323 !important;--ice-100:#F2EEE8 !important;--ice-300:#F2EEE8 !important;--accent-wash:#F2EEE8 !important;--accent-base:#232323 !important;--accent-400:#9B9A9A !important;--accent-500:#232323 !important;--accent-600:#232323 !important;--accent-700:#232323 !important;--accent-muted:#232323 !important;--green:#232323 !important;--green-600:#232323 !important;--success:#232323 !important;--blue-title:#232323 !important;}
+body:has(.hv-marketing-shell) :focus-visible {outline-color:#232323 !important;}
+body:has(.hv-marketing-shell) .hv-public-hero,body:has(.hv-marketing-shell) .hv-marketplace-hero {background:#232323 !important;color:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .hv-public-hero h1,body:has(.hv-marketing-shell) .hv-public-hero h2,body:has(.hv-marketing-shell) .hv-marketplace-hero h1 {color:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .hv-public-hero p,body:has(.hv-marketing-shell) .hv-public-hero li,body:has(.hv-marketing-shell) .hv-public-hero .hv-eyebrow,body:has(.hv-marketing-shell) .hv-public-hero span {color:#B4ACA1 !important;}
+body:has(.hv-marketing-shell) .hv-marketing-shell {--hv-bg-surface:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .hv-public-section .card,body:has(.hv-marketing-shell) .hv-public-section article {background:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .hovin-brand-hero {background:#232323 !important;}
+body:has(.hv-marketing-shell) .hovin-brand-hero h1 {color:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .hovin-brand-hero .eyebrow,body:has(.hv-marketing-shell) .hovin-brand-hero .mobile-release-lead,body:has(.hv-marketing-shell) .hovin-brand-hero p {color:#B4ACA1 !important;}
+body:has(.hv-marketing-shell) .hovin-brand-hero .btn {color:#232323 !important;}
+body:has(.hv-marketing-shell) .hv-auth-shell {background:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .hv-auth-shell,body:has(.hv-marketing-shell) .hv-auth-shell>section,body:has(.hv-marketing-shell) .hv-auth-shell>div,body:has(.hv-marketing-shell) .hv-auth-shell-login .hv-auth-story {background:#F2EEE8 !important;}
+body:has(.hv-marketing-shell) .hovin-brand-hero .btn,body:has(.hv-marketing-shell) .hovin-brand-hero a.btn {color:#232323 !important;}
+body:has(.hv-marketing-shell) .hovin-brand-hero .eyebrow {border-color:#232323 !important;color:#B4ACA1 !important;}

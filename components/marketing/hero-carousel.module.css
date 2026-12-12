@@ -37,7 +37,7 @@
   margin: 0;
   padding: 15px 20px;
   background: var(--charcoal);
-  color: #fff;
+  color: #F2EEE8;
 }
 
 .imageLabel span,
@@ -53,7 +53,7 @@
 }
 
 .imageLabel b {
-  color: rgba(255,255,255,.66);
+  color: #F2EEE8;
 }
 
 .content {
@@ -67,7 +67,7 @@
 .content h2 {
   max-width: 13ch;
   margin: 0;
-  font-family: var(--font-heading), "Plus Jakarta Sans", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: clamp(34px, 3.4vw, 52px);
   font-weight: 700;
   line-height: 1.02;

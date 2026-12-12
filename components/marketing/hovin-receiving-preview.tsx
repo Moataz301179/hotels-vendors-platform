@@ -66,7 +66,7 @@ export function HovinReceivingPreview() {
     <section className={styles.preview} aria-label="Interactive HOVIN mobile preview">
       <div className={styles.copy}>
         <div className={styles.brandLine}>
-          <Image src="/brand/hovin/app-icon-purple.png" alt="HOVIN" width={46} height={48} style={{ borderRadius: 10 }} />
+          <span className="brand-hovin-mark" aria-hidden="true">H</span>
           <span>HOVIN mobile companion</span>
         </div>
         <p className={styles.kicker}>Click-first field workflow</p>

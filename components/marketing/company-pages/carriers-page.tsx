@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandPlate } from "../brand-plate";
 import Link from 'next/link';
 import { useLanguage } from '@/lib/i18n/language-context';
 
@@ -104,13 +105,7 @@ export function CarriersPage() {
   const a = (n: number) => A[n][i];
   return (
     <main className="hv-page">
-      {ar && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
-          precedence="default"
-        />
-      )}
+      
 
 
 <section className="hero"><div className="wrap hero-in">
@@ -125,7 +120,7 @@ export function CarriersPage() {
 <div className="dockline"><b>{t(11)}</b><span>{t(12)}</span></div>
 </div>
 </div></div>
-</div></section>
+</div><div className="wrap brand-inner-photo"><BrandPlate plate="entrance" /></div></section>
 <section className="sec rule"><div className="wrap">
 <h2 className="hv" style={{marginBottom: '26px'}}>{t(13)}</h2>
 <div className="grid3"><div><div className="plate">

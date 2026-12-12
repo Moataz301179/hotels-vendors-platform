@@ -1,0 +1,73 @@
+/* Owner palette, scoped to public marketing surfaces. */
+body:has(.hv-marketing-shell) { background:#F2EEE8; color:#111111; --hv-serif:"Plus Jakarta Sans",sans-serif; --font-display:"Plus Jakarta Sans",sans-serif; --font-mono:"Plus Jakarta Sans",sans-serif; }
+body:has(.hv-marketing-shell) [data-public-chrome], .hv-marketing-shell, .hv-marketing-shell * { font-family:"Plus Jakarta Sans",sans-serif !important; font-synthesis:none; }
+.hv-marketing-shell em { font-style:normal; }
+.hv-marketing-shell section, .hv-marketing-shell [id] { scroll-margin-top:110px; }
+.hv-marketing-shell img { max-width:100%; }
+.brand-shell { width:min(1200px, calc(100% - 48px)); margin-inline:auto; }
+.brand-shell h2 { font-size:clamp(30px,3.8vw,52px); font-weight:500; line-height:1.12; letter-spacing:-.035em; max-width:24ch; margin:0 0 24px; }
+.brand-shell > p:not(.brand-label) { max-width:65ch; line-height:1.65; }
+.brand-label { font-size:11px; letter-spacing:.13em; text-transform:uppercase; margin:0 0 18px; }
+.brand-suppliers,.brand-tour,.brand-join { padding:72px 0; background:#111111; color:#F2EEE8; }
+.brand-categories,.brand-hovin { padding:72px 0; background:#F2EEE8; color:#111111; }
+.brand-shell a { color:inherit; text-underline-offset:5px; }
+.brand-button { display:inline-flex; padding:16px 22px; border:1px solid #B4ACA1; margin:20px 24px 0 0; text-decoration:none; }
+.brand-plate { margin:28px 0; width:min(100%,480px); }
+.brand-plate img { display:block; width:100%; height:auto; }
+.brand-plate-tight { max-width:400px; overflow:hidden; aspect-ratio:1; }
+.brand-plate-tight img { width:100%; height:100%; object-fit:cover; }
+.brand-carousel-controls { display:flex; align-items:center; gap:12px; margin:28px 0 16px; }
+.brand-carousel-controls span { flex:1; font-size:12px; letter-spacing:.06em; }
+.brand-carousel-controls button { background:transparent; color:inherit; border:1px solid #B4ACA1; width:44px; height:44px; cursor:pointer; }
+.brand-carousel-track { display:flex; gap:24px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 0 24px; scrollbar-color:#B4ACA1 transparent; }
+.brand-carousel-track > * { flex:0 0 100%; min-width:0; scroll-snap-align:start; }
+.brand-tour-card { border:1px solid #B4ACA1; padding:32px; box-sizing:border-box; background:#232323; }
+.brand-tour-card h3 { font-size:28px; line-height:1.2; font-weight:500; }
+.brand-tour-card > p { max-width:64ch; line-height:1.6; }
+.brand-category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:36px 0; border-top:1px solid #B4ACA1; border-left:1px solid #B4ACA1; }
+.brand-category-grid > a { display:grid; grid-template-columns:1fr auto; padding:24px; min-height:150px; border-right:1px solid #B4ACA1; border-bottom:1px solid #B4ACA1; text-decoration:none; }
+.brand-category-grid h3 { grid-column:1/-1; font-size:20px; font-weight:500; margin:12px 0; }
+.brand-hovin-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; }
+.brand-hovin-grid li { margin-block:12px; }
+.brand-phone { width:min(310px,100%); padding:26px; box-sizing:border-box; margin-top:32px; border:2px solid #111111; border-radius:26px; background:#232323; color:#F2EEE8; }
+.brand-phone dl > div { display:flex; gap:16px; justify-content:space-between; border-bottom:1px solid #B4ACA1; padding:14px 0; }
+.brand-phone dd { margin:0; white-space:nowrap; }
+.brand-phone p { line-height:1.55; }
+@keyframes brand-rise { from {transform:translateY(12px);} to {transform:translateY(0);} }
+@keyframes brand-content { from {opacity:.65;} to {opacity:1;} }
+.brand-phone { animation:brand-rise .7s ease-out both; }
+.brand-phone > * { animation:brand-content .9s ease-out both; }
+.hv-marketing-shell :focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+body:has(.hv-marketing-shell) .hv-public-hero .eyebrow { color:#B4ACA1 !important; }
+@media(max-width:720px) {
+ .brand-shell { width:calc(100% - 36px); }
+ .brand-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .brand-category-grid > a { padding:16px; }
+ .brand-hovin-grid { grid-template-columns:1fr; gap:28px; }
+ .brand-tour-card { padding:18px; }
+ .brand-tour-card h3 { font-size:24px; }
+}
+@media(prefers-reduced-motion:reduce) { .hv-marketing-shell *, .hv-marketing-shell *::before, .hv-marketing-shell *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+.brand-wordmark { display:inline-flex; align-items:center; gap:8px; color:#111111; font-size:16px; font-weight:700; letter-spacing:-.03em; }
+.brand-wordmark > i { width:9px; height:9px; display:block; background:#A67C1E; }
+nav[data-public-chrome] [aria-current="page"] { text-decoration:underline; text-decoration-color:#A67C1E; text-decoration-thickness:2px; text-underline-offset:9px; }
+.hv-marketing-shell .brand-shell h2,.hv-marketing-shell .brand-tour-card h3,.hv-marketing-shell .brand-phone h3 { color:inherit !important; }
+nav[data-public-chrome] { position:relative !important; top:auto !important; }
+.hv-marketing-shell .brand-shell h3 { text-transform:none; }
+.hv-page .hero--img { display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:64px max(24px,calc((100% - 1200px)/2)); gap:40px; }
+.hv-page .hero--img .hero-media { position:relative; inset:auto; order:2; min-height:0; width:100%; }
+.hv-page .hero--img .hero-media::after { display:none; }
+.hv-page .hero--img .hero-band { position:relative; inset:auto; padding:0; background:transparent; }
+.hv-page .hero--img .hero-band .wrap { width:100%; }
+.hv-page .hero--img .brand-plate { margin:0; }
+.hv-page .hero--img img { position:static; width:100%; height:auto; max-height:none; filter:none; }
+.hv-page .hero--img::before,.hv-page .hero--img::after { display:none; }
+.brand-inner-photo { margin-top:32px; }
+.brand-hovin-mark { display:inline-flex; width:32px; height:32px; align-items:center; justify-content:center; border:1px solid currentColor; font-size:18px; font-weight:700; }
+@media(max-width:720px) { .hv-page .hero--img { grid-template-columns:1fr; padding:40px 24px; gap:28px; } }
+.brand-phone,.brand-phone > * { animation:none; }
+.brand-phone[data-entered] { animation:brand-rise .7s ease-out 1; }
+.brand-phone[data-entered] > * { animation:brand-content .9s ease-out 1; }
+.brand-carousel-track > [data-entered], [aria-labelledby="workspace-title"] li[data-entered] { animation:brand-row .45s ease-out var(--enter-delay,0ms) 1; }
+@keyframes brand-row { from {opacity:.65;transform:translateY(8px);} to {opacity:1;transform:translateY(0);} }
+body:has(.hv-marketing-shell) .hv-public-hero .eyebrow { color:#B4ACA1 !important; }
