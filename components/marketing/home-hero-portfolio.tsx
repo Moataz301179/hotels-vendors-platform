@@ -35,8 +35,6 @@ export function HomeHeroPortfolio({
   const [reduced, setReduced] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const groundRef = useRef<HTMLDivElement>(null);
-  /* The rotation is a moving thing on the page, so it can be paused (WCAG 2.2.2) and it
-     never starts when the reader asks for reduced motion. */
   useEffect(() => {
     if (typeof window === "undefined") return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,27 +43,21 @@ export function HomeHeroPortfolio({
     mq.addEventListener?.("change", onChange);
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
-
-  /* Calm rotation: one plate every 6 seconds, crossfading over 1.5 seconds,
-     so each photograph is fully settled and readable for 4.5 seconds. The
-     pause control holds the current plate; reduced motion never starts the
-     rotation. The page scrolls normally past the hero. */
   useEffect(() => {
     if (typeof window === "undefined" || reduced || paused || HERO_FRAMES.length < 2) return;
-    const id = setInterval(() => {
-      setFrameIndex((current) => (current + 1) % HERO_FRAMES.length);
-    }, 6000);
+    const id = setInterval(() => setFrameIndex((current) => (current + 1) % HERO_FRAMES.length), 6000);
     return () => clearInterval(id);
   }, [paused, reduced]);
   const T = (en: string, arText: string) => (ar ? arText : en);
+  const evidence = [
+    { id: "demand", index: "01", label: T("Hotel demand", "طلب الفندق"), actor: T("Hotel operations", "عمليات الفندق"), note: T("Quantity, delivery window and receiving context are sealed before supplier identity moves.", "الكمية ونافذة التسليم وسياق الاستلام مغلقة قبل انتقال هوية المورد.") },
+    { id: "response", index: "02", label: T("Supplier response", "استجابة المورد"), actor: T("Verified supplier", "مورد موثق"), note: T("Every eligible supplier prices the same brief. Unit price, delivery and validity are recorded.", "كل مورد مؤهل يسعر نفس الموجز. سعر الوحدة والتسليم والصلاحية مسجلة.") },
+    { id: "signal", index: "03", label: T("Evidence signal", "إشارة من الأدلة"), actor: T("Virtual Shadow", "الظل الافتراضي"), note: T("A variance against the contract rate is surfaced with its source line and evidence.", "يظهر فرق عن سعر العقد مع بند المصدر والدليل.") },
+    { id: "decision", index: "04", label: T("Human decision", "قرار بشري"), actor: T("Authorised approver", "معتمد مخول"), note: T("The approver holds, requests correction or approves with the evidence attached.", "يوقف المعتمد أو يطلب تصحيحًا أو يعتمد مع إرفاق الأدلة.") },
+  ];
 
   return (
-    <section
-      ref={heroRef}
-      className={styles.hero}
-      aria-labelledby="home-hero-title"
-      data-hero-portfolio
-    >
+    <section ref={heroRef} className={styles.hero} aria-labelledby="home-hero-title" data-hero-portfolio>
       <link rel="preload" as="image" href={HERO_FRAMES[0].src} />
       <div className={styles.heroSplit}>
         <div className={styles.heroCopy}>
@@ -75,53 +67,50 @@ export function HomeHeroPortfolio({
             to settlement.
           </p>
           <div className={styles.heroCtas}>
-            <Link className={styles.cta} href="/register?type=hotel">
-              Create Hotel Account
-            </Link>
-            <Link className={styles.heroCtaSecondary} href="/register?type=supplier">
-              Join as a Supplier
-            </Link>
+            <Link className={styles.cta} href="/register?type=hotel">Create Hotel Account</Link>
+            <Link className={styles.heroCtaSecondary} href="/register?type=supplier">Join as a Supplier</Link>
           </div>
           <ul className={styles.heroBadges} aria-label={T("Platform controls", "ضوابط المنصة")}>
-            {HERO_BADGES.map((badge) => (
-              <li key={badge}>{badge}</li>
-            ))}
+            {HERO_BADGES.map((badge) => <li key={badge}>{badge}</li>)}
           </ul>
         </div>
+          <div className={styles.folioPath+" "+styles.folioPathMobile} aria-label={T("How one commercial record moves", "كيف ينتقل سجل تجاري واحد")}>
+            <div className={styles.folioRail} aria-hidden="true"><i /><i /><i /><i /></div>
+            <ol>
+              {evidence.map((item) => (
+                <li key={item.id}>
+                  <span className={styles.folioIndex}>{item.index}</span>
+                  <span><strong>{item.label}</strong><small>{item.actor}</small><em>{item.note}</em></span>
+                </li>
+              ))}
+            </ol>
+          </div>
         <div className={styles.heroPhotoCol}>
-          <div ref={groundRef} className={styles.ground} aria-hidden="true">
-            {HERO_FRAMES.map((frame, index) => (
-              <div key={frame.src} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
-                <CinemaPlate
-                  src={frame.src}
-                  priority={index === 0}
-                  sizes="(max-width: 900px) 100vw, 720px"
-                  style={{ height: "100%" }}
-                />
-              </div>
-            ))}
+          <figure className={styles.folioPlate}>
+            <div ref={groundRef} className={styles.ground}>
+              {HERO_FRAMES.map((frame, index) => (
+                <div key={frame.src} className={styles.frameSlide} data-on={index === frameIndex ? "1" : "0"}>
+                  <CinemaPlate src={frame.src} priority={index === 0} sizes="(max-width: 900px) 100vw, 720px" style={{ height: "100%" }} />
+                </div>
+              ))}
+            </div>
+            <figcaption className={styles.captionBar}>
+              <p className={styles.frameTitle} data-frame={frameIndex} aria-live="off">{HERO_FRAMES[frameIndex].caption}</p>
+              <span className={styles.captionIndex} aria-hidden="true">{String(frameIndex + 1).padStart(2, "0")} / {String(HERO_FRAMES.length).padStart(2, "0")}</span>
+            </figcaption>
+          </figure>
+          <div className={styles.folioProof} aria-label={T("Evidence retained with the commercial record", "الأدلة المحفوظة مع السجل التجاري")}>
+            <span>{T("Source line recorded", "بند المصدر مسجل")}</span>
+            <span>{T("Reviewer identified", "المراجع محدد")}</span>
+            <span>{T("Decision timestamped", "القرار موثق بالوقت")}</span>
           </div>
         </div>
       </div>
-      <div className={styles.captionBar}>
-        <p className={styles.frameTitle} data-frame={frameIndex} aria-live="off">
-          {HERO_FRAMES[frameIndex].caption}
-        </p>
-        <span className={styles.captionIndex} aria-hidden="true">
-          {String(frameIndex + 1).padStart(2, "0")} / {String(HERO_FRAMES.length).padStart(2, "0")}
-        </span>
-      </div>
       {!reduced && HERO_FRAMES.length > 1 ? (
-        <button
-          type="button"
-          className={styles.pauseToggle}
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-        >
+        <button type="button" className={styles.pauseToggle} aria-pressed={paused} onClick={() => setPaused((value) => !value)}>
           {paused ? T("Play rotation", "شغّل التبديل") : T("Pause rotation", "أوقف التبديل")}
         </button>
       ) : null}
-
       {belowStage}
     </section>
   );
