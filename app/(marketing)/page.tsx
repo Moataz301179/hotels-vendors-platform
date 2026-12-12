@@ -3,7 +3,6 @@ import supplierVisualsJson from "@/data/supplier-visuals.json";
 
 import { getListedSupplierPhotos } from "@/lib/registry/listed-supplier-photos";
 import { HomepageEditorial } from "@/components/marketing/homepage-editorial";
-import { useMotionConfig } from "@/lib/motion/use-motion-config";
 import { Category3DOrbit } from "@/components/marketing/category-3d-orbit";
 import { getPublicCatalogueTotals, getRealSupplierProductsByIds } from "@/lib/catalog/real-supplier-catalog";
 import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplier-logos";
@@ -223,14 +222,6 @@ const HERO_BADGES: HeroBadgeProps[] = [
   { key: "leapingMarket", label: "Leaping the Market", purpose: "SME empowerment & faster shipping" },
 ];
 
-/* ──────────────────────────────────────────────────────────────
-   USE MOTION CONFIG — respects user reduced-motion preferences.
-   Wraps all motion trees; CSS and JS honor the user preference.
-   Called at runtime; all Framer Motion components should consume
-   this or useReducedMotion() to gracefully degrade.
-   ────────────────────────────────────────────────────────────── */
-
-useMotionConfig();
 
 /* ──────────────────────────────────────────────────────────────
    HERO BADGES COMPONENT — displayed above the main hero content
