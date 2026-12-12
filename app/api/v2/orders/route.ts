@@ -31,7 +31,7 @@ export async function GET(request:Request){
  const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},funderAssignments:{orderBy:{selectedAt:'desc'},take:1,include:{factoringCompany:{select:{name:true}}}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
  return NextResponse.json({orders:orders.map(order=>{
   const invoiceIssued=(order.invoices?.length??0)>0;
-  const {supplierId,supplier,invoices=[],funderAssignments=[],paymentGuaranteeFunderId,supplierAcceptedById,feeBase,appliedFeeRate,feeAmount,...safeOrder}=order;
+  const {supplierId,supplier,invoices=[],funderAssignments=[],_paymentGuaranteeFunderId,_supplierAcceptedById,feeBase,appliedFeeRate,feeAmount,...safeOrder}=order;
   const feeFields=user.platformRole==='SUPPLIER'||user.platformRole==='ADMIN'?{feeBase,appliedFeeRate,feeAmount}:{};
   const guarantee={paymentGuaranteed:order.paymentGuaranteed,paymentGuaranteeReference:order.paymentGuaranteeReference};
   const latestAssignment=funderAssignments[0];
