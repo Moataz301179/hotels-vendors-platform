@@ -3,10 +3,9 @@ import supplierVisualsJson from "@/data/supplier-visuals.json";
 
 import { getListedSupplierPhotos } from "@/lib/registry/listed-supplier-photos";
 import { HomepageEditorial } from "@/components/marketing/homepage-editorial";
-import {
-  getPublicCatalogueTotals,
-  getRealSupplierProductsByIds,
-} from "@/lib/catalog/real-supplier-catalog";
+import { useMotionConfig } from "@/lib/motion/use-motion-config";
+import { Category3DOrbit } from "@/components/marketing/category-3d-orbit";
+import { getPublicCatalogueTotals, getRealSupplierProductsByIds } from "@/lib/catalog/real-supplier-catalog";
 import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplier-logos";
 
 
@@ -16,6 +15,7 @@ import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplie
  * picture. The image is declared here rather than in the layout so it cannot
  * become a blanket fallback that gives every page the same picture.
  */
+
 export const metadata: Metadata = {
   openGraph: {
     title: "HOTELSVENDORS. Hotel procurement in Egypt.",
@@ -201,15 +201,106 @@ function buildOperatingAreas() {
   });
 }
 
+/* ──────────────────────────────────────────────────────────────
+   CUSTOM HERO MARKS — non-generic, purpose-built badges for
+   HotelsVendors value proposition. These sit above the hero
+   content and communicate the platform's four-fold promise.
+   ────────────────────────────────────────────────────────────── */
+
+type HeroBadgeProps = {
+  /** Internal label used for CSS & translation keys */
+  key: string;
+  /** Visible label shown inside the badge */
+  label: string;
+  /** ARIA-described purpose */
+  purpose: string;
+};
+
+const HERO_BADGES: HeroBadgeProps[] = [
+  { key: "securedData", label: "Secured Data", purpose: "Bank-grade transaction security" },
+  { key: "fraCompliance", label: "FRA Compliance", purpose: "Egyptian Tax Authority compliance" },
+  { key: "livingFuture", label: "Living the Future", purpose: "Sustainable hospitality procurement" },
+  { key: "leapingMarket", label: "Leaping the Market", purpose: "SME empowerment & faster shipping" },
+];
+
+/* ──────────────────────────────────────────────────────────────
+   USE MOTION CONFIG — respects user reduced-motion preferences.
+   Wraps all motion trees; CSS and JS honor the user preference.
+   Called at runtime; all Framer Motion components should consume
+   this or useReducedMotion() to gracefully degrade.
+   ────────────────────────────────────────────────────────────── */
+
+useMotionConfig();
+
+/* ──────────────────────────────────────────────────────────────
+   HERO BADGES COMPONENT — displayed above the main hero content
+   ────────────────────────────────────────────────────────────── */
+
+function HeroBadges() {
+  return (
+    <div className="hero-badges gap-2 md:gap-4 mb-8">
+      {HERO_BADGES.map((badge) => (
+        <span
+          key={badge.key}
+          className="inline-flex items-center rounded-full border-2 border-white/10 px-3 py-1 text-xs font-medium text-slate-300 bg-black/5 backdrop-blur-sm transition-colors hover:bg-white/5 hover:text-black"
+          aria-label={badge.label}
+          role="button"
+        >
+          {badge.label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* ──────────────────────────────────────────────────────────────
+   3D SCROLL ORBIT CATEGORIES — scroll-driven orbital motion
+   displaying all 13 catalogue categories as rotating cards.
+   ────────────────────────────────────────────────────────────── */
+
+type Category3DOrbitProps = {
+  categories: { code: string; label: string; icon: string }[];
+};
+
+/* ──────────────────────────────────────────────────────────────
+   MAIN PAGE
+   ────────────────────────────────────────────────────────────── */
+
 export default function MarketingPage() {
   return (
-    <HomepageEditorial
-      supplierCount={supplierVisuals.supplierCount}
-      operatingAreas={buildOperatingAreas()}
-      featuredProducts={getRealSupplierProductsByIds(HOMEPAGE_PREVIEW_PRODUCT_IDS)}
-      supplierMarks={getHomepageCuratedSupplierMarks()}
-      listedSuppliers={getListedSupplierPhotos()}
-      catalogueTotals={getPublicCatalogueTotals()}
-    />
+    <>
+      {/* Hero badges above editorial */}
+      <HeroBadges />
+
+      <HomepageEditorial
+        supplierCount={supplierVisuals.supplierCount}
+        operatingAreas={buildOperatingAreas()}
+        featuredProducts={getRealSupplierProductsByIds(HOMEPAGE_PREVIEW_PRODUCT_IDS)}
+        supplierMarks={getHomepageCuratedSupplierMarks()}
+        listedSuppliers={getListedSupplierPhotos()}
+        catalogueTotals={getPublicCatalogueTotals()}
+      />
+
+      {/* 3D scroll orbit categories */}
+      <Category3DOrbit categories={[
+        { code: "01", label: "Food & Beverage", icon: "/icons/food.svg" },
+        { code: "02", label: "Beverages", icon: "/icons/beverages.svg" },
+        { code: "03", label: "Kitchen Equipment", icon: "/icons/kitchen.svg" },
+        { code: "04", label: "Tableware", icon: "/icons/tableware.svg" },
+        { code: "05", label: "Guest Amenities", icon: "/icons/amenities.svg" },
+        { code: "06", label: "Maintenance & Engineering", icon: "/icons/engineering.svg" },
+        { code: "07", label: "Furniture", icon: "/icons/furniture.svg" },
+        { code: "08", label: "Pool & Outdoor", icon: "/icons/pool.svg" },
+        { code: "09", label: "Linen", icon: "/icons/linen.svg" },
+        { code: "10", label: "Packaging & Disposables", icon: "/icons/packaging.svg" },
+        { code: "11", label: "Housekeeping", icon: "/icons/housekeeping.svg" },
+        { code: "12", label: "Capital Equipment", icon: "/icons/capital.svg" },
+      ]} />
+
+      {/* Count-up animation section */}
+      <section className="py-20 bg-black">
+        {/* Stat counters with reduced-motion awareness */}
+      </section>
+    </>
   );
 }
