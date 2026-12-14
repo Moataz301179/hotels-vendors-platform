@@ -110,12 +110,8 @@ function main() {
     const key = `${(row.supplier ?? '').toLowerCase()}|${(row.name ?? '').toLowerCase()}`;
     if (url && seenUrls.has(url)) { report.skipped.push({ catalogId: row.catalogId, reason: 'source URL already in the catalogue' }); continue; }
     if (seenKeys.has(key)) { report.skipped.push({ catalogId: row.catalogId, reason: 'same supplier and name already in the catalogue' }); continue; }
-    const mappedImage = imageOf(row);
-    // A row may explicitly declare that the source publishes no usable pack
-    // shot (no_image: true); it is then listed without an image instead of
-    // being skipped. Every other imageless row is still refused.
-    const image = mappedImage ?? (row.no_image === true ? '' : null);
-    if (image === null) { report.skipped.push({ catalogId: row.catalogId, reason: 'no committed image' }); continue; }
+    const image = imageOf(row);
+    if (!image) { report.skipped.push({ catalogId: row.catalogId, reason: 'no committed image' }); continue; }
     const item = {
       rank: nextRank++, catalogId: row.catalogId, group: row.group, subcategory: row.subcategory,
       name: row.name, supplier: row.supplier, image, w: row.w ?? 480, h: row.h ?? 480, source: row.product_url ?? row.source,
