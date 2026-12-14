@@ -67,6 +67,7 @@ const CURATED_HOME_SUPPLIER_NAMES = [
   "Mayekawa Egypt (Mycom Egypt)",
   "Hanimex",
   "Hellen's Group",
+  "Reef Food Industries",
 ] as const;
 
 export function getHomepageCuratedSupplierMarks(): VerifiedSupplierMark[] {

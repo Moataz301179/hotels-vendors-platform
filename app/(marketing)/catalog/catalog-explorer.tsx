@@ -119,19 +119,26 @@ export default function CatalogExplorer({
               <Link key={i.catalogId ?? i.rank} href={`/catalog/p/${i.catalogId}`} className={styles.cardLink}>
                 <article className={styles.card} data-group={i.group}>
                   <div className={styles.img}>
-                    <Image
-                      src={i.image}
-                      alt={i.name}
-                      width={i.w}
-                      height={i.h}
-                      unoptimized
-                      loading={i.rank <= 24 ? 'eager' : 'lazy'}
-                    />
+                    {i.image ? (
+                      <Image
+                        src={i.image}
+                        alt={i.name}
+                        width={i.w}
+                        height={i.h}
+                        unoptimized
+                        loading={i.rank <= 24 ? 'eager' : 'lazy'}
+                      />
+                    ) : (
+                      <span className={styles.noImage}>No pack photo</span>
+                    )}
                   </div>
                   <div className={styles.body}>
                     <span className={`${styles.tag} ${styles.tag2}`}>{i.subcategory ?? i.group}</span>
                     <h2>{i.name}</h2>
                     <p>{i.group}</p>
+                    {i.availability === 'planned' ? (
+                      <p className={styles.planned}>Planned — not yet manufactured</p>
+                    ) : null}
                   </div>
                 </article>
               </Link>

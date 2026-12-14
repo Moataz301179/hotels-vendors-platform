@@ -21,6 +21,8 @@ type Row = {
   w: number;
   h: number;
   source?: string;
+  availability?: string;
+  note?: string;
 };
 
 export default async function CatalogPage({
@@ -41,6 +43,8 @@ export default async function CatalogPage({
     w: row.w,
     h: row.h,
     catalogId: row.catalogId,
+    availability: row.availability,
+    note: row.note,
   }));
   const groups = Array.from(new Set(items.map((item) => item.group)));
   const initialGroup = rawGroup && groups.includes(rawGroup) ? rawGroup : null;

@@ -18,6 +18,8 @@ type Row = {
   w: number;
   h: number;
   source?: string;
+  availability?: string;
+  note?: string;
 };
 
 const rows = catalog.items as Row[];
@@ -37,7 +39,11 @@ export default async function CatalogProductPage({ params }: { params: Promise<{
     <main className={`hv-public-page ${styles.page}`}>
       <div className={styles.detail}>
         <div className={styles.detailMedia}>
-          <Image src={item.image} alt={item.name} width={item.w} height={item.h} unoptimized />
+          {item.image ? (
+            <Image src={item.image} alt={item.name} width={item.w} height={item.h} unoptimized />
+          ) : (
+            <span className={styles.noImage}>No pack photo published for this listing</span>
+          )}
         </div>
         <div className={styles.detailBody}>
           <Link href="/catalog" className={styles.secondaryLink}>
@@ -47,9 +53,17 @@ export default async function CatalogProductPage({ params }: { params: Promise<{
           <p className={styles.detailMeta}>
             {item.group} · {item.subcategory}
           </p>
+          {item.availability === 'planned' ? (
+            <p className={styles.detailMeta}>
+              <span className={styles.planned}>Planned — not yet manufactured.</span> The supplier
+              publishes this product as planned for future manufacturing; it is not available to order.
+            </p>
+          ) : null}
+          {item.note ? <p className={styles.detailMeta}>{item.note}</p> : null}
           <p className={styles.detailMeta}>
-            No price, stock or commercial term is published for a catalogue product. A hotel records
-            the requirement here, and supplier terms come back inside the hotel workspace.
+            No price, stock or commercial term is published for a catalogue product. Quote on
+            request: a hotel records the requirement here, and supplier terms come back inside the
+            hotel workspace.
           </p>
           <div className={styles.detailActions}>
             <CatalogRequestAction catalogId={item.catalogId} name={item.name} />

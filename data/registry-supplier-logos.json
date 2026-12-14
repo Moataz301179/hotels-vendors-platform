@@ -1833,5 +1833,11 @@
     "category": "LINEN_TEXTILES",
     "logo": "/assets/suppliers/zena-tex.webp",
     "ink": 0.328
+  },
+  {
+    "name": "Reef Food Industries",
+    "category": "FOOD_BEVERAGE_DRY_GOODS",
+    "logo": "/assets/suppliers/reef-food-industries.webp",
+    "ink": 0.5
   }
 ]

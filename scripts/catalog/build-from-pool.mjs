@@ -26,7 +26,9 @@ const leafOf = (row) => LEAF_MAP[`${row.group}|${row.subcategory}`] ?? row.subca
 const IMAGE_MAP = (() => {
   try { return JSON.parse(fs.readFileSync('data/sourcing/pool-image-map.json', 'utf8')).map ?? {}; } catch { return {}; }
 })();
-const imageOf = (row) => IMAGE_MAP[row.product_url] ?? null;
+// Keyed by image URL first (several products can share one brochure page URL
+// while carrying different pack shots), then by product URL for older pools.
+const imageOf = (row) => IMAGE_MAP[row.image_url] ?? IMAGE_MAP[row.product_url] ?? null;
 
 const DEFAULT_POOL = 'data/sourcing/pool.json';
 const DRY = process.argv.includes('--dry');
@@ -102,21 +104,39 @@ function main() {
   report.rejected = rejected;
   report.refiled = refiled.length;
 
+  const pinned = [];
   for (const row of admitted) {
     const url = row.source ?? '';
     const key = `${(row.supplier ?? '').toLowerCase()}|${(row.name ?? '').toLowerCase()}`;
     if (url && seenUrls.has(url)) { report.skipped.push({ catalogId: row.catalogId, reason: 'source URL already in the catalogue' }); continue; }
     if (seenKeys.has(key)) { report.skipped.push({ catalogId: row.catalogId, reason: 'same supplier and name already in the catalogue' }); continue; }
-    const image = imageOf(row);
-    if (!image) { report.skipped.push({ catalogId: row.catalogId, reason: 'no committed image' }); continue; }
+    const mappedImage = imageOf(row);
+    // A row may explicitly declare that the source publishes no usable pack
+    // shot (no_image: true); it is then listed without an image instead of
+    // being skipped. Every other imageless row is still refused.
+    const image = mappedImage ?? (row.no_image === true ? '' : null);
+    if (image === null) { report.skipped.push({ catalogId: row.catalogId, reason: 'no committed image' }); continue; }
     const item = {
       rank: nextRank++, catalogId: row.catalogId, group: row.group, subcategory: row.subcategory,
       name: row.name, supplier: row.supplier, image, w: row.w ?? 480, h: row.h ?? 480, source: row.product_url ?? row.source,
+      ...(row.availability ? { availability: row.availability } : {}),
+      ...(row.note ? { note: row.note } : {}),
     };
-    items.push(item);
+    if (row.pin_top === true) pinned.push(item); else items.push(item);
     seenUrls.add(url); seenKeys.add(key);
     report.passed += 1;
-    report.imported.push({ catalogId: item.catalogId, to: `${item.group}/${item.subcategory}` });
+    report.imported.push({ catalogId: item.catalogId, to: `${item.group}/${item.subcategory}`, ...(row.pin_top === true ? { pinned: true } : {}) });
+  }
+
+  // Pinned rows lead the catalogue. The catalogue page renders items in
+  // file order, so placement lives in the data itself: pinned rows are
+  // prepended and ranks are reassigned sequentially, preserving the
+  // existing relative order of every other row.
+  if (pinned.length) {
+    const merged = [...pinned, ...items];
+    merged.forEach((item, index) => { item.rank = index + 1; });
+    items.length = 0;
+    items.push(...merged);
   }
 
   const out = { ...catalogue, count: items.length, items };

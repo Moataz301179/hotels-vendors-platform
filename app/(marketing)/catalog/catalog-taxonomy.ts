@@ -10,6 +10,10 @@ export type CatalogItem = {
   catalogId?: string;
   /** Sub-category carried by the catalogue data. When present it wins over the interim keyword mapping. */
   subcategory?: string | null;
+  /** Published availability state from the supplier (for example "planned"); absent on most rows. */
+  availability?: string;
+  /** Supplier-published note carried by the row, shown on the product page when present. */
+  note?: string;
 };
 
 export type SubNode = { label: string; count: number };
