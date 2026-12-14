@@ -57,7 +57,7 @@ export function HomeHovinSection() {
   const [active, setActive] = useState(0);
   const [dark, setDark] = useState(false);
   // Operable receiving run (transport controls under the phone):
-  // phase drives the receiving demo step; autoplay only while the
+  // phase drives the receiving run step; autoplay only while the
   // receiving screen is active, in view, and not held by hover/focus.
   const [phase, setPhase] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -159,7 +159,7 @@ export function HomeHovinSection() {
             >
               {active === 1 ? (
                 <>
-                  <div className={styles.transport} role="group" aria-label={t("Receiving demo controls", "عناصر تشغيل عرض الاستلام")}>
+                  <div className={styles.transport} role="group" aria-label={t("Receiving controls", "عناصر تشغيل الاستلام")}>
                     <button type="button" className={styles.transportBtn} data-primary="1" onClick={togglePlay} aria-pressed={playing}>
                       {playing ? t("Pause", "إيقاف مؤقت") : t("Play", "تشغيل")}
                     </button>
@@ -181,7 +181,6 @@ export function HomeHovinSection() {
               >
                 {dark ? t("Phone theme: Dark", "مظهر الهاتف: داكن") : t("Phone theme: Light", "مظهر الهاتف: فاتح")}
               </button>
-              <p className={styles.illustrative}>{t("Illustrative receiving flow", "تدفق استلام توضيحي")}</p>
             </div>
           </div>
         </div>

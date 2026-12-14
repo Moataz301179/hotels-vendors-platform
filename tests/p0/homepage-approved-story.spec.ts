@@ -30,18 +30,22 @@ describe("approved homepage product story", () => {
     expect(hero).not.toContain("coverText");
   });
 
-  it("renders the executive spine in order: hero, trust strip, what it costs you now, solver, governance suite, HOVIN, categories, join network, help line", () => {
+  it("renders the executive spine in order: cinematic hero, systems strip, HOVIN, solver, what it costs you now, governance suite, help line, merged registry finale (evidence counts, supplier strip, category orbit)", () => {
+    // Owner-approved restructure (2026-12-14 session): cinematic hero swaps
+    // the portfolio hero, HOVIN follows immediately, and the registry finale
+    // merges evidence counts + supplier strip + category orbit last before
+    // the footer, replacing the standalone category strip and join network.
     const order = [
-      "<HomeHeroPortfolio",
+      "<HomeCinematicHero",
+      "<HomeFitStrip",
+      "<HomeHovinSection",
+      "<HomeSolverMotion",
+      "<HomeCostNow",
+      "<HomeAdvantagePanels",
+      "<HomeHelpLine",
       "<HomeEvidenceCounts",
       "<HomeSupplierStrip",
-      "<HomeCostNow",
-      "<HomeSolverMotion",
-      "<HomeAdvantagePanels",
-      "<HomeHovinSection",
-      "<HomeCategoryStrip",
-      "<HomeJoinNetwork",
-      "<HomeHelpLine",
+      "<HomeCategoryOrbit",
     ].map((tag) => editorial.indexOf(tag));
     for (const position of order) expect(position).toBeGreaterThan(-1);
     expect([...order].sort((x, y) => x - y)).toEqual(order);

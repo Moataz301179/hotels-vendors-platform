@@ -16,8 +16,12 @@ const homeCss = readFileSync("app/(marketing)/public-home.module.css", "utf8");
 describe("homepage network entry (legacy unmounted component)", () => {
   it("renders the connected role switchboard instead of three marketing cards", () => {
     expect(page).toContain("HomepageEditorial");
-    expect(editorial).toContain("<HomeHeroPortfolio");
-    expect(editorial).toContain("<HomeJoinNetwork");
+    // Owner-approved restructure (2026-12-14 session): cinematic hero mounts
+    // in place of the portfolio hero; the join network is merged into the
+    // registry finale with the category orbit instead of rendering standalone.
+    expect(editorial).toContain("<HomeCinematicHero");
+    expect(editorial).toContain('data-section="registry-finale"');
+    expect(editorial).toContain("<HomeCategoryOrbit");
     expect(editorial).toContain('href="/suppliers/registry"');
     expect(hero).toContain("data-hero-portfolio");
     expect(hero).toContain('aria-labelledby="home-hero-title"');
@@ -29,7 +33,7 @@ describe("homepage network entry (legacy unmounted component)", () => {
     // Supplier network heading is the owner's line with no count prefix,
     // rendered by HomeJoinNetwork in the hero portfolio file.
     expect(hero).toContain('data-section="join-network"');
-    expect(hero).toContain('"Post one requirement and see every supplier\'s price against the same list."');
+    expect(hero).toContain('"One requirement. Every supplier priced against the same specification."');
     expect(hero).toContain('<Link href="/register?type=hotel">');
     expect(hero).toContain('<Link href="/register?type=supplier">');
     expect(hero).not.toContain("joinPath");
