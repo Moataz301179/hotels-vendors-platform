@@ -1,0 +1,30 @@
+/* Category rail — deterministic, interactive, reduced-motion aware.
+   All colour resolves through locked tokens in app/palette.css. */
+
+.root { padding: clamp(64px, 8vw, 112px) clamp(18px, 4vw, 48px); background: var(--pal-black); color: var(--pal-ivory); }
+.head { max-width: 820px; margin: 0 auto clamp(36px, 5vw, 56px); text-align: center; }
+.eyebrow { margin: 0 0 12px; color: var(--pal-taupe); font-family: Montserrat, var(--font-display), sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.head h2 { margin: 0; color: var(--pal-ivory); font-family: Montserrat, var(--font-display), sans-serif; font-size: clamp(30px, 4vw, 52px); font-weight: 700; line-height: 1.06; letter-spacing: -.01em; text-transform: uppercase; }
+.lead { margin: 16px 0 0; color: var(--pal-taupe); font-size: clamp(14px, 1.4vw, 18px); line-height: 1.6; text-wrap: balance; }
+
+.grid { width: min(1180px, 100%); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.card {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+  min-height: 84px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--pal-taupe) 40%, transparent);
+  border-radius: 4px; background: var(--pal-charcoal); color: var(--pal-ivory); text-decoration: none;
+  transition: transform 200ms cubic-bezier(.22,.61,.36,1), border-color 200ms ease, background-color 200ms ease;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--pal-taupe); background: var(--pal-stone); }
+.card:focus-visible { outline: 2px solid var(--pal-ivory); outline-offset: 3px; }
+.num { color: var(--pal-taupe); font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 800; }
+.iconBox { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent); border-radius: 8px; }
+.icon { width: 28px; height: 28px; }
+.label { color: var(--pal-ivory); font-family: Montserrat, var(--font-display), sans-serif; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.arrow { color: var(--pal-taupe); font-size: 18px; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { CinemaPlate } from "./cinema-plate";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { HovinReceivingDemo, HovinCatalogueDemo, HovinSettingsDemo } from "./home-hovin-screens";
 import { HovinCameraDemo } from "./home-hovin-camera";
@@ -39,10 +40,29 @@ const DEVICE_CAPTIONS: { en: string[]; ar: string[] } = {
   ],
 };
 
+const PHASES = [
+  { en: "Scan the delivery", ar: "امسح التسليم" },
+  { en: "Lines match the order", ar: "البنود تطابق الطلب" },
+  { en: "Exception flagged", ar: "تم رصد الاستثناء" },
+  { en: "Open the receipt", ar: "افتح الاستلام" },
+  { en: "Receipt recorded", ar: "تم تسجيل الاستلام" },
+] as const;
+const PHASE_TO_STEP = [3, 4, 5, 6, 7] as const;
+const PHASE_DURATIONS = [1500, 1300, 1300, 1500, 2200] as const;
+
 export function HomeHovinSection() {
   const { isArabic } = useLanguage();
+  const t = (en: string, ar: string) => (isArabic ? ar : en);
+  const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [dark, setDark] = useState(false);
+  // Operable receiving run (transport controls under the phone):
+  // phase drives the receiving demo step; autoplay only while the
+  // receiving screen is active, in view, and not held by hover/focus.
+  const [phase, setPhase] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [held, setHeld] = useState(false);
+  const [inView, setInView] = useState(false);
   const forced = useRef(false);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -51,8 +71,44 @@ export function HomeHovinSection() {
   const setTheme = (v: boolean) => { if (!forced.current) setDark(v); };
   const ref = useRef<HTMLElement>(null);
 
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ob = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.35 });
+    ob.observe(el);
+    return () => ob.disconnect();
+  }, []);
 
-  const screens = [<HovinCameraDemo key="c" play={active === 0} dark={dark} />, <HovinReceivingDemo key="r" play={active === 1} dark={dark} />, <HovinCatalogueDemo key="p" play={active === 2} dark={dark} />, <HovinSettingsDemo key="s" play={active === 3} dark={dark} onTheme={setTheme} />];
+  // Reduced motion: land on the completed run, never autoplay.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (reduce) { setPhase(4); setPlaying(false); }
+  }, [reduce]);
+
+  useEffect(() => {
+    if (!playing || reduce || active !== 1 || !inView || held) return;
+    const id = window.setTimeout(
+      () => setPhase((p) => (p >= PHASES.length - 1 ? 0 : p + 1)),
+      PHASE_DURATIONS[phase],
+    );
+    return () => window.clearTimeout(id);
+  }, [playing, reduce, active, inView, held, phase]);
+
+  const togglePlay = () => {
+    if (!playing && phase >= PHASES.length - 1) setPhase(0);
+    setPlaying((v) => !v);
+  };
+  const stepForward = () => {
+    setPlaying(false);
+    setPhase((p) => Math.min(PHASES.length - 1, p + 1));
+  };
+  const resetRun = () => {
+    setPlaying(false);
+    setPhase(0);
+  };
+
+
+  const screens = [<HovinCameraDemo key="c" play={active === 0} dark={dark} />, <HovinReceivingDemo key="r" play={false} dark={dark} stepOverride={PHASE_TO_STEP[phase]} />, <HovinCatalogueDemo key="p" play={active === 2} dark={dark} />, <HovinSettingsDemo key="s" play={active === 3} dark={dark} onTheme={setTheme} />];
 
   return (
     <>
@@ -84,13 +140,48 @@ export function HomeHovinSection() {
               </figure>
             ))}
           </div>
-          <div className={styles.stage} aria-hidden="true">
-            <div className={styles.scale}>
-              {screens.map((s, i) => (
-                <div key={i} className={styles.slot} data-pos={i === active ? "now" : i < active ? "prev" : "next"}>
-                  {s}
-                </div>
-              ))}
+          <div className={styles.stageCol}>
+            <div className={styles.stage} aria-hidden="true">
+              <div className={styles.scale}>
+                {screens.map((s, i) => (
+                  <div key={i} className={styles.slot} data-pos={i === active ? "now" : i < active ? "prev" : "next"}>
+                    {s}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div
+              className={styles.transportWrap}
+              onPointerEnter={() => setHeld(true)}
+              onPointerLeave={() => setHeld(false)}
+              onFocus={() => setHeld(true)}
+              onBlur={() => setHeld(false)}
+            >
+              {active === 1 ? (
+                <>
+                  <div className={styles.transport} role="group" aria-label={t("Receiving demo controls", "عناصر تشغيل عرض الاستلام")}>
+                    <button type="button" className={styles.transportBtn} data-primary="1" onClick={togglePlay} aria-pressed={playing}>
+                      {playing ? t("Pause", "إيقاف مؤقت") : t("Play", "تشغيل")}
+                    </button>
+                    <button type="button" className={styles.transportBtn} onClick={stepForward} disabled={phase >= PHASES.length - 1}>
+                      {t("Step forward", "خطوة للأمام")}
+                    </button>
+                    <button type="button" className={styles.transportBtn} onClick={resetRun}>
+                      {t("Reset", "إعادة تعيين")}
+                    </button>
+                  </div>
+                  <p className={styles.phaseLabel} aria-live="polite">{t(PHASES[phase].en, PHASES[phase].ar)}</p>
+                </>
+              ) : null}
+              <button
+                type="button"
+                className={styles.themeChip}
+                onClick={() => setTheme(!dark)}
+                aria-pressed={dark}
+              >
+                {dark ? t("Phone theme: Dark", "مظهر الهاتف: داكن") : t("Phone theme: Light", "مظهر الهاتف: فاتح")}
+              </button>
+              <p className={styles.illustrative}>{t("Illustrative receiving flow", "تدفق استلام توضيحي")}</p>
             </div>
           </div>
         </div>

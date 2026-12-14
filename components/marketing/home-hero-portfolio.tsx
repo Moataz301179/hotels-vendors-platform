@@ -181,7 +181,7 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
 export function HomeJoinNetwork() {
   const { isArabic: ar } = useLanguage();
   const T = (en: string, arText: string) => ar ? arText : en;
-  return <section className={styles.join} data-section="join-network"><div className={styles.stripInner}><h2 className={styles.stripTitle}>{T("Post one requirement and see every supplier's price against the same list.", "انشر متطلبًا واحدًا وشاهد أسعار كل مورد على القائمة نفسها.")}</h2><div className={styles.joinCtas}><Link href="/register?type=hotel">{T("Create Hotel Account", "إنشاء حساب فندق")}</Link><Link href="/register?type=supplier">{T("Join as a Supplier", "انضم كمورد")}</Link></div></div></section>;
+  return <section className={styles.join} data-section="join-network"><div className={styles.stripInner}><h2 className={styles.stripTitle}>{T("One requirement. Every supplier priced against the same specification.", "متطلب واحد. كل مورد يُسعّر مقابل المواصفة نفسها.")}</h2><div className={styles.joinCtas}><Link href="/register?type=hotel">{T("Open a hotel account", "افتح حساب فندق")}</Link><Link href="/register?type=supplier">{T("Join the supplier network", "انضم إلى شبكة الموردين")}</Link></div></div></section>;
 }
 
 export function HomeAudience() {

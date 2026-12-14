@@ -353,7 +353,18 @@
 .headBlock .line { margin-bottom: 0; max-width: 720px; }
 .copy { grid-area: copy; }
 .board { grid-area: board; }
-.stageTitle { margin: 0 0 14px; font-size: 20px; font-weight: 600; color: var(--pal-charcoal); }
+.stageTitleWrap { position: relative; width: 100%; }
+
+.stageTitle {
+  margin: 0 0 clamp(10px, 1.5vw, 14px);
+  font-family: Montserrat, var(--font-display), sans-serif;
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 700;
+  color: var(--pal-charcoal);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
 .cellOpening { display: none; }
 .board[data-stage="1"] .cellOpening { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--pal-gray); }
 .board[data-stage="0"] :is(.cellUnit, .cellTotal, .cellSupplier, .cellStatus) { display: none; }
@@ -413,7 +424,8 @@
 .totalValue { font-variant-numeric: tabular-nums; min-width: 10ch; display: inline-block; }
 .stepper button, .stageBtn, .create, .reset { transition: none; }
 .board[data-stage="4"] .cellSupplier { background: var(--pal-sage); color: var(--pal-black); border-radius: 6px; padding: 6px 0; font-weight: 700; }
-.stages { position: relative; }
+/* Keep stage tabs reachable while the contained schedule scrolls. */
+.stages { position: sticky; top: 72px; z-index: 5; background: var(--pal-ivory); padding-block: 6px; }
 .stages::before { content: ""; position: absolute; left: 12px; right: 12px; top: 50%; height: 2px; background: var(--pal-taupe); }
 .stageBtn { position: relative; background: var(--pal-ivory); }
 .stageBtn[data-on="1"] { background: var(--pal-charcoal); }

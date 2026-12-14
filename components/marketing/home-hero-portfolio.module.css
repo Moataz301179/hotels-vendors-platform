@@ -764,7 +764,8 @@
 .infoGrid { background:var(--pal-charcoal); padding-block:32px; }
 .infoPanel { border-top:1px solid var(--pal-gray); }
 .tile { border-radius:0; border:0; border-bottom:1px solid var(--pal-gray); background:transparent; }
-.join { background:var(--pal-ivory); color:var(--pal-black); padding-block:clamp(48px,6vw,88px); }
+.join { background:var(--pal-black); color:var(--pal-ivory); padding-block:clamp(72px,10vw,140px); }
+.join .stripTitle { color:var(--pal-ivory); font-family:Montserrat,var(--font-display),sans-serif; font-weight:700; text-transform:uppercase; font-size:clamp(30px,4vw,56px); letter-spacing:-.01em; }
 .join a { display:inline-flex; min-height:44px; align-items:center; margin-top:24px; color:var(--pal-black); text-underline-offset:5px; }
 @media(max-width:900px) { .hero .inner { padding:24px 20px 0; } .hero .brandLockup { margin-bottom:8px; } .hero .base { padding:24px 20px; width:100%; } }
 
@@ -1171,11 +1172,11 @@
 .heroCtaSecondary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 26px; background: transparent; color: var(--pal-ivory); border: 1px solid var(--pal-taupe); font-size: 14px; font-weight: 700; text-decoration: none; }
 .heroCtaSecondary:hover { border-color: var(--pal-ivory); color: var(--pal-ivory); }
 
-.joinCtas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.joinCtas a { display: inline-flex; min-height: 48px; align-items: center; padding: 0 26px; border: 1px solid var(--pal-black); background: var(--pal-black); color: var(--pal-ivory); font-size: 14px; font-weight: 700; text-decoration: none; }
-.joinCtas a:last-child { background: transparent; color: var(--pal-black); }
-.joinCtas a:hover { background: var(--pal-charcoal); color: var(--pal-ivory); border-color: var(--pal-charcoal); }
-.joinCtas a:last-child:hover { background: var(--pal-taupe); color: var(--pal-black); border-color: var(--pal-taupe); }
+.joinCtas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.joinCtas a { display: inline-flex; min-height: 52px; align-items: center; padding: 0 30px; border: 1px solid var(--pal-ivory); background: var(--pal-ivory); color: var(--pal-black); font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 3px; transition: transform 200ms ease, background-color 200ms ease, color 200ms ease; }
+.joinCtas a:last-child { background: transparent; color: var(--pal-ivory); border-color: var(--pal-taupe); }
+.joinCtas a:hover { transform: translateY(-2px); background: var(--pal-taupe); color: var(--pal-black); border-color: var(--pal-taupe); }
+.joinCtas a:last-child:hover { background: var(--pal-taupe); color: var(--pal-black); }
 
 /* Palette restoration (owner instruction, 2026-12-10): hero grounds return
    to the approved pre-precision version (Rich Black band, ivory type,
@@ -1206,7 +1207,10 @@
    Heading ink, tiles stone-taupe with charcoal hairline. */
 .strip { background: var(--pal-ivory); color: var(--pal-black); }
 .strip .stripTitle { color: var(--pal-black); }
-.strip .tile { background: var(--pal-taupe); border: 1px solid var(--pal-charcoal); border-radius: 2px; }
+.strip .tile { background: var(--pal-ivory); border: 1px solid var(--pal-charcoal); border-radius: 2px; }
+/* Normalise baked-in white / beige backgrounds on supplier logo files so every
+   mark sits on the same ivory tile. No new colour: multiply resolves to ivory. */
+.strip .tilePhoto { width: 150px; height: 40px; mix-blend-mode: multiply; }
 .strip .belowFold { background: var(--pal-ivory); }
 
 /* Restoration polish (2026-12-10): eyebrow pill type and badge grid return

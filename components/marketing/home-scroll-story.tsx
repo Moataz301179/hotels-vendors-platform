@@ -290,6 +290,18 @@ export function HomeScrollStory() {
 
 type StripArea = { code: string; shortTitle: string; group: string; subcategories: readonly string[]; image: string; imageAlt: string };
 
+/* Presentation-only fallback: some operating areas have no commissioned plate.
+   Map them to existing, approved category imagery by code so no card is blank.
+   Source data and solver figures are never modified. */
+const AREA_PLATE_FALLBACK: Record<string, { src: string; alt: string }> = {
+  "02": { src: "/hero/source/juice-dispensers.jpeg", alt: "Beverages, mixes and coffee" },
+  "03": { src: "/hero/source/kitchen-cold.jpeg", alt: "Kitchen and preparation equipment" },
+  "04": { src: "/hero/source/buffet-line.jpeg", alt: "Tableware, cutlery and serveware" },
+  "08": { src: "/poolside.jpg", alt: "Pool and outdoor furniture" },
+  "09": { src: "/hero/source/linen-store.jpeg", alt: "Bed linen, towels and bathrobes" },
+  "10": { src: "/category-supplier-catalogue.png", alt: "Packaging and disposable supplies" },
+};
+
 
 export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
   const { isArabic, t } = useLanguage();
@@ -306,17 +318,22 @@ export function HomeCategoryStrip({ areas }: { areas: readonly StripArea[] }) {
       <div className={styles.catsShell}>
         <p className={styles.catsIntro}>{isArabic ? "تصفح أي منتج، ونجلب لك الأسعار من موردين مختلفين. تظهر المنتجات بالعلامات والمواصفات الموثّقة مع إخفاء هوية المورد حتى منح أمر الشراء، منعًا للتجاوز خارج المنصة." : "Browse any product. Every supplier offer sits on the same list. Catalogue products show verified brands and specifications with supplier identities masked until PO award, to prevent off-platform bypass."}</p>
         <div className={styles.catsGrid}>
-          {areas.map((a, i) => (
-            <SlideUpLink key={a.code} href="/catalog" className={styles.cat}>
-              {a.image ? (
-                <span className={styles.catImg}>
-                  <Image src={a.image} alt={a.imageAlt} fill priority={i < 3} sizes="(max-width: 560px) 167px, (max-width: 899px) 50vw, 380px" />
-                </span>
-              ) : null}
-              <span className={styles.catName}>{a.shortTitle}</span>
-              <span className={styles.catMeta}>{a.subcategories.join(", ")}</span>
-            </SlideUpLink>
-          ))}
+          {areas.map((a, i) => {
+            const fallback = AREA_PLATE_FALLBACK[a.code];
+            const src = a.image || fallback?.src;
+            const alt = a.imageAlt || fallback?.alt;
+            return (
+              <SlideUpLink key={a.code} href="/catalog" className={styles.cat}>
+                {src ? (
+                  <span className={styles.catImg}>
+                    <Image src={src} alt={alt} fill priority={i < 3} sizes="(max-width: 560px) 167px, (max-width: 899px) 50vw, 380px" />
+                  </span>
+                ) : null}
+                <span className={styles.catName}>{a.shortTitle}</span>
+                <span className={styles.catMeta}>{a.subcategories.join(", ")}</span>
+              </SlideUpLink>
+            );
+          })}
         </div>
       </div>
     </section>

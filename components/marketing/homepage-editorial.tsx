@@ -27,9 +27,11 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
+import "./home-premium.css";
 import { HomeAdvantagePanels } from "./home-advantage-panels";
-import { HomeJoinNetwork } from "./home-hero-portfolio";
-import { HomeCategoryStrip, HomeScrollStory } from "./home-scroll-story";
+import { HomeCinematicHero } from "./home-cinematic-hero";
+import { HomeCategoryOrbit } from "./home-category-orbit";
+import { HomeScrollStory } from "./home-scroll-story";
 import {
   HomeFitStrip,
   HomeHeroPortfolio,
@@ -41,6 +43,7 @@ import { HomeIntegration } from "./home-integration";
 import { HomeSolverMotion } from "./home-solver-motion";
 import { HomeEvidenceCounts } from "./home-evidence-counts";
 import { HomeCostNow } from "./home-cost-now";
+import { ScrollHeading } from "./scroll-heading";
 import { HomeHovinSection, HomeHelpLine } from "./home-hovin";
 
 type FeaturedProduct = {
@@ -368,22 +371,51 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      <HomeHeroPortfolio />
+      {/* 1. Hero */}
+      <HomeCinematicHero />
       <HomeFitStrip />
 
-      <div data-section="evidence">
-        <h2 className={styles.evidenceTitle}>{isArabic ? "معدود من الكتالوج والسجل الخاصين بنا." : "Counted from our own catalogue and registry."}</h2>
+      {/* 2. HOVIN — immediately after the hero */}
+      <HomeHovinSection />
+
+      {/* 3. Solver — explanation + live showcase example, then the engine */}
+      <div data-section="solver-explainer">
+        <p className={styles.kicker}>{isArabic ? "عرض حي" : "LIVE SOLVER SHOWCASE"}</p>
+        <ScrollHeading className={styles.evidenceTitle}>
+          {isArabic ? "متطلب واحد. خطة واحدة." : "One requirement in. One compliant plan out."}
+        </ScrollHeading>
+        <p className={styles.lead}>
+          {isArabic
+            ? "شغّل العرض أو تقدّم خطوة بخطوة لتتبّع طلب فندقي واحد عبر كل مورد مقابل المواصفة نفسها. التغيير في الكميات فقط؛ أسعار الوحدات وترسية الموردين تبقى مسجّلة كما هي."
+            : "Press Play or step through the run to watch one hotel requirement move across every supplier against the same specification. Each preset changes quantities only; recorded unit prices and supplier awards stay unchanged."}
+        </p>
+        <p className={styles.lead}>
+          {isArabic
+            ? "هذا هو محرك التخصيص المبني بالفعل: ميزانية، حد أدنى للمخزون، ونافذة تسليم — تُعرض جميعها في الجدول أدناه."
+            : "This is the allocation engine as built: a budget cap, a stock minimum and a delivery window, all resolved in the table below."}
+        </p>
+      </div>
+      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+
+      {/* 4. Problem + controls */}
+      <HomeCostNow locale={isArabic ? "ar" : "en"} />
+      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
+
+      {/* Category coverage rail and standalone join CTA removed: both were
+          duplicates of the merged registry finale (categories + CTA). */}
+
+      <HomeHelpLine />
+
+      {/* 6. Merged finale — catalogue evidence + registry suppliers + supply
+             categories reconciled into one section, last before the footer. */}
+      <div data-section="registry-finale">
+        <ScrollHeading className={styles.evidenceTitle}>
+          {isArabic ? "معدود من الكتالوج والسجل الخاصين بنا." : "Counted from our own catalogue and registry."}
+        </ScrollHeading>
         <HomeEvidenceCounts />
         <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
+        <HomeCategoryOrbit areas={operatingAreas} />
       </div>
-
-      <HomeCostNow locale={isArabic ? "ar" : "en"} />
-      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
-      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
-      <HomeHovinSection />
-      <HomeCategoryStrip areas={operatingAreas} />
-      <HomeJoinNetwork />
-      <HomeHelpLine />
 
     </div>
   );

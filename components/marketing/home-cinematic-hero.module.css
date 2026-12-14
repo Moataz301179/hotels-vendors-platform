@@ -1,0 +1,178 @@
+/* Cinematic full-bleed hero. All colour comes from locked palette tokens:
+   --pal-black (#111), --pal-ivory (#F2EEE8), --pal-taupe (#B4ACA1).
+   No new colours, no gradients used as the primary surface. Motion is
+   reduced-motion gated and the rotation is pausable. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  background: var(--pal-black);
+  color: var(--pal-ivory);
+}
+
+/* ---- full-bleed rotating photography ---- */
+.media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1200ms cubic-bezier(.22,.61,.36,1); will-change: opacity; }
+.frame[data-on="1"] { opacity: 1; }
+/* Uniform brightness cap: every frame becomes a dark ground so ivory type is
+   legible on the bright marble / kitchen plates as well as the dark ones. */
+.image { object-fit: cover; object-position: 50% 50%; filter: brightness(.48) saturate(.85) contrast(1.05); }
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Darken the whole frame so ivory type stays legible even on the bright
+     marble / kitchen plates. A centred radial pool sits directly behind the
+     headline; the vertical and horizontal layers keep the edges grounded.
+     Every layer uses only the locked --pal-black token. */
+  /* Flat base layer guarantees a dark ground under the type on every plate.
+     Colour must be its own property; only gradients may be background layers. */
+  background-color: color-mix(in srgb, var(--pal-black) 68%, transparent);
+  background-image:
+    radial-gradient(ellipse 85% 70% at 50% 48%, color-mix(in srgb, var(--pal-black) 80%, transparent) 0%, color-mix(in srgb, var(--pal-black) 55%, transparent) 55%, transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--pal-black) 55%, transparent) 0%, transparent 35%, color-mix(in srgb, var(--pal-black) 78%, transparent) 100%);
+}
+
+/* ---- centred editorial content ---- */
+.content {
+  width: min(1100px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(96px, 14vh, 160px) 0 clamp(140px, 20vh, 200px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(22px, 3vh, 34px);
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--pal-taupe) 55%, transparent);
+  border-radius: 999px;
+  color: var(--pal-taupe);
+  font-family: Montserrat, var(--font-display), sans-serif;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.eyebrowMark { width: 6px; height: 6px; border-radius: 50%; background: var(--pal-taupe); flex: none; }
+
+/* Two-class specificity beats the global `.hv-marketing-shell h1` (0,1,1). */
+.hero .title {
+  margin: 0 0 clamp(18px, 2.5vh, 26px);
+  color: var(--pal-ivory);
+  font-family: Montserrat, var(--font-display), sans-serif;
+  font-size: clamp(36px, 6.4vw, 80px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 2px 30px color-mix(in srgb, var(--pal-black) 60%, transparent);
+}
+.hero .titleAccent { color: var(--pal-ivory); }
+
+.hero .lead {
+  margin: 0 0 clamp(28px, 4vh, 40px);
+  max-width: 60ch;
+  color: color-mix(in srgb, var(--pal-ivory) 88%, var(--pal-taupe));
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.6;
+  text-wrap: balance;
+  text-shadow: 0 1px 18px color-mix(in srgb, var(--pal-black) 70%, transparent);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.ctaPrimary, .ctaGhost {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 54px; padding: 0 30px; border-radius: 4px;
+  font-size: 15px; font-weight: 800; text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.ctaPrimary { background: var(--pal-ivory); color: var(--pal-black); border: 1px solid var(--pal-ivory); }
+.ctaPrimary:hover { background: var(--pal-taupe); border-color: var(--pal-taupe); transform: translateY(-2px); }
+.ctaGhost { background: transparent; color: var(--pal-ivory); border: 1px solid color-mix(in srgb, var(--pal-ivory) 70%, var(--pal-taupe)); }
+.ctaGhost:hover { background: color-mix(in srgb, var(--pal-ivory) 12%, transparent); border-color: var(--pal-ivory); transform: translateY(-2px); }
+.hero a:focus-visible, .hero button:focus-visible { outline: 2px solid var(--pal-ivory); outline-offset: 4px; }
+
+.proof {
+  list-style: none; margin: clamp(30px, 4vh, 44px) 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+}
+.proof li {
+  padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent);
+  border-radius: 3px; background: color-mix(in srgb, var(--pal-black) 45%, transparent);
+  color: var(--pal-ivory); font-size: 12px; font-weight: 700; letter-spacing: .02em;
+  backdrop-filter: blur(6px);
+}
+
+/* ---- frame navigation + pause ---- */
+.frameNav {
+  position: absolute; left: 50%; bottom: clamp(78px, 11vh, 110px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; z-index: 2;
+}
+.dot {
+  width: 44px; height: 3px; padding: 0; border: 0; border-radius: 2px;
+  background: color-mix(in srgb, var(--pal-ivory) 35%, transparent);
+  cursor: pointer; transition: background 200ms ease, transform 200ms ease;
+  transform: scaleX(0.59);
+}
+.dot[data-on="1"] { background: var(--pal-ivory); transform: scaleX(1); }
+.pause {
+  margin-inline-start: 10px; padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--pal-taupe) 50%, transparent);
+  border-radius: 999px; background: color-mix(in srgb, var(--pal-black) 40%, transparent);
+  color: var(--pal-ivory); font-size: 11px; font-weight: 700; cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+/* ---- scroll cue ---- */
+.scrollCue {
+  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--pal-taupe); font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  z-index: 2;
+}
+.scrollLine { width: 1px; height: 34px; background: color-mix(in srgb, var(--pal-taupe) 70%, transparent); transform-origin: top; }
+
+/* ---- entrance reveal ----
+   Content is visible by default. @starting-style supplies the entrance only
+   where supported; no script is required for anything to appear. */
+.eyebrow, .title, .lead, .actions, .proof {
+  opacity: 1; transform: none;
+  transition: opacity 700ms cubic-bezier(.22,.61,.36,1), transform 700ms cubic-bezier(.22,.61,.36,1);
+}
+@starting-style {
+  .eyebrow, .title, .lead, .actions, .proof { opacity: 0; transform: translateY(22px); }
+}
+.isRevealed .eyebrow { transition-delay: 80ms; }
+.isRevealed .title { transition-delay: 160ms; }
+.isRevealed .lead { transition-delay: 260ms; }
+.isRevealed .actions { transition-delay: 340ms; }
+.isRevealed .proof { transition-delay: 420ms; }
+.isRevealed .scrollLine { animation: cue 2.4s ease-in-out infinite; }
+.isRevealed .scrollCue:hover .scrollLine,
+.isRevealed .scrollCue:focus-visible .scrollLine { animation-play-state: paused; }
+@keyframes cue { 0%,100% { transform: scaleY(.4); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
+
+/* ---- reduced motion: everything visible, nothing moving ---- */
+@media (prefers-reduced-motion: reduce) {
+  .frame { transition: none; }
+  .eyebrow, .title, .lead, .actions, .proof { opacity: 1; transform: none; transition: none; }
+  .scrollLine { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .content { width: calc(100% - 32px); padding-top: 88px; }
+  .title { font-size: clamp(36px, 11vw, 56px); }
+  .actions { flex-direction: column; width: 100%; }
+  .ctaPrimary, .ctaGhost { width: 100%; }
+}

@@ -599,8 +599,11 @@ background: var(--pal-charcoal);
 
 /* Owner design application, 2026-12-08. */
 
-.phone { width:280px; min-height:560px; height:auto; box-sizing:border-box; background:var(--pal-charcoal); border:1px solid var(--pal-gray); }
-.screen { min-height:548px; overflow:visible; border:1px solid var(--pal-gray); }
+/* Mobile frame containment: phone fills the well (never wider than it) and the
+   screen clips its content, so no camera frame / card edge escapes the bezel. */
+/* Thin, even bezel: 3px body + 1px hairline, no double border at the screen. */
+.phone { width:100%; max-width:264px; min-height:0; height:auto; aspect-ratio:264 / 560; box-sizing:border-box; padding:3px; background:var(--pal-charcoal); border:1px solid var(--pal-gray); border-radius:26px !important; overflow:hidden; }
+.screen { min-height:0; height:100%; overflow:hidden; border:0; border-radius:23px !important; }
 .statusBar { font-size:15px; padding-top:26px; }
 .screen :is(p,li) { font-size:15px; }
 

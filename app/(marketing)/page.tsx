@@ -3,7 +3,6 @@ import supplierVisualsJson from "@/data/supplier-visuals.json";
 
 import { getListedSupplierPhotos } from "@/lib/registry/listed-supplier-photos";
 import { HomepageEditorial } from "@/components/marketing/homepage-editorial";
-import { Category3DOrbit } from "@/components/marketing/category-3d-orbit";
 import { getPublicCatalogueTotals, getRealSupplierProductsByIds } from "@/lib/catalog/real-supplier-catalog";
 import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplier-logos";
 
@@ -183,21 +182,24 @@ const HOMEPAGE_PREVIEW_PRODUCT_IDS = [
 ] as const;
 
 function buildOperatingAreas() {
-  return operatingAreaDefinitions.map((area) => {
-    const categorySet = new Set(area.categories);
-    return {
-      code: area.code,
-      title: area.title,
-      shortTitle: area.shortTitle,
-      group: area.group,
-      subcategories: area.subcategories,
-      image: area.image,
-      imageAlt: area.imageAlt,
-      supplierCount: supplierVisuals.suppliers.filter((supplier) =>
-        categorySet.has(supplier.category),
-      ).length,
-    };
-  });
+  const EXCLUDED_CODES = new Set(["02", "04", "05"]); // Beverages, Tableware, Guest amenities -> subcategories of Food & Beverage
+  return operatingAreaDefinitions
+    .filter((area) => !EXCLUDED_CODES.has(area.code))
+    .map((area) => {
+      const categorySet = new Set(area.categories);
+      return {
+        code: area.code,
+        title: area.code === "01" ? "Food and Beverage" : area.title,
+        shortTitle: area.code === "01" ? "Food and Beverage" : area.shortTitle,
+        group: area.group,
+        subcategories: area.subcategories,
+        image: area.image,
+        imageAlt: area.imageAlt,
+        supplierCount: supplierVisuals.suppliers.filter((supplier) =>
+          categorySet.has(supplier.category),
+        ).length,
+      };
+    });
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -249,10 +251,6 @@ function HeroBadges() {
    displaying all 13 catalogue categories as rotating cards.
    ────────────────────────────────────────────────────────────── */
 
-type Category3DOrbitProps = {
-  categories: { code: string; label: string; icon: string }[];
-};
-
 /* ──────────────────────────────────────────────────────────────
    MAIN PAGE
    ────────────────────────────────────────────────────────────── */
@@ -260,9 +258,6 @@ type Category3DOrbitProps = {
 export default function MarketingPage() {
   return (
     <>
-      {/* Hero badges above editorial */}
-      <HeroBadges />
-
       <HomepageEditorial
         supplierCount={supplierVisuals.supplierCount}
         operatingAreas={buildOperatingAreas()}
@@ -271,27 +266,6 @@ export default function MarketingPage() {
         listedSuppliers={getListedSupplierPhotos()}
         catalogueTotals={getPublicCatalogueTotals()}
       />
-
-      {/* 3D scroll orbit categories */}
-      <Category3DOrbit categories={[
-        { code: "01", label: "Food & Beverage", icon: "/icons/food.svg" },
-        { code: "02", label: "Beverages", icon: "/icons/beverages.svg" },
-        { code: "03", label: "Kitchen Equipment", icon: "/icons/kitchen.svg" },
-        { code: "04", label: "Tableware", icon: "/icons/tableware.svg" },
-        { code: "05", label: "Guest Amenities", icon: "/icons/amenities.svg" },
-        { code: "06", label: "Maintenance & Engineering", icon: "/icons/engineering.svg" },
-        { code: "07", label: "Furniture", icon: "/icons/furniture.svg" },
-        { code: "08", label: "Pool & Outdoor", icon: "/icons/pool.svg" },
-        { code: "09", label: "Linen", icon: "/icons/linen.svg" },
-        { code: "10", label: "Packaging & Disposables", icon: "/icons/packaging.svg" },
-        { code: "11", label: "Housekeeping", icon: "/icons/housekeeping.svg" },
-        { code: "12", label: "Capital Equipment", icon: "/icons/capital.svg" },
-      ]} />
-
-      {/* Count-up animation section */}
-      <section className="py-20 bg-black">
-        {/* Stat counters with reduced-motion awareness */}
-      </section>
     </>
   );
 }

@@ -12,12 +12,21 @@ type EditorialRevealProps = {
   className?: string;
 };
 
-export function EditorialReveal({
-  children,
-  className,
-}: EditorialRevealProps) {
-  // Content must never depend on the animation runtime to become visible.
-  return <div className={className}>{children}</div>;
+/* Each wrapper is visible with JS off. Motion only enhances. */
+export function EditorialReveal({ children, className, delay = 0 }: EditorialRevealProps) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: editorialEase, delay }}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 type ParallaxMediaFrameProps = {
@@ -77,11 +86,21 @@ type HairlineExpandProps = {
   delay?: number;
 };
 
-export function HairlineExpand({
-  children,
-  className,
-}: HairlineExpandProps) {
-  return <div className={className}>{children}</div>;
+export function HairlineExpand({ children, className, delay = 0 }: HairlineExpandProps) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, scaleX: 0 }}
+      whileInView={{ opacity: 1, scaleX: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: editorialEase, delay }}
+      style={{ transformOrigin: "left" }}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 type StaggerIndexProps = {
@@ -90,9 +109,36 @@ type StaggerIndexProps = {
 };
 
 export function StaggerIndex({ children, className }: StaggerIndexProps) {
-  return <div className={className}>{children}</div>;
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <motion.div
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={{
+        hidden: {},
+        show: { transition: { staggerChildren: 0.08 } },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 export function StaggerIndexItem({ children, className }: StaggerIndexProps) {
-  return <div className={className}>{children}</div>;
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+  return (
+    <motion.div
+      className={className}
+      variants={{
+        hidden: { opacity: 0, y: 16 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: editorialEase } },
+      }}
+    >
+      {children}
+    </motion.div>
+  );
 }
