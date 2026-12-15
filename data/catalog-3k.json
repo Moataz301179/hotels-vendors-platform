@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "count": 2949,
+  "count": 2943,
   "items": [
     {
       "rank": 1,
@@ -57,90 +57,6 @@
       "source": "https://by-reef.com/products/",
       "availability": "in_stock",
       "note": "Pack shot is labelled 350 Gram; the published specification states a 500g retail pack. Supplier contradiction unresolved - both weights recorded, neither chosen."
-    },
-    {
-      "rank": 5,
-      "catalogId": "hv-c3k-3190431",
-      "group": "Food",
-      "subcategory": "ambient",
-      "name": "Wishoo Ramen Noodles - Retail Pack 500g",
-      "supplier": "Reef Food Industries",
-      "image": "",
-      "w": 800,
-      "h": 600,
-      "source": "https://by-reef.com/products/",
-      "availability": "planned",
-      "note": "Published as planned for future manufacturing. The only photography on the source page is lifestyle imagery, not a pack shot, so this listing carries no image."
-    },
-    {
-      "rank": 6,
-      "catalogId": "hv-c3k-3190432",
-      "group": "Food",
-      "subcategory": "ambient",
-      "name": "Wishoo Ramen Noodles - Bulk Box 10kg (20 x 500g)",
-      "supplier": "Reef Food Industries",
-      "image": "",
-      "w": 800,
-      "h": 600,
-      "source": "https://by-reef.com/products/",
-      "availability": "planned",
-      "note": "Published as planned for future manufacturing. The only photography on the source page is lifestyle imagery, not a pack shot, so this listing carries no image."
-    },
-    {
-      "rank": 7,
-      "catalogId": "hv-c3k-3190433",
-      "group": "Food",
-      "subcategory": "ambient",
-      "name": "Wishoo Glass Noodles - Retail Pack 500g",
-      "supplier": "Reef Food Industries",
-      "image": "",
-      "w": 800,
-      "h": 600,
-      "source": "https://by-reef.com/products/",
-      "availability": "planned",
-      "note": "Published as planned for future manufacturing. The only photography on the source page is lifestyle imagery, not a pack shot, so this listing carries no image."
-    },
-    {
-      "rank": 8,
-      "catalogId": "hv-c3k-3190434",
-      "group": "Food",
-      "subcategory": "ambient",
-      "name": "Wishoo Glass Noodles - Bulk Box 10kg (20 x 500g)",
-      "supplier": "Reef Food Industries",
-      "image": "",
-      "w": 800,
-      "h": 600,
-      "source": "https://by-reef.com/products/",
-      "availability": "planned",
-      "note": "Published as planned for future manufacturing. The only photography on the source page is lifestyle imagery, not a pack shot, so this listing carries no image."
-    },
-    {
-      "rank": 9,
-      "catalogId": "hv-c3k-3190435",
-      "group": "Food",
-      "subcategory": "ambient",
-      "name": "Wishoo Rice Noodles - Retail Pack 500g",
-      "supplier": "Reef Food Industries",
-      "image": "",
-      "w": 800,
-      "h": 600,
-      "source": "https://by-reef.com/products/",
-      "availability": "planned",
-      "note": "Published as planned for future manufacturing. The only photography on the source page is lifestyle imagery, not a pack shot, so this listing carries no image."
-    },
-    {
-      "rank": 10,
-      "catalogId": "hv-c3k-3190436",
-      "group": "Food",
-      "subcategory": "ambient",
-      "name": "Wishoo Rice Noodles - Bulk Box 10kg (20 x 500g)",
-      "supplier": "Reef Food Industries",
-      "image": "",
-      "w": 800,
-      "h": 600,
-      "source": "https://by-reef.com/products/",
-      "availability": "planned",
-      "note": "Published as planned for future manufacturing. The only photography on the source page is lifestyle imagery, not a pack shot, so this listing carries no image."
     },
     {
       "rank": 11,

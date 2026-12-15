@@ -2,62 +2,52 @@
  "pool": "/private/tmp/hv-byreef/data/sourcing/pool-byreef.json",
  "staged": 10,
  "holds": [],
- "passed": 10,
- "skipped": [],
+ "passed": 0,
+ "skipped": [
+  {
+   "catalogId": "hv-c3k-33190431",
+   "reason": "same supplier and name already in the catalogue"
+  },
+  {
+   "catalogId": "hv-c3k-33190432",
+   "reason": "same supplier and name already in the catalogue"
+  },
+  {
+   "catalogId": "hv-c3k-33190433",
+   "reason": "same supplier and name already in the catalogue"
+  },
+  {
+   "catalogId": "hv-c3k-33190434",
+   "reason": "same supplier and name already in the catalogue"
+  },
+  {
+   "catalogId": "hv-c3k-33190435",
+   "reason": "no committed image"
+  },
+  {
+   "catalogId": "hv-c3k-33190436",
+   "reason": "no committed image"
+  },
+  {
+   "catalogId": "hv-c3k-33190437",
+   "reason": "no committed image"
+  },
+  {
+   "catalogId": "hv-c3k-33190438",
+   "reason": "no committed image"
+  },
+  {
+   "catalogId": "hv-c3k-33190439",
+   "reason": "no committed image"
+  },
+  {
+   "catalogId": "hv-c3k-33190440",
+   "reason": "no committed image"
+  }
+ ],
  "blocked": [],
  "rejected": [],
  "reviewed": [],
  "refiled": 0,
- "imported": [
-  {
-   "catalogId": "hv-c3k-3190427",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190428",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190429",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190430",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190431",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190432",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190433",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190434",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190435",
-   "to": "Food/ambient",
-   "pinned": true
-  },
-  {
-   "catalogId": "hv-c3k-3190436",
-   "to": "Food/ambient",
-   "pinned": true
-  }
- ]
+ "imported": []
 }
