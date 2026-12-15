@@ -380,5 +380,9 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
 }
 
 export function isRetryableReceiptFailure(error: unknown) {
-  return !(error instanceof HovinApiError) || error.status >= 500;
+  // Only transport failures and server-side status classes are queued. A local
+  // client error (4xx) must surface immediately rather than be silently
+  // retried offline, which would hide a deterministic bug from the user.
+  if (!(error instanceof HovinApiError)) return true;
+  return error.status === 408 || error.status === 429 || error.status >= 500;
 }

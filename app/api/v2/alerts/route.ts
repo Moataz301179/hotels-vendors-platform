@@ -1,18 +1,17 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getOnboardingActor } from "@/lib/v2-auth";
+import { getActor } from "@/lib/v2-auth";
 
 /**
  * Tenant-scoped operational signals. These are derived from persisted records
  * on every request; the UI never presents demo or locally fabricated alerts.
  *
- * Alerts are a read-only operational surface. They resolve the actor through
- * the onboarding handoff so a user still completing their profile can see
- * signals for their own tenant, but the returned data is strictly
- * tenant-scoped and never grants access to other organizations.
+ * Alerts are a read-only operational surface. They require a fully resolved
+ * active actor; the onboarding-only resolver is never used on an operational
+ * read path. The returned data is strictly tenant-scoped.
  */
 export async function GET() {
-  const actor = await getOnboardingActor();
+  const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
 
   const now = new Date();
