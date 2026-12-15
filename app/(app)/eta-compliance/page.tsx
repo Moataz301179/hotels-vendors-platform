@@ -27,12 +27,21 @@ export default async function EtaCompliancePage() {
       deliveryDate: true,
       supplier: { select: { name: true } },
       hotel: { select: { name: true } },
+      invoices: { where: { deletedAt: null }, select: { id: true } },
     },
     orderBy: { updatedAt: "desc" },
     take: 100,
   });
   const now = new Date();
-  const rows = orders.map(order => ({ ...order, compliance: classifyEtaCompliance(order, now) }));
+  // A hotel buyer must not see supplier identity before an invoice exists.
+  // This mirrors the disclosure boundary enforced by /api/v2/orders.
+  const rows = orders.map(order => ({
+    ...order,
+    compliance: classifyEtaCompliance(order, now),
+    counterparty: actor.platformRole === "SUPPLIER"
+      ? order.hotel.name
+      : order.invoices.length > 0 ? order.supplier.name : "Withheld until invoice",
+  }));
   const attention = rows.filter(row => ["MISSING", "OVERDUE", "DUE_SOON"].includes(row.compliance));
 
   return (
@@ -70,7 +79,7 @@ export default async function EtaCompliancePage() {
               {rows.map(row => (
                 <tr key={row.id}>
                   <td>{row.orderNumber}</td>
-                  <td>{actor.platformRole === "SUPPLIER" ? row.hotel.name : row.supplier.name}</td>
+                  <td>{row.counterparty}</td>
                   <td>{row.status.replaceAll("_", " ")}</td>
                   <td>{row.estimatedDelivery ? row.estimatedDelivery.toLocaleString() : "Not recorded"}</td>
                   <td><span style={{ color: tone[row.compliance], fontWeight: 700 }}>{etaComplianceLabel[row.compliance]}</span></td>

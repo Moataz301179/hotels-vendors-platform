@@ -54,10 +54,11 @@ const nextConfig: NextConfig = {
       {
         source: "/api/v1/:path*",
         headers: [
-          {
-            key: "Access-Control-Allow-Origin",
-            value: process.env.NEXT_PUBLIC_APP_URL || "",
-          },
+          // Fail closed: emit no Allow-Origin header when the canonical app
+          // URL is unset, so a browser cannot treat an empty origin as valid.
+          ...(process.env.NEXT_PUBLIC_APP_URL
+            ? [{ key: "Access-Control-Allow-Origin", value: process.env.NEXT_PUBLIC_APP_URL }]
+            : []),
           {
             key: "Access-Control-Allow-Methods",
             value: "GET, POST, PUT, PATCH, DELETE, OPTIONS",

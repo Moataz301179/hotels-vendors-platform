@@ -6,7 +6,7 @@
  * "etc." gates (F3): `RFQ_SEAL_GATE` (DNA attack signal #3: PO must reference a platform RFQ — `docs/handovers/hv-dna-layer.md:41`), `SETTLEMENT_GATE` (G10 payment-guarantee), `RECEIPT_GATE` (DNA integrity-matrix #35), `FUNDING_GATE` (G10 factoring).
  */
 import { prisma } from "@/lib/prisma";
-import { evaluateAuthorityMatrix } from "@/lib/auth/v2-authority";
+import { evaluateV2Authority as evaluateAuthorityMatrix } from "@/lib/auth/v2-authority";
 import type { PurchaseOrder, PoApprovalStatus } from "@prisma/client";
 
 export interface GateResult {
