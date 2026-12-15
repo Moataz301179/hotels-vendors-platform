@@ -1105,3 +1105,20 @@
 @media (prefers-reduced-motion: reduce) {
   .toggleBtn { transition: none; }
 }
+
+/* Design unification 2026-12-15: section and panel headings follow the
+   DESIGN.md title ramp (Plus Jakarta Sans 500), no uppercase override. */
+.gridTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  color: var(--pal-black);
+}
+.govTitle, .h3 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 500;
+}
+
+.root .gridTitle { margin: 0 0 clamp(24px, 3vw, 36px); }

@@ -2,7 +2,7 @@
 .splash { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; background: var(--pal-ivory); opacity: 0; transition: opacity .5s; z-index: 3; pointer-events: none; }
 .splash[data-on="1"] { pointer-events: auto; }
 .splash[data-on="1"] { opacity: 1; animation: pulse 1.4s ease-in-out; }
-.splash img { width: 52px; height: auto; }
+.splash img { width: 132px; height: auto; }
 .splash b { font-size: 15px; letter-spacing: .3em; color: var(--pal-black); }
 @keyframes pulse { from { transform: scale(.85); } to { transform: scale(1); } }
 .cam { position: absolute; inset: 0; background: var(--pal-black); opacity: 0; transition: opacity .6s; display: flex; flex-direction: column; }

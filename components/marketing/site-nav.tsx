@@ -122,9 +122,6 @@ export function SiteNav() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const titleId = useId();
-  const desktopSearchId = useId();
-  const desktopSearchLabelId = useId();
-  const desktopSearchHintId = useId();
   const drawerSearchId = useId();
   const drawerSearchLabelId = useId();
   const drawerSearchHintId = useId();
@@ -260,13 +257,6 @@ export function SiteNav() {
             </div>
           </details>
         </div>
-
-        <SearchForm
-          id={desktopSearchId}
-          labelId={desktopSearchLabelId}
-          hintId={desktopSearchHintId}
-          t={t}
-        />
 
         <div className={styles.actions}>
           <button

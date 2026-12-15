@@ -91,7 +91,7 @@ describe("approved homepage product story", () => {
     }
   });
 
-  it("assigns the approved plates: hero entrance, solver decision, one buffet plate on deck card one, poolside on HOVIN, and no chess or lobby plate anywhere", () => {
+  it("assigns the approved plates: hero entrance, solver decision, one buffet plate on deck card one, delivery verification on HOVIN, and no chess or lobby plate anywhere", () => {
     const solver = readFileSync("components/marketing/home-solver-motion.tsx", "utf8");
     const hovin = readFileSync("components/marketing/home-hovin.tsx", "utf8");
     const scroll = readFileSync("components/marketing/home-scroll-story.tsx", "utf8");
@@ -103,7 +103,8 @@ describe("approved homepage product story", () => {
     expect(solver).toContain("SOLVER_DEMO_RUN");
     expect(panels).toContain("/buffet-line.jpg");
     expect(hovin).not.toContain("/hovin-receiving-field.jpg");
-    expect(hovin).toContain("/poolside.jpg");
+    expect(hovin).toContain("/hovin-delivery-verification.png");
+    expect(hovin).not.toContain("/poolside.jpg");
     // Categories carry hospitality photography (scene imagery), never catalogue
     // product shots: images come from the page's operating-area definitions.
     expect(scroll).toContain("a.image");

@@ -1,105 +1,158 @@
-/* Block B: the leakage, stated as mechanism. Rich Black ground separated from
-   the hero by a hairline; numbered rows with hairline rules. Gold appears only as the
-   square marker before each numeral, on the dark ground. */
+/* What it costs you now — explanatory lead-in + scroll-driven flip deck.
+   Light band after the dark solver, DESIGN.md title ramp, palette tokens only. */
 
 .root {
-  background: var(--pal-black);
-  color: var(--pal-ivory);
-  border-block-start: 1px solid var(--pal-taupe);
-  font-family: var(--font-sans, system-ui, sans-serif);
+  background: var(--pal-gray);
+  color: var(--pal-black);
+  border-block: 1px solid var(--pal-charcoal);
+  font-family: var(--font-display), sans-serif;
+}
+
+/* The deck is tall so the inner stage can stay pinned while four cards flip. */
+.deck { height: calc(100svh + 168vh); }
+
+.sticky {
+  position: sticky;
+  top: 64px;
+  height: calc(100svh - 64px);
+  display: flex;
+  align-items: center;
 }
 
 .shell {
-  max-width: 1180px;
+  width: min(1180px, 100%);
   margin: 0 auto;
-  padding: clamp(36px, 4vw, 48px) clamp(20px, 4vw, 44px);
+  padding: clamp(56px, 6vw, 88px) clamp(20px, 4.5vw, 64px);
 }
 
-.root .title {
-  margin: 0 0 24px;
-  color: var(--pal-ivory);
-  font-size: clamp(28px, 3.4vw, 44px);
-  line-height: 1.08;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.row {
+.shellDeck {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  gap: 16px;
-  padding: 20px 0;
-  border-top: 1px solid var(--pal-taupe);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
 }
 
-.row:last-child {
-  border-bottom: 1px solid var(--pal-taupe);
+.copy { min-width: 0; }
+
+.title {
+  margin: 0 0 14px;
+  max-width: 18ch;
+  color: var(--pal-black);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 0 0 18px;
+  max-width: 46ch;
+  color: var(--pal-charcoal);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.progress { display: flex; align-items: center; gap: 8px; }
+.progress span {
+  width: 30px;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--pal-taupe) 70%, transparent);
+  transition: background-color .25s ease, transform .25s ease;
+}
+.progress span[data-on="1"] { background: var(--pal-black); transform: scaleY(1.5); }
+
+.stage { perspective: 1200px; min-width: 0; }
+.slide { transform-origin: 50% 50%; will-change: transform, opacity; }
+
+.slideCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 280px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--pal-black);
+  border-radius: 14px;
+  background: var(--pal-charcoal);
+  color: var(--pal-ivory);
+}
+
+.slideTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .num {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--pal-ivory);
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--pal-taupe);
   font-variant-numeric: tabular-nums;
-  padding-top: 5px;
 }
 
-.num::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  background: var(--pal-gold);
+.count {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pal-gray);
+  font-variant-numeric: tabular-nums;
 }
 
-.root .line {
+.tag {
+  margin: 4px 0 0;
+  color: var(--pal-taupe);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.line {
   margin: 0;
   color: var(--pal-ivory);
-  font-size: clamp(17px, 1.9vw, 22px);
-  line-height: 1.45;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.02em;
 }
 
-@media (max-width: 719px) {
-  .row {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 12px;
-  }
+.cost {
+  margin: 0;
+  color: var(--pal-gray);
+  font-size: 15px;
+  line-height: 1.55;
 }
 
-/* Defect fix: bottom space trimmed so the tallest empty band inside the
-   section stays at or under 48px at both widths. */
-.shell { padding-block-end: 24px; }
-@media (max-width: 719px) {
-  .shell { padding-block-end: 16px; }
+/* Static fallback: mobile and reduced motion show the four cards as a grid. */
+.rows {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.row { min-width: 0; }
+.row .slideCard { height: 100%; }
+
+@media (max-width: 860px) {
+  .rows { grid-template-columns: 1fr; }
 }
 
-/* Executive grid (owner instruction, 2026-12-10): four leakage cards in a
-   4-column desktop / 2-column tablet architectural grid, py rhythm kept. */
-.shell { max-width: 1280px; padding-block: clamp(64px, 7vw, 96px); }
-.rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.row { grid-template-columns: 1fr; align-content: start; gap: 12px; padding: clamp(20px, 2vw, 28px); border: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--pal-charcoal) 55%, var(--pal-black)); }
-.row:last-child { border-bottom: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent); }
-@media (max-width: 1100px) { .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .rows { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .progress span { transition: none; }
+  .slide { will-change: auto; }
+}
 
-/* Precision tags (2026-12-10): stakeholder tag + hard cost inside each
-   leakage card. Grounds and numerals unchanged. */
-.tag { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pal-taupe); }
-.cost { margin: 0; font-size: 14px; line-height: 1.5; color: var(--pal-gray); }
-
-/* Allocation restoration: leakage cards are stone-taupe panels with ink
-   type on the Rich Black band (original section ground preserved). */
-.row { background: var(--pal-taupe); border: 1px solid var(--pal-taupe); }
-.row .num { color: var(--pal-black); }
-.row .tag { color: var(--pal-charcoal); }
-.row .line { color: var(--pal-black); }
-.row .cost { color: var(--pal-charcoal); }
+/* Higher-specificity margins beat the page shell's h2/p reset. */
+.root .title { margin: 0 0 14px; }
+.root .intro { margin: 0 0 18px; }
+.root .tag { margin: 4px 0 0; }

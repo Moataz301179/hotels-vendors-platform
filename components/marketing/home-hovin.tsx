@@ -129,7 +129,16 @@ export function HomeHovinSection() {
                 </li>
               ))}
             </ul>
-            <CinemaPlate src="/poolside.jpg" sizes="(max-width: 900px) 100vw, 480px" className={styles.plate} style={{ height: 230 }} />
+            <CinemaPlate
+              src="/hovin-delivery-verification.png"
+              alt={t(
+                "Hotel dock team checking a delivery against the purchase order on a tablet",
+                "فريق رصيف الفندق يطابق تسليماً مع أمر الشراء عبر الجهاز اللوحي",
+              )}
+              sizes="(max-width: 900px) 100vw, 480px"
+              className={styles.plate}
+              style={{ height: 230 }}
+            />
             <a className={styles.link} href="/hovin">{isArabic ? "اعرف المزيد" : "Learn more about HOVIN"}</a>
           </div>
           <div className={styles.deviceRow} aria-hidden="true">
@@ -193,10 +202,13 @@ export function HomeHovinSection() {
 
 export function HomeHelpLine() {
   const { isArabic } = useLanguage();
-  if (isArabic) return null;
   return (
     <p className={styles.help}>
-      Questions about your account or an order? <Link href="/contact">Contact us</Link>.
+      {isArabic ? (
+        <>لديك أسئلة حول حسابك أو طلب؟ <Link href="/contact">تواصل معنا</Link>.</>
+      ) : (
+        <>Questions about your account or an order? <Link href="/contact">Contact us</Link>.</>
+      )}
     </p>
   );
 }
