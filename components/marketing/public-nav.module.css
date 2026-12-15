@@ -1030,3 +1030,123 @@
    actions keep their own ground and colours. */
 .actions .utilityButton { color: var(--pal-ivory) !important; border-color: var(--pal-taupe) !important; background: transparent !important; }
 .actions .utilityButton:hover { color: var(--pal-ivory) !important; background: var(--pal-black) !important; border-color: var(--pal-ivory) !important; }
+
+/* ===== 2026-12-15: translucent glass header + smooth drawer list ===== */
+.nav {
+  background: color-mix(in srgb, var(--pal-charcoal) 90%, transparent) !important;
+  color: var(--pal-ivory) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-taupe) 55%, transparent) !important;
+}
+
+/* Drawer: stone panel, unframed list rows with smooth hover/focus treatment. */
+.nav .mobile {
+  background: var(--pal-stone) !important;
+  color: var(--pal-ivory);
+  border-inline-start: 1px solid var(--pal-taupe);
+  border-top-color: var(--pal-taupe) !important;
+  animation: drawer-in .24s cubic-bezier(.22,.61,.36,1) both;
+}
+.nav .drawerBody { background: var(--pal-stone); }
+.nav .drawerHeader {
+  background: var(--pal-stone) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, var(--pal-stone)) !important;
+  color: var(--pal-ivory);
+}
+.nav .drawerHeader span, .nav .drawerSearchLabel, .nav .drawerSection h2 {
+  color: var(--pal-taupe) !important;
+  font-family: var(--font-display), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.nav .drawerHeader strong { color: var(--pal-ivory) !important; }
+.nav .drawerHeader button {
+  border: 1px solid var(--pal-taupe);
+  background: transparent;
+  color: var(--pal-ivory);
+}
+.nav .drawerHeader button:hover { background: color-mix(in srgb, var(--pal-taupe) 25%, transparent); }
+.nav .drawerHeader button svg { color: var(--pal-ivory) !important; stroke: var(--pal-ivory) !important; }
+
+.nav .drawerSearch {
+  background: transparent !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-taupe) 35%, var(--pal-stone)) !important;
+}
+.nav .drawerSearch .searchForm {
+  background: transparent !important;
+  border: 1px solid var(--pal-taupe) !important;
+  color: var(--pal-ivory) !important;
+}
+.nav .drawerSearch .searchForm input { color: var(--pal-ivory) !important; }
+.nav .drawerSearch .searchForm input::placeholder { color: var(--pal-taupe); opacity: 1; }
+.nav .drawerSearch .searchForm .searchIcon { color: var(--pal-taupe) !important; }
+.nav .drawerSearch .searchForm button {
+  background: var(--pal-ivory) !important;
+  border: 1px solid var(--pal-ivory) !important;
+  color: var(--pal-black) !important;
+}
+
+.nav .drawerSection {
+  padding: 16px 20px 6px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-taupe) 30%, var(--pal-stone)) !important;
+}
+.nav .drawerSection h2 { margin-block-end: 8px !important; }
+.nav .drawerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 0 !important;
+}
+.nav .mobile .drawerLinks a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: transparent !important;
+  color: var(--pal-ivory) !important;
+  font-family: var(--font-display), sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, padding-inline-start .18s ease;
+}
+.nav .mobile .drawerLinks a::after {
+  content: "→";
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.nav .mobile .drawerLinks a:hover, .nav .mobile .drawerLinks a:focus-visible {
+  background: var(--pal-taupe) !important;
+  color: var(--pal-black) !important;
+  padding-inline-start: 16px;
+}
+.nav .mobile .drawerLinks a:hover::after, .nav .mobile .drawerLinks a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+.nav .mobile .drawerLinks a + a { border-top: 0 !important; }
+
+.nav .drawerActions {
+  background: var(--pal-stone) !important;
+  border-top: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, var(--pal-stone)) !important;
+}
+.nav .drawerActions .signIn { background: transparent !important; color: var(--pal-ivory) !important; border: 1px solid var(--pal-taupe); }
+.nav .drawerActions .join { background: var(--pal-ivory) !important; color: var(--pal-black) !important; border: 1px solid var(--pal-ivory); }
+.nav .drawerActions .join:hover { background: var(--pal-taupe) !important; border-color: var(--pal-taupe); color: var(--pal-black) !important; }
+.nav .drawerActions .utilityButton { color: var(--pal-ivory) !important; border-color: var(--pal-taupe) !important; background: transparent !important; }
+.nav .drawerActions .utilityButton:hover { background: var(--pal-taupe) !important; color: var(--pal-black) !important; border-color: var(--pal-taupe) !important; }
+
+@media (max-width: 640px) {
+  .nav .mobile { width: 100%; max-width: none; border-inline-start: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav .mobile { animation: none; }
+  .nav .mobile .drawerLinks a, .nav .mobile .drawerLinks a::after { transition: none; }
+  .nav .mobile .drawerLinks a:hover { padding-inline-start: 12px; }
+}

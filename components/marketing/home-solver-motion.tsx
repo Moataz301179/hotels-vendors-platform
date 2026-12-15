@@ -13,7 +13,7 @@
  */
 
 import { useRef, useState, useEffect } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { CinemaPlate } from "./cinema-plate";
 
@@ -264,17 +264,6 @@ export function HomeSolverMotion({
 
   const [displayedTotal, setDisplayedTotal] = useState(planTotal);
   const landedRef = useRef(false);
-  const stageTitleRef = useRef<HTMLHeadingElement>(null);
-
-  /* Scroll-driven text pan on the stage title (by-reef factor): the title
-     pans into place as the section enters the viewport. Static under
-     reduced motion. */
-  const { scrollYProgress: stageScroll } = useScroll({
-    target: stageTitleRef,
-    offset: ["start end", "start 30%"],
-  });
-  const stageTitleY = useTransform(stageScroll, [0, 1], [30, 0]);
-  const stageTitleOpacity = useTransform(stageScroll, [0, 1], [0.35, 1]);
 
   /* The one authored moment: on landing on the awarded stage, the total counts
      once from the pre-award objective to the awarded figure, 320ms ease-out.
@@ -358,17 +347,15 @@ export function HomeSolverMotion({
         </div>
 
         <div className={styles.board} data-stage={stage}>
-          {/* Scroll-driven text pan on stage title: pans into view as section scrolls in. */}
-          <div ref={stageTitleRef} className={styles.stageTitleWrap}>
+          <div className={styles.stageTitleWrap}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.h3
                 key={stage}
                 className={styles.stageTitle}
-                style={reduce ? undefined : { y: stageTitleY, opacity: stageTitleOpacity }}
-                initial={reduce ? false : { opacity: 0, y: 8 }}
+                initial={reduce ? false : { opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: reduce ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
+                exit={reduce ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: reduce ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
               >
                 {t.stageTitles[stage]}
               </motion.h3>

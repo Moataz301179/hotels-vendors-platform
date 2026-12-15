@@ -22,8 +22,8 @@ export function ScrollHeading({
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 30%"] });
 
-  const y = useTransform(scrollYProgress, [0, 1], [40, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.35, 1]);
+  /* Opacity only: a translate here moved the heading into the next line. */
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.78, 1]);
 
   const Comp = motion[as] as typeof motion.h2;
 
@@ -33,7 +33,7 @@ export function ScrollHeading({
   }
 
   return (
-    <Comp ref={ref} id={id} className={className} style={{ y, opacity }}>
+    <Comp ref={ref} id={id} className={className} style={{ opacity }}>
       {children}
     </Comp>
   );

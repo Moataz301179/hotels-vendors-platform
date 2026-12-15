@@ -1,59 +1,59 @@
 /* Hotel Supplies Categories — measured 3D orbital carousel.
-   Rectangular cards: photography occupies the top zone in full; the
-   category label sits in a solid band below the image and never
-   overlays the picture. Type follows the DESIGN.md ramp.
-   --orbit-s is set inline from the measured stage scale (1 on desktop,
-   >0.42 when scaled down); label type carries documented floors. */
+   Stone-taupe ground (owner approved palette; black background rejected).
+   Rectangular cards: photography in the image zone; label band below.
+   Type follows the DESIGN.md ramp. Colour resolves through palette tokens. */
 
 .root {
   position: relative;
-  padding: clamp(56px, 7vw, 104px) clamp(16px, 4vw, 48px);
-  background: var(--pal-black);
-  color: var(--pal-ivory);
+  padding: clamp(32px, 4vw, 56px) clamp(16px, 4vw, 48px);
+  background: var(--pal-taupe);
+  color: var(--pal-black);
+  border-top: 1px solid var(--pal-charcoal);
   overflow: hidden;
 }
 
 .head {
   width: min(1180px, 100%);
-  margin: 0 auto clamp(24px, 4vw, 40px);
+  margin: 0 auto clamp(12px, 2vw, 20px);
   text-align: center;
 }
 
 .title {
-  margin: 0 0 16px;
-  color: var(--pal-ivory);
+  margin: 0 0 8px;
+  color: var(--pal-black);
   font-family: var(--font-display), sans-serif;
   font-size: clamp(34px, 4.2vw, 60px);
   font-weight: 500;
   line-height: 1.06;
-  letter-spacing: -0.03em;
+  letter-spacing: -.03em;
   text-wrap: balance;
 }
 
 .lead {
-  margin: 0 auto 24px;
+  margin: 0 auto 10px;
   max-width: 62ch;
-  color: color-mix(in srgb, var(--pal-ivory) 72%, var(--pal-black));
+  color: var(--pal-charcoal);
   font-size: 17px;
+  text-align: center;
   line-height: 1.55;
   text-wrap: balance;
 }
 
 .all {
   display: inline-block;
-  color: var(--pal-ivory);
+  color: var(--pal-black);
   font-family: var(--font-display), sans-serif;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   text-decoration: none;
-  border-bottom: 1px solid var(--pal-taupe);
+  border-bottom: 1px solid var(--pal-charcoal);
   padding-bottom: 4px;
 }
 
 .all:focus-visible {
-  outline: 2px solid var(--pal-ivory);
+  outline: 2px solid var(--pal-black);
   outline-offset: 3px;
 }
 
@@ -72,14 +72,14 @@
   transform-style: preserve-3d;
 }
 
-/* ---- Rectangular card: image zone + solid label band below ---- */
+/* ---- Uniform card: identical 4:3 framing ---- */
 
 .card,
 .gridCard {
   display: flex;
   flex-direction: column;
   padding: 0;
-  border: 1px solid color-mix(in srgb, var(--pal-taupe) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pal-charcoal) 50%, transparent);
   border-radius: 10px;
   overflow: hidden;
   background: var(--pal-charcoal);
@@ -95,22 +95,27 @@
 }
 
 .cardActive {
-  border-color: color-mix(in srgb, var(--pal-ivory) 85%, transparent);
+  border-color: var(--pal-black);
 }
 
 .card:focus-visible,
 .gridCard:focus-visible {
-  outline: 2px solid var(--pal-ivory);
+  outline: 2px solid var(--pal-black);
   outline-offset: 3px;
 }
 
 .gridCard:hover {
-  border-color: color-mix(in srgb, var(--pal-ivory) 85%, transparent);
+  border-color: var(--pal-black);
 }
 
-/* Image zone: the photography, fully visible, never covered by text. */
+.face {
+  position: absolute;
+  inset: 0;
+}
+
 .media {
   position: relative;
+  display: block;
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -122,22 +127,21 @@
   object-position: center;
 }
 
-/* Fallback tile when a category has no photography anywhere in the pool. */
 .placeholder {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: start center;
+  padding-top: 5%;
   background: var(--pal-charcoal);
-  color: color-mix(in srgb, var(--pal-ivory) 55%, transparent);
+  color: color-mix(in srgb, var(--pal-ivory) 80%, var(--pal-charcoal));
   font-family: var(--font-display), sans-serif;
-  font-size: max(20px, calc(30px * var(--orbit-s, 1)));
+  font-size: max(20px, calc(26px * var(--orbit-s, 1)));
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -.02em;
 }
 
-/* Label band: solid ground under the image, code over the name. */
 .labelBar {
   flex: 0 0 auto;
   display: flex;
@@ -147,8 +151,8 @@
   gap: 2px;
   min-height: max(48px, calc(56px * var(--orbit-s, 1)));
   padding: calc(8px * var(--orbit-s, 1)) 12px;
-  background: var(--pal-black);
-  border-top: 1px solid color-mix(in srgb, var(--pal-taupe) 25%, transparent);
+  background: var(--pal-ivory);
+  border-top: 1px solid var(--pal-taupe);
 }
 
 .code {
@@ -156,20 +160,20 @@
   font-size: max(11px, calc(13px * var(--orbit-s, 1)));
   font-weight: 500;
   line-height: 1.3;
-  color: var(--pal-taupe);
+  color: var(--pal-charcoal);
   font-variant-numeric: tabular-nums;
 }
 
 .name {
-  color: var(--pal-ivory);
+  color: var(--pal-black);
   font-family: var(--font-display), sans-serif;
   font-size: max(12px, calc(15px * var(--orbit-s, 1)));
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.01em;
+  letter-spacing: -.01em;
 }
 
-/* ---- Narrow screens: same rectangular cards, calm two-column grid ---- */
+/* ---- Narrow screens: same cards, calm two-column grid ---- */
 
 .grid {
   display: grid;
@@ -180,6 +184,7 @@
 }
 
 .gridCard {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
 }
@@ -190,27 +195,33 @@
   display: block;
   margin: clamp(24px, 4vw, 40px) auto 0;
   padding: 12px 22px;
-  border: 1px solid var(--pal-taupe);
+  border: 1px solid var(--pal-charcoal);
   border-radius: 999px;
   background: transparent;
-  color: var(--pal-ivory);
+  color: var(--pal-black);
   font-family: var(--font-display), sans-serif;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   cursor: pointer;
+  transition: background-color .18s ease, color .18s ease;
 }
 
 .toggle:hover {
-  background: var(--pal-charcoal);
+  background: var(--pal-ivory);
 }
 
 .toggle:focus-visible {
-  outline: 2px solid var(--pal-ivory);
+  outline: 2px solid var(--pal-black);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none !important; }
+  .toggle { transition: none; }
 }
+
+/* Higher-specificity margins beat the page shell's h2/p reset. */
+.root .title { margin: 0 0 12px; }
+.root .lead { margin: 0 auto 14px; text-align: center; }
