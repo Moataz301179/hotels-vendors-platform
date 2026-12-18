@@ -17,7 +17,9 @@ describe("mobile assistant contract", () => {
     expect(answer.conversationId).toBe("conversation-1");
     const [url, init] = fetchReply.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://staging.example.com/api/v2/assistant");
-    expect(JSON.parse(String(init.body))).toEqual({ question: "What orders can you verify?", conversationId: "conversation-1" });
+    // The client explicitly declares the workspace surface; the API treats
+    // "workspace" as the default, so the payload carries both fields.
+    expect(JSON.parse(String(init.body))).toEqual({ question: "What orders can you verify?", conversationId: "conversation-1", mode: "workspace" });
     expect(new Headers(init.headers).get("Authorization")).toBe("Bearer clerk-token");
   });
 
