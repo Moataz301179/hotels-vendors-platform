@@ -25,19 +25,20 @@ test('public chrome uses a charcoal header, a dark footer and no rejected homepa
     const alpha = rgba[4] !== undefined ? Number(rgba[4]) : 1;
     return { alpha, rgb: [Number(rgba[1]), Number(rgba[2]), Number(rgba[3])] };
   };
-  const verifyBg = async (locator: Locator, tone: 'light' | 'dark') => {
+  const verifyBg = async (locator: Locator) => {
     const value = await locator.evaluate((el) => getComputedStyle(el).backgroundColor);
     const { alpha, rgb } = parseBg(value);
     expect(alpha).toBeGreaterThan(0);
     // Approved design contract (homepage rebuild): charcoal header, dark
     // charcoal footer. No exact rgb() output is asserted, only the tone:
-    // light = R,G,B all above 200; dark = all below the #6E6E6E threshold.
+    // dark = R,G,B all below the #6E6E6E threshold. Both header and footer
+    // are dark, so a single tone parameter is unnecessary.
     if (rgb) {
-      [0, 1, 2].forEach((i) => (tone === 'light' ? expect(rgb[i]).toBeGreaterThan(200) : expect(rgb[i]).toBeLessThan(110)));
+      [0, 1, 2].forEach((i) => expect(rgb[i]).toBeLessThan(110));
     }
   };
-  await verifyBg(header, 'dark');
-  await verifyBg(footer, 'dark');
+  await verifyBg(header);
+  await verifyBg(footer);
   await expect(page.locator('body')).not.toContainText('Take the receiving work with you');
   await expect(page.locator('body')).not.toContainText('Before you get started');
   await expect(page.locator('body')).not.toContainText('Do not fill the gap with invented data');
