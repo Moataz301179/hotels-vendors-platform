@@ -1,13 +1,18 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HovinAppTabsPreview } from "@/components/marketing/hovin-app-tabs-preview";
 import { HovinHeroPhones } from "@/components/marketing/hovin-hero-phones";
 import { getRealSupplierProducts } from "@/lib/catalog/real-supplier-catalog";
+import { publicPageMetadata } from "@/lib/seo";
 
+const TITLE = "HOVIN App | Hotel Procurement App for Hotels & Suppliers";
+const DESCRIPTION =
+  "HOVIN by HotelsVendors keeps hotel order placement, authorised sign-off and receiving evidence together on one procurement record for hotels and suppliers.";
 
-export const metadata = {
-  title: "HOVIN mobile companion",
-  description: "HOVIN by HotelsVendors. Order placement, authorised sign-off and receiving.",
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, "/hovin"),
+  title: { absolute: TITLE },
 };
 
 export default function HovinDownloadPage() {

@@ -5,6 +5,7 @@ import { getListedSupplierPhotos } from "@/lib/registry/listed-supplier-photos";
 import { HomepageEditorial } from "@/components/marketing/homepage-editorial";
 import { getPublicCatalogueTotals, getRealSupplierProductsByIds } from "@/lib/catalog/real-supplier-catalog";
 import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplier-logos";
+import { publicPageMetadata } from "@/lib/seo";
 
 
 /**
@@ -14,14 +15,23 @@ import { getHomepageCuratedSupplierMarks } from "@/lib/registry/registry-supplie
  * become a blanket fallback that gives every page the same picture.
  */
 
+const HOMEPAGE_TITLE = "HotelsVendors | Hotel Suppliers & Procurement Network in Egypt";
+const HOMEPAGE_DESCRIPTION =
+  "Connect Egyptian hotel purchasing with reviewed product references, controlled supplier responses, approvals and receiving evidence on one procurement network.";
+
 export const metadata: Metadata = {
+  ...publicPageMetadata(HOMEPAGE_TITLE, HOMEPAGE_DESCRIPTION, "/", {
+    image: "/hero-clean.jpeg",
+    imageAlt: "Hotel suite representing the HotelsVendors hospitality network",
+  }),
+  title: { absolute: HOMEPAGE_TITLE },
   openGraph: {
-    title: "HOTELSVENDORS. Hotel procurement in Egypt.",
-    description:
-      "Connect hotel purchasing with suppliers, compare commercial terms and follow the purchase through delivery.",
+    title: HOMEPAGE_TITLE,
+    description: HOMEPAGE_DESCRIPTION,
+    url: "https://www.hotelsvendors.com",
+    siteName: "HotelsVendors",
     type: "website",
     locale: "en_EG",
-    alternateLocale: "ar_EG",
     images: [
       {
         url: "https://www.hotelsvendors.com/hero-clean.jpeg",

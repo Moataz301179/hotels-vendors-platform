@@ -1,18 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck, Building2, Network, Handshake, LineChart } from "lucide-react";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Investor briefing | HOTELSVENDORS",
-  description:
-    "Company profile, business model, market opportunity and partnership model for investors and strategic partners evaluating HOTELSVENDORS, a hospitality procurement network in Egypt.",
-  alternates: { canonical: "https://www.hotelsvendors.com/investors" },
-  openGraph: {
-    title: "Investor briefing | HOTELSVENDORS",
-    description:
-      "Company profile, business model, market opportunity and partnership model for investors and strategic partners.",
-    type: "article",
-  },
-};
+export const metadata = publicPageMetadata(
+  "Investor briefing | HOTELSVENDORS",
+  "Company profile, business model, market opportunity and partnership model for investors and strategic partners evaluating HOTELSVENDORS, a hospitality procurement network in Egypt.",
+  "/investors",
+  { type: "article" },
+);
 
 const pillars = [
   ["Connected procurement", "A controlled workspace for hotel requirements, supplier records, approvals and receiving evidence."],

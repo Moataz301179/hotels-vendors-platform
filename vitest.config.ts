@@ -10,6 +10,10 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    // mobile/ carries its own expo-based tsconfig that is only valid inside
+    // the mobile package. Tests importing mobile/src must transform with the
+    // web tsconfig instead of resolving expo/tsconfig.base (not installed here).
+    tsconfig: './tsconfig.json',
     // Include ONLY the p0 tests
     include: ['tests/p0/**/*.spec.ts'],
     exclude: [

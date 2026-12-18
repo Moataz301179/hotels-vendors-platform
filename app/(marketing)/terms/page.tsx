@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Terms of use | HOTELSVENDORS",
-  description: "The operating terms for using the HOTELSVENDORS hospitality procurement network.",
-};
+export const metadata = publicPageMetadata(
+  "Terms of use | HOTELSVENDORS",
+  "The operating terms for using the HOTELSVENDORS hospitality procurement network.",
+  "/terms",
+);
 
 const sections = [
   ["Who may open an account", "A hotel or a vendor may start a public workspace and must submit the organisation that will own it. Carrier and funder accounts are provisioned. An administrator, carrier or funder role cannot be self-assigned from the public form."],
