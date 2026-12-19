@@ -1,7 +1,7 @@
 /**
  * Provider-independent LLM router.
  *
- * Chain: Ollama (local, zero cost) → Groq (free tier) → OpenRouter → xAI.
+ * Chain: Ollama Cloud → Ollama local → Groq (free tier) → OpenRouter → xAI.
  *
  * Rules:
  * - Credentials are read from the server environment only. No key is ever
@@ -12,6 +12,8 @@
  * - Financial documents are not sent to any provider until its data handling
  *   is approved; the caller decides what enters the prompt.
  */
+
+import { Ollama } from "ollama";
 
 export interface LLMMessage {
   role: "system" | "user" | "assistant";
@@ -47,33 +49,76 @@ interface Provider {
   call: (messages: LLMMessage[], options: Required<Pick<RouterOptions, "temperature" | "maxTokens" | "jsonMode" | "timeoutMs">>) => Promise<{ content: string; tokensUsed?: number; latencyMs: number }>;
 }
 
+const OLLAMA_CLOUD_MODEL = "glm-5.3-flash";
+const OLLAMA_CLOUD_NAME = `${OLLAMA_CLOUD_MODEL}:cloud`;
+
+function ollamaCloudProvider(): Provider {
+  const key = process.env.OLLAMA_API_KEY;
+  return {
+    name: "ollama-cloud",
+    model: OLLAMA_CLOUD_MODEL,
+    external: true,
+    async call(messages, { temperature, maxTokens, jsonMode, timeoutMs }) {
+      if (!key) throw new Error("OLLAMA_API_KEY not configured");
+
+      const started = Date.now();
+      const client = new Ollama({
+        host: "https://ollama.com",
+        headers: { Authorization: `Bearer ${key}` },
+        fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(timeoutMs) }),
+      });
+      const data = await client.chat({
+        model: OLLAMA_CLOUD_MODEL,
+        messages: messages.map((message) => ({ role: message.role, content: message.content })),
+        stream: false,
+        think: false,
+        format: jsonMode ? "json" : undefined,
+        options: { temperature, num_predict: maxTokens },
+      });
+
+      return {
+        content: data.message?.content ?? "",
+        tokensUsed:
+          typeof data.prompt_eval_count === "number" && typeof data.eval_count === "number"
+            ? data.prompt_eval_count + data.eval_count
+            : data.eval_count || undefined,
+        latencyMs: Date.now() - started,
+      };
+    },
+  };
+}
+
 function ollamaProvider(): Provider {
   const url = process.env.OLLAMA_URL || "http://127.0.0.1:11434";
-  const model = process.env.OLLAMA_MODEL || "llama3.2:3b";
+  const configuredModel = process.env.OLLAMA_MODEL || "llama3.2:3b";
+  const model = configuredModel === OLLAMA_CLOUD_MODEL ? OLLAMA_CLOUD_NAME : configuredModel;
   return {
     name: "ollama",
     model,
     external: false,
     async call(messages, { temperature, maxTokens, jsonMode, timeoutMs }) {
       const started = Date.now();
-      const systemMsg = messages.find((m) => m.role === "system")?.content || "";
-      const userMsgs = messages.filter((m) => m.role !== "system").map((m) => m.content).join("\n");
-      const res = await fetch(`${url}/api/generate`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model,
-          prompt: systemMsg ? `${systemMsg}\n\n${userMsgs}` : userMsgs,
-          stream: false,
-          keep_alive: -1,
-          options: { temperature, num_predict: maxTokens },
-          format: jsonMode ? "json" : undefined,
-        }),
-        signal: AbortSignal.timeout(timeoutMs),
+      const client = new Ollama({
+        host: url,
+        fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(timeoutMs) }),
       });
-      if (!res.ok) throw new Error(`Ollama returned ${res.status}`);
-      const data = await res.json();
-      return { content: data.response || "", tokensUsed: data.eval_count || undefined, latencyMs: Date.now() - started };
+      const data = await client.chat({
+        model,
+        messages: messages.map((message) => ({ role: message.role, content: message.content })),
+        stream: false,
+        think: false,
+        keep_alive: -1,
+        format: jsonMode ? "json" : undefined,
+        options: { temperature, num_predict: maxTokens },
+      });
+      return {
+        content: data.message?.content ?? "",
+        tokensUsed:
+          typeof data.prompt_eval_count === "number" && typeof data.eval_count === "number"
+            ? data.prompt_eval_count + data.eval_count
+            : data.eval_count || undefined,
+        latencyMs: Date.now() - started,
+      };
     },
   };
 }
@@ -176,9 +221,9 @@ function xaiProvider(): Provider {
   };
 }
 
-/** Ordered chain. Local first so the platform costs nothing when Ollama is up. */
+/** Ordered chain. Cloud is first when configured; local inference remains available without a key. */
 function providerChain(): Provider[] {
-  return [ollamaProvider(), groqProvider(), openRouterProvider(), xaiProvider()];
+  return [ollamaCloudProvider(), ollamaProvider(), groqProvider(), openRouterProvider(), xaiProvider()];
 }
 
 const UNAVAILABLE = "AI service temporarily unavailable. No model provider could be reached.";
@@ -221,7 +266,8 @@ export async function executeLLM(
   const { temperature = 0.7, maxTokens = 1024, jsonMode = false, timeoutMs = 60000, allowExternal = true } = options;
   const callOptions = { temperature, maxTokens, jsonMode, timeoutMs };
 
-  // Local-only mode: never send a prompt to an external provider.
+  // Internal-only mode excludes both cloud and third-party external providers.
+  // Existing callers use it to keep prompts on the local machine.
   const chain = allowExternal ? providerChain() : providerChain().filter((provider) => !provider.external);
 
   const failures: string[] = [];
