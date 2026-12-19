@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "HOVIN",
-    "slug": "hovin",
+    "slug": "hotelsvendorsmobileapp",
     "scheme": "hovin",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -91,9 +91,9 @@
         }
       },
       "eas": {
-        "projectId": "ec9544d2-fb7d-4806-95b3-dae26d8893e9"
+        "projectId": "9a64cbe1-fa27-4507-bcc1-b9a48d37f506"
       }
     },
-    "owner": "hotelsvendors.com"
+    "owner": "hotelsvendorsmobileapp"
   }
 }
