@@ -206,7 +206,86 @@ Static asset paths verified in the repository:
 - `public/brand/hovin/app-icon-purple.png`
 - `public/brand/hovin/app-icon-light-grey.png`
 
-Dynamic image sources: `HomeSupplierStrip` receives `listedSuppliers[].image` from `supplierMarks[].logo` (`components/marketing/homepage-editorial.tsx` → `components/marketing/home-hero-portfolio.tsx`); `HomeCategoryOrbit` receives `operatingAreas[].image` from `app/(marketing)/page.tsx`. Their literal runtime paths are data-driven and are recorded as UNRESOLVED below.
+Dynamic image sources: `HomeSupplierStrip` receives supplier images from `supplierMarks[].logo` (`components/marketing/homepage-editorial.tsx` → `components/marketing/home-hero-portfolio.tsx`); `HomeCategoryOrbit` receives `operatingAreas[].image` from `app/(marketing)/page.tsx`. Their literal runtime paths and source chains are resolved below.
+
+## Runtime image source resolution
+
+Resolved read-only from the source at `446b16a7`; no database rows were read or written.
+
+### `operatingAreas[].image`
+
+Source: literal `operatingAreaDefinitions` array in `app/(marketing)/page.tsx`; passed through `buildOperatingAreas()` in the same file and rendered by `HomeCategoryOrbit` from `components/marketing/home-category-orbit.tsx`.
+
+| Code | Area | Source literal image | Resolved image rendered | Repository path |
+|---|---|---|---|---|
+| 01 | Food and Beverage | /category-food-beverage-v2.jpg | /category-food-beverage-v2.jpg | public/category-food-beverage-v2.jpg |
+| 03 | Kitchen equipment | "" | /hero/source/kitchen-cold.jpeg | public/hero/source/kitchen-cold.jpeg |
+| 06 | Maintenance & engineering | /category-engineering-ffe.webp | /category-engineering-ffe.webp | public/category-engineering-ffe.webp |
+| 07 | Furniture | /category-furniture-fixtures-v2.jpg | /category-furniture-fixtures-v2.jpg | public/category-furniture-fixtures-v2.jpg |
+| 08 | Pool and outdoor | "" | /poolside.jpg | public/poolside.jpg |
+| 09 | Linen | "" | /hero/source/linen-store.jpeg | public/hero/source/linen-store.jpeg |
+| 10 | Packaging and disposables | "" | /category-supplier-catalogue.png | public/category-supplier-catalogue.png |
+| 11 | Housekeeping | /category-housekeeping.png | /category-housekeeping.png | public/category-housekeeping.png |
+
+The empty literals are intentional. They resolve through `POOL_FALLBACK` in `components/marketing/home-category-orbit.tsx`: `03` uses `/hero/source/kitchen-cold.jpeg`, `08` uses `/poolside.jpg`, `09` uses `/hero/source/linen-store.jpeg`, and `10` uses `/category-supplier-catalogue.png`.
+
+### `supplierMarks[].logo` and supplier strip images
+
+Source: `data/registry-supplier-logos.json`, filtered by the literal `CURATED_HOME_SUPPLIER_NAMES` list in `lib/registry/registry-supplier-logos.ts`, returned by `getHomepageCuratedSupplierMarks()`, passed as `supplierMarks` by `app/(marketing)/page.tsx`, mapped to `HomeSupplierStrip` in `components/marketing/homepage-editorial.tsx`, and rendered by `components/marketing/home-hero-portfolio.tsx`.
+
+| Supplier name | Literal logo/image path | Repository path |
+|---|---|---|
+| SinaCola Soft Drinks Company | `/assets/suppliers/sinacola-soft-drinks-company.png` | `public/assets/suppliers/sinacola-soft-drinks-company.png` |
+| Taiba Farms / Taiba Chicken | `/assets/suppliers/taiba-farms-taiba-chicken.png` | `public/assets/suppliers/taiba-farms-taiba-chicken.png` |
+| Dainty Foods (Al-Tawheed Poultry Products) | `/assets/suppliers/dainty-foods-al-tawheed-poultry-products.png` | `public/assets/suppliers/dainty-foods-al-tawheed-poultry-products.png` |
+| Al-Arabia Co. (Farm Freez) | `/assets/suppliers/al-arabia-co-farm-freez.webp` | `public/assets/suppliers/al-arabia-co-farm-freez.webp` |
+| Foodina (Ismailia Food Industries Co.) | `/assets/suppliers/foodina-ismailia-food-industries-co.png` | `public/assets/suppliers/foodina-ismailia-food-industries-co.png` |
+| El Marwa for Food Industries | `/assets/suppliers/el-marwa-for-food-industries.png` | `public/assets/suppliers/el-marwa-for-food-industries.png` |
+| Regina Company for Pasta Industries | `/assets/suppliers/regina-company-for-pasta-industries.png` | `public/assets/suppliers/regina-company-for-pasta-industries.png` |
+| Egyptian Swiss Group | `/assets/suppliers/egyptian-swiss-group.png` | `public/assets/suppliers/egyptian-swiss-group.png` |
+| Wakalex for Industry and Trade Co. | `/assets/suppliers/wakalex-for-industry-and-trade-co.png` | `public/assets/suppliers/wakalex-for-industry-and-trade-co.png` |
+| Arabian Milling & Food Industries | `/assets/suppliers/arabian-milling-food-industries.png` | `public/assets/suppliers/arabian-milling-food-industries.png` |
+| Raya FMCG | `/assets/suppliers/raya-fmcg.png` | `public/assets/suppliers/raya-fmcg.png` |
+| TCL Overseas (Technical Chemical Laboratories) | `/assets/suppliers/tcl-overseas-technical-chemical-laboratories.png` | `public/assets/suppliers/tcl-overseas-technical-chemical-laboratories.png` |
+| Intercare Egypt | `/assets/suppliers/intercare-egypt.jpg` | `public/assets/suppliers/intercare-egypt.jpg` |
+| Flora – Pyramids Paper Mills S.A.E | `/assets/suppliers/flora-pyramids-paper-mills-s-a-e.png` | `public/assets/suppliers/flora-pyramids-paper-mills-s-a-e.png` |
+| Dandy Tissue | `/assets/suppliers/dandy-tissue.png` | `public/assets/suppliers/dandy-tissue.png` |
+| Glory For Paper Tissues | `/assets/suppliers/glory-for-paper-tissues.png` | `public/assets/suppliers/glory-for-paper-tissues.png` |
+| Amreya Linens | `/assets/suppliers/amreya-linens.png` | `public/assets/suppliers/amreya-linens.png` |
+| Master Nile | `/assets/suppliers/master-nile.png` | `public/assets/suppliers/master-nile.png` |
+| Fathy Mahmoud - Egyptian German Porcelain | `/assets/suppliers/fathy-mahmoud-egyptian-german-porcelain.png` | `public/assets/suppliers/fathy-mahmoud-egyptian-german-porcelain.png` |
+| Compac Glass Engineering Industries S.A.E | `/assets/suppliers/compac-glass-engineering-industries-s-a-e.png` | `public/assets/suppliers/compac-glass-engineering-industries-s-a-e.png` |
+| Cairo Marketing Company (CMC) | `/assets/suppliers/cairo-marketing-company-cmc.png` | `public/assets/suppliers/cairo-marketing-company-cmc.png` |
+| KEF - Kitchen Equipment Factory | `/assets/suppliers/kef-kitchen-equipment-factory.png` | `public/assets/suppliers/kef-kitchen-equipment-factory.png` |
+| Mayekawa Egypt (Mycom Egypt) | `/assets/suppliers/mayekawa-egypt-mycom-egypt.png` | `public/assets/suppliers/mayekawa-egypt-mycom-egypt.png` |
+| Hanimex | `/assets/suppliers/hanimex.png` | `public/assets/suppliers/hanimex.png` |
+| Hellen's Group | `/assets/suppliers/hellens.png` | `public/assets/suppliers/hellens.png` |
+| Reef Food Industries | `/assets/suppliers/reef-food-industries.webp` | `public/assets/suppliers/reef-food-industries.webp` |
+
+### Computed-but-not-rendered `listedSuppliers` chain
+
+`app/(marketing)/page.tsx` also computes `listedSuppliers={getListedSupplierPhotos()}`. The current strip is not passed that value: `components/marketing/homepage-editorial.tsx` passes `supplierMarks.map(...)` to `HomeSupplierStrip`. For completeness, `getListedSupplierPhotos()` in `lib/registry/listed-supplier-photos.ts` reads `data/supplier-visuals-curated.json` and calls `supplierImageFor()` from `lib/registry/supplier-visuals.ts`, which reads the first image from `data/supplier-visuals.json` for rows with `decision: keep` and `strict: true`.
+
+| Supplier name | Literal image path | Repository path |
+|---|---|---|
+| A2Z for Furniture | `/suppliers/reg-a2z-for-furniture-ffe-furnitur/hero-e4cff7cf6ad5.webp` | `public/suppliers/reg-a2z-for-furniture-ffe-furnitur/hero-e4cff7cf6ad5.webp` |
+| Bubbly | `/suppliers/reg-bubbly-housekeeping/hero-d8aa61e73491.webp` | `public/suppliers/reg-bubbly-housekeeping/hero-d8aa61e73491.webp` |
+| Chairs & Co | `/suppliers/reg-chairs-co-ffe-furnitur/hero-2092fd443075.webp` | `public/suppliers/reg-chairs-co-ffe-furnitur/hero-2092fd443075.webp` |
+| Compac Glass Engineering Industries S.A.E | `/suppliers/reg-compac-glass-engineering-industries-s-a-e-tableware-bu/hero-f321a2a15fb4.webp` | `public/suppliers/reg-compac-glass-engineering-industries-s-a-e-tableware-bu/hero-f321a2a15fb4.webp` |
+| Dark Solution Coffee | `/suppliers/reg-dark-solution-coffee-food-beverag/hero-14996b47b8c7.webp` | `public/suppliers/reg-dark-solution-coffee-food-beverag/hero-14996b47b8c7.webp` |
+| El Laith For Packaging and Supplies (Ellaithpacking) | `/suppliers/reg-el-laith-for-packaging-and-supplies-ellaithpacking-packaging-di/hero-52f6c8c27b2c.webp` | `public/suppliers/reg-el-laith-for-packaging-and-supplies-ellaithpacking-packaging-di/hero-52f6c8c27b2c.webp` |
+| Genius For Engineering and Plastic Industries | `/suppliers/reg-genius-for-engineering-and-plastic-industries-packaging-di/hero-63238ef77c6b.webp` | `public/suppliers/reg-genius-for-engineering-and-plastic-industries-packaging-di/hero-63238ef77c6b.webp` |
+| Juno Pack | `/suppliers/reg-juno-pack-packaging-di/hero-c5058a5debb9.webp` | `public/suppliers/reg-juno-pack-packaging-di/hero-c5058a5debb9.webp` |
+| KKE Chemicals | `/suppliers/reg-kke-chemicals-housekeeping/hero-02413f7dc2f7.webp` | `public/suppliers/reg-kke-chemicals-housekeeping/hero-02413f7dc2f7.webp` |
+| Misr Elhegaz | `/suppliers/reg-misr-elhegaz-packaging-di/hero-5237a5090f3e.webp` | `public/suppliers/reg-misr-elhegaz-packaging-di/hero-5237a5090f3e.webp` |
+| Mostafa Mahmoud Tableware | `/suppliers/reg-mostafa-mahmoud-tableware-packaging-di/hero-f287d4e76858.webp` | `public/suppliers/reg-mostafa-mahmoud-tableware-packaging-di/hero-f287d4e76858.webp` |
+| Nabae El Neel (OuDek) | `/suppliers/reg-nabae-el-neel-oudek-food-beverag/hero-10f510d14fc5.webp` | `public/suppliers/reg-nabae-el-neel-oudek-food-beverag/hero-10f510d14fc5.webp` |
+| Packhouse | `/suppliers/reg-packhouse-packaging-di/hero-4b7a8594789b.webp` | `public/suppliers/reg-packhouse-packaging-di/hero-4b7a8594789b.webp` |
+| Zena Tex | `/suppliers/reg-zena-tex-linen-textil/hero-0d38e5a5b49c.webp` | `public/suppliers/reg-zena-tex-linen-textil/hero-0d38e5a5b49c.webp` |
+
+### Removed image UNRESOLVED entries
+
+The prior UNRESOLVED entries for `operatingAreas[].image`, `supplierMarks[].logo`, and supplier-strip images are resolved by the source chains above and are removed from the UNRESOLVED list.
 
 ## Preservation appendix: complete base CSS contents
 
@@ -7860,5 +7939,3 @@ background: var(--pal-charcoal);
 - UNRESOLVED: `--hovin-brand` has a literal value in `app/palette.css` but no consuming selector was found while searching `app/` and `components/`.
 - UNRESOLVED: `--status-ready` has a literal value in `app/palette.css` but no consuming selector was found while searching `app/` and `components/`.
 - UNRESOLVED: `components/marketing/seo/seo-landing-page.module.css` is added by PR #130 and has no file at revision `446b16a7`; searched `components/marketing/seo/` and `git ls-tree 446b16a7 -- components/marketing/seo`.
-- UNRESOLVED: `operatingAreas[].image` and `supplierMarks[].logo` resolve through data at runtime; searched `app/(marketing)/page.tsx`, `components/marketing/homepage-editorial.tsx`, `components/marketing/home-hero-portfolio.tsx`, and `components/marketing/home-category-orbit.tsx`.
-- UNRESOLVED: `HomeSupplierStrip`/`HomeHeroPortfolio` data-driven supplier image paths are not statically enumerable from source files alone; searched `components/marketing/home-hero-portfolio.tsx` and `app/(marketing)/page.tsx`.
