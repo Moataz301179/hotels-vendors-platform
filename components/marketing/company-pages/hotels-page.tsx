@@ -5,8 +5,8 @@ import { useLanguage } from '@/lib/i18n/language-context';
 
 const T: ReadonlyArray<readonly [string, string]> = [
   ["Solutions · Hotels", "الحلول · الفنادق"],
-  ["Buy as one organisation, not one property at a time.", "اشترِ كمؤسسة واحدة، لا فندقًا تلو الآخر."],
-  ["Recorded demand across your properties, one specification sent to the market, and approvals, orders and receiving kept on the same record.", "الطلب المسجل في فنادقك، ومواصفة واحدة تُرسل إلى السوق، والاعتمادات والأوامر والاستلام على السجل نفسه."],
+  ["Stop discovering the problem after the invoice arrives.", "لا تكتشف المشكلة بعد وصول الفاتورة."],
+  ["A quoted price is not the contract rate. A full invoice does not prove a full delivery. HotelsVendors keeps the requirement, quote, approval, order and receiving evidence together, so your team can see the difference before money is committed.", "سعر العرض ليس سعر العقد، والفاتورة الكاملة لا تثبت التسليم الكامل. تحفظ HotelsVendors المتطلب والعرض والاعتماد وأمر الشراء ودليل الاستلام معًا، لترى فرقك قبل الالتزام بالمال."],
   ["01", "01"],
   ["Send ", "أرسل مواصفة "],
   ["one", "واحدة"],
@@ -139,7 +139,7 @@ export function HotelsPage() {
 
 <section className="sec sec--dark"><div className="wrap split split--top split--close">
 <div><div className="smark">{t(69)}</div><h2 className="hv">{t(70)}<span className="g">{t(71)}</span>{t(72)}</h2><p className="lead">{t(73)}</p></div>
-<div className="actions actions--stack"><Link className="btn btn--primary" href="/signup?role=hotel">{t(74)}</Link><Link className="btn btn--secondary" href="/solutions">{t(75)}</Link><Link className="btn btn--secondary" href="/security-overview">{t(76)}</Link></div>
+<div className="actions actions--stack"><Link className="btn btn--primary" href="/hotels/signup">{t(74)}</Link><Link className="btn btn--secondary" href="/solutions">{t(75)}</Link><Link className="btn btn--secondary" href="/security-overview">{t(76)}</Link></div>
 </div></section>
 
     
