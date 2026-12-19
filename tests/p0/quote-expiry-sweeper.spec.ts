@@ -5,6 +5,7 @@ const m = vi.hoisted(() => ({
   rfqUpdateMany: vi.fn(),
   rfqFindMany: vi.fn(),
   notify: vi.fn(),
+  assignmentFindMany: vi.fn(),
   deadLetter: vi.fn(),
   queueAdd: vi.fn(),
   queueName: '',
@@ -16,6 +17,7 @@ vi.mock('@/lib/prisma', () => ({
   prisma: {
     procurementQuote: { updateMany: m.quoteUpdateMany },
     rfqRequest: { updateMany: m.rfqUpdateMany, findMany: m.rfqFindMany },
+    orderFunderAssignment: { findMany: m.assignmentFindMany },
   },
 }));
 vi.mock('@/lib/notifications/service', () => ({ notify: m.notify }));
@@ -38,16 +40,17 @@ vi.mock('bullmq', () => ({
   },
 }));
 
-import { createQuoteExpiryWorker, runQuoteExpirySweep, QUOTE_EXPIRY_QUEUE_NAME, QUOTE_EXPIRY_SWEEP_INTERVAL_MS } from '@/lib/queues/quote-expiry';
+import { createQuoteExpiryWorker, runQuoteExpirySweep, escalateTimedOutFunderAssignments, QUOTE_EXPIRY_QUEUE_NAME, QUOTE_EXPIRY_SWEEP_INTERVAL_MS } from '@/lib/queues/quote-expiry';
 
 describe('quote expiry sweeper', () => {
   beforeEach(() => vi.resetAllMocks());
 
   it('flips only supplier-stated future-validUntil SUBMITTED quotes to EXPIRED', async () => {
+    m.assignmentFindMany.mockResolvedValue([]);
     m.quoteUpdateMany.mockResolvedValue({ count: 4 });
     m.rfqUpdateMany.mockResolvedValue({ count: 0 });
     const result = await runQuoteExpirySweep();
-    expect(result).toEqual({ quotesExpired: 4, rfqsExpired: 0, buyersNotified: 0 });
+    expect(result).toEqual({ quotesExpired: 4, rfqsExpired: 0, buyersNotified: 0, funderAssignmentsEscalated: 0 });
     expect(m.quoteUpdateMany.mock.calls[0][0].where).toMatchObject({
       status: 'SUBMITTED', deletedAt: null, validUntil: { not: null, lt: expect.any(Date) },
     });
@@ -114,6 +117,67 @@ describe('quote expiry sweeper', () => {
       repeat: { every: 15 * 60 * 1000 },
       jobId: 'quote-expiry-sweep',
     }));
+  });
+
+  it('escalates a funder assignment only when its selectedAt is past the 24h timeout', async () => {
+    m.assignmentFindMany.mockResolvedValue([]);
+    await escalateTimedOutFunderAssignments();
+    expect(m.assignmentFindMany.mock.calls[0][0].where).toMatchObject({
+      status: 'PENDING',
+      order: { deletedAt: null },
+      selectedAt: { lt: expect.any(Date) },
+    });
+    const cutoff = m.assignmentFindMany.mock.calls[0][0].where.selectedAt.lt as Date;
+    const deltaMs = Date.now() - cutoff.getTime();
+    expect(deltaMs).toBeGreaterThan(23.9 * 60 * 60 * 1000);
+    expect(deltaMs).toBeLessThan(24.1 * 60 * 60 * 1000);
+    expect(deltaMs).toBeGreaterThan(0);
+  });
+
+  it('notifies the hotel requester and the selected funder officer for an escalated referral', async () => {
+    m.assignmentFindMany.mockResolvedValue([{
+      id: 'assignment-a',
+      selectedAt: new Date(Date.now() - 30 * 60 * 60 * 1000), // 30h ago
+      selectedById: 'funder-officer',
+      factoringCompanyId: 'funder-a',
+      order: { id: 'order-a', tenantId: 'hotel-tenant', requesterId: 'buyer-a', orderNumber: 'HV-TEST-01', status: 'SUPPLIER_ACCEPTED', paymentGuaranteed: false },
+    }]);
+    m.notify.mockResolvedValue({ notificationId: 'n1', delivered: true, channel: 'IN_APP' });
+    const outcome = await escalateTimedOutFunderAssignments();
+    expect(m.notify).toHaveBeenCalledTimes(2);
+    expect(m.notify.mock.calls[0][0]).toMatchObject({
+      tenantId: 'hotel-tenant', userId: 'buyer-a', type: 'SYSTEM', channel: 'IN_APP', entityType: 'ORDER_FUNDER_ASSIGNMENT', entityId: 'assignment-a',
+    });
+    expect(m.notify.mock.calls[0][0].subject).toMatch(/24h/);
+    expect(m.notify.mock.calls[1][0]).toMatchObject({
+      tenantId: 'hotel-tenant', userId: 'funder-officer', type: 'SYSTEM', channel: 'IN_APP', entityType: 'ORDER_FUNDER_ASSIGNMENT', entityId: 'assignment-a',
+    });
+    expect(outcome).toEqual({ assignmentsEscalated: 1, recipientsNotified: 2 });
+  });
+
+  it('never escalates a referral whose order is already paid via another funder', async () => {
+    m.assignmentFindMany.mockResolvedValue([{
+      id: 'assignment-a',
+      selectedAt: new Date(Date.now() - 30 * 60 * 60 * 1000),
+      selectedById: 'funder-officer',
+      order: { id: 'order-a', tenantId: 'hotel-tenant', requesterId: 'buyer-a', orderNumber: 'HV-TEST-01', status: 'CONFIRMED', paymentGuaranteed: true },
+    }]);
+    await escalateTimedOutFunderAssignments();
+    expect(m.notify).not.toHaveBeenCalled();
+  });
+
+  it('keeps the sweeper healthy when only one of the two escalation notifications lands', async () => {
+    m.assignmentFindMany.mockResolvedValue([{
+      id: 'assignment-a',
+      selectedAt: new Date(Date.now() - 30 * 60 * 60 * 1000),
+      selectedById: 'funder-officer',
+      order: { id: 'order-a', tenantId: 'hotel-tenant', requesterId: 'buyer-a', orderNumber: 'HV-TEST-01', status: 'SUPPLIER_ACCEPTED', paymentGuaranteed: false },
+    }]);
+    m.notify
+      .mockImplementationOnce(() => Promise.resolve({ notificationId: 'n1', delivered: true, channel: 'IN_APP' as const }))
+      .mockImplementationOnce(() => Promise.reject(new Error('recipient not found')));
+    const outcome = await escalateTimedOutFunderAssignments();
+    expect(outcome).toEqual({ assignmentsEscalated: 1, recipientsNotified: 1 });
   });
 });
 

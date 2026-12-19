@@ -31,6 +31,8 @@ export interface QuoteExpirySweepResult {
   rfqsExpired: number;
   /** Buyer in-app notifications recorded for lapsed RFQs this sweep. */
   buyersNotified: number;
+  /** Funder assignments escalated as still-PENDING past the timeout window. */
+  funderAssignmentsEscalated: number;
 }
 
 /** Conditional lifecycle writers. Exported for direct contract testing. */
@@ -103,10 +105,88 @@ export interface RfqExpiryOutcome {
   buyersNotified: number;
 }
 
+/** A funder's decision window. A `PENDING` assignment older than this is escalated. */
+export const FUNDER_ASSIGNMENT_TIMEOUT_MS = 24 * 60 * 60 * 1000;
+/** Recipients notified per escalated assignment: the hotel requester and the funder's provisioned officer. */
+export const FUNDER_ASSIGNMENT_ESCALATION_RECIPIENTS = ["REQUESTER", "FUNDER_OFFICER"] as const;
+
+export interface FunderAssignmentEscalationOutcome {
+  assignmentsEscalated: number;
+  recipientsNotified: number;
+}
+
+/**
+ * Find `PENDING` funder assignments whose `selectedAt` is older than the
+ * timeout window and escalate them: one in-app record to the hotel requester
+ * and one to the funder's provisioned officer (the selectedById, since that
+ * is the funder-side actor whose console shows the pending referral).
+ * A conditional updateMany means this is read-only — the assignment's status
+ * is not changed; only human attention is. Once the funder decides for real
+ * or the buyer re-assigns, this row ages past the sweep's view naturally.
+ */
+export async function escalateTimedOutFunderAssignments(): Promise<FunderAssignmentEscalationOutcome> {
+  const cutoff = new Date(Date.now() - FUNDER_ASSIGNMENT_TIMEOUT_MS);
+  const timedOut = await prisma.orderFunderAssignment.findMany({
+    where: {
+      status: "PENDING",
+      order: { deletedAt: null },
+      selectedAt: { lt: cutoff },
+    },
+    include: {
+      order: { select: { id: true, tenantId: true, requesterId: true, orderNumber: true, status: true, paymentGuaranteed: true } },
+    },
+    orderBy: { selectedAt: "asc" },
+    take: 100,
+  });
+  if (timedOut.length === 0) return { assignmentsEscalated: 0, recipientsNotified: 0 };
+
+  let recipientsNotified = 0;
+  for (const assignment of timedOut) {
+    const { order } = assignment;
+    if (order.paymentGuaranteed) continue; // Already settled through another path; nothing to escalate.
+    const hoursPending = Math.floor((Date.now() - new Date(assignment.selectedAt).getTime()) / 3_600_000);
+    const escalationBody = `Funder referral for ${order.orderNumber} has been pending a provider decision for ${hoursPending}h (over the 24h window). The commercial record is unchanged; no payment guarantee is in place. Choose a different funder or follow up with the provider directly.`;
+    // Hotel requester — the human whose purchase is blocked.
+    try {
+      await notify({
+        tenantId: order.tenantId,
+        userId: order.requesterId,
+        type: "SYSTEM",
+        channel: "IN_APP",
+        subject: "Funder is taking longer than 24h",
+        body: escalationBody,
+        entityType: "ORDER_FUNDER_ASSIGNMENT",
+        entityId: assignment.id,
+      });
+      recipientsNotified += 1;
+    } catch (error) {
+      console.error("[quote-expiry] funder escalation hotel notification failed:", assignment.id, error);
+    }
+    // Funder provisioned officer — the party the hotel selected.
+    try {
+      await notify({
+        tenantId: order.tenantId,
+        userId: assignment.selectedById,
+        type: "SYSTEM",
+        channel: "IN_APP",
+        subject: "Your funder review is still pending",
+        body: "You have not recorded a provider decision for this referral within the 24h window. Record one now, or the hotel may select a different funder.",
+        entityType: "ORDER_FUNDER_ASSIGNMENT",
+        entityId: assignment.id,
+      });
+      recipientsNotified += 1;
+    } catch (error) {
+      console.error("[quote-expiry] funder escalation funder notification failed:", assignment.id, error);
+    }
+  }
+  return { assignmentsEscalated: timedOut.length, recipientsNotified };
+}
+
 export async function runQuoteExpirySweep(): Promise<QuoteExpirySweepResult> {
   const quotesExpired = await expireQuotes();
   const { rfqsExpired, buyersNotified } = await expireRfqs();
-  return { quotesExpired, rfqsExpired, buyersNotified };
+  const escalation = await escalateTimedOutFunderAssignments();
+  return { quotesExpired, rfqsExpired, buyersNotified, funderAssignmentsEscalated: escalation.assignmentsEscalated };
 }
 
 /** Called on server start from instrumentation.ts alongside the ETA worker. */
