@@ -5,10 +5,23 @@ on:
     paths:
       - "mobile/**"
       - ".github/workflows/hovin-mobile.yml"
+  # Builds are manual or tag-driven on purpose: the Free plan includes only
+  # 15 Android and 15 iOS builds a month, so routine pushes to main must not
+  # consume them.
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which production build to run
+        required: true
+        default: both
+        type: choice
+        options:
+          - both
+          - ios
+          - android
   push:
-    branches: [main]
-    paths:
-      - "mobile/**"
+    tags:
+      - "hovin-v*"
 
 concurrency:
   group: hovin-mobile-${{ github.ref }}
@@ -52,11 +65,12 @@ jobs:
           else
             echo "EAS projectId still placeholder — readiness hard-fail deferred"
           fi
-
-  eas-build:
+  eas-build-ios:
     needs: [mobile-gates]
-    # Build only on push to main to avoid PR forks accidentally triggering EAS.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Manual dispatch (choose both, ios or android) or a hovin-v* tag. Never on a routine push to main.
+    if: |
+      (github.event_name == 'workflow_dispatch' && (inputs.platform == 'both' || inputs.platform == 'ios')) ||
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/hovin-v'))
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -72,20 +86,17 @@ jobs:
       - name: EAS build gate (pre-flight locally and fail closed before submission)
         working-directory: mobile
         env:
-          # EXPO_TOKEN is a GitHub secret the owner must add; until it is set
-          # the build fails closed rather than silently continuing.
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           set -euo pipefail
           if [ -z "${EXPO_TOKEN:-}" ]; then
-            echo "EXPO_TOKEN missing — cannot authenticate EAS. Failing closed so builds never silently skip." >&2
+            echo "EXPO_TOKEN missing - cannot authenticate EAS. Failing closed so builds never silently skip." >&2
             exit 1
           fi
-          # The EAS project ID must be a real UUID (not the placeholder).
           PROJECT_ID=$(node -e "const a=require('./app.json'); process.stdout.write(a.expo?.extra?.eas?.projectId||'')")
           case "$PROJECT_ID" in
             ""|"REPLACE_WITH_EAS_PROJECT_ID")
-              echo "EAS projectId is a placeholder — set expo.extra.eas.projectId via \`eas init\` before running cloud builds." >&2
+              echo "EAS projectId is a placeholder - set expo.extra.eas.projectId via eas init before running cloud builds." >&2
               exit 1 ;;
           esac
           node scripts/release-readiness.mjs
@@ -97,6 +108,49 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: npx eas build --platform ios --profile production --non-interactive --json > eas-ios.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eas-build-ios-urls-${{ github.sha }}
+          path: mobile/eas-ios.json
+
+  eas-build-android:
+    needs: [mobile-gates]
+    # Manual dispatch (choose both, ios or android) or a hovin-v* tag. Never on a routine push to main.
+    if: |
+      (github.event_name == 'workflow_dispatch' && (inputs.platform == 'both' || inputs.platform == 'android')) ||
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/hovin-v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci
+      - name: EAS build gate (pre-flight locally and fail closed before submission)
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${EXPO_TOKEN:-}" ]; then
+            echo "EXPO_TOKEN missing - cannot authenticate EAS. Failing closed so builds never silently skip." >&2
+            exit 1
+          fi
+          PROJECT_ID=$(node -e "const a=require('./app.json'); process.stdout.write(a.expo?.extra?.eas?.projectId||'')")
+          case "$PROJECT_ID" in
+            ""|"REPLACE_WITH_EAS_PROJECT_ID")
+              echo "EAS projectId is a placeholder - set expo.extra.eas.projectId via eas init before running cloud builds." >&2
+              exit 1 ;;
+          esac
+          node scripts/release-readiness.mjs
+      - name: Install EAS CLI
+        working-directory: mobile
+        run: npm install --no-save eas-cli@latest
       - name: Build Android production profile
         working-directory: mobile
         env:
@@ -104,7 +158,5 @@ jobs:
         run: npx eas build --platform android --profile production --non-interactive --json > eas-android.json
       - uses: actions/upload-artifact@v4
         with:
-          name: eas-build-urls-${{ github.sha }}
-          path: |
-            mobile/eas-ios.json
-            mobile/eas-android.json
+          name: eas-build-android-urls-${{ github.sha }}
+          path: mobile/eas-android.json
