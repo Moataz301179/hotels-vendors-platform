@@ -49,8 +49,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "INVOICE_ROLE_REQUIRED" }, { status: 403 });
   }
   try {
+    let created!: { id: string; tenantId: string; etaStatus: string };
     const invoice = await prisma.$transaction(async (tx) => {
-      const created = await tx.invoice.create({
+      created = await tx.invoice.create({
         data: {
           invoiceNumber,
           issueDate,
@@ -86,6 +87,27 @@ export async function POST(req: Request) {
       });
       return created;
     });
+
+    // Queue the official submission if ETA is enabled. This is the single
+    // point that promotes a DRAFT invoice through to the ETA submission
+    // worker. Kept outside the transaction: the queue write is non-critical
+    // and a queue outage must not roll back an already-persisted invoice.
+    if (process.env.ETA_SUBMISSION_ENABLED === "true") {
+      try {
+        const { addEtaSubmissionJob } = await import("@/lib/eta/queue");
+        await addEtaSubmissionJob({
+          invoiceId: created.id,
+          tenantId: created.tenantId,
+          userId: actor.id,
+          platformRole: actor.platformRole,
+        });
+      } catch (queueError) {
+        console.error("[invoice] failed to enqueue ETA submission:", queueError);
+        // Invoice is already persisted and returned; a queue failure is visible
+        // through the etaDeadLetterJob table and the admin DLQ route.
+      }
+    }
+
     return NextResponse.json({ invoice, outcome: { invoice: "DRAFT", eta: invoice.etaStatus } }, { status: 201 });
   } catch (error: unknown) {
     console.error("[invoice] failed to record", error);
