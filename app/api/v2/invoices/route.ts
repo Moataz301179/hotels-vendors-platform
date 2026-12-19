@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
+import { postInvoiceJournal } from "@/lib/accounting/posting";
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
@@ -108,7 +109,31 @@ export async function POST(req: Request) {
       }
     }
 
-    return NextResponse.json({ invoice, outcome: { invoice: "DRAFT", eta: invoice.etaStatus } }, { status: 201 });
+    // Accounting: post the GR/IR debit + AP supplier credit for the recorded
+    // invoice. A posting failure is logged, never rolled back (the invoice is
+    // the commercial record; the journal is the accounting record). Idempotent
+    // via JournalEntry.sourceId.
+    let journalEntryNumber: string | null = null;
+    try {
+      const grn = await prisma.goodsReceiptNote.findFirst({
+        where: { orderId: order.id, tenantId: order.tenantId, deletedAt: null, status: { in: ["ACCEPTED", "PARTIALLY_ACCEPTED"] } },
+        select: { id: true },
+        orderBy: { receivedAt: "desc" },
+      });
+      const posted = await postInvoiceJournal({
+        invoiceId: invoice.id,
+        orderId: order.id,
+        tenantId: order.tenantId,
+        grnId: grn?.id ?? null,
+        subtotal: Number(subtotal),
+        vatAmount: Number(vatAmount),
+        invoiceNumber,
+      });
+      journalEntryNumber = posted.entryId;
+    } catch (postingError) {
+      console.error("[invoice] accounting posting failed (commercial invoice unaffected):", postingError);
+    }
+    return NextResponse.json({ invoice, outcome: { invoice: "DRAFT", eta: invoice.etaStatus }, journalEntryNumber }, { status: 201 });
   } catch (error: unknown) {
     console.error("[invoice] failed to record", error);
     if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
