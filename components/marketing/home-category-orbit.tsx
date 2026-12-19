@@ -13,6 +13,7 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ScrollHeading } from "./scroll-heading";
+import { EditorialReveal } from "./motion-primitives";
 import styles from "./home-category-orbit.module.css";
 
 /* Hotel Supplies Categories — measured 3D orbital carousel.
@@ -199,7 +200,7 @@ export function HomeCategoryOrbit({ areas }: { areas: readonly Area[] }) {
 
   return (
     <section className={styles.root} aria-labelledby="cat-orbit-title">
-      <div className={styles.head}>
+      <EditorialReveal className={styles.head}>
         <ScrollHeading id="cat-orbit-title" className={styles.title} as="h2">
           Hotel supplies categories.
         </ScrollHeading>
@@ -210,7 +211,7 @@ export function HomeCategoryOrbit({ areas }: { areas: readonly Area[] }) {
         <Link href="/catalog" className={styles.all}>
           Browse full catalogue →
         </Link>
-      </div>
+      </EditorialReveal>
 
       {narrow ? (
         <div className={styles.grid} ref={stageRef}>

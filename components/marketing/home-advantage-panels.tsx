@@ -26,6 +26,7 @@ import { useState } from "react";
 
 import { CinemaPlate } from "./cinema-plate";
 import { StackedFeatureCarousel } from "./stacked-feature-carousel";
+import { EditorialReveal, StaggerIndex, StaggerIndexItem } from "./motion-primitives";
 import styles from "./home-advantage-panels.module.css";
 
 type Locale = "en" | "ar";
@@ -521,10 +522,10 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
   return (
     <section className={styles.root} data-section="five-cards" dir={locale === "ar" ? "rtl" : "ltr"}>
       <div className={styles.deckShell}>
-        <h2 className={styles.gridTitle}>{gridTitle}</h2>
-        <div className={styles.govGrid}>
+        <EditorialReveal><h2 className={styles.gridTitle}>{gridTitle}</h2></EditorialReveal>
+        <StaggerIndex className={styles.govGrid}>
           {t.panels.slice(0, 4).map((panel, index) => (
-            <article className={styles.govCell} key={panel.number}>
+            <StaggerIndexItem className={styles.govCell} key={panel.number} as="article">
               <p className={styles.govKicker}>{panel.number}</p>
               <h3 className={styles.govTitle}>{panel.h3}</h3>
               <p className={styles.line}>{panel.line}</p>
@@ -541,10 +542,10 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
                     : "Protected before payment: EGP 442.00 — mayonnaise variance EGP 72.00 + tuna hold EGP 370.00."}
                 </p>
               ) : null}
-            </article>
+            </StaggerIndexItem>
           ))}
-        </div>
-        <article className={styles.fundingShowcase} aria-label="INV-2481">
+        </StaggerIndex>
+        <EditorialReveal className={styles.fundingShowcase} aria-label="INV-2481">
           <div className={styles.fundingCopy}>
             <p className={styles.govKicker}>05</p>
             <h3 className={styles.govTitle}>{fundingTitle}</h3>
@@ -554,7 +555,7 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
             <a className={styles.fundingCta} href="/register?type=hotel">{fundingCta}</a>
           </div>
           <div className={styles.stage}>{<FundingScreen t={t.funding} />}</div>
-        </article>
+        </EditorialReveal>
       </div>
     </section>
   );

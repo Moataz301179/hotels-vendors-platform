@@ -10,14 +10,22 @@ type EditorialRevealProps = {
   children: ReactNode;
   delay?: number;
   className?: string;
+  /** Preserve the HTML role when this wrapper carries a paragraph, list or landmark. */
+  as?: "div" | "p" | "section" | "header";
 };
 
 /* Each wrapper is visible with JS off. Motion only enhances. */
-export function EditorialReveal({ children, className, delay = 0 }: EditorialRevealProps) {
+export function EditorialReveal({ children, className, delay = 0, as = "div" }: EditorialRevealProps) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) {
+    if (as === "p") return <p className={className}>{children}</p>;
+    if (as === "section") return <section className={className}>{children}</section>;
+    if (as === "header") return <header className={className}>{children}</header>;
+    return <div className={className}>{children}</div>;
+  }
+  const MotionTag = motion[as];
   return (
-    <motion.div
+    <MotionTag
       className={className}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -25,7 +33,7 @@ export function EditorialReveal({ children, className, delay = 0 }: EditorialRev
       transition={{ duration: 0.6, ease: editorialEase, delay }}
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }
 
@@ -106,13 +114,19 @@ export function HairlineExpand({ children, className, delay = 0 }: HairlineExpan
 type StaggerIndexProps = {
   children: ReactNode;
   className?: string;
+  as?: "div" | "article" | "li";
 };
 
-export function StaggerIndex({ children, className }: StaggerIndexProps) {
+export function StaggerIndex({ children, className, as = "div" }: StaggerIndexProps) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) {
+    if (as === "article") return <article className={className}>{children}</article>;
+    if (as === "li") return <li className={className}>{children}</li>;
+    return <div className={className}>{children}</div>;
+  }
+  const MotionTag = motion[as];
   return (
-    <motion.div
+    <MotionTag
       className={className}
       initial="hidden"
       whileInView="show"
@@ -123,15 +137,20 @@ export function StaggerIndex({ children, className }: StaggerIndexProps) {
       }}
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }
 
-export function StaggerIndexItem({ children, className }: StaggerIndexProps) {
+export function StaggerIndexItem({ children, className, as = "div" }: StaggerIndexProps) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) {
+    if (as === "article") return <article className={className}>{children}</article>;
+    if (as === "li") return <li className={className}>{children}</li>;
+    return <div className={className}>{children}</div>;
+  }
+  const MotionTag = motion[as];
   return (
-    <motion.div
+    <MotionTag
       className={className}
       variants={{
         hidden: { opacity: 0, y: 16 },
@@ -139,6 +158,6 @@ export function StaggerIndexItem({ children, className }: StaggerIndexProps) {
       }}
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }
