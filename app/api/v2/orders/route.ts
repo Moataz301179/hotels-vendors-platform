@@ -15,7 +15,7 @@ export async function GET(request:Request){
  const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
  try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},'order:read');}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'ORDER_READ_PERMISSION_REQUIRED'},{status:403});throw error;}
  let tenants: {id:string;name:string}[]|undefined;
- let where:{supplierId?:string;tenantId?:string;deletedAt:null};
+ let where:{supplierId?:string;tenantId?:string;deletedAt:null;hotelId?:string};
  // Supplier IDs are not a substitute for tenant scope: a compromised or
  // misconfigured identity must never widen this read across organizations.
  if(user.platformRole==='SUPPLIER') where={supplierId:user.supplierId||'__unassigned__',deletedAt:null}; // an order belongs to the hotel's tenant; a supplier is scoped by its own supplier id
@@ -28,6 +28,14 @@ export async function GET(request:Request){
   if(!tenants.some(tenant=>tenant.id===tenantId))return NextResponse.json({error:'HOTEL_TENANT_NOT_FOUND'},{status:404});
   where={tenantId,deletedAt:null};
  }else where={tenantId:user.tenantId,deletedAt:null};
+ const requestedHotelId=request?.url?new URL(request.url).searchParams.get('hotelId'):null;
+ if(user.platformRole==='HOTEL'&&requestedHotelId){
+  const ownsHotel=await prisma.hotel.findFirst({where:{id:requestedHotelId,tenantId:user.tenantId,deletedAt:null},select:{id:true}});
+  if(!ownsHotel)return NextResponse.json({error:'PROPERTY_NOT_FOUND'},{status:404});
+  // A portfolio actor with a scoped hotelId narrows its read to that property;
+  // the hotel must belong to the same tenant, so this is never a cross-tenant read.
+  where={tenantId:user.tenantId,deletedAt:null,hotelId:requestedHotelId};
+ }
  const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},funderAssignments:{orderBy:{selectedAt:'desc'},take:1,include:{factoringCompany:{select:{name:true}}}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
  return NextResponse.json({orders:orders.map(order=>{
   const invoiceIssued=(order.invoices?.length??0)>0;
