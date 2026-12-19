@@ -121,6 +121,7 @@ jobs:
       OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
       XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
       XAI_MODEL: ${{ vars.XAI_MODEL }}
+      OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
       OLLAMA_URL: ${{ vars.OLLAMA_URL }}
       OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL }}
       # Ana onboarding launcher (app/whatsapp/route.ts) — server-only destination.
@@ -239,6 +240,7 @@ jobs:
             if [ -n "${OPENROUTER_MODEL:-}" ]; then printf 'OPENROUTER_MODEL=%q\n' "$OPENROUTER_MODEL"; fi
             if [ -n "${XAI_API_KEY:-}" ]; then printf 'XAI_API_KEY=%q\n' "$XAI_API_KEY"; fi
             if [ -n "${XAI_MODEL:-}" ]; then printf 'XAI_MODEL=%q\n' "$XAI_MODEL"; fi
+            if [ -n "${OLLAMA_API_KEY:-}" ]; then printf 'OLLAMA_API_KEY=%q\n' "$OLLAMA_API_KEY"; fi
             if [ -n "${OLLAMA_URL:-}" ]; then printf 'OLLAMA_URL=%q\n' "$OLLAMA_URL"; fi
             if [ -n "${OLLAMA_MODEL:-}" ]; then printf 'OLLAMA_MODEL=%q\n' "$OLLAMA_MODEL"; fi
             if [ -n "${ANA_WHATSAPP_NUMBER:-}" ]; then printf 'ANA_WHATSAPP_NUMBER=%q\n' "$ANA_WHATSAPP_NUMBER"; fi

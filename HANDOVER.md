@@ -1,5 +1,14 @@
 # HotelsVendors — Production-Ready Handover
 
+## Ollama Cloud router isolated on the canonical repository — 2026-12-19
+
+- **Source revision:** branch `codex/ollama-cloud-router`, created from official `main` at `42edeeec`.
+- **Changed scope:** `lib/ai/llm.ts` now tries Ollama Cloud first when `OLLAMA_API_KEY` is configured, then local Ollama, Groq, OpenRouter and xAI. Cloud calls use `https://ollama.com`, `glm-5.3-flash` and a server-only bearer header. The production workflow forwards the `OLLAMA_API_KEY` secret, and `.env.example` documents the variable without a value.
+- **Verification evidence:** focused router tests 11/11 pass; `npx tsc --noEmit` is clean; `npx eslint lib/ai/llm.ts tests/p0/llm-provider-router.spec.ts scripts/ollama-smoke.ts` is clean; `git diff --check` is clean.
+- **Not verified here:** this canonical checkout has no `.env.local`, so the live Ollama Cloud smoke was not rerun from this branch. A successful smoke recorded in the older `/Users/Moatazi/hotels-vendors-new` checkout is inherited evidence only and is not proof of this branch or production.
+- **Not performed:** no merge, push, deploy, PM2 action, database action or migration.
+- **Next action:** install the validated key as the GitHub Actions `OLLAMA_API_KEY` secret, then run the smoke command in an approved environment before any production deployment. Deployment still requires a separate owner go-ahead.
+
 ## HOVIN field app · 2026-12-03
 
 Local implementation based on eb4662ba8994eec9a797209677d03d45d72f2426 lives in `hovin/`. The app uses the existing hotel APIs for requests, quote acceptance, approvals, receiving and count observations. The independent Expo app includes the supplied PNGs, English and Arabic screens, a SQLite outbox and a human-confirmed repeated-package matcher.
