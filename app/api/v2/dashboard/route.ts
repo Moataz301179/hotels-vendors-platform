@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { buildProcurementSignals, type SpendRow } from "@/lib/intelligence/procurement-signals";
 import { computeCreditUsedFromLedger, type TxnSum } from "@/lib/finance/credit-ledger";
+import { buildReorderSurface, type ReorderSurfaceResult } from "@/lib/ai/reorder-surface";
 
 const DAY_MS = 86_400_000;
 
@@ -134,6 +135,15 @@ export async function GET() {
     prisma.product.count({ where: { ...supplierScope, deletedAt: null, status: "ACTIVE" } }), prisma.supplier.count({ where: { tenantId: user.tenantId, deletedAt: null, status: "ACTIVE" } }), prisma.shipment.count({ where: { tenantId: user.tenantId, deletedAt: null } }), prisma.factoringRequest.count({ where: { tenantId: user.tenantId, deletedAt: null } }), prisma.opportunity.aggregate({ where: { tenantId: user.tenantId, deletedAt: null, status: { notIn: ["CLOSED", "VERIFIED"] } }, _sum: { potentialImpact: true } })
   ]);
   const hotel = user.platformRole === 'HOTEL' ? await hotelOperations(user) : undefined;
+  // Forecast-driven reorder surface. Built only for the HOTEL role so the
+  // buyer sees the same recommendation the algorithm computes, without
+  // exposing `generateBatchForecast` directly. Failures are soft: an
+  // unavailable forecast never blocks the dashboard.
+  let reorder: ReorderSurfaceResult | null = null;
+  if (user.platformRole === 'HOTEL') {
+    try { reorder = await buildReorderSurface({ tenantId: user.tenantId }); }
+    catch (error) { console.error("[dashboard] reorder surface failed:", error); }
+  }
   return NextResponse.json({
     role: user.platformRole, organizationRole: user.role,
     metrics: {
@@ -141,5 +151,6 @@ export async function GET() {
       realizedSavings: savings._sum.realizedAmount ?? 0, verifiedSavings: savings._sum.verifiedAmount ?? 0, potentialSavings: potential._sum.potentialImpact ?? 0
     },
     ...(hotel ? { hotel } : {}),
+    ...(reorder ? { reorder } : {}),
   });
 }
