@@ -9,10 +9,10 @@ export const metadata = publicPageMetadata(
 );
 
 const routes = [
-  { title: "Hotel purchasing", text: "A property or group that wants to specify demand, approve purchases and record receiving.", href: "/register", action: "Start a hotel workspace", icon: Building2 },
-  { title: "Vendor supply", text: "A business that wants to respond to hospitality requests allocated to it.", href: "/suppliers/signup", action: "Start a vendor workspace", icon: Handshake },
-  { title: "Carrier or funder", text: "A logistics or licensed finance partner. These accounts are provisioned. They are not created from the public form.", href: "mailto:support@hotelsvendors.com", action: "Email partner enquiries", icon: Truck },
-  { title: "Investors", text: "A conversation about the operating model. Figures that are not in production are not presented as results.", href: "/investors", action: "Read the briefing", icon: LineChart },
+  { title: "We buy for one hotel or a group", text: "Bring the properties, the people who approve purchases, and the questions you need answered before the first requirement goes out.", href: "/register", action: "Start a hotel workspace", icon: Building2 },
+  { title: "We supply a hospitality category", text: "Bring your registered business, the categories you actually stock, and the evidence behind each listing. No public trial account is created.", href: "/suppliers/signup", action: "Start a supplier workspace", icon: Handshake },
+  { title: "We move or finance hotel supply", text: "Carrier and funder access is provisioned after review. Each keeps its own operating, credit and funding authority; sending this enquiry creates neither access nor a facility.", href: "mailto:support@hotelsvendors.com", action: "Email partner enquiries", icon: Truck },
+  { title: "We are reviewing the business", text: "Read the operating model and evidence boundary first. Production figures, customer results and funding commitments are not manufactured for an introduction.", href: "/investors", action: "Read the investor briefing", icon: LineChart },
 ];
 
 export default function ContactPage() {
@@ -22,8 +22,8 @@ export default function ContactPage() {
         <div className="shell hv-public-hero-inner">
           <div>
             <p className="eyebrow">Contact</p>
-            <h1>Start with the organisation that owns the work.</h1>
-            <p>HOTELSVENDORS is operated in Egypt for hospitality purchasing. Tell us which side of the record you represent, and use the path that matches it.</p>
+            <h1>Start with the work your organisation already owns.</h1>
+            <p>Tell us which side of a hotel purchase you are on: buying, supplying, moving, funding or reviewing. The right path depends on the organisation and the decision it is allowed to make.</p>
             <div className="hv-public-actions">
               <a className="btn btn-blue" href="mailto:support@hotelsvendors.com">support@hotelsvendors.com <ArrowRight size={16} /></a>
               <Link className="hv-public-text-link" href="/about">About the company</Link>
@@ -34,8 +34,8 @@ export default function ContactPage() {
       <section className="hv-public-section">
         <div className="shell">
           <div className="hv-public-section-head">
-            <div><h2>Choose the enquiry.</h2></div>
-            <p>A workspace request opens setup. A partner or investor enquiry is reviewed by the team. Writing to us does not create an order or a credit line.</p>
+            <div><h2>What are you bringing to the network?</h2></div>
+            <p>A workspace request opens organisation setup. A partner or investor enquiry is reviewed by the team. Neither creates an order, an approval or a credit line.</p>
           </div>
           <div className="hv-public-actor-list">
             {routes.map(({ title, text, href, action, icon: Icon }) => {
@@ -52,6 +52,15 @@ export default function ContactPage() {
                 : <Link className="hv-public-actor" href={href} key={title}>{inner}</Link>;
             })}
           </div>
+        </div>
+      </section>
+      <section className="hv-public-close">
+        <div className="shell">
+          <div>
+            <h2>What happens after you write.</h2>
+            <p>The team checks the organisation and the path you chose. A hotel or supplier then receives the setup route. Carrier, funder and investor conversations stay with the team until access or a commercial scope is agreed in writing.</p>
+          </div>
+          <Link className="btn btn-blue" href="/getting-started">See how setup works <ArrowRight size={16} /></Link>
         </div>
       </section>
     </main>

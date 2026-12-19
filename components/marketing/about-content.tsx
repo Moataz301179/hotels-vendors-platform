@@ -35,6 +35,7 @@ export function AboutContent() {
     <section className={styles.founder} aria-labelledby="founder-title"><div className={styles.container}><Reveal><div className={styles.founderIntro}>
       <p className={styles.eyebrow}>{t("about.founder.eyebrow")}</p>
       <h2 id="founder-title">{t("about.founder.title")}</h2>
+      <p className={styles.founderName}>{t("about.founder.name")}</p>
       <p>{t("about.founder.experience")}</p>
       <p>{t("about.founder.origin")}</p>
       <p>{t("about.founder.today")}</p>

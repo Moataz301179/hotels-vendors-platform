@@ -18,6 +18,19 @@
 
 /* rel3 inner-pages pass */
 .page{--hv-bg-canvas:var(--pal-ivory);--hv-bg-surface:var(--pal-ivory);--about-line:var(--pal-taupe)}
+
+/* Founder block (owner instruction, 2026-12-19): the founder's name renders at
+   normal body size, not as a display heading, and sits directly under the
+   section heading rather than inside it. */
+.founderName {
+  margin: 14px 0 0;
+  color: var(--hv-text-primary);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
 .hero{background:var(--pal-black)}
 .hero h1{color:var(--pal-ivory);font-family:var(--hv-serif);font-weight:500}
 .hero .eyebrow,.hero .lead{color:var(--pal-taupe)}

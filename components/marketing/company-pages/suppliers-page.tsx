@@ -5,8 +5,8 @@ import { useLanguage } from '@/lib/i18n/language-context';
 
 const T: ReadonlyArray<readonly [string, string]> = [
   ["Solutions · Suppliers", "الحلول · الموردون"],
-  ["Qualified demand, not a directory listing.", "طلب مؤهل، لا إدراج في دليل."],
-  ["Complete your operating profile, publish catalogue items for review, and answer the hotel requests assigned to your account.", "أكمل ملفك التشغيلي، وانشر بنود الكتالوج للمراجعة، وأجب طلبات الفنادق المسندة إلى حسابك."],
+  ["Answer the exact request. Protect your commercial position.", "أجب عن الطلب نفسه. واحمِ موقفك التجاري."],
+  ["Incomplete specs waste a quote. A public price thread gives your terms to every competitor. HotelsVendors gives you the allocated line, keeps your answer with the hotel that asked, and records what was ordered without exposing another customer's terms.", "المواصفات الناقصة تهدر العرض، وسلسلة الأسعار العلنية تكشف شروطك لكل منافس. تمنحك HotelsVendors البند المسند، وتحفظ ردك مع الفندق الذي طلب، وتسجل ما تم شراؤه دون كشف شروط عميل آخر."],
   ["01", "01"],
   ["Answer a request that was ", "أجب طلبًا "],
   ["written", "كُتب"],
@@ -133,7 +133,7 @@ export function SuppliersPage() {
 
 <section className="sec sec--dark"><div className="wrap split split--top split--close">
 <div><div className="smark">{t(63)}</div><h2 className="hv">{t(64)}<span className="g">{t(65)}</span>{t(66)}</h2><p className="lead">{t(67)}</p></div>
-<div className="actions actions--stack"><Link className="btn btn--primary" href="/signup?role=vendor">{t(68)}</Link><Link className="btn btn--secondary" href="/solutions">{t(69)}</Link><Link className="btn btn--secondary" href="/security-overview">{t(70)}</Link></div>
+<div className="actions actions--stack"><Link className="btn btn--primary" href="/suppliers/signup">{t(68)}</Link><Link className="btn btn--secondary" href="/solutions">{t(69)}</Link><Link className="btn btn--secondary" href="/security-overview">{t(70)}</Link></div>
 </div></section>
 
     

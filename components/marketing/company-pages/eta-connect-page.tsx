@@ -176,7 +176,7 @@ export function EtaConnectPage() {
 </div></section>
 <section className="sec sec--dark"><div className="wrap split split--top split--close">
 <div><div className="smark">{t(103)}</div><h2 className="hv">{t(104)}<span className="g">{t(105)}</span>{t(106)}</h2><p className="lead">{t(107)}</p></div>
-<div className="actions actions--stack"><Link className="btn btn--primary" href="/signup">{t(108)}</Link><Link className="btn btn--secondary" href="/contact">{t(109)}</Link><Link className="btn btn--secondary" href="/solutions">{t(110)}</Link></div>
+<div className="actions actions--stack"><Link className="btn btn--primary" href="/register">{t(108)}</Link><Link className="btn btn--secondary" href="/contact">{t(109)}</Link><Link className="btn btn--secondary" href="/solutions">{t(110)}</Link></div>
 </div></section>
 
     
