@@ -607,3 +607,8 @@ background: var(--pal-charcoal);
 .statusBar { font-size:15px; padding-top:26px; }
 .screen :is(p,li) { font-size:15px; }
 
+
+/* 2026-12-15: the screen fills the bezel. The phone is a block so .screen
+   stretches to the full inner width instead of shrink-wrapping its content. */
+.phone { display: block; width: 100%; max-width: 290px; }
+.screen { width: 100%; height: 100%; flex: 1 1 auto; }

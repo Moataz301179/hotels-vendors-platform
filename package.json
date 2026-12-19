@@ -105,6 +105,7 @@
     "autoprefixer": "^10.5.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
+    "expo": "~58.0.25",
     "jsdom": "^29.1.1",
     "neonctl": "^2.22.0",
     "playwright": "^1.63.0",

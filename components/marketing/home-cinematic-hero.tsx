@@ -7,9 +7,8 @@ import { useLanguage } from "@/lib/i18n/language-context";
 import styles from "./home-cinematic-hero.module.css";
 
 /* Full-bleed cinematic hero. Uses only existing owner-supplied imagery and
-   the locked palette tokens (--pal-black / --pal-ivory / --pal-taupe).
-   Every motion is gated on prefers-reduced-motion and can be paused (WCAG
-   2.2.2). Crossfade is 1.2s; frames hold for 6s. Solve module is untouched. */
+   the locked palette tokens. One hook: headline, one lead line, two actions.
+   Frame rotation is pausable (WCAG 2.2.2) and gated on prefers-reduced-motion. */
 const FRAMES = [
   { src: "/hero-entrance.jpg", caption: "Hotel entrance. Deliveries checked at the door." },
   { src: "/hero/source/buffet-line.jpeg", caption: "Compare every supplier against the same specification." },
@@ -85,20 +84,11 @@ export function HomeCinematicHero() {
       </div>
 
       <div className={styles.content}>
-        <p className={styles.eyebrow}>
-          <span className={styles.eyebrowMark} aria-hidden="true" />
-          {T(
-            "The procurement network for Egyptian hospitality",
-            "شبكة التوريد لقطاع الضيافة في مصر",
-          )}
-        </p>
-
         <h1 id="cinema-title" className={styles.title}>
-          {T("Control your margins.", "تحكّم في هوامشك.")}
-          <br />
-          <span className={styles.titleAccent}>
-            {T("Accelerate your cash flow.", "سرّع تدفّقك النقدي.")}
-          </span>
+          {T(
+            "Control your margins. Accelerate your cash flow.",
+            "تحكّم في هوامشك. سرّع تدفّقك النقدي.",
+          )}
         </h1>
 
         <p className={styles.lead}>
@@ -116,12 +106,6 @@ export function HomeCinematicHero() {
             {T("Join as a Supplier", "انضم كمورد")}
           </Link>
         </div>
-
-        <ul className={styles.proof} aria-label={T("Platform controls", "ضوابط المنصة")}>
-          <li>{T("Contract Rate Match", "مطابقة سعر العقد")}</li>
-          <li>{T("ETA E-Invoice Sync", "مزامنة فاتورة ETA")}</li>
-          <li>{T("HOVIN Dock Lock", "قفل رصيف HOVIN")}</li>
-        </ul>
       </div>
 
       <div className={styles.frameNav} aria-label={T("Hero images", "صور البطل")}>
@@ -146,11 +130,6 @@ export function HomeCinematicHero() {
             {paused ? T("Play", "تشغيل") : T("Pause", "إيقاف")}
           </button>
         ) : null}
-      </div>
-
-      <div className={styles.scrollCue} aria-hidden="true">
-        <span className={styles.scrollLine} />
-        <span>{T("Scroll to explore", "مرّر للاستكشاف")}</span>
       </div>
     </section>
   );

@@ -18,7 +18,10 @@ import { buildEtaTaxBreakdown } from "./tax-breakdown";
 const RULES = {
   UUID_REQUIRED: true,
   UUID_FORMAT: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
-  VALID_STATUSES: ["ACCEPTED", "VALIDATED"] as const,
+  // EtaStatus has no VALIDATED member — that value belongs to Invoice.status.
+  // Keeping it here would make this rule reference a state the database cannot
+  // store, masking the real status vocabulary drift instead of fixing it.
+  VALID_STATUSES: ["ACCEPTED"] as const,
   SIGNATURE_REQUIRED: true,
   AMOUNT_TOLERANCE_MINOR_UNITS: 1, // 0.01 EGP, compared as integer minor units
 };
@@ -91,7 +94,7 @@ export async function validateForFactoring(invoiceId: string): Promise<EtaValida
     return {
       valid: false,
       code: "ETA_STATUS_INVALID",
-      message: `ETA status is '${invoice.etaStatus}'. Must be ACCEPTED or VALIDATED for factoring.`,
+      message: `ETA status is '${invoice.etaStatus}'. Must be ACCEPTED for factoring.`,
     };
   }
 

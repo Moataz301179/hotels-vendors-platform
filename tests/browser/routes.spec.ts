@@ -13,31 +13,54 @@ test('public chrome uses a charcoal header, a dark footer and no rejected homepa
   await expect(header).toBeVisible();
   await expect(footer).toBeVisible();
   const parseBg = (value: string) => {
-    // CSS Color 4 serializes via oklch()/lab() with an alpha after '/'; legacy
-    // browsers serialize rgba()/rgb(). Neither form is asserted; only the
-    // approved rules are checked: a dark charcoal token and a non-transparent
-    // (alpha > 0) surface.
-    const alphaMatch = value.match(/\/\s*([0-9.]+)\s*$/);
-    if (alphaMatch) return { alpha: Number(alphaMatch[1]), rgb: null };
-    // 3- or 4-argument rgba()/rgb() — alpha defaults to 1 when omitted.
-    const rgba = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?\)/);
-    if (!rgba) throw new Error(`Unexpected header/footer background syntax: ${value}`);
-    const alpha = rgba[4] !== undefined ? Number(rgba[4]) : 1;
-    return { alpha, rgb: [Number(rgba[1]), Number(rgba[2]), Number(rgba[3])] };
+    // CSS Color 4 serializes in one of three shapes:
+    //   oklch(... / a)  |  color(srgb r g b / a)  |  legacy rgb[a](r, g, b, a?)
+    // Only the approved contract is enforced: non-transparent alpha, and (when
+    // the channel values are extractable) the dark-charcoal tone.
+    const slash = value.match(/\/\s*([0-9.]+)\s*\)?\s*$/);
+    if (slash) {
+      // alpha present via the slash form (oklch, lab, color(srgb ...))
+      const alpha = Number(slash[1]);
+      const fn = value.slice(0, value.indexOf("(")).trim();
+      if (fn === "color") {
+        // color(srgb r g b / a) — channels are 0..1 floats
+        const nums = value.slice(value.indexOf("(") + 1).match(/([0-9.]+)/g) ?? [];
+        const rgb = nums.slice(0, 3).map(Number).map((v) => v * 255);
+        if (rgb.length === 3 && rgb.every((v) => !Number.isNaN(v))) return { alpha, rgb };
+      }
+      if (fn === "rgb" || fn === "rgba") {
+        const nums = value.slice(value.indexOf("(") + 1).match(/([0-9.]+)/g) ?? [];
+        const rgb = nums.slice(0, 3).map(Number);
+        if (rgb.length === 3 && rgb.every((v) => !Number.isNaN(v))) return { alpha, rgb };
+      }
+      // oklch/lab and other perceptual spaces: alpha is still meaningful, tone
+      // cannot be read here, so rgb=null and the tone assertion is skipped.
+      return { alpha, rgb: null };
+    }
+    // No slash: legacy rgb()/rgba() with comma-separated arguments.
+    const legacy = value.match(/rgba?\(([^)]+)\)/);
+    if (legacy) {
+      const parts = legacy[1].split(",").map((v) => Number(v.trim()));
+      if (parts.length >= 3 && parts.every((v) => !Number.isNaN(v))) {
+        return { alpha: parts[3] !== undefined ? parts[3] : 1, rgb: parts.slice(0, 3) };
+      }
+    }
+    throw new Error(`Unexpected header/footer background syntax: ${value}`);
   };
-  const verifyBg = async (locator: Locator, tone: 'light' | 'dark') => {
+  const verifyBg = async (locator: Locator) => {
     const value = await locator.evaluate((el) => getComputedStyle(el).backgroundColor);
     const { alpha, rgb } = parseBg(value);
     expect(alpha).toBeGreaterThan(0);
     // Approved design contract (homepage rebuild): charcoal header, dark
     // charcoal footer. No exact rgb() output is asserted, only the tone:
-    // light = R,G,B all above 200; dark = all below the #6E6E6E threshold.
+    // dark = R,G,B all below the #6E6E6E threshold. Both header and footer
+    // are dark, so a single tone parameter is unnecessary.
     if (rgb) {
-      [0, 1, 2].forEach((i) => (tone === 'light' ? expect(rgb[i]).toBeGreaterThan(200) : expect(rgb[i]).toBeLessThan(110)));
+      [0, 1, 2].forEach((i) => expect(rgb[i]).toBeLessThan(110));
     }
   };
-  await verifyBg(header, 'dark');
-  await verifyBg(footer, 'dark');
+  await verifyBg(header);
+  await verifyBg(footer);
   await expect(page.locator('body')).not.toContainText('Take the receiving work with you');
   await expect(page.locator('body')).not.toContainText('Before you get started');
   await expect(page.locator('body')).not.toContainText('Do not fill the gap with invented data');

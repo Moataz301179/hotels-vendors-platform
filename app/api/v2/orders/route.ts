@@ -89,13 +89,21 @@ export async function PATCH(req:Request){
   const etaClearance=await prisma.invoice.findFirst({where:{orderId:order.id,tenantId:order.tenantId,deletedAt:null,etaStatus:"ACCEPTED",etaUuid:{not:null},digitalSignature:{not:null}},select:{id:true}});
   if(!etaClearance)return NextResponse.json({error:'ETA_CLEARANCE_REQUIRED',message:'An ETA-accepted, digitally signed invoice is required before this transition.'},{status:409});
  }
+ // G10 defence in depth: a money-bearing transition requires server-verified
+ // guarantee evidence, never a client assertion or a role check alone.
+ if(["CONFIRMED","IN_TRANSIT","DELIVERED"].includes(b.status)&&!order.paymentGuaranteed){
+  return NextResponse.json({error:'PAYMENT_GUARANTEE_REQUIRED'},{status:409});
+ }
  // The binding release (APPROVED → CONFIRMED) persists the notification/outbox
  // intent in the SAME transaction as the status change, audit entry and
  // network-ledger entry. Dispatch runs only after commit.
  let releaseIntentId: string | null = null;
  const result=await prisma.$transaction(async tx=>{
   const acceptanceData=b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id,supplierAcceptedAt:new Date()}:{};
-  const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,deletedAt:null},data:{status:b.status,...(estimatedDelivery?{estimatedDelivery}:{}),...acceptanceData}});
+  // The guarantee guard is part of the conditional write, so a concurrent
+  // revocation cannot let this transition commit on stale read state.
+  const guaranteeGuard=["CONFIRMED","IN_TRANSIT","DELIVERED"].includes(b.status)?{paymentGuaranteed:true}:{};
+  const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,deletedAt:null,...guaranteeGuard},data:{status:b.status,...(estimatedDelivery?{estimatedDelivery}:{}),...acceptanceData}});
   if(changed.count===1){const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'STATUS_CHANGED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{from:order.status,to:b.status,...(estimatedDelivery?{estimatedDelivery:estimatedDelivery.toISOString()}:{}),...(b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id}:{})}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'STATUS_CHANGED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_WORKSPACE_WRITE',payload:{from:order.status,to:b.status,estimatedDelivery:estimatedDelivery?.toISOString()??null},auditLogId});
    // The fee is the supplier's: 1% of the merchandise subtotal, recorded on the
    // order at placement (feeBase, appliedFeeRate, feeAmount) and invoiced to the

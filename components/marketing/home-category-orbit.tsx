@@ -36,11 +36,11 @@ type Area = {
   imageAlt: string;
 };
 
-const CARD_W = 224;
-const CARD_H = 162; // rectangular overall (image zone + label band)
-const RX_MAX = 465;
-const RY_MAX = 295;
-const RZ = 140;
+const CARD_W = 274;
+const CARD_H = 170; // rectangular overall (image zone + label band)
+const RX_MAX = 490;
+const RY_MAX = 334;
+const RZ = 0;
 const BASE_SPEED = 0.0075; // deg per ms (~48s per revolution), eased in/out
 
 const POOL_FALLBACK: Record<string, { src: string; alt: string }> = {
@@ -61,7 +61,7 @@ function CardFace({ area }: { area: Area }) {
     <>
       <span className={styles.media}>
         {img ? (
-          <Image src={img.src} alt={img.alt} fill sizes="224px" className={styles.thumb} />
+          <Image src={img.src} alt={img.alt} fill sizes="280px" className={styles.thumb} />
         ) : (
           <span className={styles.placeholder} aria-hidden="true">
             {area.code}
@@ -104,11 +104,11 @@ function OrbitCard({
   const x = useTransform(world, (a) => Math.cos(rad(a)) * geom.rx - geom.cardW / 2);
   const y = useTransform(world, (a) => Math.sin(rad(a)) * geom.ry - geom.cardH / 2);
   const z = useTransform(world, (a) => Math.sin(rad(a)) * RZ);
-  const rotateY = useTransform(world, (a) => -Math.cos(rad(a)) * 16);
-  const rotateX = useTransform(world, (a) => -Math.sin(rad(a)) * 3);
+  const rotateY = useTransform(world, (a) => -Math.cos(rad(a)) * 55);
+  const rotateX = useTransform(world, () => 0);
   const opacity = useTransform(
     world,
-    (a) => 0.62 + ((Math.sin(rad(a)) + 1) / 2) * 0.38,
+    (a) => 0.78 + ((Math.sin(rad(a)) + 1) / 2) * 0.22,
   );
 
   const lift = useMotionValue(0);
@@ -181,7 +181,7 @@ export function HomeCategoryOrbit({ areas }: { areas: readonly Area[] }) {
     cardW: CARD_W * s,
     cardH: CARD_H * s,
   };
-  const stageH = geom.ry * 2 + geom.cardH * 1.3 + 24 * s;
+  const stageH = geom.ry * 2 + geom.cardH * 1.2 + 4 * s;
 
   const angle = useMotionValue(90); // start with a card front-centre
   const speedRef = useRef(reduce ? 0 : BASE_SPEED);

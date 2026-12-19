@@ -173,7 +173,6 @@ export function HomeSupplierStrip({ listedSuppliers }: { listedSuppliers: Listed
           </div>
         </div>
       </div>
-      <HomeAudience />
     </section>
   );
 }
@@ -184,21 +183,3 @@ export function HomeJoinNetwork() {
   return <section className={styles.join} data-section="join-network"><div className={styles.stripInner}><h2 className={styles.stripTitle}>{T("One requirement. Every supplier priced against the same specification.", "متطلب واحد. كل مورد يُسعّر مقابل المواصفة نفسها.")}</h2><div className={styles.joinCtas}><Link href="/register?type=hotel">{T("Open a hotel account", "افتح حساب فندق")}</Link><Link href="/register?type=supplier">{T("Join the supplier network", "انضم إلى شبكة الموردين")}</Link></div></div></section>;
 }
 
-export function HomeAudience() {
-  const { isArabic: ar } = useLanguage();
-  const T = (en: string, arText: string) => (ar ? arText : en);
-  return (
-    <div className={styles.belowFold}>
-      <div className={styles.infoGrid} aria-label={T("Who HotelsVendors is for", "لمن صُممت HotelsVendors")}>
-        <article className={styles.infoPanel}>
-          <h2>{T("One controlled route from need to receipt.", "مسار منضبط واحد من الاحتياج إلى الاستلام.")}</h2>
-          <span>{T("Plan across properties, approve before spend and receive against the same order record.", "خطط عبر العقارات، واعتمد قبل الإنفاق، واستلم مقابل سجل الطلب نفسه.")}</span>
-        </article>
-        <article className={styles.infoPanel}>
-          <h2>{T("Clear requirements. Traceable fulfilment.", "متطلبات واضحة. تنفيذ قابل للتتبع.")}</h2>
-          <span>{T("Suppliers, carriers and funders work from the purchase record without replacing hotel authority.", "يعمل الموردون والناقلون والممولون من سجل الشراء دون استبدال صلاحيات الفندق.")}</span>
-        </article>
-      </div>
-    </div>
-  );
-}

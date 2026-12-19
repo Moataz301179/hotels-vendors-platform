@@ -4,6 +4,11 @@ import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { AnaWhatsAppLauncher } from "@/components/marketing/ana-whatsapp-launcher";
 
+/**
+ * Site-wide defaults only. Canonicals and hreflang sets belong to individual
+ * pages: publishing one homepage canonical here was making every public route
+ * look like a duplicate of the homepage.
+ */
 export const metadata: Metadata = {
   title: "HOTELSVENDORS. Hotel procurement in Egypt",
   description:
@@ -14,7 +19,7 @@ export const metadata: Metadata = {
     "hotel supply chain management Egypt",
     "ETA e-invoicing compliance",
     "hospitality vendor marketplace",
-    " Sharm El-Sheikh hotel suppliers",
+    "Sharm El-Sheikh hotel suppliers",
     "Hurghada resort procurement",
     "digital invoice Egypt",
     "تجهيزات الفنادق بالجملة",
@@ -29,7 +34,6 @@ export const metadata: Metadata = {
       "Connect hotel purchasing with suppliers, compare commercial terms and follow the purchase through delivery.",
     type: "website",
     locale: "en_EG",
-    alternateLocale: "ar_EG",
   },
   twitter: {
     card: "summary_large_image",
@@ -37,15 +41,9 @@ export const metadata: Metadata = {
     description:
       "Evidence-backed procurement signals, savings opportunities and commercial connections across the hospitality network.",
   },
-  alternates: {
-    canonical: "https://www.hotelsvendors.com",
-    // Only languages with a real route may be declared. There is no /ar route,
-    // so declaring one would publish a broken hreflang set that Google ignores.
-    languages: {
-      "en": "/",
-    },
-  },
 };
+
+const ORGANIZATION_ID = "https://www.hotelsvendors.com/#organization";
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -58,7 +56,7 @@ const JSON_LD = {
       "description":
         "Hospitality procurement network connecting hotels, suppliers, carriers and external funders.",
       "inLanguage": "en",
-      "publisher": { "@id": "https://www.hotelsvendors.com/#organisation" },
+      "publisher": { "@id": ORGANIZATION_ID },
     },
     {
       "@type": "SearchAction",
@@ -71,55 +69,63 @@ const JSON_LD = {
       "query-input": "required name=search_term_string",
     },
     {
-      "@type": "Organisation",
-      "@id": "https://www.hotelsvendors.com/#organisation",
-  "name": "HOTELSVENDORS",
-  "legalName": "Hotels Vendors",
-  "taxID": "704226146",
-  "identifier": {
-    "@type": "PropertyValue",
-    "name": "Unified Commercial Registry Number",
-    "value": "105300900196948"
-  },
-  "url": "https://hotelsvendors.com",
-  "logo": "https://hotelsvendors.com/logo-white.svg",
-  "description": "A hospitality business network connecting hotels, suppliers, carriers and external funders, with a Virtual Shadow for evidence-backed commercial opportunities.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "EG",
-    "addressLocality": "Cairo"
-  },
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "Sharm El-Sheikh"
+      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
+      "name": "HOTELSVENDORS",
+      "legalName": "Hotels Vendors",
+      "taxID": "704226146",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Unified Commercial Registry Number",
+        "value": "105300900196948",
+      },
+      "url": "https://www.hotelsvendors.com",
+      "logo": "https://www.hotelsvendors.com/logo-white.svg",
+      "description":
+        "A hospitality business network connecting hotels, suppliers, carriers and external funders, with a Virtual Shadow for evidence-backed commercial opportunities.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "EG",
+        "addressLocality": "Cairo",
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Sharm El-Sheikh" },
+        { "@type": "City", "name": "Hurghada" },
+        { "@type": "City", "name": "Cairo" },
+        { "@type": "City", "name": "Alexandria" },
+      ],
+      "sameAs": [
+        "https://linkedin.com/company/hotelsvendors",
+        "https://twitter.com/hotelsvendors",
+      ],
+      "knowsAbout": [
+        "B2B Hospitality Procurement",
+        "Egyptian Tax Authority E-Invoicing",
+        "Reverse Factoring",
+        "Hotel Supply Chain Management",
+        "Coastal Logistics Egypt",
+      ],
     },
     {
-      "@type": "City",
-      "name": "Hurghada"
+      "@type": "LocalBusiness",
+      "@id": "https://www.hotelsvendors.com/#localbusiness",
+      "parentOrganization": { "@id": ORGANIZATION_ID },
+      "name": "HOTELSVENDORS",
+      "url": "https://www.hotelsvendors.com",
+      "image": "https://www.hotelsvendors.com/hero-clean-960.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "EG",
+        "addressLocality": "Cairo",
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Cairo" },
+        { "@type": "City", "name": "Hurghada" },
+        { "@type": "City", "name": "Sharm El-Sheikh" },
+        { "@type": "City", "name": "Alexandria" },
+      ],
     },
-    {
-      "@type": "City",
-      "name": "Cairo"
-    },
-    {
-      "@type": "City",
-      "name": "Alexandria"
-    }
   ],
-  "sameAs": [
-    "https://linkedin.com/company/hotelsvendors",
-    "https://twitter.com/hotelsvendors"
-  ],
-  "knowsAbout": [
-    "B2B Hospitality Procurement",
-    "Egyptian Tax Authority E-Invoicing",
-    "Reverse Factoring",
-    "Hotel Supply Chain Management",
-    "Coastal Logistics Egypt"
-  ]
-    }
-  ]
 };
 
 export default function MarketingLayout({

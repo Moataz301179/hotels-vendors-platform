@@ -2,13 +2,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const m = vi.hoisted(() => ({
   actor: vi.fn(),
+  onboardingActor: vi.fn(),
   products: vi.fn(),
   orders: vi.fn(),
   invoices: vi.fn(),
   opportunities: vi.fn(),
 }));
 
-vi.mock("@/lib/v2-auth", () => ({ getOnboardingActor: m.actor }));
+vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor, getOnboardingActor: m.onboardingActor }));
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     product: { findMany: m.products },
@@ -41,6 +42,9 @@ describe("tenant operational alerts contract", () => {
   it("returns only tenant-derived inventory, approval, cashflow and intelligence signals", async () => {
     const response = await GET();
     expect(response.status).toBe(200);
+    // An operational read must never use the onboarding-only resolver, which
+    // admits PENDING_VERIFICATION accounts.
+    expect(m.onboardingActor).not.toHaveBeenCalled();
     const body = await response.json();
     expect(body.source).toBe("tenant operational records");
     expect(body.alerts.map((alert: { kind: string }) => alert.kind)).toEqual([

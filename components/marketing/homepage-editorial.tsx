@@ -27,7 +27,6 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
-import "./home-premium.css";
 import { HomeAdvantagePanels } from "./home-advantage-panels";
 import { HomeCinematicHero } from "./home-cinematic-hero";
 import { HomeCategoryOrbit } from "./home-category-orbit";
@@ -379,21 +378,23 @@ export function HomepageEditorial({
       <HomeHovinSection />
 
       {/* 3. Solver — explanation + live showcase example, then the engine */}
-      <div data-section="solver-explainer">
-        <p className={styles.kicker}>{isArabic ? "عرض حي" : "LIVE SOLVER SHOWCASE"}</p>
-        <ScrollHeading className={styles.evidenceTitle}>
-          {isArabic ? "متطلب واحد. خطة واحدة." : "One requirement in. One compliant plan out."}
-        </ScrollHeading>
-        <p className={styles.lead}>
-          {isArabic
-            ? "شغّل العرض أو تقدّم خطوة بخطوة لتتبّع طلب فندقي واحد عبر كل مورد مقابل المواصفة نفسها. التغيير في الكميات فقط؛ أسعار الوحدات وترسية الموردين تبقى مسجّلة كما هي."
-            : "Press Play or step through the run to watch one hotel requirement move across every supplier against the same specification. Each preset changes quantities only; recorded unit prices and supplier awards stay unchanged."}
-        </p>
-        <p className={styles.lead}>
-          {isArabic
-            ? "هذا هو محرك التخصيص المبني بالفعل: ميزانية، حد أدنى للمخزون، ونافذة تسليم — تُعرض جميعها في الجدول أدناه."
-            : "This is the allocation engine as built: a budget cap, a stock minimum and a delivery window, all resolved in the table below."}
-        </p>
+      <div data-section="solver-explainer" className={styles.solverExplainer}>
+        <EditorialReveal className={styles.solverExplainerInner}>
+          <p className={styles.kicker}>{isArabic ? "عرض حي" : "LIVE SOLVER SHOWCASE"}</p>
+          <ScrollHeading className={styles.solverTitle}>
+            {isArabic ? "متطلب واحد. خطة واحدة." : "One requirement in. One compliant plan out."}
+          </ScrollHeading>
+          <p className={styles.lead}>
+            {isArabic
+              ? "شغّل العرض أو تقدّم خطوة بخطوة لتتبّع طلب فندقي واحد عبر كل مورد مقابل المواصفة نفسها. التغيير في الكميات فقط؛ أسعار الوحدات وترسية الموردين تبقى مسجّلة كما هي."
+              : "Press Play or step through the run to watch one hotel requirement move across every supplier against the same specification. Each preset changes quantities only; recorded unit prices and supplier awards stay unchanged."}
+          </p>
+          <p className={styles.lead}>
+            {isArabic
+              ? "هذا هو محرك التخصيص المبني بالفعل: ميزانية، حد أدنى للمخزون، ونافذة تسليم — تُعرض جميعها في الجدول أدناه."
+              : "This is the allocation engine as built: a budget cap, a stock minimum and a delivery window, all resolved in the table below."}
+          </p>
+        </EditorialReveal>
       </div>
       <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
 
@@ -408,7 +409,7 @@ export function HomepageEditorial({
 
       {/* 6. Merged finale — catalogue evidence + registry suppliers + supply
              categories reconciled into one section, last before the footer. */}
-      <div data-section="registry-finale">
+      <div data-section="registry-finale" className={styles.registryFinale}>
         <ScrollHeading className={styles.evidenceTitle}>
           {isArabic ? "معدود من الكتالوج والسجل الخاصين بنا." : "Counted from our own catalogue and registry."}
         </ScrollHeading>

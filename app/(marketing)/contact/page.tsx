@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Building2, Handshake, LineChart, Truck } from "lucide-react";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Contact HOTELSVENDORS",
-  description: "Contact HOTELSVENDORS about a hotel workspace, a vendor workspace, a partner enquiry, or an investor conversation.",
-};
+export const metadata = publicPageMetadata(
+  "Contact HOTELSVENDORS",
+  "Contact HOTELSVENDORS about a hotel workspace, a vendor workspace, a partner enquiry, or an investor conversation.",
+  "/contact",
+);
 
 const routes = [
   { title: "Hotel purchasing", text: "A property or group that wants to specify demand, approve purchases and record receiving.", href: "/register", action: "Start a hotel workspace", icon: Building2 },
