@@ -59,12 +59,12 @@ export async function hasRole(role: string): Promise<boolean> {
 
 export function getDashboardPath(platformRole: string): string {
   const paths: Record<string, string> = {
-    HOTEL: "/hotel",
-    SUPPLIER: "/supplier",
-    FACTORING: "/factoring",
-    SHIPPING: "/carrier",
-    ADMIN: "/admin",
-    MARKETING: "/marketing",
+    HOTEL: "/dashboard",
+    SUPPLIER: "/dashboard",
+    FACTORING: "/dashboard",
+    SHIPPING: "/dashboard",
+    ADMIN: "/dashboard",
+    MARKETING: "/dashboard",
   };
-  return paths[platformRole] || "/hotel";
+  return paths[platformRole] || "/dashboard";
 }
