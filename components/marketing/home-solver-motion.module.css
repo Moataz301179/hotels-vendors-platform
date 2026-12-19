@@ -506,16 +506,68 @@
 .board { border: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent); border-radius: 12px; }
 @media (max-width: 980px) { .copy { position: static; max-height: none; overflow: visible; } }
 
-/* Precision solver summary (2026-12-10): three flat badges above the table,
-   computed from the recorded run inputs. Grounds unchanged. */
-.summaryStrip { grid-area: head; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.summaryStrip span { border: 1px solid var(--pal-taupe); border-radius: 2px; background: var(--pal-charcoal); color: var(--pal-ivory); font-size: 13.5px; font-weight: 700; text-align: center; padding: 10px 12px; font-variant-numeric: tabular-nums; }
-@media (max-width: 719px) { .summaryStrip { grid-template-columns: 1fr; } }
+/* Click-to-reveal solver result (owner instruction, 2026-12-19): the three
+   flat badges previously sat above the table with no connection to it. They
+   are now behind an explicit button so a first-time visitor can skip them.
+   Every number is labelled with what it belongs to and the direction it
+   moved, and the hint row states the figures are the table's own totals. */
+.revealBand { grid-area: auto; display: grid; gap: 10px; margin-block-end: 10px; }
+.revealBtn {
+  width: fit-content;
+  align-self: start;
+  padding: 10px 20px;
+  border: 1px solid var(--pal-taupe);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pal-ivory);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.revealBtn:hover, .revealBtn:focus-visible { background: var(--pal-ivory); color: var(--pal-black); border-color: var(--pal-ivory); }
+.revealBtn:focus-visible { outline: 2px solid var(--pal-ivory); outline-offset: 3px; }
+.revealBtn[aria-expanded="true"] { background: var(--pal-charcoal); border-color: var(--pal-taupe); }
+.summaryReveal {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid color-mix(in srgb, var(--pal-taupe) 50%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--pal-charcoal) 85%, transparent);
+}
+.summaryReveal span {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pal-ivory);
+  font-size: 14px;
+  font-weight: 400;
+  text-align: start;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.revealHintRow {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pal-taupe);
+}
+@media (min-width: 600px) and (max-width: 980px) {
+  .summaryReveal { grid-template-columns: 1fr 1fr; }
+  .revealHintRow { grid-column: 1 / -1; }
+}
 
 /* Precision solver summary placement (2026-12-10): own row above the head
    block; the head block keeps the second row. */
-.summaryStrip { grid-area: auto; }
-.shell { grid-template-areas: "summary summary" "head head" "copy board"; }
+.summaryReveal { grid-area: auto; }
+.shell { grid-template-areas: "reveal reveal" "head head" "copy board"; }
 .headBlock { grid-area: head; }
 
 /* Solver stage legibility (owner instruction, 2026-12-10): stage 0 and 1
@@ -532,8 +584,8 @@
 /* Solver mobile stack (2026-12-10): below 980px the copy column goes full
    width above the board; the plate is a full-width 260px band. */
 @media (max-width: 980px) {
-  .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "summary" "head" "copy" "board"; }
-  .summaryStrip { grid-area: summary; }
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "reveal" "head" "copy" "board"; }
+  .revealBand { grid-area: reveal; }
   .headBlock { grid-area: head; }
   .copy { grid-area: copy; height: auto; }
   .plate { width: 100%; height: 260px; flex: none; }
@@ -600,7 +652,7 @@
 @media (min-width: 720px) and (max-width: 1150px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "summary" "head" "copy" "board";
+    grid-template-areas: "reveal" "head" "copy" "board";
   }
 
   .copy {

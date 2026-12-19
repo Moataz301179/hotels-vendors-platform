@@ -70,6 +70,12 @@ const COPY = {
     capOver: (amount: string) => `${amount} EGP over the budget cap`,
     meetsSummary: (meets: number, total: number) => `${meets} of ${total} lines above the stock minimum`,
     planSummary: (suppliers: number) => `One plan across ${suppliers} awarded suppliers`,
+    revealBtn: "Show what the solver did",
+    hideBtn: "Hide solver result",
+    revealHint: "The numbers below are this table's own totals, not separate claims.",
+    revealCap: (amount: string, budget: string) => `Plan total is ${amount} EGP, leaving ${amount} EGP of the ${budget} EGP budget unused`,
+    revealMin: (meets: number, total: number) => `${meets} of the ${total} lines in this plan clear their stock minimum`,
+    revealSup: (suppliers: number) => `This plan awards across ${suppliers} supplier${suppliers === 1 ? "" : "s"} instead of every qualified one`,
     presetsLabel: "Request presets",
     presets: [
       {
@@ -134,6 +140,12 @@ const COPY = {
     capOver: (amount: string) => `${amount} جنيه أعلى من سقف الميزانية`,
     meetsSummary: (meets: number, total: number) => `${meets} من ${total} بنود فوق الحد الأدنى للمخزون`,
     planSummary: (suppliers: number) => `خطة واحدة عبر ${suppliers} من الموردين المُرسّى عليهم`,
+    revealBtn: "اعرض ما فعله المحرك",
+    hideBtn: "إخفاء نتيجة المحرك",
+    revealHint: "الأرقام أدناه هي إجماليات هذا الجدول نفسه، لا ادعاءات منفصلة.",
+    revealCap: (amount: string, budget: string) => `إجمالي الخطة هو ${amount} جنيه، ولا يزال ${amount} جنيه من ميزانية ${budget} جنيه غير مستخدم`,
+    revealMin: (meets: number, total: number) => `${meets} من ${total} بنود في هذه الخطة تجاوزت حدها الأدنى للمخزون`,
+    revealSup: (suppliers: number) => `تُرسّى هذه الخطة عبر ${suppliers} من الموردين بدلاً من كل مورد مؤهل`,
     presetsLabel: "إعدادات مسبقة للطلب",
     presets: [
       {
@@ -314,6 +326,7 @@ export function HomeSolverMotion({
   const underCap = DEFAULT_BUDGET - planTotal;
   const meetsCount = rows.filter((row) => row.meets).length;
   const awardedSuppliers = new Set(rows.map((row) => row.supplier)).size;
+  const [revealSummary, setRevealSummary] = useState(false);
 
   return (
     <section
@@ -323,10 +336,23 @@ export function HomeSolverMotion({
       aria-labelledby="solver-motion-title"
     >
       <div className={styles.shell}>
-        <div className={styles.summaryStrip} aria-label={t.stagesLabel}>
-          <span>{underCap >= 0 ? t.capUnder(money(underCap)) : t.capOver(money(-underCap))}</span>
-          <span>{t.meetsSummary(meetsCount, rows.length)}</span>
-          <span>{t.planSummary(awardedSuppliers)}</span>
+        <div className={styles.revealBand}>
+          <button
+            type="button"
+            className={styles.revealBtn}
+            aria-expanded={revealSummary}
+            onClick={() => setRevealSummary((v) => !v)}
+          >
+            {revealSummary ? t.hideBtn : t.revealBtn}
+          </button>
+          {revealSummary ? (
+            <div className={styles.summaryReveal} aria-label={t.stagesLabel}>
+              <p className={styles.revealHintRow}>{t.revealHint}</p>
+              <span>{t.revealCap(money(underCap), money(DEFAULT_BUDGET))}</span>
+              <span>{t.revealMin(meetsCount, rows.length)}</span>
+              <span>{t.revealSup(awardedSuppliers)}</span>
+            </div>
+          ) : null}
         </div>
         <div className={styles.headBlock}>
           <h2 id="solver-motion-title" className={styles.title}>

@@ -40,7 +40,7 @@ describe("solver table on a tablet", () => {
   });
 
   it("stacks the copy above the board so the plan gets the full width", () => {
-    expect(rule("shell")).toContain('grid-template-areas: "summary" "head" "copy" "board"');
+    expect(rule("shell")).toContain('grid-template-areas: "reveal" "head" "copy" "board"');
     expect(rule("shell")).toContain("grid-template-columns: minmax(0, 1fr)");
     expect(rule("copy")).toContain("position: static");
     expect(rule("copy")).toContain("max-height: none");
