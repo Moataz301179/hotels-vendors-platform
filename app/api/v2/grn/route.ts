@@ -7,6 +7,7 @@ import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transac
 import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acceptance";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { supplierFeeFromMerchandise } from '@/lib/procurement/order-fee';
+import { postReceiptJournal } from "@/lib/accounting/posting";
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
@@ -273,9 +274,28 @@ export async function POST(req: Request) {
       return { grn, orderStatus: checked.orderStatus, feeDocumentId: feeDocument?.id ?? null };
     });
     if ("error" in result) return NextResponse.json({ error: result.error }, { status: result.status });
+    // Accounting: post the inventory debit + GR/IR credit for every accepted
+    // unit. A posting failure is logged, never rolled back and never blocks the
+    // commercial receipt (the GRN is the commercial record; the journal is the
+    // accounting record). Idempotent via JournalEntry.sourceId.
+    const grnLines = await prisma.grnLineItem.findMany({
+      where: { grnId: result.grn.id },
+      select: { acceptedQuantity: true },
+    });
+    const acceptedValue = grnLines.reduce((sum: number, line: { acceptedQuantity: unknown }) => sum + Number(line.acceptedQuantity ?? 0), 0);
+    let journalEntryNumber: string | null = null;
+    if (acceptedValue > 0) {
+      try {
+        const posted = await postReceiptJournal({ grnId: result.grn.id, tenantId: result.grn.tenantId, acceptedValue });
+        journalEntryNumber = posted.entryId;
+      } catch (postingError) {
+        console.error("[grn] accounting posting failed (commercial receipt unaffected):", postingError);
+      }
+    }
     return NextResponse.json({
       grn: publicGrn(result.grn),
       orderStatus: result.orderStatus,
+      journalEntryNumber,
       // Fee document details remain supplier-only and are never returned to a hotel caller.
       idempotent: "idempotent" in result && result.idempotent === true,
     }, { status: "idempotent" in result && result.idempotent ? 200 : 201 });

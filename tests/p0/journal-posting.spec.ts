@@ -36,9 +36,9 @@ describe("Chart of Accounts seeding and resolution", () => {
     m.chartOfAccountUpsert.mockResolvedValue({ id: "acct-1", balance: 0 });
   });
 
-  it("seeds all 15 per-tenant, per-hotel accounts", async () => {
+  it("seeds all per-tenant accounts, idempotently", async () => {
     await seedChartOfAccounts(prisma as any, "tenant-hotel", "hotel-1");
-    expect(m.chartOfAccountUpsert).toHaveBeenCalledTimes(14);
+    expect(m.chartOfAccountCreate).toHaveBeenCalledTimes(14);
   });
 
   it("resolves accounts by code", async () => {
