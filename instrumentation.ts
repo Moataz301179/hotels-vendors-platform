@@ -26,4 +26,14 @@ export async function register(): Promise<void> {
     // Never crash app boot for a worker startup issue; surface it loudly.
     console.error("[instrumentation] ETA worker failed to start:", error);
   }
+
+  try {
+    const { createQuoteExpiryWorker } = await import("./lib/queues/quote-expiry");
+
+    // Same lifecycle contract as the ETA worker: started once per process,
+    // never awaited, opt-out for environments without a queue broker.
+    void createQuoteExpiryWorker();
+  } catch (error) {
+    console.error("[instrumentation] quote-expiry worker failed to start:", error);
+  }
 }
