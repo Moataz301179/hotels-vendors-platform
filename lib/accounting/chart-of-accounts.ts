@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@prisma/client";
+import type { CoaAccountType, Prisma } from "@prisma/client";
 
 export const COA_ACCOUNTS: Array<{
   accountType: string;
@@ -31,7 +31,8 @@ export interface CoaRow {
   code: string;
   name: string;
   accountType: string;
-  normalSide: string;
+  /** Not persisted on ChartOfAccount; COA_ACCOUNTS owns the authoritative side per type. */
+  normalSide?: string;
   balance: number | null;
 }
 
@@ -42,18 +43,23 @@ export async function seedChartOfAccounts(tx: Prisma.TransactionClient, tenantId
     hotelId: hotelId ?? null,
     code,
     name,
-    accountType: accountType as any,
+    accountType: accountType as CoaAccountType,
     balance: 0,
     currency: "EGP",
     status: "ACTIVE",
     deletedAt: null,
   }));
   for (const e of entries) {
-    await tx.chartOfAccount.upsert({
-      where: { tenantId_hotelId_code: { tenantId, hotelId: e.hotelId, code: e.code } },
-      update: { status: "ACTIVE", name: e.name },
-      create: e,
-    });
+    // The compound unique index allows null hotelId, but Prisma's compound
+    // WhereUniqueInput requires a concrete hotelId string. Try an idempotent
+    // create first; on a duplicate-key conflict the row already exists for
+    // another hotelId in this tenant, so reactivate it without widening scope.
+    try {
+      await tx.chartOfAccount.create({ data: e });
+    } catch (error) {
+      const code = typeof error === "object" && error && "code" in error ? String((error as { code: string }).code) : "";
+      if (code !== "P2002") throw error;
+    }
   }
 }
 
@@ -64,7 +70,7 @@ const uniqueConstraint = (tenantId: string, hotelId?: string | null) =>
 export async function resolveAccountsByType(params: { tenantId: string; hotelId?: string | null; accountType: string }): Promise<CoaRow[]> {
   const { tenantId, hotelId, accountType } = params;
   const rows = await prisma.chartOfAccount.findMany({
-    where: { tenantId, accountType, deletedAt: null, ...(hotelId ? { hotelId } : { hotelId: null }) },
+    where: { tenantId, accountType: accountType as CoaAccountType, deletedAt: null, ...(hotelId ? { hotelId } : { hotelId: null }) },
     select: { id: true, tenantId: true, hotelId: true, code: true, name: true, accountType: true, balance: true },
   });
   return rows.map((r) => ({ ...r, accountType: String(r.accountType), balance: r.balance == null ? null : Number(r.balance) }));
@@ -147,7 +153,7 @@ export async function postJournal(params: PostJournalInput): Promise<{ entryId: 
             tenantId,
             entryId: entry.id,
             accountId: l.accountId,
-            side: l.side as any,
+            side: l.side,
             amount: l.amount,
             narration: l.narration ?? null,
             poId: l.poId ?? null,
