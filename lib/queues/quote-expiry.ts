@@ -15,6 +15,7 @@ import { Queue, Worker } from "bullmq";
 import { getRedisConnection } from "./connection";
 import { prisma } from "@/lib/prisma";
 import { moveToDeadLetter } from "./dead-letter";
+import { notify } from "@/lib/notifications/service";
 
 export const QUOTE_EXPIRY_QUEUE_NAME = "quote-expiry";
 /** Run every 15 minutes: tight enough to not leave stale rows around, cheap
@@ -28,6 +29,8 @@ export const quoteExpiryQueue = new Queue(QUOTE_EXPIRY_QUEUE_NAME, {
 export interface QuoteExpirySweepResult {
   quotesExpired: number;
   rfqsExpired: number;
+  /** Buyer in-app notifications recorded for lapsed RFQs this sweep. */
+  buyersNotified: number;
 }
 
 /** Conditional lifecycle writers. Exported for direct contract testing. */
@@ -43,22 +46,67 @@ export async function expireQuotes(): Promise<number> {
   return result.count;
 }
 
-export async function expireRfqs(): Promise<number> {
+export async function expireRfqs(): Promise<RfqExpiryOutcome> {
+  const now = new Date();
   const result = await prisma.rfqRequest.updateMany({
     where: {
       deletedAt: null,
-      responseDeadline: { not: null, lt: new Date() },
+      responseDeadline: { not: null, lt: now },
       status: { in: ["PENDING", "QUOTED"] },
     },
     data: { status: "EXPIRED" },
   });
-  return result.count;
+  if (result.count === 0) return { rfqsExpired: 0, buyersNotified: 0 };
+
+  // Read the rows the conditional write just moved. The same read is the
+  // buyer-notification source: one in-app record per lapsed RFQ, addressed
+  // to the buyer who raised the requirement. No external email/SMS/WhatsApp
+  // delivery here — the notification service's preference gate still applies,
+  // but this path is explicitly IN_APP to keep a sweeper from ever becoming
+  // an automated external contact path.
+  const expired = await prisma.rfqRequest.findMany({
+    where: {
+      deletedAt: null,
+      responseDeadline: { not: null, lt: now },
+      status: "EXPIRED",
+    },
+    select: { id: true, buyerId: true, tenantId: true, responseDeadline: true, idempotencyKey: true },
+    orderBy: { updatedAt: "desc" },
+    take: 200,
+  });
+
+  let buyersNotified = 0;
+  for (const rfq of expired) {
+    try {
+      await notify({
+        tenantId: rfq.tenantId,
+        userId: rfq.buyerId,
+        type: "SYSTEM",
+        channel: "IN_APP",
+        subject: "Sourcing request closed",
+        body: "Your sealed sourcing request reached its response deadline without converting to a purchase order. Issue a new requirement or record a procurement exception to reuse this specification.",
+        entityType: "RFQ",
+        entityId: rfq.id,
+      });
+      buyersNotified += 1;
+    } catch (error) {
+      // A notification failure must never break the lifecycle sweep or
+      // roll back the already-committed status change.
+      console.error("[quote-expiry] buyer notification failed for RFQ", rfq.id, error);
+    }
+  }
+  return { rfqsExpired: result.count, buyersNotified };
+}
+
+export interface RfqExpiryOutcome {
+  rfqsExpired: number;
+  buyersNotified: number;
 }
 
 export async function runQuoteExpirySweep(): Promise<QuoteExpirySweepResult> {
   const quotesExpired = await expireQuotes();
-  const rfqsExpired = await expireRfqs();
-  return { quotesExpired, rfqsExpired };
+  const { rfqsExpired, buyersNotified } = await expireRfqs();
+  return { quotesExpired, rfqsExpired, buyersNotified };
 }
 
 /** Called on server start from instrumentation.ts alongside the ETA worker. */
