@@ -11,7 +11,11 @@ test.describe("header & nav hit-test — no control blocked", () => {
   for (const vp of VIEWPORTS) {
     test(`${vp.name} ${vp.width}×${vp.height}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.goto("/", { waitUntil: "networkidle" });
+      // The homepage intentionally keeps timers and ambient motion alive, so
+      // networkidle is not a stable readiness signal. Wait for the navigation
+      // contract this test actually needs before exercising hit targets.
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+      await expect(page.locator(NAV)).toBeVisible();
 
       // Public chrome exposes the main navigation on every viewport
       // (collapsed nav controls included); role-specific workspace headers
