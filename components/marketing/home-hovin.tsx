@@ -8,6 +8,7 @@ import { useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { HovinReceivingDemo, HovinCatalogueDemo, HovinSettingsDemo } from "./home-hovin-screens";
 import { HovinCameraDemo } from "./home-hovin-camera";
+import { EditorialReveal } from "./motion-primitives";
 import styles from "./home-hovin.module.css";
 
 const ITEMS: { en: [string, string]; ar: [string, string] }[] = [
@@ -112,7 +113,7 @@ export function HomeHovinSection() {
 
   return (
     <>
-    <div className={styles.band}><div className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Your team receives against the order from the phone."}</h2>{!isArabic ? <p className={styles.definition}>The phone app where your team orders, receives and approves.</p> : null}</div></div>
+    <div className={styles.band}><EditorialReveal className={styles.bandShell}><h2 id="home-hovin-title">{isArabic ? "الاستلام والطلب، من هاتفك" : "Your team receives against the order from the phone."}</h2>{!isArabic ? <p className={styles.definition}>The phone app where your team orders, receives and approves.</p> : null}</EditorialReveal></div>
     <section className={styles.wrap} ref={ref} aria-labelledby="home-hovin-title">
       <div className={styles.sticky}>
         <div className={styles.shell}>
@@ -149,49 +150,49 @@ export function HomeHovinSection() {
               </figure>
             ))}
           </div>
-          <div className={styles.stageCol}>
-            <div className={styles.stage} aria-hidden="true">
-              <div className={styles.scale}>
-                {screens.map((s, i) => (
-                  <div key={i} className={styles.slot} data-pos={i === active ? "now" : i < active ? "prev" : "next"}>
-                    {s}
-                  </div>
-                ))}
+            <div className={styles.stageCol}>
+              <EditorialReveal className={styles.stage} delay={0.08}>
+                <div className={styles.scale}>
+                  {screens.map((s, i) => (
+                    <div key={i} className={styles.slot} data-pos={i === active ? "now" : i < active ? "prev" : "next"}>
+                      {s}
+                    </div>
+                  ))}
+                </div>
+              </EditorialReveal>
+              <div
+                className={styles.transportWrap}
+                onPointerEnter={() => setHeld(true)}
+                onPointerLeave={() => setHeld(false)}
+                onFocus={() => setHeld(true)}
+                onBlur={() => setHeld(false)}
+              >
+                {active === 1 ? (
+                  <>
+                    <div className={styles.transport} role="group" aria-label={t("Receiving controls", "عناصر تشغيل الاستلام")}>
+                      <button type="button" className={styles.transportBtn} data-primary="1" onClick={togglePlay} aria-pressed={playing}>
+                        {playing ? t("Pause", "إيقاف مؤقت") : t("Play", "تشغيل")}
+                      </button>
+                      <button type="button" className={styles.transportBtn} onClick={stepForward} disabled={phase >= PHASES.length - 1}>
+                        {t("Step forward", "خطوة للأمام")}
+                      </button>
+                      <button type="button" className={styles.transportBtn} onClick={resetRun}>
+                        {t("Reset", "إعادة تعيين")}
+                      </button>
+                    </div>
+                    <p className={styles.phaseLabel} aria-live="polite">{t(PHASES[phase].en, PHASES[phase].ar)}</p>
+                  </>
+                ) : null}
+                <button
+                  type="button"
+                  className={styles.themeChip}
+                  onClick={() => setTheme(!dark)}
+                  aria-pressed={dark}
+                >
+                  {dark ? t("Phone theme: Dark", "مظهر الهاتف: داكن") : t("Phone theme: Light", "مظهر الهاتف: فاتح")}
+                </button>
               </div>
             </div>
-            <div
-              className={styles.transportWrap}
-              onPointerEnter={() => setHeld(true)}
-              onPointerLeave={() => setHeld(false)}
-              onFocus={() => setHeld(true)}
-              onBlur={() => setHeld(false)}
-            >
-              {active === 1 ? (
-                <>
-                  <div className={styles.transport} role="group" aria-label={t("Receiving controls", "عناصر تشغيل الاستلام")}>
-                    <button type="button" className={styles.transportBtn} data-primary="1" onClick={togglePlay} aria-pressed={playing}>
-                      {playing ? t("Pause", "إيقاف مؤقت") : t("Play", "تشغيل")}
-                    </button>
-                    <button type="button" className={styles.transportBtn} onClick={stepForward} disabled={phase >= PHASES.length - 1}>
-                      {t("Step forward", "خطوة للأمام")}
-                    </button>
-                    <button type="button" className={styles.transportBtn} onClick={resetRun}>
-                      {t("Reset", "إعادة تعيين")}
-                    </button>
-                  </div>
-                  <p className={styles.phaseLabel} aria-live="polite">{t(PHASES[phase].en, PHASES[phase].ar)}</p>
-                </>
-              ) : null}
-              <button
-                type="button"
-                className={styles.themeChip}
-                onClick={() => setTheme(!dark)}
-                aria-pressed={dark}
-              >
-                {dark ? t("Phone theme: Dark", "مظهر الهاتف: داكن") : t("Phone theme: Light", "مظهر الهاتف: فاتح")}
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -203,12 +204,12 @@ export function HomeHovinSection() {
 export function HomeHelpLine() {
   const { isArabic } = useLanguage();
   return (
-    <p className={styles.help}>
+    <EditorialReveal className={styles.help} as="p">
       {isArabic ? (
         <>لديك أسئلة حول حسابك أو طلب؟ <Link href="/contact">تواصل معنا</Link>.</>
       ) : (
         <>Questions about your account or an order? <Link href="/contact">Contact us</Link>.</>
       )}
-    </p>
+    </EditorialReveal>
   );
 }

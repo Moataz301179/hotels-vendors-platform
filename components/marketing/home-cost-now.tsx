@@ -19,6 +19,7 @@ import {
   useScroll,
 } from "framer-motion";
 import styles from "./home-cost-now.module.css";
+import { EditorialReveal } from "./motion-primitives";
 
 type Locale = "en" | "ar";
 type Line = { tag: string; line: string; cost: string };
@@ -137,7 +138,7 @@ export function HomeCostNow({ locale = "en" }: { locale?: Locale }) {
     >
       <div className={deck ? styles.sticky : undefined}>
         <div className={`${styles.shell} ${deck ? styles.shellDeck : ""}`}>
-          <header className={styles.copy}>
+          <EditorialReveal className={styles.copy}>
             <h2 id="home-cost-now-title" className={styles.title}>
               {t.title}
             </h2>
@@ -149,7 +150,7 @@ export function HomeCostNow({ locale = "en" }: { locale?: Locale }) {
                 ))}
               </div>
             ) : null}
-          </header>
+          </EditorialReveal>
 
           {deck ? (
             <div className={styles.stage} aria-live="polite">
