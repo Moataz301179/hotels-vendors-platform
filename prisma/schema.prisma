@@ -3848,6 +3848,8 @@ enum ActionType {
   CONSENT_WITHDRAWN
   DISCLOSURE_SIGNED
   DISCLOSURE_REVOKED
+  // Supplier lifecycle events on a submitted quote.
+  WITHDRAWN
 }
 
 enum EntityName {

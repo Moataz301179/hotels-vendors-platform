@@ -95,3 +95,63 @@ export async function POST(req:Request){
   if(error instanceof Error&&error.message.startsWith('DUAL_PRICE_'))return NextResponse.json({error:'The submitted credit/cash price pair is not usable.',detail:error.message.slice('DUAL_PRICE_'.length)},{status:400});
   if(error instanceof Error&&['RFQ_RESPONSE_ALREADY_SUBMITTED','RFQ_ALREADY_CLOSED'].includes(error.message))return NextResponse.json({error:'This request is no longer accepting a response from your vendor account.'},{status:409});throw error;}
 }
+
+const quoteActionInput = z.object({ quoteId: z.string().min(1) });
+
+/** Supplier lifecycle actions on its own submitted quote: WITHDRAWN. */
+export async function DELETE(req: Request) {
+  const user = await getActor();
+  if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (user.platformRole !== "SUPPLIER" || !user.supplierId) {
+    return NextResponse.json({ error: "VERIFIED_SUPPLIER_CONTEXT_REQUIRED" }, { status: 403 });
+  }
+  const permissionError = await requireProcurementPermission(user, 'quote:submit', 'QUOTE_SUBMIT_PERMISSION_REQUIRED');
+  if (permissionError) return permissionError;
+
+  const parsed = quoteActionInput.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return NextResponse.json({ error: "quoteId is required" }, { status: 400 });
+
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      // Conditional write: only the same supplier, only its own tenant row,
+      // only while the quote is still SUBMITTED and the RFQ is still accepting
+      // responses. A converted, accepted, expired or already-withdrawn quote
+      // cannot be withdrawn by a second call.
+      const withdrawn = await tx.procurementQuote.updateMany({
+        where: {
+          id: parsed.data.quoteId,
+          supplierId: user.supplierId!,
+          supplier: { id: user.supplierId!, tenantId: user.tenantId, status: "ACTIVE", isVerified: true, deletedAt: null },
+          status: "SUBMITTED",
+          deletedAt: null,
+          rfq: { deletedAt: null, status: { in: ["PENDING", "QUOTED"] } },
+        },
+        data: { status: "WITHDRAWN" },
+      });
+      if (withdrawn.count !== 1) throw new Error("QUOTE_NOT_WITHDRAWABLE");
+      const quote = await tx.procurementQuote.findFirst({
+        where: { id: parsed.data.quoteId, supplierId: user.supplierId!, deletedAt: null },
+        select: { id: true, rfqId: true, tenantId: true, status: true },
+      });
+      if (!quote) throw new Error("QUOTE_NOT_FOUND");
+      const auditLogId = await appendAuditEntry({
+        entityName: "PROCUREMENT_QUOTE", entityId: quote.id, actionType: "WITHDRAWN",
+        tenantId: quote.tenantId, actorId: user.id, actorRole: user.platformRole,
+        changes: { rfqId: quote.rfqId, from: "SUBMITTED", to: "WITHDRAWN" },
+      }, tx);
+      await appendNetworkTransactionEvent(tx, {
+        tenantId: quote.tenantId, rootRfqId: quote.rfqId,
+        sourceEntityName: "PROCUREMENT_QUOTE", sourceEntityId: quote.id, eventType: "WITHDRAWN",
+        actorId: user.id, actorRole: user.platformRole, verificationMethod: "AUTHORISED_SUPPLIER_ACTION",
+        payload: { rfqId: quote.rfqId }, auditLogId,
+      });
+      return quote;
+    });
+    return NextResponse.json({ quote: { id: result.id, status: result.status } });
+  } catch (error) {
+    if (error instanceof Error && error.message === "QUOTE_NOT_WITHDRAWABLE") {
+      return NextResponse.json({ error: "QUOTE_NOT_WITHDRAWABLE", message: "Only a still-open submitted quote can be withdrawn. Accepted, expired or already-closed quotes cannot change state here." }, { status: 409 });
+    }
+    throw error;
+  }
+}
