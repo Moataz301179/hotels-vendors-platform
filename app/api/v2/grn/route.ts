@@ -6,7 +6,6 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acceptance";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
-import { supplierFeeFromMerchandise } from '@/lib/procurement/order-fee';
 import { postReceiptJournal } from "@/lib/accounting/posting";
 import { orderStatusWriteGuard } from "@/lib/orders/order-state-service";
 
@@ -38,6 +37,14 @@ function receiptEvidenceFileIds(value: unknown) {
 
 const receiptIdempotencyKey = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,191}$/;
 
+function sameFeeSnapshot(existing: { feeBase: unknown; appliedRate: unknown; feeAmount: unknown }, order: { feeBase: unknown; appliedFeeRate: unknown; feeAmount: unknown }) {
+  return existing.feeBase != null && existing.appliedRate != null && existing.feeAmount != null &&
+    order.feeBase != null && order.appliedFeeRate != null && order.feeAmount != null &&
+    Number(existing.feeBase) === Number(order.feeBase) &&
+    Number(existing.appliedRate) === Number(order.appliedFeeRate) &&
+    Number(existing.feeAmount) === Number(order.feeAmount);
+}
+
 function publicGrn<T extends { supplierId?: string; order?: unknown }>(grn: T) {
   const copy = { ...grn } as Record<string, unknown>;
   delete copy.supplierId;
@@ -65,6 +72,19 @@ export async function POST(req: Request) {
   if (!evidenceUrls) return NextResponse.json({ error: "Receipt evidence must contain up to eight secure HTTPS URLs." }, { status: 400 });
   const evidenceFileIds = receiptEvidenceFileIds(body.evidenceFileIds);
   if (!evidenceFileIds) return NextResponse.json({ error: "RECEIPT_EVIDENCE_FILE_INVALID" }, { status: 400 });
+  const mobileDeliveryEvidence = req.headers.get("x-hovin-client") === "mobile";
+  if (mobileDeliveryEvidence && (body.receivedLatitude == null || body.receivedLongitude == null || !body.receivedLocationAt)) {
+    return NextResponse.json({ error: "DELIVERY_LOCATION_REQUIRED" }, { status: 400 });
+  }
+  const finiteHeaderNumbers = ["ambientTemperatureC", "receivedLatitude", "receivedLongitude", "receivedLocationAccuracyM"];
+  for (const key of finiteHeaderNumbers) {
+    if (body[key] !== undefined && body[key] !== null && (typeof body[key] !== "number" || !Number.isFinite(body[key]))) {
+      return NextResponse.json({ error: "RECEIPT_HEADER_EVIDENCE_INVALID", detail: `${key} must be a finite numeric value or null.` }, { status: 400 });
+    }
+  }
+  if (body.receivedLocationAt !== undefined && body.receivedLocationAt !== null && (typeof body.receivedLocationAt !== "string" || !Number.isFinite(Date.parse(body.receivedLocationAt)))) {
+    return NextResponse.json({ error: "RECEIPT_HEADER_EVIDENCE_INVALID", detail: "receivedLocationAt must be a valid timestamp or null." }, { status: 400 });
+  }
   const idempotencyKey = req.headers.get("x-idempotency-key")?.trim() || null;
   if (idempotencyKey && !receiptIdempotencyKey.test(idempotencyKey)) {
     return NextResponse.json({ error: "RECEIPT_IDEMPOTENCY_KEY_INVALID" }, { status: 400 });
@@ -81,7 +101,7 @@ export async function POST(req: Request) {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${body.orderId}, 0))`;
       const order = await tx.order.findFirst({
         where: { id: body.orderId, tenantId: actor.tenantId, deletedAt: null },
-        include: { items: { where: { deletedAt: null }, select: { id: true, productId: true, quantity: true, receivedQuantity: true } } },
+        include: { items: { where: { deletedAt: null }, select: { id: true, productId: true, quantity: true, receivedQuantity: true, product: { select: { temperatureReq: true } } } } },
       });
       if (!order) return { error: "ORDER_NOT_FOUND", status: 404 as const };
       if (idempotencyKey) {
@@ -122,8 +142,20 @@ export async function POST(req: Request) {
       for (const row of priorRows) prior[row.orderItemId] = (prior[row.orderItemId] || 0) + row.acceptedQuantity;
       for (const item of order.items) prior[item.id] = Math.max(prior[item.id] || 0, item.receivedQuantity || 0);
 
-      const checked = validateReceipt(order.items, prior, body.lines as ReceiptLineInput[]);
+      const checked = validateReceipt(order.items.map((item) => ({ ...item, temperatureReq: item.product.temperatureReq })), prior, body.lines as ReceiptLineInput[]);
       if (!checked.ok) return { error: checked.error, status: 400 as const };
+
+      if (checked.orderStatus === "DELIVERED") {
+        const existingFee = await tx.supplierFeeInvoice.findFirst({
+          where: { orderId: order.id },
+          select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true },
+        });
+        if (existingFee) {
+          if (!sameFeeSnapshot(existingFee, order)) return { error: "ORDER_FEE_SNAPSHOT_MISMATCH", status: 409 as const };
+        } else if (order.feeBase == null || order.appliedFeeRate == null || order.feeAmount == null) {
+          return { error: "ORDER_FEE_SNAPSHOT_INCOMPLETE", status: 409 as const };
+        }
+      }
 
       // A final receipt changes the commercial order to DELIVERED.  That
       // boundary must never be crossed on a self-declared or sandbox ETA value.
@@ -168,6 +200,11 @@ export async function POST(req: Request) {
           acceptedAt: checked.grnStatus === "REJECTED" ? null : now,
           shipmentId,
           idempotencyKey,
+          ambientTemperatureC: body.ambientTemperatureC ?? null,
+          receivedLatitude: body.receivedLatitude ?? null,
+          receivedLongitude: body.receivedLongitude ?? null,
+          receivedLocationAccuracyM: body.receivedLocationAccuracyM ?? null,
+          receivedLocationAt: body.receivedLocationAt ? new Date(body.receivedLocationAt) : null,
           lineItems: { create: checked.lines.map((line) => ({
             orderItemId: line.orderItemId,
             productId: line.productId,
@@ -179,6 +216,7 @@ export async function POST(req: Request) {
             batchNumber: line.batchNumber || null,
             expiryDate: line.expiryDate ? new Date(line.expiryDate) : null,
             conditionNotes: line.conditionNotes || null,
+            temperatureC: line.temperatureC != null && Number.isFinite(Number(line.temperatureC)) ? Number(line.temperatureC) : null,
           })) },
         },
         include: { lineItems: true },
@@ -223,22 +261,35 @@ export async function POST(req: Request) {
       if (checked.orderStatus === 'DELIVERED') {
         const existingFee = await tx.supplierFeeInvoice.findFirst({ where: { orderId: order.id }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
         if (existingFee) {
+          if (!sameFeeSnapshot(existingFee, order)) throw new Error("ORDER_FEE_SNAPSHOT_MISMATCH");
           feeDocument = existingFee;
         } else {
-          const fee = supplierFeeFromMerchandise(order.subtotal?.toString() ?? null);
-          feeDocument = await tx.supplierFeeInvoice.create({ data: {
-            feeNumber: `HVF-${randomUUID().slice(0, 12).toUpperCase()}`,
-            orderId: order.id,
-            supplierId: order.supplierId,
-            tenantId: order.tenantId,
-            currency: order.currency,
-            feeBase: fee.base,
-            appliedRate: fee.rate,
-            feeAmount: fee.amount,
-          }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
-          await appendAuditEntry({ entityName: 'INVOICE', entityId: feeDocument.id, actionType: 'CREATED', tenantId: order.tenantId,
-            actorId: actor.id, actorRole: actor.platformRole, changes: { event: 'SUPPLIER_FEE_DOCUMENT_ISSUED_AFTER_DELIVERY',
-              orderId: order.id, deliveryGrnId: grn.id, feeBase: fee.base, appliedRate: fee.rate, feeAmount: fee.amount } }, tx);
+          if (order.feeBase == null || order.appliedFeeRate == null || order.feeAmount == null) {
+            throw new Error("ORDER_FEE_SNAPSHOT_INCOMPLETE");
+          }
+          try {
+            feeDocument = await tx.supplierFeeInvoice.create({ data: {
+              feeNumber: `HVF-${randomUUID().slice(0, 12).toUpperCase()}`,
+              orderId: order.id,
+              supplierId: order.supplierId,
+              tenantId: order.tenantId,
+              currency: order.currency,
+              feeBase: order.feeBase,
+              appliedRate: order.appliedFeeRate,
+              feeAmount: order.feeAmount,
+            }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
+            await appendAuditEntry({ entityName: 'INVOICE', entityId: feeDocument.id, actionType: 'CREATED', tenantId: order.tenantId,
+              actorId: actor.id, actorRole: actor.platformRole, changes: { event: 'SUPPLIER_FEE_DOCUMENT_ISSUED_FROM_ORDER_SNAPSHOT',
+                orderId: order.id, deliveryGrnId: grn.id, feeBase: String(order.feeBase), appliedRate: String(order.appliedFeeRate), feeAmount: String(order.feeAmount) } }, tx);
+          } catch (createError) {
+            if (typeof createError === "object" && createError !== null && "code" in createError && (createError as { code: string }).code === "P2002") {
+              const raced = await tx.supplierFeeInvoice.findFirstOrThrow({ where: { orderId: order.id }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
+              if (!sameFeeSnapshot(raced, order)) throw new Error("ORDER_FEE_SNAPSHOT_MISMATCH");
+              feeDocument = raced;
+            } else {
+              throw createError;
+            }
+          }
         }
       }
       const grnAuditLogId=await appendAuditEntry({

@@ -34,6 +34,7 @@ vi.mock('@/lib/prisma', () => ({
     rfqRequest: { findFirst: m.rfq },
     product: { findFirst: m.product, findMany: m.products }, evidenceRecord: { findFirst: m.evidence },
     procurementQuote: { findMany: m.quotes },
+    platformSettings: { findFirst: vi.fn(async () => null) },
     $transaction: m.transaction,
   },
 }));

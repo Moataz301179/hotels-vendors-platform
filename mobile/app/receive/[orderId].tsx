@@ -12,7 +12,7 @@ import { ReceiveSurface } from "../../src/screens/surfaces";
 import { Button, ScreenState, T } from "../../src/components/ui";
 import { colors } from "../../src/theme";
 
-type LineDraft = { received: string; accepted: string; reason: string; notes: string };
+type LineDraft = { received: string; accepted: string; reason: string; notes: string; batchNumber: string; expiryDate: string; temperatureC: string };
 
 function openLines(loaded: ReceiptContext): Record<string, LineDraft> {
   return Object.fromEntries(loaded.order.items.map((item) => [item.id, {
@@ -20,9 +20,12 @@ function openLines(loaded: ReceiptContext): Record<string, LineDraft> {
     accepted: String(item.remainingQuantity),
     reason: "",
     notes: "",
+    batchNumber: "",
+    expiryDate: "",
+    temperatureC: "",
   }]));
 }
-type StoredDraft = { lines: Record<string, LineDraft>; photoUri: string | null; idempotencyKey: string };
+type StoredDraft = { lines: Record<string, LineDraft>; photoUri: string | null; idempotencyKey: string; ambientTemperatureC?: string; receivedLatitude?: number; receivedLongitude?: number; receivedLocationAccuracyM?: number; receivedLocationAt?: string };
 
 export default function Receive() {
   const { orderId } = useLocalSearchParams<{ orderId: string }>();
@@ -33,6 +36,9 @@ export default function Receive() {
   const [context, setContext] = useState<ReceiptContext | null>(null);
   const [lines, setLines] = useState<Record<string, LineDraft>>({});
   const [photoUri, setPhotoUri] = useState<string | null>(null);
+  const [ambientTemperatureC, setAmbientTemperatureC] = useState("");
+  const [gpsStamp, setGpsStamp] = useState<{ lat: number; lng: number; acc: number; capturedAt: string } | null>(null);
+  const [locationNote, setLocationNote] = useState("");
   const [cameraOpen, setCameraOpen] = useState(false);
   const [scanMode, setScanMode] = useState(false);
   const scanLocked = useRef(false);
@@ -50,6 +56,8 @@ export default function Receive() {
       if (stored) {
         setLines(stored.lines);
         setPhotoUri(stored.photoUri);
+        setAmbientTemperatureC(stored.ambientTemperatureC ?? "");
+        setGpsStamp(stored.receivedLatitude != null && stored.receivedLongitude != null ? { lat: stored.receivedLatitude, lng: stored.receivedLongitude, acc: stored.receivedLocationAccuracyM ?? 0, capturedAt: stored.receivedLocationAt ?? new Date().toISOString() } : null);
         setKey(stored.idempotencyKey);
       }
       try {
@@ -59,7 +67,7 @@ export default function Receive() {
         setLines((current) => {
           const next = { ...current };
           for (const item of loaded.order.items) {
-            next[item.id] ??= { received: String(item.remainingQuantity), accepted: String(item.remainingQuantity), reason: "", notes: "" };
+            next[item.id] ??= { received: String(item.remainingQuantity), accepted: String(item.remainingQuantity), reason: "", notes: "", batchNumber: "", expiryDate: "", temperatureC: "" };
           }
           return next;
         });
@@ -73,8 +81,8 @@ export default function Receive() {
 
   useEffect(() => {
     if (!phone.database || !phone.accountId || !orderId || phase !== "ready") return;
-    void saveDraft(phone.database, phone.accountId, `receipt:${orderId}`, { lines, photoUri, idempotencyKey: key } satisfies StoredDraft);
-  }, [lines, photoUri, key, orderId, phase, phone.database, phone.accountId]);
+    void saveDraft(phone.database, phone.accountId, `receipt:${orderId}`, { lines, photoUri, idempotencyKey: key, ambientTemperatureC, ...(gpsStamp ? { receivedLatitude: gpsStamp.lat, receivedLongitude: gpsStamp.lng, receivedLocationAccuracyM: gpsStamp.acc, receivedLocationAt: gpsStamp.capturedAt } : {}) } satisfies StoredDraft);
+  }, [lines, photoUri, key, ambientTemperatureC, gpsStamp, orderId, phase, phone.database, phone.accountId]);
 
   if (!phone.home?.plan.capabilities.includes("receive")) return <ScreenState title={t("state.error")} />;
   if (phase === "offline") return <ScreenState title={t("state.offline")} />;
@@ -88,8 +96,16 @@ export default function Receive() {
       acceptedQuantity: Number(lines[item.id]?.accepted ?? 0),
       rejectionReason: lines[item.id]?.reason || null,
       conditionNotes: lines[item.id]?.notes || null,
+      batchNumber: lines[item.id]?.batchNumber || null,
+      expiryDate: lines[item.id]?.expiryDate || null,
+      temperatureC: lines[item.id]?.temperatureC === "" ? null : Number(lines[item.id]?.temperatureC),
     })),
     evidenceUrls: [],
+    ambientTemperatureC: ambientTemperatureC === "" ? null : Number(ambientTemperatureC),
+    receivedLatitude: gpsStamp?.lat ?? null,
+    receivedLongitude: gpsStamp?.lng ?? null,
+    receivedLocationAccuracyM: gpsStamp?.acc ?? null,
+    receivedLocationAt: gpsStamp?.capturedAt ?? null,
   });
 
   if (cameraOpen) {
@@ -143,7 +159,24 @@ export default function Receive() {
     <ReceiveSurface
       orderNumber={context.order.orderNumber}
       photoReady={Boolean(photoUri)}
-      note={note}
+      note={note ?? locationNote}
+      ambientTemperatureC={ambientTemperatureC}
+      onAmbientTemperature={setAmbientTemperatureC}
+      gpsStampText={gpsStamp ? `${gpsStamp.lat.toFixed(5)}, ${gpsStamp.lng.toFixed(5)} (±${Math.round(gpsStamp.acc)}m)` : null}
+      onCaptureGps={() => {
+        setLocationNote("");
+        void (async () => {
+          try {
+            const Location = await import("expo-location");
+            const { status } = await Location.requestForegroundPermissionsAsync();
+            if (status !== "granted") { setLocationNote("Location permission is required to stamp this delivery."); return; }
+            const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
+            setGpsStamp({ lat: position.coords.latitude, lng: position.coords.longitude, acc: position.coords.accuracy ?? 0, capturedAt: new Date().toISOString() });
+          } catch {
+            setLocationNote("Location could not be captured. Try again before recording the receipt.");
+          }
+        })();
+      }}
       lines={context.order.items.map((item) => ({
         id: item.id,
         name: item.product.name,
@@ -152,8 +185,13 @@ export default function Receive() {
         accepted: lines[item.id]?.accepted ?? "",
         reason: lines[item.id]?.reason ?? "",
         notes: lines[item.id]?.notes ?? "",
+        batchNumber: lines[item.id]?.batchNumber ?? "",
+        expiryDate: lines[item.id]?.expiryDate ?? "",
+        temperatureC: lines[item.id]?.temperatureC ?? "",
+        requiresTemperature: item.requiresTemperature === true,
+        temperatureRequirement: item.temperatureRequirement ?? null,
       }))}
-      onChange={(id, field, value) => setLines((current) => ({ ...current, [id]: { ...(current[id] ?? { received: "", accepted: "", reason: "", notes: "" }), [field]: value } }))}
+      onChange={(id, field, value) => setLines((current) => ({ ...current, [id]: { ...(current[id] ?? { received: "", accepted: "", reason: "", notes: "", batchNumber: "", expiryDate: "", temperatureC: "" }), [field]: value } }))}
       onPhoto={() => {
         if (!permission?.granted) {
           void requestPermission();
@@ -163,7 +201,7 @@ export default function Receive() {
       }}
       onSubmit={() => {
         if (busy.current) return;
-        busy.current = true;
+        if (!gpsStamp) { setLocationNote("Capture the delivery location before recording the receipt."); return; }
         const body = payload();
         const submittedKey = key;
         const tenantId = phone.home?.account.tenantId;
@@ -179,6 +217,8 @@ export default function Receive() {
             confirmPulse();
             if (phone.database && phone.accountId && orderId) await deleteDraft(phone.database, phone.accountId, `receipt:${orderId}`);
             setPhotoUri(null);
+            setGpsStamp(null);
+            setAmbientTemperatureC("");
             setKey(Crypto.randomUUID());
             setNote(t("receive.saved"));
             try {

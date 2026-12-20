@@ -18,17 +18,14 @@ export async function POST(req: Request) {
   const dueDate = body?.dueDate === undefined ? undefined : new Date(body.dueDate);
   const subtotal = Number(body?.subtotal);
   const vatAmount = Number(body?.vatAmount ?? 0);
-  const total = Number(body?.total);
-  if (!invoiceNumber || !orderId || !Number.isFinite(issueDate.getTime()) || (dueDate && !Number.isFinite(dueDate.getTime())) || !Number.isFinite(subtotal) || subtotal <= 0 || !Number.isFinite(vatAmount) || vatAmount < 0 || !Number.isFinite(total) || total <= 0) {
+  const submittedTotal = Number(body?.total);
+  if (!invoiceNumber || !orderId || !Number.isFinite(issueDate.getTime()) || (dueDate && !Number.isFinite(dueDate.getTime())) || !Number.isFinite(subtotal) || subtotal <= 0 || !Number.isFinite(vatAmount) || vatAmount < 0 || !Number.isFinite(submittedTotal) || submittedTotal <= 0) {
     return NextResponse.json({ error: "Invoice number, order, subtotal, VAT amount and total are required." }, { status: 400 });
   }
   if (dueDate && dueDate < issueDate) {
     return NextResponse.json({ error: "Invoice due date cannot be before its issue date." }, { status: 400 });
   }
   // Never infer or invent tax: the submitted commercial values must reconcile exactly.
-  if (Math.abs(total - (subtotal + vatAmount)) > 0.01) {
-    return NextResponse.json({ error: "Invoice total must equal subtotal plus the explicitly supplied VAT amount." }, { status: 400 });
-  }
   // The order belongs to the buyer tenant, while the authenticated supplier
   // belongs to the supplier tenant. Scope supplier submissions through the
   // server-resolved supplier relation, not the buyer-owned order tenantId.
@@ -43,9 +40,30 @@ export async function POST(req: Request) {
           deletedAt: null,
         }
       : { id: orderId, tenantId: actor.tenantId, status: { in: ["CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED", "DELIVERED"] }, paymentGuaranteed: true, deletedAt: null },
-    select: { id: true, tenantId: true, hotelId: true, supplierId: true },
+    select: { id: true, tenantId: true, hotelId: true, supplierId: true, subtotal: true, vatAmount: true, shippingCost: true },
   });
   if (!order) return NextResponse.json({ error: "A confirmed, guaranteed order is required." }, { status: 409 });
+  const expectedMerchandise = Number(order.subtotal ?? 0);
+  const expectedShipping = Number(order.shippingCost ?? 0);
+  const expectedVat = Number(order.vatAmount ?? 0);
+  const expectedSubtotal = expectedMerchandise + expectedShipping;
+  const expectedTotal = expectedSubtotal + expectedVat;
+  if (
+    Math.abs(subtotal - expectedSubtotal) > 0.01 ||
+    Math.abs(vatAmount - expectedVat) > 0.01 ||
+    Math.abs(submittedTotal - expectedTotal) > 0.01
+  ) {
+    return NextResponse.json({
+      error: "INVOICE_BASIS_MISMATCH",
+      detail: "The supplier invoice must use the order's locked credit-price subtotal, delivery, VAT and total. The cash price is HV's internal economics and is never the invoice basis.",
+      expectedSubtotal,
+      expectedVat,
+      expectedTotal,
+      submittedSubtotal: subtotal,
+      submittedVat: vatAmount,
+      submittedTotal,
+    }, { status: 409 });
+  }
   if (actor.platformRole !== "SUPPLIER" && actor.platformRole !== "ADMIN" && !receivingRoles.includes(actor.role)) {
     return NextResponse.json({ error: "INVOICE_ROLE_REQUIRED" }, { status: 403 });
   }
@@ -63,8 +81,8 @@ export async function POST(req: Request) {
           etaStatus: "PENDING",
           subtotal,
           vatAmount,
-          total,
-          netPayable: total,
+          total: submittedTotal,
+          netPayable: submittedTotal,
           orderId: order.id,
           hotelId: order.hotelId,
           supplierId: order.supplierId,
@@ -78,13 +96,13 @@ export async function POST(req: Request) {
         tenantId: order.tenantId,
         actorId: actor.id,
         actorRole: actor.platformRole,
-        changes: { orderId: order.id, invoiceNumber, subtotal, vatAmount, total, etaStatus: created.etaStatus },
+        changes: { orderId: order.id, invoiceNumber, subtotal, vatAmount, total: submittedTotal, etaStatus: created.etaStatus },
       }, tx);
       await appendNetworkTransactionEvent(tx, {
         tenantId: order.tenantId, orderId: order.id, invoiceId: created.id,
         sourceEntityName: 'INVOICE', sourceEntityId: created.id, eventType: 'SUBMITTED',
         actorId: actor.id, actorRole: actor.platformRole, verificationMethod: 'INVOICE_SUBMISSION',
-        payload: { invoiceNumber, subtotal, vatAmount, total, etaStatus: created.etaStatus }, auditLogId,
+        payload: { invoiceNumber, subtotal, vatAmount, total: submittedTotal, etaStatus: created.etaStatus }, auditLogId,
       });
       return created;
     });
