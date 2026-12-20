@@ -9,6 +9,7 @@ const m = vi.hoisted(() => ({
   companyFindMany: vi.fn(),
   companyFindFirst: vi.fn(),
   invoiceFindFirst: vi.fn(),
+  fundingPositionFindUnique: vi.fn(),
   invoiceUpdate: vi.fn(),
   facilityFindFirst: vi.fn(),
   orderItemFindFirst: vi.fn(),
@@ -27,6 +28,7 @@ vi.mock("@/lib/prisma", () => {
       factoringRequest: { findMany: m.requestFindMany, findFirst: m.requestFindFirst },
       factoringCompany: { findMany: m.companyFindMany, findFirst: m.companyFindFirst },
       invoice: { findFirst: m.invoiceFindFirst },
+      supplierFundingPosition: { findUnique: m.fundingPositionFindUnique },
       creditFacility: { findFirst: m.facilityFindFirst },
       orderItem: { findFirst: m.orderItemFindFirst },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
@@ -58,8 +60,10 @@ describe("provider-controlled funding referral lifecycle", () => {
       hotelId: "hotel-1",
       orderId: "order-1",
       factoringRequests: null,
+      order: { supplierId: "supplier-1" },
     });
     m.companyFindFirst.mockResolvedValue({ id: "funder-1" });
+    m.fundingPositionFindUnique.mockResolvedValue({ factorableValue: "1000", heldFeeCount: 0, disputedOrderCount: 0 });
     // ACTIVE hotel credit facility.
     m.facilityFindFirst.mockResolvedValue({ status: "ACTIVE" });
     // Supplier gave BOTH prices: credit 100 / cash 88 → 12% buffer, factorable.
@@ -107,7 +111,7 @@ describe("provider-controlled funding referral lifecycle", () => {
 
   it("accepts a first referral when the one-to-one relation is null", async () => {
     m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-1", platformRole: "SUPPLIER" });
-    m.invoiceFindFirst.mockResolvedValue({ id: "invoice-1", tenantId: "hotel-tenant", total: 1000, etaUuid: "eta-uuid-1", etaStatus: "ACCEPTED", hotelId: "hotel-1", orderId: "order-1", factoringRequests: null });
+    m.invoiceFindFirst.mockResolvedValue({ id: "invoice-1", tenantId: "hotel-tenant", total: 1000, etaUuid: "eta-uuid-1", etaStatus: "ACCEPTED", hotelId: "hotel-1", orderId: "order-1", factoringRequests: null, order: { supplierId: "supplier-1" } });
     const response = await POST(request("POST", { invoiceId: "invoice-1", factoringCompanyId: "funder-1" }));
     expect(response.status).toBe(201);
     expect(m.requestCreate).toHaveBeenCalledTimes(1);

@@ -25,7 +25,7 @@ export async function GET(_request: Request, context: { params: Promise<{ orderI
     where: { id: orderId, tenantId: actor.tenantId, deletedAt: null },
     select: {
       id: true, orderNumber: true, status: true, paymentGuaranteed: true, estimatedDelivery: true, currency: true,
-      items: { where: { deletedAt: null }, select: { id: true, quantity: true, receivedQuantity: true, product: { select: { id: true, name: true, sku: true, unitOfMeasure: true } } } },
+      items: { where: { deletedAt: null }, select: { id: true, quantity: true, receivedQuantity: true, product: { select: { id: true, name: true, sku: true, unitOfMeasure: true, temperatureReq: true } } } },
     },
   });
   if (!order) return NextResponse.json({ error: 'ORDER_NOT_FOUND' }, { status: 404 });
@@ -39,7 +39,7 @@ export async function GET(_request: Request, context: { params: Promise<{ orderI
       estimatedDelivery: order.estimatedDelivery?.toISOString() ?? null,
       currency: order.currency,
       canRecordReceipt,
-      items: order.items.map(item => { const receivedQuantity = item.receivedQuantity ?? 0; return { id: item.id, quantity: item.quantity, receivedQuantity, remainingQuantity: Math.max(0, item.quantity - receivedQuantity), product: item.product }; }),
+      items: order.items.map(item => { const receivedQuantity = item.receivedQuantity ?? 0; return { id: item.id, quantity: item.quantity, receivedQuantity, remainingQuantity: Math.max(0, item.quantity - receivedQuantity), product: item.product, requiresTemperature: Boolean(item.product.temperatureReq), temperatureRequirement: item.product.temperatureReq }; }),
     },
     receiptEndpoint: '/api/v2/grn',
   });

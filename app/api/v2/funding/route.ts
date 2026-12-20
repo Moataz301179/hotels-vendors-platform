@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
-import { evaluateFactoringGate } from "@/lib/fintech/factoring-gate";
+import { evaluateSupplierFundingGate } from "@/lib/fintech/supplier-funding-gate";
 
 const visibleRoles = ["HOTEL", "SUPPLIER", "FACTORING", "ADMIN"];
 const transitions: Record<string, string[]> = {
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
         deletedAt: null,
         order: { status: "DELIVERED", paymentGuaranteed: true, goodsReceiptNotes: { some: { status: { in: ["ACCEPTED", "PARTIALLY_ACCEPTED"] }, deletedAt: null } } },
       },
-      select: { id: true, tenantId: true, total: true, etaUuid: true, etaStatus: true, hotelId: true, orderId: true, factoringRequests: { select: { id: true } } },
+      select: { id: true, tenantId: true, total: true, etaUuid: true, etaStatus: true, hotelId: true, orderId: true, factoringRequests: { select: { id: true } }, order: { select: { supplierId: true } } },
     }),
     prisma.factoringCompany.findFirst({ where: { id: body.factoringCompanyId, status: "ACTIVE" }, select: { id: true } }),
   ]);
@@ -104,47 +104,38 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "FUNDING_REFERRAL_ALREADY_EXISTS" }, { status: 409 });
   }
 
-  // Facility + the order line's dual prices, resolved after the invoice is known.
-  const [facility, orderLine] = await Promise.all([
-    prisma.creditFacility.findFirst({
-      where: { hotelId: invoice.hotelId, deletedAt: null },
-      orderBy: { createdAt: "desc" },
-      select: { status: true },
-    }),
-    prisma.orderItem.findFirst({
-      where: { orderId: invoice.orderId, deletedAt: null },
-      select: { creditPrice: true, cashPrice: true, unitPrice: true, supplierConfirmedConversion: true },
-    }),
-  ]);
+  // Facility + supplier-level exposure, resolved after the invoice is known.
+  // The funder is exposed to the supplier, not to a single order. The gate is
+  // supplier-level: it caps the referral at the supplier's factorable value and
+  // refuses while any fee is on hold or any order is disputed.
+  const facility = invoice.order.supplierId
+    ? await prisma.creditFacility.findFirst({
+        where: { hotelId: invoice.hotelId, deletedAt: null },
+        orderBy: { createdAt: "desc" },
+        select: { status: true },
+      })
+    : null;
+  void facility; // facility check is now part of the supplier gate
 
-  // ── DUAL-PRICE GATE ──
-  // Automation negotiates on the CASH price only. Credit-only prices are
-  // converted at the 12% buffer and require supplier confirmation. A buffer
-  // below 8% blocks factoring. The ETA UUID + facility gates run here too.
-  const gate = await evaluateFactoringGate({
+  // The referral must reference an invoice with order-level details.
+  // SupplierId comes from the invoice's order.
+  const orderSupplierId = (invoice as { order?: { supplierId?: string | null } }).order?.supplierId ?? null;
+  if (!orderSupplierId) return NextResponse.json({ error: "ORDER_OR_SUPPLIER_REQUIRED", detail: "A supplier is required to assess the funding exposure." }, { status: 409 });
+
+  const supplierGate = await evaluateSupplierFundingGate(prisma, {
+    supplierId: orderSupplierId,
+    funderId: company.id,
     tenantId: invoice.tenantId,
-    entityId: invoice.id,
-    actorId: actor.id,
-    actorRole: actor.platformRole,
-    etaUuid: invoice.etaUuid,
-    etaAccepted: invoice.etaStatus === "ACCEPTED",
-    facilityStatus: (facility?.status ?? "PENDING") as "PENDING" | "ACTIVE" | "REJECTED" | "EXPIRED",
-    alreadyFactorized: false,
-    supplierCreditPrice: orderLine?.creditPrice != null ? Number(orderLine.creditPrice) : null,
-    supplierCashPrice: orderLine?.cashPrice != null ? Number(orderLine.cashPrice) : orderLine?.unitPrice != null ? Number(orderLine.unitPrice) : null,
-    supplierConfirmedConversion: orderLine?.supplierConfirmedConversion ?? false,
-    invoiceAmount: Number(invoice.total ?? 0),
+    requestedAmount: Number(invoice.total ?? 0),
   });
-  if (!gate.released) {
+  if (supplierGate.outcome === "BLOCKED") {
     return NextResponse.json({
-      error: "FACTORING_GATE_BLOCKED",
-      detail: gate.decision.reason,
-      blockingGate: gate.decision.blockingGate,
-      bufferRateBps: gate.price.resolvedBufferBps,
-      creditPrice: gate.price.creditPrice,
-      cashPrice: gate.price.cashPrice,
-      convertedCashPrice: gate.price.convertedCashPrice,
-      disclaimer: gate.disclaimer,
+      error: "FUNDING_GATE_BLOCKED",
+      detail: supplierGate.reason,
+      blockingCondition: supplierGate.blockingCondition,
+      factorableValue: supplierGate.factorableValue,
+      requestedAmount: supplierGate.requestedAmount,
+      disclaimer: "Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.",
     }, { status: 409 });
   }
   // ── /GATE ──
@@ -164,11 +155,12 @@ export async function POST(req: Request) {
         requestedAmount,
         referralIdempotencyKey: idempotencyKey,
         status: "PENDING",
-        resolvedCashEquivalent: gate.decision.automationPrice,
-        resolvedBufferBps: gate.price.resolvedBufferBps,
-        convertedToCash: gate.price.scenario === "CREDIT_ONLY",
-        bufferAmount: gate.price.bufferAmount,
-        partnerResponse: JSON.stringify({ lifecycle: "REFERRAL_RECORDED", recordedAt: new Date().toISOString() }),
+        partnerResponse: JSON.stringify({
+          lifecycle: "REFERRAL_RECORDED",
+          recordedAt: new Date().toISOString(),
+          supplierGate: supplierGate.outcome,
+          factorableValue: supplierGate.factorableValue,
+        }),
       },
     });
     await tx.invoice.update({ where: { id: invoice.id }, data: { factoringStatus: "OFFERED", factoringCompanyId: company.id } });
@@ -181,10 +173,8 @@ export async function POST(req: Request) {
       actorRole: actor.platformRole,
       changes: {
         invoiceId: invoice.id, factoringCompanyId: company.id, status: "PENDING", requestedAmount,
-        automationPriceBasis: gate.decision.priceBasis,
-        automationPrice: gate.decision.automationPrice,
-        scenario: gate.price.scenario,
-        disclaimer: gate.disclaimer,
+        supplierFundingGate: supplierGate.outcome,
+        factorableValue: supplierGate.factorableValue,
       },
     }, tx);
     return created;

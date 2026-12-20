@@ -1,5 +1,25 @@
 export type ReceiptOrderLine = { id: string; productId: string; quantity: number };
-export type ReceiptLineInput = { orderItemId: string; receivedQuantity: number; acceptedQuantity: number; rejectionReason?: string | null; batchNumber?: string | null; expiryDate?: string | null; conditionNotes?: string | null };
+export type ReceiptLineInput = {
+  orderItemId: string;
+  receivedQuantity: number;
+  acceptedQuantity: number;
+  rejectionReason?: string | null;
+  batchNumber?: string | null;
+  expiryDate?: string | null;
+  conditionNotes?: string | null;
+  /** Cold-chain reading specific to this line. Required when the product is temperature-controlled. */
+  temperatureC?: number | null;
+};
+
+export type ReceiptHeaderInput = {
+  /** Dock / truck ambient temperature. Required for orders with cold-chain lines (configurable; on by default). */
+  ambientTemperatureC?: number | null;
+  /** GPS position recorded at receipt confirmation. Optional but stored when present. */
+  receivedLatitude?: number | null;
+  receivedLongitude?: number | null;
+  receivedLocationAccuracyM?: number | null;
+  receivedLocationAt?: string | null;
+};
 export type ValidatedReceiptLine = ReceiptLineInput & { productId: string; orderedQuantity: number; rejectedQuantity: number };
 export type ReceiptValidation =
   | { ok: true; lines: ValidatedReceiptLine[]; grnStatus: "ACCEPTED" | "PARTIALLY_ACCEPTED" | "REJECTED"; orderStatus: "PARTIALLY_DELIVERED" | "DELIVERED" }
@@ -34,6 +54,9 @@ export function validateReceipt(
     const reason = line.rejectionReason?.trim() || null;
     if (rejected > 0 && !reason) return { ok: false, error: "A rejection reason is required for rejected units." };
     if (line.expiryDate && !Number.isFinite(Date.parse(line.expiryDate))) return { ok: false, error: "Expiry dates must be valid dates." };
+    if (line.temperatureC != null && (!Number.isFinite(Number(line.temperatureC)) || Number(line.temperatureC) < -60 || Number(line.temperatureC) > 60)) {
+      return { ok: false, error: "Temperature reading must be between -60 and 60 degrees Celsius." };
+    }
     if (received > item.quantity - prior) return { ok: false, error: "Received quantity exceeds the remaining purchase order quantity." };
     totalReceived += received;
     totalAccepted += accepted;

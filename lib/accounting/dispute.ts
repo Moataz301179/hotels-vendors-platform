@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 
@@ -106,7 +107,36 @@ export async function resolveDisputeAccounting(params: {
     });
     creditNoteId = creditNote.id;
     creditNoteNumber = creditNote.number;
+    // A proportional fee credit for the dispute amount. The original fee
+    // document is never mutated.
+    const feeDoc = await prisma.supplierFeeInvoice.findFirst({ where: { orderId: dispute.orderId, deletedAt: null }, select: { id: true, feeBase: true, feeAmount: true } });
+    if (feeDoc) {
+      const feeBase = Number(feeDoc.feeBase);
+      const feeTotal = Number(feeDoc.feeAmount);
+      const returnedRatio = feeBase > 0 ? creditAmount / feeBase : 0;
+      const feeCreditAmount = Math.round(feeTotal * returnedRatio * 100) / 100;
+      if (feeCreditAmount > 0) {
+        await prisma.creditNote.create({
+          data: {
+            id: randomUUID(),
+            tenantId,
+            number: `HVF-CT-${Date.now().toString(36).toUpperCase()}`,
+            invoiceId: feeDoc.id,
+            returnId: null,
+            amount: feeCreditAmount as unknown as number,
+            reason: `Dispute credit: proportional fee credit for disputed amount ${creditAmount} against base ${feeBase}.`,
+          },
+          select: { id: true, number: true },
+        });
+      }
+    }
   }
+
+  // Release the fee hold after the dispute closes (upheld or rejected).
+  await prisma.supplierFeeInvoice.updateMany({
+    where: { orderId: dispute.orderId, deletedAt: null, heldAt: { not: null }, releasedAt: null },
+    data: { releasedAt: new Date(), holdReason: null },
+  });
 
   return { disputeId: dispute.id, status: newStatus, creditNoteId, creditNoteNumber };
 }

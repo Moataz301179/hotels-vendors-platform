@@ -12,7 +12,7 @@ import { ReceiveSurface } from "../../src/screens/surfaces";
 import { Button, ScreenState, T } from "../../src/components/ui";
 import { colors } from "../../src/theme";
 
-type LineDraft = { received: string; accepted: string; reason: string; notes: string };
+type LineDraft = { received: string; accepted: string; reason: string; notes: string; batchNumber?: string; expiryDate?: string; temperatureC?: string };
 
 function openLines(loaded: ReceiptContext): Record<string, LineDraft> {
   return Object.fromEntries(loaded.order.items.map((item) => [item.id, {
@@ -22,7 +22,7 @@ function openLines(loaded: ReceiptContext): Record<string, LineDraft> {
     notes: "",
   }]));
 }
-type StoredDraft = { lines: Record<string, LineDraft>; photoUri: string | null; idempotencyKey: string };
+type StoredDraft = { lines: Record<string, LineDraft>; photoUri: string | null; idempotencyKey: string; ambientTemperatureC?: string; receivedLatitude?: number; receivedLongitude?: number; receivedLocationAccuracyM?: number; receivedLocationAt?: string };
 
 export default function Receive() {
   const { orderId } = useLocalSearchParams<{ orderId: string }>();
@@ -33,6 +33,9 @@ export default function Receive() {
   const [context, setContext] = useState<ReceiptContext | null>(null);
   const [lines, setLines] = useState<Record<string, LineDraft>>({});
   const [photoUri, setPhotoUri] = useState<string | null>(null);
+  const [uploadedFileId, setUploadedFileId] = useState<string | null>(null);
+  const [ambientTemperatureC, setAmbientTemperatureC] = useState("");
+  const [gpsStamp, setGpsStamp] = useState<{ lat: number; lng: number; acc: number } | null>(null);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [scanMode, setScanMode] = useState(false);
   const scanLocked = useRef(false);
@@ -88,8 +91,17 @@ export default function Receive() {
       acceptedQuantity: Number(lines[item.id]?.accepted ?? 0),
       rejectionReason: lines[item.id]?.reason || null,
       conditionNotes: lines[item.id]?.notes || null,
+      batchNumber: lines[item.id]?.batchNumber || null,
+      expiryDate: lines[item.id]?.expiryDate || null,
+      temperatureC: lines[item.id]?.temperatureC != null && lines[item.id]!.temperatureC !== '' ? Number(lines[item.id]!.temperatureC) : null,
     })),
     evidenceUrls: [],
+    evidenceFileIds: uploadedFileId ? [uploadedFileId] : [],
+    ambientTemperatureC: ambientTemperatureC !== '' && Number.isFinite(Number(ambientTemperatureC)) ? Number(ambientTemperatureC) : null,
+    receivedLatitude: gpsStamp?.lat ?? null,
+    receivedLongitude: gpsStamp?.lng ?? null,
+    receivedLocationAccuracyM: gpsStamp?.acc ?? null,
+    receivedLocationAt: gpsStamp ? new Date().toISOString() : null,
   });
 
   if (cameraOpen) {
@@ -144,6 +156,23 @@ export default function Receive() {
       orderNumber={context.order.orderNumber}
       photoReady={Boolean(photoUri)}
       note={note}
+      ambientTemperatureC={ambientTemperatureC}
+      onAmbientTemperature={setAmbientTemperatureC}
+      requiresGps={true}
+      gpsStampText={gpsStamp ? `${gpsStamp.lat.toFixed(5)}, ${gpsStamp.lng.toFixed(5)} (±${Math.round(gpsStamp.acc)}m)` : null}
+      onCaptureGps={() => {
+        // navigator.geolocation is available in React Native via expo-location.
+        // We use a dynamic import to keep the surface testable without the plugin.
+        void (async () => {
+          try {
+            const Location = await import("expo-location");
+            const { status } = await Location.requestForegroundPermissionsAsync();
+            if (status !== "granted") return;
+            const position = await Location.getCurrentPositionAsync({ accuracy: 5 });
+            setGpsStamp({ lat: position.coords.latitude, lng: position.coords.longitude, acc: position.coords.accuracy ?? 0 });
+          } catch { /* best effort; no gps = no stamp, server accepts null */ }
+        })();
+      }}
       lines={context.order.items.map((item) => ({
         id: item.id,
         name: item.product.name,
@@ -152,6 +181,11 @@ export default function Receive() {
         accepted: lines[item.id]?.accepted ?? "",
         reason: lines[item.id]?.reason ?? "",
         notes: lines[item.id]?.notes ?? "",
+        batchNumber: lines[item.id]?.batchNumber ?? "",
+        expiryDate: lines[item.id]?.expiryDate ?? "",
+        temperatureC: lines[item.id]?.temperatureC ?? "",
+        requiresTemperature: (item as { requiresTemperature?: boolean }).requiresTemperature,
+        temperatureRequirement: (item as { temperatureRequirement?: string | null }).temperatureRequirement,
       }))}
       onChange={(id, field, value) => setLines((current) => ({ ...current, [id]: { ...(current[id] ?? { received: "", accepted: "", reason: "", notes: "" }), [field]: value } }))}
       onPhoto={() => {

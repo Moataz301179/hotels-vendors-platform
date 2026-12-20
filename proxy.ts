@@ -9,11 +9,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { buildClerkContentSecurityPolicy } from "@/lib/security/clerk-csp";
 import { alignLoopbackRewrite } from "@/lib/security/loopback-rewrite";
 import { isProtectedPage } from "@/lib/security/protected-page-routes";
+import { isPrivateCrawlPath } from "@/lib/seo/crawl-policy";
 
 const PUBLIC_PATHS = new Set([
   "/", "/login", "/register", "/sign-in", "/sign-up", "/auth-complete", "/forgot-password",
   "/verify-email", "/catalog", "/sandbox", "/demo", "/hotels", "/hotels/join",
   "/marketplace", "/platform", "/solutions", "/security-overview", "/hotels/signup", "/suppliers/signup", "/carriers/portal", "/suppliers/join", "/suppliers/registry", "/about", "/pricing", "/solutions",
+  // Public, indexable editorial routes. /suppliers stays authenticated; only
+  // these explicit child paths are public.
+  "/catalogue", "/catalogue/hotel-linen", "/catalogue/food-beverage", "/company", "/products",
+  "/suppliers/egypt", "/suppliers/cairo", "/suppliers/hurghada", "/suppliers/sharm-el-sheikh",
   "/contact", "/become-supplier", "/social-media", "/offline", "/help", "/flow",
   // Funder-named paths (/financing/oliv, /oliv/referral) and pre-handoff
   // branding are removed from the explicit public allow-list (referral-only
@@ -23,8 +28,12 @@ const PUBLIC_PATHS = new Set([
   "/deploy-proof.json",
   "/api/health", "/api/v1/products", "/api/v1/public-counts",
   "/api/v1/contact", "/api/v1/cms/content", "/api/v1/leads/capture",
+  // Public, non-commercial directory discovery. The route selects only
+  // public directory fields and never joins supplier, source, stock, price,
+  // or binding-offer data. Buyer RFQ/workspace reads stay authenticated.
+  "/api/v2/directory",
 ]);
-const PUBLIC_PREFIXES = ["/_next", "/static", "/favicon", "/logo", "/videos", "/manifest.json", "/sw.js", "/robots.txt", "/sitemap", "/api/webhooks"];
+const PUBLIC_PREFIXES = ["/_next", "/static", "/favicon", "/logo", "/videos", "/manifest.json", "/sw.js", "/robots.txt", "/sitemap", "/api/webhooks", "/ar"];
 const CLERK_CONTEXT_PUBLIC_PATHS = new Set([
   "/",
   "/login",
@@ -57,6 +66,13 @@ function securityContext(request: NextRequest): SecurityContext {
   const nonce = btoa(crypto.randomUUID());
   const csp = buildClerkContentSecurityPolicy(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, nonce);
   const headers = new Headers(request.headers);
+  // Never trust a client-supplied locale hint. The proxy derives it from the
+  // pathname so the root layout can render <html lang/dir> server-side.
+  headers.delete("x-hv-public-locale");
+  headers.set(
+    "x-hv-public-locale",
+    request.nextUrl.pathname === "/ar" || request.nextUrl.pathname.startsWith("/ar/") ? "ar" : "en",
+  );
   headers.set("x-nonce", nonce);
   headers.set("Content-Security-Policy", csp);
   return { request: new NextRequest(request, { headers }), csp };
@@ -114,7 +130,7 @@ const clerkSecurityMiddleware = (csp: string) => clerkMiddleware(async (auth, re
 // context, and protected routes run through Clerk. Public marketing/liveness
 // routes intentionally do not: neither rendering a public page nor answering
 // a health probe must depend on Clerk availability.
-export default async function proxy(request: NextRequest, event: NextFetchEvent) {
+async function handleProxy(request: NextRequest, event: NextFetchEvent) {
   const security = securityContext(request);
   const securedRequest = security.request;
 
@@ -139,6 +155,17 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
     if (isPublic(pathname)) return addSecurityHeaders(NextResponse.next({ request: { headers: securedRequest.headers } }), security.csp);
     throw error;
   }
+}
+
+export default async function proxy(request: NextRequest, event: NextFetchEvent) {
+  const response = await handleProxy(request, event);
+  // Robots.txt stops crawling; the response header also stops indexing when a
+  // private URL is linked externally. The pathname is derived here, never from
+  // a client-supplied header.
+  if (isPrivateCrawlPath(request.nextUrl.pathname)) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return response;
 }
 
 export const config = {

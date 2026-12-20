@@ -53,6 +53,8 @@ function AppStack() {
       <Stack.Screen name="receive/[orderId]" options={{ title: t("receive.title") }} />
       <Stack.Screen name="respond/[rfqId]" options={{ title: t("respond.title") }} />
       <Stack.Screen name="desk" options={{ title: t("desk.title"), headerShown: false }} />
+      <Stack.Screen name="funding-task" options={{ title: "Finish funding onboarding" }} />
+      <Stack.Screen name="funding-task" options={{ title: "Finish funding onboarding" }} />
     </Stack>
   );
 }

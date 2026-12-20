@@ -19,6 +19,7 @@ import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { hasPermission } from "@/lib/auth/rbac";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
+import { recomputeSupplierFundingPosition } from "@/lib/fintech/supplier-funding-position";
 import { notify } from "@/lib/notifications/service";
 
 export const RETURN_REASONS = ["DAMAGED", "WRONG_ITEM", "PARTIAL_SHORT", "EXPIRED", "QUALITY_DISPUTE", "OTHER"] as const;
@@ -203,6 +204,33 @@ export async function approveReturn(params: {
       select: { id: true, number: true },
     });
 
+    // Issue a linked fee credit for the returned merchandise value. The original
+    // fee document is never mutated; a proportional credit reduces what the
+    // supplier owes HV on the adjusted base. If no fee document exists (the order
+    // was cancelled or never became DELIVERED), skip silently.
+    const feeDoc = await tx.supplierFeeInvoice.findFirst({ where: { orderId: updated.orderId }, select: { id: true, feeBase: true, feeAmount: true, appliedRate: true } });
+    let feeCreditAmount: number | null = null;
+    if (feeDoc) {
+      const feeBase = Number(feeDoc.feeBase);
+      const feeTotal = Number(feeDoc.feeAmount);
+      const returnedRatio = feeBase > 0 ? creditAmount / feeBase : 0;
+      feeCreditAmount = Math.round(feeTotal * returnedRatio * 100) / 100;
+      if (feeCreditAmount > 0) {
+        await tx.creditNote.create({
+          data: {
+            id: randomUUID(),
+            tenantId,
+            number: `HVF-CT-${Date.now().toString(36).toUpperCase()}`,
+            invoiceId: feeDoc.id, // linked to the SupplierFeeInvoice row
+            returnId: existing.id,
+            amount: feeCreditAmount as unknown as number,
+            reason: `Proportional fee credit for returned merchandise (${creditAmount}/${feeBase}). Original fee document ${feeDoc.id} is unchanged.`,
+          },
+          select: { id: true, number: true },
+        });
+      }
+    }
+
     await appendAuditEntry({
       entityName: "RETURN_REQUEST",
       entityId: existing.id,
@@ -215,6 +243,7 @@ export async function approveReturn(params: {
         approvedQty,
         creditNoteNumber: note.number,
         creditAmount,
+        feeCreditAmount,
         notes: notes ?? null,
         orderNumber: order?.orderNumber ?? null,
       },
@@ -243,6 +272,24 @@ export async function approveReturn(params: {
     creditNoteId: result.note.id,
     creditNoteNumber: result.note.number,
   };
+}
+
+/** Place the supplier fee document for one order on hold without writing it off. */
+export async function holdSupplierFeeForDispute(tx: { supplierFeeInvoice: { updateMany: Function } }, orderId: string, reason: string) {
+  // The fee stays ISSUED but the hold columns record why and when the hold began.
+  // It is released separately once the dispute is resolved.
+  return tx.supplierFeeInvoice.updateMany({
+    where: { orderId, deletedAt: null, releasedAt: null },
+    data: { holdReason: reason, heldAt: new Date() },
+  });
+}
+
+/** Release the supplier fee document hold once the dispute is resolved. */
+export async function releaseSupplierFeeHold(tx: { supplierFeeInvoice: { updateMany: Function } }, orderId: string) {
+  return tx.supplierFeeInvoice.updateMany({
+    where: { orderId, deletedAt: null, heldAt: { not: null }, releasedAt: null },
+    data: { releasedAt: new Date(), holdReason: null },
+  });
 }
 
 /** Open a dispute against an order, recording liability without moving money. */
@@ -296,6 +343,9 @@ export async function openDispute(params: {
       actorRole: actor.platformRole,
       changes: { orderId, orderNumber: order.orderNumber, reason: reason.trim(), amountDisputed: amountDisputed ?? null, liability: liability ?? null },
     }, tx);
+    // Place the fee document on hold (never a write-off). If no fee document exists,
+    // this is a no-op and the fee will never be issued anyway.
+    await holdSupplierFeeForDispute(tx, orderId, `Dispute ${row.disputeNumber}: ${reason.trim().slice(0, 200)}`);
     return row;
   });
 
@@ -313,6 +363,8 @@ export async function openDispute(params: {
 
   return { disputeId: created.id, disputeNumber: created.disputeNumber, status: created.status };
 }
+// (Recompute is handled at the route level for dispute open since the supplierId
+// may span hotels; called directly after openDispute in the route.)
 
 export async function listReturns(tenantId: string) {
   return prisma.returnRequest.findMany({

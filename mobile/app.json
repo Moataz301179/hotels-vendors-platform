@@ -53,7 +53,8 @@
           "backgroundColor": "#303234"
         }
       ],
-      "@clerk/expo-native-components"
+      "@clerk/expo-native-components",
+      "expo-location"
     ],
     "ios": {
       "supportsTablet": false,

@@ -778,15 +778,27 @@ export function ReceiveSurface({
   onPhoto,
   onSubmit,
   note,
+  ambientTemperatureC = "",
+  onAmbientTemperature,
+  requiresGps = false,
+  gpsStampText,
+  onCaptureGps,
   testID = "screen-receive",
 }: {
   orderNumber: string;
-  lines: Array<{ id: string; name: string; remaining: number; received: string; accepted: string; reason: string; notes: string }>;
-  onChange: (id: string, field: "received" | "accepted" | "reason" | "notes", value: string) => void;
+  lines: Array<{ id: string; name: string; remaining: number; received: string; accepted: string; reason: string; notes: string; batchNumber?: string; expiryDate?: string; temperatureC?: string; requiresTemperature?: boolean; temperatureRequirement?: string | null }>;
+  onChange: (id: string, field: "received" | "accepted" | "reason" | "notes" | "batchNumber" | "expiryDate" | "temperatureC", value: string) => void;
   photoReady: boolean;
   onPhoto: () => void;
   onSubmit: () => void;
   note?: string;
+  /** Header-level ambient temperature (truck / dock), editable on the phone. */
+  ambientTemperatureC?: string;
+  onAmbientTemperature?: (value: string) => void;
+  /** GPS captured before the receipt submits; true when the app requires it. */
+  requiresGps?: boolean;
+  gpsStampText?: string | null;
+  onCaptureGps?: () => void;
   testID?: string;
 }) {
   const { t } = useLocale();
@@ -795,6 +807,12 @@ export function ReceiveSurface({
       <T kind="caption" tone="muted">{t("receive.title")}</T>
       <T kind="title">{orderNumber}</T>
       <ProcurementStageRail stage="delivery" />
+      {onAmbientTemperature ? (
+        <Field label={t("receive.ambientTemp") || "Ambient temperature (°C)"} value={ambientTemperatureC} onChangeText={onAmbientTemperature} keyboardType="numbers-and-punctuation" testID="ambient-temp" />
+      ) : null}
+      {onCaptureGps && requiresGps ? (
+        <Button label={gpsStampText ? `${t("receive.gps.captured") || "Location captured"}: ${gpsStampText}` : t("receive.gps.capture") || "Capture location"} tone={gpsStampText ? "quiet" : "blue"} onPress={onCaptureGps} testID="gps-stamp" />
+      ) : null}
       {lines.map((line, index) => (
         <MotionEnter key={line.id} index={index}>
           <View style={{ gap: space.sm }}>
@@ -802,6 +820,11 @@ export function ReceiveSurface({
             <T kind="body" tone="muted">{`${t("fact.remaining")} ${line.remaining}`}</T>
             <Field label={t("receive.received")} value={line.received} onChangeText={(value) => onChange(line.id, "received", value)} keyboardType="number-pad" />
             <Field label={t("receive.accepted")} value={line.accepted} onChangeText={(value) => onChange(line.id, "accepted", value)} keyboardType="number-pad" />
+            <Field label={t("receive.batchNumber") || "Batch number (optional)"} value={line.batchNumber ?? ""} onChangeText={(value) => onChange(line.id, "batchNumber", value)} />
+            <Field label={t("receive.expiryDate") || "Expiry date (YYYY-MM-DD, optional)"} value={line.expiryDate ?? ""} onChangeText={(value) => onChange(line.id, "expiryDate", value)} keyboardType="numbers-and-punctuation" />
+            {line.requiresTemperature ? (
+              <Field label={t("receive.temperature") || `Temperature (°C)${line.temperatureRequirement ? ` · ${line.temperatureRequirement}` : ""}`} value={line.temperatureC ?? ""} onChangeText={(value) => onChange(line.id, "temperatureC", value)} keyboardType="numbers-and-punctuation" testID={`line-temp-${line.id}`} />
+            ) : null}
             <Field label={t("receive.reason")} value={line.reason} onChangeText={(value) => onChange(line.id, "reason", value)} />
             <Field label={t("receive.notes")} value={line.notes} onChangeText={(value) => onChange(line.id, "notes", value)} />
           </View>

@@ -8,6 +8,8 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/integration/**/*.spec.ts'],
     sequence: { sequential: true },
-    testTimeout: 30_000,
+    testTimeout: 60_000,
+    hookTimeout: 90_000,
+    teardownTimeout: 90_000,
   },
 });

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * Provider-independent LLM router contract.
  *
  * Proves:
- * - The chain order is local-first (Ollama before any paid provider).
+ * - Ollama Cloud is preferred when configured, with local Ollama retained.
  * - A failing provider falls through to the next.
  * - `allowExternal: false` never calls an external provider.
  * - When every provider fails the router reports `available: false` with an
@@ -30,6 +30,7 @@ function jsonResponse(body: unknown, status = 200) {
 describe("LLM provider router", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    delete process.env.OLLAMA_API_KEY;
     delete process.env.OLLAMA_URL;
     delete process.env.OLLAMA_MODEL;
     delete process.env.GROQ_API_KEY;
@@ -38,7 +39,7 @@ describe("LLM provider router", () => {
   });
 
   it("returns the provider and model on success", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse({ response: "Supplier A", eval_count: 42 }));
+    fetchMock.mockResolvedValueOnce(jsonResponse({ message: { content: "Supplier A" }, eval_count: 42 }));
     const result = await executeLLM(messages, { allowExternal: false });
     expect(result.available).toBe(true);
     expect(result.content).toBe("Supplier A");
@@ -46,11 +47,38 @@ describe("LLM provider router", () => {
     expect(result.model).toBe("llama3.2:3b");
     const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
     expect(body.keep_alive).toBe(-1);
+    expect(body.messages).toEqual(messages);
+  });
+
+  it("calls Ollama Cloud with the required bearer header and model", async () => {
+    process.env.OLLAMA_API_KEY = "test-ollama-key";
+    fetchMock.mockResolvedValueOnce(
+      jsonResponse({
+        message: { role: "assistant", content: "Cloud answer" },
+        prompt_eval_count: 9,
+        eval_count: 4,
+      })
+    );
+
+    const result = await executeLLM(messages, { allowExternal: true });
+    expect(result.available).toBe(true);
+    expect(result.provider).toBe("ollama-cloud");
+    expect(result.model).toBe("glm-5.3-flash");
+    expect(result.tokensUsed).toBe(13);
+    expect(new URL(String(fetchMock.mock.calls[0][0])).pathname).toBe("/api/chat");
+    expect(new URL(String(fetchMock.mock.calls[0][0])).hostname).toBe("ollama.com");
+    expect(fetchMock.mock.calls[0][1]?.headers).toMatchObject({
+      Authorization: "Bearer test-ollama-key",
+    });
+    const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    expect(body.model).toBe("glm-5.3-flash");
+    expect(body.messages).toEqual(messages);
+    expect(body.stream).toBe(false);
   });
 
   it("uses the configured local model", async () => {
     process.env.OLLAMA_MODEL = "llama3.2:1b";
-    fetchMock.mockResolvedValueOnce(jsonResponse({ response: "configured" }));
+    fetchMock.mockResolvedValueOnce(jsonResponse({ message: { content: "configured" } }));
     const result = await executeLLM(messages, { allowExternal: false });
     const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
     expect(result.available).toBe(true);
@@ -58,10 +86,21 @@ describe("LLM provider router", () => {
     expect(body.model).toBe("llama3.2:1b");
   });
 
+  it("maps the cloud model name when routed through a signed-in local server", async () => {
+    process.env.OLLAMA_MODEL = "glm-5.3-flash";
+    fetchMock.mockResolvedValueOnce(jsonResponse({ message: { content: "local cloud proxy" } }));
+    const result = await executeLLM(messages, { allowExternal: false });
+    const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    expect(result.available).toBe(true);
+    expect(body.model).toBe("glm-5.3-flash:cloud");
+  });
+
   it("never calls an external provider when allowExternal is false", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse({ response: "ok" }));
+    process.env.OLLAMA_API_KEY = "test-ollama-key";
+    fetchMock.mockResolvedValueOnce(jsonResponse({ message: { content: "ok" } }));
     await executeLLM(messages, { allowExternal: false });
     const urls = fetchMock.mock.calls.map((call) => String(call[0]));
+    expect(urls.some((url) => url === "https://ollama.com/api/chat")).toBe(false);
     expect(urls.some((url) => url.includes("groq.com"))).toBe(false);
     expect(urls.some((url) => url.includes("openrouter.ai"))).toBe(false);
     expect(urls.some((url) => url.includes("api.x.ai"))).toBe(false);
@@ -92,7 +131,7 @@ describe("LLM provider router", () => {
 
   it("skips a provider whose key is not configured", async () => {
     // Only Ollama is reachable; Groq/OpenRouter/xAI have no keys.
-    fetchMock.mockResolvedValueOnce(jsonResponse({ response: "local answer" }));
+    fetchMock.mockResolvedValueOnce(jsonResponse({ message: { content: "local answer" } }));
     const result = await executeLLM(messages, { allowExternal: true });
     expect(result.available).toBe(true);
     expect(result.content).toBe("local answer");
@@ -102,7 +141,7 @@ describe("LLM provider router", () => {
   it("does not accept an empty response as success", async () => {
     process.env.GROQ_API_KEY = "test-key";
     fetchMock
-      .mockResolvedValueOnce(jsonResponse({ response: "" }))
+      .mockResolvedValueOnce(jsonResponse({ message: { content: "" } }))
       .mockResolvedValueOnce(jsonResponse({ choices: [{ message: { content: "recovered" } }] }));
     const result = await executeLLM(messages, { allowExternal: true });
     expect(result.available).toBe(true);
@@ -111,14 +150,14 @@ describe("LLM provider router", () => {
   });
 
   it("accepts the legacy string call signature", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse({ response: "legacy ok" }));
+    fetchMock.mockResolvedValueOnce(jsonResponse({ message: { content: "legacy ok" } }));
     const result = await executeLLM("system prompt", "user question");
     expect(result.content).toBe("legacy ok");
     expect(result.available).toBe(true);
   });
 
   it("supports jsonMode without changing the provider chain", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse({ response: "{\"ok\":true}" }));
+    fetchMock.mockResolvedValueOnce(jsonResponse({ message: { content: "{\"ok\":true}" } }));
     const result = await executeLLM(messages, { jsonMode: true, allowExternal: false });
     expect(result.content).toBe("{\"ok\":true}");
     const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));

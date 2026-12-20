@@ -51,6 +51,7 @@ model Tenant {
   documents                         Document[]
   documentProcessings               DocumentProcessing[]
   consentSignoffs                   ConsentSignoff[]                @relation("TenantToConsentSignoff")
+  wastageRecords                    WastageRecord[]
   termsAndConditions                TermsAndConditions[]            @relation("TenantToTerms")
   disclosures                       Disclosure[]                    @relation("TenantToDisclosure")
   etaCredential                     EtaCredential?
@@ -227,6 +228,7 @@ model Hotel {
   connectors                        HotelConnector[]
   disclosures                       Disclosure[]             @relation("HotelToDisclosure")
   consentSignoffs                   ConsentSignoff[]       @relation("HotelToConsentSignoff")
+  wastageRecords                    WastageRecord[]
   termsAndConditions                TermsAndConditions[]   @relation("HotelToTerms")
 
   @@index([tenantId])
@@ -524,6 +526,7 @@ model Supplier {
   @@index([status])
   @@index([tier])
   @@index([deletedAt], map: "Supplier_deleted_idx")
+  fundingPositions                  SupplierFundingPosition[]
   supplierFeeInvoices SupplierFeeInvoice[]
 }
 
@@ -607,6 +610,7 @@ model Product {
   supplierSku                       String?
   barcode                           String?
   cartItems                         CartItem[]
+  wastageRecords                    WastageRecord[]
   inventorySnapshots                InventorySnapshot[]
   orderItems                        OrderItem[]
   supplier                          Supplier                           @relation(fields: [supplierId], references: [id], onDelete: Cascade)
@@ -1321,7 +1325,37 @@ model FactoringCompany {
   invoices          Invoice[]
   users             User[]
   networkLicence FunderNetworkLicence?
+  supplierFundingPositions SupplierFundingPosition[]
   orderAssignments OrderFunderAssignment[]
+}
+
+/// Supplier-level funding exposure, one row per (supplierId, funderId).
+/// Recomputed atomically by every write that changes open exposure. A funder
+/// acts on this record, not on individual orders.
+model SupplierFundingPosition {
+  id                    String    @id @default(cuid())
+  supplierId            String
+  funderId              String
+  tenantId              String
+  window                String    @default("OPEN")
+  openMerchandiseValue  Decimal?  @default(0) @db.Decimal(14, 2)
+  factorableValue       Decimal?  @default(0) @db.Decimal(14, 2)
+  blockedValue          Decimal?  @default(0) @db.Decimal(14, 2)
+  heldFeeValue          Decimal?  @default(0) @db.Decimal(14, 2)
+  disputedValue         Decimal?  @default(0) @db.Decimal(14, 2)
+  openOrderCount        Int       @default(0)
+  heldFeeCount          Int       @default(0)
+  disputedOrderCount    Int       @default(0)
+  lastComputedAt        DateTime  @default(now())
+  snapshotPayload       Json?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  supplier              Supplier          @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  funder                FactoringCompany  @relation(fields: [funderId], references: [id], onDelete: Cascade)
+
+  @@unique([supplierId, funderId])
+  @@index([supplierId])
+  @@index([funderId])
 }
 
 enum HvFunderVerificationStatus {
@@ -1778,6 +1812,8 @@ model InventorySnapshot {
   id              String    @id @default(cuid())
   productId       String
   tenantId        String
+  hotelId         String?
+  stockLocationId String?
   stockLevel      Int
   projectedDays   Float
   aiSuggestion    String?
@@ -1798,6 +1834,9 @@ model PhysicalInventoryCount {
   id                 String              @id @default(cuid())
   tenantId           String
   hotelId            String
+  // Nullable for old records; future counts can be linked to a precise stock location.
+  stockLocationId    String?
+  locationName       String?
   productId          String
   countedById        String
   clientSubmissionId String
@@ -3081,6 +3120,13 @@ model GoodsReceiptNote {
   updatedAt                    DateTime  @updatedAt
   uuid                         String?   @unique(map: "GoodsReceiptNote_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   deletedAt                    DateTime?
+  // Cold-chain evidence recorded at receiving (ambient for the truck / dock head).
+  ambientTemperatureC          Float?
+  // GPS stamp recorded at delivery confirmation, for POD dispute protection.
+  receivedLatitude             Float?
+  receivedLongitude            Float?
+  receivedLocationAccuracyM    Float?
+  receivedLocationAt           DateTime?
   shipmentId                   String?
   /// Client-supplied retry key for a single receiving submission. Optional so
   /// existing browser receipts remain compatible; HOVIN always supplies one.
@@ -3115,6 +3161,8 @@ model GrnLineItem {
   batchNumber      String?
   expiryDate       DateTime?
   conditionNotes   String?
+  // Cold-chain reading specific to this line (e.g. chilled item core temp).
+  temperatureC     Float?
   uuid             String?   @unique(map: "GrnLineItem_uuid_uniq") @default(dbgenerated("gen_random_uuid()")) @db.Uuid
 
   grn       GoodsReceiptNote @relation(fields: [grnId], references: [id], onDelete: Cascade)
@@ -3148,6 +3196,8 @@ model PlatformSettings {
   platformFeeRate Decimal @default(1) @db.Decimal(5, 2)
   minOrderFee     Decimal @default(0) @db.Decimal(12, 2)
   maxOrderFee     Decimal @default(0) @db.Decimal(12, 2)
+  conversionBufferBps Int  @default(1200)
+  minFactorBufferBps  Int  @default(800)
 
   supplierTierBRate Decimal @default(2.5) @db.Decimal(5, 2)
   supplierTierARate Decimal @default(2.0) @db.Decimal(5, 2)
@@ -3848,6 +3898,8 @@ enum ActionType {
   CONSENT_WITHDRAWN
   DISCLOSURE_SIGNED
   DISCLOSURE_REVOKED
+  WASTAGE_RECORDED
+
 }
 
 enum EntityName {
@@ -4365,6 +4417,8 @@ model ContractRateBaseline {
   supplierId      String
   productId       String
   unitPrice       Decimal      @db.Decimal(12, 2)
+  creditPrice     Decimal?     @db.Decimal(12, 2)
+  cashPrice       Decimal?     @db.Decimal(12, 2)
   rateQuantity    Int
   deliveryFee     Decimal?     @db.Decimal(12, 2)
   taxAmount       Decimal?     @db.Decimal(12, 2)
@@ -6176,11 +6230,57 @@ model SupplierFeeInvoice {
   updatedAt   DateTime  @updatedAt
   uuid        String?   @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   deletedAt   DateTime?
+  holdReason  String?
+  heldAt      DateTime?
+  releasedAt  DateTime?
   order       Order     @relation(fields: [orderId], references: [id])
   supplier    Supplier  @relation(fields: [supplierId], references: [id])
   tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
+  @@unique([orderId])
   @@index([tenantId])
   @@index([supplierId])
   @@index([orderId])
+}
+
+
+/// Operational wastage captured from the phone: one record per confirmed
+/// loss of usable stock. Optional photo evidence. Read by par/reorder logic
+/// and inventory variance reports; written only by hotel receiving/prep roles.
+model WastageRecord {
+  id            String    @id @default(cuid())
+  tenantId      String
+  hotelId       String
+  productId     String
+  quantity      Decimal   @db.Decimal(14, 2)
+  unitOfMeasure String    @default("piece")
+  reason        WastageReason
+  notes         String?
+  photoFileId   String?
+  capturedAt    DateTime
+  submittedById String
+  reviewedById  String?
+  reviewedAt    DateTime?
+  status        String    @default("PENDING")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  product      Product               @relation(fields: [productId], references: [id], onDelete: Restrict)
+  tenant       Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  hotel        Hotel                 @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, capturedAt])
+  @@index([productId])
+  @@index([status])
+}
+
+enum WastageReason {
+  SPOILAGE
+  EXPIRED
+  BREAKAGE
+  QUALITY
+  OVERPRODUCTION
+  CONTAMINATION
+  OTHER
 }

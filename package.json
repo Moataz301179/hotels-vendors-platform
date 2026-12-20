@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "ollama:smoke": "env -u OLLAMA_API_KEY tsx --env-file=.env.local scripts/ollama-smoke.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

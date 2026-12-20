@@ -94,7 +94,12 @@ export type MatrixRowInput = {
   dnaCategory: DnaCategory;
   productCategory: MatrixProductCategory;
   capacity: number | null;
+  /** Credit-basis merchandise cost. This is the hotel-facing commercial value. */
   cost: string | null;
+  /** Factorable flag from the dual-price engine's resolveDualPrice output. */
+  factorable?: boolean | null;
+  /** Resolved spread between credit and cash in basis points when both are set. */
+  resolvedBufferBps?: number | null;
   etaCleared: boolean;
 };
 
@@ -167,6 +172,8 @@ export function serializeMatrixRow(
     row.capacity === null ? "" : String(row.capacity),
     normalizeMatrixCost(row.cost) ?? "",
     row.offerSerial,
+    row.factorable === true ? "1" : row.factorable === false ? "0" : "",
+    row.resolvedBufferBps === null || row.resolvedBufferBps === undefined ? "" : String(row.resolvedBufferBps),
     row.etaCleared ? "1" : "0",
   ].join("\u001f");
 }

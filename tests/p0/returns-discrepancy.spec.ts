@@ -21,6 +21,8 @@ const m = vi.hoisted(() => ({
   disputeCreate: vi.fn(),
   returnFindMany: vi.fn(),
   disputeFindMany: vi.fn(),
+  feeInvoiceFindFirst: vi.fn(),
+  feeInvoiceUpdateMany: vi.fn(),
   transaction: vi.fn(),
   appendAuditEntry: vi.fn(),
   notify: vi.fn(),
@@ -36,6 +38,7 @@ vi.mock("@/lib/prisma", () => ({
     returnRequest: { findFirst: m.returnFindFirst, create: m.returnCreate, update: m.returnUpdate, findMany: m.returnFindMany },
     creditNote: { create: m.creditNoteCreate },
     dispute: { create: m.disputeCreate, findMany: m.disputeFindMany },
+    supplierFeeInvoice: { findFirst: m.feeInvoiceFindFirst, updateMany: m.feeInvoiceUpdateMany },
     $transaction: m.transaction,
   },
 }));
@@ -57,6 +60,8 @@ describe("returns and discrepancy", () => {
     m.returnCreate.mockResolvedValue({ id: "ret-1", status: "REQUESTED" });
     m.returnUpdate.mockResolvedValue({ id: "ret-1", orderId: "order-1" });
     m.creditNoteCreate.mockResolvedValue({ id: "cn-1", number: "CN-ABC" });
+    m.feeInvoiceFindFirst.mockResolvedValue({ id: "fee-doc-1", feeBase: "400", feeAmount: "4", appliedRate: "1" });
+    m.feeInvoiceUpdateMany.mockResolvedValue({ count: 1 });
     m.disputeCreate.mockResolvedValue({ id: "disp-1", disputeNumber: "DSP-1", status: "OPEN" });
     m.returnFindMany.mockResolvedValue([]);
     m.disputeFindMany.mockResolvedValue([]);
@@ -69,6 +74,7 @@ describe("returns and discrepancy", () => {
         order: { findUnique: m.orderFindFirst },
         creditNote: { create: m.creditNoteCreate },
         dispute: { create: m.disputeCreate },
+        supplierFeeInvoice: { findFirst: m.feeInvoiceFindFirst, updateMany: m.feeInvoiceUpdateMany },
       }),
     );
   });

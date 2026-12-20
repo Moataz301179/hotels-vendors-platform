@@ -84,6 +84,7 @@ export async function appendAuditEntry(params: {
     // Serialize append operations so concurrent requests cannot fork the hash chain.
     await tx.$executeRawUnsafe("SELECT pg_advisory_xact_lock(4815162342)");
     const previousEntry = await tx.auditLog.findFirst({ orderBy: { createdAt: "desc" }, select: { hash: true, createdAt: true } });
+
     const previousHash = previousEntry?.hash || "genesis";
 
     // AuditLog is protected by an append-only database trigger. Compute the final

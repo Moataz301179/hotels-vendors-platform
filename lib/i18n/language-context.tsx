@@ -22,6 +22,12 @@ const STORAGE_KEY = "hv_locale";
 
 function getInitialLocale(): Locale {
   if (typeof window !== "undefined") {
+    // The server renders the document locale from the trusted public path
+    // (see proxy.ts and app/layout.tsx). A saved UI preference must not
+    // override it after hydration: that would flip lang/dir on a crawlable
+    // /ar page and break its hreflang and accessibility contract.
+    const serverLocale = document.documentElement.lang;
+    if (serverLocale === "ar" || serverLocale === "en") return serverLocale;
     const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
     if (saved === "ar" || saved === "en") return saved;
   }
@@ -33,6 +39,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Deliberately deferred to the client: resolving the locale during render
+    // would hydrate a different locale than the server rendered. The state
+    // update is a one-time hydration handoff, not a reactive effect chain.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocaleState(getInitialLocale());
     setMounted(true);
   }, []);

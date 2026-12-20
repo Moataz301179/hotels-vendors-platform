@@ -6,7 +6,6 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acceptance";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
-import { supplierFeeFromMerchandise } from '@/lib/procurement/order-fee';
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
@@ -63,6 +62,15 @@ export async function POST(req: Request) {
   if (!evidenceUrls) return NextResponse.json({ error: "Receipt evidence must contain up to eight secure HTTPS URLs." }, { status: 400 });
   const evidenceFileIds = receiptEvidenceFileIds(body.evidenceFileIds);
   if (!evidenceFileIds) return NextResponse.json({ error: "RECEIPT_EVIDENCE_FILE_INVALID" }, { status: 400 });
+  const finiteHeaderNumbers = ["ambientTemperatureC", "receivedLatitude", "receivedLongitude", "receivedLocationAccuracyM"];
+  for (const key of finiteHeaderNumbers) {
+    if (body?.[key] !== undefined && body?.[key] !== null && (typeof body[key] !== "number" || !Number.isFinite(body[key]))) {
+      return NextResponse.json({ error: "RECEIPT_HEADER_EVIDENCE_INVALID", detail: `${key} must be a finite numeric value or null.` }, { status: 400 });
+    }
+  }
+  if (body?.receivedLocationAt !== undefined && body.receivedLocationAt !== null && (typeof body.receivedLocationAt !== "string" || !Number.isFinite(Date.parse(body.receivedLocationAt)))) {
+    return NextResponse.json({ error: "RECEIPT_HEADER_EVIDENCE_INVALID", detail: "receivedLocationAt must be a valid timestamp or null." }, { status: 400 });
+  }
   const idempotencyKey = req.headers.get("x-idempotency-key")?.trim() || null;
   if (idempotencyKey && !receiptIdempotencyKey.test(idempotencyKey)) {
     return NextResponse.json({ error: "RECEIPT_IDEMPOTENCY_KEY_INVALID" }, { status: 400 });
@@ -166,6 +174,12 @@ export async function POST(req: Request) {
           acceptedAt: checked.grnStatus === "REJECTED" ? null : now,
           shipmentId,
           idempotencyKey,
+          // Cold chain + GPS evidence recorded by the clerk during the same submit.
+          ambientTemperatureC: body?.ambientTemperatureC ?? null,
+          receivedLatitude: body?.receivedLatitude ?? null,
+          receivedLongitude: body?.receivedLongitude ?? null,
+          receivedLocationAccuracyM: body?.receivedLocationAccuracyM ?? null,
+          receivedLocationAt: body?.receivedLocationAt ? new Date(body.receivedLocationAt) : null,
           lineItems: { create: checked.lines.map((line) => ({
             orderItemId: line.orderItemId,
             productId: line.productId,
@@ -177,6 +191,9 @@ export async function POST(req: Request) {
             batchNumber: line.batchNumber || null,
             expiryDate: line.expiryDate ? new Date(line.expiryDate) : null,
             conditionNotes: line.conditionNotes || null,
+            temperatureC: line.temperatureC != null && Number.isFinite(Number(line.temperatureC))
+              ? Number(line.temperatureC)
+              : null,
           })) },
         },
         include: { lineItems: true },
@@ -223,20 +240,33 @@ export async function POST(req: Request) {
         if (existingFee) {
           feeDocument = existingFee;
         } else {
-          const fee = supplierFeeFromMerchandise(order.subtotal?.toString() ?? null);
-          feeDocument = await tx.supplierFeeInvoice.create({ data: {
-            feeNumber: `HVF-${randomUUID().slice(0, 12).toUpperCase()}`,
-            orderId: order.id,
-            supplierId: order.supplierId,
-            tenantId: order.tenantId,
-            currency: order.currency,
-            feeBase: fee.base,
-            appliedRate: fee.rate,
-            feeAmount: fee.amount,
-          }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
-          await appendAuditEntry({ entityName: 'INVOICE', entityId: feeDocument.id, actionType: 'CREATED', tenantId: order.tenantId,
-            actorId: actor.id, actorRole: actor.platformRole, changes: { event: 'SUPPLIER_FEE_DOCUMENT_ISSUED_AFTER_DELIVERY',
-              orderId: order.id, deliveryGrnId: grn.id, feeBase: fee.base, appliedRate: fee.rate, feeAmount: fee.amount } }, tx);
+          const locked = {
+            feeBase: order.feeBase != null ? String(order.feeBase) : null,
+            appliedFeeRate: order.appliedFeeRate != null ? String(order.appliedFeeRate) : null,
+            feeAmount: order.feeAmount != null ? String(order.feeAmount) : null,
+          };
+          if (locked.feeBase === null || locked.appliedFeeRate === null || locked.feeAmount === null) {
+            throw new Error('ORDER_FEE_SNAPSHOT_INCOMPLETE');
+          }
+          try {
+            feeDocument = await tx.supplierFeeInvoice.create({ data: {
+              feeNumber: `HVF-${randomUUID().slice(0, 12).toUpperCase()}`,
+              orderId: order.id,
+              supplierId: order.supplierId,
+              tenantId: order.tenantId,
+              currency: order.currency,
+              feeBase: locked.feeBase,
+              appliedRate: locked.appliedFeeRate,
+              feeAmount: locked.feeAmount,
+            }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
+            await appendAuditEntry({ entityName: 'INVOICE', entityId: feeDocument.id, actionType: 'CREATED', tenantId: order.tenantId,
+              actorId: actor.id, actorRole: actor.platformRole, changes: { event: 'SUPPLIER_FEE_DOCUMENT_ISSUED_FROM_ORDER_SNAPSHOT',
+                orderId: order.id, deliveryGrnId: grn.id, feeBase: locked.feeBase, appliedRate: locked.appliedFeeRate, feeAmount: locked.feeAmount } }, tx);
+          } catch (createError) {
+            if (typeof createError === 'object' && createError !== null && 'code' in createError && (createError as { code: string }).code === 'P2002') {
+              feeDocument = await tx.supplierFeeInvoice.findFirstOrThrow({ where: { orderId: order.id }, select: { id: true, feeNumber: true, feeBase: true, appliedRate: true, feeAmount: true } });
+            } else { throw createError; }
+          }
         }
       }
       const grnAuditLogId=await appendAuditEntry({
@@ -280,6 +310,7 @@ export async function POST(req: Request) {
       idempotent: "idempotent" in result && result.idempotent === true,
     }, { status: "idempotent" in result && result.idempotent ? 200 : 201 });
   } catch (error) {
+    console.error("[grn] receiving submission failed", (error instanceof Error) ? { name: error.name, message: error.message, stack: error.stack } : error);
     const code = typeof error === "object" && error && "code" in error ? String((error as { code: string }).code) : "";
     if (code === "P2002" && idempotencyKey) {
       const existing = await prisma.goodsReceiptNote.findFirst({

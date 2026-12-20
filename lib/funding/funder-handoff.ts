@@ -63,6 +63,8 @@ export type HandoffPayload = {
   /** Whether the credential gate (3-4 verified onboardings) is satisfied. */
   credentialGateSatisfied: boolean;
   verifiedOnboardings: number;
+  /** Server-held referral credential, released only at the authorized handoff step. */
+  referralCode: string | null;
 };
 
 /**
@@ -93,6 +95,9 @@ export function buildHandoff(params: {
     handoffToken: createOpaqueToken(params.readinessId, params.tenantId),
     credentialGateSatisfied: params.verifiedOnboardings >= CREDENTIAL_GATE_COUNT,
     verifiedOnboardings: params.verifiedOnboardings,
+    // Released here, and only here. Before this stage the funder is not
+    // identified and the credential is never sent to any client surface.
+    referralCode: REFERRAL_CODE,
   };
 }
 

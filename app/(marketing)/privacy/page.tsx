@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Privacy | HOTELSVENDORS",
-  description: "How HOTELSVENDORS separates public catalogue information from organisation purchasing records.",
-};
+export const metadata = publicPageMetadata(
+  "Privacy | HOTELSVENDORS",
+  "How HOTELSVENDORS separates public catalogue information from organisation purchasing records.",
+  "/privacy",
+);
 
 const sections = [
   ["Public pages", "The catalogue, company pages and sign-in screens are public. A catalogue row shows a specification. It does not show a vendor name, a source address, a price, stock, or a binding offer."],
@@ -21,7 +23,7 @@ export default function PrivacyPage() {
           <div>
             <p className="eyebrow">Privacy</p>
             <h1>Organisation records stay with the organisation.</h1>
-            <p>Public discovery and a signed-in workspace are different surfaces. Seeing a specification does not grant access to another company's purchasing record.</p>
+            <p>Public discovery and a signed-in workspace are different surfaces. Seeing a specification does not grant access to another company&apos;s purchasing record.</p>
             <div className="hv-public-actions">
               <Link className="btn btn-blue" href="/security-overview">Review access boundaries <ArrowRight size={16} /></Link>
               <a className="hv-public-text-link" href="mailto:support@hotelsvendors.com">Ask a privacy question</a>

@@ -20,6 +20,9 @@ export default function StockUpdate() {
   const [note,setNote]=useState('');
   const [busy,setBusy]=useState(false);
   if (!phone.home?.plan.capabilities.includes('update-stock')) return <Page><Notice>{t('state.error')}</Notice></Page>;
+  // Stock updates are a supplier action. A HOTEL actor reaching this screen is a
+  // route-tree bug, not a UI convenience — refuse before any write.
+  if (phone.home?.account.platformRole !== 'SUPPLIER') return <Page><Notice tone="danger">{t('state.error') as string || 'Only a verified supplier may update stock.'}</Notice></Page>;
   const submit=async()=>{
     const qty=Number(quantity),credit=Number(creditPrice),cash=Number(cashPrice);
     if(!sku.trim()||!Number.isInteger(qty)||qty<0||!Number.isFinite(credit)||credit<=0||!Number.isFinite(cash)||cash<0){setNote('Enter a SKU, whole quantity and both prices.');return;}

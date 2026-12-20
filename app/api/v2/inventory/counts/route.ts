@@ -29,10 +29,13 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const authorized = await countActor();
   if ("error" in authorized) return NextResponse.json({ error: authorized.error }, { status: authorized.status });
-  const parsed = validatePhysicalCountSubmission(await request.json().catch(() => null));
+  const requestBody = await request.clone().json().catch(() => null);
+  const parsed = validatePhysicalCountSubmission(requestBody);
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
   const { actor } = authorized;
   const hotelId = actor.hotelId;
+  const locationName = typeof requestBody?.locationName === "string" && requestBody.locationName.trim().length <= 100 ? requestBody.locationName.trim() : null;
+  if (requestBody?.locationName != null && !locationName) return NextResponse.json({ error: "INVALID_LOCATION" }, { status: 400 });
   if (!hotelId) return NextResponse.json({ error: "HOTEL_ASSIGNMENT_REQUIRED" }, { status: 403 });
   try {
     const result = await prisma.$transaction(async (tx) => {
@@ -42,9 +45,9 @@ export async function POST(request: Request) {
         const samePayload = prior.productId === parsed.value.productId && prior.observedQuantity === parsed.value.observedQuantity && prior.barcode === (parsed.value.barcode ?? null) && prior.capturedAt.getTime() === parsed.value.capturedAt.getTime();
         return samePayload ? { count: prior, replayed: true } : { error: "IDEMPOTENCY_KEY_REUSED" as const };
       }
-      const countable = await tx.inventorySnapshot.findFirst({ where: { tenantId: actor.tenantId, productId: parsed.value.productId, deletedAt: null, product: { deletedAt: null } }, select: { id: true } });
+      const countable = await tx.inventorySnapshot.findFirst({ where: { tenantId: actor.tenantId, hotelId, productId: parsed.value.productId, deletedAt: null, product: { deletedAt: null } }, select: { id: true } });
       if (!countable) return { error: "COUNTABLE_PRODUCT_NOT_FOUND" as const };
-      const count = await tx.physicalInventoryCount.create({ data: { tenantId: actor.tenantId, hotelId, productId: parsed.value.productId, countedById: actor.id, clientSubmissionId: parsed.value.clientSubmissionId, observedQuantity: parsed.value.observedQuantity, barcode: parsed.value.barcode ?? null, capturedAt: parsed.value.capturedAt } });
+      const count = await tx.physicalInventoryCount.create({ data: { tenantId: actor.tenantId, hotelId, productId: parsed.value.productId, locationName, countedById: actor.id, clientSubmissionId: parsed.value.clientSubmissionId, observedQuantity: parsed.value.observedQuantity, barcode: parsed.value.barcode ?? null, capturedAt: parsed.value.capturedAt } });
       await appendAuditEntry({ entityName: "PRODUCT", entityId: count.productId, actionType: "SUBMITTED", tenantId: actor.tenantId, actorId: actor.id, actorRole: actor.platformRole, ipAddress: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null, userAgent: request.headers.get("user-agent"), changes: { event: "PHYSICAL_COUNT_RECORDED", physicalCountId: count.id, clientSubmissionId: count.clientSubmissionId, observedQuantity: count.observedQuantity, barcode: count.barcode, capturedAt: count.capturedAt.toISOString(), status: count.status } }, tx);
       return { count, replayed: false };
     });

@@ -42,9 +42,30 @@ export async function POST(req: Request) {
           deletedAt: null,
         }
       : { id: orderId, tenantId: actor.tenantId, status: { in: ["CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED", "DELIVERED"] }, paymentGuaranteed: true, deletedAt: null },
-    select: { id: true, tenantId: true, hotelId: true, supplierId: true },
+    select: { id: true, tenantId: true, hotelId: true, supplierId: true, subtotal: true, vatAmount: true, shippingCost: true },
   });
   if (!order) return NextResponse.json({ error: "A confirmed, guaranteed order is required." }, { status: 409 });
+
+  // The invoice the supplier issues to the hotel is always at the credit price,
+  // whoever pays the supplier and however fast. If a supplier invoices the cash
+  // amount, the submission is rejected with a clear reason, because the fee base
+  // and the order reconciliation both depend on the credit price.
+  // The order carries merchandise subtotal + shipping + VAT. The supplier's
+  // invoice subtotal is expected to match the order subtotal + shipping; the
+  // cash price is never a valid invoice basis.
+  const orderMerchandise = Number(order.subtotal ?? 0);
+  const orderShipping = Number(order.shippingCost ?? 0);
+  const orderVat = Number(order.vatAmount ?? 0);
+  const expectedInvoiceSubtotal = orderMerchandise + orderShipping;
+  if (Math.abs(subtotal - expectedInvoiceSubtotal) > 0.01) {
+    return NextResponse.json({
+      error: "INVOICE_BASIS_MISMATCH",
+      detail: "The supplier invoice must be issued at the credit price recorded on the order. The cash price is HV's internal economics and is never the invoice basis.",
+      expectedSubtotal: expectedInvoiceSubtotal,
+      submittedSubtotal: subtotal,
+      vatAmount: orderVat,
+    }, { status: 409 });
+  }
   if (actor.platformRole !== "SUPPLIER" && actor.platformRole !== "ADMIN" && !receivingRoles.includes(actor.role)) {
     return NextResponse.json({ error: "INVOICE_ROLE_REQUIRED" }, { status: 403 });
   }

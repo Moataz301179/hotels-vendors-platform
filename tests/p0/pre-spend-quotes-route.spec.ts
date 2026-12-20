@@ -19,6 +19,7 @@ const m = vi.hoisted(() => ({
   permission: vi.fn(),
   financial: vi.fn(),
   transaction: vi.fn(),
+  settingsFindFirst: vi.fn(),
   grantGroupBy: vi.fn(),
 }));
 
@@ -34,6 +35,7 @@ vi.mock('@/lib/prisma', () => ({
     rfqRequest: { findFirst: m.rfq },
     product: { findFirst: m.product, findMany: m.products }, evidenceRecord: { findFirst: m.evidence },
     procurementQuote: { findMany: m.quotes },
+    platformSettings: { findFirst: m.settingsFindFirst },
     $transaction: m.transaction,
   },
 }));
@@ -65,6 +67,7 @@ describe('supplier quote submission boundary', () => {
     m.audit.mockResolvedValue('audit-a');
     m.permission.mockResolvedValue(undefined);
     m.financial.mockResolvedValue(undefined);
+    m.settingsFindFirst.mockResolvedValue(null);
     m.transaction.mockImplementation((fn: (tx: unknown) => unknown) => fn({
       rfqRequest: { updateMany: m.updateMany },
       rfqSupplierAccess: { updateMany: m.accessUpdateMany },

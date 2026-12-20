@@ -9,6 +9,7 @@ import { hotelAcceptedOrder } from '@/lib/procurement/hotel-commercial-response'
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { FinancialAccessDeniedError, requireFinancialAccess } from '@/lib/auth/financial-access';
 import { hasResolvedProductEvidence } from '@/lib/catalog/resolved-product-evidence';
+import { recomputeSupplierFundingPosition } from '@/lib/fintech/supplier-funding-position';
 import { z } from 'zod';
 
 const acceptQuoteInput = z.object({ quoteId: z.string().min(1), exceptionReason: z.string().trim().min(10).max(500).optional() });
