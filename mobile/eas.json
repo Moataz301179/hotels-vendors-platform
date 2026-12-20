@@ -14,7 +14,9 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0"
+        "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_cHJvbXB0LWVsay02NjUyLmNsZXJrLmFjY291bnRzLmRldiQ",
+        "EXPO_PUBLIC_HOVIN_API_ORIGIN": "https://hovin-build.187-77-181-3.nip.io"
       }
     },
     "preview": {
@@ -27,7 +29,8 @@
       },
       "env": {
         "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0",
-        "EXPO_PUBLIC_HOVIN_API_ORIGIN": "https://hovin-build.187-77-181-3.nip.io"
+        "EXPO_PUBLIC_HOVIN_API_ORIGIN": "https://hovin-build.187-77-181-3.nip.io",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_cHJvbXB0LWVsay02NjUyLmNsZXJrLmFjY291bnRzLmRldiQ"
       }
     },
     "production": {
@@ -40,7 +43,8 @@
       },
       "env": {
         "EXPO_PUBLIC_HOVIN_VISUAL_REVIEW": "0",
-        "EXPO_PUBLIC_HOVIN_API_ORIGIN": "https://hovin-build.187-77-181-3.nip.io"
+        "EXPO_PUBLIC_HOVIN_API_ORIGIN": "https://hovin-build.187-77-181-3.nip.io",
+        "EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_cHJvbXB0LWVsay02NjUyLmNsZXJrLmFjY291bnRzLmRldiQ"
       }
     }
   },
