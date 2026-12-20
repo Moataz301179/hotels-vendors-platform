@@ -22,6 +22,8 @@ export type ReceiptLine = {
   receivedQuantity: number;
   remainingQuantity: number;
   product: { id: string; name: string; sku: string | null; unitOfMeasure: string | null };
+  requiresTemperature?: boolean;
+  temperatureRequirement?: string | null;
 };
 
 export type ReceiptContext = {
@@ -44,9 +46,17 @@ export type ReceiptSubmission = {
     acceptedQuantity: number;
     rejectionReason?: string | null;
     conditionNotes?: string | null;
+    batchNumber?: string | null;
+    expiryDate?: string | null;
+    temperatureC?: number | null;
   }>;
   evidenceUrls?: string[];
   evidenceFileIds?: string[];
+  ambientTemperatureC?: number | null;
+  receivedLatitude?: number | null;
+  receivedLongitude?: number | null;
+  receivedLocationAccuracyM?: number | null;
+  receivedLocationAt?: string | null;
 };
 
 export type CountableProduct = {
@@ -304,10 +314,14 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
     receiptContext: (orderId: string) => request<ReceiptContext>(`/api/v2/mobile/receipts/${encodeURIComponent(orderId)}`),
     submitReceipt: (payload: ReceiptSubmission, idempotencyKey: string) => request<{ grn: { id: string; grnNumber: string; status: string }; idempotent?: boolean }>('/api/v2/grn', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-idempotency-key': idempotencyKey },
+      headers: { 'Content-Type': 'application/json', 'x-idempotency-key': idempotencyKey, 'x-hovin-client': 'mobile' },
       body: JSON.stringify({ ...payload, evidenceUrls: payload.evidenceUrls ?? [] }),
     }),
     resolveBarcode: (barcode: string) => request<{ product: CountableProduct; barcode: string; captureRule: 'EXPLICIT_HUMAN_QUANTITY_REQUIRED' }>(`/api/v2/inventory/counts?barcode=${encodeURIComponent(barcode)}`),
+    fundingTask: () => request<{ checks: Array<{ id: string; route: string; verdict: string; status: string; statusLabel: string; handedOffAt: string | null; memberConfirmedAt: string | null; resultStatus: string | null; resultNote: string | null; updatedAt: string }>; credential: { verifiedOnboardings: number; required: number; nextAction: string }; checklistVersion: string; decisionBoundary: string }>('/api/v2/funding/readiness'),
+    fundingConsent: (id: string) => request<{ ok: boolean; status: string; statusLabel: string }>('/api/v2/funding/readiness', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, action: 'CONSENT' }) }),
+    fundingHandoff: (id: string) => request<{ handoff: { name: string; destination: string; appStoreUrl: string | null; playStoreUrl: string | null; route: string; handoffToken: string; credentialGateSatisfied: boolean; verifiedOnboardings: number }; status: string; statusLabel: string; notice: string }>('/api/v2/funding/readiness', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, action: 'HANDOFF' }) }),
+    fundingMemberConfirmed: (id: string, memberReference?: string) => request<{ ok: boolean; status: string; statusLabel: string }>('/api/v2/funding/readiness', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, action: 'MEMBER_CONFIRMED_APP', memberReference }) }),
     submitPhysicalCount: (payload: { productId: string; clientSubmissionId: string; observedQuantity: number; barcode?: string; capturedAt: string }) => request<{ count: { id: string; status: 'PENDING_REVIEW' | 'ACCEPTED' | 'REJECTED'; observedQuantity: number; capturedAt: string }; message: string }>('/api/v2/inventory/counts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

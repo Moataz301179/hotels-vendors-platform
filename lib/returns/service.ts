@@ -203,6 +203,25 @@ export async function approveReturn(params: {
       select: { id: true, number: true },
     });
 
+    const feeDoc = await tx.supplierFeeInvoice.findFirst({ where: { orderId: updated.orderId }, select: { id: true, feeBase: true, feeAmount: true } });
+    let feeCreditAmount: number | null = null;
+    if (feeDoc) {
+      const feeBase = Number(feeDoc.feeBase);
+      const feeTotal = Number(feeDoc.feeAmount);
+      const returnedRatio = feeBase > 0 ? creditAmount / feeBase : 0;
+      feeCreditAmount = Math.round(feeTotal * returnedRatio * 100) / 100;
+      if (feeCreditAmount > 0) {
+        await tx.creditNote.create({
+          data: {
+            id: randomUUID(), tenantId, number: `HVF-CT-${Date.now().toString(36).toUpperCase()}`,
+            invoiceId: feeDoc.id, returnId: existing.id, amount: feeCreditAmount as unknown as number,
+            reason: `Proportional fee credit for returned merchandise (${creditAmount}/${feeBase}).`,
+          },
+          select: { id: true, number: true },
+        });
+      }
+    }
+
     await appendAuditEntry({
       entityName: "RETURN_REQUEST",
       entityId: existing.id,
@@ -215,6 +234,7 @@ export async function approveReturn(params: {
         approvedQty,
         creditNoteNumber: note.number,
         creditAmount,
+        feeCreditAmount,
         notes: notes ?? null,
         orderNumber: order?.orderNumber ?? null,
       },
@@ -287,6 +307,7 @@ export async function openDispute(params: {
       },
       select: { id: true, disputeNumber: true, status: true },
     });
+    await tx.supplierFeeInvoice.updateMany({ where: { orderId, deletedAt: null, releasedAt: null }, data: { holdReason: `Dispute ${row.disputeNumber}: ${reason.trim().slice(0, 200)}`, heldAt: new Date() } });
     await appendAuditEntry({
       entityName: "DISPUTE",
       entityId: row.id,

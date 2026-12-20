@@ -108,6 +108,11 @@ export async function resolveDisputeAccounting(params: {
     creditNoteNumber = creditNote.number;
   }
 
+  await prisma.supplierFeeInvoice.updateMany({
+    where: { orderId: dispute.orderId, deletedAt: null, heldAt: { not: null }, releasedAt: null },
+    data: { releasedAt: new Date(), holdReason: null },
+  });
+
   return { disputeId: dispute.id, status: newStatus, creditNoteId, creditNoteNumber };
 }
 

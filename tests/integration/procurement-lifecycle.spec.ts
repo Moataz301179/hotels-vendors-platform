@@ -406,7 +406,7 @@ describe('procurement lifecycle against the isolated database', () => {
 
     const line = await prisma.orderItem.findFirstOrThrow({ where: { orderId: order.id }, select: { id: true, productId: true } });
     asActor({ id: ids.receiver, tenantId: ids.hotelTenant, platformRole: 'HOTEL', role: 'RECEIVING_CLERK' });
-    const receiptPayload = { orderId: order.id, shipmentId: shipment.id, lines: [{ orderItemId: line.id, productId: line.productId, receivedQuantity: 4, acceptedQuantity: 4, conditionNotes: 'Accepted at receiving dock' }], evidenceUrls: ['https://supplier.example.test/receipts/lifecycle.jpg'] };
+    const receiptPayload = { orderId: order.id, shipmentId: shipment.id, receivedLatitude: 30.0444, receivedLongitude: 31.2357, receivedLocationAccuracyM: 12, receivedLocationAt: new Date().toISOString(), lines: [{ orderItemId: line.id, productId: line.productId, receivedQuantity: 4, acceptedQuantity: 4, conditionNotes: 'Accepted at receiving dock' }], evidenceUrls: ['https://supplier.example.test/receipts/lifecycle.jpg'] };
     await expect(prisma.supplierFeeInvoice.count({ where: { orderId: order.id } })).resolves.toBe(0);
     const receiptResponse = await receiveOrder(request('https://hotelsvendors.test/api/v2/grn', receiptPayload));
     expect(receiptResponse.status).toBe(201);
@@ -552,7 +552,7 @@ describe('procurement lifecycle against the isolated database', () => {
     expect((await transitionOrder(request('https://hotelsvendors.test/api/v2/orders', { id: order.id, status: 'IN_TRANSIT', estimatedDelivery: new Date(Date.now() + 86_400_000).toISOString() }, 'PATCH'))).status).toBe(200);
     const line = await prisma.orderItem.findFirstOrThrow({ where: { orderId: order.id }, select: { id: true, productId: true } });
     asActor({ id: ids.receiver, tenantId: ids.hotelTenant, platformRole: 'HOTEL', role: 'RECEIVING_CLERK' });
-    const receiptPayload = { orderId: order.id, lines: [{ orderItemId: line.id, productId: line.productId, receivedQuantity: 5, acceptedQuantity: 5, conditionNotes: 'Matched requirement received' }] };
+    const receiptPayload = { orderId: order.id, receivedLatitude: 30.0444, receivedLongitude: 31.2357, receivedLocationAccuracyM: 12, receivedLocationAt: new Date().toISOString(), lines: [{ orderItemId: line.id, productId: line.productId, receivedQuantity: 5, acceptedQuantity: 5, conditionNotes: 'Matched requirement received' }] };
     expect((await receiveOrder(request('https://hotelsvendors.test/api/v2/grn', receiptPayload))).status).toBe(201);
     await expect(prisma.order.findUniqueOrThrow({ where: { id: order.id }, select: { status: true, paymentGuaranteed: true } })).resolves.toEqual({ status: 'DELIVERED', paymentGuaranteed: true });
     await expect(prisma.supplierFeeInvoice.count({ where: { orderId: order.id } })).resolves.toBe(1);

@@ -18,6 +18,8 @@ export default function Today() {
     return () => { active = false; };
   }, [phone]);
   if (!phone.home) return null;
+  const canCount = phone.home.plan.capabilities.includes("receive");
+  const canUseFunding = phone.home.account.platformRole === "HOTEL" || phone.home.account.platformRole === "SUPPLIER";
   return (
     <HomeSurface
       home={phone.home}
@@ -36,6 +38,8 @@ export default function Today() {
       onOpenCatalog={() => router.push("/catalog")}
       onOpenStock={() => router.push("/stock")}
       onOpenAssistant={() => router.push("/assistant")}
+      onOpenCount={canCount ? () => router.push("/count") : undefined}
+      onOpenFunding={canUseFunding ? () => router.push("/funding-task") : undefined}
     />
   );
 }

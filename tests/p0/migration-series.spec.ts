@@ -7,6 +7,8 @@ const december = [
   "20261203170000_supplier_stock_prices",
   "20261204000100_funder_network_licence",
   "20261204000200_supplier_accepted_funder_workflow",
+  "20261219100000_supplier_fee_snapshot",
+  "20261219120000_receiving_temperature_and_gps",
 ];
 
 describe("migrate-via-client pending split", () => {

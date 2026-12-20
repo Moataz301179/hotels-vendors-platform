@@ -20,6 +20,7 @@ export default function StockUpdate() {
   const [note,setNote]=useState('');
   const [busy,setBusy]=useState(false);
   if (!phone.home?.plan.capabilities.includes('update-stock')) return <Page><Notice>{t('state.error')}</Notice></Page>;
+  if (phone.home.account.platformRole !== 'SUPPLIER') return <Page><Notice tone="danger">Only a supplier account may update supplier stock.</Notice></Page>;
   const submit=async()=>{
     const qty=Number(quantity),credit=Number(creditPrice),cash=Number(cashPrice);
     if(!sku.trim()||!Number.isInteger(qty)||qty<0||!Number.isFinite(credit)||credit<=0||!Number.isFinite(cash)||cash<0){setNote('Enter a SKU, whole quantity and both prices.');return;}
