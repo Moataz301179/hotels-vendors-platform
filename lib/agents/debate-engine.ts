@@ -8,7 +8,7 @@
  * Reuses dual-price-engine for buffer math, factoring-gate for compliance.
  */
 
-import { resolveDualPrice, BUFFER_DEFAULT_RATE_BPS, BUFFER_BLOCK_THRESHOLD_BPS } from "@/lib/fintech/dual-price-engine";
+import { resolveDualPrice, type DualPriceBufferSettingsInput } from "@/lib/fintech/dual-price-engine";
 
 export const LIABILITY_DISCLAIMER =
   "Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
@@ -57,18 +57,21 @@ export interface DebateInput {
   etaFresh: boolean;
   etaAccepted: boolean;
   alreadyFactorized: boolean;
+  bufferSettings?: DualPriceBufferSettingsInput;
 }
 
 /**
  * Run a 5-agent debate and return 2 best options. No auto-approve.
  */
 export function runDebate(input: DebateInput): DebateResult {
+  const bufferSettings = input.bufferSettings ?? { conversionBufferBps: 1_200, minFactorBufferBps: 800 };
   const price = resolveDualPrice({
     supplierCreditPrice: input.creditPrice,
     supplierCashPrice: input.cashPrice,
     supplierConfirmedConversion: input.supplierConfirmedConversion,
+    bufferSettings,
   });
-  const bufferBps = price.resolvedBufferBps ?? BUFFER_DEFAULT_RATE_BPS;
+  const bufferBps = price.resolvedBufferBps ?? bufferSettings.conversionBufferBps;
 
   const positions: AgentPosition[] = [];
 
@@ -88,11 +91,11 @@ export function runDebate(input: DebateInput): DebateResult {
   positions.push({
     agent: "Procurement",
     role: "Hotel/Supplier",
-    evidence: `Buffer ${bufferBps} bps (${(bufferBps / 100).toFixed(1)}%) vs ${BUFFER_BLOCK_THRESHOLD_BPS} bps minimum`,
+    evidence: `Buffer ${bufferBps} bps (${(bufferBps / 100).toFixed(1)}%) vs ${bufferSettings.minFactorBufferBps} bps minimum`,
     percent: bufferBps,
     percentLabel: "buffer",
-    suggestion: bufferBps >= BUFFER_BLOCK_THRESHOLD_BPS ? "Buffer viable for factoring" : "Buffer below 8% — factoring not profitable",
-    blocked: bufferBps < BUFFER_BLOCK_THRESHOLD_BPS,
+    suggestion: bufferBps >= bufferSettings.minFactorBufferBps ? "Buffer viable for factoring" : "Buffer below the configured minimum — factoring not profitable",
+    blocked: bufferBps < bufferSettings.minFactorBufferBps,
   });
 
   // 3. Inventory Agent (Hotel/Supplier)
@@ -121,12 +124,12 @@ export function runDebate(input: DebateInput): DebateResult {
   });
 
   // 5. Compliance Agent — can BLOCK
-  const complianceBlock = !input.etaAccepted || !input.etaFresh || input.alreadyFactorized || bufferBps < BUFFER_BLOCK_THRESHOLD_BPS;
+  const complianceBlock = !input.etaAccepted || !input.etaFresh || input.alreadyFactorized || bufferBps < bufferSettings.minFactorBufferBps;
   const complianceReasons: string[] = [];
   if (!input.etaAccepted) complianceReasons.push("ETA not ACCEPTED");
   if (!input.etaFresh) complianceReasons.push("ETA UUID stale");
   if (input.alreadyFactorized) complianceReasons.push("ETA UUID already factored (1 UUID = 1 factoring)");
-  if (bufferBps < BUFFER_BLOCK_THRESHOLD_BPS) complianceReasons.push(`Buffer ${bufferBps} bps < ${BUFFER_BLOCK_THRESHOLD_BPS} bps`);
+  if (bufferBps < bufferSettings.minFactorBufferBps) complianceReasons.push(`Buffer ${bufferBps} bps < ${bufferSettings.minFactorBufferBps} bps`);
   positions.push({
     agent: "Compliance",
     role: "Platform",

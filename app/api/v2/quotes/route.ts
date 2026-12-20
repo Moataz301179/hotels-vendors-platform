@@ -8,7 +8,8 @@ import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { FinancialAccessDeniedError, requireFinancialAccess } from "@/lib/auth/financial-access";
 import { hasResolvedProductEvidence } from "@/lib/catalog/resolved-product-evidence";
 import { toAnonymousQuoteComparison } from "@/lib/procurement/anonymous-commercial-disclosure";
-import { resolveDualPrice, DualPriceEngineError, BUFFER_DEFAULT_RATE_BPS } from "@/lib/fintech/dual-price-engine";
+import { resolveDualPrice, DualPriceEngineError } from "@/lib/fintech/dual-price-engine";
+import { getDualPriceBufferSettings } from "@/lib/fintech/buffer-settings";
 import { z } from "zod";
 
 const quoteInput=z.object({rfqId:z.string().min(1),unitPrice:z.number().finite().positive().max(10_000_000),quantity:z.number().int().positive().max(1_000_000),deliveryFee:z.number().finite().min(0).max(1_000_000),taxAmount:z.number().finite().min(0).max(1_000_000),leadTimeDays:z.number().int().positive().max(365).optional(),validUntil:z.coerce.date().optional(),notes:z.string().trim().max(2000).optional(),creditPrice:z.number().finite().positive().max(10_000_000).optional(),cashPrice:z.number().finite().positive().max(10_000_000).optional(),supplierConfirmedConversion:z.boolean().optional()});
@@ -71,15 +72,17 @@ export async function POST(req:Request){
   // both. The engine records the scenario + buffer; the 48h automation later
   // negotiates on the cash price only. A credit-only price is recorded
   // unconverted — conversion + supplier confirmation happen at factoring.
-  let dualPrice: { creditPrice: number | null; cashPrice: number | null; bufferRateBps: number; resolvedBufferBps: number | null; scenario: string; factorable: boolean; blockingGate: string | null; } = { creditPrice: null, cashPrice: null, bufferRateBps: BUFFER_DEFAULT_RATE_BPS, resolvedBufferBps: null, scenario: "NONE", factorable: false, blockingGate: null };
+  const bufferSettings = await getDualPriceBufferSettings();
+  let dualPrice: { creditPrice: number | null; cashPrice: number | null; bufferRateBps: number; resolvedBufferBps: number | null; scenario: string; factorable: boolean; blockingGate: string | null; } = { creditPrice: null, cashPrice: null, bufferRateBps: bufferSettings.conversionBufferBps, resolvedBufferBps: null, scenario: "NONE", factorable: false, blockingGate: null };
   if (b.creditPrice != null || b.cashPrice != null) {
     try {
       const r = resolveDualPrice({
         supplierCreditPrice: b.creditPrice ?? null,
         supplierCashPrice: b.cashPrice ?? null,
         supplierConfirmedConversion: b.supplierConfirmedConversion === true,
+        bufferSettings,
       });
-      dualPrice = { creditPrice: r.creditPrice, cashPrice: r.cashPrice, bufferRateBps: BUFFER_DEFAULT_RATE_BPS, resolvedBufferBps: r.resolvedBufferBps, scenario: r.scenario, factorable: r.factorable, blockingGate: r.blockingGate === "NONE" ? null : r.blockingGate };
+      dualPrice = { creditPrice: r.creditPrice, cashPrice: r.cashPrice, bufferRateBps: bufferSettings.conversionBufferBps, resolvedBufferBps: r.resolvedBufferBps, scenario: r.scenario, factorable: r.factorable, blockingGate: r.blockingGate === "NONE" ? null : r.blockingGate };
     } catch (e) {
       if (e instanceof DualPriceEngineError) throw new Error(`DUAL_PRICE_${e.message}`);
       throw e;

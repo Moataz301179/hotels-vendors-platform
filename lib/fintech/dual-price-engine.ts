@@ -49,6 +49,11 @@ function toEgp(cents: bigint): number {
 
 export type PriceScenario = "BOTH_PRICES" | "CREDIT_ONLY" | "CASH_ONLY";
 
+export interface DualPriceBufferSettingsInput {
+  conversionBufferBps: number;
+  minFactorBufferBps: number;
+}
+
 export interface DualPriceInput {
   /** Supplier-submitted credit price (what the hotel pays on terms). */
   supplierCreditPrice: number | null;
@@ -56,6 +61,7 @@ export interface DualPriceInput {
   supplierCashPrice: number | null;
   /** Supplier confirmed the credit → cash conversion at the 12% buffer. */
   supplierConfirmedConversion?: boolean;
+  bufferSettings?: DualPriceBufferSettingsInput;
 }
 
 export interface DualPriceResult {
@@ -81,6 +87,9 @@ export interface DualPriceResult {
  * Pure function — no database, no clock, no side effects.
  */
 export function resolveDualPrice(input: DualPriceInput): DualPriceResult {
+  const conversionBufferBps = input.bufferSettings?.conversionBufferBps ?? BUFFER_DEFAULT_RATE_BPS;
+  const minFactorBufferBps = input.bufferSettings?.minFactorBufferBps ?? BUFFER_BLOCK_THRESHOLD_BPS;
+  if (minFactorBufferBps > conversionBufferBps) throw new DualPriceEngineError("BUFFER_SETTINGS_INVALID");
   const hasCredit = input.supplierCreditPrice != null;
   const hasCash = input.supplierCashPrice != null;
 
@@ -110,7 +119,7 @@ export function resolveDualPrice(input: DualPriceInput): DualPriceResult {
 
   // R2 · Credit only → convert at the 12% buffer, require supplier confirmation.
   if (!hasCash) {
-    const convertedCents = (creditCents * BigInt(BPS - BUFFER_DEFAULT_RATE_BPS)) / BigInt(BPS);
+    const convertedCents = (creditCents * BigInt(BPS - conversionBufferBps)) / BigInt(BPS);
     const bufferAmountCents = creditCents - convertedCents;
     const confirmed = input.supplierConfirmedConversion === true;
     return {
@@ -118,7 +127,7 @@ export function resolveDualPrice(input: DualPriceInput): DualPriceResult {
       creditPrice: toEgp(creditCents),
       cashPrice: null,
       convertedCashPrice: toEgp(convertedCents),
-      resolvedBufferBps: BUFFER_DEFAULT_RATE_BPS,
+      resolvedBufferBps: conversionBufferBps,
       bufferAmount: toEgp(bufferAmountCents),
       automationPrice: toEgp(convertedCents),
       automationPriceBasis: "converted_cash",
@@ -137,7 +146,7 @@ export function resolveDualPrice(input: DualPriceInput): DualPriceResult {
   }
   const resolvedBufferBps = creditCents > BigInt(0) ? Number(((creditCents - cashCents) * BigInt(BPS)) / creditCents) : 0;
   const bufferAmountCents = creditCents - cashCents;
-  const viable = resolvedBufferBps >= BUFFER_BLOCK_THRESHOLD_BPS;
+  const viable = resolvedBufferBps >= minFactorBufferBps;
   return {
     scenario: "BOTH_PRICES",
     creditPrice: toEgp(creditCents),
@@ -150,8 +159,8 @@ export function resolveDualPrice(input: DualPriceInput): DualPriceResult {
     factorable: viable,
     blockingGate: viable ? "NONE" : "BUFFER_TOO_LOW",
     reason: viable
-      ? `Both prices supplied; buffer ${resolvedBufferBps} bps ≥ ${BUFFER_BLOCK_THRESHOLD_BPS} bps minimum — factoring viable on the cash price.`
-      : `Buffer ${resolvedBufferBps} bps is below the ${BUFFER_BLOCK_THRESHOLD_BPS} bps factoring minimum — blocked.`,
+      ? `Both prices supplied; buffer ${resolvedBufferBps} bps ≥ ${minFactorBufferBps} bps minimum — factoring viable on the cash price.`
+      : `Buffer ${resolvedBufferBps} bps is below the ${minFactorBufferBps} bps factoring minimum — blocked.`,
   };
 }
 

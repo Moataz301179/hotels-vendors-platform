@@ -25,10 +25,10 @@ import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import {
   resolveDualPrice,
   decideAutomation,
-  BUFFER_DEFAULT_RATE_BPS,
   type DualPriceResult,
   type AutomationDecision,
 } from "@/lib/fintech/dual-price-engine";
+import { getDualPriceBufferSettings, type DualPriceBufferSettings } from "./buffer-settings";
 
 export const LIABILITY_DISCLAIMER =
   "Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.";
@@ -65,6 +65,7 @@ export interface EvaluateFactoringGateParams {
   supplierCashPrice: number | null;
   supplierConfirmedConversion: boolean;
   invoiceAmount: number;
+  bufferSettings?: DualPriceBufferSettings;
 }
 
 /**
@@ -73,15 +74,18 @@ export interface EvaluateFactoringGateParams {
  * releasing the 48h supplier payment.
  */
 export async function evaluateFactoringGate(params: EvaluateFactoringGateParams): Promise<FactoringGateResult> {
+  const bufferSettings = params.bufferSettings ?? await getDualPriceBufferSettings();
   const price = resolveDualPrice({
     supplierCreditPrice: params.supplierCreditPrice,
     supplierCashPrice: params.supplierCashPrice,
     supplierConfirmedConversion: params.supplierConfirmedConversion,
+    bufferSettings,
   });
   const decision = decideAutomation({
     supplierCreditPrice: params.supplierCreditPrice,
     supplierCashPrice: params.supplierCashPrice,
     supplierConfirmedConversion: params.supplierConfirmedConversion,
+    bufferSettings,
   });
 
   // Composite release: price viable AND ETA AND facility AND not already factored.
@@ -117,7 +121,7 @@ export async function evaluateFactoringGate(params: EvaluateFactoringGateParams)
       scenario: price.scenario,
       automationPriceBasis: decision.priceBasis,
       automationPrice: decision.automationPrice,
-      bufferRateBps: BUFFER_DEFAULT_RATE_BPS,
+      bufferRateBps: bufferSettings.conversionBufferBps,
       resolvedBufferBps: price.resolvedBufferBps,
       supplierConfirmedConversion: params.supplierConfirmedConversion,
       creditPrice: price.creditPrice,

@@ -1,6 +1,17 @@
-export type ReceiptOrderLine = { id: string; productId: string; quantity: number };
-export type ReceiptLineInput = { orderItemId: string; receivedQuantity: number; acceptedQuantity: number; rejectionReason?: string | null; batchNumber?: string | null; expiryDate?: string | null; conditionNotes?: string | null };
+export type ReceiptOrderLine = { id: string; productId: string; quantity: number; temperatureReq?: string | null };
+export type ReceiptLineInput = { orderItemId: string; receivedQuantity: number; acceptedQuantity: number; rejectionReason?: string | null; batchNumber?: string | null; expiryDate?: string | null; conditionNotes?: string | null; temperatureC?: number | null };
 export type ValidatedReceiptLine = ReceiptLineInput & { productId: string; orderedQuantity: number; rejectedQuantity: number };
+function temperatureRange(requirement: string): { min: number; max: number } | null {
+  const normalized = requirement.replace(/[–—]/g, "-").replace(/°|degrees?/gi, "").trim();
+  const range = normalized.match(/(-?\d+(?:\.\d+)?)\s*(?:c)?\s*(?:to|-|\.\.)\s*(-?\d+(?:\.\d+)?)/i);
+  if (range) return { min: Number(range[1]), max: Number(range[2]) };
+  const exact = normalized.match(/(-?\d+(?:\.\d+)?)\s*c\b/i);
+  if (exact) return { min: Number(exact[1]), max: Number(exact[1]) };
+  if (/\bfrozen\b/i.test(normalized)) return { min: -30, max: -12 };
+  if (/\b(chilled|refrigerated|cold)\b/i.test(normalized)) return { min: 2, max: 8 };
+  return null;
+}
+
 export type ReceiptValidation =
   | { ok: true; lines: ValidatedReceiptLine[]; grnStatus: "ACCEPTED" | "PARTIALLY_ACCEPTED" | "REJECTED"; orderStatus: "PARTIALLY_DELIVERED" | "DELIVERED" }
   | { ok: false; error: string };
@@ -34,6 +45,16 @@ export function validateReceipt(
     const reason = line.rejectionReason?.trim() || null;
     if (rejected > 0 && !reason) return { ok: false, error: "A rejection reason is required for rejected units." };
     if (line.expiryDate && !Number.isFinite(Date.parse(line.expiryDate))) return { ok: false, error: "Expiry dates must be valid dates." };
+    if (line.temperatureC != null && (!Number.isFinite(Number(line.temperatureC)) || Number(line.temperatureC) < -60 || Number(line.temperatureC) > 60)) {
+      return { ok: false, error: "Temperature readings must be between -60 and 60 degrees Celsius." };
+    }
+    if (item.temperatureReq && accepted > 0) {
+      if (line.temperatureC == null) return { ok: false, error: "A temperature reading is required for accepted temperature-controlled units." };
+      const range = temperatureRange(item.temperatureReq);
+      if (range && (Number(line.temperatureC) < range.min || Number(line.temperatureC) > range.max)) {
+        return { ok: false, error: `Temperature reading is outside the recorded requirement (${item.temperatureReq}).` };
+      }
+    }
     if (received > item.quantity - prior) return { ok: false, error: "Received quantity exceeds the remaining purchase order quantity." };
     totalReceived += received;
     totalAccepted += accepted;

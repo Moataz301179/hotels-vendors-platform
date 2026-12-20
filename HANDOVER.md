@@ -1,5 +1,13 @@
 # HotelsVendors — Production-Ready Handover
 
+## Receiving completeness candidate — 2026-12-19
+
+- **Source revision:** branch `feat/receiving-completeness` from `1f2623c2ba85fc18ac6604395a5ea3b8a050de51`; candidate commit pending.
+- **Scope:** batch/expiry and required cold-chain readings on HOVIN receiving lines, ambient temperature and delivery GPS evidence on the GRN, HOVIN stock-count destination, supplier-only stock-update screen gate, persistent funding-task destination, and order-locked supplier fee snapshot. Catalogue, product-image, SEO, sweep/debug, wastage, and `SupplierFundingPosition` changes are excluded.
+- **Verification:** web TypeScript clean; Prisma schema valid; P0 suite 237 files / 1,205 tests pass; HOVIN mobile TypeScript clean and 28 mobile tests pass; production build and colour guard pass; isolated PostgreSQL integration suite 7 files / 49 tests pass; both new migrations apply idempotently on a fresh scratch database.
+- **Unresolved risk:** HOVIN native device acceptance for camera/location permissions remains required; the local Chromium run could not use the repository Clerk test secret, so same-SHA CI is the browser evidence. No production migration, PM2, deployment or live request was performed.
+- **Exact next action:** push the branch, open a draft PR, require green same-SHA `build` and `chromium`, then owner review before merge and a separately governed deploy.
+
 ## Ollama Cloud router isolated on the canonical repository — 2026-12-19
 
 - **Source revision:** branch `codex/ollama-cloud-router`, created from official `main` at `42edeeec`.
