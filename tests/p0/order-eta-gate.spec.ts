@@ -25,6 +25,14 @@ vi.mock("@/lib/procurement/release-outbox", () => ({
   persistReleaseIntent: m.persist,
   dispatchReleaseIntent: m.dispatch,
 }));
+const mCredit = vi.hoisted(() => ({
+  check: vi.fn(),
+  reconcileNote: vi.fn(),
+}));
+vi.mock("@/lib/accounting/credit-line", () => ({
+  checkCreditLineAvailable: mCredit.check,
+  reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
+}));
 vi.mock("@/lib/prisma", () => ({
   prisma: { order: { findFirst: m.order }, invoice: { findFirst: m.invoice }, $transaction: m.transaction },
 }));
@@ -51,7 +59,9 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
     m.transaction.mockImplementation((fn: any) => fn(tx));
     m.updateMany.mockResolvedValue({ count: 1 });
     m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-a", platformRole: "SUPPLIER", role: "CLERK" });
-    m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", supplierId: "supplier-a", status: "CONFIRMED", paymentGuaranteed: true, requesterId: "buyer-1", approvalPolicySnapshot: null, approvals: [] });
+    m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", hotelId: "hotel-1", supplierId: "supplier-a", status: "CONFIRMED", paymentGuaranteed: true, requesterId: "buyer-1", subtotal: "100", approvalPolicySnapshot: null, approvals: [] });
+    mCredit.check.mockResolvedValue({ allowed: true, state: { limit: 1_000_000, used: 0, available: 1_000_000 } });
+    mCredit.reconcileNote.mockResolvedValue({ reconciled: true });
   });
 
   it("blocks dispatch without an ETA-accepted signed invoice", async () => {
@@ -60,7 +70,7 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
     const response = await patch("IN_TRANSIT");
 
     expect(response.status).toBe(409);
-    expect(await response.json()).toEqual({ error: "ETA_CLEARANCE_REQUIRED", message: expect.any(String) });
+    const body = await response.json(); expect(body.error).toBe("ETA_CLEARANCE_REQUIRED");
     expect(m.transaction).not.toHaveBeenCalled();
   });
 

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { evaluateV2Authority } from "@/lib/auth/v2-authority";
 import { orderActions } from "@/lib/v2-order-actions";
+import { gateOrderTransition, orderStatusWriteGuard, recordApprovalDelegation } from "@/lib/orders/order-state-service";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
@@ -61,6 +62,11 @@ export async function POST(req:Request){
  return NextResponse.json({error:"RFQ_QUOTE_ACCEPT_REQUIRED",message:"Create an RFQ and accept a verified supplier quote before creating an order."},{status:409});
 }
 
+function requiredApproverIdsFromSnapshot(order: { approvalPolicySnapshot: unknown } & Record<string, unknown>): string[] {
+  const snapshot = order.approvalPolicySnapshot as { requiredApproverIds?: string[] } | null;
+  return (snapshot?.requiredApproverIds ?? []).filter(Boolean);
+}
+
 export async function PATCH(req:Request){
  const user=await getActor();if(!user)return NextResponse.json({error:'UNAUTHENTICATED'},{status:401});
  const b=await req.json().catch(()=>null);if(typeof b?.id!=='string'||typeof b?.status!=='string')return NextResponse.json({error:'Order ID and status are required'},{status:400});
@@ -81,7 +87,7 @@ export async function PATCH(req:Request){
    if (!requiredApproverIds.includes(user.id)) return NextResponse.json({error:'APPROVAL_DELEGATE_REQUIRED'},{status:403});
    const existingApproverIds = new Set(order.approvals.filter(a=>a.action==='APPROVED').map(a=>a.approverId));
    if (!existingApproverIds.has(user.id)) {
-    await prisma.$transaction(async tx=>{const created=await tx.orderApproval.create({data:{orderId:order.id,approverId:user.id,action:'APPROVED',beforeState:order.status,afterState:existingApproverIds.size+1===requiredApproverIds.length?'APPROVED':'PENDING_APPROVAL'}});const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'APPROVAL_RECORDED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{approvalId:created.id,requiredApproverIds}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'APPROVAL_RECORDED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'RECORDED_APPROVAL',payload:{approvalId:created.id,requiredApproverIds},auditLogId});return created;});
+    await prisma.$transaction(async tx=>{await recordApprovalDelegation(tx,{orderId:order.id,tenantId:order.tenantId,approverId:user.id,beforeState:order.status,actorRole:user.platformRole});});
     existingApproverIds.add(user.id);
    }
    const remainingApproverIds=requiredApproverIds.filter(id=>!existingApproverIds.has(id));
@@ -90,17 +96,19 @@ export async function PATCH(req:Request){
   const authority=await evaluateV2Authority(order.id,{role:user.role,tenantId:user.tenantId});
   if(!authority.allowed)return NextResponse.json({error:authority.reason},{status:409});
  }
- // ETA gate: dispatch and delivery transitions require an ETA-accepted,
- // digitally signed invoice for this order (state-machine TRANSITION_GATES).
- // This mirrors atomicStatusUpdate so the workspace route cannot bypass it.
- if(["IN_TRANSIT","PARTIALLY_DELIVERED","DELIVERED"].includes(b.status)){
-  const etaClearance=await prisma.invoice.findFirst({where:{orderId:order.id,tenantId:order.tenantId,deletedAt:null,etaStatus:"ACCEPTED",etaUuid:{not:null},digitalSignature:{not:null}},select:{id:true}});
-  if(!etaClearance)return NextResponse.json({error:'ETA_CLEARANCE_REQUIRED',message:'An ETA-accepted, digitally signed invoice is required before this transition.'},{status:409});
- }
- // G10 defence in depth: a money-bearing transition requires server-verified
- // guarantee evidence, never a client assertion or a role check alone.
- if(["CONFIRMED","IN_TRANSIT","DELIVERED"].includes(b.status)&&!order.paymentGuaranteed){
-  return NextResponse.json({error:'PAYMENT_GUARANTEE_REQUIRED'},{status:409});
+ // Package 1: all transition gates (ETA, guarantee, credit, multi-approver)
+ // are evaluated by the single-writer service before the conditional write.
+ const gate = await gateOrderTransition(prisma, {
+  orderId: order.id, tenantId: order.tenantId, hotelId: order.hotelId,
+  currentStatus: order.status, targetStatus: b.status,
+  paymentGuaranteed: order.paymentGuaranteed, subtotal: order.subtotal == null ? null : String(order.subtotal),
+  actor: { id: user.id, platformRole: user.platformRole, role: user.role },
+  requiredApproverIds: requiredApproverIdsFromSnapshot(order),
+  approvals: order.approvals,
+  estimatedDelivery: estimatedDelivery,
+ });
+ if(!gate.ok){
+  return NextResponse.json({error:gate.code,detail:gate.reason},{status:gate.code==='CREDIT_LINE_EXCEEDED'?409:409});
  }
  // The binding release (APPROVED → CONFIRMED) persists the notification/outbox
  // intent in the SAME transaction as the status change, audit entry and
@@ -110,7 +118,7 @@ export async function PATCH(req:Request){
   const acceptanceData=b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id,supplierAcceptedAt:new Date()}:{};
   // The guarantee guard is part of the conditional write, so a concurrent
   // revocation cannot let this transition commit on stale read state.
-  const guaranteeGuard=["CONFIRMED","IN_TRANSIT","DELIVERED"].includes(b.status)?{paymentGuaranteed:true}:{};
+  const guaranteeGuard=orderStatusWriteGuard(order.status,b.status,order.paymentGuaranteed) as Record<string,unknown>;
   const changed=await tx.order.updateMany({where:{id:order.id,status:order.status,deletedAt:null,...guaranteeGuard},data:{status:b.status,...(estimatedDelivery?{estimatedDelivery}:{}),...acceptanceData}});
   if(changed.count===1){const auditLogId=await appendAuditEntry({entityName:'ORDER',entityId:order.id,actionType:'STATUS_CHANGED',tenantId:order.tenantId,actorId:user.id,actorRole:user.platformRole,changes:{from:order.status,to:b.status,...(estimatedDelivery?{estimatedDelivery:estimatedDelivery.toISOString()}:{}),...(b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id}:{})}},tx);await appendNetworkTransactionEvent(tx,{tenantId:order.tenantId,orderId:order.id,sourceEntityName:'ORDER',sourceEntityId:order.id,eventType:'STATUS_CHANGED',actorId:user.id,actorRole:user.platformRole,verificationMethod:'AUTHORISED_WORKSPACE_WRITE',payload:{from:order.status,to:b.status,estimatedDelivery:estimatedDelivery?.toISOString()??null},auditLogId});
    // The fee is the supplier's: 1% of the merchandise subtotal, recorded on the

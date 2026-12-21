@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { getActor } from '@/lib/v2-auth';
+import { orderStatusWriteGuard } from "@/lib/orders/order-state-service";
 import { appendAuditEntry } from '@/lib/audit/tamper-proof';
 import { appendNetworkTransactionEvent } from '@/lib/procurement/network-transaction-ledger';
 import { dispatchReleaseIntent, persistReleaseIntent } from '@/lib/procurement/release-outbox';
@@ -148,7 +149,7 @@ export async function PATCH(request: Request) {
 
     await tx.orderFunderAssignment.update({ where: { id: assignment.id }, data: { status: 'ACCEPTED', funderReference: parsed.data.reference, decidedById: actor.id, decidedAt: now } });
     const changed = await tx.order.updateMany({
-      where: { id: assignment.order.id, status: 'SUPPLIER_ACCEPTED', paymentGuaranteed: false, supplierAcceptedAt: { not: null } },
+      where: { id: assignment.order.id, ...(orderStatusWriteGuard('SUPPLIER_ACCEPTED', 'CONFIRMED', false) as Record<string, unknown>), supplierAcceptedAt: { not: null } },
       data: { status: 'CONFIRMED', paymentGuaranteed: true, paymentGuaranteeMethod: 'FACTORING', paymentGuaranteeSetAt: now,
         paymentGuaranteeReference: parsed.data.reference, paymentGuaranteeFunderId: assignment.factoringCompanyId },
     });

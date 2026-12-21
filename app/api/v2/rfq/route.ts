@@ -53,7 +53,7 @@ export async function POST(req:Request){
  const b=parsed.data; const requestedProductId=b.productId||""; const catalogReferenceId=b.catalogReferenceId||null; const baselineId=b.contractBaselineId||null; const quantity=b.quantity; const responseDeadline=new Date(Date.now()+(b.responseWindowHours??24)*60*60*1000);
  const hotel=await prisma.hotel.findFirst({where:{tenantId:user.tenantId,status:'ACTIVE',deletedAt:null},select:{id:true}});
  if(!hotel)return NextResponse.json({error:"An active hotel profile is required"},{status:409});
- const baseline=baselineId?await prisma.contractRateBaseline.findFirst({where:{id:baselineId,tenantId:user.tenantId,hotelId:hotel.id,deletedAt:null,validFrom:{lte:new Date()},OR:[{validUntil:null},{validUntil:{gt:new Date()}}]},select:{id:true,productId:true,supplierId:true}}):null;
+ const baseline=baselineId?await prisma.contractRateBaseline.findFirst({where:{id:baselineId,tenantId:user.tenantId,hotelId:hotel.id,deletedAt:null,validFrom:{lte:new Date()},OR:[{validUntil:null},{validUntil:{gt:new Date()}}]},select:{id:true,productId:true,supplierId:true,creditPrice:true,cashPrice:true}}):null;
  if(baselineId&&!baseline)return NextResponse.json({error:"An active contract baseline for your hotel was not found"},{status:404});
  if(baseline&&requestedProductId&&requestedProductId!==baseline.productId)return NextResponse.json({error:"The product must match the selected contract baseline"},{status:409});
  const productId=baseline?.productId||requestedProductId;

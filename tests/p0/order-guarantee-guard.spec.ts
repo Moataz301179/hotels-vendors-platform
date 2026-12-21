@@ -28,12 +28,28 @@ vi.mock("@/lib/procurement/release-outbox", () => ({
   dispatchReleaseIntent: m.dispatch,
 }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: { order: { findFirst: m.order }, invoice: { findFirst: m.invoice }, $transaction: m.transaction },
+  prisma: {
+    order: { findFirst: m.order },
+    invoice: { findFirst: m.invoice },
+    creditLine: { findFirst: vi.fn().mockResolvedValue(null) },
+    $transaction: m.transaction,
+  },
+}));
+const mCredit = vi.hoisted(() => ({
+  check: vi.fn(),
+  reconcileNote: vi.fn(),
+}));
+vi.mock("@/lib/accounting/credit-line", () => ({
+  checkCreditLineAvailable: mCredit.check,
+  reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
 }));
 
 import { PATCH } from "@/app/api/v2/orders/route";
 
-const tx = { order: { updateMany: m.updateMany } };
+const tx = {
+  order: { updateMany: m.updateMany },
+  invoice: { findFirst: m.invoice },
+};
 
 function patch(status: string, body: Record<string, unknown> = {}) {
   return PATCH(new Request("https://hotelsvendors.com/api/v2/orders", {
@@ -56,25 +72,29 @@ describe("order G10 payment-guarantee guard (defence in depth)", () => {
     m.actor.mockResolvedValue({ id: "hotel-user", tenantId: "hotel-a", supplierId: null, platformRole: "HOTEL", role: "GM" });
     m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", supplierId: "supplier-a", status: "APPROVED", paymentGuaranteed: false, requesterId: "buyer-1", approvalPolicySnapshot: null, approvals: [] });
     m.invoice.mockResolvedValue({ id: "invoice-1" });
+    mCredit.check.mockResolvedValue({ allowed: true, state: { limit: 1000, used: 0, available: 1000 } });
+    mCredit.reconcileNote.mockResolvedValue({ reconciled: true });
   });
 
   it("pre-check rejects a money-bearing transition when no guarantee is recorded", async () => {
     const response = await patch("CONFIRMED");
     expect(response.status).toBe(409);
-    expect(await response.json()).toEqual({ error: "PAYMENT_GUARANTEE_REQUIRED" });
+    // Package 1: the gate returns {error, detail} — the code name is the contract.
+    const body = await response.json();
+    expect(body.error).toBe("PAYMENT_GUARANTEE_REQUIRED");
     expect(m.transaction).not.toHaveBeenCalled();
   });
 
-  it("conditional write refuses when the guarantee is absent at write time (concurrent revocation)", async () => {
-    // Read sees guarantee present (passes pre-check)...
-    m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", supplierId: "supplier-a", status: "APPROVED", paymentGuaranteed: true, requesterId: "buyer-1", approvalPolicySnapshot: null, approvals: [] });
-    // ...but the conditional write finds no matching row (guarantee revoked concurrently).
+  it("conditional write carries the guarantee guard so concurrent revocation cannot slip through", async () => {
+    m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", supplierId: "supplier-a", status: "APPROVED", paymentGuaranteed: true, requesterId: "buyer-1", hotelId: "hotel-1", approvalPolicySnapshot: null, approvals: [], subtotal: "100", requesterId: "buyer-1" });
     m.updateMany.mockResolvedValue({ count: 0 });
 
     const response = await patch("CONFIRMED");
 
     expect(response.status).toBe(409);
-    // The where predicate must carry the guarantee guard so revocation cannot slip through.
+    // Package 1: orderStatusWriteGuard must include paymentGuaranteed in the
+    // where predicate so a concurrent guarantee revocation blocks this write.
+    expect(m.updateMany).toHaveBeenCalled();
     const where = m.updateMany.mock.calls[0][0].where;
     expect(where).toMatchObject({ id: "order-a", status: "APPROVED", paymentGuaranteed: true });
   });

@@ -35,7 +35,7 @@ describe("invoice date boundaries", () => {
   });
 
   it("allows the authenticated supplier to invoice its guaranteed hotel order across tenant boundaries", async () => {
-    m.order.mockResolvedValue({ id: "order-1", tenantId: "hotel-tenant", hotelId: "hotel-1", supplierId: "supplier-1" });
+    m.order.mockResolvedValue({ id: "order-1", tenantId: "hotel-tenant", hotelId: "hotel-1", supplierId: "supplier-1", subtotal: "100", vatAmount: "14", shippingCost: "0" });
     const response = await POST(request({ invoiceNumber: "INV-CROSS-TENANT", orderId: "order-1", subtotal: 100, vatAmount: 14, total: 114 }));
 
     expect(response.status).toBe(201);
@@ -48,11 +48,19 @@ describe("invoice date boundaries", () => {
         paymentGuaranteed: true,
         deletedAt: null,
       },
-      select: { id: true, tenantId: true, hotelId: true, supplierId: true },
+      select: { id: true, tenantId: true, hotelId: true, supplierId: true, subtotal: true, vatAmount: true, shippingCost: true },
     });
     expect(m.invoiceCreate).toHaveBeenCalledWith({
       data: expect.objectContaining({ tenantId: "hotel-tenant", supplierId: "supplier-1", orderId: "order-1" }),
     });
+  });
+
+  it("rejects a matching subtotal with a wrong invoice total", async () => {
+    m.order.mockResolvedValue({ id: "order-1", tenantId: "hotel-tenant", hotelId: "hotel-1", supplierId: "supplier-1", subtotal: "100", vatAmount: "14", shippingCost: "5" });
+    const response = await POST(request({ invoiceNumber: "INV-WRONG-TOTAL", orderId: "order-1", subtotal: 105, vatAmount: 14, total: 119.01 }));
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ error: "INVOICE_BASIS_MISMATCH", expectedSubtotal: 105, expectedVat: 14, expectedTotal: 119 });
+    expect(m.transaction).not.toHaveBeenCalled();
   });
 
   it("denies a different supplier from invoicing the order", async () => {
@@ -67,7 +75,7 @@ describe("invoice date boundaries", () => {
         supplier: { id: "supplier-2", tenantId: "other-supplier-tenant" },
         paymentGuaranteed: true,
       }),
-      select: { id: true, tenantId: true, hotelId: true, supplierId: true },
+      select: { id: true, tenantId: true, hotelId: true, supplierId: true, subtotal: true, vatAmount: true, shippingCost: true },
     });
     expect(m.transaction).not.toHaveBeenCalled();
   });
@@ -81,7 +89,7 @@ describe("invoice date boundaries", () => {
     expect(response.status).toBe(409);
     expect(m.order).toHaveBeenCalledWith({
       where: expect.objectContaining({ id: "order-1", tenantId: "hotel-tenant", paymentGuaranteed: true }),
-      select: { id: true, tenantId: true, hotelId: true, supplierId: true },
+      select: { id: true, tenantId: true, hotelId: true, supplierId: true, subtotal: true, vatAmount: true, shippingCost: true },
     });
   });
 });

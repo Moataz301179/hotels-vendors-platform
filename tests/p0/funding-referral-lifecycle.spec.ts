@@ -29,6 +29,7 @@ vi.mock("@/lib/prisma", () => {
       invoice: { findFirst: m.invoiceFindFirst },
       creditFacility: { findFirst: m.facilityFindFirst },
       orderItem: { findFirst: m.orderItemFindFirst },
+      platformSettings: { findFirst: vi.fn(async () => null) },
       $transaction: vi.fn(async (callback: (client: typeof tx) => unknown) => callback(tx)),
     },
   };
