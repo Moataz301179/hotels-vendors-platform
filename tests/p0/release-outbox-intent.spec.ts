@@ -25,6 +25,14 @@ vi.mock("@/lib/procurement/release-outbox", () => ({
   persistReleaseIntent: m.persist,
   dispatchReleaseIntent: m.dispatch,
 }));
+const mCredit = vi.hoisted(() => ({
+  check: vi.fn(),
+  reconcileNote: vi.fn(),
+}));
+vi.mock("@/lib/accounting/credit-line", () => ({
+  checkCreditLineAvailable: mCredit.check,
+  reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
+}));
 vi.mock("@/lib/prisma", () => ({
   prisma: { order: { findFirst: m.order }, $transaction: m.transaction },
 }));
@@ -44,6 +52,8 @@ function patch(status: string) {
 describe("legacy direct confirmation cannot bypass the recorded funder release", () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    mCredit.check.mockResolvedValue({ allowed: true, state: { limit: 1_000_000, used: 0, available: 1_000_000 } });
+    mCredit.reconcileNote.mockResolvedValue({ reconciled: true });
     m.permission.mockResolvedValue(undefined);
     m.audit.mockResolvedValue({});
     m.ledger.mockResolvedValue({});
@@ -67,7 +77,7 @@ describe("legacy direct confirmation cannot bypass the recorded funder release",
 
   it("does not persist or dispatch a release intent on internal PENDING_APPROVAL states", async () => {
     m.actor.mockResolvedValue({ id: "buyer-user", tenantId: "hotel-a", platformRole: "HOTEL", role: "GM" });
-    m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", supplierId: "supplier-a", status: "PENDING_APPROVAL", paymentGuaranteed: true, requesterId: "buyer-1", approvalPolicySnapshot: null, approvals: [] });
+    m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", hotelId: "hotel-1", supplierId: "supplier-a", status: "PENDING_APPROVAL", paymentGuaranteed: true, requesterId: "buyer-1", subtotal: "100", approvalPolicySnapshot: null, approvals: [] });
     m.authority.mockResolvedValue({ allowed: true });
 
     const response = await patch("APPROVED");

@@ -8,6 +8,7 @@ import { validateReceipt, type ReceiptLineInput } from "@/lib/logistics/grn-acce
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { supplierFeeFromMerchandise } from '@/lib/procurement/order-fee';
 import { postReceiptJournal } from "@/lib/accounting/posting";
+import { orderStatusWriteGuard } from "@/lib/orders/order-state-service";
 
 const receivingRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK"];
 
@@ -214,7 +215,7 @@ export async function POST(req: Request) {
         await tx.orderItem.update({ where: { id: line.orderItemId }, data: { receivedQuantity: cumulativeAccepted } });
       }
       const changed = await tx.order.updateMany({
-        where: { id: order.id, status: order.status, deletedAt: null },
+        where: { id: order.id, ...(orderStatusWriteGuard(order.status, checked.orderStatus, order.paymentGuaranteed) as Record<string, unknown>) },
         data: { status: checked.orderStatus },
       });
       if (changed.count !== 1) throw new Error("ORDER_CHANGED");

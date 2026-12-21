@@ -22,6 +22,8 @@ export interface CreditLineReconciliation {
   oldUsed: number;
   newUsed: number;
   paymentAllocated: number;
+  /** Alias for the amount consumed by the reconcile action (payment or credit note). */
+  paymentAllocatedToPrincipal: number;
   availableBefore: number;
   availableAfter: number;
   reconciled: boolean;
@@ -129,6 +131,7 @@ export async function reconcileCreditLineAfterPayment(params: {
   return {
     oldUsed,
     newUsed,
+    paymentAllocated: paymentAllocatedToPrincipal,
     paymentAllocatedToPrincipal,
     availableBefore,
     availableAfter,
@@ -175,6 +178,7 @@ export async function reconcileCreditLineAfterCreditNote(params: {
   return {
     oldUsed,
     newUsed,
+    paymentAllocated: creditNoteAmount,
     paymentAllocatedToPrincipal: creditNoteAmount,
     availableBefore,
     availableAfter,
