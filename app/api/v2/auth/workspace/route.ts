@@ -21,6 +21,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "WORKSPACE_ROLE_REQUIRED" }, { status: 400 });
   }
 
+  // Resolve an existing bound actor first. Platform/partner roles (notably an
+  // ADMIN account that originally started as a hotel) have their own dashboard
+  // and must never be dragged through a public HOTEL/SUPPLIER signup path.
+  const existingActor = await getExistingOnboardingActor(role).catch(() => null);
+  if (existingActor && !["HOTEL", "SUPPLIER"].includes(existingActor.platformRole)) {
+    return NextResponse.json({
+      href: existingActor.status === "PENDING_VERIFICATION" ? "/onboarding" : "/dashboard",
+      platformRole: existingActor.platformRole,
+      existingWorkspace: true,
+    });
+  }
+
   // Read the signup-bound role without provisioning. currentUser() is already
   // authenticated by Clerk; this comparison protects against opening the other
   // public workspace type with an existing session.
@@ -41,7 +53,7 @@ export async function POST(request: Request) {
     }, { status: 403 });
   }
 
-  const actor = await getExistingOnboardingActor(role).catch(() => null);
+  const actor = existingActor;
   if (!actor) {
     return NextResponse.json({
       error: "WORKSPACE_NOT_PROVISIONED",

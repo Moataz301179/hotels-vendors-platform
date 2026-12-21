@@ -53,14 +53,12 @@ describe("authenticated workspace opening boundary", () => {
     const response = await POST(request({ role: "HOTEL" }));
     expect(response.status).toBe(409);
     await expect(response.json()).resolves.toMatchObject({ error: "ROLE_NOT_BOUND_AT_SIGNUP" });
-    expect(m.existingActor).not.toHaveBeenCalled();
   });
 
   it("refuses a post-auth role switch", async () => {
     const response = await POST(request({ role: "SUPPLIER" }));
     expect(response.status).toBe(403);
     await expect(response.json()).resolves.toMatchObject({ error: "ROLE_MISMATCH" });
-    expect(m.existingActor).not.toHaveBeenCalled();
   });
 
   it("never provisions a missing workspace", async () => {
@@ -68,6 +66,15 @@ describe("authenticated workspace opening boundary", () => {
     const response = await POST(request({ role: "HOTEL" }));
     expect(response.status).toBe(409);
     await expect(response.json()).resolves.toMatchObject({ error: "WORKSPACE_NOT_PROVISIONED" });
+    expect(m.onboardingActor).not.toHaveBeenCalled();
+  });
+
+  it("opens the existing dashboard for a bound non-public role instead of treating it as a hotel conflict", async () => {
+    m.currentUser.mockResolvedValue(clerkUser("ADMIN"));
+    m.existingActor.mockResolvedValue({ status: "ACTIVE", platformRole: "ADMIN" });
+    const response = await POST(request({ role: "HOTEL" }));
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ href: "/dashboard", platformRole: "ADMIN", existingWorkspace: true });
     expect(m.onboardingActor).not.toHaveBeenCalled();
   });
 
