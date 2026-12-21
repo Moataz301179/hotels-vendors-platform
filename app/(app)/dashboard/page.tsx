@@ -17,7 +17,7 @@ type Metrics={potentialSavings:number|string;verifiedSavings:number|string;rfqs:
 type Data={role:string;organizationRole:string;metrics:Metrics;hotel?:HotelOps|null};
 type UrgentItem={title:string;detail:string;href:string};
 type SignalTop={kind:string;headline:string;detail:string;confidence:string;basis:string};
-type HotelOps={stages:{awaitingApproval:number;inMotion:number;delivered30:number;exceptions:number};spend:{current:number|string;series:{label:string;amount:number|string}[]};eta:{issues:number;inFlight:number};credit:{limit:number|string;used:number|string}|null;signals:{count:number;top?:SignalTop};urgent:UrgentItem[]};
+type HotelOps={stages:{awaitingApproval:number;inMotion:number;delivered30:number;exceptions:number};spend:{current:number|string;series:{label:string;amount:number|string}[]};eta:{issues:number;inFlight:number};credit:{limit:number|string;used:number|string;available:number|string;source?:string}|null;signals:{count:number;top?:SignalTop};urgent:UrgentItem[]};
 type IconName='catalogue'|'orders'|'receipt'|'funding'|'carrier'|'controls';
 type DashboardAction={title:string;detail:string;href:string;icon:IconName};
 type RoleMetric={label:string;value:number|string;href:string;detail:string;trend?:'orders'|'rfqs'};
@@ -54,9 +54,9 @@ function HotelOpsBand({ ops }: { ops: HotelOps }) {
     <div className="card ops-info"><span>{tx('Recorded spend · this month')}</span><strong>{spendSeries.some(amount=>amount>0)?`${fmtCount(ops.spend.current)} EGP`:tx('Not recorded')}</strong>{spendSeries.length>0?<Sparkline values={spendSeries} label="Recorded spend trend" ariaLabel={t('dash.spendTrend',{n:spendSeries.length})}/>:<small>{tx('The monthly series appears once spend records begin.')}</small>}</div>
     <div className="card ops-info"><span>{tx('ETA invoice state')}</span><strong>{ops.eta.issues?t('dash.etaNeedResolution',{n:ops.eta.issues}):(ops.eta.inFlight?t('dash.etaInSubmission',{n:ops.eta.inFlight}):tx('No invoices on record'))}</strong><small>{ops.eta.issues?`${ops.eta.inFlight?`${t('dash.etaStillSubmitting',{n:ops.eta.inFlight})} · `:''}${t('dash.etaRejected',{n:ops.eta.issues})}`:(ops.eta.inFlight?tx('In submission to the tax authority.'):tx('Regulated invoices appear as they are issued against orders.'))}</small></div>
     <div className="card ops-info"><span>{tx('Requested credit line')}</span>{ops.credit?<>
-     <strong>{fmtCount(ops.credit.used)} / {fmtCount(ops.credit.limit)} EGP</strong>
+     <strong>{fmtCount(ops.credit.available)} EGP available</strong>
      <span className="ops-credit-bar" aria-hidden="true"><i style={{width:`${creditPercent}%`}}/></span>
-     <small>{t('dash.creditDrawn',{n:Math.round(creditPercent)})}</small>
+     <small>{fmtCount(ops.credit.used)} of {fmtCount(ops.credit.limit)} committed · {Math.round(creditPercent)}%</small>
     </>:<>
      <strong>{tx('Not recorded')}</strong>
      <small>{tx('Any credit line is set by an independent funder, not by HotelsVendors. It appears here once recorded.')}</small>

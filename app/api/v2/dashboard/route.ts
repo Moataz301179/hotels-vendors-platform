@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { buildProcurementSignals, type SpendRow } from "@/lib/intelligence/procurement-signals";
-import { computeCreditUsedFromLedger, type TxnSum } from "@/lib/finance/credit-ledger";
 import { buildReorderSurface, type ReorderSurfaceResult } from "@/lib/ai/reorder-surface";
 
 const DAY_MS = 86_400_000;
@@ -12,7 +11,7 @@ type HotelOps = {
   stages: { awaitingApproval: number; inMotion: number; delivered30: number; exceptions: number };
   spend: { current: number; series: { label: string; amount: number }[] };
   eta: { issues: number; inFlight: number };
-  credit: { limit: number; used: number } | null;
+  credit: { limit: number; used: number; available: number; source: "RESERVATION_LEDGER" } | null;
   signals: { count: number; top?: { kind: string; headline: string; detail: string; confidence: string; basis: string } };
   urgent: UrgentItem[];
 };
@@ -30,7 +29,7 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
     awaitingApproval, inMotion, delivered30, disputed,
     etaNeedingAttention, etaInSubmission,
     pendingApprovals, rejectedInvoices, disputedOrders,
-    spendNow, spendSeries, spendByCategory, credit,
+    spendNow, spendSeries, spendByCategory, creditLines, creditReservations,
   ] = await Promise.all([
     prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: "PENDING_APPROVAL" } }),
     prisma.order.count({ where: { ...hotelScope, deletedAt: null, status: { in: ["APPROVED", "SUPPLIER_ACCEPTED", "CONFIRMED", "IN_TRANSIT", "PARTIALLY_DELIVERED"] } } }),
@@ -45,7 +44,13 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
     prisma.spendRecord.groupBy({ by: ["year", "month"], where: { ...hotelScope, deletedAt: null }, _sum: { amount: true }, orderBy: [{ year: "asc" }, { month: "asc" }] }),
     prisma.spendRecord.groupBy({ by: ["year", "month", "category"], where: { ...hotelScope, deletedAt: null }, _sum: { amount: true, orderCount: true }, orderBy: [{ year: "asc" }, { month: "asc" }, { category: "asc" }] }),
     user.hotelId
-      ? prisma.hotel.findUnique({ where: { id: user.hotelId }, select: { creditLimit: true, creditUsed: true } })
+      ? prisma.creditLine.findMany({
+          where: { tenantId: user.tenantId, hotelId: user.hotelId, deletedAt: null, status: "ACTIVE", validFrom: { lte: now }, validTo: { gt: now } },
+          select: { limit: true, used: true },
+        })
+      : Promise.resolve(null),
+    user.hotelId
+      ? prisma.creditReservation.aggregate({ where: { tenantId: user.tenantId, hotelId: user.hotelId, status: "ACTIVE" }, _sum: { amount: true, releasedAmount: true } })
       : Promise.resolve(null),
   ]);
 
@@ -71,21 +76,21 @@ async function hotelOperations(user: { tenantId: string; hotelId: string | null 
   const signalResult = buildProcurementSignals(spendRows, now);
   const topSignal = signalResult.signals[0];
 
-  // creditUsed is otherwise unwritten state: when the stored field is empty,
-  // derive the drawdown from the appended CreditTransaction ledger.
-  let creditValue: { limit: number; used: number } | null = null;
-  if (credit && credit.creditLimit != null) {
-    const storedUsed = credit.creditUsed == null ? null : Number(credit.creditUsed);
-    let used = storedUsed ?? 0;
-    if (storedUsed == null) {
-      const ledgerSums = await prisma.creditTransaction.groupBy({
-        by: ["type"],
-        where: { ...hotelScope, deletedAt: null },
-        _sum: { amount: true },
-      });
-      used = computeCreditUsedFromLedger(ledgerSums as unknown as readonly TxnSum[]);
-    }
-    creditValue = { limit: Number(credit.creditLimit), used };
+  // Purchasing power comes from the same active facility periods and
+  // per-order commitment ledger the approval gate uses. The retired
+  // Hotel.creditUsed field is intentionally not a dashboard authority.
+  let creditValue: HotelOps["credit"] = null;
+  if (creditLines && creditLines.length > 0) {
+    const limitMinor = creditLines.reduce((sum, line) => sum + Math.round(Number(line.limit) * 100), 0);
+    const importedUsedMinor = creditLines.reduce((sum, line) => sum + Math.round(Number(line.used ?? 0) * 100), 0);
+    const heldMinor = Math.max(0, Math.round(Number(creditReservations?._sum.amount ?? 0) * 100) - Math.round(Number(creditReservations?._sum.releasedAmount ?? 0) * 100));
+    const usedMinor = importedUsedMinor + heldMinor;
+    creditValue = {
+      limit: limitMinor / 100,
+      used: usedMinor / 100,
+      available: Math.max(0, limitMinor - usedMinor) / 100,
+      source: "RESERVATION_LEDGER",
+    };
   }
 
   return {
