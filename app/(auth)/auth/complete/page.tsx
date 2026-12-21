@@ -55,17 +55,17 @@ export default async function AuthComplete() {
     // other account exists for the email.
     const email = clerkUser?.emailAddresses.find(a => a.id === clerkUser.primaryEmailAddressId)?.emailAddress?.toLowerCase() ?? "";
     const existingIdentity = email
-      ? await import("@/lib/prisma").then(m => m.prisma.user.findUnique({ where: { email }, select: { id: true, platformRole: true, tenantId: true } })).catch(() => null)
+      ? await import("@/lib/prisma").then(m => m.prisma.user.findUnique({ where: { email }, select: { id: true, platformRole: true, tenantId: true, clerkUserId: true } })).catch(() => null)
       : null;
-    const review = existingIdentity
+    const review = email
       ? await recordIdentityConflict({
           clerkUserId: userId,
           email,
           requestedRole: role as "HOTEL" | "SUPPLIER",
-          existingUserId: existingIdentity.id,
-          existingRole: existingIdentity.platformRole,
-          tenantId: existingIdentity.tenantId,
-          requestedMetadata: { source: "auth/complete" },
+          ...(existingIdentity && existingIdentity.clerkUserId === userId
+            ? { existingUserId: existingIdentity.id, existingRole: existingIdentity.platformRole, tenantId: existingIdentity.tenantId, reason: "SIGNUP_ROLE_CONFLICT" as const }
+            : { existingRole: existingIdentity?.platformRole ?? "UNBOUND_CLERK_IDENTITY", tenantId: existingIdentity?.tenantId, reason: "CLERK_SUBJECT_NOT_BOUND" as const }),
+          requestedMetadata: { source: "auth/complete", existingClerkSubjectBound: Boolean(existingIdentity?.clerkUserId === userId) },
         }).catch(() => null)
       : null;
     return <main className="hv-auth-page"><div className="hv-auth-shell hv-auth-shell-login"><section className="hv-auth-form-panel" aria-labelledby="complete-conflict-title"><div className="hv-auth-form-heading"><h2 id="complete-conflict-title">Workspace cannot be provisioned for this sign-in.</h2><p>Contact support@hotelsvendors.com with the email you signed in with. An authorised support operator will review the identity and resolve any existing organization conflict without moving data automatically.</p>{review ? <p>Review reference: <strong>{review.reviewId}</strong></p> : null}</div><p><Link href="/" style={{color:"#473F50"}}>Return to homepage</Link></p></section></div></main>;

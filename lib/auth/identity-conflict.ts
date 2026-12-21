@@ -11,9 +11,10 @@ export async function recordIdentityConflict(input: {
   clerkUserId: string;
   email: string;
   requestedRole: "HOTEL" | "SUPPLIER";
-  existingUserId: string;
+  existingUserId?: string;
   existingRole: string;
-  tenantId: string;
+  tenantId?: string;
+  reason?: "SIGNUP_ROLE_CONFLICT" | "CLERK_SUBJECT_NOT_BOUND";
   requestedMetadata?: Prisma.InputJsonValue;
 }): Promise<{ reviewId: string; replay: boolean }> {
   const normalizedEmail = input.email.trim().toLowerCase();
@@ -22,6 +23,7 @@ export async function recordIdentityConflict(input: {
       clerkUserId: input.clerkUserId,
       email: normalizedEmail,
       requestedRole: input.requestedRole,
+      reason: input.reason,
       status: "PENDING_REVIEW",
     },
     select: { id: true },
@@ -30,23 +32,23 @@ export async function recordIdentityConflict(input: {
 
   const created = await prisma.identityConflictReview.create({
     data: {
-      tenantId: input.tenantId,
-      userId: input.existingUserId,
+      tenantId: input.tenantId ?? null,
+      userId: input.existingUserId ?? null,
       clerkUserId: input.clerkUserId,
       email: normalizedEmail,
       requestedRole: input.requestedRole,
       existingRole: input.existingRole,
       requestedMetadata: input.requestedMetadata ?? {},
       status: "PENDING_REVIEW",
-      reason: "SIGNUP_ROLE_CONFLICT",
+      reason: input.reason ?? "SIGNUP_ROLE_CONFLICT",
     },
     select: { id: true },
   });
   await appendAuditEntry({
     entityName: "USER",
-    entityId: input.existingUserId,
+    entityId: input.existingUserId ?? input.clerkUserId,
     actionType: "IDENTITY_CONFLICT_REVIEW",
-    tenantId: input.tenantId,
+    tenantId: input.tenantId ?? "platform",
     actorId: null,
     actorRole: null,
     changes: {
@@ -54,6 +56,7 @@ export async function recordIdentityConflict(input: {
       clerkUserId: input.clerkUserId,
       requestedRole: input.requestedRole,
       existingRole: input.existingRole,
+      reason: input.reason ?? "SIGNUP_ROLE_CONFLICT",
       outcome: "PENDING_REVIEW",
       dataMoved: false,
     },

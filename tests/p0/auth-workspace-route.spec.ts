@@ -78,6 +78,14 @@ describe("authenticated workspace opening boundary", () => {
     expect(m.onboardingActor).not.toHaveBeenCalled();
   });
 
+  it("does not treat a public signup role as bound when the only matching identity belongs to another Clerk subject", async () => {
+    m.currentUser.mockResolvedValue(clerkUser("HOTEL"));
+    m.existingActor.mockResolvedValue(null);
+    const response = await POST(request({ role: "HOTEL" }));
+    expect(response.status).toBe(409);
+    await expect(response.json()).resolves.toMatchObject({ error: "WORKSPACE_NOT_PROVISIONED" });
+  });
+
   it("requires Clerk authentication", async () => {
     m.auth.mockResolvedValue({ userId: null });
     const response = await POST(request({ role: "HOTEL" }));
