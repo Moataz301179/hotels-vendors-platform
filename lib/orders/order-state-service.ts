@@ -203,3 +203,36 @@ export async function assertPaymentReleaseReady(
 }
 
 export { persistReleaseIntent };
+
+/**
+ * Owner rule 2026-12-21: credit line provision is an ONBOARDING stage, not an
+ * order-time afterthought. Registration → funder onboarding + KYC → credit
+ * line provisioned → THEN purchasing. A hotel actor reaching the order gate
+ * without a CreditLine/CreditFacility is an onboarding defect; the gate must
+ * return a specific, actionable error, never silently allow unlimited credit.
+ *
+ * checkCreditLineAvailable already throws CREDIT_LINE_NOT_FOUND via
+ * getCreditLineState when no row exists. That is the correct fail-closed
+ * behaviour — surfaced here as a distinct onboarding code for UX clarity.
+ */
+export const ONBOARDING_CREDIT_CODES = {
+  NO_CREDIT_LINE: "FUNDER_ONBOARDING_REQUIRED",
+  ZERO_LIMIT: "FUNDER_CREDIT_LIMIT_PENDING",
+} as const;
+
+/**
+ * Owner rule 2026-12-21: the funder provisions the credit line ONCE at
+ * onboarding. From then on, CreditLine is a long-lived facility ledger that
+ * the lifecycle keeps updated — the account balance is always available =
+ * limit − used, refreshed by:
+ *
+ *   commitments  PO APPROVAL/CONFIRMED reserves (this service's gate)
+ *   consumption  GRN + ETA-accepted invoice + funder disbursement
+ *   replenish    funder payment/settle → reconcileCreditLineAfterPayment
+ *                (principal-only: interest & HV fee never restore credit)
+ *   adjustments  credit note / return / dispute → reconcileCreditLineAfterCreditNote
+ *
+ * A limit change is a funder facility update (top-up / renewal period),
+ * never a new CreditLine row per order. Hotels read `available` from this
+ * one row; it is the single source of truth for purchasing power.
+ */

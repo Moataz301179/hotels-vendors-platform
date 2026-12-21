@@ -35,6 +35,24 @@
 3. Reconciliation releases credit on payment settle/credit note — the *guarantee* automatically weakens as available credit drops. No second flag to keep in sync.
 4. The `OrderFunderAssignment.accept` path (funder's own acceptance) stamps the evidence; it does not create a parallel guarantee.
 
+**Owner sequencing directive (2026-12-21): funder onboarding + credit line provision comes FIRST, at registration.** The user should not reach a PO without an existing funder credit line. Flow: registration → immediate funder onboarding + KYC (FunderReadinessCheck → funder facility, via handoff or API when available) → credit line provisioned with its allowed amount → purchases draw against it. This moves credit provisioning **from an order-time check to an onboarding stage**. P1 re-scoped accordingly:
+- Onboarding must complete funder readiness + facility provisioning as a required step (not a later "readiness wizard" that can be skipped).
+- `CreditLine`/`CreditFacility` must be created during/just after onboarding for HOTEL actors; SUPPLIER actors get funder handoff for their working capital (existing referral-only model).
+- The order-time credit check remains as a hard stop, but by then a missing credit line is an **onboarding defect**, not a normal state.
+- When live funder API is unavailable, the facility is "PENDING_ONBOARDING" and blocks commercial actions with a specific onboarding error, never a silent fallback to infinite credit.
+
+**Owner sync directive (2026-12-21): funder account sync is a must, not an optimisation.** HV cashflow signals (wallet page, cashflow alerts, credit-line availability, autopilot alerts) can only be as true as HV's view of the funder facility. A user holding accounts on BOTH HV and the funder creates a drift problem HV cannot detect locally: funder-side payments, charges, suspensions or limit changes happen outside HV's transactions. Existing groundwork found: `lib/fintech/oliv-status-sync.ts` maps facility events (`credit_facility.approved/updated/suspended`, payout statuses) → status; `lib/payments/oliv/index.ts` already has webhook handlers + `OLIV_WEBHOOK_SECRET` fail-closed mocking; `app/api/v2/funders/route.ts` honestly reports `creditLine: EXTERNAL_FUNDER_PULL_REQUIRED` instead of inventing a balance. **The sync contract (P2/P3 slice, gated on funder API/webhook credentials):** the funder facility event stream (webhook first, pull fallback) writes facility limit/used/status changes into HV's CreditLine/facility rows with a `lastSyncedAt` + sync-source evidence; a scheduled reconciliation job compares HV's ledger-derived balance against the funder-pulled balance and raises drift alerts (beyond tolerance) instead of silently overwriting; cashflow surfaces carry a data-freshness stamp (e.g. "facility balance as of …, source: funder API") so hotels see truth age; no cashflow signal is emitted from stale data beyond a configurable staleness bound. Without this sync, cashflow optimisation is arithmetic on assumptions — and your point stands: the sync is what makes both accounts one system of record.
+
+**Owner dates-and-math directive (2026-12-21): every settlement is fully dated and itemised from creation.** At the moment the ETA-accepted invoice enters a funding referral, the whole repayment schedule is computed and stored — not "later". Built (exists in `lib/accounting/schedule.ts`, verified): SCHEDULE_90 due = issue+90d at face value with zero interest; SCHEDULE_180 due = issue+180d at 107.5 per 100 (2.5%/month for months 4–6, interest accrued = rate × 3 × base); schedule rows, journal entry, and audit written transactionally. **Not wired (P1/P2 follow-up):** `createSchedule` has no active caller — no lifecycle path invokes it at funding approval, and the payment-allocation rule (Interest → HV fee → Principal, from `WIRING.md`) has no executing code. Wiring these into the funding-approval → disbursement → payment path is a required P2 slice: schedule created at funder APPROVED with real dates/amounts; payment allocation executes that waterfall on every settlement partial or full; credit-line replenishment consumes the principal component only (matching the reconciliation rules already coded).
+
+**Owner lifecycle directive (2026-12-21): credit line is provisioned ONCE by the funder; the balance is then continuously updated.** The funder grants the facility a single time at onboarding. From that point the user's account keeps a live available balance maintained by:
+- **Commitments** — PO approval/confirmation reserves against available (P1 gate).
+- **Consumption** — GRN + ETA-accepted invoice + funding disbursement convert the reservation to used balance.
+- **Replenishments** — as invoices are PAID (or funder settles), used reduces and available rises (`reconcileCreditLineAfterPayment` — principal-only allocation: interest and HV fee never increase credit).
+- **Adjustments** — credit notes/disputes/returns reconcile via `reconcileCreditLineAfterCreditNote`, short deliveries hold availability per P2.
+
+The CreditLine row is a long-lived ledger of the facility; never re-created per order — provisioned once at onboarding, updated by lifecycle events, and its `available = limit − used` is the single source hotels see. A top-up means the funder updates `limit` (or a new facility period), not a new row.
+
 **Owner domain correction #2 (2026-12-21, recorded):** delivery is **not** the payment factor. The **ETA-accepted e-invoice is the real financial event** that releases payment against the funder's credit line. Consequences:
 - Payment release is triggered by an **accepted ETA invoice** bound to the order (server-persisted UUID + signature) — never by `Order.status === DELIVERED` alone.
 - Delivery (`Order.status DELIVERED`) remains the **physical prerequisite** — goods must be received before an invoice can be validated/funded — but it does not itself release money.
@@ -211,6 +229,28 @@ Forbidden (would make WhatsApp a system of record):
 - Claims of guaranteed funder payouts.
 - Live ERP system control.
 - New Expo project identity or account changes.
+
+## P2 sandbox trial — branch-first, mock-funder scenarios (owner-verified 2026-12-21)
+
+**Owner directive:** build the credit-line lifecycle + sync contract on a **side branch, never main**, then trial it with mock funder scenarios/transactions to prove accuracy before applying to main or extending further.
+
+**Branch plan:** `codex/credit-lifecycle-sandbox-20261221` cut from `origin/main` (NOT the P1 feature branch, so main-only merges stay clean). All P1 + P2 credit-lifecycle work lands there. Push allowed only as a non-main branch; merge to main remains owner-gated after trial results are reviewed.
+
+**Trial harness (all mock, no live funder):** a mock funder adapter implementing the same event surface as the recorded sync contract (`credit_facility.approved/updated/suspended`, payout events, balance pull) backed by a scratch Postgres DB created by prisma db push — schema-only, never a live Neon branch. Seeded scenario runner executes each transaction sequence and asserts expected ledger end-state.
+
+**Scenario matrix (each asserts the exact expected numbers):**
+1. `provision_once` — onboarding provisions facility 100k; available=100k, used=0.
+2. `reserve_on_approval` — PO approved 10k → available 90k.
+3. `eta_release` — GRN + ETA-accepted invoice 8k → funding referral; schedule created (90d: due=issue+90, amount=face; 180d: 107.5/100 with interest breakdown).
+4. `payment_replenish` — funder settles 8k → waterfall Interest→HV fee→Principal; principal 8k reduces used → available restored.
+5. `partial_payment` — 50% settled → proportional waterfall; availability rises by principal component only.
+6. `credit_note_adjust` — 1k credit note → used −1k; audit entry recorded.
+7. `short_delivery_hold` — GRN 10 units accepted of 12 ordered → variance holds funding; availability unchanged until variance accepted; ETA credit note reconciles exact amount.
+8. `drift_detect` — mock funder balance diverges 5k → reconciler alerts `HV_FUNDER_BALANCE_DRIFT`; no silent overwrite.
+9. `stale_data_block` — facility lastSyncedAt beyond bound → cashflow signal refused with freshness error.
+10. `overdue_block` — schedule due date passes unpaid → new POs blocked (available→0 enforcement in the single-writer gate).
+
+**Pass criteria:** all 10 scenarios green with exact numeric equality (no tolerance drift beyond the ledger's 2-dp rounding), tsc clean, P0 suite green on the branch, drift/staleness/overdue guards proven negative-path. Only then: owner reviews the results and decides (a) apply to main, (b) extend, or (c) adjust.
 
 ## Corrected document flow (owner-verified, 2026-12-21)
 
