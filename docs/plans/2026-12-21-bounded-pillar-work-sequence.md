@@ -55,6 +55,12 @@
 - A1: order-keyed advisory locks unified on `hashtextextended(orderId, 0)` (`app/api/v2/funding/order-assignment/route.ts` matched to `app/api/v2/grn/route.ts`). Onboarding's locks key on tenantId (not orderId) so their `hashtext` derivations are intentionally out of this unification. `lib/audit/tamper-proof.ts:85` untouched (different purpose).
 - Z1 (NOT actioned — recorded gate): schema drift on `CreditLine` (schema comment `available`, `reconcileCreditLineAfterPayment` writing used=limit−used vs production schema drift flagged by the audit) is a **P2 pre-deploy gate**: before any production deploy of this branch, the owner must reconcile the CreditLine drift register and run an isolated-DB integration pass. No prisma/schema change and no migration in this pass.
 
+**Funder integration and referral boundary — 2026-12-21:**
+
+- The funder layer is provider-neutral. Any explicitly listed licensed provider with its own issued API key can become `CONNECTED`; providers without credentials remain `PENDING`; Oliv remains `REFERRAL_ONLY` until Oliv issues its API credentials after the recorded 3–4 verified onboarding evidence.
+- `FunderIntegrationConfig` stores non-secret endpoint/capability metadata and an opaque credential reference. Secrets remain in the server environment.
+- `IdentityConflictReview` records sign-in workspace-type conflicts for authorized review without auto-moving records. Live Neon verification identified `pss.alexandria@gmail.com` as an ACTIVE ADMIN row with 840 audit records and no readiness row; no data was changed.
+
 **Repair completion — 2026-12-21 (`f8e5f2ae`):**
 
 - Reservation is now a durable per-order `CreditReservation` ledger, not a mutation of one arbitrary facility row. The order/facility advisory locks run inside the caller transaction; cross-order concurrency is covered by a real scratch-Postgres test; retries return the existing commitment.

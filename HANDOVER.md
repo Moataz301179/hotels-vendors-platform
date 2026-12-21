@@ -1,5 +1,14 @@
 # HotelsVendors — Production-Ready Handover
 
+## Funder adapters, referral boundary and identity conflict — 2026-12-21
+
+- **Verified live Neon identity:** `pss.alexandria@gmail.com` resolves to an ACTIVE `ADMIN` account (`user_3KKzJQ3IPM5evb2YQlwJHPkEysl`) in the Neon `neondb` database referenced by `.env.local`; it has 840 audit rows and no funder-readiness row. No account was deleted, re-roled or mutated. The read-only check established that the login failure is an identity/workspace-type conflict, not a missing local sandbox row.
+- **Referral requirement restored:** `CHV000` is the Oliv referral credential and remains server-controlled. Oliv is deliberately `REFERRAL_ONLY` until Oliv issues API credentials after the agreed 3–4 verified onboarding evidence. That Oliv-specific condition is not applied to other licensed funders.
+- **Provider-neutral adapter:** `lib/funders/providers.ts` declares providers from `HV_FUNDER_PROVIDERS`, resolves each provider's own API key, webhook secret, endpoint, capabilities and credential state, fails closed for referral-only providers, verifies HMAC webhooks and derives replay-stable event IDs. `GET /api/v2/funders` returns only public capability/status metadata and never returns credentials or internal base URLs.
+- **Identity conflict handling:** added `IdentityConflictReview` and `POST /api/v2/auth/identity-review`; the signup/workspace completion path records an audited pending review instead of exposing a generic conflict or attempting an automatic role/record move.
+- **Verification:** focused provider, identity-conflict, auth-workspace, funder-boundary and portal-boundary tests pass; TypeScript and Prisma validation are clean. The new migration is additive and idempotent.
+- **Unresolved:** no live provider credential has been supplied, so no provider API call or webhook delivery was exercised; the Neon migration has not been applied; the identity review still needs an authorized operator decision, which this pass intentionally did not fabricate.
+
 ## Credit lifecycle production-path repair — 2026-12-21
 
 - **Source revision:** branch `codex/credit-lifecycle-sandbox-20261221`; tested code head `f8a38b38` (auth boundary `5d5de1e7`, credit/schedule repair `f8e5f2ae`, settlement-interest correction `09e95fa2`); documentation commits follow on the same branch. The branch is **unpushed ahead of its own remote**; PR #152 is already merged at the older `261349d5` head and does not contain this repair. No merge, deployment, production migration or PM2 change in this pass.

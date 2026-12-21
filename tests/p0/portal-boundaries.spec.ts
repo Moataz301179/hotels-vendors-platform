@@ -1,13 +1,14 @@
 import {beforeEach,describe,expect,it,vi} from 'vitest';
-const m=vi.hoisted(()=>({actor:vi.fn(),requests:vi.fn(),companies:vi.fn(),shipments:vi.fn()}));
+const m=vi.hoisted(()=>({actor:vi.fn(),requests:vi.fn(),companies:vi.fn(),shipments:vi.fn(),funderConfigs:vi.fn()}));
 vi.mock('@/lib/v2-auth',()=>({getActor:m.actor}));
-vi.mock('@/lib/prisma',()=>({prisma:{factoringRequest:{findMany:m.requests},factoringCompany:{findMany:m.companies},shipment:{findMany:m.shipments}}}));
+vi.mock('@/lib/prisma',()=>({prisma:{factoringRequest:{findMany:m.requests},factoringCompany:{findMany:m.companies},shipment:{findMany:m.shipments},funderIntegrationConfig:{findMany:m.funderConfigs}}}));
+vi.mock('@/lib/funders/providers',()=>({resolveFunderProviders:()=>[{providerKey:'oliv',displayName:'Oliv',adapterType:'REST_API',status:'REFERRAL_ONLY',referralOnly:true,capabilities:['REFERRAL'],apiBaseUrl:null,webhookPath:null,credentialConfigured:false,credentialRef:null,lastVerifiedAt:null,lastError:null}],publicFunderProvider:(p:Record<string,unknown>)=>({providerKey:p.providerKey,displayName:p.displayName,adapterType:p.adapterType,status:p.status,referralOnly:p.referralOnly,capabilities:p.capabilities,credentialConfigured:p.credentialConfigured,lastVerifiedAt:p.lastVerifiedAt})}));
 vi.mock('@/lib/audit/tamper-proof',()=>({appendAuditEntry:vi.fn()}));
 import {GET as funding} from '@/app/api/v2/funding/route';
 import {GET as shipments} from '@/app/api/v2/shipments/route';
 import {GET as funders} from '@/app/api/v2/funders/route';
 describe('portal data boundaries',()=>{
- beforeEach(()=>{vi.resetAllMocks();m.requests.mockResolvedValue([]);m.companies.mockResolvedValue([]);m.shipments.mockResolvedValue([])});
+ beforeEach(()=>{vi.resetAllMocks();m.requests.mockResolvedValue([]);m.companies.mockResolvedValue([]);m.shipments.mockResolvedValue([]);m.funderConfigs.mockResolvedValue([])});
  it('rejects unauthenticated funding and carrier reads',async()=>{m.actor.mockResolvedValue(null);expect((await funding()).status).toBe(401);expect((await shipments()).status).toBe(401);expect(m.requests).not.toHaveBeenCalled();expect(m.shipments).not.toHaveBeenCalled()});
  it('rejects a carrier reading funding before querying records',async()=>{m.actor.mockResolvedValue({platformRole:'SHIPPING',tenantId:'own'});expect((await funding()).status).toBe(403);expect(m.requests).not.toHaveBeenCalled()});
  it('rejects hotel access to carrier records before querying',async()=>{m.actor.mockResolvedValue({platformRole:'HOTEL',tenantId:'own'});expect((await shipments()).status).toBe(403);expect(m.shipments).not.toHaveBeenCalled()});

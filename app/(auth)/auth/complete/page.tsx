@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { getExistingOnboardingActor, getOnboardingActor } from "@/lib/v2-auth";
+import { recordIdentityConflict } from "@/lib/auth/identity-conflict";
 
 /**
  * Post-auth completion page. This is the only place a public signup role is
@@ -52,7 +53,22 @@ export default async function AuthComplete() {
     // null after the controlled attempt already means this identity cannot bind
     // to the role recorded at signup. The response must not reveal whether some
     // other account exists for the email.
-    return <main className="hv-auth-page"><div className="hv-auth-shell hv-auth-shell-login"><section className="hv-auth-form-panel" aria-labelledby="complete-conflict-title"><div className="hv-auth-form-heading"><h2 id="complete-conflict-title">Workspace cannot be provisioned for this sign-in.</h2><p>Contact support@hotelsvendors.com with the email you signed in with. An authorised support operator will review the identity and resolve any existing organization conflict without moving data automatically.</p></div><p><Link href="/" style={{color:"#473F50"}}>Return to homepage</Link></p></section></div></main>;
+    const email = clerkUser?.emailAddresses.find(a => a.id === clerkUser.primaryEmailAddressId)?.emailAddress?.toLowerCase() ?? "";
+    const existingIdentity = email
+      ? await import("@/lib/prisma").then(m => m.prisma.user.findUnique({ where: { email }, select: { id: true, platformRole: true, tenantId: true } })).catch(() => null)
+      : null;
+    const review = existingIdentity
+      ? await recordIdentityConflict({
+          clerkUserId: userId,
+          email,
+          requestedRole: role as "HOTEL" | "SUPPLIER",
+          existingUserId: existingIdentity.id,
+          existingRole: existingIdentity.platformRole,
+          tenantId: existingIdentity.tenantId,
+          requestedMetadata: { source: "auth/complete" },
+        }).catch(() => null)
+      : null;
+    return <main className="hv-auth-page"><div className="hv-auth-shell hv-auth-shell-login"><section className="hv-auth-form-panel" aria-labelledby="complete-conflict-title"><div className="hv-auth-form-heading"><h2 id="complete-conflict-title">Workspace cannot be provisioned for this sign-in.</h2><p>Contact support@hotelsvendors.com with the email you signed in with. An authorised support operator will review the identity and resolve any existing organization conflict without moving data automatically.</p>{review ? <p>Review reference: <strong>{review.reviewId}</strong></p> : null}</div><p><Link href="/" style={{color:"#473F50"}}>Return to homepage</Link></p></section></div></main>;
   }
 
   redirect("/onboarding");
