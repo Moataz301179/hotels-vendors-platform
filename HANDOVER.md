@@ -1,5 +1,12 @@
 # HotelsVendors — Production-Ready Handover
 
+## Production credit-table audit — 2026-12-21
+
+- **Read-only Neon result:** the database referenced by `.env.local` (`neondb`, production endpoint) has no `CreditLine`, `Schedule`, `PaymentAllocation`, `CreditReservation`, `FunderIntegrationConfig` or `IdentityConflictReview` tables. Production migration history ends at `20261219160000_quote_withdrawn_audit_enum`.
+- **Deployability blocker:** `20261221090000_credit_reservation_ledger` would create reservations against an absent `CreditLine`; the new `20261221110000_credit_lifecycle_tables` migration now creates the three missing base tables idempotently before the reservation ledger is used.
+- **Migration harness limitation:** the repository's historical migration chain cannot replay from an empty database because an old migration depends on an `EntityName` type introduced by an uncommitted/baseline segment (`P1010`/missing type). Fresh-empty `prisma migrate deploy` is therefore not yet reproducible. This is recorded, not hidden, and must be resolved before a production migration is authorized.
+- **No production mutation:** no table, row, migration, backup or deployment was changed during the audit.
+
 ## Funder adapters, referral boundary and identity conflict — 2026-12-21
 
 - **Verified live Neon identity:** `pss.alexandria@gmail.com` resolves to an ACTIVE `ADMIN` account (`user_3KKzJQ3IPM5evb2YQlwJHPkEysl`) in the Neon `neondb` database referenced by `.env.local`; it has 840 audit rows and no funder-readiness row. No account was deleted, re-roled or mutated. The read-only check established that the login failure is an identity/workspace-type conflict, not a missing local sandbox row.
