@@ -1,0 +1,12 @@
+# EAS needs only the project sources; dependencies are installed on the build worker.
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.DS_Store
+coverage/
+android/.gradle/
+android/app/build/
+ios/Pods/
+ios/build/
