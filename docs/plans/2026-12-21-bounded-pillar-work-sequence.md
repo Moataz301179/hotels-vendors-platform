@@ -25,7 +25,7 @@
 ## Package 1 — Order state single-writer + credit reservation
 
 **Priority: highest. Every funding, ERP, and automation feature depends on it.**
-**Status: DONE on sandbox branch `codex/credit-lifecycle-sandbox-20261221` at `09e95fa2` (not pushed, merged or deployed); production funder sync remains credential-gated**
+**Status: IMPLEMENTED AND VERIFIED ON SANDBOX — branch `codex/credit-lifecycle-sandbox-20261221`, tested code head `f8a38b38`; not pushed, merged or deployed. Production deploy remains gated on the schema/migration and browser checks; live funder sync remains credential-gated.**
 
 **Goal:** one authoritative order lifecycle, with funder credit enforced at award time instead of only at funding referral.
 
@@ -64,7 +64,7 @@
 - Drift, freshness and overdue checks are callable production services (`lib/accounting/credit-health.ts`) and are exercised by the sandbox; the external funder event stream remains credential-gated.
 - Migration `20261221090000_credit_reservation_ledger` is additive and idempotent. The read-only release schema verifier now requires all four credit tables. The hotel operations dashboard reports reservation-backed available credit, matching the approval gate instead of legacy `Hotel.creditUsed`.
 - Evidence: P0 242 files / 1,240 tests pass; isolated PostgreSQL 3 files / 10 tests pass; production-path sandbox 13/13; tsc, Prisma validation, targeted ESLint and diff checks clean.
-- Commit trail: `5d5de1e7` auth boundary, `f8e5f2ae` reservation/schedule repair, `09e95fa2` settlement interest/principal correction, `af51a137` evidence record. These commits are local to the sandbox branch and do not prove production state.
+- Commit trail: `5d5de1e7` auth boundary, `f8e5f2ae` reservation/schedule repair, `09e95fa2` settlement interest/principal correction, `f8a38b38` dashboard alignment, followed by evidence updates. These commits are local to the sandbox branch and do not prove production state.
 
 **Owner dates-and-math directive (2026-12-21): every settlement is fully dated and itemised from creation.** At the moment the ETA-accepted invoice enters a funding referral, the whole repayment schedule is computed and stored — not "later". Built (exists in `lib/accounting/schedule.ts`, verified): SCHEDULE_90 due = issue+90d at face value with zero interest; SCHEDULE_180 due = issue+180d at 107.5 per 100 (2.5%/month for months 4–6, interest accrued = rate × 3 × base); schedule rows, journal entry, and audit written transactionally. **Not wired (P1/P2 follow-up):** `createSchedule` has no active caller — no lifecycle path invokes it at funding approval, and the payment-allocation rule (Interest → HV fee → Principal, from `WIRING.md`) has no executing code. Wiring these into the funding-approval → disbursement → payment path is a required P2 slice: schedule created at funder APPROVED with real dates/amounts; payment allocation executes that waterfall on every settlement partial or full; credit-line replenishment consumes the principal component only (matching the reconciliation rules already coded).
 
