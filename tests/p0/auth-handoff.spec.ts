@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { decideHandoff } from "@/lib/auth/handoff";
 
 describe("authentication handoff", () => {
   it("sends a signed-in person without a workspace to /auth/complete (hard error, no picker)", () => {
     // Owner rule 2026-12-21: role is bound at signup, not post-auth.
-    // An unlinked Clerk session cannot self-provision — it hits a support
-    // redirect, not a picker that can create the wrong workspace type.
+    // An unlinked Clerk session cannot self-provision and never gets a picker.
     expect(decideHandoff({ signedIn: true, actor: null, publicRoleDeclared: false }).href).toBe("/auth/complete");
     expect(decideHandoff({ signedIn: true, actor: null, publicRoleDeclared: true }).href).toBe("/auth/complete");
   });
@@ -17,5 +18,30 @@ describe("authentication handoff", () => {
 
   it("keeps an anonymous session on the sign-in page", () => {
     expect(decideHandoff({ signedIn: false, actor: null, publicRoleDeclared: false }).href).toBe("/login?redirect_url=%2Fauth%2Fcontinue");
+  });
+
+  it("never routes a signed-in orphan to a post-auth role picker", () => {
+    const sources = [
+      readFileSync(join(process.cwd(), "components/v2/auth-continue-client.tsx"), "utf8"),
+      readFileSync(join(process.cwd(), "app/(auth)/register/page.tsx"), "utf8"),
+      readFileSync(join(process.cwd(), "app/(app)/dashboard/page.tsx"), "utf8"),
+    ].join("\n");
+    expect(sources).not.toContain("register?choose=1");
+    expect(sources).toContain("/auth/complete");
+  });
+
+  it("keeps workspace opening read-only, without post-auth provisioning calls", () => {
+    const route = readFileSync(join(process.cwd(), "app/api/v2/auth/workspace/route.ts"), "utf8");
+    expect(route).toContain("getExistingOnboardingActor");
+    expect(route).toContain("ROLE_NOT_BOUND_AT_SIGNUP");
+    expect(route).not.toContain("getOnboardingActor(");
+    expect(route).not.toContain("updateUserMetadata");
+    expect(route).not.toContain("users.create");
+  });
+
+  it("does not catch Next.js redirects in the provision-complete page", () => {
+    const page = readFileSync(join(process.cwd(), "app/(auth)/auth/complete/page.tsx"), "utf8");
+    const tryBlock = page.slice(page.indexOf("try {"), page.indexOf("} catch"));
+    expect(tryBlock).not.toContain("redirect(");
   });
 });
