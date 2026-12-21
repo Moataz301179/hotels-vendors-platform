@@ -33,9 +33,19 @@
 - **Unresolved risks:** live funder adapter calls remain unexercised (no verified
   provider credentials); HOVIN physical-device acceptance is not yet recorded;
   store submission and review are separate from a finished build.
-- **Exact next action:** wait for iOS build `849e7693`, submit Android AAB to the
-  internal track and the iOS IPA to TestFlight, then run HOVIN acceptance on the
-  owner's iPhone and Android simulator against production.
+- **Build outcomes:** iOS production build `849e7693` finished (IPA
+  `lN0WOscNHlaitLAX1Wu1s-cYoA9gt7UvEdw6uCBaloE.ipa`); Android production AAB
+  `81699a6d` finished (`ArpVqmQDdQ5VHtcqLef5xS1AElr74IwgLdX2KSnthTc.aab`).
+- **Submission blockers (owner action):** iOS submit with the local individual
+  key `3469Z7PKU6` was rejected by App Store Connect as invalid/not authorised.
+  A Team API key plus its issuer ID must be created in App Store Connect →
+  Users and Access → Integrations, then `eas submit --platform ios` rerun.
+  Android submit failed for the same class of reason: EAS has no Google Service
+  Account key for the Play internal track. Both builds are finished; only store
+  authentication is missing.
+- **Exact next action:** supply the Team ASC key + issuer ID and a Play service
+  account key, rerun both submits, then run HOVIN acceptance on the owner's
+  iPhone and Android simulator against production.
 
 ## Green same-SHA CI — 2026-12-21
 
