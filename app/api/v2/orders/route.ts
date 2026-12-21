@@ -96,25 +96,31 @@ export async function PATCH(req:Request){
   const authority=await evaluateV2Authority(order.id,{role:user.role,tenantId:user.tenantId});
   if(!authority.allowed)return NextResponse.json({error:authority.reason},{status:409});
  }
- // Package 1: all transition gates (ETA, guarantee, credit, multi-approver)
- // are evaluated by the single-writer service before the conditional write.
- const gate = await gateOrderTransition(prisma, {
-  orderId: order.id, tenantId: order.tenantId, hotelId: order.hotelId,
-  currentStatus: order.status, targetStatus: b.status,
-  paymentGuaranteed: order.paymentGuaranteed, subtotal: order.subtotal == null ? null : String(order.subtotal),
-  actor: { id: user.id, platformRole: user.platformRole, role: user.role },
-  requiredApproverIds: requiredApproverIdsFromSnapshot(order),
-  approvals: order.approvals,
-  estimatedDelivery: estimatedDelivery,
- });
- if(!gate.ok){
-  return NextResponse.json({error:gate.code,detail:gate.reason},{status:gate.code==='CREDIT_LINE_EXCEEDED'?409:409});
- }
+ // Audit fix #7/W3: release-on-reject is idempotent per transition — the credit
+ // release only runs when the status write still matches this pre-state, so a
+ // request that repeats or races the same REJECTED action can never fire twice.
+ let creditReleased: { released: boolean } | null = null;
  // The binding release (APPROVED → CONFIRMED) persists the notification/outbox
  // intent in the SAME transaction as the status change, audit entry and
  // network-ledger entry. Dispatch runs only after commit.
  let releaseIntentId: string | null = null;
  const result=await prisma.$transaction(async tx=>{
+  // Package 1 + audit W1: the gate (ETA, guarantee, credit reservation via
+  // reserveCredit and multi-approver handling) runs INSIDE this caller's
+  // transaction, so the reservation write and the Order.status write commit
+  // atomically — a gate failure rolls back everything.
+  const gate = await gateOrderTransition(tx, {
+   orderId: order.id, tenantId: order.tenantId, hotelId: order.hotelId,
+   currentStatus: order.status, targetStatus: b.status,
+   paymentGuaranteed: order.paymentGuaranteed, subtotal: order.subtotal == null ? null : String(order.subtotal),
+   actor: { id: user.id, platformRole: user.platformRole, role: user.role },
+   requiredApproverIds: requiredApproverIdsFromSnapshot({ approvalPolicySnapshot: order.approvalPolicySnapshot }),
+   approvals: order.approvals,
+   estimatedDelivery: estimatedDelivery,
+  });
+  if(!gate.ok){
+   return { gateFailure: { code: gate.code, reason: gate.reason } } as const;
+  }
   const acceptanceData=b.status==='SUPPLIER_ACCEPTED'?{supplierAcceptedById:user.id,supplierAcceptedAt:new Date()}:{};
   // The guarantee guard is part of the conditional write, so a concurrent
   // revocation cannot let this transition commit on stale read state.
@@ -125,25 +131,29 @@ export async function PATCH(req:Request){
    // order at placement (feeBase, appliedFeeRate, feeAmount) and invoiced to the
    // supplier separately. The hotel pays nothing. No fee is charged from this
    // transition path, and no new PlatformCommission row is created here.
-   if(b.status==='CONFIRMED'){const intent=await persistReleaseIntent(tx,{tenantId:order.tenantId,userId:order.requesterId,orderId:order.id,orderReference:order.id.slice(-8),releasedById:user.id,releasedByRole:user.platformRole,channel:'IN_APP'});releaseIntentId=intent.id;}}
-  return changed;
- });
- if(result.count!==1)return NextResponse.json({error:'The order changed. Refresh before acting.'},{status:409});
- // Audit fix #7: release reserved credit on REJECTED so the balance is restored.
- if(["REJECTED","CANCELLED"].includes(b.status) && order.hotelId){
-  try{
-   await prisma.$transaction(async tx=>{
-     const line = await tx.creditLine.findFirst({ where: { tenantId: order.tenantId, hotelId: order.hotelId!, deletedAt: null }, select: { id: true, used: true, limit: true } });
-     if(!line) return;
+   if(b.status==='CONFIRMED'){const intent=await persistReleaseIntent(tx,{tenantId:order.tenantId,userId:order.requesterId,orderId:order.id,orderReference:order.id.slice(-8),releasedById:user.id,releasedByRole:user.platformRole,channel:'IN_APP'});releaseIntentId=intent.id;}
+   // Audit fix #7 + W3: release reserved credit on REJECTED in the SAME
+   // transaction as the status write. The conditional write above is the
+   // idempotency guard (W3): if the status already changed (count=0), no
+   // credit release runs, so one OrderId transition releases at most once.
+   if(["REJECTED","CANCELLED"].includes(b.status) && order.hotelId){
+    const line = await tx.creditLine.findFirst({ where: { tenantId: order.tenantId, hotelId: order.hotelId, deletedAt: null }, select: { id: true, used: true } });
+    if(line){
      const amount = Number(order.subtotal ?? 0);
      const clamped = Math.min(amount, Number(line.used));
      if (clamped > 0) {
       await tx.creditLine.update({ where: { id: line.id }, data: { used: { decrement: clamped } } });
       await appendAuditEntry({ entityName: "CREDIT_LINE", entityId: line.id, actionType: "CREDIT_APPLIED", tenantId: order.tenantId, actorId: user.id, actorRole: user.platformRole, changes: { orderId: order.id, released: clamped, reason: b.status } }, tx);
+      creditReleased = { released: true };
      }
-    });
-  }catch(releaseError){console.error("[credit-release] failed (order state already applied):",releaseError);}
- }
+    }
+   }
+  }
+  return { changed } as const;
+ });
+ if('gateFailure' in result && result.gateFailure)return NextResponse.json({error:result.gateFailure.code,detail:result.gateFailure.reason},{status:409});
+ if(result.changed.count!==1)return NextResponse.json({error:'The order changed. Refresh before acting.'},{status:409});
+ void creditReleased;
  // Dispatch AFTER the transaction committed. A dispatch failure leaves the
  // intent pending (sentAt still null) and retryable; it never fails the release.
  if(releaseIntentId){try{await dispatchReleaseIntent(prisma,releaseIntentId);}catch{}}

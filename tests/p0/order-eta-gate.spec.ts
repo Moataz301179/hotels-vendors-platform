@@ -29,21 +29,21 @@ const mCredit = vi.hoisted(() => ({
   check: vi.fn(),
   reconcileNote: vi.fn(),
   reserve: vi.fn(),
-  release: vi.fn(),
 }));
 vi.mock("@/lib/accounting/credit-line", () => ({
   checkCreditLineAvailable: mCredit.check,
   reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
   reserveCredit: mCredit.reserve,
-  releaseCredit: mCredit.release,
 }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: { order: { findFirst: m.order }, invoice: { findFirst: m.invoice }, $transaction: m.transaction },
+  prisma: { order: { findFirst: m.order }, $transaction: m.transaction },
 }));
 
 import { PATCH } from "@/app/api/v2/orders/route";
 
-const tx = { order: { updateMany: m.updateMany } };
+// Audit W1: the gate runs on the transaction client, so invoice/credit lookups
+// live on the tx object now.
+const tx = { order: { updateMany: m.updateMany }, invoice: { findFirst: m.invoice } };
 const futureDelivery = new Date(Date.now() + 86_400_000).toISOString();
 
 function patch(status: string) {
@@ -65,7 +65,6 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
     m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-a", platformRole: "SUPPLIER", role: "CLERK" });
     m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", hotelId: "hotel-1", supplierId: "supplier-a", status: "CONFIRMED", paymentGuaranteed: true, requesterId: "buyer-1", subtotal: "100", approvalPolicySnapshot: null, approvals: [] });
     mCredit.reserve.mockResolvedValue({ reserved: true, usedAfter: 100, limit: 1_000_000 });
-    mCredit.release.mockResolvedValue({ released: true, usedAfter: 0 });
     mCredit.check.mockResolvedValue({ allowed: true, state: { limit: 1_000_000, used: 0, available: 1_000_000 } });
     mCredit.reconcileNote.mockResolvedValue({ reconciled: true });
   });
@@ -77,7 +76,9 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
 
     expect(response.status).toBe(409);
     const body = await response.json(); expect(body.error).toBe("ETA_CLEARANCE_REQUIRED");
-    expect(m.transaction).not.toHaveBeenCalled();
+    // Audit W1: the gate runs inside the caller's transaction now — the
+    // contract is that the conditional status write never executes.
+    expect(m.updateMany).not.toHaveBeenCalled();
   });
 
   it("scopes the ETA clearance lookup to the order and tenant", async () => {

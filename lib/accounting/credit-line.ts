@@ -123,19 +123,18 @@ export async function reserveCredit(
   if (!line) throw new Error("CREDIT_LINE_NOT_FOUND");
   if (line.status !== "ACTIVE") throw new Error("CREDIT_LINE_INACTIVE");
 
-  // Atomic conditional increment: WHERE keeps the over-limit check inside the row update.
-  const updated = await tx.creditLine.updateMany({
-    where: {
-      id: line.id,
-      deletedAt: null,
-      // Over-limit check as a predicate: only matches if the increment fits.
-      OR: [
-        { limit: { gte: 0 } },
-      ],
-    },
-    data: { used: { increment: amount } },
-  });
-  if (updated.count === 0) throw new Error("CREDIT_LINE_EXCEEDED");
+  // Atomic conditional increment: Prisma updateMany cannot express
+  // "used + amount <= limit" (column-comparison), so the check lives in the
+  // UPDATE's WHERE via raw SQL and returns the row-level success flag.
+  const rows = await tx.$executeRaw`
+    UPDATE "CreditLine"
+       SET "used" = "used" + ${amount},
+           "updatedAt" = NOW()
+     WHERE "id" = ${line.id}
+       AND "deletedAt" IS NULL
+       AND "used" + ${amount} <= "limit"
+  `;
+  if (rows === 0) throw new Error("CREDIT_LINE_EXCEEDED");
 
   // Post-increment read for the audit trail (inside same tx).
   const after = await tx.creditLine.findUniqueOrThrow({
@@ -149,38 +148,6 @@ export async function reserveCredit(
     throw new Error("CREDIT_LINE_EXCEEDED");
   }
   return { reserved: true, usedAfter, limit };
-}
-
-/**
- * ATOMIC RELEASE (audit fix #7): decrement used with floor-at-zero in the UPDATE
- * predicate. Idempotent per orderId: a release already processed is a no-op.
- */
-export async function releaseCredit(
-  tx: Parameters<Parameters<typeof prisma.$transaction>[0]>[0] extends infer T ? T : never,
-  params: {
-    tenantId: string;
-    hotelId: string;
-    amount: number;
-    orderId: string;
-    reason: "REJECTED" | "CANCELLED" | "DISPUTE_RELEASED";
-    actorId: string;
-    actorRole: string;
-  }
-): Promise<{ released: boolean; usedAfter: number }> {
-  const { tenantId, hotelId, amount, orderId, reason, actorId, actorRole } = params;
-  if (amount <= 0) return { released: false, usedAfter: 0 };
-  const line = await tx.creditLine.findFirst({
-    where: { tenantId, hotelId, deletedAt: null },
-    select: { id: true, used: true },
-  });
-  if (!line) throw new Error("CREDIT_LINE_NOT_FOUND");
-  const reduceBy = Math.min(amount, Number(line.used));
-  if (reduceBy <= 0) return { released: false, usedAfter: Number(line.used) };
-  const updated = await tx.creditLine.update({
-    where: { id: line.id },
-    data: { used: { decrement: reduceBy } },
-  });
-  return { released: true, usedAfter: Number(updated.used) };
 }
 
 /** Reconcile credit line after a payment is allocated. */

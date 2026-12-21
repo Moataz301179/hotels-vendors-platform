@@ -11,7 +11,11 @@
  *  - ETA-clearance for dispatch/delivery transitions
  *  - payment-guarantee defence in depth (conditional write predicate)
  *  - hash-chained AuditLog + network-ledger event in the SAME transaction
- *  - credit reservation at APPROVED/CONFIRMED and release on REJECTED/CANCELLED
+ *  - credit reservation at APPROVED only, release on REJECTED/CANCELLED
+ *    (audit W5: the code and these comments must say the same thing — the
+ *    funder acceptance path is the CONFIRMED guarantee event, not a
+ *    reservation path; audit W6: a non-ACTIVE CreditLine is refused here via
+ *    reserveCredit's CREDIT_LINE_INACTIVE throw, mapped to a 409 gate failure)
  *
  * This file never returns errors as exceptions to callers about RBAC;
  * callers pre-check with their richer RBAC layer and pass the final verdict.
@@ -104,11 +108,11 @@ export async function gateOrderTransition(
     }
   }
 
-  // Unified guarantee + credit gate. ACTIVE-status check enforces the docstring
-  // (audit fix #5): reserveCredit throws CREDIT_LINE_INACTIVE, and the
-  // checkCreditLineAvailable path is now atomic via reserveCredit itself, so
-  // the check-then-act race is closed by the reservation happening in the SAME
-  // transaction and predicate.
+  // Unified guarantee + credit gate (audit W5: APPROVED-only reservation —
+  // CONFIRMED and the later money-bearing transitions are guarded by the
+  // recorded guarantee, not by a second reservation). The ACTIVE-status check
+  // (audit W6) is enforced by reserveCredit's CREDIT_LINE_INACTIVE throw,
+  // mapped to the same fail-closed gate contract; no separate check step.
   const creditStatuses = ["APPROVED", "CONFIRMED", "IN_TRANSIT", "DELIVERED"];
   if (creditStatuses.includes(input.targetStatus)) {
     if (!input.hotelId) {
@@ -119,9 +123,10 @@ export async function gateOrderTransition(
     if (["CONFIRMED", "IN_TRANSIT", "DELIVERED"].includes(input.targetStatus) && !guaranteeOk) {
       return { ok: false, reason: "PAYMENT_GUARANTEE_REQUIRED", code: "PAYMENT_GUARANTEE_REQUIRED" };
     }
-    // APPROVED path: actually RESERVE now (audit fix #1) — no separate check
-    // step. IN_TRANSIT/DELIVERED: guaranteed by the earlier CONFIRMED
-    // reservation, verified via the row read.
+    // APPROVED path: RESERVE now (audit fix #1, W5) — no separate check
+    // step; reserveCredit also refuses a non-ACTIVE line (W6).
+    // IN_TRANSIT/DELIVERED: guaranteed by the recorded evidence, not by a
+    // second reservation.
     if (input.targetStatus === "APPROVED" && amount > 0) {
       const { reserveCredit } = await import("@/lib/accounting/credit-line");
       try {
