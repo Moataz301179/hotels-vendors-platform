@@ -1,5 +1,42 @@
 # HotelsVendors — Production-Ready Handover
 
+## Public pages rebuild and production release — 2026-12-21
+
+- **Source revision:** `main` at `3214a89af` (web) with a follow-up `578bf4957`
+  adding the mobile `.easignore`. Production `/api/health` reports
+  `sourceCommit`/`releaseId` `github-3214a89af…`, `database: ready`,
+  `authorization: configured`.
+- **Deploy:** production deploy run 50780214069 succeeded (require-main-ref,
+  database, deploy all green). Live routes `/about`, `/platform`,
+  `/solutions/hotels`, `/investors`, `/support`, `/contact` and the rest of the
+  marketing set return HTTP 200.
+- **Changed scope:** rebuilt every public marketing page except the homepage and
+  catalogue onto one shared pain-led page system
+  (`components/marketing/pain-led/`): user pain → resolution → the specific tool
+  that solves it → honest boundary → close. Replaced fabricated commercial
+  figures (EGP totals, unit counts, Vendor A/B/C, FY2026, "48 of 60") on the
+  solutions, platform, eta-connect, carriers and funders pages. Added a named
+  tools section for the Solver, HOVIN mobile and Ana on WhatsApp, each tied to a
+  stated user pain. Every page carries one unique real photograph; no image is
+  reused between pages. Preserved the owner-approved founder milestone on About.
+  Replaced the rejected empty-stage 3D category orbit with a static editorial
+  mosaic of real photography and solid label bands.
+- **Verification:** `npx tsc --noEmit` clean; 245 files / 1,252 tests pass;
+  production build and palette/colour guard pass; Chrome render checks at 1440
+  and 390 px for About, Platform and Solutions·Hotels; all marketing routes
+  return 200.
+- **Mobile:** production builds dispatched from `3214a89af`. Android AAB
+  finished (build `81699a6d`). iOS build `849e7693` in progress at the time of
+  this record. EAS uploads are still ~630 MB because the checked-in `ios/` and
+  `android/` native projects dominate the archive; `.easignore` now excludes
+  dependencies and derived output only. Store submission is not yet performed.
+- **Unresolved risks:** live funder adapter calls remain unexercised (no verified
+  provider credentials); HOVIN physical-device acceptance is not yet recorded;
+  store submission and review are separate from a finished build.
+- **Exact next action:** wait for iOS build `849e7693`, submit Android AAB to the
+  internal track and the iOS IPA to TestFlight, then run HOVIN acceptance on the
+  owner's iPhone and Android simulator against production.
+
 ## Green same-SHA CI — 2026-12-21
 
 - **Verified SHA:** `8bbb3085df1c1c1a9f23a084dda4bd226fade603` on draft PR #153.
