@@ -9,8 +9,9 @@ const databaseUrl = process.env.DATABASE_URL;
 if (process.env.HV_RUN_DB_INTEGRATION !== "1") {
   throw new Error("Refusing to run database integration tests without HV_RUN_DB_INTEGRATION=1.");
 }
-if (databaseUrl !== "postgresql://127.0.0.1/hv_credit_sandbox") {
-  throw new Error("Credit-reservation integration test requires the local hv_credit_sandbox database.");
+const parsedDatabaseUrl = databaseUrl ? new URL(databaseUrl) : null;
+if (!parsedDatabaseUrl || !["localhost", "127.0.0.1"].includes(parsedDatabaseUrl.hostname) || !/scratch|sandbox/.test(parsedDatabaseUrl.pathname)) {
+  throw new Error("Credit-reservation integration test requires an isolated local scratch database.");
 }
 
 const pool = new Pool({ connectionString: databaseUrl });
