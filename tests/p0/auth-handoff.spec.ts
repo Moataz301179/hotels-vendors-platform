@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import { decideHandoff } from "@/lib/auth/handoff";
 
 describe("authentication handoff", () => {
-  it("sends a signed-in person without a workspace to organization choice", () => {
-    expect(decideHandoff({ signedIn: true, actor: null, publicRoleDeclared: false }).href).toBe("/register?choose=1");
-    expect(decideHandoff({ signedIn: true, actor: null, publicRoleDeclared: true }).href).toBe("/register?choose=1&reason=unlinked");
+  it("sends a signed-in person without a workspace to /auth/complete (hard error, no picker)", () => {
+    // Owner rule 2026-12-21: role is bound at signup, not post-auth.
+    // An unlinked Clerk session cannot self-provision — it hits a support
+    // redirect, not a picker that can create the wrong workspace type.
+    expect(decideHandoff({ signedIn: true, actor: null, publicRoleDeclared: false }).href).toBe("/auth/complete");
+    expect(decideHandoff({ signedIn: true, actor: null, publicRoleDeclared: true }).href).toBe("/auth/complete");
   });
 
   it("opens onboarding for a pending organization and the workspace for an active one", () => {

@@ -56,33 +56,11 @@ export function WorkspaceChoice({ reason, preview = false }: { reason?: string; 
       setPreviewRole(role);
       return;
     }
-    setBusy(role);
-    setError('');
-    setErrorCode('');
-    try {
-      const response = await fetch('/api/v2/auth/workspace', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ role }),
-      });
-      const body = await response.json().catch(() => null) as { href?: unknown; error?: unknown } | null;
-      if (response.status === 401) {
-        window.location.assign('/login?redirect_url=%2Fregister%3Fchoose%3D1');
-        return;
-      }
-      if (!response.ok || typeof body?.href !== 'string') {
-        const code = typeof body?.error === 'string' ? body.error : 'WORKSPACE_NOT_CREATED';
-        setErrorCode(code);
-        setError(errorCopy[code] ?? errorCopy.WORKSPACE_NOT_CREATED);
-        return;
-      }
-      window.location.assign(body.href);
-    } catch {
-      setErrorCode('IDENTITY_SERVICE_UNAVAILABLE');
-      setError(errorCopy.IDENTITY_SERVICE_UNAVAILABLE);
-    } finally {
-      setBusy('');
-    }
+    // Security rule (2026-12-21): role is bound at signup time through
+    // /hotels/signup or /suppliers/signup (ActorSignup writes platformRole
+    // into Clerk unsafeMetadata). This component no longer provisions a
+    // workspace POST-auth — it routes to the correct signup page.
+    window.location.assign(role === 'HOTEL' ? '/hotels/signup' : '/suppliers/signup');
   }
 
   if (preview && previewRole) {

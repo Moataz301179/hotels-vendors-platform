@@ -20,6 +20,37 @@ export async function POST(request: Request) {
   const role = body?.role;
   if (role !== "HOTEL" && role !== "SUPPLIER") return NextResponse.json({ error: "WORKSPACE_ROLE_REQUIRED" }, { status: 400 });
 
+  // Security guard 1: refuse if this Clerk identity already has a workspace.
+  // (2026-12-21, owner directive: no post-auth role switch.)
+  const existingForEmail = await (async () => {
+    const cu = await currentUser().catch(() => null);
+    const primary = cu?.emailAddresses.find(a => a.id === cu.primaryEmailAddressId);
+    if (!primary) return null;
+    return prisma.user.findUnique({
+      where: { email: primary.emailAddress.toLowerCase() },
+      select: { id: true, platformRole: true },
+    }).catch(() => null);
+  })();
+  if (existingForEmail) {
+    return NextResponse.json({
+      error: "WORKSPACE_ALREADY_PROVISIONED",
+      platformRole: existingForEmail.platformRole,
+    }, { status: 409 });
+  }
+
+  // Security guard 2: refuse if the Clerk metadata role does not match the
+  // requested role. These were set at signup by ActorSignup and cannot be
+  // changed post-auth.
+  const clerkUserMeta = await currentUser().then(cu =>
+    String((cu?.unsafeMetadata as Record<string, unknown> | null)?.platformRole || "").toUpperCase()
+  );
+  if (clerkUserMeta && clerkUserMeta !== role) {
+    return NextResponse.json({
+      error: "ROLE_MISMATCH",
+      detail: `Signup recorded role "${clerkUserMeta}" — cannot provision as "${role}" post-auth.`,
+    }, { status: 403 });
+  }
+
   let existing;
   let created;
   try {
