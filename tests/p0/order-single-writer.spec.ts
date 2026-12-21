@@ -138,12 +138,14 @@ describe("order state single-writer contract", () => {
   it("audit G2: the live MANUAL_APPROVAL override route stays pinned to the allowlisted writer", () => {
     const routeSrc = readFileSync(join(ROOT, "app/api/v2/admin/override/actions/route.ts"), "utf8");
     expect(routeSrc).toContain("manualApprovalOverride");
+    // The live caller must exercise exactly the allowlisted module, never a
+    // re-implementation or another order-status writer bypassing the allowlist.
+    expect(routeSrc).toContain('from "@/lib/admin/override-tools"');
     const overrideSrc = readFileSync(join(ROOT, "lib/admin/override-tools.ts"), "utf8");
     expect(overrideSrc).toMatch(/\.order\.update\(/);
-    const hits = collectOrderStatusWriteFiles(join(ROOT, "app"));
-    expect(hits).toContain("app/api/v2/admin/override/actions/route.ts");
     // The route file itself must never become an order status writer.
-    expect([/(\.order\.updateMany\()/, /(\.order\.update\()/].some((p) => p.test(routeSrc))).toBe(false);
+    const routeIsDirectWriter = collectOrderStatusWriteFiles(join(ROOT, "app/api/v2/admin/override")).includes("app/api/v2/admin/override/actions/route.ts");
+    expect(routeIsDirectWriter).toBe(false);
   });
 
   it("audit W6: the gate maps CREDIT_LINE_INACTIVE to the same fail-closed 409 surface", () => {

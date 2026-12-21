@@ -98,7 +98,10 @@ export async function POST(request: Request) {
   if (!eligibility.selectable) return NextResponse.json({ error: eligibility.reason, message: 'This funder is not selectable because its FRA evidence or HV verification is incomplete.' }, { status: 409 });
 
   const result = await prisma.$transaction(async tx => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${order.id}))`;
+    // audit A1: the single order-keyed advisory-lock derivation is
+    // hashtextextended(orderId, 0) (wider PG-standard range) — keep every
+    // orderId lock on this exact expression so the key space never splits.
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${order.id}, 0))`;
     const pending = await tx.orderFunderAssignment.findFirst({ where: { orderId: order.id, status: 'PENDING' }, select: { id: true } });
     if (pending) return { error: 'FUNDER_DECISION_PENDING', status: 409 } as const;
     const assignment = await tx.orderFunderAssignment.create({ data: {
@@ -135,7 +138,8 @@ export async function PATCH(request: Request) {
     });
     if (!assignment) return { error: 'ASSIGNMENT_NOT_FOUND', status: 404 } as const;
     if (!canFunderDecideAssignment(actor, assignment)) return { error: 'FUNDER_NOT_ASSIGNED_TO_ORDER', status: 403 } as const;
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${assignment.order.id}))`;
+    // audit A1: same orderId lock derivation as the selection path above.
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${assignment.order.id}, 0))`;
     if (assignment.order.status !== 'SUPPLIER_ACCEPTED' || assignment.order.paymentGuaranteed) {
       return { error: 'ORDER_NOT_AWAITING_FUNDER_DECISION', status: 409 } as const;
     }
