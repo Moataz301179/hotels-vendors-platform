@@ -139,12 +139,20 @@ function permittedActionsFor(actor: OrderStateActor, order: { status: string; pa
   return orderActions(actor as never, order as never);
 }
 
-/** Conditional-write predicate that must always accompany an Order.status write. */
-export function orderStatusWriteGuard(currentStatus: string, targetStatus: string, paymentGuaranteed: boolean): Prisma.OrderUpdateManyMutationInput {
+/**
+ * Conditional-write predicate that must always accompany an Order.status write.
+ *
+ * The guarantee guard (paymentGuaranteed=true in the WHERE) is included ONLY
+ * when the pre-state is already guaranteed — that is the concurrent-revocation
+ * guard. For a transition that itself sets the guarantee (funder acceptance:
+ * pre-state false, data sets paymentGuaranteed=true + reference), the flag
+ * must NOT be in the WHERE, otherwise the row never matches and the acceptance
+ * always 409s. Callers setting the guarantee pass preGuaranteed=false.
+ */
+export function orderStatusWriteGuard(currentStatus: string, targetStatus: string, preGuaranteed: boolean): Prisma.OrderUpdateManyMutationInput {
   void targetStatus;
   const guard: Record<string, unknown> = { status: currentStatus, deletedAt: null };
-  if (["CONFIRMED", "IN_TRANSIT", "DELIVERED"].includes(targetStatus)) guard.paymentGuaranteed = true;
-  else if (paymentGuaranteed === false) void guard;
+  if (preGuaranteed) guard.paymentGuaranteed = true;
   return guard as Prisma.OrderUpdateManyMutationInput;
 }
 
