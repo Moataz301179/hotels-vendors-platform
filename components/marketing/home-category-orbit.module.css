@@ -1,39 +1,38 @@
-/* Hotel Supplies Categories — measured 3D orbital carousel.
-   Stone-taupe ground (owner approved palette; black background rejected).
-   Rectangular cards: photography in the image zone; label band below.
-   Type follows the DESIGN.md ramp. Colour resolves through palette tokens. */
+/* Hotel supplies categories — editorial mosaic.
+   Stone-taupe ground from the approved palette; black stage rejected.
+   Every tile carries real photography and a solid label band beneath it.
+   No empty ground, no rotation, no fabricated commercial figures. */
 
 .root {
   position: relative;
-  padding: clamp(32px, 4vw, 56px) clamp(16px, 4vw, 48px);
+  padding: clamp(56px, 6vw, 88px) clamp(16px, 4vw, 48px);
   background: var(--pal-taupe);
   color: var(--pal-black);
   border-top: 1px solid var(--pal-charcoal);
-  overflow: hidden;
 }
 
 .head {
   width: min(1180px, 100%);
-  margin: 0 auto clamp(12px, 2vw, 20px);
+  margin: 0 auto clamp(26px, 4vw, 44px);
   text-align: center;
 }
 
 .title {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   color: var(--pal-black);
   font-family: var(--font-display), sans-serif;
   font-size: clamp(34px, 4.2vw, 60px);
   font-weight: 500;
   line-height: 1.06;
-  letter-spacing: -.03em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .lead {
-  margin: 0 auto 10px;
-  max-width: 62ch;
+  margin: 0 auto 14px;
+  max-width: 58ch;
   color: var(--pal-charcoal);
-  font-size: 17px;
+  font-size: 16px;
   text-align: center;
   line-height: 1.55;
   text-wrap: balance;
@@ -45,119 +44,97 @@
   font-family: var(--font-display), sans-serif;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
   border-bottom: 1px solid var(--pal-charcoal);
   padding-bottom: 4px;
 }
 
-.all:focus-visible {
+.all:focus-visible,
+.tile:focus-visible {
   outline: 2px solid var(--pal-black);
   outline-offset: 3px;
 }
 
-/* ---- Stage: measured ellipse, perspective depth ---- */
-
-.stage {
-  position: relative;
+.mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
   width: min(1180px, 100%);
   margin: 0 auto;
-  perspective: 1400px;
+  align-items: stretch;
 }
 
-.ring {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
+.secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-/* ---- Uniform card: identical 4:3 framing ---- */
-
-.card,
-.gridCard {
+.tile {
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--pal-charcoal) 50%, transparent);
+  min-height: 0;
+  background: var(--pal-ivory);
+  border: 1px solid color-mix(in srgb, var(--pal-charcoal) 45%, transparent);
   border-radius: 10px;
   overflow: hidden;
-  background: var(--pal-charcoal);
-  cursor: pointer;
-  text-align: start;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease;
 }
 
-.card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform-style: preserve-3d;
-}
-
-.cardActive {
+.tile:hover {
   border-color: var(--pal-black);
 }
 
-.card:focus-visible,
-.gridCard:focus-visible {
-  outline: 2px solid var(--pal-black);
-  outline-offset: 3px;
-}
-
-.gridCard:hover {
-  border-color: var(--pal-black);
-}
-
-.face {
-  position: absolute;
-  inset: 0;
+.tile:hover .thumb {
+  transform: scale(1.03);
 }
 
 .media {
   position: relative;
   display: block;
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 150px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--pal-charcoal);
 }
 
 .thumb {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   object-position: center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.placeholder {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: start center;
-  padding-top: 5%;
-  background: var(--pal-charcoal);
-  color: color-mix(in srgb, var(--pal-ivory) 80%, var(--pal-charcoal));
-  font-family: var(--font-display), sans-serif;
-  font-size: max(20px, calc(26px * var(--orbit-s, 1)));
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -.02em;
+.feature {
+  min-height: 100%;
+}
+
+.feature .media {
+  flex: 1 1 auto;
+  min-height: 320px;
+  aspect-ratio: auto;
 }
 
 .labelBar {
   flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 2px;
-  min-height: max(48px, calc(56px * var(--orbit-s, 1)));
-  padding: calc(8px * var(--orbit-s, 1)) 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 2px;
+  padding: 12px 14px 14px;
   background: var(--pal-ivory);
   border-top: 1px solid var(--pal-taupe);
 }
 
 .code {
   font-family: var(--font-mono), monospace;
-  font-size: max(11px, calc(13px * var(--orbit-s, 1)));
+  font-size: 11px;
   font-weight: 500;
   line-height: 1.3;
   color: var(--pal-charcoal);
@@ -167,61 +144,47 @@
 .name {
   color: var(--pal-black);
   font-family: var(--font-display), sans-serif;
-  font-size: max(12px, calc(15px * var(--orbit-s, 1)));
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -.01em;
+  letter-spacing: -0.01em;
 }
 
-/* ---- Narrow screens: same cards, calm two-column grid ---- */
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  width: min(1180px, 100%);
-  margin: 0 auto;
+.subs {
+  grid-column: 1 / -1;
+  color: var(--pal-charcoal);
+  font-size: 11.5px;
+  line-height: 1.4;
 }
 
-.gridCard {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+.feature .name {
+  font-size: 18px;
 }
 
-/* ---- Pause / Resume toggle ---- */
+@media (max-width: 860px) {
+  .mosaic {
+    grid-template-columns: 1fr;
+  }
 
-.toggle {
-  display: block;
-  margin: clamp(24px, 4vw, 40px) auto 0;
-  padding: 12px 22px;
-  border: 1px solid var(--pal-charcoal);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--pal-black);
-  font-family: var(--font-display), sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color .18s ease, color .18s ease;
+  .feature .media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
 }
 
-.toggle:hover {
-  background: var(--pal-ivory);
-}
+@media (max-width: 520px) {
+  .secondary {
+    grid-template-columns: 1fr;
+  }
 
-.toggle:focus-visible {
-  outline: 2px solid var(--pal-black);
-  outline-offset: 3px;
+  .media {
+    aspect-ratio: 16 / 10;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card { transition: none !important; }
-  .toggle { transition: none; }
+  .thumb,
+  .tile {
+    transition: none;
+  }
 }
-
-/* Higher-specificity margins beat the page shell's h2/p reset. */
-.root .title { margin: 0 0 12px; }
-.root .lead { margin: 0 auto 14px; text-align: center; }

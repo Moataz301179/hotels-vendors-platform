@@ -1,13 +1,16 @@
-import { EtaConnectPage } from "@/components/marketing/company-pages/eta-connect-page";
+import type { Metadata } from "next";
+import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
+import { etaConnectContent } from "@/components/marketing/pain-led/content";
 import { publicPageMetadata } from "@/lib/seo";
-import "../company-pages.css";
 
-export const metadata = publicPageMetadata(
-  "Connect ETA E-Invoices | HOTELSVENDORS",
-  "Prepare an organisation-authorised Egyptian Tax Authority e-invoicing connection and retain clear control over invoice evidence.",
-  "/eta-connect",
-);
+const TITLE = 'Connect ETA E-Invoices | HOTELSVENDORS';
+const DESCRIPTION = 'Prepare an organisation-authorised Egyptian Tax Authority e-invoicing connection and match each cleared invoice to the purchase it belongs to.';
 
-export default function EtaConnect() {
-  return <EtaConnectPage />;
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, '/eta-connect'),
+  title: { absolute: TITLE },
+};
+
+export default function Page() {
+  return <PainLedPage content={etaConnectContent} />;
 }

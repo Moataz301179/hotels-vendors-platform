@@ -1,9 +1,16 @@
-import { publicPageMetadata } from '@/lib/seo';
-import { WalkthroughPage } from '@/components/marketing/company-pages/walkthrough-page';
-import "../company-pages.css";
+import type { Metadata } from "next";
+import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
+import { walkthroughContent } from "@/components/marketing/pain-led/content";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = publicPageMetadata('HOTELSVENDORS workflow walkthrough', 'Follow the real HOTELSVENDORS hospitality sourcing workflow from requirement to receiving.', '/walkthrough');
+const TITLE = 'HOTELSVENDORS workflow walkthrough';
+const DESCRIPTION = 'Follow the real HOTELSVENDORS hospitality sourcing workflow from requirement to receiving.';
+
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, '/walkthrough'),
+  title: { absolute: TITLE },
+};
 
 export default function Page() {
-  return <WalkthroughPage />;
+  return <PainLedPage content={walkthroughContent} />;
 }

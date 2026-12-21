@@ -1,9 +1,16 @@
-import { publicPageMetadata } from '@/lib/seo';
-import { SuppliersPage } from '@/components/marketing/company-pages/suppliers-page';
-import "../../company-pages.css";
+import type { Metadata } from "next";
+import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
+import { suppliersContent } from "@/components/marketing/pain-led/content";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = publicPageMetadata('Vendor Sourcing and Hotel RFQs', 'Complete a vendor profile, publish eligible catalogue items for verification and respond to hotel requests assigned to your HOTELSVENDORS account.', '/solutions/suppliers');
+const TITLE = 'Supplier Sourcing and Hotel RFQs';
+const DESCRIPTION = 'Complete a supplier profile, publish eligible catalogue items for verification and respond to hotel requests assigned to your HOTELSVENDORS account.';
 
-export default function SuppliersSolution() {
-  return <SuppliersPage />;
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, '/solutions/suppliers'),
+  title: { absolute: TITLE },
+};
+
+export default function Page() {
+  return <PainLedPage content={suppliersContent} />;
 }

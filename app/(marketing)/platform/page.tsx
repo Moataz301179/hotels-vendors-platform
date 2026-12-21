@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
+import { platformContent } from "@/components/marketing/pain-led/content";
 import { publicPageMetadata } from "@/lib/seo";
-import { PlatformPage } from "@/components/marketing/company-pages/platform-page";
-import "../company-pages.css";
 
-export const metadata: Metadata = publicPageMetadata(
-  'Hospitality Procurement Platform',
-  'Explore how HOTELSVENDORS connects hotel requirements, Vendor sourcing, fulfillment evidence and provider-controlled referrals without removing organisational authority.',
-  '/platform',
-);
+const TITLE = 'Hospitality Procurement Platform';
+const DESCRIPTION = 'How HOTELSVENDORS connects hotel requirements, supplier sourcing, approval, fulfilment evidence and provider-controlled referrals without removing organisational authority.';
 
-export default function Platform() {
-  return <PlatformPage />;
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, '/platform'),
+  title: { absolute: TITLE },
+};
+
+export default function Page() {
+  return <PainLedPage content={platformContent} />;
 }

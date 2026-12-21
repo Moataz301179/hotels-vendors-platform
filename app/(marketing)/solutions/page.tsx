@@ -1,9 +1,16 @@
-import { publicPageMetadata } from '@/lib/seo';
-import { SolutionsPage } from '@/components/marketing/company-pages/solutions-page';
-import "../company-pages.css";
+import type { Metadata } from "next";
+import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
+import { solutionsContent } from "@/components/marketing/pain-led/content";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = publicPageMetadata('Hospitality Procurement Network Solutions', 'See how Hotels, Vendors, Carriers and independent funding partners use HOTELSVENDORS to connect controlled sourcing, authority and receiving evidence.', '/solutions');
+const TITLE = 'Hospitality Procurement Network Solutions';
+const DESCRIPTION = 'See how hotels, suppliers, carriers and independent funding partners use HOTELSVENDORS to connect controlled sourcing, authority and receiving evidence.';
+
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, '/solutions'),
+  title: { absolute: TITLE },
+};
 
 export default function Page() {
-  return <SolutionsPage />;
+  return <PainLedPage content={solutionsContent} />;
 }

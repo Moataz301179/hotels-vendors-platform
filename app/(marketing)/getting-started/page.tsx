@@ -1,9 +1,16 @@
-import { publicPageMetadata } from '@/lib/seo';
-import { GettingStartedPage } from '@/components/marketing/company-pages/getting-started-page';
-import "../company-pages.css";
+import type { Metadata } from "next";
+import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
+import { gettingStartedContent } from "@/components/marketing/pain-led/content";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = publicPageMetadata('Before you join | HOTELSVENDORS', 'Understand HOTELSVENDORS organisation onboarding, role boundaries and the first sourcing workflow.', '/getting-started');
+const TITLE = 'Before you join | HOTELSVENDORS';
+const DESCRIPTION = 'Understand HOTELSVENDORS organisation onboarding, role boundaries and the first sourcing workflow.';
+
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, '/getting-started'),
+  title: { absolute: TITLE },
+};
 
 export default function Page() {
-  return <GettingStartedPage />;
+  return <PainLedPage content={gettingStartedContent} />;
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const about = readFileSync("components/marketing/about-content.tsx", "utf8");
+const about = readFileSync("components/marketing/pain-led/content.ts", "utf8");
 const ui = readFileSync("lib/i18n/translations/ui.ts", "utf8");
 const values = (key: string) => [...ui.matchAll(new RegExp(`"${key}":\\s*"([^"]+)"`, "g"))].map((m) => m[1]);
 const keys = ["about.founder.eyebrow", "about.founder.title", "about.founder.experience", "about.founder.origin", "about.founder.today"];

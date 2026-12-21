@@ -1,8 +1,16 @@
-import { InformationPage } from "../_components/information-page";
+import type { Metadata } from "next";
+import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
+import { founderContent } from "@/components/marketing/pain-led/content";
 import { publicPageMetadata } from "@/lib/seo";
-export const metadata = publicPageMetadata(
-  "The HOTELSVENDORS story",
-  "How HotelsVendors builds an evidence trail for hospitality purchasing, approvals and receiving across Egyptian hotels.",
-  "/founder",
-);
-export default function FounderPage() { return <InformationPage eyebrow="The work behind the network" title="Build the evidence trail with the team." body="The product is being developed around practical hospitality operations: clear requirements, accountable approvals and a record of what was actually received." />; }
+
+const TITLE = 'The HOTELSVENDORS story';
+const DESCRIPTION = 'How HotelsVendors builds an evidence trail for hospitality purchasing, approvals and receiving across Egyptian hotels.';
+
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, '/founder'),
+  title: { absolute: TITLE },
+};
+
+export default function Page() {
+  return <PainLedPage content={founderContent} />;
+}

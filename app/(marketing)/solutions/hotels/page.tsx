@@ -1,9 +1,16 @@
-import { publicPageMetadata } from '@/lib/seo';
-import { HotelsPage } from '@/components/marketing/company-pages/hotels-page';
-import "../../company-pages.css";
+import type { Metadata } from "next";
+import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
+import { hotelsContent } from "@/components/marketing/pain-led/content";
+import { publicPageMetadata } from "@/lib/seo";
 
-export const metadata = publicPageMetadata('Hotel Procurement and Group Purchasing', 'Bring purchasing demand together across your hotel organisation, compare supplier quotes and follow approvals in HOTELSVENDORS.', '/solutions/hotels');
+const TITLE = 'Hotel Procurement and Group Purchasing';
+const DESCRIPTION = 'Bring purchasing demand together across your hotel organisation, compare supplier quotes and follow approvals in HOTELSVENDORS.';
 
-export default function HotelsSolution() {
-  return <HotelsPage />;
+export const metadata: Metadata = {
+  ...publicPageMetadata(TITLE, DESCRIPTION, '/solutions/hotels'),
+  title: { absolute: TITLE },
+};
+
+export default function Page() {
+  return <PainLedPage content={hotelsContent} />;
 }
