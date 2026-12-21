@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ArrowRight, Building2, Handshake } from 'lucide-react';
 import { SiteNav } from '@/components/marketing/site-nav';
-import { Brand } from '@/components/v2/brand';
 import { Tx } from '@/components/i18n/tx';
 
 const workspaces = [

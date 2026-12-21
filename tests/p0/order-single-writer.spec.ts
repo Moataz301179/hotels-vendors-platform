@@ -43,8 +43,6 @@ const DEAD_CODE_ALLOWLIST = new Set([
   "lib/logistics/assign.ts",
 ]);
 
-const patterns = [/\.order\.updateMany\(/, /\.order\.update\(/];
-
 const SKIP_DIRS = new Set(["node_modules", ".next", "dist", "build", "coverage", "hovin", "mobile"]);
 const STATUS_WRITE_PATTERNS = [/\.order\.updateMany\(/, /\.order\.update\(/];
 
@@ -121,7 +119,7 @@ describe("order state single-writer contract", () => {
 
   it("service wires credit check at APPROVED/CONFIRMED and releases on credit note", () => {
     const src = readFileSync(join(ROOT, SERVICE), "utf8");
-    expect(src).toContain("checkCreditLineAvailable");
+    expect(src).toContain("reserveCredit");
     expect(src).toContain("reconcileCreditLineAfterCreditNote");
     expect(src).toContain("CREDIT_LINE_EXCEEDED");
     expect(src).toContain("CREDIT_LINE_INACTIVE");
@@ -152,7 +150,7 @@ describe("order state single-writer contract", () => {
     const src = readFileSync(join(ROOT, SERVICE), "utf8");
     // The ACTIVE check itself lives in reserveCredit (lib/accounting/credit-line.ts).
     const lineSrc = readFileSync(join(ROOT, "lib/accounting/credit-line.ts"), "utf8");
-    expect(lineSrc).toContain('throw new Error("CREDIT_LINE_INACTIVE")');
+    expect(lineSrc).toContain('CREDIT_LINE_INACTIVE');
     // The gate must surface that throw as the gate contract, not swallow it.
     expect(src).toContain('code === "CREDIT_LINE_INACTIVE"');
     expect(src).toContain("Credit facility is not ACTIVE");

@@ -24,6 +24,7 @@ import type { Prisma } from "@prisma/client";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { reconcileCreditLineAfterCreditNote } from "@/lib/accounting/credit-line";
+import { assertNoOverdueSchedules } from "@/lib/accounting/credit-health";
 import { persistReleaseIntent } from "@/lib/procurement/release-outbox";
 import { orderActions } from "@/lib/v2-order-actions";
 
@@ -60,12 +61,13 @@ export type OrderStateGateFailure =
   | { ok: true; awaitingApproval?: boolean; remainingApproverIds?: string[] };
 
 /**
- * Pure-ish gate: validates that this actor may perform this transition and
- * that credit is available. Credit check calls DB via credit-line service.
+ * Transactional gate: validates the requested transition, ETA/guarantee
+ * evidence and credit commitment. It must be called inside the same
+ * transaction as the Order.status write.
  */
 export async function gateOrderTransition(
   tx: Tx,
-  input: OrderStateGateInput & { approveOnly?: boolean },
+  input: OrderStateGateInput,
 ): Promise<OrderStateGateFailure> {
   // 1. Transition validity: the actor must have a matching order action.
   const permitted = permittedActionsFor(input.actor, {
@@ -75,6 +77,11 @@ export async function gateOrderTransition(
   if (!permitted.includes(input.targetStatus)) {
     return { ok: false, reason: "Your role cannot perform this order action", code: "ROLE_NOT_PERMITTED" };
   }
+
+  // Serialize every lifecycle decision for this order against approval,
+  // rejection, funder acceptance and GRN completion. All order-keyed writers
+  // use the same 64-bit derivation so they share one advisory lock key space.
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${input.orderId}, 0))`;
 
   // Multi-approver pre-check (audit fix #4): run as a *precheck* that records
   // delegation, but DO NOT short-circuit the hard gates. Instead the caller
@@ -108,11 +115,11 @@ export async function gateOrderTransition(
     }
   }
 
-  // Unified guarantee + credit gate (audit W5: APPROVED-only reservation —
-  // CONFIRMED and the later money-bearing transitions are guarded by the
-  // recorded guarantee, not by a second reservation). The ACTIVE-status check
-  // (audit W6) is enforced by reserveCredit's CREDIT_LINE_INACTIVE throw,
-  // mapped to the same fail-closed gate contract; no separate check step.
+  // Unified guarantee + credit gate. The per-order commitment is created once
+  // at APPROVED; later money-bearing transitions verify the recorded guarantee
+  // and reuse that commitment rather than reserving twice. reserveCredit
+  // enforces current, ACTIVE facility periods and maps every failure to a
+  // fail-closed gate result.
   const creditStatuses = ["APPROVED", "CONFIRMED", "IN_TRANSIT", "DELIVERED"];
   if (creditStatuses.includes(input.targetStatus)) {
     if (!input.hotelId) {
@@ -130,6 +137,7 @@ export async function gateOrderTransition(
     if (input.targetStatus === "APPROVED" && amount > 0) {
       const { reserveCredit } = await import("@/lib/accounting/credit-line");
       try {
+        await assertNoOverdueSchedules({ tenantId: input.tenantId, hotelId: input.hotelId! });
         await reserveCredit(tx, {
           tenantId: input.tenantId, hotelId: input.hotelId!,
           amount, orderId: input.orderId,
@@ -145,6 +153,9 @@ export async function gateOrderTransition(
         }
         if (code === "CREDIT_LINE_NOT_FOUND") {
           return { ok: false, reason: "No credit line provisioned for this hotel", code: "CREDIT_LINE_EXCEEDED", detail: code };
+        }
+        if (code === "OVERDUE_CREDIT_SCHEDULE") {
+          return { ok: false, reason: "An overdue repayment schedule blocks new commitments", code: "CREDIT_LINE_EXCEEDED", detail: code };
         }
         throw error;
       }

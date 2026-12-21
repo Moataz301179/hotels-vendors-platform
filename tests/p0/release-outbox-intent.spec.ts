@@ -32,18 +32,26 @@ const mCredit = vi.hoisted(() => ({
   release: vi.fn(),
 }));
 vi.mock("@/lib/accounting/credit-line", () => ({
-  checkCreditLineAvailable: mCredit.check,
   reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
   reserveCredit: mCredit.reserve,
   releaseCredit: mCredit.release,
 }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: { order: { findFirst: m.order }, $transaction: m.transaction },
+  prisma: {
+    order: { findFirst: m.order },
+    schedule: { count: vi.fn().mockResolvedValue(0) },
+    $transaction: m.transaction,
+  },
 }));
 
 import { PATCH } from "@/app/api/v2/orders/route";
 
-const tx = { order: { updateMany: m.updateMany }, platformCommission: { findUnique: async () => null, create: async () => ({}) } };
+const tx = {
+  order: { updateMany: m.updateMany },
+  platformCommission: { findUnique: async () => null, create: async () => ({}) },
+  creditReservation: { findUnique: vi.fn().mockResolvedValue(null) },
+  $executeRaw: vi.fn().mockResolvedValue(1),
+};
 
 function patch(status: string) {
   return PATCH(new Request("https://hotelsvendors.com/api/v2/orders", {
@@ -64,7 +72,7 @@ describe("legacy direct confirmation cannot bypass the recorded funder release",
     m.audit.mockResolvedValue({});
     m.ledger.mockResolvedValue({});
     m.authority.mockAllowed = undefined;
-    m.transaction.mockImplementation((fn: any) => fn(tx));
+    m.transaction.mockImplementation((fn: (client: typeof tx) => unknown) => fn(tx));
     m.updateMany.mockResolvedValue({ count: 1 });
     m.persist.mockResolvedValue({ id: "intent-1" });
     m.dispatch.mockResolvedValue(true);
@@ -91,6 +99,23 @@ describe("legacy direct confirmation cannot bypass the recorded funder release",
     expect(response.status).toBe(200);
     expect(m.persist).not.toHaveBeenCalled();
     expect(m.dispatch).not.toHaveBeenCalled();
+  });
+
+  it("releases the order commitment inside the rejecting transaction", async () => {
+    m.actor.mockResolvedValue({ id: "buyer-user", tenantId: "hotel-a", platformRole: "HOTEL", role: "GM" });
+    m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", hotelId: "hotel-1", supplierId: "supplier-a", status: "PENDING_APPROVAL", paymentGuaranteed: false, requesterId: "buyer-1", subtotal: "250", approvalPolicySnapshot: null, approvals: [] });
+    m.authority.mockResolvedValue({ allowed: true });
+    mCredit.release.mockResolvedValue({ released: true, amount: 250, reservationId: "reservation-a" });
+
+    const response = await patch("REJECTED");
+
+    expect(response.status).toBe(200);
+    expect(mCredit.release).toHaveBeenCalledWith(tx, expect.objectContaining({
+      tenantId: "hotel-a",
+      hotelId: "hotel-1",
+      orderId: "order-a",
+      reason: "REJECTED",
+    }));
   });
 
   it("leaves no dispatchable intent on a rejected legacy confirmation", async () => {

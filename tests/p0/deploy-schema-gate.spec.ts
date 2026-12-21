@@ -16,6 +16,11 @@ describe("release schema gate", () => {
       "ContractRateBaseline",
       "holdReason",
       "releasedAt",
+      "CreditReservation",
+      "CreditLine",
+      "Schedule",
+      "PaymentAllocation",
+      "releasedAmount",
     ]) {
       expect(source).toContain(required);
     }

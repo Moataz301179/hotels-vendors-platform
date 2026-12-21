@@ -5484,6 +5484,26 @@ model CreditLine {
   @@index([hotelId])
 }
 
+/// One durable credit commitment per order. `amount` is the reservation and
+/// `releasedAmount` is the portion already returned to availability. The
+/// unique orderId is the idempotency key shared by every approval path.
+model CreditReservation {
+  id             String    @id @default(cuid())
+  tenantId       String
+  hotelId        String
+  orderId        String    @unique
+  creditLineId   String
+  amount         Decimal   @db.Decimal(14, 2)
+  releasedAmount Decimal   @default(0) @db.Decimal(14, 2)
+  status         String    @default("ACTIVE") // ACTIVE | CONSUMED | RELEASED
+  reservedAt     DateTime  @default(now())
+  releasedAt     DateTime?
+  updatedAt      DateTime  @updatedAt
+
+  @@index([tenantId, hotelId, status])
+  @@index([creditLineId])
+}
+
 model Schedule {
   id            String    @id @default(cuid())
   tenantId      String

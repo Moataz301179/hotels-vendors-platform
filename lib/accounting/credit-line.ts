@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@prisma/client";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
-import { postJournal } from "@/lib/accounting/chart-of-accounts";
 
 /**
  * Credit Line — Limit / Used / Available
@@ -32,78 +32,78 @@ export interface CreditLineReconciliation {
 export async function getCreditLineState(params: { tenantId: string; hotelId: string }): Promise<CreditLineState> {
   const { tenantId, hotelId } = params;
   const line = await prisma.creditLine.findFirst({
-    where: { tenantId, hotelId, deletedAt: null },
+    where: { tenantId, hotelId, deletedAt: null, status: "ACTIVE", validFrom: { lte: new Date() }, validTo: { gt: new Date() } },
+    orderBy: { validTo: "desc" },
     select: { id: true, limit: true, used: true, status: true },
   });
-  if (!line) throw new Error("CREDIT_LINE_NOT_FOUND");
-
+  if (!line) {
+    const anyLine = await prisma.creditLine.findFirst({ where: { tenantId, hotelId, deletedAt: null }, select: { id: true } });
+    throw new Error(anyLine ? "CREDIT_LINE_INACTIVE" : "CREDIT_LINE_NOT_FOUND");
+  }
   const used = Number(line.used ?? 0);
   const limit = Number(line.limit ?? 0);
-  const available = Math.max(0, limit - used);
-
-  // Audit fix #5: an inactive line blocks the hard stop even before arithmetic.
-  if (line.status !== "ACTIVE") {
-    throw new Error("CREDIT_LINE_INACTIVE");
-  }
-
-  return {
-    tenantId,
-    hotelId,
-    limit,
-    used,
-    available,
-    status: line.status,
-  };
+  return { tenantId, hotelId, limit, used, available: Math.max(0, limit - used), status: line.status };
 }
 
-/**
- * Hard stop: check if a new PO amount exceeds available credit.
- * Throws CREDIT_LINE_EXCEEDED if it does.
- */
-export async function checkCreditLineAvailable(params: {
-  tenantId: string;
-  hotelId: string;
-  poAmount: number;
-  actorId: string;
-  actorRole: string;
-}): Promise<{ allowed: boolean; state: CreditLineState; reason?: string }> {
-  const { tenantId, hotelId, poAmount, actorId, actorRole } = params;
-  const state = await getCreditLineState({ tenantId, hotelId });
 
-  if (poAmount <= 0) throw new Error("PO_AMOUNT_INVALID");
+/** Sum the commitments that currently occupy the hotel's facility. */
+async function committedAmount(
+  tx: Prisma.TransactionClient,
+  params: { tenantId: string; hotelId: string },
+): Promise<number> {
+  const aggregate = await tx.creditReservation.aggregate({
+    where: { tenantId: params.tenantId, hotelId: params.hotelId, status: "ACTIVE" },
+    _sum: { amount: true, releasedAmount: true },
+  });
+  return Math.max(0, Number(aggregate._sum.amount ?? 0) - Number(aggregate._sum.releasedAmount ?? 0));
+}
 
-  if (poAmount > state.available) {
-    // Log blocked attempt
-    await appendAuditEntry({
-      entityName: "CREDIT_LINE",
-      entityId: `${tenantId}-${hotelId}`,
-      actionType: "PO_BLOCKED",
-      tenantId,
-      actorId,
-      actorRole,
-      changes: { hotelId, poAmount, available: state.available, limit: state.limit, used: state.used, reason: "CREDIT_LINE_EXCEEDED" },
+/** Derive the hotel's available facility across all current, ACTIVE rows. */
+async function availableInTransaction(
+  tx: Prisma.TransactionClient,
+  params: { tenantId: string; hotelId: string; at?: Date },
+): Promise<{ creditLineId: string; limit: number; committed: number; available: number }> {
+  const at = params.at ?? new Date();
+  const lines = await tx.creditLine.findMany({
+    where: {
+      tenantId: params.tenantId,
+      hotelId: params.hotelId,
+      deletedAt: null,
+      status: "ACTIVE",
+      validFrom: { lte: at },
+      validTo: { gt: at },
+    },
+    orderBy: { validTo: "desc" },
+    select: { id: true, limit: true, used: true, status: true, validFrom: true, validTo: true },
+  });
+  if (lines.length === 0) {
+    const inactive = await tx.creditLine.findFirst({
+      where: { tenantId: params.tenantId, hotelId: params.hotelId, deletedAt: null },
+      select: { id: true },
     });
-
-    return {
-      allowed: false,
-      state,
-      reason: `PO amount ${poAmount} exceeds available credit ${state.available}. Available: ${state.available}, Limit: ${state.limit}, Used: ${state.used}.`,
-    };
+    throw new Error(inactive ? "CREDIT_LINE_INACTIVE" : "CREDIT_LINE_NOT_FOUND");
   }
 
-  return { allowed: true, state };
+  // Facility rows are periods. `used` is imported/legacy committed value held
+  // on the row; new commitments live in the per-order reservation ledger. No
+  // row is chosen as a global "latest" balance.
+  const limit = lines.reduce((sum: number, line: { limit: unknown }) => sum + Number(line.limit), 0);
+  const importedUsed = lines.reduce((sum: number, line: { used?: unknown }) => sum + Number(line.used ?? 0), 0);
+  const committed = importedUsed + await committedAmount(tx, params);
+  return { creditLineId: lines[0].id, limit, committed, available: Math.max(0, limit - committed) };
 }
 
-
 /**
- * ATOMIC RESERVATION (audit fix #1 + #3): increment used with the over-limit
- * check inside the UPDATE predicate. No read-then-act race: two concurrent
- * reservations on the same (tenantId, hotelId) serialize on the row.
- * Must be called INSIDE the caller's transaction; throws CREDIT_LINE_EXCEEDED
- * / CREDIT_LINE_INACTIVE / CREDIT_LINE_NOT_FOUND on failure (caller maps to HTTP).
+ * Atomic, idempotent reservation for an order.
+ *
+ * The shared order advisory lock serializes every order-scoped lifecycle writer
+ * (approval, rejection, funder acceptance and GRN). The unique CreditReservation
+ * row makes retries return the original commitment instead of double-reserving.
+ * Capacity is derived across active facility rows and checked inside this
+ * transaction; the status write commits in the same caller transaction.
  */
 export async function reserveCredit(
-  tx: Parameters<Parameters<typeof prisma.$transaction>[0]>[0] extends infer T ? T : never,
+  tx: Prisma.TransactionClient,
   params: {
     tenantId: string;
     hotelId: string;
@@ -111,43 +111,161 @@ export async function reserveCredit(
     orderId: string;
     actorId: string;
     actorRole: string;
-  }
-): Promise<{ reserved: true; usedAfter: number; limit: number }> {
-  const { tenantId, hotelId, amount, orderId, actorId, actorRole } = params;
-  if (amount <= 0) throw new Error("PO_AMOUNT_INVALID");
+  },
+): Promise<{ reserved: true; idempotent: boolean; usedAfter: number; limit: number; reservationId: string }> {
+  const { tenantId, hotelId, amount, orderId } = params;
+  if (!Number.isFinite(amount) || amount <= 0) throw new Error("PO_AMOUNT_INVALID");
 
-  const line = await tx.creditLine.findFirst({
-    where: { tenantId, hotelId, deletedAt: null },
-    select: { id: true, status: true },
+  // Serialize every commitment draw and release for this facility, as well as
+  // retries for one order. A hotel facility is a shared capacity resource, so
+  // two different order IDs must not derive independent lock keys.
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`credit-line:${tenantId}:${hotelId}`}, 0))`;
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${orderId}, 0))`;
+
+  const prior = await tx.creditReservation.findUnique({
+    where: { orderId },
+    select: { id: true, tenantId: true, hotelId: true, amount: true, releasedAmount: true, status: true },
   });
-  if (!line) throw new Error("CREDIT_LINE_NOT_FOUND");
-  if (line.status !== "ACTIVE") throw new Error("CREDIT_LINE_INACTIVE");
-
-  // Atomic conditional increment: Prisma updateMany cannot express
-  // "used + amount <= limit" (column-comparison), so the check lives in the
-  // UPDATE's WHERE via raw SQL and returns the row-level success flag.
-  const rows = await tx.$executeRaw`
-    UPDATE "CreditLine"
-       SET "used" = "used" + ${amount},
-           "updatedAt" = NOW()
-     WHERE "id" = ${line.id}
-       AND "deletedAt" IS NULL
-       AND "used" + ${amount} <= "limit"
-  `;
-  if (rows === 0) throw new Error("CREDIT_LINE_EXCEEDED");
-
-  // Post-increment read for the audit trail (inside same tx).
-  const after = await tx.creditLine.findUniqueOrThrow({
-    where: { id: line.id },
-    select: { limit: true, used: true },
-  });
-  const usedAfter = Number(after.used);
-  const limit = Number(after.limit);
-  if (usedAfter > limit) {
-    // Should be impossible given the predicate above, but verify and roll back.
-    throw new Error("CREDIT_LINE_EXCEEDED");
+  if (prior) {
+    if (prior.tenantId !== tenantId || prior.hotelId !== hotelId) throw new Error("CREDIT_RESERVATION_SCOPE_MISMATCH");
+    if (prior.status === "RELEASED" || Number(prior.releasedAmount) >= Number(prior.amount)) {
+      throw new Error("CREDIT_RESERVATION_RELEASED");
+    }
+    const facility = await availableInTransaction(tx, { tenantId, hotelId });
+    return {
+      reserved: true,
+      idempotent: true,
+      usedAfter: facility.committed,
+      limit: facility.limit,
+      reservationId: prior.id,
+    };
   }
-  return { reserved: true, usedAfter, limit };
+
+  const facility = await availableInTransaction(tx, { tenantId, hotelId });
+  if (amount > facility.available) throw new Error("CREDIT_LINE_EXCEEDED");
+
+  const reservation = await tx.creditReservation.create({
+    data: {
+      tenantId,
+      hotelId,
+      orderId,
+      creditLineId: facility.creditLineId,
+      amount,
+      status: "ACTIVE",
+    },
+    select: { id: true },
+  });
+
+  return {
+    reserved: true,
+    idempotent: false,
+    usedAfter: facility.committed,
+    limit: facility.limit,
+    reservationId: reservation.id,
+  };
+}
+
+/**
+ * Release an order's active commitment exactly once. Safe to call on every
+ * rejected/cancelled retry: the row is locked, the remaining amount is derived,
+ * and only the unreleased portion is changed.
+ */
+export async function releaseCredit(
+  tx: Prisma.TransactionClient,
+  params: {
+    tenantId: string;
+    hotelId: string;
+    orderId: string;
+    actorId: string;
+    actorRole: string;
+    reason: string;
+  },
+): Promise<{ released: boolean; amount: number; reservationId: string | null }> {
+  const { tenantId, hotelId, orderId, reason } = params;
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`credit-line:${tenantId}:${hotelId}`}, 0))`;
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${orderId}, 0))`;
+  const reservation = await tx.creditReservation.findUnique({
+    where: { orderId },
+    select: { id: true, tenantId: true, hotelId: true, amount: true, releasedAmount: true, status: true },
+  });
+  if (!reservation) return { released: false, amount: 0, reservationId: null };
+  if (reservation.tenantId !== tenantId || reservation.hotelId !== hotelId) throw new Error("CREDIT_RESERVATION_SCOPE_MISMATCH");
+
+  const remaining = Math.max(0, Number(reservation.amount) - Number(reservation.releasedAmount));
+  if (remaining === 0 || reservation.status === "RELEASED") {
+    return { released: false, amount: 0, reservationId: reservation.id };
+  }
+
+  await tx.creditReservation.update({
+    where: { id: reservation.id },
+    data: {
+      releasedAmount: { increment: remaining },
+      status: "RELEASED",
+      releasedAt: new Date(),
+    },
+  });
+  await appendAuditEntry({
+    entityName: "CREDIT_LINE",
+    entityId: reservation.id,
+    actionType: "CREDIT_APPLIED",
+    tenantId,
+    actorId: params.actorId,
+    actorRole: params.actorRole,
+    changes: { orderId, reservationId: reservation.id, released: remaining, reason },
+  }, tx);
+  return { released: true, amount: remaining, reservationId: reservation.id };
+}
+
+/**
+ * Release a partial principal amount from an order's active commitment.
+ * This is the bridge from a provider settlement/credit note to the reservation
+ * ledger; it never decrements below zero and is idempotent at zero remaining.
+ */
+export async function releaseCreditPrincipal(
+  tx: Prisma.TransactionClient,
+  params: {
+    tenantId: string;
+    hotelId: string;
+    orderId: string;
+    principalAmount: number;
+    actorId: string;
+    actorRole: string;
+    reason: string;
+  },
+): Promise<{ released: boolean; amount: number; remaining: number; reservationId: string | null }> {
+  const { tenantId, hotelId, orderId, principalAmount, reason } = params;
+  if (!Number.isFinite(principalAmount) || principalAmount < 0) throw new Error("PRINCIPAL_AMOUNT_INVALID");
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`credit-line:${tenantId}:${hotelId}`}, 0))`;
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${orderId}, 0))`;
+  const reservation = await tx.creditReservation.findUnique({
+    where: { orderId },
+    select: { id: true, tenantId: true, hotelId: true, amount: true, releasedAmount: true, status: true },
+  });
+  if (!reservation) return { released: false, amount: 0, remaining: 0, reservationId: null };
+  if (reservation.tenantId !== tenantId || reservation.hotelId !== hotelId) throw new Error("CREDIT_RESERVATION_SCOPE_MISMATCH");
+  const activeRemaining = Math.max(0, Number(reservation.amount) - Number(reservation.releasedAmount));
+  const amount = Math.min(principalAmount, activeRemaining);
+  if (amount <= 0 || reservation.status === "RELEASED") {
+    return { released: false, amount: 0, remaining: activeRemaining, reservationId: reservation.id };
+  }
+  const remaining = activeRemaining - amount;
+  await tx.creditReservation.update({
+    where: { id: reservation.id },
+    data: {
+      releasedAmount: { increment: amount },
+      ...(remaining <= 0.005 ? { status: "RELEASED", releasedAt: new Date() } : {}),
+    },
+  });
+  await appendAuditEntry({
+    entityName: "CREDIT_LINE",
+    entityId: reservation.id,
+    actionType: "CREDIT_APPLIED",
+    tenantId,
+    actorId: params.actorId,
+    actorRole: params.actorRole,
+    changes: { orderId, reservationId: reservation.id, released: amount, remaining, reason },
+  }, tx);
+  return { released: true, amount, remaining, reservationId: reservation.id };
 }
 
 /** Reconcile credit line after a payment is allocated. */

@@ -39,6 +39,10 @@ const requiredSchema = {
   SupplierFeeInvoice: ["id", "feeNumber", "orderId", "supplierId", "tenantId", "currency", "feeBase", "appliedRate", "feeAmount", "status", "issuedAt", "holdReason", "heldAt", "releasedAt"],
   FunderNetworkLicence: ["funderId", "fraLegalNameAr", "fraLicenceNumber", "fraLicensedActivity", "fraLicenceDate", "fraSourceUrl", "hvVerifiedBy", "hvVerifiedOn", "hvRecheckDue", "hvStatus"],
   OrderFunderAssignment: ["id", "orderId", "tenantId", "factoringCompanyId", "selectedById", "selectedAt", "status", "funderReference", "decidedById", "decidedAt", "declineReason"],
+  CreditLine: ["id", "tenantId", "hotelId", "limit", "used", "status", "validFrom", "validTo", "deletedAt"],
+  CreditReservation: ["id", "tenantId", "hotelId", "orderId", "creditLineId", "amount", "releasedAmount", "status", "reservedAt", "releasedAt"],
+  Schedule: ["id", "tenantId", "hotelId", "invoiceId", "fundingId", "scheduleType", "dueDate", "amount", "interestRate", "paidAmount", "status"],
+  PaymentAllocation: ["id", "paymentId", "scheduleId", "allocationType", "amount", "allocatedAt"],
 };
 
 async function loadDatabaseUrlFromEnvFile() {

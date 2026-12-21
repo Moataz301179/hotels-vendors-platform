@@ -41,7 +41,6 @@ const mCredit = vi.hoisted(() => ({
   reserve: vi.fn(),
 }));
 vi.mock("@/lib/accounting/credit-line", () => ({
-  checkCreditLineAvailable: mCredit.check,
   reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
   reserveCredit: mCredit.reserve,
 }));
@@ -54,6 +53,12 @@ const tx = {
   order: { updateMany: m.updateMany },
   invoice: { findFirst: m.invoice },
   creditLine: { findFirst: vi.fn().mockResolvedValue(null) },
+  creditReservation: {
+    findUnique: vi.fn().mockResolvedValue(null),
+    aggregate: vi.fn().mockResolvedValue({ _sum: { amount: null, releasedAmount: null } }),
+  },
+  creditLine: { findMany: vi.fn().mockResolvedValue([]), findFirst: vi.fn().mockResolvedValue(null) },
+  $executeRaw: vi.fn().mockResolvedValue(1),
 };
 
 function patch(status: string, body: Record<string, unknown> = {}) {
@@ -70,7 +75,7 @@ describe("order G10 payment-guarantee guard (defence in depth)", () => {
     m.permission.mockResolvedValue(undefined);
     m.audit.mockResolvedValue({});
     m.ledger.mockResolvedValue({});
-    m.transaction.mockImplementation((fn: any) => fn(tx));
+    m.transaction.mockImplementation((fn: (client: typeof tx) => unknown) => fn(tx));
     m.updateMany.mockResolvedValue({ count: 1 });
     m.persist.mockResolvedValue({ id: "intent-1" });
     m.orderActions.mockReturnValue(["CONFIRMED"]); // isolate the guard from action-policy changes

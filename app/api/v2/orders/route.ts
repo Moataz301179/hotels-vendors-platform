@@ -136,17 +136,15 @@ export async function PATCH(req:Request){
    // transaction as the status write. The conditional write above is the
    // idempotency guard (W3): if the status already changed (count=0), no
    // credit release runs, so one OrderId transition releases at most once.
+   // Only release a commitment that exists. The reservation service is
+   // intentionally a no-op for an order that was rejected before approval.
    if(["REJECTED","CANCELLED"].includes(b.status) && order.hotelId){
-    const line = await tx.creditLine.findFirst({ where: { tenantId: order.tenantId, hotelId: order.hotelId, deletedAt: null }, select: { id: true, used: true } });
-    if(line){
-     const amount = Number(order.subtotal ?? 0);
-     const clamped = Math.min(amount, Number(line.used));
-     if (clamped > 0) {
-      await tx.creditLine.update({ where: { id: line.id }, data: { used: { decrement: clamped } } });
-      await appendAuditEntry({ entityName: "CREDIT_LINE", entityId: line.id, actionType: "CREDIT_APPLIED", tenantId: order.tenantId, actorId: user.id, actorRole: user.platformRole, changes: { orderId: order.id, released: clamped, reason: b.status } }, tx);
-      creditReleased = { released: true };
-     }
-    }
+    const { releaseCredit } = await import("@/lib/accounting/credit-line");
+    const release = await releaseCredit(tx, {
+      tenantId: order.tenantId, hotelId: order.hotelId, orderId: order.id,
+      actorId: user.id, actorRole: user.platformRole, reason: b.status,
+    });
+    if (release.released) creditReleased = { released: true };
    }
   }
   return { changed } as const;

@@ -6,6 +6,17 @@ import { ensureHotelOwnerRole } from "@/lib/auth/hotel-owner-role";
 import { redirect } from "next/navigation";
 
 export async function getActor(): Promise<User | null> {
+  // Local-only scenario seam. It is never active in production and accepts
+  // only an explicit scratch-database marker set by the sandbox runner.
+  if (
+    process.env.NODE_ENV !== "production"
+    && process.env.HV_CREDIT_SANDBOX_DATABASE === "hv_credit_sandbox"
+    && process.env.HV_CREDIT_SANDBOX_ACTOR_ID
+  ) {
+    return prisma.user.findFirst({
+      where: { id: process.env.HV_CREDIT_SANDBOX_ACTOR_ID, status: "ACTIVE", deletedAt: null },
+    });
+  }
   return getActorInternal(false);
 }
 
