@@ -22,7 +22,12 @@ export async function GET(_request: Request, context: { params: Promise<{ orderI
   }
   const { orderId } = await context.params;
   const order = await prisma.order.findFirst({
-    where: { id: orderId, tenantId: actor.tenantId, deletedAt: null },
+    where: {
+      id: orderId,
+      tenantId: actor.tenantId,
+      ...(actor.hotelId ? { hotelId: actor.hotelId } : {}),
+      deletedAt: null,
+    },
     select: {
       id: true, orderNumber: true, status: true, paymentGuaranteed: true, estimatedDelivery: true, currency: true,
       items: { where: { deletedAt: null }, select: { id: true, quantity: true, receivedQuantity: true, product: { select: { id: true, name: true, sku: true, unitOfMeasure: true, temperatureReq: true } } } },

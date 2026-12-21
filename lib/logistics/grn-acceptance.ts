@@ -1,3 +1,5 @@
+import { classifyColdChainTemperature } from "./temperature-control";
+
 export type ReceiptOrderLine = { id: string; productId: string; quantity: number; temperatureReq?: string | null };
 export type ReceiptLineInput = { orderItemId: string; receivedQuantity: number; acceptedQuantity: number; rejectionReason?: string | null; batchNumber?: string | null; expiryDate?: string | null; conditionNotes?: string | null; temperatureC?: number | null };
 export type ValidatedReceiptLine = ReceiptLineInput & { productId: string; orderedQuantity: number; rejectedQuantity: number };
@@ -50,8 +52,21 @@ export function validateReceipt(
     }
     if (item.temperatureReq && accepted > 0) {
       if (line.temperatureC == null) return { ok: false, error: "A temperature reading is required for accepted temperature-controlled units." };
+      const reading = Number(line.temperatureC);
+      const verdict = classifyColdChainTemperature(reading);
+      // RED: above 6.0 C is a hard rejection. It cannot be accepted, and the
+      // receiver cannot waive it by typing a note.
+      if (verdict === "REJECT") {
+        return { ok: false, error: `Temperature ${reading}C is outside the cold-chain limit (> ${6}C). Reject the units; they cannot be accepted.` };
+      }
+      // YELLOW: 4.1-6.0 C is a HOLD. It may only be accepted with a recorded
+      // human decision, so a condition note is mandatory.
+      if (verdict === "HOLD" && !line.conditionNotes?.trim()) {
+        return { ok: false, error: `Temperature ${reading}C is on hold (4.1-6.0C). Record a condition note explaining the acceptance decision.` };
+      }
+      // A product-specific requirement may narrow the accepted band.
       const range = temperatureRange(item.temperatureReq);
-      if (range && (Number(line.temperatureC) < range.min || Number(line.temperatureC) > range.max)) {
+      if (range && (reading < range.min || reading > range.max)) {
         return { ok: false, error: `Temperature reading is outside the recorded requirement (${item.temperatureReq}).` };
       }
     }

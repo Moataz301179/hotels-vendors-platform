@@ -38,11 +38,11 @@ export const colors = {
   /** Fine thin outline frame on pans (reference sample). */
   frame: "rgba(255,255,255,0.12)",
   frameOnWhite: "rgba(0,0,0,0.18)",
-  blue: "#0A7517",
-  blueStrong: "#0A7517",
-  blueBright: "#0A7517",
-  onBlue: "#DAD8D8",
-  ice: "#0A7517",
+  blue: "#7A4E9C",
+  blueStrong: "#7A4E9C",
+  blueBright: "#7A4E9C",
+  onBlue: "#F2EEE8",
+  ice: "#7A4E9C",
   iceWash: "#3a3a3a",
   /** Secondary accent — special notifications only (unchanged owner rule). */
   lime: "#C6F34D",

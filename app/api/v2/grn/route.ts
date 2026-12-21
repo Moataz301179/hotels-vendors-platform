@@ -100,7 +100,12 @@ export async function POST(req: Request) {
       // than asking Prisma to deserialize a result row.
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${body.orderId}, 0))`;
       const order = await tx.order.findFirst({
-        where: { id: body.orderId, tenantId: actor.tenantId, deletedAt: null },
+        where: {
+          id: body.orderId,
+          tenantId: actor.tenantId,
+          ...(actor.hotelId ? { hotelId: actor.hotelId } : {}),
+          deletedAt: null,
+        },
         include: { items: { where: { deletedAt: null }, select: { id: true, productId: true, quantity: true, receivedQuantity: true, product: { select: { temperatureReq: true } } } } },
       });
       if (!order) return { error: "ORDER_NOT_FOUND", status: 404 as const };
@@ -157,23 +162,12 @@ export async function POST(req: Request) {
         }
       }
 
-      // A final receipt changes the commercial order to DELIVERED.  That
-      // boundary must never be crossed on a self-declared or sandbox ETA value.
-      // ETA acceptance and a real signature are both persisted evidence gates.
-      if (checked.orderStatus === "DELIVERED") {
-        const etaClearance = await tx.invoice.findFirst({
-          where: {
-            orderId: order.id,
-            tenantId: order.tenantId,
-            deletedAt: null,
-            etaStatus: "ACCEPTED",
-            etaUuid: { not: null },
-            digitalSignature: { not: null },
-          },
-          select: { id: true },
-        });
-        if (!etaClearance) return { error: "ETA_CLEARANCE_REQUIRED_BEFORE_DELIVERY", status: 409 as const };
-      }
+      // A final receipt moves the order to DELIVERED. It must NOT require an
+      // ETA-accepted invoice here: the goods receipt is what the invoice is
+      // matched against, so requiring the invoice first would invert the
+      // documented GRN -> Invoice -> Funding sequence and make a normal
+      // delivery impossible to close. The ETA acceptance gate lives at the
+      // funding boundary instead (app/api/v2/funding/route.ts).
 
       // Missing, deleted, or other-tenant files must fail before the receipt is inserted.
       // A later return would commit the goods receipt without its evidence.

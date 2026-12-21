@@ -50,7 +50,10 @@ describe("receiving completeness", () => {
       {},
       [{ orderItemId: "line-1", receivedQuantity: 5, acceptedQuantity: 5, temperatureC: -20 }],
     );
-    expect(result).toMatchObject({ ok: false, error: "Temperature reading is outside the recorded requirement (2-6C)." });
+    // -20C is below the cold-chain minimum, so the hard cold-chain control
+    // rejects it before the product-range check. Both gates block acceptance.
+    expect(result).toMatchObject({ ok: false });
+    if (!result.ok) expect(result.error).toMatch(/cold-chain limit/);
   });
 
   it("rejects physically implausible temperature readings", () => {

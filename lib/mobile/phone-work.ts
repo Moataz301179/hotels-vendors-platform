@@ -14,6 +14,7 @@ export type PhoneActor = {
   platformRole: string;
   role: string;
   tenantId: string;
+  hotelId: string | null;
   supplierId: string | null;
 };
 
@@ -81,6 +82,7 @@ async function hotelTasks(actor: PhoneActor, plan: MobilePlan): Promise<PhoneTas
     const arrivals = await prisma.order.findMany({
       where: {
         tenantId: actor.tenantId,
+        ...(actor.hotelId ? { hotelId: actor.hotelId } : {}),
         deletedAt: null,
         status: { in: ["IN_TRANSIT", "PARTIALLY_DELIVERED"] },
         paymentGuaranteed: true,
@@ -289,7 +291,12 @@ const SAFE_ORDER_SELECT = {
 export async function listPhoneOrders(actor: PhoneActor, plan: MobilePlan) {
   if (plan.workspace === "hotel") {
     const orders = await prisma.order.findMany({
-      where: { tenantId: actor.tenantId, deletedAt: null, status: { not: "DRAFT" } },
+      where: {
+        tenantId: actor.tenantId,
+        ...(actor.hotelId ? { hotelId: actor.hotelId } : {}),
+        deletedAt: null,
+        status: { not: "DRAFT" },
+      },
       select: {
         ...SAFE_ORDER_SELECT,
         invoices: { where: { deletedAt: null }, select: { id: true }, take: 1 },
@@ -444,7 +451,12 @@ export async function loadTracking(actor: PhoneActor, plan: MobilePlan, orderId:
   if (!assignment) {
     if (plan.workspace !== "hotel") return null;
     const order = await prisma.order.findFirst({
-      where: { id: orderId, tenantId: actor.tenantId, deletedAt: null },
+      where: {
+        id: orderId,
+        tenantId: actor.tenantId,
+        ...(actor.hotelId ? { hotelId: actor.hotelId } : {}),
+        deletedAt: null,
+      },
       select: { id: true, orderNumber: true, status: true, estimatedDelivery: true },
     });
     if (!order) return null;

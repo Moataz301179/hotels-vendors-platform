@@ -305,7 +305,20 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
     const headers = new Headers(init.headers);
     headers.set('Authorization', `Bearer ${token}`);
     headers.set('Accept', 'application/json');
-    return parseResponse<T>(await fetch(`${apiOrigin}${path}`, { ...init, headers }));
+    // A field device on a weak network must fail honestly instead of hanging
+    // the receiving screen forever. The timeout surfaces as status 0, which
+    // callers treat as a retryable transport failure and queue.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      return await parseResponse<T>(await fetch(`${apiOrigin}${path}`, { ...init, headers, signal: controller.signal }));
+    } catch (error) {
+      if (error instanceof HovinApiError) throw error;
+      if (controller.signal.aborted) throw new HovinApiError(0, 'REQUEST_TIMEOUT');
+      throw new HovinApiError(0, 'NETWORK_UNAVAILABLE');
+    } finally {
+      clearTimeout(timeout);
+    }
   }
 
   return {
@@ -392,6 +405,8 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
     },
   };
 }
+
+const REQUEST_TIMEOUT_MS = 20_000;
 
 export function isRetryableReceiptFailure(error: unknown) {
   // Only transport failures and server-side status classes are queued. A local

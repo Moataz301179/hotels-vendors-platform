@@ -28,6 +28,7 @@ export async function GET() {
   const orders = await prisma.order.findMany({
     where: {
       tenantId: actor.tenantId,
+      ...(actor.hotelId ? { hotelId: actor.hotelId } : {}),
       deletedAt: null,
       status: { in: ['IN_TRANSIT', 'PARTIALLY_DELIVERED'] },
       paymentGuaranteed: true,

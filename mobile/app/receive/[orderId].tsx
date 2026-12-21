@@ -202,12 +202,14 @@ export default function Receive() {
       onSubmit={() => {
         if (busy.current) return;
         if (!gpsStamp) { setLocationNote("Capture the delivery location before recording the receipt."); return; }
+        if (!photoUri) { setNote("Photograph the delivered goods before recording the receipt."); return; }
+        busy.current = true;
         const body = payload();
         const submittedKey = key;
         const tenantId = phone.home?.account.tenantId;
         void (async () => {
+          let evidenceFileIds: string[] = [];
           try {
-            let evidenceFileIds: string[] = [];
             if (photoUri) {
               const uploaded = await phone.client().uploadReceiptPhoto({ uri: photoUri, name: "receipt.jpg", type: "image/jpeg" });
               evidenceFileIds = [uploaded.id];
@@ -230,8 +232,11 @@ export default function Receive() {
             }
           } catch (error) {
             const retryable = isRetryableReceiptFailure(error) || (error instanceof HovinApiError && error.status === 0);
-            if (retryable && !photoUri && phone.database && tenantId) {
-              await enqueueGrn(phone.database, tenantId, submittedKey, body);
+            if (retryable && phone.database && tenantId) {
+              // Queue the receipt with whatever evidence was already uploaded,
+              // so a network failure after a successful photo upload does not
+              // discard the receiver's work.
+              await enqueueGrn(phone.database, tenantId, submittedKey, { ...body, evidenceFileIds });
               setNote(t("receive.queued"));
               return;
             }
