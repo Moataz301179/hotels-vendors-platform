@@ -1,6 +1,6 @@
--- Provider-neutral funder integration configuration and an audited identity
--- conflict queue. Additive only. No credential values are stored here; the
--- credentialRef points to a server-side secret/vault entry.
+-- Provider-neutral funder integration configuration and an audited
+-- identity conflict queue. Additive only. No credential values are stored
+-- in this table. The credentialRef points to a server-side secret entry.
 
 CREATE TABLE IF NOT EXISTS "FunderIntegrationConfig" (
   "id" TEXT NOT NULL,
