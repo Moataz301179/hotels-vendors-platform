@@ -153,6 +153,7 @@ describe('procurement lifecycle against the isolated database', () => {
 
     const hotel = await prisma.hotel.create({ data: { tenantId: ids.hotelTenant, name: 'Cairo Riverside Hotel', taxId: `HT${run.slice(0, 19)}`, city: 'Cairo', governorate: 'Cairo', status: 'ACTIVE', riskTier: 'LOW' } });
     await prisma.creditFacility.create({ data: { tenantId: ids.hotelTenant, hotelId: hotel.id, status: 'ACTIVE' } });
+    await prisma.creditLine.create({ data: { tenantId: ids.hotelTenant, hotelId: hotel.id, limit: 10_000_000, used: 0, status: 'ACTIVE', validFrom: new Date(), validTo: new Date(Date.now() + 365 * 86_400_000) } });
     const department = await prisma.department.create({ data: { tenantId: ids.hotelTenant, name: 'Lifecycle procurement', code: `IT-${run.slice(0, 12)}` } });
     departmentId = department.id;
     await prisma.departmentCategoryAccess.create({ data: { departmentId, category: 'GUEST_SUPPLIES' } });
