@@ -24,7 +24,7 @@ export function AboutContent() {
       <p className={styles.eyebrow}>{tx("ABOUT HOTELSVENDORS · EGYPT HOSPITALITY PROCUREMENT")}</p>
       <h1 id="about-hero-title">{tx("Hospitality procurement for Egyptian hotels.")}</h1>
       <p className={styles.lead}>{tx("One protected commercial record connecting Egyptian hotels, suppliers, carriers and independent funders, from sealed requirement to dock receipt and accountable settlement.")}</p>
-      <div className={styles.actions}><Link href="/register" className={styles.primary}>{tx("Open a Workspace")}</Link><Link href="/catalog" className={styles.secondary}>{tx("Explore Catalogue")}</Link></div>
+      <div className={styles.actions}><Link href="/register" className={styles.primary}>{t("common.openWorkspace")}</Link><Link href="/catalog" className={styles.secondary}>{t("home.explore")}</Link></div>
     </Reveal></div></section>
 
     <section className={styles.impact} aria-labelledby="impact-title"><div className={styles.container}>
