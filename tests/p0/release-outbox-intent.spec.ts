@@ -28,10 +28,14 @@ vi.mock("@/lib/procurement/release-outbox", () => ({
 const mCredit = vi.hoisted(() => ({
   check: vi.fn(),
   reconcileNote: vi.fn(),
+  reserve: vi.fn(),
+  release: vi.fn(),
 }));
 vi.mock("@/lib/accounting/credit-line", () => ({
   checkCreditLineAvailable: mCredit.check,
   reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
+  reserveCredit: mCredit.reserve,
+  releaseCredit: mCredit.release,
 }));
 vi.mock("@/lib/prisma", () => ({
   prisma: { order: { findFirst: m.order }, $transaction: m.transaction },
@@ -52,6 +56,8 @@ function patch(status: string) {
 describe("legacy direct confirmation cannot bypass the recorded funder release", () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    mCredit.reserve.mockResolvedValue({ reserved: true, usedAfter: 100, limit: 1_000_000 });
+    mCredit.release.mockResolvedValue({ released: true, usedAfter: 0 });
     mCredit.check.mockResolvedValue({ allowed: true, state: { limit: 1_000_000, used: 0, available: 1_000_000 } });
     mCredit.reconcileNote.mockResolvedValue({ reconciled: true });
     m.permission.mockResolvedValue(undefined);

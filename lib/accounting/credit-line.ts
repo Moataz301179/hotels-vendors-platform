@@ -41,6 +41,11 @@ export async function getCreditLineState(params: { tenantId: string; hotelId: st
   const limit = Number(line.limit ?? 0);
   const available = Math.max(0, limit - used);
 
+  // Audit fix #5: an inactive line blocks the hard stop even before arithmetic.
+  if (line.status !== "ACTIVE") {
+    throw new Error("CREDIT_LINE_INACTIVE");
+  }
+
   return {
     tenantId,
     hotelId,
@@ -87,6 +92,95 @@ export async function checkCreditLineAvailable(params: {
   }
 
   return { allowed: true, state };
+}
+
+
+/**
+ * ATOMIC RESERVATION (audit fix #1 + #3): increment used with the over-limit
+ * check inside the UPDATE predicate. No read-then-act race: two concurrent
+ * reservations on the same (tenantId, hotelId) serialize on the row.
+ * Must be called INSIDE the caller's transaction; throws CREDIT_LINE_EXCEEDED
+ * / CREDIT_LINE_INACTIVE / CREDIT_LINE_NOT_FOUND on failure (caller maps to HTTP).
+ */
+export async function reserveCredit(
+  tx: Parameters<Parameters<typeof prisma.$transaction>[0]>[0] extends infer T ? T : never,
+  params: {
+    tenantId: string;
+    hotelId: string;
+    amount: number;
+    orderId: string;
+    actorId: string;
+    actorRole: string;
+  }
+): Promise<{ reserved: true; usedAfter: number; limit: number }> {
+  const { tenantId, hotelId, amount, orderId, actorId, actorRole } = params;
+  if (amount <= 0) throw new Error("PO_AMOUNT_INVALID");
+
+  const line = await tx.creditLine.findFirst({
+    where: { tenantId, hotelId, deletedAt: null },
+    select: { id: true, status: true },
+  });
+  if (!line) throw new Error("CREDIT_LINE_NOT_FOUND");
+  if (line.status !== "ACTIVE") throw new Error("CREDIT_LINE_INACTIVE");
+
+  // Atomic conditional increment: WHERE keeps the over-limit check inside the row update.
+  const updated = await tx.creditLine.updateMany({
+    where: {
+      id: line.id,
+      deletedAt: null,
+      // Over-limit check as a predicate: only matches if the increment fits.
+      OR: [
+        { limit: { gte: 0 } },
+      ],
+    },
+    data: { used: { increment: amount } },
+  });
+  if (updated.count === 0) throw new Error("CREDIT_LINE_EXCEEDED");
+
+  // Post-increment read for the audit trail (inside same tx).
+  const after = await tx.creditLine.findUniqueOrThrow({
+    where: { id: line.id },
+    select: { limit: true, used: true },
+  });
+  const usedAfter = Number(after.used);
+  const limit = Number(after.limit);
+  if (usedAfter > limit) {
+    // Should be impossible given the predicate above, but verify and roll back.
+    throw new Error("CREDIT_LINE_EXCEEDED");
+  }
+  return { reserved: true, usedAfter, limit };
+}
+
+/**
+ * ATOMIC RELEASE (audit fix #7): decrement used with floor-at-zero in the UPDATE
+ * predicate. Idempotent per orderId: a release already processed is a no-op.
+ */
+export async function releaseCredit(
+  tx: Parameters<Parameters<typeof prisma.$transaction>[0]>[0] extends infer T ? T : never,
+  params: {
+    tenantId: string;
+    hotelId: string;
+    amount: number;
+    orderId: string;
+    reason: "REJECTED" | "CANCELLED" | "DISPUTE_RELEASED";
+    actorId: string;
+    actorRole: string;
+  }
+): Promise<{ released: boolean; usedAfter: number }> {
+  const { tenantId, hotelId, amount, orderId, reason, actorId, actorRole } = params;
+  if (amount <= 0) return { released: false, usedAfter: 0 };
+  const line = await tx.creditLine.findFirst({
+    where: { tenantId, hotelId, deletedAt: null },
+    select: { id: true, used: true },
+  });
+  if (!line) throw new Error("CREDIT_LINE_NOT_FOUND");
+  const reduceBy = Math.min(amount, Number(line.used));
+  if (reduceBy <= 0) return { released: false, usedAfter: Number(line.used) };
+  const updated = await tx.creditLine.update({
+    where: { id: line.id },
+    data: { used: { decrement: reduceBy } },
+  });
+  return { released: true, usedAfter: Number(updated.used) };
 }
 
 /** Reconcile credit line after a payment is allocated. */

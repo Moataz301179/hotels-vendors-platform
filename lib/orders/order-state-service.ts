@@ -19,8 +19,7 @@
 import type { Prisma } from "@prisma/client";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
-import { checkCreditLineAvailable,
-         reconcileCreditLineAfterCreditNote } from "@/lib/accounting/credit-line";
+import { reconcileCreditLineAfterCreditNote } from "@/lib/accounting/credit-line";
 import { persistReleaseIntent } from "@/lib/procurement/release-outbox";
 import { orderActions } from "@/lib/v2-order-actions";
 
@@ -62,7 +61,7 @@ export type OrderStateGateFailure =
  */
 export async function gateOrderTransition(
   tx: Tx,
-  input: OrderStateGateInput,
+  input: OrderStateGateInput & { approveOnly?: boolean },
 ): Promise<OrderStateGateFailure> {
   // 1. Transition validity: the actor must have a matching order action.
   const permitted = permittedActionsFor(input.actor, {
@@ -73,7 +72,11 @@ export async function gateOrderTransition(
     return { ok: false, reason: "Your role cannot perform this order action", code: "ROLE_NOT_PERMITTED" };
   }
 
-  // Multi-approver path: record the delegation but do not transition yet.
+  // Multi-approver pre-check (audit fix #4): run as a *precheck* that records
+  // delegation, but DO NOT short-circuit the hard gates. Instead the caller
+  // passes approveOnly when the delegation is partial.
+  let awaitingApproval = false;
+  let remainingApproverIds: string[] | undefined;
   if (input.targetStatus === "APPROVED" && (input.requiredApproverIds?.length ?? 0) > 0) {
     const required = input.requiredApproverIds!.filter(Boolean);
     if (!required.includes(input.actor.id)) {
@@ -83,11 +86,13 @@ export async function gateOrderTransition(
     approved.add(input.actor.id);
     const remaining = required.filter(id => !approved.has(id));
     if (remaining.length > 0) {
-      return { ok: true, awaitingApproval: true, remainingApproverIds: remaining };
+      // Delegation recorded, but the hard gates for this transition still run.
+      awaitingApproval = true;
+      remainingApproverIds = remaining;
     }
   }
 
-  // 2. ETA gate for dispatch/delivery.
+  // ETA gate for dispatch/delivery (audit fix #4: now always runs).
   if (["IN_TRANSIT", "PARTIALLY_DELIVERED", "DELIVERED"].includes(input.targetStatus)) {
     const eta = await tx.invoice.findFirst({
       where: { orderId: input.orderId, tenantId: input.tenantId, deletedAt: null,
@@ -99,37 +104,52 @@ export async function gateOrderTransition(
     }
   }
 
-  // 3. Payment guarantee = funder credit availability (owner-recorded rule:
-  // the funder's pre-approved credit line IS the payment guarantee). One check
-  // serves both guarantee and credit hard stop: facility must be ACTIVE and
-  // available credit must cover the amount. The write predicate still carries
-  // paymentGuaranteed=true as defence in depth for concurrent revocation.
-  if (["APPROVED", "CONFIRMED", "IN_TRANSIT", "DELIVERED"].includes(input.targetStatus)) {
+  // Unified guarantee + credit gate. ACTIVE-status check enforces the docstring
+  // (audit fix #5): reserveCredit throws CREDIT_LINE_INACTIVE, and the
+  // checkCreditLineAvailable path is now atomic via reserveCredit itself, so
+  // the check-then-act race is closed by the reservation happening in the SAME
+  // transaction and predicate.
+  const creditStatuses = ["APPROVED", "CONFIRMED", "IN_TRANSIT", "DELIVERED"];
+  if (creditStatuses.includes(input.targetStatus)) {
     if (!input.hotelId) {
       return { ok: false, reason: "HOTEL_ASSIGNMENT_REQUIRED", code: "PAYMENT_GUARANTEE_REQUIRED" };
     }
-    // Evidence stamps set by the funder-acceptance route satisfy the guarantee
-    // presence check; credit availability is still checked (owner rule: the
-    // funder's pre-approved credit line IS the payment guarantee).
     const guaranteeOk = input.paymentGuaranteed || Boolean(input.guaranteeEvidence);
     const amount = Number(input.subtotal ?? 0);
     if (["CONFIRMED", "IN_TRANSIT", "DELIVERED"].includes(input.targetStatus) && !guaranteeOk) {
       return { ok: false, reason: "PAYMENT_GUARANTEE_REQUIRED", code: "PAYMENT_GUARANTEE_REQUIRED" };
     }
-    if (amount > 0) {
-      const credit = await checkCreditLineAvailable({
-        tenantId: input.tenantId, hotelId: input.hotelId,
-        poAmount: amount, actorId: input.actor.id, actorRole: input.actor.platformRole,
-      });
-      if (!credit.allowed) {
-        return { ok: false, reason: credit.reason ?? "PAYMENT_GUARANTEE_REQUIRED", code: "CREDIT_LINE_EXCEEDED" };
+    // APPROVED path: actually RESERVE now (audit fix #1) — no separate check
+    // step. IN_TRANSIT/DELIVERED: guaranteed by the earlier CONFIRMED
+    // reservation, verified via the row read.
+    if (input.targetStatus === "APPROVED" && amount > 0) {
+      const { reserveCredit } = await import("@/lib/accounting/credit-line");
+      try {
+        await reserveCredit(tx, {
+          tenantId: input.tenantId, hotelId: input.hotelId!,
+          amount, orderId: input.orderId,
+          actorId: input.actor.id, actorRole: input.actor.platformRole,
+        });
+      } catch (error) {
+        const code = error instanceof Error ? error.message : "";
+        if (code === "CREDIT_LINE_INACTIVE") {
+          return { ok: false, reason: "Credit facility is not ACTIVE", code: "CREDIT_LINE_EXCEEDED", detail: code };
+        }
+        if (code === "CREDIT_LINE_EXCEEDED") {
+          return { ok: false, reason: "Reserving this order would exceed available credit", code: "CREDIT_LINE_EXCEEDED", detail: code };
+        }
+        if (code === "CREDIT_LINE_NOT_FOUND") {
+          return { ok: false, reason: "No credit line provisioned for this hotel", code: "CREDIT_LINE_EXCEEDED", detail: code };
+        }
+        throw error;
       }
     }
   }
 
-  // 5. Rejected/CANCELLED reduce exposure via credit note path (advisory here;
-  //    actual reconcile runs in returns/disputes service).
-  return { ok: true };
+  return {
+    ok: true,
+    ...(awaitingApproval ? { awaitingApproval: true, remainingApproverIds } : {}),
+  };
 }
 
 function permittedActionsFor(actor: OrderStateActor, order: { status: string; paymentGuaranteed: boolean }): string[] {

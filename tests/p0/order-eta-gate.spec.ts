@@ -28,10 +28,14 @@ vi.mock("@/lib/procurement/release-outbox", () => ({
 const mCredit = vi.hoisted(() => ({
   check: vi.fn(),
   reconcileNote: vi.fn(),
+  reserve: vi.fn(),
+  release: vi.fn(),
 }));
 vi.mock("@/lib/accounting/credit-line", () => ({
   checkCreditLineAvailable: mCredit.check,
   reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
+  reserveCredit: mCredit.reserve,
+  releaseCredit: mCredit.release,
 }));
 vi.mock("@/lib/prisma", () => ({
   prisma: { order: { findFirst: m.order }, invoice: { findFirst: m.invoice }, $transaction: m.transaction },
@@ -60,6 +64,8 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
     m.updateMany.mockResolvedValue({ count: 1 });
     m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-a", platformRole: "SUPPLIER", role: "CLERK" });
     m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", hotelId: "hotel-1", supplierId: "supplier-a", status: "CONFIRMED", paymentGuaranteed: true, requesterId: "buyer-1", subtotal: "100", approvalPolicySnapshot: null, approvals: [] });
+    mCredit.reserve.mockResolvedValue({ reserved: true, usedAfter: 100, limit: 1_000_000 });
+    mCredit.release.mockResolvedValue({ released: true, usedAfter: 0 });
     mCredit.check.mockResolvedValue({ allowed: true, state: { limit: 1_000_000, used: 0, available: 1_000_000 } });
     mCredit.reconcileNote.mockResolvedValue({ reconciled: true });
   });

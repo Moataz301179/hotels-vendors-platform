@@ -38,10 +38,14 @@ vi.mock("@/lib/prisma", () => ({
 const mCredit = vi.hoisted(() => ({
   check: vi.fn(),
   reconcileNote: vi.fn(),
+  reserve: vi.fn(),
+  release: vi.fn(),
 }));
 vi.mock("@/lib/accounting/credit-line", () => ({
   checkCreditLineAvailable: mCredit.check,
   reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
+  reserveCredit: mCredit.reserve,
+  releaseCredit: mCredit.release,
 }));
 
 import { PATCH } from "@/app/api/v2/orders/route";

@@ -129,6 +129,21 @@ export async function PATCH(req:Request){
   return changed;
  });
  if(result.count!==1)return NextResponse.json({error:'The order changed. Refresh before acting.'},{status:409});
+ // Audit fix #7: release reserved credit on REJECTED so the balance is restored.
+ if(["REJECTED","CANCELLED"].includes(b.status) && order.hotelId){
+  try{
+   await prisma.$transaction(async tx=>{
+     const line = await tx.creditLine.findFirst({ where: { tenantId: order.tenantId, hotelId: order.hotelId!, deletedAt: null }, select: { id: true, used: true, limit: true } });
+     if(!line) return;
+     const amount = Number(order.subtotal ?? 0);
+     const clamped = Math.min(amount, Number(line.used));
+     if (clamped > 0) {
+      await tx.creditLine.update({ where: { id: line.id }, data: { used: { decrement: clamped } } });
+      await appendAuditEntry({ entityName: "CREDIT_LINE", entityId: line.id, actionType: "CREDIT_APPLIED", tenantId: order.tenantId, actorId: user.id, actorRole: user.platformRole, changes: { orderId: order.id, released: clamped, reason: b.status } }, tx);
+     }
+    });
+  }catch(releaseError){console.error("[credit-release] failed (order state already applied):",releaseError);}
+ }
  // Dispatch AFTER the transaction committed. A dispatch failure leaves the
  // intent pending (sentAt still null) and retryable; it never fails the release.
  if(releaseIntentId){try{await dispatchReleaseIntent(prisma,releaseIntentId);}catch{}}
