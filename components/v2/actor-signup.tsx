@@ -13,9 +13,17 @@ function OpenExistingWorkspace({ role }: { role: 'HOTEL' | 'SUPPLIER' }) {
     setError('');
     try {
       const response = await fetch('/api/v2/auth/workspace', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ role }) });
-      const body = await response.json().catch(() => null) as { href?: unknown } | null;
+      const body = await response.json().catch(() => null) as { href?: unknown; error?: unknown } | null;
       if (!response.ok || typeof body?.href !== 'string') {
-        setError('This signed-in account could not open that workspace. Sign out only if you need a different organization.');
+        if (body?.error === 'WORKSPACE_NOT_PROVISIONED' || body?.error === 'ROLE_MISMATCH' || body?.error === 'ROLE_NOT_BOUND_AT_SIGNUP') {
+          const review = await fetch('/api/v2/auth/identity-review', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ role }) }).catch(() => null);
+          const reviewBody = await review?.json().catch(() => null) as { reviewId?: unknown } | null;
+          setError(typeof reviewBody?.reviewId === 'string'
+            ? `This sign-in belongs to another workspace type. Identity review ${reviewBody.reviewId} was recorded; no records were changed. Contact support with this reference.`
+            : 'This sign-in could not be linked safely. Contact support with the signed-in email; no records were changed.');
+          return;
+        }
+        setError('This signed-in account could not open that workspace. Contact support if the signed-in account needs review.');
         return;
       }
       window.location.assign(body.href);

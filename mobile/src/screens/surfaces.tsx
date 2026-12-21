@@ -170,6 +170,11 @@ export function HomeSurface({
   onOpenAssistant,
   onOpenCount,
   onOpenFunding,
+  onSendRfq,
+  onStageCart,
+  rfqBusyProductId = null,
+  cartCount = 0,
+  rfqNote,
   refreshing,
   onRefresh,
   review = false,
@@ -180,6 +185,11 @@ export function HomeSurface({
   reorder?: ReorderSuggestion[] | null;
   onOpenProposal: (proposal: PhoneProposal) => void;
   onOpenTask: (task: PhoneTask) => void;
+  onSendRfq?: (productId: string, name: string, unit: string, quantity: number) => void;
+  onStageCart?: (productId: string, name: string, unit: string, quantity: number) => void;
+  rfqBusyProductId?: string | null;
+  cartCount?: number;
+  rfqNote?: string;
   onOpenCatalog?: () => void;
   onOpenStock?: () => void;
   onOpenAssistant?: () => void;
@@ -245,6 +255,8 @@ export function HomeSurface({
           <Ionicons name="chevron-forward" size={18} color={colors.muted} />
         </Pressable>
       ) : null}
+      {cartCount > 0 ? <Notice tone="special">{`${cartCount} · ${t("cart.summary.staged")}`}</Notice> : null}
+      {rfqNote ? <T kind="caption" tone="muted">{rfqNote}</T> : null}
       {reorder && reorder.length > 0 ? (
         <View style={{ gap: space.sm }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
@@ -256,15 +268,15 @@ export function HomeSurface({
           </View>
           <View style={{ gap: 8 }}>
             {reorder.map((suggestion) => (
-              <Pressable
+              <View
                 key={suggestion.productId}
-                onPress={() => onOpenCatalog?.()}
-                style={({ pressed }) => ({
+                style={{
                   flexDirection: "row", alignItems: "center", gap: 12,
                   borderRadius: 16, borderWidth: 1,
-                  borderColor: pressed ? colors.blue : colors.frame,
+                  borderColor: rfqBusyProductId === suggestion.productId ? colors.blue : colors.frame,
                   backgroundColor: colors.paperRaised, padding: 12,
-                })}
+                }}
+                testID={`reorder-row-${suggestion.productId}`}
               >
                 <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)" }}>
                   <Ionicons name="repeat-outline" size={19} color={colors.blue} />
@@ -277,7 +289,32 @@ export function HomeSurface({
                   <T kind="title">{String(suggestion.quantity)}</T>
                   <T kind="caption" tone="muted">{suggestion.unit}</T>
                 </View>
-              </Pressable>
+                {onStageCart ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => onStageCart(suggestion.productId, suggestion.name, suggestion.unit, suggestion.quantity)}
+                    style={({ pressed }) => ({ padding: 6, opacity: pressed ? 0.6 : 1 })}
+                    testID={`reorder-stage-${suggestion.productId}`}
+                  >
+                    <Ionicons name="basket-outline" size={20} color={colors.blue} />
+                  </Pressable>
+                ) : null}
+                {onSendRfq ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => onSendRfq(suggestion.productId, suggestion.name, suggestion.unit, suggestion.quantity)}
+                    disabled={rfqBusyProductId !== null}
+                    style={({ pressed }) => ({
+                      paddingHorizontal: 10, paddingVertical: 8,
+                      borderRadius: 999, backgroundColor: colors.blue,
+                      opacity: rfqBusyProductId !== null ? 0.5 : pressed ? 0.85 : 1,
+                    })}
+                    testID={`reorder-rfq-${suggestion.productId}`}
+                  >
+                    <T kind="caption" style={{ color: colors.onBlue }}>{rfqBusyProductId === suggestion.productId ? t("cart.sending") : t("cart.send")}</T>
+                  </Pressable>
+                ) : null}
+              </View>
             ))}
           </View>
         </View>

@@ -100,6 +100,15 @@ export default function PhoneLayout() {
       <Tabs.Screen name="assistant" options={{ href: null }} />
       <Tabs.Screen name="catalog" options={{ href: null }} />
       <Tabs.Screen name="stock" options={{ href: null }} />
+      {/* Hotel-only draft cart: device-staged lines, offline-safe, no server route. */}
+      <Tabs.Screen
+        name="cart"
+        options={{
+          title: t("nav.cart"),
+          href: tabs.some((tab) => tab.name === "cart" && tab.visible) ? undefined : null,
+          tabBarIcon: tabIcon("basket", "basket-outline"),
+        }}
+      />
       <Tabs.Screen name="count" options={{ href: null }} />
       <Tabs.Screen name="funding-task" options={{ href: null }} />
     </Tabs>

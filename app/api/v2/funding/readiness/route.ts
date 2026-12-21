@@ -11,6 +11,7 @@ import {
   type Verdict,
 } from "@/lib/funding/readiness-wizard";
 import { buildHandoff, credentialState, type FunderRoute } from "@/lib/funding/funder-handoff";
+import { countVerifiedReferralOnboardings } from "@/lib/funding/verified-onboardings";
 
 /**
  * Referral-only readiness wizard API.
@@ -121,16 +122,9 @@ function serialise(check: {
   };
 }
 
-/** Verified onboardings for the credential gate. Tenant-scoped, own records. */
-async function countVerifiedOnboardings(actor: Actor): Promise<number> {
-  const rows = await prisma.funderReadinessCheck.count({
-    where: {
-      tenantId: actor.tenantId,
-      deletedAt: null,
-      verifiedOnboardingAt: { not: null },
-    },
-  });
-  return rows;
+/** Verified Oliv onboardings for its API-credential evidence gate. */
+async function countVerifiedOnboardings(_actor: Actor): Promise<number> {
+  return countVerifiedReferralOnboardings();
 }
 
 /* ─────────────────────────────── GET ─────────────────────────────── */
@@ -250,6 +244,7 @@ export async function POST(req: Request) {
           tenantId: actor.tenantId,
           userId: actor.id,
           status: "CHECKLIST_STARTED",
+          providerKey: "oliv",
         },
         select: {
           id: true, status: true, route: true, verdict: true,

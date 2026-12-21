@@ -1,50 +1,73 @@
 import { NextResponse } from "next/server";
-import { auth, clerkClient, currentUser } from "@clerk/nextjs/server";
-import { getOnboardingActor } from "@/lib/v2-auth";
-import { prisma } from "@/lib/prisma";
-
-const publicRoles = ["HOTEL", "SUPPLIER"] as const;
+import { auth, currentUser } from "@clerk/nextjs/server";
+import { getExistingOnboardingActor } from "@/lib/v2-auth";
 
 /**
- * Creates the tenant/role/user record for an authenticated public signup.
+ * Opens an existing workspace for an already-authenticated public actor.
  *
- * The chosen role is passed explicitly to getOnboardingActor on every read.
- * Clerk's currentUser() is cached for the lifetime of a request; reading the
- * freshly written unsafeMetadata back through it returned the pre-write value
- * and made this endpoint answer 409 for both choices.
+ * Security boundary (owner directive 2026-12-21): this endpoint never creates
+ * an organization, role, permission or user record. The signup role is selected
+ * before Clerk authentication on /hotels/signup or /suppliers/signup and is
+ * provisioned only by the controlled /auth/complete handoff. A post-auth role
+ * switch is therefore impossible here, not merely rejected after the fact.
  */
 export async function POST(request: Request) {
   const { userId } = await auth();
   if (!userId) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+
   const body = await request.json().catch(() => null) as { role?: unknown } | null;
   const role = body?.role;
-  if (role !== "HOTEL" && role !== "SUPPLIER") return NextResponse.json({ error: "WORKSPACE_ROLE_REQUIRED" }, { status: 400 });
-
-  let existing;
-  let created;
-  try {
-    existing = await getOnboardingActor(role);
-    if (existing) {
-      return NextResponse.json({ href: existing.status === "PENDING_VERIFICATION" ? "/onboarding" : "/dashboard" });
-    }
-
-    const client = await clerkClient();
-    await client.users.updateUserMetadata(userId, { unsafeMetadata: { platformRole: role } });
-    created = await getOnboardingActor(role);
-  } catch {
-    return NextResponse.json({ error: "IDENTITY_SERVICE_UNAVAILABLE" }, { status: 503 });
+  if (role !== "HOTEL" && role !== "SUPPLIER") {
+    return NextResponse.json({ error: "WORKSPACE_ROLE_REQUIRED" }, { status: 400 });
   }
 
-  if (!created || !publicRoles.includes(created.platformRole as typeof publicRoles[number])) {
-    // A pre-existing row for this email that cannot be bound is a conflict,
-    // not a transient failure. The client shows a specific recovery path.
-    const clerkUser = await currentUser().catch(() => null);
-    const primary = clerkUser?.emailAddresses.find(address => address.id === clerkUser.primaryEmailAddressId);
-    const email = primary?.emailAddress.toLowerCase();
-    const conflicting = email
-      ? await prisma.user.findUnique({ where: { email }, select: { id: true } }).catch(() => null)
-      : null;
-    return NextResponse.json({ error: conflicting ? "WORKSPACE_ROLE_CONFLICT" : "WORKSPACE_NOT_CREATED" }, { status: 409 });
+  // Resolve an existing bound actor first. Platform/partner roles (notably an
+  // ADMIN account that originally started as a hotel) have their own dashboard
+  // and must never be dragged through a public HOTEL/SUPPLIER signup path.
+  const existingActor = await getExistingOnboardingActor(role).catch(() => null);
+  if (existingActor && !["HOTEL", "SUPPLIER"].includes(existingActor.platformRole)) {
+    return NextResponse.json({
+      href: existingActor.status === "PENDING_VERIFICATION" ? "/onboarding" : "/dashboard",
+      platformRole: existingActor.platformRole,
+      existingWorkspace: true,
+    });
   }
-  return NextResponse.json({ href: "/onboarding" });
+
+  // Read the signup-bound role without provisioning. currentUser() is already
+  // authenticated by Clerk; this comparison protects against opening the other
+  // public workspace type with an existing session.
+  const clerkUser = await currentUser().catch(() => null);
+  const signupRole = String(
+    (clerkUser?.unsafeMetadata as Record<string, unknown> | null)?.platformRole || "",
+  ).toUpperCase();
+  if (!signupRole) {
+    return NextResponse.json({
+      error: "ROLE_NOT_BOUND_AT_SIGNUP",
+      detail: "This session has no role recorded at signup. Start a hotel or vendor signup to bind the workspace type.",
+    }, { status: 409 });
+  }
+  if (signupRole !== role) {
+    return NextResponse.json({
+      error: "ROLE_MISMATCH",
+      detail: `Signup recorded role "${signupRole}" — this session cannot open the ${role} workspace.`,
+    }, { status: 403 });
+  }
+
+  const actor = existingActor;
+  if (!actor) {
+    return NextResponse.json({
+      error: "WORKSPACE_NOT_PROVISIONED",
+      detail: "No matching workspace is provisioned for this identity. Complete the controlled signup handoff or contact support.",
+    }, { status: 409 });
+  }
+  if (actor.platformRole !== role) {
+    return NextResponse.json({
+      error: "ROLE_MISMATCH",
+      detail: `This identity belongs to a ${actor.platformRole} workspace.`,
+    }, { status: 403 });
+  }
+
+  return NextResponse.json({
+    href: actor.status === "PENDING_VERIFICATION" ? "/onboarding" : "/dashboard",
+  });
 }

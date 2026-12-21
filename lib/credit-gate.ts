@@ -1,9 +1,13 @@
 import { rejectNativeFunding } from "@/lib/fintech/external-only";
 
 /**
- * HotelsVendors does not score credit or move a facility balance.
- * A licensed funder owns the limit. These entry points fail closed
- * before any database read or write.
+ * Legacy credit-gate entry points.
+ *
+ * HotelsVendors does not underwrite a facility or move money. A licensed funder
+ * owns the limit; the authoritative commitment ledger lives in
+ * `lib/accounting/credit-line.ts` and is called inside the order transaction.
+ * These positional helpers remain as fail-closed compatibility exports so old
+ * callers cannot accidentally acquire a native lending path.
  */
 export async function checkCreditLimit(
   _hotelId: string,

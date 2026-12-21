@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const m = vi.hoisted(() => ({
   actor: vi.fn(), orderCount: vi.fn(), orderFindMany: vi.fn(), rfqCount: vi.fn(), opportunityCount: vi.fn(), savingsAggregate: vi.fn(),
   productCount: vi.fn(), supplierCount: vi.fn(), shipmentCount: vi.fn(), fundingCount: vi.fn(), potentialAggregate: vi.fn(),
-  grantFindMany: vi.fn(), invoiceCount: vi.fn(), invoiceFindMany: vi.fn(), spendAggregate: vi.fn(), spendGroupBy: vi.fn(), hotelFindUnique: vi.fn(),
+  grantFindMany: vi.fn(), invoiceCount: vi.fn(), invoiceFindMany: vi.fn(), spendAggregate: vi.fn(), spendGroupBy: vi.fn(), creditLineFindMany: vi.fn(), creditReservationAggregate: vi.fn(),
 }));
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
@@ -13,7 +13,8 @@ vi.mock("@/lib/prisma", () => ({ prisma: {
   shipment: { count: m.shipmentCount }, factoringRequest: { count: m.fundingCount },
   invoice: { count: m.invoiceCount, findMany: m.invoiceFindMany },
   spendRecord: { aggregate: m.spendAggregate, groupBy: m.spendGroupBy },
-  hotel: { findUnique: m.hotelFindUnique },
+  creditLine: { findMany: m.creditLineFindMany },
+  creditReservation: { aggregate: m.creditReservationAggregate },
   rfqSupplierAccess: { findMany: m.grantFindMany },
 } }));
 
@@ -27,7 +28,8 @@ describe("dashboard role context", () => {
     [m.orderFindMany, m.invoiceFindMany, m.spendGroupBy].forEach((fn) => fn.mockResolvedValue([]));
     m.savingsAggregate.mockResolvedValue({ _sum: { realizedAmount: 0, verifiedAmount: 0, potentialSaving: 0 } });
     m.spendAggregate.mockResolvedValue({ _sum: { amount: 0 } });
-    m.hotelFindUnique.mockResolvedValue(null);
+    m.creditLineFindMany.mockResolvedValue([]);
+    m.creditReservationAggregate.mockResolvedValue({ _sum: { amount: 0, releasedAmount: 0 } });
     m.grantFindMany.mockResolvedValue([]);
     m.potentialAggregate.mockResolvedValue({ _sum: { potentialImpact: 0 } });
   });
@@ -49,7 +51,8 @@ describe("dashboard role context", () => {
       return Promise.resolve([]);
     });
     m.spendGroupBy.mockResolvedValue([{ category: "FOOD_BEVERAGE", year: 2026, month: 10, _sum: { amount: 125000 } }, { category: "FOOD_BEVERAGE", year: 2026, month: 11, _sum: { amount: 48000 } }]);
-    m.hotelFindUnique.mockResolvedValue({ creditLimit: "500000", creditUsed: "120000" });
+    m.creditLineFindMany.mockResolvedValue([{ limit: "500000", used: "0" }]);
+    m.creditReservationAggregate.mockResolvedValue({ _sum: { amount: "120000", releasedAmount: "0" } });
 
     // Freeze the clock mid-month: the reorder-window signal depends on how far into the month "now" is.
     vi.useFakeTimers({ toFake: ["Date"] });
@@ -59,7 +62,7 @@ describe("dashboard role context", () => {
     expect(payload.hotel).toMatchObject({
       stages: { awaitingApproval: 3, exceptions: 1 },
       spend: { current: 0 },
-      credit: { limit: 500000, used: 120000 },
+      credit: { limit: 500000, used: 120000, available: 380000, source: "RESERVATION_LEDGER" },
     });
     // series keeps the trailing window, newest month last
     expect(payload.hotel.spend.series).toHaveLength(2);

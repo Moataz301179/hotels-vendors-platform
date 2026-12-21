@@ -13,14 +13,39 @@ const m = vi.hoisted(() => ({
   facilityFindFirst: vi.fn(),
   orderItemFindFirst: vi.fn(),
   audit: vi.fn(),
+  scheduleFindFirst: vi.fn(),
+  invoiceFindFirstTx: vi.fn(),
+  createSchedule: vi.fn(),
+  postAllocation: vi.fn(),
+  postSettlement: vi.fn(),
+  scheduleCreate: vi.fn(),
+  postJournal: vi.fn(),
+  paymentAllocationCreate: vi.fn(),
+  paymentAllocationFindFirst: vi.fn(),
+  scheduleUpdate: vi.fn(),
+  releasePrincipal: vi.fn(),
+  allocationGroupBy: vi.fn(),
+  executeRaw: vi.fn(),
 }));
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
 vi.mock("@/lib/audit/tamper-proof", () => ({ appendAuditEntry: m.audit }));
+vi.mock("@/lib/accounting/credit-line", () => ({ releaseCreditPrincipal: m.releasePrincipal }));
+vi.mock("@/lib/accounting/schedule", () => ({
+  createSchedule: m.createSchedule,
+  postPaymentAllocation: m.postAllocation,
+  postScheduleSettlementJournal: m.postSettlement,
+}));
 vi.mock("@/lib/prisma", () => {
   const tx = {
     factoringRequest: { create: m.requestCreate, updateMany: m.requestUpdateMany },
-    invoice: { update: m.invoiceUpdate },
+    invoice: { update: m.invoiceUpdate, findFirst: m.invoiceFindFirstTx },
+    schedule: { findFirst: m.scheduleFindFirst, create: m.scheduleCreate, update: m.scheduleUpdate },
+    journalEntry: { findFirst: vi.fn(), create: vi.fn() },
+    chartOfAccount: { findMany: vi.fn() },
+    paymentAllocation: { findFirst: m.paymentAllocationFindFirst, create: m.paymentAllocationCreate, groupBy: m.allocationGroupBy },
+    accountingEvent: { create: vi.fn() },
+    $executeRaw: m.executeRaw,
   };
   return {
     prisma: {
@@ -49,6 +74,13 @@ describe("provider-controlled funding referral lifecycle", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     m.requestFindFirst.mockResolvedValue(null);
+    m.invoiceFindFirstTx.mockResolvedValue({ id: "invoice-1", hotelId: "hotel-1", total: 1000, orderId: "order-1" });
+    m.scheduleFindFirst.mockResolvedValue(null);
+    m.createSchedule.mockResolvedValue({ scheduleId: "schedule-1", scheduleType: "SCHEDULE_90", dueDate: new Date().toISOString(), amount: 1000, interestAccrued: 0, scheduleLines: [], idempotent: false });
+    m.postAllocation.mockResolvedValue({ allocationId: "allocation-1", remaining: 0, idempotent: false });
+    m.allocationGroupBy.mockResolvedValue([]);
+    m.postSettlement.mockResolvedValue({ entryId: "journal-1", lineIds: ["line-1", "line-2"] });
+    m.releasePrincipal.mockResolvedValue({ released: true, amount: 1000, remaining: 0, reservationId: "reservation-1" });
     // ETA-accepted invoice bound to its UUID — the factoring gate requires it.
     m.invoiceFindFirst.mockResolvedValue({
       id: "invoice-1",
@@ -153,6 +185,39 @@ describe("provider-controlled funding referral lifecycle", () => {
     const missingReference = await PATCH(request("PATCH", { id: "referral-1", status: "DISBURSED" }));
     expect(missingReference.status).toBe(400);
     expect(m.requestUpdateMany).not.toHaveBeenCalled();
+  });
+
+  it("creates the dated schedule exactly once when the funder approves", async () => {
+    m.actor.mockResolvedValue({ id: "funder-user", tenantId: "funder-tenant", factoringCompanyId: "funder-1", platformRole: "FACTORING" });
+    m.requestFindFirst.mockResolvedValue({ id: "referral-1", tenantId: "hotel-tenant", factoringCompanyId: "funder-1", status: "UNDER_REVIEW", invoiceId: "invoice-1", partnerResponse: JSON.stringify({ scheduleType: "SCHEDULE_180" }) });
+
+    const response = await PATCH(request("PATCH", { id: "referral-1", status: "APPROVED" }));
+
+    expect(response.status).toBe(200);
+    expect(m.createSchedule).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
+      tenantId: "hotel-tenant",
+      hotelId: "hotel-1",
+      invoiceId: "invoice-1",
+      fundingRequestId: "referral-1",
+      scheduleType: "SCHEDULE_180",
+      amount: 1000,
+      interestRate: 0.025,
+    }));
+  });
+
+  it("allocates settlement to principal, posts the close, and restores credit", async () => {
+    m.actor.mockResolvedValue({ id: "funder-user", tenantId: "funder-tenant", factoringCompanyId: "funder-1", platformRole: "FACTORING" });
+    m.requestFindFirst.mockResolvedValue({ id: "referral-1", tenantId: "hotel-tenant", factoringCompanyId: "funder-1", status: "DISBURSED", invoiceId: "invoice-1", partnerResponse: JSON.stringify({ scheduleType: "SCHEDULE_90" }) });
+    m.invoiceFindFirstTx.mockResolvedValue({ id: "invoice-1", hotelId: "hotel-1", total: 1000, orderId: "order-1" });
+    m.scheduleFindFirst.mockResolvedValue({ id: "schedule-1", hotelId: "hotel-1", amount: 1075, paidAmount: 0 });
+
+    const response = await PATCH(request("PATCH", { id: "referral-1", status: "SETTLED", externalReference: "provider-settlement-1" }));
+
+    expect(response.status).toBe(200);
+    expect(m.postAllocation).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ allocationType: "INTEREST", amount: 75 }));
+    expect(m.postAllocation).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ allocationType: "PRINCIPAL", amount: 1000 }));
+    expect(m.postSettlement).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ scheduleId: "schedule-1", principalAmount: 1000 }));
+    expect(m.releasePrincipal).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ orderId: "order-1", principalAmount: 1000, reason: "SETTLED" }));
   });
 
   it("never lets a hotel or supplier record a funder decision", async () => {

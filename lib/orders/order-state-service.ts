@@ -11,7 +11,11 @@
  *  - ETA-clearance for dispatch/delivery transitions
  *  - payment-guarantee defence in depth (conditional write predicate)
  *  - hash-chained AuditLog + network-ledger event in the SAME transaction
- *  - credit reservation at APPROVED/CONFIRMED and release on REJECTED/CANCELLED
+ *  - credit reservation at APPROVED only, release on REJECTED/CANCELLED
+ *    (audit W5: the code and these comments must say the same thing — the
+ *    funder acceptance path is the CONFIRMED guarantee event, not a
+ *    reservation path; audit W6: a non-ACTIVE CreditLine is refused here via
+ *    reserveCredit's CREDIT_LINE_INACTIVE throw, mapped to a 409 gate failure)
  *
  * This file never returns errors as exceptions to callers about RBAC;
  * callers pre-check with their richer RBAC layer and pass the final verdict.
@@ -19,8 +23,8 @@
 import type { Prisma } from "@prisma/client";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
-import { checkCreditLineAvailable,
-         reconcileCreditLineAfterCreditNote } from "@/lib/accounting/credit-line";
+import { reconcileCreditLineAfterCreditNote } from "@/lib/accounting/credit-line";
+import { assertNoOverdueSchedules } from "@/lib/accounting/credit-health";
 import { persistReleaseIntent } from "@/lib/procurement/release-outbox";
 import { orderActions } from "@/lib/v2-order-actions";
 
@@ -57,8 +61,9 @@ export type OrderStateGateFailure =
   | { ok: true; awaitingApproval?: boolean; remainingApproverIds?: string[] };
 
 /**
- * Pure-ish gate: validates that this actor may perform this transition and
- * that credit is available. Credit check calls DB via credit-line service.
+ * Transactional gate: validates the requested transition, ETA/guarantee
+ * evidence and credit commitment. It must be called inside the same
+ * transaction as the Order.status write.
  */
 export async function gateOrderTransition(
   tx: Tx,
@@ -73,7 +78,16 @@ export async function gateOrderTransition(
     return { ok: false, reason: "Your role cannot perform this order action", code: "ROLE_NOT_PERMITTED" };
   }
 
-  // Multi-approver path: record the delegation but do not transition yet.
+  // Serialize every lifecycle decision for this order against approval,
+  // rejection, funder acceptance and GRN completion. All order-keyed writers
+  // use the same 64-bit derivation so they share one advisory lock key space.
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${input.orderId}, 0))`;
+
+  // Multi-approver pre-check (audit fix #4): run as a *precheck* that records
+  // delegation, but DO NOT short-circuit the hard gates. Instead the caller
+  // passes approveOnly when the delegation is partial.
+  let awaitingApproval = false;
+  let remainingApproverIds: string[] | undefined;
   if (input.targetStatus === "APPROVED" && (input.requiredApproverIds?.length ?? 0) > 0) {
     const required = input.requiredApproverIds!.filter(Boolean);
     if (!required.includes(input.actor.id)) {
@@ -83,11 +97,13 @@ export async function gateOrderTransition(
     approved.add(input.actor.id);
     const remaining = required.filter(id => !approved.has(id));
     if (remaining.length > 0) {
-      return { ok: true, awaitingApproval: true, remainingApproverIds: remaining };
+      // Delegation recorded, but the hard gates for this transition still run.
+      awaitingApproval = true;
+      remainingApproverIds = remaining;
     }
   }
 
-  // 2. ETA gate for dispatch/delivery.
+  // ETA gate for dispatch/delivery (audit fix #4: now always runs).
   if (["IN_TRANSIT", "PARTIALLY_DELIVERED", "DELIVERED"].includes(input.targetStatus)) {
     const eta = await tx.invoice.findFirst({
       where: { orderId: input.orderId, tenantId: input.tenantId, deletedAt: null,
@@ -99,37 +115,57 @@ export async function gateOrderTransition(
     }
   }
 
-  // 3. Payment guarantee = funder credit availability (owner-recorded rule:
-  // the funder's pre-approved credit line IS the payment guarantee). One check
-  // serves both guarantee and credit hard stop: facility must be ACTIVE and
-  // available credit must cover the amount. The write predicate still carries
-  // paymentGuaranteed=true as defence in depth for concurrent revocation.
-  if (["APPROVED", "CONFIRMED", "IN_TRANSIT", "DELIVERED"].includes(input.targetStatus)) {
+  // Unified guarantee + credit gate. The per-order commitment is created once
+  // at APPROVED; later money-bearing transitions verify the recorded guarantee
+  // and reuse that commitment rather than reserving twice. reserveCredit
+  // enforces current, ACTIVE facility periods and maps every failure to a
+  // fail-closed gate result.
+  const creditStatuses = ["APPROVED", "CONFIRMED", "IN_TRANSIT", "DELIVERED"];
+  if (creditStatuses.includes(input.targetStatus)) {
     if (!input.hotelId) {
       return { ok: false, reason: "HOTEL_ASSIGNMENT_REQUIRED", code: "PAYMENT_GUARANTEE_REQUIRED" };
     }
-    // Evidence stamps set by the funder-acceptance route satisfy the guarantee
-    // presence check; credit availability is still checked (owner rule: the
-    // funder's pre-approved credit line IS the payment guarantee).
     const guaranteeOk = input.paymentGuaranteed || Boolean(input.guaranteeEvidence);
     const amount = Number(input.subtotal ?? 0);
     if (["CONFIRMED", "IN_TRANSIT", "DELIVERED"].includes(input.targetStatus) && !guaranteeOk) {
       return { ok: false, reason: "PAYMENT_GUARANTEE_REQUIRED", code: "PAYMENT_GUARANTEE_REQUIRED" };
     }
-    if (amount > 0) {
-      const credit = await checkCreditLineAvailable({
-        tenantId: input.tenantId, hotelId: input.hotelId,
-        poAmount: amount, actorId: input.actor.id, actorRole: input.actor.platformRole,
-      });
-      if (!credit.allowed) {
-        return { ok: false, reason: credit.reason ?? "PAYMENT_GUARANTEE_REQUIRED", code: "CREDIT_LINE_EXCEEDED" };
+    // APPROVED path: RESERVE now (audit fix #1, W5) — no separate check
+    // step; reserveCredit also refuses a non-ACTIVE line (W6).
+    // IN_TRANSIT/DELIVERED: guaranteed by the recorded evidence, not by a
+    // second reservation.
+    if (input.targetStatus === "APPROVED" && amount > 0) {
+      const { reserveCredit } = await import("@/lib/accounting/credit-line");
+      try {
+        await assertNoOverdueSchedules({ tenantId: input.tenantId, hotelId: input.hotelId! });
+        await reserveCredit(tx, {
+          tenantId: input.tenantId, hotelId: input.hotelId!,
+          amount, orderId: input.orderId,
+          actorId: input.actor.id, actorRole: input.actor.platformRole,
+        });
+      } catch (error) {
+        const code = error instanceof Error ? error.message : "";
+        if (code === "CREDIT_LINE_INACTIVE") {
+          return { ok: false, reason: "Credit facility is not ACTIVE", code: "CREDIT_LINE_EXCEEDED", detail: code };
+        }
+        if (code === "CREDIT_LINE_EXCEEDED") {
+          return { ok: false, reason: "Reserving this order would exceed available credit", code: "CREDIT_LINE_EXCEEDED", detail: code };
+        }
+        if (code === "CREDIT_LINE_NOT_FOUND") {
+          return { ok: false, reason: "No credit line provisioned for this hotel", code: "CREDIT_LINE_EXCEEDED", detail: code };
+        }
+        if (code === "OVERDUE_CREDIT_SCHEDULE") {
+          return { ok: false, reason: "An overdue repayment schedule blocks new commitments", code: "CREDIT_LINE_EXCEEDED", detail: code };
+        }
+        throw error;
       }
     }
   }
 
-  // 5. Rejected/CANCELLED reduce exposure via credit note path (advisory here;
-  //    actual reconcile runs in returns/disputes service).
-  return { ok: true };
+  return {
+    ok: true,
+    ...(awaitingApproval ? { awaitingApproval: true, remainingApproverIds } : {}),
+  };
 }
 
 function permittedActionsFor(actor: OrderStateActor, order: { status: string; paymentGuaranteed: boolean }): string[] {

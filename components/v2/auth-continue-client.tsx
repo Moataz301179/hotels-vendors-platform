@@ -21,11 +21,11 @@ export function AuthContinueClient() {
     fetch(`/api/v2/auth/handoff?returnTo=${encodeURIComponent(returnTo)}`, { signal: controller.signal })
       .then(async (response) => {
         const body = await response.json().catch(() => null) as { href?: unknown } | null;
-        router.replace(typeof body?.href === 'string' && body.href.startsWith('/') ? body.href : '/register?choose=1');
+        router.replace(typeof body?.href === 'string' && body.href.startsWith('/') ? body.href : '/auth/complete');
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'AbortError') return;
-        router.replace('/register?choose=1');
+        router.replace('/auth/complete');
       });
     return () => controller.abort();
   }, [isLoaded, isSignedIn, params, router]);

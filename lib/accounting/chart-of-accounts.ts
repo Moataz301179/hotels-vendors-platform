@@ -63,9 +63,6 @@ export async function seedChartOfAccounts(tx: Prisma.TransactionClient, tenantId
   }
 }
 
-const uniqueConstraint = (tenantId: string, hotelId?: string | null) =>
-  `${tenantId}|${hotelId ?? ""}`;
-
 /** Resolve account id(s) by accountType + tenant (+ optional hotel). Returns list. */
 export async function resolveAccountsByType(params: { tenantId: string; hotelId?: string | null; accountType: string }): Promise<CoaRow[]> {
   const { tenantId, hotelId, accountType } = params;
@@ -115,7 +112,10 @@ export interface PostJournalInput {
 }
 
 /** Post a balanced journal entry. Throws if unbalanced. Idempotent via (sourceType+sourceId) guard handled by caller. */
-export async function postJournal(params: PostJournalInput): Promise<{ entryId: string; lineIds: string[] }> {
+export async function postJournal(
+  params: PostJournalInput,
+  transaction?: Prisma.TransactionClient,
+): Promise<{ entryId: string; lineIds: string[] }> {
   const { tenantId, lines, description } = params;
   if (!lines.length) throw new Error("JOURNAL_REQUIRES_LINES");
 
@@ -129,7 +129,7 @@ export async function postJournal(params: PostJournalInput): Promise<{ entryId: 
   if (diff > 0.005) throw new Error(`JOURNAL_UNBALANCED debits=${debits.toFixed(2)} credits=${credits.toFixed(2)}`);
 
   const entryId = `JE-${Date.now().toString(36).toUpperCase()}`;
-  const created = await prisma.$transaction(async (tx) => {
+  const write = async (tx: Prisma.TransactionClient) => {
     const entry = await tx.journalEntry.create({
       data: {
         entryNumber: entryId,
@@ -169,6 +169,7 @@ export async function postJournal(params: PostJournalInput): Promise<{ entryId: 
       )
     );
     return { entry, lineRows };
-  });
+  };
+  const created = transaction ? await write(transaction) : await prisma.$transaction(write);
   return { entryId: created.entry.entryNumber, lineIds: created.lineRows.map((l) => l.id) };
 }

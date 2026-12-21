@@ -44,6 +44,8 @@ model Tenant {
   consolidatedInvoices              ConsolidatedInvoice[]
   consolidatedOrders                ConsolidatedOrder[]
   creditFacilities                  CreditFacility[]
+  funderIntegrationConfigs          FunderIntegrationConfig[]
+  identityConflictReviews           IdentityConflictReview[]
   creditLineApplications            CreditLineApplication[]
   creditTransactions                CreditTransaction[]
   deliveryZones                     DeliveryZone[]
@@ -303,6 +305,7 @@ model User {
   carts                          Cart?
   consentRecords                 ConsentRecord[]
   funderReadinessChecks          FunderReadinessCheck[]
+  identityConflictReviews        IdentityConflictReview[]
   conversations                  Conversation[]
   Notification                   Notification[]
   NotificationPreference         NotificationPreference[]
@@ -2626,6 +2629,60 @@ model ConsentRecord {
   funderReadinessChecks FunderReadinessCheck[]
 }
 
+/// Provider-neutral integration configuration for a licensed funder. Secrets
+/// live only in the server environment; this table stores an opaque credential
+/// reference and non-secret endpoint/capability metadata.
+model FunderIntegrationConfig {
+  id                 String   @id @default(cuid())
+  tenantId           String
+  providerKey        String
+  displayName        String
+  adapterType        String   @default("REST_API")
+  status             String   @default("PENDING")
+  credentialRef      String?
+  apiBaseUrl         String?
+  webhookPath        String?
+  capabilities       Json     @default("[]")
+  referralOnly       Boolean  @default(false)
+  lastVerifiedAt     DateTime?
+  lastError          String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  deletedAt          DateTime?
+  tenant             Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, providerKey])
+  @@index([tenantId, status])
+  @@index([providerKey])
+}
+
+/// Durable review queue for sign-in identities that resolve to an existing
+/// account of a different type. This records the conflict for an authorized
+/// operator and never moves, deletes or re-roles an account automatically.
+model IdentityConflictReview {
+  id                 String   @id @default(cuid())
+  tenantId           String?
+  userId             String?
+  clerkUserId        String
+  email              String
+  requestedRole      String
+  existingRole       String
+  status             String   @default("PENDING_REVIEW")
+  reason             String   @default("SIGNUP_ROLE_CONFLICT")
+  requestedMetadata  Json?
+  reviewedById       String?
+  reviewedAt         DateTime?
+  resolutionNote     String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  user               User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  tenant             Tenant?  @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([clerkUserId])
+  @@index([email])
+}
+
 /// Referral-only readiness checklist for an introduction to a licensed funder.
 ///
 /// HotelsVendors records the member's self-declared answers, the readiness
@@ -2642,6 +2699,9 @@ model FunderReadinessCheck {
   userId         String
   /// HOTEL routes to Purchase Financing; SUPPLIER routes to Sales Financing.
   platformRole   PlatformRole
+  /// Partner whose referral produced this onboarding. Oliv is the current
+  /// referral-only provider; direct API providers bypass this handoff.
+  providerKey    String        @default("oliv")
   /// PURCHASE_FINANCING | SALES_FINANCING
   route          String
   /// Version of the checklist wording the member saw.
@@ -2695,6 +2755,7 @@ model FunderReadinessCheck {
   @@index([tenantId, status])
   @@index([tenantId, platformRole])
   @@index([userId, route])
+  @@index([providerKey, verifiedOnboardingAt])
   @@index([verifiedOnboardingAt])
   @@index([deletedAt], map: "FunderReadinessCheck_deleted_idx")
 }
@@ -3859,6 +3920,7 @@ enum ActionType {
   DISCLOSURE_REVOKED
   // Supplier lifecycle events on a submitted quote.
   WITHDRAWN
+  IDENTITY_CONFLICT_REVIEW
 }
 
 enum EntityName {
@@ -5482,6 +5544,26 @@ model CreditLine {
 
   @@index([tenantId, hotelId])
   @@index([hotelId])
+}
+
+/// One durable credit commitment per order. `amount` is the reservation and
+/// `releasedAmount` is the portion already returned to availability. The
+/// unique orderId is the idempotency key shared by every approval path.
+model CreditReservation {
+  id             String    @id @default(cuid())
+  tenantId       String
+  hotelId        String
+  orderId        String    @unique
+  creditLineId   String
+  amount         Decimal   @db.Decimal(14, 2)
+  releasedAmount Decimal   @default(0) @db.Decimal(14, 2)
+  status         String    @default("ACTIVE") // ACTIVE | CONSUMED | RELEASED
+  reservedAt     DateTime  @default(now())
+  releasedAt     DateTime?
+  updatedAt      DateTime  @updatedAt
+
+  @@index([tenantId, hotelId, status])
+  @@index([creditLineId])
 }
 
 model Schedule {

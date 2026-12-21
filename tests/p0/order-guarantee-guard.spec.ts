@@ -38,17 +38,27 @@ vi.mock("@/lib/prisma", () => ({
 const mCredit = vi.hoisted(() => ({
   check: vi.fn(),
   reconcileNote: vi.fn(),
+  reserve: vi.fn(),
 }));
 vi.mock("@/lib/accounting/credit-line", () => ({
-  checkCreditLineAvailable: mCredit.check,
   reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
+  reserveCredit: mCredit.reserve,
 }));
 
 import { PATCH } from "@/app/api/v2/orders/route";
 
+// Audit W1: the gate runs on the transaction client, so the invoice lookup
+// lives on the tx object now.
 const tx = {
   order: { updateMany: m.updateMany },
   invoice: { findFirst: m.invoice },
+  creditLine: { findFirst: vi.fn().mockResolvedValue(null) },
+  creditReservation: {
+    findUnique: vi.fn().mockResolvedValue(null),
+    aggregate: vi.fn().mockResolvedValue({ _sum: { amount: null, releasedAmount: null } }),
+  },
+  creditLine: { findMany: vi.fn().mockResolvedValue([]), findFirst: vi.fn().mockResolvedValue(null) },
+  $executeRaw: vi.fn().mockResolvedValue(1),
 };
 
 function patch(status: string, body: Record<string, unknown> = {}) {
@@ -65,13 +75,14 @@ describe("order G10 payment-guarantee guard (defence in depth)", () => {
     m.permission.mockResolvedValue(undefined);
     m.audit.mockResolvedValue({});
     m.ledger.mockResolvedValue({});
-    m.transaction.mockImplementation((fn: any) => fn(tx));
+    m.transaction.mockImplementation((fn: (client: typeof tx) => unknown) => fn(tx));
     m.updateMany.mockResolvedValue({ count: 1 });
     m.persist.mockResolvedValue({ id: "intent-1" });
     m.orderActions.mockReturnValue(["CONFIRMED"]); // isolate the guard from action-policy changes
     m.actor.mockResolvedValue({ id: "hotel-user", tenantId: "hotel-a", supplierId: null, platformRole: "HOTEL", role: "GM" });
     m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", supplierId: "supplier-a", status: "APPROVED", paymentGuaranteed: false, requesterId: "buyer-1", approvalPolicySnapshot: null, approvals: [] });
     m.invoice.mockResolvedValue({ id: "invoice-1" });
+    mCredit.reserve.mockResolvedValue({ reserved: true, usedAfter: 100, limit: 1_000_000 });
     mCredit.check.mockResolvedValue({ allowed: true, state: { limit: 1000, used: 0, available: 1000 } });
     mCredit.reconcileNote.mockResolvedValue({ reconciled: true });
   });
@@ -82,7 +93,9 @@ describe("order G10 payment-guarantee guard (defence in depth)", () => {
     // Package 1: the gate returns {error, detail} — the code name is the contract.
     const body = await response.json();
     expect(body.error).toBe("PAYMENT_GUARANTEE_REQUIRED");
-    expect(m.transaction).not.toHaveBeenCalled();
+    // Audit W1: the gate now runs inside the caller's transaction — the
+    // contract is that the conditional status write never executes.
+    expect(m.updateMany).not.toHaveBeenCalled();
   });
 
   it("conditional write carries the guarantee guard so concurrent revocation cannot slip through", async () => {

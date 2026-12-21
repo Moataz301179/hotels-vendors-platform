@@ -6,6 +6,7 @@ const m = vi.hoisted(() => ({
   order: vi.fn(),
   invoice: vi.fn(),
   permission: vi.fn(),
+  authority: vi.fn(),
   transaction: vi.fn(),
   updateMany: vi.fn(),
   audit: vi.fn(),
@@ -16,7 +17,7 @@ const m = vi.hoisted(() => ({
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: m.actor }));
 vi.mock("@/lib/auth/rbac", () => ({ requirePermission: m.permission, PermissionDeniedError }));
-vi.mock("@/lib/auth/v2-authority", () => ({ evaluateV2Authority: vi.fn() }));
+vi.mock("@/lib/auth/v2-authority", () => ({ evaluateV2Authority: m.authority }));
 vi.mock("@/lib/audit/tamper-proof", () => ({ appendAuditEntry: m.audit }));
 vi.mock("@/lib/procurement/network-transaction-ledger", () => ({ appendNetworkTransactionEvent: m.ledger }));
 vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: vi.fn() }));
@@ -28,18 +29,30 @@ vi.mock("@/lib/procurement/release-outbox", () => ({
 const mCredit = vi.hoisted(() => ({
   check: vi.fn(),
   reconcileNote: vi.fn(),
+  reserve: vi.fn(),
 }));
 vi.mock("@/lib/accounting/credit-line", () => ({
-  checkCreditLineAvailable: mCredit.check,
   reconcileCreditLineAfterCreditNote: mCredit.reconcileNote,
+  reserveCredit: mCredit.reserve,
 }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: { order: { findFirst: m.order }, invoice: { findFirst: m.invoice }, $transaction: m.transaction },
+  prisma: {
+    order: { findFirst: m.order },
+    schedule: { count: vi.fn().mockResolvedValue(0) },
+    $transaction: m.transaction,
+  },
 }));
 
 import { PATCH } from "@/app/api/v2/orders/route";
 
-const tx = { order: { updateMany: m.updateMany } };
+// Audit W1: the gate runs on the transaction client, so invoice/credit lookups
+// live on the tx object now.
+const tx = {
+  order: { updateMany: m.updateMany },
+  invoice: { findFirst: m.invoice },
+  creditReservation: { findUnique: vi.fn().mockResolvedValue(null) },
+  $executeRaw: vi.fn().mockResolvedValue(1),
+};
 const futureDelivery = new Date(Date.now() + 86_400_000).toISOString();
 
 function patch(status: string) {
@@ -54,12 +67,14 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
   beforeEach(() => {
     vi.resetAllMocks();
     m.permission.mockResolvedValue(undefined);
+    m.authority.mockResolvedValue({ allowed: true });
     m.audit.mockResolvedValue({});
     m.ledger.mockResolvedValue({});
-    m.transaction.mockImplementation((fn: any) => fn(tx));
+    m.transaction.mockImplementation((fn: (client: typeof tx) => unknown) => fn(tx));
     m.updateMany.mockResolvedValue({ count: 1 });
     m.actor.mockResolvedValue({ id: "supplier-user", tenantId: "supplier-tenant", supplierId: "supplier-a", platformRole: "SUPPLIER", role: "CLERK" });
     m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", hotelId: "hotel-1", supplierId: "supplier-a", status: "CONFIRMED", paymentGuaranteed: true, requesterId: "buyer-1", subtotal: "100", approvalPolicySnapshot: null, approvals: [] });
+    mCredit.reserve.mockResolvedValue({ reserved: true, usedAfter: 100, limit: 1_000_000 });
     mCredit.check.mockResolvedValue({ allowed: true, state: { limit: 1_000_000, used: 0, available: 1_000_000 } });
     mCredit.reconcileNote.mockResolvedValue({ reconciled: true });
   });
@@ -71,7 +86,9 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
 
     expect(response.status).toBe(409);
     const body = await response.json(); expect(body.error).toBe("ETA_CLEARANCE_REQUIRED");
-    expect(m.transaction).not.toHaveBeenCalled();
+    // Audit W1: the gate runs inside the caller's transaction now — the
+    // contract is that the conditional status write never executes.
+    expect(m.updateMany).not.toHaveBeenCalled();
   });
 
   it("scopes the ETA clearance lookup to the order and tenant", async () => {
@@ -92,5 +109,20 @@ describe("order ETA clearance gate (UX-004 / QA-003 / state-machine gates)", () 
 
     expect(response.status).toBe(200);
     expect(m.transaction).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes the caller transaction into credit reservation instead of using a global client", async () => {
+    m.actor.mockResolvedValue({ id: "hotel-user", tenantId: "hotel-a", platformRole: "HOTEL", role: "GM" });
+    m.order.mockResolvedValue({ id: "order-a", tenantId: "hotel-a", hotelId: "hotel-1", supplierId: "supplier-a", status: "PENDING_APPROVAL", paymentGuaranteed: false, requesterId: "buyer-1", subtotal: "250", approvalPolicySnapshot: null, approvals: [] });
+
+    const response = await patch("APPROVED");
+
+    expect(response.status).toBe(200);
+    expect(mCredit.reserve).toHaveBeenCalledWith(tx, expect.objectContaining({
+      tenantId: "hotel-a",
+      hotelId: "hotel-1",
+      orderId: "order-a",
+      amount: 250,
+    }));
   });
 });

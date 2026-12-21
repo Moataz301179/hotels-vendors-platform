@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { evaluateFactoringGate } from "@/lib/fintech/factoring-gate";
+import { createSchedule, postPaymentAllocation, postScheduleSettlementJournal } from "@/lib/accounting/schedule";
+import { releaseCreditPrincipal } from "@/lib/accounting/credit-line";
 
 const visibleRoles = ["HOTEL", "SUPPLIER", "FACTORING", "ADMIN"];
 const transitions: Record<string, string[]> = {
@@ -150,6 +152,10 @@ export async function POST(req: Request) {
   // ── /GATE ──
 
   const invoiceTotal = Number(invoice.total ?? 0);
+  const scheduleType = body.scheduleType === undefined ? "SCHEDULE_90" : body.scheduleType;
+  if (scheduleType !== "SCHEDULE_90" && scheduleType !== "SCHEDULE_180") {
+    return NextResponse.json({ error: "SCHEDULE_TYPE_INVALID" }, { status: 400 });
+  }
   const requestedAmount = body.requestedAmount === undefined ? invoiceTotal : Number(body.requestedAmount);
   if (!Number.isFinite(requestedAmount) || requestedAmount <= 0 || requestedAmount > invoiceTotal) {
     return NextResponse.json({ error: "Requested amount must be positive and cannot exceed the verified invoice total." }, { status: 400 });
@@ -168,7 +174,7 @@ export async function POST(req: Request) {
         resolvedBufferBps: gate.price.resolvedBufferBps,
         convertedToCash: gate.price.scenario === "CREDIT_ONLY",
         bufferAmount: gate.price.bufferAmount,
-        partnerResponse: JSON.stringify({ lifecycle: "REFERRAL_RECORDED", recordedAt: new Date().toISOString() }),
+        partnerResponse: JSON.stringify({ lifecycle: "REFERRAL_RECORDED", recordedAt: new Date().toISOString(), scheduleType }),
       },
     });
     await tx.invoice.update({ where: { id: invoice.id }, data: { factoringStatus: "OFFERED", factoringCompanyId: company.id } });
@@ -240,6 +246,27 @@ export async function PATCH(req: Request) {
       },
     });
     if (updated.count !== 1) return false;
+    // The approved repayment schedule is computed and stored at the financial
+    // event, not at settlement. This runs in the same transaction as the
+    // provider status change and is idempotent per referral.
+    if (body.status === "APPROVED" && request.invoiceId) {
+      const evidence = parseProviderEvidence(request.partnerResponse) as { scheduleType?: unknown };
+      const storedScheduleType = evidence.scheduleType === "SCHEDULE_180" ? "SCHEDULE_180" : "SCHEDULE_90";
+      const invoice = await tx.invoice.findFirst({
+        where: { id: request.invoiceId, tenantId: request.tenantId, deletedAt: null },
+        select: { id: true, hotelId: true, total: true },
+      });
+      if (!invoice?.hotelId || invoice.total == null) throw new Error("SCHEDULE_INVOICE_NOT_FOUND");
+      await createSchedule(tx, {
+        tenantId: request.tenantId,
+        hotelId: invoice.hotelId,
+        invoiceId: invoice.id,
+        fundingRequestId: request.id,
+        scheduleType: storedScheduleType,
+        amount: Number(invoice.total),
+        interestRate: storedScheduleType === "SCHEDULE_180" ? 0.025 : 0,
+      });
+    }
     await appendAuditEntry({
       entityName: "FACTORING_REQUEST",
       entityId: request.id,
@@ -249,6 +276,43 @@ export async function PATCH(req: Request) {
       actorRole: actor.platformRole,
       changes: { from: request.status, to: body.status, externalReference: providerEvidence.externalReference ?? null, funderDiscountRate, funderAdvanceRate, funderMembershipDiscount },
     }, tx);
+    if (body.status === "SETTLED" && request.invoiceId) {
+      const [schedule, invoice] = await Promise.all([
+        tx.schedule.findFirst({ where: { fundingId: request.id, tenantId: request.tenantId, deletedAt: null }, select: { id: true, hotelId: true, amount: true, paidAmount: true } }),
+        tx.invoice.findFirst({ where: { id: request.invoiceId, tenantId: request.tenantId, deletedAt: null }, select: { orderId: true, total: true } }),
+      ]);
+      if (schedule?.hotelId && invoice) {
+        const alreadyAllocated = await tx.paymentAllocation.groupBy({
+          by: ["allocationType"],
+          where: { paymentId: request.id, scheduleId: schedule.id },
+          _sum: { amount: true },
+        });
+        const allocated = Object.fromEntries(alreadyAllocated.map((row) => [row.allocationType, Number(row._sum.amount ?? 0)]));
+        const invoicePrincipal = Number(invoice.total ?? 0);
+        const scheduleTotal = Number(schedule.amount ?? 0);
+        const interestTotal = Math.max(0, scheduleTotal - invoicePrincipal);
+        const interestDue = Math.max(0, interestTotal - (allocated.INTEREST ?? 0));
+        const principalDue = Math.max(0, invoicePrincipal - (allocated.PRINCIPAL ?? 0));
+        const settlementAmount = interestDue + principalDue;
+
+        if (settlementAmount > 0) {
+          if (interestDue > 0) {
+            await postPaymentAllocation(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, paymentId: request.id, scheduleId: schedule.id, allocationType: "INTEREST", amount: interestDue });
+          }
+          if (principalDue > 0) {
+            await postPaymentAllocation(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, paymentId: request.id, scheduleId: schedule.id, allocationType: "PRINCIPAL", amount: principalDue });
+          }
+          if (principalDue > 0) {
+            await postScheduleSettlementJournal(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, scheduleId: schedule.id, paymentId: request.id, principalAmount: principalDue });
+          }
+          // Only principal restores credit; interest never increases the
+          // hotel's available facility.
+          if (invoice.orderId && principalDue > 0) {
+            await releaseCreditPrincipal(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, orderId: invoice.orderId, principalAmount: principalDue, actorId: actor.id, actorRole: actor.platformRole, reason: "SETTLED" });
+          }
+        }
+      }
+    }
     return true;
   });
   if (!changed) return NextResponse.json({ error: "FUNDING_REFERRAL_CHANGED" }, { status: 409 });

@@ -6,6 +6,17 @@ import { ensureHotelOwnerRole } from "@/lib/auth/hotel-owner-role";
 import { redirect } from "next/navigation";
 
 export async function getActor(): Promise<User | null> {
+  // Local-only scenario seam. It is never active in production and accepts
+  // only an explicit scratch-database marker set by the sandbox runner.
+  if (
+    process.env.NODE_ENV !== "production"
+    && process.env.HV_CREDIT_SANDBOX_DATABASE === "hv_credit_sandbox"
+    && process.env.HV_CREDIT_SANDBOX_ACTOR_ID
+  ) {
+    return prisma.user.findFirst({
+      where: { id: process.env.HV_CREDIT_SANDBOX_ACTOR_ID, status: "ACTIVE", deletedAt: null },
+    });
+  }
   return getActorInternal(false);
 }
 
@@ -21,6 +32,16 @@ export async function getActor(): Promise<User | null> {
  */
 export async function getOnboardingActor(roleHint?: "HOTEL" | "SUPPLIER"): Promise<User | null> {
   return getActorInternal(true, roleHint);
+}
+
+/**
+ * Resolve an already-provisioned onboarding actor without creating a tenant,
+ * role, permission or user row. Authenticated workspace-opening endpoints use
+ * this function; provisioning remains confined to the sign-up completion
+ * handoff.
+ */
+export async function getExistingOnboardingActor(roleHint?: "HOTEL" | "SUPPLIER"): Promise<User | null> {
+  return getActorInternal(true, roleHint, false);
 }
 
 async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUPPLIER", provision = true): Promise<User | null> {
