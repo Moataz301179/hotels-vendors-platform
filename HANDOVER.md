@@ -1,5 +1,14 @@
 # HotelsVendors — Production-Ready Handover
 
+## Credit lifecycle production-path repair — 2026-12-21
+
+- **Source revision:** branch `codex/credit-lifecycle-sandbox-20261221`; auth boundary `5d5de1e7`; credit/schedule repair `f8e5f2ae`; no push, merge, deployment, production migration or PM2 change in this pass.
+- **Changed scope:** added `CreditReservation` as a durable per-order commitment ledger; moved facility and order locking into the reservation transaction; unified order/rejection/funder/GRN writers on `hashtextextended(orderId, 0)`; made release and partial-principal release idempotent; made the workspace-opening API read-only; removed the post-auth role picker and completed signup-role binding; corrected `redirect()` handling in `/auth/complete`; wired the dated schedule into funder approval; wired settlement allocation and principal-only credit replenishment; added callable drift, freshness and overdue guards; extended the release schema gate for `CreditLine`, `CreditReservation`, `Schedule` and `PaymentAllocation`.
+- **Verification evidence:** `npx tsc --noEmit` clean; Prisma schema valid; P0 suite 242 files / 1,240 tests pass; isolated PostgreSQL suite 3 files / 10 tests pass against `postgresql://127.0.0.1/hv_credit_sandbox` (credit reservation, dated schedules and procurement lifecycle); the production-path sandbox runner calls the real order route and credit service and passes 13/13 with exact numeric assertions; targeted ESLint clean; `git diff --check` clean.
+- **What remains unverified:** the credit-health drift/staleness functions are callable and tested but not connected to a live funder webhook because no verified funder adapter or credentials exist; the HOVIN device flow, browser/Clerk acceptance and same-SHA CI were not rerun in this pass; the scratch DB was provisioned with `prisma db push`, so it does not by itself prove production migration history or table parity; the reported `pss.alexandria@gmail.com` conflict row is absent from the named local scratch DB and must still be checked against the actual login environment without deleting or changing data by guesswork.
+- **Preserved work:** unrelated uncommitted UI edits in `app/(marketing)/investors/page.tsx` and `components/marketing/about-content.tsx` were left untouched and excluded from `f8e5f2ae`.
+- **Exact next action:** push the two isolated commits only with owner release direction, open/update the draft PR with the schema gate evidence, require green same-SHA `build` and `chromium`, verify the target login database read-only, then apply the additive migration and deploy only through the governed workflow with a verified restorable backup.
+
 ## Receiving completeness candidate — 2026-12-19
 
 - **Source revision:** branch `feat/receiving-completeness` from `1f2623c2ba85fc18ac6604395a5ea3b8a050de51`; candidate commit pending.
