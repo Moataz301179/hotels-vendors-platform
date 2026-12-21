@@ -1,5 +1,12 @@
 # HotelsVendors — Production-Ready Handover
 
+## Green same-SHA CI — 2026-12-21
+
+- **Verified SHA:** `8bbb3085df1c1c1a9f23a084dda4bd226fade603` on draft PR #153.
+- **GitHub checks:** `build` pass 4m13s; `chromium` pass 2m44s; `mobile-gates` pass 1m4s; `parallel-diagnostics` auth/tenancy, build/release, data integrity, frontend, procurement and quality all pass. EAS Android/iOS jobs are intentionally skipped by the manual/tag-driven workflow.
+- **PR:** https://github.com/Moataz301179/hotels-vendors-platform/pull/153 — open, mergeable, ready for review.
+- **Scope:** this proves the branch build, browser suite, mobile gates and diagnostics on the exact published SHA. It does not prove the unapplied Neon migration, the live production runtime, or a live funder API call.
+
 ## Production credit-table audit — 2026-12-21
 
 - **Read-only Neon result:** the database referenced by `.env.local` (`neondb`, production endpoint) has no `CreditLine`, `Schedule`, `PaymentAllocation`, `CreditReservation`, `FunderIntegrationConfig` or `IdentityConflictReview` tables. Production migration history ends at `20261219160000_quote_withdrawn_audit_enum`.
