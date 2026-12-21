@@ -145,9 +145,9 @@ export async function createSchedule(
  */
 export async function postScheduleSettlementJournal(
   tx: Prisma.TransactionClient,
-  params: { tenantId: string; hotelId: string; scheduleId: string; paymentId: string; amount: number },
+  params: { tenantId: string; hotelId: string; scheduleId: string; paymentId: string; principalAmount: number },
 ): Promise<{ entryId: string; lineIds: string[] }> {
-  if (!Number.isFinite(params.amount) || params.amount <= 0) throw new Error("SETTLEMENT_AMOUNT_INVALID");
+  if (!Number.isFinite(params.principalAmount) || params.principalAmount <= 0) throw new Error("SETTLEMENT_AMOUNT_INVALID");
   const account = async (code: string) => tx.chartOfAccount.findFirst({
     where: { tenantId: params.tenantId, hotelId: null, code, deletedAt: null },
     select: { id: true },
@@ -159,10 +159,10 @@ export async function postScheduleSettlementJournal(
     date: new Date(),
     sourceType: "SCHEDULE_SETTLED",
     sourceId: params.paymentId,
-    description: `Schedule ${params.scheduleId} settled. Funder payable and receivable closed for ${params.amount} EGP.`,
+    description: `Schedule ${params.scheduleId} settled. Funder payable and receivable closed for ${params.principalAmount} EGP.`,
     lines: [
-      { accountId: apFunder.id, side: "DEBIT", amount: params.amount, narration: "AP funder cleared on settlement." },
-      { accountId: arFunder.id, side: "CREDIT", amount: params.amount, narration: "Funder receivable cleared on settlement." },
+      { accountId: apFunder.id, side: "DEBIT", amount: params.principalAmount, narration: "AP funder cleared on settlement." },
+      { accountId: arFunder.id, side: "CREDIT", amount: params.principalAmount, narration: "Funder receivable cleared on settlement." },
     ],
   }, tx);
 }

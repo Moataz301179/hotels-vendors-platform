@@ -66,7 +66,7 @@ describe("per-order credit commitment ledger", () => {
       reserved: true,
       idempotent: false,
       reservationId: "reservation-a",
-      usedAfter: 0,
+      usedAfter: 250,
       limit: 1_000,
     });
     expect(m.lock).toHaveBeenCalledTimes(2);
@@ -116,7 +116,7 @@ describe("per-order credit commitment ledger", () => {
       facility({ id: "line-b", limit: 500, validTo: new Date("2026-07-01T00:00:00Z") }),
     ]);
     m.aggregateReservations.mockResolvedValue({ _sum: { amount: 1_200, releasedAmount: 0 } });
-    await expect(reserve(250)).resolves.toMatchObject({ limit: 1_500, usedAfter: 1_200 });
+    await expect(reserve(250)).resolves.toMatchObject({ limit: 1_500, usedAfter: 1_450 });
 
     m.findLines.mockResolvedValue([]);
     m.findAnyLine.mockResolvedValue({ id: "suspended" });

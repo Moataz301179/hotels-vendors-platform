@@ -277,17 +277,38 @@ export async function PATCH(req: Request) {
       changes: { from: request.status, to: body.status, externalReference: providerEvidence.externalReference ?? null, funderDiscountRate, funderAdvanceRate, funderMembershipDiscount },
     }, tx);
     if (body.status === "SETTLED" && request.invoiceId) {
-      const schedule = await tx.schedule.findFirst({ where: { fundingId: request.id, tenantId: request.tenantId, deletedAt: null }, select: { id: true, hotelId: true, amount: true, paidAmount: true } });
-      if (schedule?.hotelId) {
-        const remaining = Math.max(0, Number(schedule.amount) - Number(schedule.paidAmount));
-        if (remaining > 0) {
-          await postPaymentAllocation(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, paymentId: request.id, scheduleId: schedule.id, allocationType: "PRINCIPAL", amount: remaining });
-          await postScheduleSettlementJournal(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, scheduleId: schedule.id, paymentId: request.id, amount: remaining });
-          // Settlement principal restores available credit through the
-          // per-order commitment ledger, not by mutating a facility balance.
-          const orderId = await tx.invoice.findFirst({ where: { id: request.invoiceId, tenantId: request.tenantId }, select: { orderId: true } });
-          if (orderId?.orderId) {
-            await releaseCreditPrincipal(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, orderId: orderId.orderId, principalAmount: remaining, actorId: actor.id, actorRole: actor.platformRole, reason: "SETTLED" });
+      const [schedule, invoice] = await Promise.all([
+        tx.schedule.findFirst({ where: { fundingId: request.id, tenantId: request.tenantId, deletedAt: null }, select: { id: true, hotelId: true, amount: true, paidAmount: true } }),
+        tx.invoice.findFirst({ where: { id: request.invoiceId, tenantId: request.tenantId, deletedAt: null }, select: { orderId: true, total: true } }),
+      ]);
+      if (schedule?.hotelId && invoice) {
+        const alreadyAllocated = await tx.paymentAllocation.groupBy({
+          by: ["allocationType"],
+          where: { paymentId: request.id, scheduleId: schedule.id },
+          _sum: { amount: true },
+        });
+        const allocated = Object.fromEntries(alreadyAllocated.map((row) => [row.allocationType, Number(row._sum.amount ?? 0)]));
+        const invoicePrincipal = Number(invoice.total ?? 0);
+        const scheduleTotal = Number(schedule.amount ?? 0);
+        const interestTotal = Math.max(0, scheduleTotal - invoicePrincipal);
+        const interestDue = Math.max(0, interestTotal - (allocated.INTEREST ?? 0));
+        const principalDue = Math.max(0, invoicePrincipal - (allocated.PRINCIPAL ?? 0));
+        const settlementAmount = interestDue + principalDue;
+
+        if (settlementAmount > 0) {
+          if (interestDue > 0) {
+            await postPaymentAllocation(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, paymentId: request.id, scheduleId: schedule.id, allocationType: "INTEREST", amount: interestDue });
+          }
+          if (principalDue > 0) {
+            await postPaymentAllocation(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, paymentId: request.id, scheduleId: schedule.id, allocationType: "PRINCIPAL", amount: principalDue });
+          }
+          if (principalDue > 0) {
+            await postScheduleSettlementJournal(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, scheduleId: schedule.id, paymentId: request.id, principalAmount: principalDue });
+          }
+          // Only principal restores credit; interest never increases the
+          // hotel's available facility.
+          if (invoice.orderId && principalDue > 0) {
+            await releaseCreditPrincipal(tx, { tenantId: request.tenantId, hotelId: schedule.hotelId, orderId: invoice.orderId, principalAmount: principalDue, actorId: actor.id, actorRole: actor.platformRole, reason: "SETTLED" });
           }
         }
       }

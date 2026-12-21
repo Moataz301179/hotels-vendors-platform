@@ -159,7 +159,7 @@ export async function reserveCredit(
   return {
     reserved: true,
     idempotent: false,
-    usedAfter: facility.committed,
+    usedAfter: facility.committed + amount,
     limit: facility.limit,
     reservationId: reservation.id,
   };
