@@ -10,10 +10,14 @@ import type { MessageKey } from "../i18n/messages";
  * gallery consume this model, so the preview cannot drift from production.
  * Tabs are classified by receiving/procurement state, never by consumer
  * commerce functions (the rejected Home/Catalog/Orders/Alerts/Account strip).
+ *
+ * `cart` is the hotel-side device draft cart (offline-safe staging on the
+ * phone only, no server route). It is classified as a procurement staging
+ * surface the hotel clerk touches during receiving, not a consumer basket.
  */
 export type IconName = ComponentProps<typeof Ionicons>["name"];
 
-export type ReceivingTabName = "index" | "work" | "orders" | "alerts" | "handoff";
+export type ReceivingTabName = "index" | "work" | "orders" | "cart" | "alerts" | "handoff";
 
 export interface ReceivingTab {
   name: ReceivingTabName;
@@ -39,6 +43,12 @@ export function receivingTabs({ workspace, canAlert, unread }: TabModelInput): R
       name: "index",
       titleKey: isHotel ? "nav.inbound" : "nav.today",
       on: "cube", off: "cube-outline",
+      visible: isHotel,
+    },
+    {
+      name: "cart",
+      titleKey: "nav.cart",
+      on: "basket", off: "basket-outline",
       visible: isHotel,
     },
     {
