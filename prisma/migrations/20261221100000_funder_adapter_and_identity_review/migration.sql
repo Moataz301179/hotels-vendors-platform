@@ -59,3 +59,8 @@ CREATE INDEX IF NOT EXISTS "IdentityConflictReview_email_idx"
   ON "IdentityConflictReview"("email");
 
 ALTER TYPE "ActionType" ADD VALUE IF NOT EXISTS 'IDENTITY_CONFLICT_REVIEW';
+
+ALTER TABLE "FunderReadinessCheck"
+  ADD COLUMN IF NOT EXISTS "providerKey" TEXT NOT NULL DEFAULT 'oliv';
+CREATE INDEX IF NOT EXISTS "FunderReadinessCheck_providerKey_verifiedOnboardingAt_idx"
+  ON "FunderReadinessCheck"("providerKey", "verifiedOnboardingAt");

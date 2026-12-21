@@ -2699,6 +2699,9 @@ model FunderReadinessCheck {
   userId         String
   /// HOTEL routes to Purchase Financing; SUPPLIER routes to Sales Financing.
   platformRole   PlatformRole
+  /// Partner whose referral produced this onboarding. Oliv is the current
+  /// referral-only provider; direct API providers bypass this handoff.
+  providerKey    String        @default("oliv")
   /// PURCHASE_FINANCING | SALES_FINANCING
   route          String
   /// Version of the checklist wording the member saw.
@@ -2752,6 +2755,7 @@ model FunderReadinessCheck {
   @@index([tenantId, status])
   @@index([tenantId, platformRole])
   @@index([userId, route])
+  @@index([providerKey, verifiedOnboardingAt])
   @@index([verifiedOnboardingAt])
   @@index([deletedAt], map: "FunderReadinessCheck_deleted_idx")
 }
