@@ -1,0 +1,24 @@
+# EAS resolves the git root. HOVIN lives in mobile/, so exclude every web-only
+# artefact and dependency tree; dependencies are installed on the build worker.
+node_modules/
+mobile/node_modules/
+.next/
+.next/**
+mobile/.expo/
+mobile/dist/
+docs/
+public/
+data/
+recovery-reports/
+hv-shots/
+.impeccable/
+tests/
+scripts/
+app/
+components/
+lib/
+prisma/
+emails/
+coverage/
+*.log
+.DS_Store
