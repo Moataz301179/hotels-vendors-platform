@@ -1,5 +1,62 @@
 # HotelsVendors — Production-Ready Handover
 
+## HOVIN audit, cold-chain fix and TestFlight build — 2026-12-22
+
+- **Audit:** ran the `hv-adaptive-audit-loop` mobile/HOVIN pillar with a read-only
+  adversarial auditor plus independent verification. It found three CRITICALs
+  and eight HIGHs; the fixes are in `06c3e7818`.
+- **CRITICAL fixes:** property isolation (PhoneActor now carries `hotelId` and
+  every receiving read/write is scoped to it); cold-chain control implementing
+  the recorded bands (2-4 GREEN, 4.1-6.0 HOLD requiring a recorded condition
+  note, >6.0 REJECT, 6.0 HOLD, 6.1 REJECT); mandatory photo evidence.
+- **HIGH fixes:** removed the inverted ETA gate from the GRN route (a receipt
+  required the invoice the receipt is matched against; the ETA gate belongs at
+  the funding boundary); declared iOS/Android location permissions; added a 20s
+  request timeout; the offline queue now preserves an already-uploaded evidence
+  id; implemented the supplier quote-response screen; made the receipt busy guard
+  actually latch.
+- **Brand:** HOVIN icon, adaptive icon, wordmark and splash recoloured from the
+  old blue to the recorded brand purple `#7A4E9C`; theme accent moved from green
+  `#0A7517` to the same purple.
+- **Tests:** new `tests/p0/hovin-cold-chain-control.spec.ts` (band boundaries,
+  RED cannot be waived, HOLD requires a note) and
+  `tests/p0/hovin-property-isolation.spec.ts` (actor carries hotelId, every
+  receiving file scopes by it, no tenant-only fallback). 247 files / 1,262 tests
+  pass; mobile 9 files / 36 tests pass; production build and palette guard pass;
+  same-SHA CI green.
+- **App Store rejection and fix:** build 10 was rejected with ITMS-90683 for a
+  missing `NSMotionUsageDescription` (a linked SDK references CoreMotion). Added
+  motion, photo-library and Face ID purpose strings to `app.json` and the
+  checked-in `Info.plist` (`ef85c2f3b`).
+- **Version correction:** App Store Connect already held build 23, while EAS's
+  remote version state was at 10, so uploaded 11 was accepted by EAS but never
+  registered. Set the EAS iOS build number to 24, producing build 25.
+- **iOS result (verified by App Store Connect API):** build **25**,
+  `processingState = VALID`, `expired = false`, `internalBuildState =
+  IN_BETA_TESTING`, `externalBuildState = READY_FOR_BETA_SUBMISSION`. App ID
+  6835421009. Submission `ef334636-9345-4bf7-b35b-ebf283febf38`, EAS build
+  `381cc03b-3883-4dc0-9b39-1e5e4b63ca73`.
+- **EAS credential fixed:** the stored individual key `3469Z7PKU6` was invalid
+  for uploads. The Team key `X6BS4C35VS` (issuer
+  `4e98ce2a-0977-459d-a34f-49b2dd985a03`) verified against Apple's API and is
+  now assigned to EAS Submit. Key file lives outside the repo at
+  `~/keys/AuthKey_X6BS4C35VS.p8`; never commit it.
+- **EAS archive fixed:** EAS clones from the git root, so every upload carried
+  the whole web repo (630 MB). A committed root `.easignore` (`f221cacef`)
+  excludes web-only artefacts; the archive is now ~306 MB and uploads succeed.
+- **Android:** production AAB `312f851f` was built on the audited commit and
+  exists in EAS, but Play submission requires a Google service-account JSON that
+  is not present on this machine or the VPS. Owner confirmed the Play account
+  may still need creating/verification, so this is **parked by owner direction**.
+- **Still open (MEDIUM/LOW from the audit):** delivery code lacks Trip ID and
+  state revalidation; no automatic retry/backoff or network listener; session
+  expiry has no re-auth flow; the barcode scan does not bind to an order line;
+  unused demo surfaces remain; old green/blue literals remain in inactive
+  screens.
+- **Exact next action:** install build 25 from TestFlight on the owner's iPhone
+  and run device acceptance (sign-in, receiving with photo + GPS + temperature,
+  supplier quote response, assistant), then continue with the MEDIUM items.
+
 ## Public pages rebuild and production release — 2026-12-21
 
 - **Source revision:** `main` at `3214a89af` (web) with a follow-up `578bf4957`
