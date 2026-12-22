@@ -51,6 +51,10 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>HOVIN records where a goods receipt was captured so the receiving evidence can be tied to the delivery location.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>HOVIN uses the device motion sensor only to detect orientation while a receiver photographs a goods receipt; no motion data is stored or transmitted.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>HOVIN lets a receiver attach a photograph of the delivered goods as receiving evidence. The server removes photo metadata before the file is stored.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>HOVIN uses the camera to photograph a goods receipt while a hotel receiver records what arrived. The server removes photo metadata before the file is stored.</string>
 	<key>NSFaceIDUsageDescription</key>
