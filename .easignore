@@ -22,3 +22,8 @@ emails/
 coverage/
 *.log
 .DS_Store
+mobile/ios/Pods/
+mobile/ios/Pods/**
+mobile/ios/build/
+mobile/ios/build/**
+mobile/hovin-outbox/
