@@ -19,7 +19,7 @@ future changes to this codebase.
 
 ## When to load this skill
 
-- Any change to DB schema (`db/schema.ts`), Drizzle config (`drizzle.config.json`),
+- Any change to DB schema (`db/schema.ts`), Drizzle config (`drizzle.config.ts`),
   or `.env.local` (Neon connection).
 - Any auth/SSO change (`app/(auth)/`, Clerk provider, middleware).
 - Any new module under `lib/auth/`, `lib/eta/`, `lib/fintech/`, `lib/ai/`, `lib/inventory/`,
@@ -133,9 +133,9 @@ future changes to this codebase.
 
 1. `db/index.ts`: Drizzle + `pg` Pool (node-postgres) or `@neondatabase/serverless` (Neon HTTP) — both supported.
 2. `.env.local`: `DATABASE_URL=postgresql://user:***@pg.neon.tech/hotels_vendors?sslmode=require` (user-provided real URL).
-3. `drizzle.config.json`: `schema: "./db/schema.ts"`, `dialect: "postgresql"`.
+3. `drizzle.config.ts`: reads `DATABASE_URL` from the environment, `schema: "./db/schema.ts"`, `dialect: "postgresql"`.
 4. Schema: `db/schema.ts` — 16 core B2B tables (vendors mapped to `clerk_org_id`, users to `clerk_user_id`).
-5. Migration: `npx drizzle-kit push --config drizzle.config.json` (verified: `[✓] Changes applied`).
+5. Migration: `npx drizzle-kit push --config drizzle.config.ts` (verified: `[✓] Changes applied`).
 6. Auth: Clerk Provider (`app/layout.tsx`) + `/login`, `/register`, `/sso-callback` routes.
 7. SSO: `AuthenticateWithRedirectCallback` handles `#/sso-callback` correctly.
 8. Security: no `localStorage` role state (`components/app/role-context.tsx` removed/deprecated per G2).
@@ -154,7 +154,7 @@ future changes to this codebase.
 
 ## Proven pitfalls (imperative rules)
 
-- `drizzle.config.json`: must point to `"./db/schema.ts"`, not `"./src/db/schema.ts"` (stale boilerplate trap).
+- `drizzle.config.ts`: must point to `"./db/schema.ts"`, not `"./src/db/schema.ts"` (stale boilerplate trap).
 - `.env.local`: change `DATABASE_URL` from `localhost` to `pg.neon.tech` for production deployment; never commit masked (`***`) without real URL.
 - `db/index.ts`: uses `drizzle-orm/node-postgres` + `pg` Pool (not `neon-http` by default — `node-postgres` works with any PostgreSQL, including Neon; switch to `@neondatabase/serverless` if the user's deployment target requires HTTP driver).
 - `store.tsx`: never import DB modules (`~/db`) from client (`"use client"`) — `pg` pulls `pgpass/lib/index.js` into browser bundle and breaks Turbopack. Use `/api/v1/` routes for client data access; server-side DB queries belong in API route handlers or server actions (`"use server"`).
