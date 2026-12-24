@@ -7,6 +7,10 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['tests/integration/**/*.spec.ts'],
+    // All integration files share one scratch database and seed global
+    // permission rows; parallel files race on those upserts. Run files and
+    // tests sequentially.
+    fileParallelism: false,
     sequence: { sequential: true },
     testTimeout: 30_000,
   },

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { buildParLevelSuggestions, type DeliveryLine, type ProductMeta } from "@/lib/procurement/par-levels";
+import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 
 const WINDOW_DAYS = 90;
 const BUYER_ROLES = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK", "PURCHASING_MANAGER"];
@@ -11,7 +12,9 @@ const BUYER_ROLES = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECE
  * read-only, hotel-scoped. The suggestion arithmetic ships as basis text so
  * the phone never shows a number it cannot explain.
  */
-export async function GET() {
+export async function GET(request: Request) {
+  const limited = await mobileRateLimit(request);
+  if (limited) return limited;
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   if (actor.platformRole !== "HOTEL" || !BUYER_ROLES.includes(actor.role)) {

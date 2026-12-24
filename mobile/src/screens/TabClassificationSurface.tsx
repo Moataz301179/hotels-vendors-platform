@@ -13,7 +13,7 @@ import { T, Wordmark } from "../components/ui";
  * authenticated `(phone)` layout renders — so this preview cannot drift.
  */
 const FRAMES: { workspace: "hotel" | "supplier" | "carrier-code"; labelKey: MessageKey; hint: string }[] = [
-  { workspace: "hotel", labelKey: "nav.inbound", hint: "Receipt queue · Inspection · Variances · AP handoff" },
+  { workspace: "hotel", labelKey: "nav.inbound", hint: "Receipts · Inspection · Variances · AP handoff" },
   { workspace: "supplier", labelKey: "nav.requests", hint: "RFQs · Fulfilment · Activity" },
   { workspace: "carrier-code", labelKey: "nav.shipments", hint: "Shipments · Activity" },
 ];

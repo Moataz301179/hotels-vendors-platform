@@ -3053,6 +3053,10 @@ model Notification {
   channel   NotificationChannel
   subject   String?
   body      String?
+  /// Durable deep-link target for in-app alerts. Additive nullable columns;
+  /// existing rows simply have no target.
+  targetType String?
+  targetId   String?
   readAt    DateTime?
   sentAt    DateTime?
   createdAt DateTime            @default(now())

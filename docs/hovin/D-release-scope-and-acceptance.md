@@ -1,6 +1,8 @@
 # HOVIN Mobile — Prioritized Release Scope & Acceptance Criteria (D)
 
 > Companion to A/B/C. This is the proposed first release; broad rebuild starts only after owner approval of the prototype.
+>
+> **Scope change effective 2026-12-24 (English-only initial production release):** Arabic translations, RTL layouts and Arabic-specific UI/device testing are deferred until after the initial production release and are **non-blocking**. Translation-ready architecture is preserved; the Arabic experience is not implemented now. See `HOVIN-ENGINEERING-RECOVERY-REPORT.md` §4.1 and §9.
 
 ## 1. Release scope
 
@@ -14,7 +16,7 @@
 6. Supplier: acknowledge (`CONFIRMED`) and dispatch (`IN_TRANSIT`, ETA-gated).
 7. Hotel: receiving queue → line receipt → discrepancies → GRN with idempotency and offline outbox.
 8. In-app notifications list → authorized task navigation.
-9. English + Arabic RTL, loading/empty/error/denied/offline/conflict states.
+9. **English only** launch and loading/empty/error/denied/offline/conflict states. Arabic translations and RTL layouts are deferred post-initial-release (translation-ready `i18n` seam preserved).
 10. Durable drafts for RFQ/quote/receipt; no false server-confirmed state offline.
 
 ### P1 — hardening
@@ -30,6 +32,7 @@
 
 ### Out of scope for the first release
 
+- Arabic translations, RTL layouts and Arabic-specific UI/device testing (deferred until after the initial production release; translation-ready architecture preserved).
 - Carrier, funder, administrator mobile workspaces.
 - Catalog governance, bulk administration, permission configuration, complex financial setup, deep analytics (web-only).
 - Any dependency upgrade (Expo SDK 54 stays).
@@ -48,7 +51,7 @@
 | 8 | Offline draft recovery without false completion | Draft labelled "not sent"; no local "approved/received" |
 | 9 | Receiving quantities, partial delivery, discrepancies | GRN line items + order status transitions |
 | 10 | Device notification → authorized task navigation | Delivery receipt + navigation (blocked until push contract exists) |
-| 11 | English/Arabic RTL and representative real-device checks | Screenshots in both languages on iOS + Android |
+| 11 | English-only representative real-device checks (Arabic/RTL deferred, non-blocking) | English screenshots on iOS + Android; translation-ready `i18n` seam intact |
 | 12 | Exact branch/commit, changed files, commands, outcomes, remaining gaps reported | This document updated with the run report |
 
 ## 3. Prototype approval gate

@@ -27,5 +27,21 @@ export default function Quotes() {
   if (phase === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => void load()} />;
   if (!quotes) return <ScreenState title={phase === "error" ? t("state.error") : t("state.loading")} action={phase === "error" ? t("action.retry") : undefined} onPress={() => void load()} />;
   const scoped = rfqId ? quotes.filter((quote) => quote.rfq.id === rfqId) : quotes;
-  return <QuotesSurface quotes={scoped.map((quote) => ({ reference: quote.reference, unitPrice: quote.unitPrice, currency: quote.currency }))} requestName={rfqId ? name || rfqId.slice(0, 8) : undefined} />;
+  return (
+    <QuotesSurface
+      quotes={scoped.map((quote) => ({
+        reference: quote.reference,
+        unitPrice: quote.unitPrice,
+        currency: quote.currency,
+        quantity: quote.quantity,
+        deliveryFee: quote.deliveryFee,
+        taxAmount: quote.taxAmount,
+        leadTimeDays: quote.leadTimeDays,
+        productName: quote.rfq.product?.name ?? null,
+        totalCost: quote.cost?.totalCost ?? null,
+        totalCostState: quote.cost?.totalCostState ?? "INCOMPLETE",
+      }))}
+      requestName={rfqId ? name || rfqId.slice(0, 8) : undefined}
+    />
+  );
 }

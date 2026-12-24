@@ -15,7 +15,7 @@ export function Wordmark({ width = 132 }: { width?: number }) {
       source={wordmark}
       accessibilityLabel="HOVIN"
       resizeMode="contain"
-      style={{ width, height: width * (49 / 132), backgroundColor: "transparent" }}
+      style={{ width, height: width * (276 / 900), backgroundColor: "transparent" }}
     />
   );
 }
@@ -101,8 +101,10 @@ export function Button({
   testID?: string;
 }) {
   const surface = useContext(PanSurfaceContext);
-  const blackType = tone === "blue" || tone === "chrome";
+  // Blue fill needs light type; the light chrome fill needs dark type.
+  const lightTypeOnBlueFill = tone === "blue";
   const quietOnLight = tone === "quiet" && surface === "light";
+  const darkTypeOnLightFill = tone === "chrome" || quietOnLight;
   return (
     <Pressable
       accessibilityRole="button"
@@ -122,10 +124,10 @@ export function Button({
     >
       <Text
         allowFontScaling
-        style={blackType
+        style={lightTypeOnBlueFill
           ? onBlueType
           : [typeScale.body, {
-            color: quietOnLight ? colors.inkOnWhite : colors.ink,
+            color: darkTypeOnLightFill ? colors.inkOnWhite : colors.ink,
             fontFamily: fonts.bodyRegular,
             fontWeight: "400",
           }]}
@@ -293,11 +295,33 @@ export function Notice({ children, tone = "paper" }: { children: string; tone?: 
   );
 }
 
-export function ScreenState({ title, action, onPress }: { title: string; action?: string; onPress?: () => void }) {
+export function ScreenState({
+  title,
+  detail,
+  action,
+  onPress,
+  secondaryLabel,
+  onSecondary,
+}: {
+  title: string;
+  detail?: string;
+  action?: string;
+  onPress?: () => void;
+  secondaryLabel?: string;
+  onSecondary?: () => void;
+}) {
   return (
     <View style={{ flex: 1, backgroundColor: colors.paperDeep, padding: space.lg, justifyContent: "center", gap: space.md }}>
       <T kind="title">{title}</T>
-      {action && onPress ? <Button label={action} onPress={onPress} /> : null}
+      {detail ? (
+        <T kind="caption" tone="muted">
+          {detail}
+        </T>
+      ) : null}
+      {action && onPress ? <Button label={action} onPress={onPress} testID="state-primary" /> : null}
+      {secondaryLabel && onSecondary ? (
+        <Button label={secondaryLabel} onPress={onSecondary} tone="quiet" testID="state-secondary" />
+      ) : null}
     </View>
   );
 }

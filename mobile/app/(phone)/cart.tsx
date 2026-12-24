@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { Modal, Pressable, ScrollView, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import * as Crypto from "expo-crypto";
 import { HovinApiError, type CatalogProduct } from "../../src/api/hovin";
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
@@ -11,6 +10,7 @@ import {
   clearLines,
   convertToRfqs,
   removeLine,
+  rfqIdempotencyKey,
   type CartLine,
 } from "../../src/screens/cart-model";
 import { Button, Notice, ScreenState, T } from "../../src/components/ui";
@@ -72,7 +72,8 @@ export default function Cart() {
     setBusyProductId(line.productId);
     setNote(undefined);
     try {
-      const rfq = await phone.client().createRfq(line.productId, line.quantity, Crypto.randomUUID());
+      const key = rfqIdempotencyKey(line.productId, line.quantity, line.stagedAt);
+      const rfq = await phone.client().createRfq(line.productId, line.quantity, key);
       const remaining = lines.filter((l) => l.productId !== line.productId);
       await persist(remaining);
       phone.refresh().catch(() => undefined);

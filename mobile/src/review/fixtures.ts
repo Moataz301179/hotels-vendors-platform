@@ -149,8 +149,24 @@ export const reviewAnonymousQuotes: AnonymousQuote[] = reviewQuotes.map((quote, 
   quantity: 40,
   unitPrice: quote.unitPrice,
   currency: quote.currency,
-  deliveryFee: 0,
-  taxAmount: 0,
+  deliveryFee: 25,
+  taxAmount: 14,
   leadTimeDays: 3,
   rfq: { id: "rfq-1", product: { name: "Jasmine rice 5kg" } },
+  // First offer has a server-known total; the second stays INCOMPLETE so the UI must not invent one.
+  cost: index === 0 ? { totalCost: 3479, totalCostState: "KNOWN" as const } : { totalCost: null, totalCostState: "INCOMPLETE" as const },
+}));
+
+/** Review surface payload: full quote facts, including the honest INCOMPLETE total. */
+export const reviewQuotesForSurface = reviewAnonymousQuotes.map((quote) => ({
+  reference: quote.reference,
+  unitPrice: quote.unitPrice,
+  currency: quote.currency,
+  quantity: quote.quantity,
+  deliveryFee: quote.deliveryFee,
+  taxAmount: quote.taxAmount,
+  leadTimeDays: quote.leadTimeDays,
+  productName: quote.rfq.product?.name ?? null,
+  totalCost: quote.cost?.totalCost ?? null,
+  totalCostState: quote.cost?.totalCostState ?? "INCOMPLETE",
 }));

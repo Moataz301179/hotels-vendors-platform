@@ -2,8 +2,11 @@ import { NextResponse } from "next/server";
 import { getActor } from "@/lib/v2-auth";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { confirmDeliveryCode, ensureDeliveryCode, loadSession, type PhoneActor } from "@/lib/mobile/phone-work";
+import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 
 export async function GET(request: Request) {
+  const limited = await mobileRateLimit(request);
+  if (limited) return limited;
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   const phone = actor as PhoneActor;
@@ -17,6 +20,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const limited = await mobileRateLimit(request, "financial");
+  if (limited) return limited;
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   const phone = actor as PhoneActor;

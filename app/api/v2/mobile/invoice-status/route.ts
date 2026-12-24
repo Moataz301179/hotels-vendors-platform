@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getActor } from "@/lib/v2-auth";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { prisma } from "@/lib/prisma";
+import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 
 const invoiceReadRoles = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER"];
 
@@ -20,6 +21,8 @@ const querySchema = z.object({
  * crosses the mobile boundary.
  */
 export async function GET(request: Request) {
+  const limited = await mobileRateLimit(request);
+  if (limited) return limited;
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   if (actor.platformRole !== "HOTEL" || !invoiceReadRoles.includes(actor.role)) {

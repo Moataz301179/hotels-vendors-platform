@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { getActor } from "@/lib/v2-auth";
 import { loadPhoneOrder, loadSession, type PhoneActor } from "@/lib/mobile/phone-work";
+import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 
-export async function GET(_request: Request, context: { params: Promise<{ orderId: string }> }) {
+export async function GET(request: Request, context: { params: Promise<{ orderId: string }> }) {
+  const limited = await mobileRateLimit(request);
+  if (limited) return limited;
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   const phone = actor as PhoneActor;
