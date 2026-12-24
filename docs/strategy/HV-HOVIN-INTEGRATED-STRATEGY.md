@@ -56,3 +56,11 @@ onboarding → admin verification → catalogue submission/review → sealed RFQ
 ## 4. Execution protocol
 
 On every session: read this strategy + the Master Backlog + Decision Log + Verification Register before acting. Work the backlog top-down by priority, inspect → evidence → gap → implement → test (unit + integration + regression) → verify workflow → record. Update the Verification Register with command + result + evidence for every claim. Blocked items stay `BLOCKED` with the exact owner/external dependency, never silently dropped.
+
+## 5. Update — cycle 2026-12-24 (G-12, G-05, G-06, G-02)
+
+- **G-12** budget-inheritance module repaired (typed queries, cycle-safe resolution, explicit drop-view semantics).
+- **G-05** Solver supplier-performance briefs now compute private scorecards from recorded orders/GRNs/disputes/invoices with confidence and insufficient-data honesty.
+- **G-06** tenant-scoped consolidated procurement & financial report added with per-property drill-down, currency-partitioned states, and explicit unavailable dimensions.
+- **G-02** additive Accounts Payable lifecycle added (`Payable` table/enum migration, validation vs accepted GRN value, approval states/roles, discrepancy hold, credit-note/payment reconciliation from confirmed records, audit + idempotency). No payment initiation; no internal credit engine.
+- Release status unchanged: no push/merge/migration application/deploy/submission; production remains owner-gated. See `docs/execution/ASTRA-6.3-EXCELLENCE-HANDOVER.md` for the handover.

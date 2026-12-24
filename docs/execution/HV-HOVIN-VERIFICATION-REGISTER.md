@@ -36,3 +36,20 @@ Every `COMPLETED — VERIFIED` claim in the backlog must have a row here with co
 - Every new route/service: add a test under `tests/p0/` (contract) and, where DB semantics matter, under `tests/integration/`.
 - Every release claim: run `npx tsc --noEmit -p tsconfig.json`, `npm test`, `cd mobile && npx tsc --noEmit && npx vitest run`, and `HV_RUN_DB_INTEGRATION=1 npx vitest run --config vitest.integration.config.ts`.
 - Every production claim: must include live `/api/health` JSON with `sourceCommit` + `releaseId` and a same-SHA deployment record; staging output alone is insufficient.
+
+## D. Cycle 2026-12-24 (second cycle: G-12, G-05, G-06, G-02)
+
+| ID | Claim | Command | Result | Artifact |
+|---|---|---|---|---|
+| V-21 | Baseline re-verified | `git branch --show-current; git rev-parse HEAD; git status --porcelain` | `hovin/recovery-audit-20261222` @ `c6aedf4e5`, clean, 8 ahead / 0 behind `origin/main` | git |
+| V-22 | G-12 inheritance repair | `npx vitest run tests/p0/budget-inheritance.spec.ts` | **8 tests PASS** | `tests/p0/budget-inheritance.spec.ts` |
+| V-23 | G-05 supplier performance | `npx vitest run tests/p0/solver-supplier-performance.spec.ts` | **6 tests PASS** | `tests/p0/solver-supplier-performance.spec.ts` |
+| V-24 | G-06 consolidated reporting | `npx vitest run tests/p0/consolidated-reporting.spec.ts` | **6 tests PASS** | `tests/p0/consolidated-reporting.spec.ts` |
+| V-25 | G-02 AP lifecycle | `npx vitest run tests/p0/payables-lifecycle.spec.ts` | **16 tests PASS** | `tests/p0/payables-lifecycle.spec.ts` |
+| V-26 | AP migration SQL validity | apply `prisma/migrations/20261224150000_accounts_payable/migration.sql` to empty disposable PG; query `information_schema`/`pg_indexes`/`pg_type` | `payable_table=1`, `indexes=7`, `enum=1` | shell output |
+| V-27 | Fresh migration-built DB + integration regression | `HV_TEST_DATABASE_URL=…hovin_verify_scratch bash scripts/setup-test-db.sh` (90 migrations) then `HV_RUN_DB_INTEGRATION=1 npx vitest run --config vitest.integration.config.ts` | 90 migrations recorded; `payable_exists=true`; **9 files / 53 tests PASS** | shell output |
+| V-28 | Root TypeScript + full suite | `npx tsc --noEmit -p tsconfig.json && npm test` | PASS; **255 files / 1334 tests PASS** (+4 files / +36 tests) | vitest output |
+| V-29 | Mobile regression | `cd mobile && npx tsc --noEmit && npx vitest run`; `npm run test:mobile-source` | PASS; 13 files / 57 tests PASS; validator PASS | vitest output |
+| V-30 | Production web build | `SESSION_SECRET=<ephemeral> npm run build` | PASS; palette guard PASS (1980 rules, 22 CSS); commit `c6aedf4e5` | shell output |
+| V-31 | AP/payment external limits | design + code inspection | Payment initiation/confirmation via PSP **BLOCKED (external)**; line-level partial-invoice matching **NOT STARTED** (`Invoice` has no line items); no payment marked paid by HV code — only existing Payment rows with `status=PAID`+`paidAt` count | `lib/accounting/payables.ts` |
+| V-32 | Mobile consumer of new APIs | design decision | no mobile code change required this cycle; new APIs are shared and web-consumable; mobile UI consumers **NOT CONFIRMED** (out of scope; mobile scope not expanded) | decision D-015 |
