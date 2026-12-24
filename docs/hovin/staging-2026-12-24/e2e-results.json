@@ -1,0 +1,22 @@
+[
+  {
+    "label": "supplier cannot read buyer order",
+    "ok": true,
+    "evidence": "status=404"
+  },
+  {
+    "label": "supplier mobile orders isolated",
+    "ok": true,
+    "evidence": "count=0"
+  },
+  {
+    "label": "buyer order detail hides pre-invoice supplier",
+    "ok": true,
+    "evidence": "supplierName=unchanged"
+  },
+  {
+    "label": "buyer notifications still isolated",
+    "ok": true,
+    "evidence": "unread=1"
+  }
+]
