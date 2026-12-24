@@ -105,3 +105,122 @@ The internal credit engine boundary is also intact: the only "lending" behaviour
 - `docs/hovin/staging-2026-12-24/boundary-results.json` — 9 boundary assertions (all PASS).
 - `docs/hovin/staging-2026-12-24/mobile-*.png` — device-level evidence (launch, staging sign-in, Clerk second-factor gate).
 - EAS build record (on platform): `667cf4e3-d28c-464c-b39f-d4389210715b` @ commit `9715f9396`, fingerprint `97cabaeedecd…`.
+
+---
+
+# RC1 EXTERNAL READINESS & MOBILE ACCEPTANCE
+
+**Updated:** 2026-12-24 (RC1 execution pass). States used below: `NOT STARTED` · `IN PROGRESS` · `COMPLETED — VERIFIED` · `BLOCKED` · `NOT CONFIRMED`.
+
+## 7. RC1 status matrix
+
+| Gate | State | Evidence |
+|---|---|---|
+| O1 Source-control release prep | **COMPLETED — VERIFIED** (publication BLOCKED on owner approval) | `docs/hovin/RC1-PR-SUMMARY.md`; branch `hovin/recovery-audit-20261222`; head at verification `c4b24afcf`; **5 ahead / 0 behind** `origin/main` `7831697b4`; 151 files changed; secret scan 0 hits; security fix merge retained; full suite re-run green (250/1289, 13/57, 53/53 integration, build PASS, mobile-source PASS, release-readiness PASS) |
+| O2 ASC/EAS readiness | **BLOCKED** (app-store link is owner-only) — all local inspection COMPLETED — VERIFIED | EAS project `9a64cbe1…` / `@hotelsvendorsmobileapp/hotelsvendorsmobileapp`; bundle `com.hotelsvendors.hovin`; Apple team `U878WYYFKW`; build 29 `667cf4e3…` `FINISHED`/`STORE`, commit `9715f9396`, fingerprint `97cabaeedecd…` = local HEAD fingerprint; `eas.json` submit `ascAppId=6835421009`; Expo GraphQL `app.byId` → `appStoreConnectApp: null` (needs dashboard link) |
+| O3 Neon cloud staging | **BLOCKED** (credentials expired; refresh 401 re-verified once) — design/guards COMPLETED — VERIFIED | Procedure §10; guard probes below; local staging DB + app running |
+| O4 Clerk authenticated mobile acceptance | **COMPLETED — VERIFIED** for buyer & supplier core journeys; receiving-at-device **BLOCKED** by funding/carrier gate (by design); supplier order visibility on device **NOT CONFIRMED** | §8 below |
+| O5 Sentry real event delivery | **BLOCKED** (no DSN) — graceful boot verified | §9 below |
+| Funding / security boundary regression | **COMPLETED — VERIFIED** (13/13 PASS) | `staging-2026-12-24/boundary-results-rc1.json`; §11 below |
+| TestFlight submission | **BLOCKED** on ASC linkage + owner approval | §12 below |
+
+## 8. O4 — Clerk mobile-device acceptance (real accessibility taps + screenshots)
+
+**MFA resolution (authorized Clerk dashboard/CLI session, dev staging instance only):**
+- `clerk whoami` — authenticated as owner `hotelsvendors@gmail.com`, linked app `app_3JvrY8YMeb59ihYiANCesQ8p3kZ`, dev instance `ins_3JvrYAeTnQDVGhsrkeIE8qXYmT4`.
+- Root cause of the email-code challenge: `auth_password.device_trust.enabled: true` on the **dev** instance.
+- Exact change via authorized CLI: `clerk config patch --instance ins_3JvrYAeTnQDVGhsrkeIE8qXYmT4 --json '{"auth_password":{"device_trust":{"enabled":false}}}' --yes` (dry-run shown first; before true → after false).
+- **Production instance untouched:** read-only pull of production instance `ins_3KKUPsCmYzXdeALCABgRxRPNBHS` still shows `auth_password.device_trust.enabled = true`.
+- Restore (if desired after acceptance): `clerk config patch --instance ins_3JvrYAeTnQDVGhsrkeIE8qXYmT4 --json '{"auth_password":{"device_trust":{"enabled":true}}}' --yes`.
+- No undocumented API endpoints used; no one-time codes requested, logged, or stored.
+
+**Automation stack:** `idb-companion 1.7.8` + `fb-idb` (`idb ui tap`, `idb ui text`, `idb ui describe-all`, `idb clear-keychain`) against headless `iPhone 17 Pro` simulator `4CBD0195-…-68522E086168`, staging Debug build (Metro with staging env `EXPO_PUBLIC_HOVIN_API_ORIGIN=http://127.0.0.1:3001` + dev Clerk `pk_test_`).
+
+### Buyer device journey (screenshots in `docs/hovin/staging-2026-12-24/`)
+
+| Step | State | Evidence |
+|---|---|---|
+| Authentication (real taps: email → Continue → password → Continue) | **COMPLETED — VERIFIED** | `mobile-device-buyer-home.png` ("Hotel account · Device Buyer HOVIN", "HOVIN · RECEIVING") |
+| Workspace loading (session + home from staging API) | **COMPLETED — VERIFIED** | same screenshot; home rendered role tasks |
+| Marketplace/catalogue navigation + draft-cart staging | **COMPLETED — VERIFIED** | `mobile-device-buyer-catalog.png` (picker shows published staging product "Staging pasta 1kg"), `mobile-device-buyer-cart-staged.png` ("Qty: 1kg", "Device draft · not submitted") |
+| RFQ creation via device tap ("Send RFQ") | **COMPLETED — VERIFIED** | `mobile-device-buyer-after-send-rfq.png` ("RFQ created", draft cleared); DB: RFQ `cmy1e9cng002t8zz05j8svydb` created for tenant `cmy1e5m21…` (before=0 → after=1) |
+| Session persistence (terminate + relaunch, no re-auth) | **COMPLETED — VERIFIED** | `mobile-device-buyer-session-persisted.png` (home rendered again from persisted Clerk session; keychain-backed, survived uninstall during switch test) |
+| Quote comparison on device | **COMPLETED — VERIFIED** | `mobile-device-buyer2-quote-comparison.png` — "Recorded quotes", "Lowest recorded unit 55 EGP", "Comparable offer 01", "Staging pasta 1kg", "Quantity: 5", "Delivery: 30 EGP", "Tax: 20 EGP", "Lead time: 2 days", "Total: 325 EGP", notice "Accepting a quote names the supplier and creates the order. That step stays on [desk]" — anonymous, no supplier identity |
+| Order visibility on device | **COMPLETED — VERIFIED** | `mobile-device-buyer2-orders.png` — "HV-F221B0F2-1F4, Approved, ›", "Supplier and invoice stay off this phone." |
+| Approval state + delivery rail | **COMPLETED — VERIFIED** | `mobile-device-buyer2-order-detail.png` — "Approved", stages Approval/Assigned/Now/Accepted on the portal/Waiting…/In transit/Delivered; honest gate text "Accept or decline the assignment on the carrier portal. The code appears after the carrier portal accepts the movement." |
+| Notifications + deep link | **COMPLETED — VERIFIED** | `mobile-device-buyer2-alerts.png` — "Order approved — HV-F221B0F2-1F4 … (PENDING_APPROVAL → APPROVED)"; tap → `mobile-device-buyer2-alert-deeplink-order.png` order detail opened |
+| Receiving / GRN on device | **BLOCKED** (by designed funding/carrier gate) | No order can reach IN_TRANSIT without payment guarantee + carrier acceptance; order detail states the gate; Receipts tab shows honest "Inbound deliveries 0" |
+| Reorder on device | **NOT CONFIRMED** (requires ≥2 delivered orders; none exist — no delivered receipt can exist before the funding gate) | `/api/v2/mobile/reorder` returns 200 with honest basis note (API evidence) |
+
+### Supplier device journey
+
+| Step | State | Evidence |
+|---|---|---|
+| Authentication + supplier workspace | **COMPLETED — VERIFIED** | `mobile-device-supplier-home.png`; labels "This phone answers requests granted to this supplier…", tabs RFQs / Fulfilment / Activity |
+| RFQ visibility (granted matching only) + tenant isolation | **COMPLETED — VERIFIED** | `mobile-device-supplier-rfqs.png`; opening "Requests to answer" showed the device-buyer RFQ "Staging pasta 1kg, 1 kg requested" (`mobile-device-supplier-respond.png`); tenant isolation verified via API (supplier list count excludes ungranted RFQs; cross-tenant order read → 404) |
+| Quote submission via device taps (unit 52, delivery 40, tax 40, lead 3 → "Send quote") | **COMPLETED — VERIFIED** | `mobile-device-supplier-quote-submitted.png` (returned to Work); DB: quote `cmy1ekoma002y8zz0fi10ge2a` for RFQ `cmy1e9cng…`, `unitPrice=52.00`, `deliveryFee=40.00`, `taxAmount=40.00`, `status=SUBMITTED` (before=0 → after=1) |
+| Order visibility on device | **NOT CONFIRMED** | Supplier `GET /api/v2/mobile/orders` returns 0 for the APPROVED-stage order (supplier phone surfaces dispatched/tracking states; order detail read 404 — isolation holds) — no device-visible supplier order to screenshot yet |
+| Delivery / receiving-related states on device | **NOT CONFIRMED** (gated by guarantee + carrier assignment) | Boundary enforced (supplier CONFIRMED/SUPPLIER_ACCEPTED/IN_TRANSIT all refused ≥400 via API) |
+| Funding/payment-guarantee restriction | **COMPLETED — VERIFIED** at API + product-surface level | §11 boundary results; device order detail shows carrier-portal gate text |
+
+**Observation for manual check:** the Account header action (top-right `Account` button, `headerRight` → `router.push("/account")`) did not navigate under idb accessibility-coordinate taps during this pass (taps at the exposed 44×44 frame returned to home). Sign-out was achieved via `idb clear-keychain`. Flagged for manual verification; not a release blocker claim either way.
+
+## 9. O5 — Sentry & alerting
+
+- Verified: Next.js boots and serves `/api/health` 200 with `SENTRY_DSN` unset; `withSentryConfig` + `captureException` (in `lib/api-utils.ts`, used on API error paths) are wired; no crash when unset.
+- **BLOCKED** for real event delivery: no Sentry DSN is present in the workspace/owner environment (checked `.env*`, process env, `SENTRY_DSN`/`NEXT_PUBLIC_SENTRY_DSN` unset). A controlled staging-only exception test requires the owner's Sentry project DSN; procedure once supplied: set `SENTRY_DSN` + `NEXT_PUBLIC_SENTRY_DSN` in the staging env, restart staging server, trigger a controlled error in a staging-only request, confirm the event (environment, release, stack context, no secrets/PII) in the Sentry project, document alert routing.
+- Mobile crash reporting: `@sentry/react-native` is **not installed** and was **not** added (no unverified production dependency). Separate work item.
+
+## 10. O3 — Neon cloud staging procedure (BLOCKED on renewed credentials)
+
+- Status: credentials in `~/.config/neonctl/credentials.json` expired; refresh attempt returned `401 supplied credentials do not pass authentication` (single re-verification; no retry loop).
+- Reauthentication procedure (owner): run `neonctl auth` (or provide `NEON_API_KEY` + `NEON_PROJECT_ID=wild-glade-15493181`), confirm `neonctl projects list` shows the project.
+- Guardrails verified by direct probes (all PASS): production-looking URL rejected; remote target rejected without `HV_RECOVERY_ISOLATED_DATABASE_URL` exact match; rejected without `HV_RECOVERY_CONFIRM=I_UNDERSTAND_ISOLATED_ONLY`; target equal to active `DATABASE_URL` rejected (`assertDistinctTarget`); distinct remote target accepted; `redactUrl` hides credentials.
+- Reproducible creation/verification procedure once credentials are valid:
+  1. Identify production branch (`br-green-block-b5wfx1ft` in project `wild-glade-15493181`) — read-only.
+  2. Create isolated branch `hovin-staging-<date>` from production branch via Neon API/CLI; capture its branch id and connection URI **into env only, never into logs/reports**.
+  3. Export `HV_RECOVERY_ISOLATED_DATABASE_URL=<branch uri>` and `HV_RECOVERY_CONFIRM=I_UNDERSTAND_ISOLATED_ONLY`; run `node scripts/neon-recovery-acceptance.mjs` (read-only report) before anything writes.
+  4. Verify connection identity/isolation: `SELECT current_database(), inet_server_addr()`; confirm branch id via Neon API ≠ production branch id.
+  5. Backup: `pg_dump` the staging branch before migrations; store artifact outside the repo.
+  6. Migration state: `npx prisma migrate deploy` via the guarded `migrationRehearsalCommand` (or `scripts/db/migrate-via-client.mjs`); expect only `20261224120000_notification_targets` + `20261224130000_governance_pending_approver_fix` pending if branch mirrors prod; verify `information_schema` columns `targetType`/`targetId`, `hv_audit_log_immutable`, `hv_network_transaction_event_immutable`, `hv_assert_governance_tenant_integrity` contains `PENDING_VERIFICATION`.
+  7. App health: start staging server with branch `DATABASE_URL` + `HV_ALLOW_TEST_KEYS=1` + dev Clerk keys + Redis URL; `GET /api/health` → `ok:true, database:ready`.
+  8. Restoration rehearsal: restore the dump into a second disposable target and compare object counts.
+- No production data or migrations were touched.
+
+## 11. Funding / security boundary regression (13/13 PASS, 2026-12-24)
+
+`docs/hovin/staging-2026-12-24/boundary-results-rc1.json`:
+
+| Check | HTTP | Outcome |
+|---|---|---|
+| Legacy `/api/v2/orders/guarantee` closed (admin) | 410 `FUNDER_ORDER_ACCEPTANCE_REQUIRED` | PASS |
+| Buyer cannot record lender guarantee | 410 | PASS |
+| Buyer `IN_TRANSIT` without guarantee | 403 | PASS |
+| Supplier `CONFIRMED` blocked | 403 `Your role cannot perform this order action` | PASS |
+| Supplier `SUPPLIER_ACCEPTED` blocked | 403 | PASS |
+| Supplier `IN_TRANSIT` blocked (guarantee/ETA) | 403 | PASS |
+| Unauthorized funder assignment (no readiness) | 409 `FUNDER_SELECTION_NOT_AUTHORIZED` | PASS |
+| Supplier reads buyer order (tenant isolation) | 404 `ORDER_NOT_FOUND` | PASS |
+| Other buyer reads buyer2 order (tenant isolation) | 404 | PASS |
+| Supplier RFQ list only granted RFQs | 200 (3 granted; no leak) | PASS |
+| Quote-accept retry idempotent (same order, `idempotent:true`) | 200 | PASS |
+| Mobile client has no quote-acceptance call (source + vitest guard) | — | PASS |
+| No new credit/lending mutation endpoint in this release (routes unchanged; staging credit facility/line was DB fixture only) | — | PASS |
+
+## 12. TestFlight submission readiness
+
+- Build 29 (`667cf4e3-d28c-464c-b39f-d4389210715b`) is `FINISHED`, distribution `STORE`, version 1.0.0, SDK 58.0.0, commit `9715f9396`, fingerprint `97cabaeedecd…` (== local HEAD `c4b24afcf` fingerprint). IPA artifact URL available. No submission exists.
+- Blocker: EAS project `appStoreConnectApp` is `null`; owner must link ASC app `6835421009` to `@hotelsvendorsmobileapp/hotelsvendorsmobileapp` in the Expo dashboard → project settings → App Store Connect (Apple team `U878WYYFKW`). `mobile/eas.json` already pins `submit.production.ios.ascAppId = "6835421009"`.
+- Submission command after linkage + explicit owner approval:
+  `cd mobile && CI=1 npx eas-cli submit --platform ios --profile production --id 667cf4e3-d28c-464c-b39f-d4389210715b --non-interactive`
+- Draft TestFlight release notes:
+  > HOVIN 1.0.0 (29). Mobile receiving and procurement companion for HotelsVendors: hotel receivers scan and record deliveries with evidence, check orders and quotes, and suppliers answer granted RFQs. This build includes the Arabic/RTL clipping fix for order identifiers, notification deep links, and hardened quote/order boundaries.
+
+## 13. Outstanding owner decisions
+
+1. Approve push + PR/merge of `hovin/recovery-audit-20261222` (now 6 commits ahead of `origin/main`).
+2. Link ASC `6835421009` to EAS `9a64cbe1…`; approve TestFlight submission of build 29.
+3. Decide whether to keep `auth_password.device_trust.enabled=false` on the **dev** Clerk instance or restore it after acceptance.
+4. Renew Neon credentials to run cloud staging procedure (§10).
+5. Provide Sentry DSN + alert routing (§9).
+6. Standing product decisions unchanged: mobile quote acceptance disabled; lender/payment-guarantee boundary untouched.

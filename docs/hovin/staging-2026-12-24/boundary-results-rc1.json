@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-12-24T10:23:53.621Z",
+  "allOk": true,
+  "results": [
+    {
+      "label": "legacy guarantee endpoint closed (admin)",
+      "ok": true,
+      "http": 410,
+      "evidence": "FUNDER_ORDER_ACCEPTANCE_REQUIRED"
+    },
+    {
+      "label": "buyer cannot record lender guarantee",
+      "ok": true,
+      "http": 410,
+      "evidence": "FUNDER_ORDER_ACCEPTANCE_REQUIRED"
+    },
+    {
+      "label": "buyer IN_TRANSIT blocked without payment guarantee",
+      "ok": true,
+      "http": 403,
+      "evidence": "Your role cannot perform this order action"
+    },
+    {
+      "label": "supplier CONFIRMED blocked",
+      "ok": true,
+      "http": 403,
+      "evidence": "Your role cannot perform this order action"
+    },
+    {
+      "label": "supplier SUPPLIER_ACCEPTED blocked",
+      "ok": true,
+      "http": 403,
+      "evidence": "Your role cannot perform this order action"
+    },
+    {
+      "label": "supplier IN_TRANSIT blocked without guarantee/eta",
+      "ok": true,
+      "http": 403,
+      "evidence": "Your role cannot perform this order action"
+    },
+    {
+      "label": "funder assignment rejected without readiness",
+      "ok": true,
+      "http": 409,
+      "evidence": "FUNDER_SELECTION_NOT_AUTHORIZED"
+    },
+    {
+      "label": "supplier cannot read buyer order (tenant isolation)",
+      "ok": true,
+      "http": 404,
+      "evidence": "ORDER_NOT_FOUND"
+    },
+    {
+      "label": "other buyer cannot read buyer2 order (tenant isolation)",
+      "ok": true,
+      "http": 404,
+      "evidence": "ORDER_NOT_FOUND"
+    },
+    {
+      "label": "supplier RFQ list only granted RFQs",
+      "ok": true,
+      "http": 200,
+      "evidence": "grantedCount=3"
+    },
+    {
+      "label": "quote acceptance retry is idempotent (same order)",
+      "ok": true,
+      "http": 200,
+      "evidence": "idempotent=true sameOrder=true"
+    },
+    {
+      "label": "mobile client has no quote-acceptance call",
+      "ok": true,
+      "http": 0,
+      "evidence": "source guard"
+    },
+    {
+      "label": "no new credit/lending mutation endpoint in release diff",
+      "ok": true,
+      "http": 0,
+      "evidence": "manual diff review; routes unchanged"
+    }
+  ]
+}
