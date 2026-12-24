@@ -117,3 +117,18 @@
 
 ## Handover statement
 HV + HOVIN are measurably stronger: AP lifecycle, supplier performance intelligence, consolidated multi-property reporting, and the budgetary inheritance module are implemented with executable evidence; all existing verified functionality and release boundaries are preserved. Astra 6.3 should focus on launch control, premium presentation/UX of these APIs, Solver decision traceability, enterprise finance surfaces and commercial pilot execution — not re-implementing completed engineering.
+
+---
+
+## Update — 2026-12-25 (OpenCode pre-Astra stage)
+
+**Commit:** `b7cee2e31` (branch `hovin/recovery-audit-20261222`, 10 ahead / 0 behind `origin/main` `7831697b4`, clean tree).
+
+Completed this stage:
+- **G-12b COMPLETED — VERIFIED:** `solver-wait-period.ts`, `dimension-store.ts`, `budget-helper.ts` repaired (async/typed/tenant-scoped; invalid Prisma keys removed; `SpendRecord` idempotent absolute recompute), added to `tsconfig.json` include, 12 tests PASS.
+- **Unit-test configuration COMPLETED — VERIFIED:** `vitest.unit.config.ts`; `test:unit` → 10 files / 73 tests PASS; `test:solver` → 9/71 PASS; two stale unit specs excluded by explicit path with reasons.
+- Root regression: `npm test` **256 files / 1346 tests PASS** (two clean runs; one transient failure not reproduced); `tsc` PASS.
+
+Still open for OpenCode (not Astra): Android current-source build + emulator functional verification; HV web UI for AP payables / consolidated report / Solver supplier-performance & budget briefs; G-02b invoice lines/partial matching + credit-note routes; G-05b alternatives/pricing/consolidation/expected outcomes; G-06b cost-centre attribution & per-property budget (needs owner schema decision); lint cleanup (309 errors); Playwright browser suite; coverage; external integrations (PSP/ERP/lender/Neon/Sentry/ASC) and release approvals.
+
+**Astra 6.3 scope unchanged:** launch control dashboard, premium UX/UI for the completed backend APIs (AP, consolidated reporting, Solver briefs), enterprise finance presentation, Solver decision traceability (after OpenCode supplies remaining alternative/outcome inputs), Egyptian commercial pilot execution. Do not re-assign G-12b, G-02/G-05/G-06 backend, or OpenCode engineering gaps above.
