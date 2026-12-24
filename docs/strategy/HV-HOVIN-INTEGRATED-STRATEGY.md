@@ -64,3 +64,9 @@ On every session: read this strategy + the Master Backlog + Decision Log + Verif
 - **G-06** tenant-scoped consolidated procurement & financial report added with per-property drill-down, currency-partitioned states, and explicit unavailable dimensions.
 - **G-02** additive Accounts Payable lifecycle added (`Payable` table/enum migration, validation vs accepted GRN value, approval states/roles, discrepancy hold, credit-note/payment reconciliation from confirmed records, audit + idempotency). No payment initiation; no internal credit engine.
 - Release status unchanged: no push/merge/migration application/deploy/submission; production remains owner-gated. See `docs/execution/ASTRA-6.3-EXCELLENCE-HANDOVER.md` for the handover.
+
+## 6. Update — cycle 2026-12-25
+
+- G-12b completed: remaining `procurement-budgetary` modules repaired (typed, async-correct, tenant-scoped) and brought under `tsc`; 12 tests added.
+- Unit-test configuration fixed (`test:unit` now runs 10 files / 73 tests; two stale specs explicitly excluded with reasons).
+- G-02b/G-05b/G-06b, HV UI surfaces for new APIs, lint/Playwright/coverage, Android current-source build and all external integrations/release approvals remain open for OpenCode/Astra/owner per the Astra handover and audit gap register.

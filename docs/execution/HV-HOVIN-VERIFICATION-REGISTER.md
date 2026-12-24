@@ -53,3 +53,16 @@ Every `COMPLETED — VERIFIED` claim in the backlog must have a row here with co
 | V-30 | Production web build | `SESSION_SECRET=<ephemeral> npm run build` | PASS; palette guard PASS (1980 rules, 22 CSS); commit `c6aedf4e5` | shell output |
 | V-31 | AP/payment external limits | design + code inspection | Payment initiation/confirmation via PSP **BLOCKED (external)**; line-level partial-invoice matching **NOT STARTED** (`Invoice` has no line items); no payment marked paid by HV code — only existing Payment rows with `status=PAID`+`paidAt` count | `lib/accounting/payables.ts` |
 | V-32 | Mobile consumer of new APIs | design decision | no mobile code change required this cycle; new APIs are shared and web-consumable; mobile UI consumers **NOT CONFIRMED** (out of scope; mobile scope not expanded) | decision D-015 |
+
+## E. Cycle 2026-12-25 (pre-Astra stage: G-12b + unit-test config)
+
+| ID | Claim | Command | Result | Artifact |
+|---|---|---|---|---|
+| V-33 | Baseline re-verified | `git branch --show-current; git rev-parse --short HEAD; git status --porcelain; git fetch origin main; git rev-list --left-right --count origin/main...HEAD` | `hovin/recovery-audit-20261222` @ `4c4c45572`, clean, 9 ahead / 0 behind `origin/main 7831697b4` | git |
+| V-34 | G-12b typed budgetary modules | `npx vitest run tests/p0/budgetary-modules-type-safe.spec.ts` | **12/12 PASS** | `tests/p0/budgetary-modules-type-safe.spec.ts` |
+| V-35 | Repaired modules now typechecked | `npx tsc --noEmit -p tsconfig.json` after adding files to `tsconfig.json` include | PASS | shell |
+| V-36 | Unit-test config fixed | `npm run test:unit` (`vitest.unit.config.ts`, 2 stale specs excluded with reasons) | **10 files / 73 tests PASS** | `vitest.unit.config.ts`, `package.json` |
+| V-37 | Solver unit config still valid | `npm run test:solver` | **9 files / 71 tests PASS** | shell |
+| V-38 | Root regression after changes | `npm test` | **256 files / 1346 tests PASS** on two consecutive full runs (first run showed 1 transient failure, not reproduced) | vitest output |
+| V-39 | Mobile regression (unchanged) | prior verified at `4c4c45572` (no mobile edits) | 13 files / 57 tests PASS (prior evidence) | prior register |
+| V-40 | Lint / Playwright / coverage / Android | not run this stage | `npm run lint` previously FAIL (885 problems); Playwright requires server + browsers; coverage not measured; Android current-HEAD build not produced | remaining gaps GAP-01/09/10/26/27 |
