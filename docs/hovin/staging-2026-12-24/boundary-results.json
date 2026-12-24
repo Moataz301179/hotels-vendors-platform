@@ -1,0 +1,22 @@
+[
+  {
+    "label": "supplier acceptance still gated",
+    "ok": true,
+    "evidence": "body=Your role cannot perform this order action"
+  },
+  {
+    "label": "supplier dispatch gated by guarantee+approval",
+    "ok": true,
+    "evidence": "body=A future delivery commitment is required before dispatch."
+  },
+  {
+    "label": "repeat quote-accept idempotent-ish reconcile",
+    "ok": true,
+    "evidence": "status=200"
+  },
+  {
+    "label": "mobile client cannot call quote acceptance",
+    "ok": true,
+    "evidence": ""
+  }
+]
