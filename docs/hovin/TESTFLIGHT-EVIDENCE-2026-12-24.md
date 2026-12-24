@@ -36,7 +36,7 @@ Execution evidence for the TestFlight stage. **No push, no merge, no TestFlight/
 
 ## 3. Authenticated E2E on staging (API level — real Clerk sessions)
 
-Result set 1 (16 PASS) in `docs/hovin/staging-2026-12-24/e2e-results.json`; result set 2 (16 additional PASS incl. Phase-3 order/quote journeys) recorded in `docs/hovin/HOVIN-STAGING-RELEASE-2026-12-24.md` §3.1. Highlights:
+The full assertion tables are recorded in `docs/hovin/HOVIN-STAGING-RELEASE-2026-12-24.md` (§3: 16 assertions; §3.1: Phase-3 order/quote journeys). The persisted JSON artifact `docs/hovin/staging-2026-12-24/e2e-results.json` contains the **last 4-check isolation subset** (all PASS: supplier cannot read buyer order; supplier mobile orders isolated; buyer order detail hides pre-invoice supplier; buyer notifications isolated), and `boundary-results-rc1.json` holds the consolidated 13-check boundary run. Highlights:
 
 - buyer + supplier onboarding → admin verification → mobile surfaces (`session`, `home`, `orders`, `receipts`, `reorder`, `marketplace`) all 200;
 - RFQ create + idempotent replay (same ID, `idempotent:true`) + strict idempotency-key enforcement (400);
@@ -57,7 +57,7 @@ Result set 1 (16 PASS) in `docs/hovin/staging-2026-12-24/e2e-results.json`; resu
 
 ## 3.2 Funding / payment-guarantee boundary (verified on staging)
 
-`docs/hovin/staging-2026-12-24/boundary-results.json` — 9/9 boundary checks PASS:
+`docs/hovin/staging-2026-12-24/boundary-results-rc1.json` — **13/13 RC1 boundary checks PASS** (re-run 2026-12-24 12:2x; supersedes the earlier 9-check regression, every one of which is contained here). `boundary-results.json` is the earlier 4-check follow-up subset (also all PASS). Recorded responses:
 
 - legacy `POST /api/v2/orders/guarantee` → **410 `FUNDER_ORDER_ACCEPTANCE_REQUIRED`** even for ADMIN;
 - buyer `IN_TRANSIT` without delivery commitment → **400**; supplier `IN_TRANSIT` → **400** (`payment guarantee` gate), supplier `CONFIRMED` → **403**, supplier `SUPPLIER_ACCEPTED` → **403**;
@@ -101,8 +101,9 @@ The internal credit engine boundary is also intact: the only "lending" behaviour
 ## 6. Deliverable index
 
 - `docs/hovin/HOVIN-STAGING-RELEASE-2026-12-24.md` — live staging record + authenticated E2E tables.
-- `docs/hovin/staging-2026-12-24/e2e-results.json` — 16 staging E2E assertions (all PASS).
-- `docs/hovin/staging-2026-12-24/boundary-results.json` — 9 boundary assertions (all PASS).
+- `docs/hovin/staging-2026-12-24/e2e-results.json` — 4-check isolation subset (all PASS); full assertion tables in `HOVIN-STAGING-RELEASE-2026-12-24.md`.
+- `docs/hovin/staging-2026-12-24/boundary-results-rc1.json` — 13 boundary assertions (all PASS, authoritative); `boundary-results.json` — earlier 4-check subset (all PASS).
+- `docs/hovin/RC1-PR-SUMMARY.md`, `docs/hovin/HOVIN-PRODUCTION-DEPLOYMENT-PLAN-2026-12-24.md` — PR summary and controlled production deployment plan.
 - `docs/hovin/staging-2026-12-24/mobile-*.png` — device-level evidence (launch, staging sign-in, Clerk second-factor gate).
 - EAS build record (on platform): `667cf4e3-d28c-464c-b39f-d4389210715b` @ commit `9715f9396`, fingerprint `97cabaeedecd…`.
 
@@ -224,3 +225,31 @@ The internal credit engine boundary is also intact: the only "lending" behaviour
 4. Renew Neon credentials to run cloud staging procedure (§10).
 5. Provide Sentry DSN + alert routing (§9).
 6. Standing product decisions unchanged: mobile quote acceptance disabled; lender/payment-guarantee boundary untouched.
+
+---
+
+## 14. Final RC1 revalidation & production gate (2026-12-24, post-commit pass)
+
+Revalidated fresh (no reliance on earlier reports):
+
+| Check | Current evidence |
+|---|---|
+| Branch / HEAD / tree | `hovin/recovery-audit-20261222`, HEAD `b904649ab`, working tree clean (0 entries) |
+| `origin/main` | `7831697b4` — branch **6 ahead / 0 behind**; remote release branch refs = 0 (not pushed) |
+| Security fix | `drizzle.config.json` deleted, env-driven `drizzle.config.ts` present; tracked secret scan 0 hits |
+| Mobile fingerprint | local `eas-cli fingerprint:generate --platform ios` = `97cabaeedecd98ee791bdfcd338971b7c8888dcb` = build 29 fingerprint (`667cf4e3…`, commit `9715f9396`) |
+| Full suite | root `tsc` PASS; `npm test` **250 files / 1289 PASS**; mobile `tsc` PASS + `vitest` **13/57 PASS**; `npm run test:mobile-source` PASS; DB integration re-run **9 files / 53 PASS** |
+| Staging health | `GET http://127.0.0.1:3001/api/health` → `ok:true, database:ready, authorization:configured` |
+| Boundary evidence | `boundary-results-rc1.json` allOk=true, 13/13 PASS; `boundary-results.json` 4/4 PASS; `e2e-results.json` 4/4 PASS; full assertion tables in `HOVIN-STAGING-RELEASE-2026-12-24.md` |
+| O1 push/merge | **BLOCKED** — owner approval; branch unpushed |
+| O2 ASC/EAS | **BLOCKED** — Expo GraphQL re-probe: `appStoreConnectApp: null`; build 29 still `FINISHED`/`STORE` |
+| O3 Neon | **BLOCKED** — refresh re-probe `401` (single attempt); guard probes PASS |
+| O4 Clerk mobile | **COMPLETED — VERIFIED** (buyer/supplier core device journeys); dev instance `device_trust=false`, production instance `device_trust=true` (re-checked) |
+| O5 Sentry | **BLOCKED** — no DSN in env or any env file; `~/.sentryclirc` absent |
+| Recovery predeploy gate | `webPredeployOpen: []`, `webPredeployReady: true`, `deploymentReady: false` (open mobile/future/external tasks listed in `scripts/recovery-gate.mjs` output) |
+| Production deployment | **NOT STARTED** — plan: `docs/hovin/HOVIN-PRODUCTION-DEPLOYMENT-PLAN-2026-12-24.md`; requires merge to `main`, green CI on that SHA, restorable Neon production backup branch, `APPLY_AFTER_NEON_BACKUP` dispatch authorization |
+| Production readiness not verifiable from workstation | **NOT CONFIRMED** — production env secrets (live Clerk keys, ETA creds, VPS runtime), production `_prisma_migrations` state, live production health/logs; local `.env.local` is mixed (prod DB URL + test Clerk keys) and is not production config |
+
+**Procurement workflow coverage (RC1):** buyer/supplier admin-verified onboarding, catalog submission/review, sealed RFQ + supplier grant, quote submission + anonymous comparison, governed-exception quote acceptance → order, buyer approval, notifications + device deep link **verified live on staging (API + real device taps)**; delivery → GRN → invoice → funding (funder assignment/decline/accept guarantee, ETA fields, IN_TRANSIT, GRN receipt, supplier fee invoice, funding referral/reconcile) **verified in the 9-file/53-test integration suite on disposable PostgreSQL**; live staging delivery/funding remains **BLOCKED** at the payment-guarantee/lender boundary (no real funder/lender sandbox; no simulated money movement claimed).
+
+**Production release action for approval:** merge branch → green `main` CI → create/validate Neon production backup branch → dispatch `deploy-production.yml` with `APPLY_AFTER_NEON_BACKUP` (commit = merged `main` SHA; migration impact = 2 additive migrations listed in the plan; rollback plan = workflow auto-restore + manual PM2 previous-release restore + additive DB rollback in the plan).
