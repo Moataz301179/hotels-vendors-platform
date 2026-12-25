@@ -5,6 +5,8 @@ const m = vi.hoisted(() => ({
   payableFindUnique: vi.fn(),
   payableFindFirst: vi.fn(),
   payableFindMany: vi.fn(),
+  payableCount: vi.fn(),
+  payableAggregate: vi.fn(),
   payableCreate: vi.fn(),
   payableUpdate: vi.fn(),
   orderFindFirst: vi.fn(),
@@ -20,7 +22,7 @@ vi.mock("@/lib/prisma", () => {
   return {
     prisma: {
       invoice: { findFirst: m.invoiceFindFirst },
-      payable: { findUnique: m.payableFindUnique, findFirst: m.payableFindFirst, findMany: m.payableFindMany, create: m.payableCreate, update: m.payableUpdate },
+      payable: { findUnique: m.payableFindUnique, findFirst: m.payableFindFirst, findMany: m.payableFindMany, count: m.payableCount, aggregate: m.payableAggregate, create: m.payableCreate, update: m.payableUpdate },
       order: { findFirst: m.orderFindFirst },
       goodsReceiptNote: { findMany: m.grnFindMany },
       payment: { findMany: m.paymentFindMany },
@@ -39,6 +41,7 @@ import {
   createPayableForInvoice,
   derivePayablePaymentState,
   reconcilePayable,
+  revalidatePayable,
 } from "@/lib/accounting/payables";
 import { GET as listPayablesRoute, POST as createRoute } from "@/app/api/v2/payables/route";
 import { PATCH as actionRoute } from "@/app/api/v2/payables/[payableId]/route";
@@ -81,6 +84,13 @@ describe("payables pure rules", () => {
     expect(derivePayablePaymentState({ approvedAmount: 570, confirmedPaidAmount: 200, creditNoteAmount: 0 })).toMatchObject({ status: "PARTIALLY_PAID", remaining: 370 });
     expect(derivePayablePaymentState({ approvedAmount: 570, confirmedPaidAmount: 500, creditNoteAmount: 70 })).toMatchObject({ status: "PAID", remaining: 0 });
   });
+
+  it("includes the locked order delivery cost in the invoice billing basis", () => {
+    expect(classifyInvoiceMatch({ invoiceSubtotal: 520, acceptedGrnValue: 500, receiptLineCount: 1, shippingCost: 20 })).toEqual({ matched: true, difference: 0, reason: null });
+    const mismatch = classifyInvoiceMatch({ invoiceSubtotal: 530, acceptedGrnValue: 500, receiptLineCount: 1, shippingCost: 20 });
+    expect(mismatch.matched).toBe(false);
+    expect(mismatch).toMatchObject({ difference: 10, reason: expect.stringMatching(/plus delivery 20\.00/) });
+  });
 });
 
 describe("payable creation & validation", () => {
@@ -114,6 +124,24 @@ describe("payable creation & validation", () => {
     const result = await createPayableForInvoice({ tenantId: "tenant-a", invoiceId: "inv-1", actorId: "u1", actorRole: "HOTEL" });
     if (!result.ok) throw new Error("expected ok");
     expect(result.payable).toMatchObject({ status: "ON_HOLD", acceptedGrnValue: null, validationStatus: "DISCREPANCY" });
+  });
+
+  it("matches a full receipt invoice whose subtotal includes locked delivery", async () => {
+    m.invoiceFindFirst.mockResolvedValue({ ...invoice, subtotal: 520, total: 590 });
+    m.orderFindFirst.mockResolvedValue({ ...order, shippingCost: 20, items: [{ id: "oi-1", creditPrice: 100, unitPrice: 90 }] });
+    m.grnFindMany.mockResolvedValue([{ id: "grn-1", status: "ACCEPTED", lineItems: [{ orderItemId: "oi-1", acceptedQuantity: 5 }] }]);
+    const result = await createPayableForInvoice({ tenantId: "tenant-a", invoiceId: "inv-1", actorId: "u1", actorRole: "HOTEL" });
+    if (!result.ok) throw new Error("expected ok");
+    expect(result.payable).toMatchObject({ status: "PENDING_APPROVAL", validationStatus: "MATCHED", acceptedGrnValue: 500, discrepancyReason: null });
+  });
+
+  it("holds ON_HOLD when the invoice exceeds accepted receipts plus delivery", async () => {
+    m.invoiceFindFirst.mockResolvedValue({ ...invoice, subtotal: 530, total: 600 });
+    m.orderFindFirst.mockResolvedValue({ ...order, shippingCost: 20, items: [{ id: "oi-1", creditPrice: 100, unitPrice: 90 }] });
+    m.grnFindMany.mockResolvedValue([{ id: "grn-1", status: "ACCEPTED", lineItems: [{ orderItemId: "oi-1", acceptedQuantity: 5 }] }]);
+    const result = await createPayableForInvoice({ tenantId: "tenant-a", invoiceId: "inv-1", actorId: "u1", actorRole: "HOTEL" });
+    if (!result.ok) throw new Error("expected ok");
+    expect(result.payable).toMatchObject({ status: "ON_HOLD", validationStatus: "DISCREPANCY", discrepancyReason: expect.stringMatching(/plus delivery 20\.00 by 10\.00/) });
   });
 
   it("is idempotent per invoice (returns existing payable, creates no duplicate)", async () => {
@@ -187,6 +215,40 @@ describe("payable approval & reconciliation", () => {
   });
 });
 
+describe("payable discrepancy revalidation", () => {
+  beforeEach(() => {
+    m.audit.mockResolvedValue("audit-1");
+    m.payableFindFirst.mockResolvedValue({ ...basePayable, status: "ON_HOLD", validationStatus: "DISCREPANCY", discrepancyReason: "Old discrepancy", acceptedGrnValue: 500 });
+    m.invoiceFindFirst.mockResolvedValue({ id: "inv-1", subtotal: 500 });
+    m.orderFindFirst.mockResolvedValue({ id: "o-1", shippingCost: 0, items: [{ id: "oi-1", creditPrice: 100, unitPrice: 90 }, { id: "oi-2", creditPrice: 50, unitPrice: 45 }] });
+    m.grnFindMany.mockResolvedValue([{ id: "grn-1", status: "ACCEPTED", lineItems: [{ orderItemId: "oi-1", acceptedQuantity: 5 }] }]);
+    m.payableUpdate.mockImplementation(async ({ data }: { data: Record<string, unknown> }) => ({ ...basePayable, ...data }));
+  });
+
+  it("moves an ON_HOLD payable to PENDING_APPROVAL when current receipts now match the invoice", async () => {
+    const result = await revalidatePayable({ payableId: "pay-1", tenantId: "tenant-a", actorId: "fin-1", actorRole: "HOTEL" });
+    if (!result.ok) throw new Error("expected ok");
+    expect(result.payable).toMatchObject({ status: "PENDING_APPROVAL", validationStatus: "MATCHED", discrepancyReason: null, acceptedGrnValue: 500 });
+    expect(result.idempotent).toBe(false);
+    expect(m.audit.mock.calls[0][0]).toMatchObject({ actionType: "STATUS_CHANGED", changes: expect.objectContaining({ kind: "PAYABLE_REVALIDATED", toStatus: "PENDING_APPROVAL", toValidation: "MATCHED" }) });
+  });
+
+  it("keeps a still-mismatched payable ON_HOLD with the refreshed reason", async () => {
+    m.invoiceFindFirst.mockResolvedValue({ id: "inv-1", subtotal: 620 });
+    const result = await revalidatePayable({ payableId: "pay-1", tenantId: "tenant-a", actorId: "fin-1", actorRole: "HOTEL" });
+    if (!result.ok) throw new Error("expected ok");
+    expect(result.payable).toMatchObject({ status: "ON_HOLD", validationStatus: "DISCREPANCY", discrepancyReason: "Invoice subtotal 620.00 differs from accepted GRN value 500.00 by 120.00." });
+    expect(m.audit.mock.calls[0][0].changes).toMatchObject({ kind: "PAYABLE_REVALIDATED", toStatus: "ON_HOLD", toValidation: "DISCREPANCY" });
+  });
+
+  it("refuses to revalidate a payable already approved or settled", async () => {
+    m.payableFindFirst.mockResolvedValue({ ...basePayable, status: "APPROVED" });
+    const result = await revalidatePayable({ payableId: "pay-1", tenantId: "tenant-a", actorId: "fin-1", actorRole: "HOTEL" });
+    expect(result).toMatchObject({ ok: false, status: 409, error: "PAYABLE_NOT_REVALIDATABLE" });
+    expect(m.payableUpdate).not.toHaveBeenCalled();
+  });
+});
+
 describe("payables API routes — auth, scope and actions", () => {
   beforeEach(() => {
     vi.resetAllMocks();
@@ -200,9 +262,14 @@ describe("payables API routes — auth, scope and actions", () => {
     expect((await listPayablesRoute(new Request("http://x/api/v2/payables"))).status).toBe(403);
     m.getActor.mockResolvedValue({ id: "u1", tenantId: "tenant-a", platformRole: "HOTEL", role: "GM", hotelId: "h-1" });
     m.payableFindMany.mockResolvedValue([]);
+    m.payableCount.mockResolvedValue(0);
+    m.payableAggregate.mockResolvedValue({ _sum: { invoiceTotal: 0, paidAmount: 0, creditNoteAmount: 0 } });
     const res = await listPayablesRoute(new Request("http://x/api/v2/payables?status=APPROVED"));
     expect(res.status).toBe(200);
     expect(m.payableFindMany.mock.calls[0][0].where).toMatchObject({ tenantId: "tenant-a", hotelId: "h-1", status: "APPROVED", deletedAt: null });
+    const body = await res.json();
+    expect(body).toMatchObject({ total: 0, take: 50, skip: 0 });
+    expect(Array.isArray(body.payables)).toBe(true);
   });
 
   it("validates invoiceId and returns 403 on approve by a non-approver", async () => {
@@ -219,5 +286,19 @@ describe("payables API routes — auth, scope and actions", () => {
     const res = await actionRoute(new Request("http://x/api/v2/payables/pay-1", { method: "PATCH", body: JSON.stringify({ action: "APPROVE" }) }), { params: Promise.resolve({ payableId: "pay-1" }) });
     expect(res.status).toBe(200);
     expect((await res.json()).payable.status).toBe("APPROVED");
+  });
+
+  it("allows a read role to revalidate a held payable but refuses suppliers", async () => {
+    m.getActor.mockResolvedValue({ id: "u1", tenantId: "tenant-a", platformRole: "SUPPLIER", role: "OWNER" });
+    expect((await actionRoute(new Request("http://x/api/v2/payables/pay-1", { method: "PATCH", body: JSON.stringify({ action: "REVALIDATE" }) }), { params: Promise.resolve({ payableId: "pay-1" }) })).status).toBe(403);
+    m.getActor.mockResolvedValue({ id: "fin-1", tenantId: "tenant-a", platformRole: "HOTEL", role: "FINANCIAL_CONTROLLER", hotelId: "h-1" });
+    m.payableFindFirst.mockResolvedValue({ ...basePayable, status: "ON_HOLD", validationStatus: "DISCREPANCY", acceptedGrnValue: 500, discrepancyReason: "old mismatch" });
+    m.invoiceFindFirst.mockResolvedValue({ id: "inv-1", subtotal: 500 });
+    m.orderFindFirst.mockResolvedValue({ id: "o-1", shippingCost: 0, items: [{ id: "oi-1", creditPrice: 100, unitPrice: 90 }, { id: "oi-2", creditPrice: 50, unitPrice: 45 }] });
+    m.grnFindMany.mockResolvedValue([{ id: "grn-1", status: "ACCEPTED", lineItems: [{ orderItemId: "oi-1", acceptedQuantity: 5 }] }]);
+    m.payableUpdate.mockImplementation(async ({ data }: { data: Record<string, unknown> }) => ({ ...basePayable, ...data }));
+    const res = await actionRoute(new Request("http://x/api/v2/payables/pay-1", { method: "PATCH", body: JSON.stringify({ action: "REVALIDATE" }) }), { params: Promise.resolve({ payableId: "pay-1" }) });
+    expect(res.status).toBe(200);
+    expect((await res.json()).payable).toMatchObject({ status: "PENDING_APPROVAL", validationStatus: "MATCHED" });
   });
 });

@@ -13,12 +13,13 @@ const sharedAccount: NavigationItem[] = [
 const navigation: Record<WorkspaceRole, NavigationGroup[]> = {
   HOTEL: [
     { label: 'Hotel operations', items: [{ href: '/dashboard', label: 'Today', icon: 'home' }, { href: '/workspace/marketplace', label: 'Source supplies', icon: 'search' }, { href: '/orders?view=approval', label: 'Approvals', icon: 'approval' }, { href: '/orders?view=receiving', label: 'Receiving', icon: 'receipt' }] },
-    { label: 'Plan and control', items: [{ href: '/intelligence', label: 'Market Compass', icon: 'insights' }, { href: '/connections', label: 'Connections & Data', icon: 'catalogue' }, { href: '/demand-aggregation', label: 'Volume planning', icon: 'planning' }, { href: '/funding', label: 'Funding records', icon: 'funding' }] },
+    { label: 'Finance and control', items: [{ href: '/invoices', label: 'Invoices', icon: 'invoice' }, { href: '/payables', label: 'Accounts payable', icon: 'funding' }, { href: '/funding', label: 'Funding records', icon: 'funding' }, { href: '/cashflow', label: 'Cashflow', icon: 'insights' }] },
+    { label: 'Plan and control', items: [{ href: '/intelligence', label: 'Market Compass', icon: 'insights' }, { href: '/connections', label: 'Connections & Data', icon: 'catalogue' }, { href: '/demand-aggregation', label: 'Volume planning', icon: 'planning' }] },
     { label: 'Organization', items: sharedAccount },
   ],
   SUPPLIER: [
     { label: 'Vendor operations', items: [{ href: '/dashboard', label: 'Today', icon: 'home' }, { href: '/suppliers', label: 'Catalogue & stock', icon: 'catalogue' }, { href: '/orders', label: 'Order fulfilment', icon: 'fulfilment' }] },
-    { label: 'Documents', items: [{ href: '/eta-compliance', label: 'ETA records', icon: 'invoice' }, { href: '/funding', label: 'Funding records', icon: 'funding' }] },
+    { label: 'Documents', items: [{ href: '/invoices', label: 'Invoices', icon: 'invoice' }, { href: '/eta-compliance', label: 'ETA records', icon: 'invoice' }, { href: '/funding', label: 'Funding records', icon: 'funding' }] },
     { label: 'Organization', items: sharedAccount },
   ],
   SHIPPING: [
@@ -31,6 +32,7 @@ const navigation: Record<WorkspaceRole, NavigationGroup[]> = {
   ],
   ADMIN: [
     { label: 'Network controls', items: [{ href: '/dashboard', label: 'Control overview', icon: 'home' }, { href: '/admin', label: 'Access & governance', icon: 'governance' }, { href: '/admin?mode=register', label: 'Contracting register', icon: 'catalogue' }, { href: '/audit', label: 'Audit trail', icon: 'audit' }, { href: '/funding/network', label: 'Funder network register', icon: 'evidence' }] },
+    { label: 'Finance', items: [{ href: '/invoices', label: 'Invoices', icon: 'invoice' }, { href: '/payables', label: 'Accounts payable', icon: 'funding' }, { href: '/cashflow', label: 'Cashflow', icon: 'insights' }] },
     { label: 'Organization', items: [{ href: '/security', label: 'Security & access', icon: 'security' }] },
   ],
 };

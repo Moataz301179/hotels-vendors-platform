@@ -15,11 +15,17 @@ export async function GET(request: Request) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   if (!canUsePayables(actor.platformRole, actor.role)) return NextResponse.json({ error: "PAYABLE_ROLE_REQUIRED" }, { status: 403 });
-  const status = new URL(request.url).searchParams.get("status");
+  const url = new URL(request.url);
+  const status = url.searchParams.get("status");
+  const q = url.searchParams.get("q");
+  const due = url.searchParams.get("due");
+  const take = Number(url.searchParams.get("take") ?? "50");
+  const skip = Number(url.searchParams.get("skip") ?? "0");
   if (status && !VALID_STATUSES.has(status as PayableStatus)) return NextResponse.json({ error: "INVALID_PAYABLE_STATUS" }, { status: 400 });
+  if (due && !["overdue","due_7d","all"].includes(due)) return NextResponse.json({ error: "INVALID_PAYABLE_DUE_FILTER" }, { status: 400 });
   const hotelId = actor.platformRole === "HOTEL" ? actor.hotelId ?? null : null;
-  const payables = await listPayables({ tenantId: actor.tenantId, hotelId, status });
-  return NextResponse.json({ payables }, { headers: { "Cache-Control": "private, no-store" } });
+  const result = await listPayables({ tenantId: actor.tenantId, hotelId, status, q, due: (due as "overdue"|"due_7d"|"all"|null), take: Number.isFinite(take) ? take : 50, skip: Number.isFinite(skip) ? skip : 0 });
+  return NextResponse.json(result, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function POST(request: Request) {

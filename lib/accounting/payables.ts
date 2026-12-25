@@ -35,25 +35,33 @@ export type InvoiceMatchResult =
   | { matched: false; difference: number | null; reason: string };
 
 /**
- * Invoice basis vs accepted receipts. A missing accepted receipt or a
- * difference beyond tolerance (default 0.01) holds the payable as ON_HOLD.
+ * Invoice basis vs accepted receipts. The supplier invoice basis is the
+ * locked order subtotal including delivery (merchandise + shipping), matching
+ * the invoice submission rule; accepted GRN value is merchandise only. A
+ * missing accepted receipt or a difference beyond tolerance (default 0.01)
+ * holds the payable as ON_HOLD.
  */
 export function classifyInvoiceMatch(params: {
   invoiceSubtotal: number;
   acceptedGrnValue: number | null;
   receiptLineCount: number;
+  shippingCost?: number;
   tolerance?: number;
 }): InvoiceMatchResult {
   const tolerance = params.tolerance ?? 0.01;
   if (params.receiptLineCount === 0 || params.acceptedGrnValue == null) {
     return { matched: false, difference: null, reason: "No accepted goods receipt exists for this order; invoice cannot be matched." };
   }
-  const difference = round2(params.invoiceSubtotal - params.acceptedGrnValue);
+  const shippingCost = round2(Math.max(0, Number(params.shippingCost ?? 0)));
+  const billingBasis = round2(params.acceptedGrnValue + shippingCost);
+  const difference = round2(params.invoiceSubtotal - billingBasis);
   if (Math.abs(difference) <= tolerance) return { matched: true, difference: 0, reason: null };
   return {
     matched: false,
     difference,
-    reason: `Invoice subtotal ${params.invoiceSubtotal.toFixed(2)} differs from accepted GRN value ${params.acceptedGrnValue.toFixed(2)} by ${difference.toFixed(2)}.`,
+    reason: shippingCost > 0
+      ? `Invoice subtotal ${params.invoiceSubtotal.toFixed(2)} differs from accepted GRN value ${params.acceptedGrnValue.toFixed(2)} plus delivery ${shippingCost.toFixed(2)} by ${difference.toFixed(2)}.`
+      : `Invoice subtotal ${params.invoiceSubtotal.toFixed(2)} differs from accepted GRN value ${params.acceptedGrnValue.toFixed(2)} by ${difference.toFixed(2)}.`,
   };
 }
 
@@ -80,6 +88,44 @@ export type PayableActionResult =
   | { ok: true; payable: Awaited<ReturnType<typeof prisma.payable.create>>; idempotent?: boolean; reconciliation?: { confirmedPaidAmount: number; creditNoteAmount: number; remaining: number; evidence: string[] } }
   | { ok: false; status: number; error: string; detail?: string };
 
+/**
+ * Evaluate an invoice subtotal against the order's accepted receipts and
+ * locked delivery cost. Shared by initial payable creation and revalidation
+ * so both paths apply the exact same match rule.
+ */
+async function evaluateInvoiceAgainstReceipts(params: { tenantId: string; orderId: string; invoiceSubtotal: number }) {
+  const [order, grns] = await Promise.all([
+    prisma.order.findFirst({
+      where: { id: params.orderId, tenantId: params.tenantId, deletedAt: null },
+      select: { id: true, shippingCost: true, items: { where: { deletedAt: null }, select: { id: true, creditPrice: true, unitPrice: true } } },
+    }),
+    prisma.goodsReceiptNote.findMany({
+      where: { orderId: params.orderId, tenantId: params.tenantId, deletedAt: null, status: { in: ["ACCEPTED", "PARTIALLY_ACCEPTED"] } },
+      select: { id: true, status: true, lineItems: { select: { orderItemId: true, acceptedQuantity: true } } },
+    }),
+  ]);
+  if (!order) return null;
+
+  const priceByOrderItem = new Map(order.items.map((item) => [item.id, Number(item.creditPrice ?? item.unitPrice ?? 0)]));
+  const receiptLines: AcceptedReceiptLine[] = [];
+  for (const grn of grns) {
+    for (const line of grn.lineItems) {
+      const unitPrice = priceByOrderItem.get(line.orderItemId);
+      if (unitPrice == null) continue;
+      receiptLines.push({ acceptedQuantity: line.acceptedQuantity, unitPrice });
+    }
+  }
+  const acceptedGrnValue = receiptLines.length ? computeAcceptedGrnValue(receiptLines) : null;
+  const shippingCost = round2(Math.max(0, Number(order.shippingCost ?? 0)));
+  const match = classifyInvoiceMatch({
+    invoiceSubtotal: params.invoiceSubtotal,
+    acceptedGrnValue,
+    receiptLineCount: receiptLines.length,
+    shippingCost,
+  });
+  return { acceptedGrnValue, shippingCost, receiptLines, match };
+}
+
 export async function createPayableForInvoice(input: {
   tenantId: string;
   invoiceId: string;
@@ -99,33 +145,13 @@ export async function createPayableForInvoice(input: {
     return { ok: true, payable: existing, idempotent: true };
   }
 
-  const [order, grns] = await Promise.all([
-    prisma.order.findFirst({
-      where: { id: invoice.orderId, tenantId: input.tenantId, deletedAt: null },
-      select: { id: true, items: { where: { deletedAt: null }, select: { id: true, creditPrice: true, unitPrice: true } } },
-    }),
-    prisma.goodsReceiptNote.findMany({
-      where: { orderId: invoice.orderId, tenantId: input.tenantId, deletedAt: null, status: { in: ["ACCEPTED", "PARTIALLY_ACCEPTED"] } },
-      select: { id: true, status: true, lineItems: { select: { orderItemId: true, acceptedQuantity: true } } },
-    }),
-  ]);
-  if (!order) return { ok: false, status: 409, error: "ORDER_NOT_FOUND_FOR_INVOICE" };
-
-  const priceByOrderItem = new Map(order.items.map((item) => [item.id, Number(item.creditPrice ?? item.unitPrice ?? 0)]));
-  const receiptLines: AcceptedReceiptLine[] = [];
-  for (const grn of grns) {
-    for (const line of grn.lineItems) {
-      const unitPrice = priceByOrderItem.get(line.orderItemId);
-      if (unitPrice == null) continue;
-      receiptLines.push({ acceptedQuantity: line.acceptedQuantity, unitPrice });
-    }
-  }
-  const acceptedGrnValue = receiptLines.length ? computeAcceptedGrnValue(receiptLines) : null;
-  const match = classifyInvoiceMatch({
+  const basis = await evaluateInvoiceAgainstReceipts({
+    tenantId: input.tenantId,
+    orderId: invoice.orderId,
     invoiceSubtotal: Number(invoice.subtotal ?? 0),
-    acceptedGrnValue,
-    receiptLineCount: receiptLines.length,
   });
+  if (!basis) return { ok: false, status: 409, error: "ORDER_NOT_FOUND_FOR_INVOICE" };
+  const { acceptedGrnValue, match } = basis;
   const status = match.matched ? "PENDING_APPROVAL" : "ON_HOLD";
   const validationStatus = match.matched ? "MATCHED" : "DISCREPANCY";
   const invoiceSubtotal = round2(Number(invoice.subtotal ?? 0));
@@ -166,6 +192,7 @@ export async function createPayableForInvoice(input: {
           validationStatus,
           status,
           acceptedGrnValue,
+          shippingCost: basis.shippingCost,
           invoiceSubtotal,
           invoiceTotal,
           discrepancyReason: match.reason,
@@ -225,6 +252,85 @@ export async function approvePayable(input: {
     return result;
   });
   return { ok: true, payable: updated };
+}
+
+/**
+ * Re-run the invoice-to-receipt match for a pre-approval payable. Used after
+ * receipts change (for example a partial delivery completes) or after a
+ * discrepancy hold. It never approves a payable; a matched result only moves
+ * the record to PENDING_APPROVAL for the normal approver gate.
+ */
+export async function revalidatePayable(input: {
+  payableId: string;
+  tenantId: string;
+  hotelId?: string | null;
+  actorId: string;
+  actorRole: string;
+}): Promise<PayableActionResult> {
+  const payable = await prisma.payable.findFirst({
+    where: { id: input.payableId, tenantId: input.tenantId, deletedAt: null, ...(input.hotelId ? { hotelId: input.hotelId } : {}) },
+  });
+  if (!payable) return { ok: false, status: 404, error: "PAYABLE_NOT_FOUND" };
+  if (!["ON_HOLD", "PENDING_APPROVAL"].includes(payable.status)) {
+    return { ok: false, status: 409, error: "PAYABLE_NOT_REVALIDATABLE", detail: `Payable status ${payable.status} is past the pre-approval match stage.` };
+  }
+
+  const invoice = await prisma.invoice.findFirst({
+    where: { id: payable.invoiceId, tenantId: input.tenantId, deletedAt: null },
+    select: { id: true, subtotal: true },
+  });
+  if (!invoice) return { ok: false, status: 404, error: "INVOICE_NOT_FOUND" };
+
+  const basis = await evaluateInvoiceAgainstReceipts({
+    tenantId: input.tenantId,
+    orderId: payable.orderId,
+    invoiceSubtotal: Number(invoice.subtotal ?? 0),
+  });
+  if (!basis) return { ok: false, status: 409, error: "ORDER_NOT_FOUND_FOR_INVOICE" };
+
+  const nextStatus = basis.match.matched ? "PENDING_APPROVAL" : "ON_HOLD";
+  const nextValidation = basis.match.matched ? "MATCHED" : "DISCREPANCY";
+  const nextReason = basis.match.reason;
+  const priorAccepted = payable.acceptedGrnValue == null ? null : round2(Number(payable.acceptedGrnValue));
+  const unchanged =
+    payable.status === nextStatus &&
+    payable.validationStatus === nextValidation &&
+    (payable.discrepancyReason ?? null) === (nextReason ?? null) &&
+    priorAccepted === basis.acceptedGrnValue;
+  if (unchanged) return { ok: true, payable, idempotent: true };
+
+  const updated = await prisma.$transaction(async (tx) => {
+    const result = await tx.payable.update({
+      where: { id: payable.id },
+      data: {
+        status: nextStatus,
+        validationStatus: nextValidation,
+        discrepancyReason: nextReason,
+        acceptedGrnValue: basis.acceptedGrnValue,
+      },
+    });
+    await appendAuditEntry({
+      entityName: "INVOICE",
+      entityId: payable.invoiceId,
+      actionType: "STATUS_CHANGED",
+      tenantId: input.tenantId,
+      actorId: input.actorId,
+      actorRole: input.actorRole,
+      changes: {
+        kind: "PAYABLE_REVALIDATED",
+        payableId: payable.id,
+        fromStatus: payable.status,
+        toStatus: nextStatus,
+        fromValidation: payable.validationStatus,
+        toValidation: nextValidation,
+        acceptedGrnValue: basis.acceptedGrnValue,
+        shippingCost: basis.shippingCost,
+        discrepancyReason: nextReason,
+      },
+    }, tx);
+    return result;
+  });
+  return { ok: true, payable: updated, idempotent: false };
 }
 
 export async function reconcilePayable(input: {
@@ -299,15 +405,174 @@ export async function reconcilePayable(input: {
   };
 }
 
-export async function listPayables(params: { tenantId: string; hotelId?: string | null; status?: string | null }) {
-  return prisma.payable.findMany({
-    where: {
-      tenantId: params.tenantId,
-      deletedAt: null,
-      ...(params.hotelId ? { hotelId: params.hotelId } : {}),
-      ...(params.status ? { status: params.status as Prisma.EnumPayableStatusFilter["equals"] } : {}),
-    },
-    orderBy: { createdAt: "desc" },
-    take: 100,
+export type PayableListFilters = {
+  tenantId: string;
+  hotelId?: string | null;
+  status?: string | null;
+  q?: string | null;
+  due?: "overdue" | "due_7d" | "all" | null;
+  take?: number;
+  skip?: number;
+};
+
+export async function listPayables(params: PayableListFilters) {
+  const take = Math.min(100, Math.max(1, params.take ?? 50));
+  const skip = Math.max(0, params.skip ?? 0);
+  const now = new Date();
+  const in7 = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const where: Prisma.PayableWhereInput = {
+    tenantId: params.tenantId,
+    deletedAt: null,
+    ...(params.hotelId ? { hotelId: params.hotelId } : {}),
+    ...(params.status ? { status: params.status as Prisma.EnumPayableStatusFilter["equals"] } : {}),
+    ...(params.due === "overdue"
+      ? { dueDate: { lt: now }, status: { in: ["PENDING_APPROVAL", "APPROVED", "ON_HOLD", "PARTIALLY_PAID"] } }
+      : params.due === "due_7d"
+        ? { dueDate: { gte: now, lte: in7 }, status: { in: ["PENDING_APPROVAL", "APPROVED", "ON_HOLD", "PARTIALLY_PAID"] } }
+        : {}),
+  };
+  const q = params.q?.trim();
+  if (q) {
+    const matchingInvoices = await prisma.invoice.findMany({
+      where: { tenantId: params.tenantId, invoiceNumber: { contains: q, mode: "insensitive" } },
+      select: { id: true },
+      take: 50,
+    });
+    const matchingOrders = await prisma.order.findMany({
+      where: { tenantId: params.tenantId, orderNumber: { contains: q, mode: "insensitive" } },
+      select: { id: true },
+      take: 50,
+    });
+    const matchingSuppliers = await prisma.supplier.findMany({
+      where: { name: { contains: q, mode: "insensitive" } },
+      select: { id: true },
+      take: 50,
+    });
+    where.OR = [
+      { id: { contains: q, mode: "insensitive" } },
+      { invoiceId: { contains: q, mode: "insensitive" } },
+      { orderId: { contains: q, mode: "insensitive" } },
+      { supplierId: { contains: q, mode: "insensitive" } },
+      ...(matchingInvoices.length ? [{ invoiceId: { in: matchingInvoices.map((i) => i.id) } }] : []),
+      ...(matchingOrders.length ? [{ orderId: { in: matchingOrders.map((o) => o.id) } }] : []),
+      ...(matchingSuppliers.length ? [{ supplierId: { in: matchingSuppliers.map((s) => s.id) } }] : []),
+    ];
+  }
+  const [rows, total] = await Promise.all([
+    prisma.payable.findMany({
+      where,
+      orderBy: [{ dueDate: "asc" }, { createdAt: "desc" }],
+      take,
+      skip,
+    }),
+    prisma.payable.count({ where }),
+  ]);
+
+  const invoiceIds = [...new Set(rows.map((r) => r.invoiceId))];
+  const supplierIds = [...new Set(rows.map((r) => r.supplierId))];
+  const hotelIds = [...new Set(rows.map((r) => r.hotelId))];
+  const orderIds = [...new Set(rows.map((r) => r.orderId))];
+  const [invoices, suppliers, hotels, orders] = await Promise.all([
+    invoiceIds.length ? prisma.invoice.findMany({ where: { id: { in: invoiceIds }, tenantId: params.tenantId }, select: { id: true, invoiceNumber: true, status: true, issueDate: true, dueDate: true, total: true, netPayable: true, currency: true, orderId: true } }) : Promise.resolve([]),
+    supplierIds.length ? prisma.supplier.findMany({ where: { id: { in: supplierIds } }, select: { id: true, name: true } }) : Promise.resolve([]),
+    hotelIds.length ? prisma.hotel.findMany({ where: { id: { in: hotelIds } }, select: { id: true, name: true } }) : Promise.resolve([]),
+    orderIds.length ? prisma.order.findMany({ where: { id: { in: orderIds }, tenantId: params.tenantId }, select: { id: true, orderNumber: true, status: true } }) : Promise.resolve([]),
+  ]);
+  const invById = new Map(invoices.map((i) => [i.id, i]));
+  const supplierById = new Map(suppliers.map((s) => [s.id, s]));
+  const hotelById = new Map(hotels.map((h) => [h.id, h]));
+  const orderById = new Map(orders.map((o) => [o.id, o]));
+
+  const payables = rows.map((p) => ({
+    ...p,
+    invoice: invById.get(p.invoiceId) ?? null,
+    supplier: supplierById.get(p.supplierId) ?? null,
+    hotel: hotelById.get(p.hotelId) ?? null,
+    order: orderById.get(p.orderId) ?? null,
+  }));
+
+  const openWhere: Prisma.PayableWhereInput = { ...where, status: { notIn: ["PAID", "CANCELLED"] as unknown as Prisma.EnumPayableStatusFilter["notIn"] } };
+  const [outstandingAgg, overdueCount, onHoldCount, pendingApprovalCount] = await Promise.all([
+    prisma.payable.aggregate({
+      where: openWhere,
+      _sum: { invoiceTotal: true, paidAmount: true, creditNoteAmount: true },
+    }),
+    prisma.payable.count({ where: { ...where, dueDate: { lt: now }, status: { in: ["PENDING_APPROVAL", "APPROVED", "ON_HOLD", "PARTIALLY_PAID"] as unknown as Prisma.EnumPayableStatusFilter["in"] } } }),
+    prisma.payable.count({ where: { ...where, status: "ON_HOLD" as unknown as Prisma.EnumPayableStatusFilter["equals"] } }),
+    prisma.payable.count({ where: { ...where, status: "PENDING_APPROVAL" as unknown as Prisma.EnumPayableStatusFilter["equals"] } }),
+  ]);
+  const outstandingAmount = round2(Math.max(0, Number(outstandingAgg._sum.invoiceTotal ?? 0) - Number(outstandingAgg._sum.paidAmount ?? 0) - Number(outstandingAgg._sum.creditNoteAmount ?? 0)));
+  const summary = { total, outstandingAmount, overdueCount, onHoldCount, pendingApprovalCount };
+  return { payables, total, take, skip, summary };
+}
+
+export async function getPayableDetail(params: { payableId: string; tenantId: string; hotelId?: string | null }) {
+  const payable = await prisma.payable.findFirst({
+    where: { id: params.payableId, tenantId: params.tenantId, deletedAt: null, ...(params.hotelId ? { hotelId: params.hotelId } : {}) },
   });
+  if (!payable) return null;
+
+  const [invoice, supplier, hotel, order, payments, creditNotes, auditEntries, orderForLines, grns] = await Promise.all([
+    prisma.invoice.findFirst({ where: { id: payable.invoiceId, tenantId: params.tenantId }, select: { id: true, invoiceNumber: true, status: true, etaStatus: true, issueDate: true, dueDate: true, subtotal: true, vatAmount: true, total: true, netPayable: true, currency: true, orderId: true } }),
+    prisma.supplier.findFirst({ where: { id: payable.supplierId }, select: { id: true, name: true } }),
+    prisma.hotel.findFirst({ where: { id: payable.hotelId }, select: { id: true, name: true } }),
+    prisma.order.findFirst({ where: { id: payable.orderId, tenantId: params.tenantId }, select: { id: true, orderNumber: true, status: true, currency: true } }),
+    prisma.payment.findMany({ where: { invoiceId: payable.invoiceId, tenantId: params.tenantId, deletedAt: null }, select: { id: true, paymentNumber: true, amount: true, currency: true, status: true, method: true, paidAt: true, referenceCode: true, createdAt: true }, orderBy: { createdAt: "desc" } }),
+    prisma.creditNote.findMany({ where: { invoiceId: payable.invoiceId, tenantId: params.tenantId }, select: { id: true, number: true, amount: true, currency: true, status: true, reason: true, createdAt: true }, orderBy: { createdAt: "desc" } }),
+    prisma.auditLog.findMany({ where: { tenantId: params.tenantId, entityId: { in: [payable.invoiceId, payable.id] } }, select: { id: true, actionType: true, actorId: true, actorRole: true, changes: true, createdAt: true, entityName: true, entityId: true }, orderBy: { createdAt: "desc" }, take: 30 }),
+    prisma.order.findFirst({
+      where: { id: payable.orderId, tenantId: params.tenantId, deletedAt: null },
+      select: { items: { where: { deletedAt: null }, select: { id: true, quantity: true, creditPrice: true, unitPrice: true, product: { select: { sku: true, name: true } } } } },
+    }),
+    prisma.goodsReceiptNote.findMany({
+      where: { orderId: payable.orderId, tenantId: params.tenantId, deletedAt: null, status: { in: ["ACCEPTED", "PARTIALLY_ACCEPTED"] } },
+      select: { id: true, grnNumber: true, status: true, lineItems: { select: { orderItemId: true, orderedQuantity: true, receivedQuantity: true, acceptedQuantity: true, rejectedQuantity: true } } },
+    }),
+  ]);
+
+  // Line-level evidence for the invoice-to-receipt match: accepted GRN quantities
+  // valued at the agreed order-item unit price (same basis as payable validation).
+  const itemByOrderItem = new Map((orderForLines?.items ?? []).map((item) => [item.id, item]));
+  const receiptLines = grns.flatMap((grn) => grn.lineItems.map((line) => {
+    const item = itemByOrderItem.get(line.orderItemId);
+    const unitPrice = Number(item?.creditPrice ?? item?.unitPrice ?? 0);
+    return {
+      grnNumber: grn.grnNumber,
+      sku: item?.product.sku ?? null,
+      productName: item?.product.name ?? null,
+      orderedQuantity: line.orderedQuantity,
+      receivedQuantity: line.receivedQuantity,
+      acceptedQuantity: line.acceptedQuantity,
+      rejectedQuantity: line.rejectedQuantity,
+      unitPrice,
+      acceptedValue: round2(line.acceptedQuantity * unitPrice),
+    };
+  }));
+
+  const confirmedPaidAmount = round2(payments.filter((p) => p.status === "PAID" && p.paidAt).reduce((sum, p) => sum + Number(p.amount ?? 0), 0));
+  const creditNoteAmount = round2(creditNotes.filter((n) => n.status === "ISSUED").reduce((sum, n) => sum + Number(n.amount ?? 0), 0));
+  const approvedAmount = Number(payable.approvedAmount ?? Number(payable.invoiceTotal) - Number(payable.creditNoteAmount ?? 0));
+  const remaining = round2(Math.max(0, approvedAmount - confirmedPaidAmount - creditNoteAmount));
+
+  return {
+    ...payable,
+    invoice,
+    supplier,
+    hotel,
+    order,
+    payments,
+    creditNotes,
+    auditEntries,
+    receiptLines,
+    reconciliation: {
+      confirmedPaidAmount,
+      creditNoteAmount,
+      approvedAmount: round2(approvedAmount),
+      remaining,
+      evidence: [
+        `Confirmed payments (status PAID with paidAt): ${payments.filter((p) => p.status === "PAID" && p.paidAt).length} record(s), ${confirmedPaidAmount.toFixed(2)}.`,
+        `Issued credit notes: ${creditNotes.filter((n) => n.status === "ISSUED").length} record(s), ${creditNoteAmount.toFixed(2)}.`,
+      ],
+    },
+  };
 }
