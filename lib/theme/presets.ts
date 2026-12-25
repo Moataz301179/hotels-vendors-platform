@@ -151,7 +151,7 @@ export const PRESETS: ThemePreset[] = [
       error: "#f87171",
       info: "#b9b5bd",
     },
-    fontFamily: 'var(--font-heading), 'Plus Jakarta Sans', sans-serif',
+    fontFamily: "var(--font-heading), 'Plus Jakarta Sans', sans-serif",
     fontSizeScale: 1.05,
     density: "spacious",
   },
