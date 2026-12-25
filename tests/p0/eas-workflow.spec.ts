@@ -52,4 +52,14 @@ describe("HOVIN mobile EAS build pipeline", () => {
     expect(easConfig).toContain('"https://www.hotelsvendors.com"');
     expect(easConfig).toContain('"app-bundle"');
   });
+
+  it("binds preview and production EAS builds to the HOTELSVENDORS production Clerk instance", () => {
+    const parsed = JSON.parse(easConfig) as { build: Record<string, { env?: Record<string, string> }> };
+    for (const profile of ["preview", "production"]) {
+      const key = parsed.build[profile]?.env?.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
+      expect(key).toMatch(/^pk_live_/);
+      expect(Buffer.from(key.split("_")[2], "base64").toString()).toBe("clerk.hotelsvendors.com$");
+      expect(parsed.build[profile]?.env?.EXPO_PUBLIC_HOVIN_API_ORIGIN).toBe("https://www.hotelsvendors.com");
+    }
+  });
 });
