@@ -70,10 +70,7 @@ export function usePhone() {
         setQueued(summary.queued);
       }
     } catch (error) {
-      // A missing/invalid Clerk session must return to sign-in. But if the
-      // client still holds a valid session token, a 401 means the server could
-      // not resolve this Clerk identity to an app User row (provisioning gap) —
-      // signOut() here would loop the user straight back to login forever.
+      // A local token alone cannot distinguish a rejected session from a pending workspace.
       if (error instanceof HovinApiError && error.status === 401) {
         const token = await getToken().catch(() => null);
         if (!token) {
@@ -83,7 +80,7 @@ export function usePhone() {
           return;
         }
         setHome(null);
-        setFailure({ status: 401, code: "ACCOUNT_NOT_LINKED" });
+        setFailure({ status: 401, code: "WORKSPACE_ACCESS_UNCONFIRMED" });
         setPhase("error");
         return;
       }

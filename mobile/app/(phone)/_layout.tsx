@@ -38,8 +38,8 @@ export default function PhoneLayout() {
     const failureDetail = phone.failure
       ? phone.failure.code === "HOVIN_ROLE_NOT_ALLOWED"
         ? t("state.roleRestricted")
-        : phone.failure.code === "ACCOUNT_NOT_LINKED"
-          ? t("state.accountNotLinked")
+        : phone.failure.code === "WORKSPACE_ACCESS_UNCONFIRMED"
+          ? t("state.workspaceUnconfirmed")
           : `${t("state.reason")} HTTP ${phone.failure.status} ${phone.failure.code}`
       : undefined;
     if (phone.phase === "offline")
