@@ -16,7 +16,7 @@ export function LocaleProvider({ initial = "en", children }: { initial?: Languag
     language,
     isRtl: language === "ar",
     setLanguage,
-    t: (key) => messages[language][key] ?? messages.en[key],
+    t: (key) => (messages[language] as Partial<Record<MessageKey, string>>)[key] ?? messages.en[key],
   }), [language]);
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }

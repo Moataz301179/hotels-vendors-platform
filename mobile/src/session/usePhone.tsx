@@ -17,6 +17,7 @@ export function usePhone() {
   const [phase, setPhase] = useState<"loading" | "ready" | "offline" | "error" | "config">("loading");
   const [refreshing, setRefreshing] = useState(false);
   const [queued, setQueued] = useState(0);
+  const [failure, setFailure] = useState<{ status: number; code: string } | null>(null);
   const accountId = user?.id ?? null;
 
   useEffect(() => {
@@ -55,6 +56,7 @@ export function usePhone() {
       return;
     }
     setRefreshing(true);
+    setFailure(null);
     try {
       const next = await createHovinClient(getToken).home();
       setHome(next);
@@ -68,15 +70,37 @@ export function usePhone() {
         setQueued(summary.queued);
       }
     } catch (error) {
+      // A local token alone cannot distinguish a rejected session from a pending workspace.
+      if (error instanceof HovinApiError && error.status === 401) {
+        const token = await getToken().catch(() => null);
+        if (!token) {
+          setHome(null);
+          setPhase("loading");
+          await signOut().catch(() => undefined);
+          return;
+        }
+        setHome(null);
+        setFailure({ status: 401, code: "WORKSPACE_ACCESS_UNCONFIRMED" });
+        setPhase("error");
+        return;
+      }
       const offline = isRetryableReceiptFailure(error) || (error instanceof HovinApiError && error.status === 0);
+      // Keep the real reason so the screen can show it instead of a dead end.
+      setFailure(
+        error instanceof HovinApiError
+          ? { status: error.status, code: error.code }
+          : { status: 0, code: "UNEXPECTED_ERROR" },
+      );
       setPhase(offline ? "offline" : "error");
     } finally {
       setRefreshing(false);
     }
-  }, [database, getToken, isSignedIn, origin.ok]);
+  }, [database, getToken, isSignedIn, origin.ok, signOut]);
 
   useEffect(() => {
-    if (isLoaded && isSignedIn && database) void refresh();
+    if (!isLoaded || !isSignedIn || !database) return;
+    const timer = setTimeout(() => { void refresh(); }, 0);
+    return () => clearTimeout(timer);
   }, [database, isLoaded, isSignedIn, refresh]);
 
   const client = useCallback(() => createHovinClient(getToken), [getToken]);
@@ -89,6 +113,7 @@ export function usePhone() {
     refreshing,
     refresh,
     queued,
+    failure,
     origin,
     database,
     accountId,

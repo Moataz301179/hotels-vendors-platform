@@ -1,5 +1,5 @@
 import "react-native-gesture-handler";
-import { ClerkProvider } from "@clerk/expo";
+import { ClerkProvider, useAuth } from "@clerk/expo";
 import { tokenCache } from "@clerk/expo/token-cache";
 import {
   PlusJakartaSans_400Regular,
@@ -9,8 +9,9 @@ import {
   useFonts as useJakarta,
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { SplashScreen, Stack } from "expo-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Animated, Easing, Image, Text, View } from "react-native";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { View } from "react-native";
+import { LaunchSequence } from "../src/components/LaunchSequence";
 import { LocaleProvider, useLocale } from "../src/i18n";
 import { useReduceMotion } from "../src/motion";
 import { PhoneProvider } from "../src/session/usePhone";
@@ -21,6 +22,7 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 const visualReview = process.env.EXPO_PUBLIC_HOVIN_VISUAL_REVIEW === "1";
+const AUTH_STARTUP_TIMEOUT_MS = 8_000;
 
 function Direction({ children }: { children: ReactNode }) {
   const { isRtl } = useLocale();
@@ -44,10 +46,8 @@ function AppStack() {
       <Stack.Screen name="(phone)" options={{ headerShown: false }} />
       <Stack.Screen name="sign-in" options={{ headerShown: false }} />
       <Stack.Screen name="review" options={{ headerShown: false, animation: "none" }} />
-      <Stack.Screen name="catalog" options={{ title: t("catalog.title") }} />
       <Stack.Screen name="rfqs" options={{ title: t("work.rfqs") }} />
       <Stack.Screen name="quotes" options={{ title: t("quotes.title") }} />
-      <Stack.Screen name="orders" options={{ title: t("orders.title") }} />
       <Stack.Screen name="requests" options={{ title: t("work.requests") }} />
       <Stack.Screen name="order/[id]" options={{ title: t("tracking.referred") }} />
       <Stack.Screen name="receive/[orderId]" options={{ title: t("receive.title") }} />
@@ -58,112 +58,38 @@ function AppStack() {
 }
 
 /**
- * Launch lockup supplied in the splash mockups: the approved HOVIN wordmark
- * with the parent signature beneath it, on the brand charcoal field. It holds
- * until Plus Jakarta Sans is ready, so the first painted frame is branded
- * rather than a blank rectangle.
+ * Holds the launch surface until the mark has played and the session has
+ * settled — so the next thing the receiver sees is either Clerk's own
+ * sign-in or home, never a loading screen. A stalled Clerk session releases
+ * the surface after 8s rather than trapping the user on the logo.
  */
-/**
- * Launch intro, built from the UI Pro Max "Subtle" motion tier and filtered
- * through the owner's design rules (no glass, no gradients, no OLED smear):
- *
- * - Entrance: opacity + 12px rise, 420ms cubic-out (power1.out), 0.98 → 1 scale.
- * - Signature: 300ms fade, 80ms after the logo starts.
- * - Loading trace: one 64px hairline with a 22px cobalt segment, 1400ms
- *   sine-in-out loop — the database's Loading/Skeleton subtle preset
- *   (1200–1600ms, sine.inOut), killed on unmount.
- * - Only two elements move plus the loading indicator; transforms/opacity only.
- * - Reduced motion: the same lockup, held still.
- */
-function LaunchLockup() {
-  const reduceMotion = useReduceMotion();
-  const logoOpacity = useRef(new Animated.Value(reduceMotion ? 1 : 0)).current;
-  const logoRise = useRef(new Animated.Value(reduceMotion ? 0 : 12)).current;
-  const logoScale = useRef(new Animated.Value(reduceMotion ? 1 : 0.98)).current;
-  const tagOpacity = useRef(new Animated.Value(reduceMotion ? 1 : 0)).current;
-  const sweep = useRef(new Animated.Value(-22)).current;
+function LaunchGate({ onHidden }: { onHidden: () => void }) {
+  const { isLoaded } = useAuth();
+  const [authSettled, setAuthSettled] = useState(false);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (isLoaded) setAuthSettled(true);
+  }, [isLoaded]);
 
-    const entrance = Animated.parallel([
-      Animated.timing(logoOpacity, { toValue: 1, duration: 420, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(logoRise, { toValue: 0, duration: 420, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(logoScale, { toValue: 1, duration: 420, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-    ]);
-    entrance.start();
+  useEffect(() => {
+    if (authSettled) return;
+    const timer = setTimeout(() => setAuthSettled(true), AUTH_STARTUP_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [authSettled]);
 
-    const tag = Animated.sequence([
-      Animated.delay(80),
-      Animated.timing(tagOpacity, { toValue: 1, duration: 300, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-    ]);
-    tag.start();
-
-    const trace = Animated.loop(
-      Animated.sequence([
-        Animated.timing(sweep, { toValue: 64, duration: 1400, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-        Animated.timing(sweep, { toValue: -22, duration: 0, useNativeDriver: true }),
-      ]),
-    );
-    trace.start();
-
-    return () => {
-      entrance.stop();
-      tag.stop();
-      trace.stop();
-    };
-  }, [reduceMotion, logoOpacity, logoRise, logoScale, tagOpacity, sweep]);
-
-  return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.paper, gap: 18 }}>
-      <Animated.View style={{ opacity: logoOpacity, transform: [{ translateY: logoRise }, { scale: logoScale }] }}>
-        <Image
-          accessibilityLabel="HOVIN, by HotelsVendors"
-          source={require("../assets/hovin-wordmark.png")}
-          style={{ width: 240, height: 89, resizeMode: "contain" }}
-        />
-      </Animated.View>
-      <Animated.View style={{ alignItems: "center", gap: 12, opacity: tagOpacity }}>
-        <Text style={{ color: colors.muted, fontSize: 11, letterSpacing: 2.8, textTransform: "uppercase" }}>
-          By HOTELSVENDORS
-        </Text>
-        {reduceMotion ? null : (
-          <View style={{ width: 64, height: 2, borderRadius: 1, overflow: "hidden", backgroundColor: "rgba(255,255,255,0.14)" }}>
-            <Animated.View
-              style={{ width: 22, height: 2, borderRadius: 1, backgroundColor: colors.blue, transform: [{ translateX: sweep }] }}
-            />
-          </View>
-        )}
-      </Animated.View>
-    </View>
-  );
+  return <LaunchSequence ready={authSettled} onHidden={onHidden} />;
 }
 
 export default function RootLayout() {
-  const [jakartaLoaded] = useJakarta({
+  const [jakartaLoaded, jakartaError] = useJakarta({
     PlusJakartaSans_400Regular,
     PlusJakartaSans_500Medium,
     PlusJakartaSans_600SemiBold,
     PlusJakartaSans_700Bold,
   });
-  const fontsLoaded = jakartaLoaded;
-  const [launchHoldDone, setLaunchHoldDone] = useState(false);
-
-  useEffect(() => {
-    // 1.5s lets the 420ms entrance, the 80ms stagger and one full 1400ms
-    // trace cycle play once before handing over.
-    if (!fontsLoaded) return;
-    const timer = setTimeout(() => setLaunchHoldDone(true), 1500);
-    return () => clearTimeout(timer);
-  }, [fontsLoaded]);
-
-  useEffect(() => {
-    if (fontsLoaded) void SplashScreen.hideAsync();
-  }, [fontsLoaded]);
-
-  if (!fontsLoaded || !launchHoldDone) {
-    return <LaunchLockup />;
-  }
+  const fontsReady = jakartaLoaded || Boolean(jakartaError);
+  const [launchDone, setLaunchDone] = useState(false);
+  const finishLaunch = useCallback(() => setLaunchDone(true), []);
 
   const tree = (
     <LocaleProvider>
@@ -172,6 +98,12 @@ export default function RootLayout() {
       </Direction>
     </LocaleProvider>
   );
+
+  useEffect(() => {
+    // Surfaces with no launch sequence must still release the native splash.
+    if (visualReview || !publishableKey) void SplashScreen.hideAsync();
+  }, []);
+
   if (visualReview) return tree;
   if (!publishableKey) {
     return (
@@ -180,9 +112,21 @@ export default function RootLayout() {
       </LocaleProvider>
     );
   }
+
+  const launchVisible = fontsReady && !launchDone;
+
   return (
     <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
-      <PhoneProvider>{tree}</PhoneProvider>
+      <PhoneProvider>
+        <LocaleProvider>
+          <View style={{ flex: 1, backgroundColor: colors.paper }}>
+            <Direction>
+              <AppStack />
+            </Direction>
+            {launchVisible ? <LaunchGate onHidden={finishLaunch} /> : null}
+          </View>
+        </LocaleProvider>
+      </PhoneProvider>
     </ClerkProvider>
   );
 }

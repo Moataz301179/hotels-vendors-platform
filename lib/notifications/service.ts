@@ -105,6 +105,10 @@ export async function notify(input: NotifyInput): Promise<NotifyResult> {
       channel,
       subject: input.subject ?? null,
       body: input.body ?? null,
+      // Persist the deep-link target so the phone can open the related record
+      // instead of rendering a dead alert row.
+      targetType: entityType ?? null,
+      targetId: entityId ?? null,
     },
     select: { id: true },
   });
@@ -155,7 +159,7 @@ export async function listNotifications(tenantId: string, userId: string, limit 
     where: { tenantId, userId },
     orderBy: { createdAt: "desc" },
     take: limit,
-    select: { id: true, type: true, channel: true, subject: true, body: true, readAt: true, sentAt: true, createdAt: true },
+    select: { id: true, type: true, channel: true, subject: true, body: true, targetType: true, targetId: true, readAt: true, sentAt: true, createdAt: true },
   });
 }
 

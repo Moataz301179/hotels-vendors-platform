@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"; import { View } from "react-native";
+import { useCallback, useEffect, useState } from "react"; import { View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { HovinApiError, isRetryableReceiptFailure, type SupplierRequest } from "../../src/api/hovin";
 import { readDraft, saveDraft, deleteDraft } from "../../src/sync/offlineQueue";
@@ -45,33 +45,44 @@ export default function Respond() {
       router.back();
     } catch (error) {
       const retryable = isRetryableReceiptFailure(error) || (error instanceof HovinApiError && error.status === 0);
-      setNote(retryable ? t("state.offline") : error instanceof HovinApiError ? error.code : t("state.error"));
+      setNote(
+        retryable
+          ? t("state.offline")
+          : error instanceof HovinApiError && error.status === 409
+            ? t("quote.conflict")
+            : error instanceof HovinApiError
+              ? error.code
+              : t("state.error"),
+      );
     } finally {
       busyRef.current = false;
       setBusy(false);
     }
   }
 
-  useEffect(() => {
+  const load = useCallback(async (signal?: { cancelled: boolean }) => {
     if (!rfqId) return;
-    let cancelled = false;
-    void (async () => {
-      if (phone.database && phone.accountId) {
-        const stored = await readDraft<Draft>(phone.database, phone.accountId, `quote:${rfqId}`);
-        if (stored && !cancelled) setDraft(stored);
-      }
-      try {
-        const result = await phone.client().supplierRequests();
-        const match = result.rfqs.find((item) => item.id === rfqId) ?? null;
-        if (cancelled) return;
-        setRequest(match);
-        setPhase(match ? "ready" : "error");
-      } catch (error) {
-        if (!cancelled) setPhase(isRetryableReceiptFailure(error) || (error instanceof HovinApiError && error.status === 0) ? "offline" : "error");
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [phone.database, phone.accountId, phone.client, rfqId]);
+    if (phone.database && phone.accountId) {
+      const stored = await readDraft<Draft>(phone.database, phone.accountId, `quote:${rfqId}`);
+      if (stored && !signal?.cancelled) setDraft(stored);
+    }
+    try {
+      const result = await phone.client().supplierRequests();
+      const match = result.rfqs.find((item) => item.id === rfqId) ?? null;
+      if (signal?.cancelled) return;
+      setRequest(match);
+      setPhase(match ? "ready" : "error");
+    } catch (error) {
+      if (signal?.cancelled) return;
+      setPhase(isRetryableReceiptFailure(error) || (error instanceof HovinApiError && error.status === 0) ? "offline" : "error");
+    }
+  }, [phone.accountId, phone.client, phone.database, rfqId]);
+
+  useEffect(() => {
+    const signal = { cancelled: false };
+    void load(signal);
+    return () => { signal.cancelled = true; };
+  }, [load]);
 
   useEffect(() => {
     if (!phone.database || !phone.accountId || !rfqId || phase !== "ready") return;
@@ -79,8 +90,9 @@ export default function Respond() {
   }, [draft, phone.database, phone.accountId, rfqId, phase]);
 
   if (!phone.home?.plan.capabilities.includes("supplier-response")) return <ScreenState title={t("state.error")} />;
-  if (phase === "offline") return <ScreenState title={t("state.offline")} />;
-  if (!request) return <ScreenState title={phase === "error" ? t("state.error") : t("state.loading")} />;
+  const retry = () => { setPhase("loading"); void load(); };
+  if (phase === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={retry} />;
+  if (!request) return <ScreenState title={phase === "error" ? t("state.error") : t("state.loading")} action={phase === "error" ? t("action.retry") : undefined} onPress={retry} />;
 
   return (
     <View style={{ flex: 1, padding: 16, gap: 12 }}>

@@ -17,7 +17,7 @@ import { receivingTabs } from "../../src/navigation/receiving-tabs";
  * `src/navigation/receiving-tabs.ts` so the no-auth review gallery renders the
  * exact same tabs as production.
  *
- * Hotel receivers get Receipt queue → Inspection → Variances → AP handoff
+ * Hotel receivers get Receipts → Inspection → Variances → AP handoff
  * (procurement/finance terminology, not consumer labels). Supplier and carrier
  * workspaces keep their own operational states, never a consumer catalogue
  * taxonomy. Account stays reachable as a header action, not a tab.
@@ -35,8 +35,35 @@ export default function PhoneLayout() {
   if (!phone.isSignedIn) return <Redirect href="/sign-in" />;
   if (phone.phase === "config") return <BootSplash />;
   if (phone.phase === "loading" || !phone.home) {
-    if (phone.phase === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
-    if (phone.phase === "error") return <ScreenState title={t("state.error")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
+    const failureDetail = phone.failure
+      ? phone.failure.code === "HOVIN_ROLE_NOT_ALLOWED"
+        ? t("state.roleRestricted")
+        : phone.failure.code === "WORKSPACE_ACCESS_UNCONFIRMED"
+          ? t("state.workspaceUnconfirmed")
+          : `${t("state.reason")} HTTP ${phone.failure.status} ${phone.failure.code}`
+      : undefined;
+    if (phone.phase === "offline")
+      return (
+        <ScreenState
+          title={t("state.offline")}
+          detail={failureDetail}
+          action={t("action.retry")}
+          onPress={() => void phone.refresh()}
+          secondaryLabel={t("action.switchAccount")}
+          onSecondary={() => { void phone.signOut().catch(() => undefined).finally(() => router.replace("/sign-in")); }}
+        />
+      );
+    if (phone.phase === "error")
+      return (
+        <ScreenState
+          title={t("state.error")}
+          detail={failureDetail}
+          action={t("action.retry")}
+          onPress={() => void phone.refresh()}
+          secondaryLabel={t("action.switchAccount")}
+          onSecondary={() => { void phone.signOut().catch(() => undefined).finally(() => router.replace("/sign-in")); }}
+        />
+      );
     return <BootSplash />;
   }
   if (phone.home.plan.workspace === "desk") return <BootSplash />;
@@ -48,10 +75,12 @@ export default function PhoneLayout() {
   });
 
   type IconName = ComponentProps<typeof Ionicons>["name"];
-  const tabIcon = (on: IconName, off: IconName) =>
-    ({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) => (
-      <Ionicons name={focused ? on : off} size={size} color={typeof color === "string" ? color : colors.ink} />
-    );
+  const tabIcon = (on: IconName, off: IconName) => {
+    function TabIcon({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) {
+      return <Ionicons name={focused ? on : off} size={size} color={typeof color === "string" ? color : colors.ink} />;
+    }
+    return TabIcon;
+  };
 
   return (
     <Tabs
@@ -100,15 +129,6 @@ export default function PhoneLayout() {
       <Tabs.Screen name="assistant" options={{ href: null }} />
       <Tabs.Screen name="catalog" options={{ href: null }} />
       <Tabs.Screen name="stock" options={{ href: null }} />
-      {/* Hotel-only draft cart: device-staged lines, offline-safe, no server route. */}
-      <Tabs.Screen
-        name="cart"
-        options={{
-          title: t("nav.cart"),
-          href: tabs.some((tab) => tab.name === "cart" && tab.visible) ? undefined : null,
-          tabBarIcon: tabIcon("basket", "basket-outline"),
-        }}
-      />
       <Tabs.Screen name="count" options={{ href: null }} />
       <Tabs.Screen name="funding-task" options={{ href: null }} />
     </Tabs>

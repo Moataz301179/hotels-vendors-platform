@@ -2,6 +2,7 @@
  * Solver Layer — Batch 1 pass gates (B1a log keys + B1b factoring hook).
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import fs from "node:fs";
 
 const m = vi.hoisted(() => ({
   rowCreate: vi.fn(),
@@ -230,10 +231,10 @@ describe("B1b — factoring gate hook", () => {
   it("never persists a dual-price decision onto a FactoringRequest at readiness", () => {
     // No FactoringRequest exists at the readiness stage; the hook must not call
     // persistDualPriceDecision or issue any settlement instruction.
-    const source = require("node:fs").readFileSync(
+    const source = fs.readFileSync(
       new URL("../../lib/procurement/solver/factoring-hook.ts", import.meta.url),
       "utf8"
-    ) as string;
+    );
     expect(source).not.toContain("persistDualPriceDecision(");
   });
 });

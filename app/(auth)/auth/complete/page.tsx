@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { getExistingOnboardingActor, getOnboardingActor } from "@/lib/v2-auth";
+import { isHotelsVendorsPlatformRole } from "@/lib/auth/role-policy";
 import { recordIdentityConflict } from "@/lib/auth/identity-conflict";
 
 /**
@@ -16,6 +17,7 @@ export default async function AuthComplete() {
 
   const [actor, clerkUser] = await Promise.all([getExistingOnboardingActor(), currentUser()]);
   if (actor) {
+    if (!isHotelsVendorsPlatformRole(actor.platformRole)) redirect("/?access=denied");
     redirect(actor.status === "PENDING_VERIFICATION" ? "/onboarding" : "/dashboard");
   }
 

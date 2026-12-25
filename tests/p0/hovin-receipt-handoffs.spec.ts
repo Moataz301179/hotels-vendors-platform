@@ -8,6 +8,11 @@ vi.mock('@/lib/prisma', () => ({ prisma: { order: { findMany: m.orders } } }));
 
 import { GET } from '@/app/api/v2/mobile/receipts/route';
 
+const handoffRequest = () =>
+  new Request('https://hotelsvendors.test/api/v2/mobile/receipts', {
+    headers: { 'x-forwarded-for': '198.51.100.10' },
+  });
+
 describe('HOVIN receipt handoffs', () => {
   beforeEach(() => {
     vi.resetAllMocks();
@@ -17,7 +22,7 @@ describe('HOVIN receipt handoffs', () => {
   });
 
   it('lists only tenant-scoped, receivable handoffs without commercial or supplier data', async () => {
-    const response = await GET();
+    const response = await GET(handoffRequest());
     expect(response.status).toBe(200);
     expect(m.orders).toHaveBeenCalledWith(expect.objectContaining({ where: expect.objectContaining({ tenantId: 'hotel-1', paymentGuaranteed: true, status: { in: ['IN_TRANSIT', 'PARTIALLY_DELIVERED'] } }) }));
     const body = await response.json();
@@ -27,17 +32,17 @@ describe('HOVIN receipt handoffs', () => {
 
   it('rejects an untrusted or unauthorized session before querying orders', async () => {
     m.actor.mockResolvedValue(null);
-    expect((await GET()).status).toBe(401);
+    expect((await GET(handoffRequest())).status).toBe(401);
     expect(m.orders).not.toHaveBeenCalled();
 
     m.actor.mockResolvedValue({ id: 'vendor-1', tenantId: 'vendor-1', platformRole: 'SUPPLIER', role: 'CLERK' });
-    expect((await GET()).status).toBe(403);
+    expect((await GET(handoffRequest())).status).toBe(403);
     expect(m.orders).not.toHaveBeenCalled();
   });
 
   it('requires persisted receipt permission before disclosing handoffs', async () => {
     m.permission.mockRejectedValue(new PermissionDeniedError('denied'));
-    expect((await GET()).status).toBe(403);
+    expect((await GET(handoffRequest())).status).toBe(403);
     expect(m.orders).not.toHaveBeenCalled();
   });
 });

@@ -47,9 +47,6 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash-lockup.png",
-          "imageWidth": 240,
-          "resizeMode": "contain",
           "backgroundColor": "#303234"
         }
       ],
@@ -60,7 +57,7 @@
       "supportsTablet": false,
       "deploymentTarget": "17.0",
       "bundleIdentifier": "com.hotelsvendors.hovin",
-      "buildNumber": "1",
+      "buildNumber": "28",
       "infoPlist": {
         "NSCameraUsageDescription": "HOVIN uses the camera to photograph a goods receipt while a hotel receiver records what arrived. The server removes photo metadata before the file is stored.",
         "NSLocationWhenInUseUsageDescription": "HOVIN records where a goods receipt was captured so the receiving evidence can be tied to the delivery location.",
@@ -76,7 +73,7 @@
     },
     "android": {
       "package": "com.hotelsvendors.hovin",
-      "versionCode": 1,
+      "versionCode": 28,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#303234"

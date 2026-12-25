@@ -2,7 +2,21 @@ export type RecordedQuote = {
   reference: string;
   unitPrice: number | string;
   currency: string;
+  quantity?: number;
+  deliveryFee?: number | string;
+  taxAmount?: number | string;
+  leadTimeDays?: number | null;
+  productName?: string | null;
+  totalCost?: number | null;
+  totalCostState?: "KNOWN" | "INCOMPLETE";
 };
+
+/** Displays a recorded total only when the server marked it KNOWN; never derives or estimates one. */
+export function recordedTotalCost(quote: Pick<RecordedQuote, "totalCost" | "totalCostState">): number | null {
+  return quote.totalCostState === "KNOWN" && typeof quote.totalCost === "number" && Number.isFinite(quote.totalCost)
+    ? quote.totalCost
+    : null;
+}
 
 export type QuoteSpan = {
   count: number;

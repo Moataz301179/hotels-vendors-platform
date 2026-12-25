@@ -13,7 +13,7 @@ import {
   reviewNotifications,
   reviewOrders,
   reviewProducts,
-  reviewQuotes,
+  reviewQuotesForSurface,
   reviewTracking,
   supplierHome,
 } from "../src/review/fixtures";
@@ -52,7 +52,7 @@ export default function Review() {
   if (name === "alerts") return <Frame><AlertsSurface notifications={reviewNotifications} onMark={() => undefined} /></Frame>;
   if (name === "account") return <Frame><AccountSurface account={hotelHome.account} onSignOut={() => undefined} /></Frame>;
   if (name === "catalog") return <CatalogSurface products={reviewProducts} query="" onQuery={() => undefined} quantity="4" onQuantity={() => undefined} onRequest={() => undefined} />;
-  if (name === "quotes") return <QuotesSurface quotes={reviewQuotes} />;
+  if (name === "quotes") return <QuotesSurface quotes={reviewQuotesForSurface} />;
   if (name === "orders") return <OrdersSurface orders={reviewOrders} onOpen={() => undefined} />;
   if (name === "handoff") return <Frame><HandoffSurface onOpenDesk={() => undefined} /></Frame>;
   if (name === "tabs") return <TabClassificationSurface />;

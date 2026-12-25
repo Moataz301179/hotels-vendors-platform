@@ -6,3 +6,8 @@ export function safeReturnPath(value: string | null | undefined, fallback = "/da
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return fallback;
   return value;
 }
+
+export function loginContinueUrl(value?: string | string[]) {
+  const path = safeReturnPath(typeof value === "string" ? value : undefined);
+  return `/auth/continue?returnTo=${encodeURIComponent(path)}`;
+}

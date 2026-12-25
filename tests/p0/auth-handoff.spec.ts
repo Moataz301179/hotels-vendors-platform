@@ -1,3 +1,4 @@
+import { loginContinueUrl } from "@/lib/auth/return-path";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -43,5 +44,24 @@ describe("authentication handoff", () => {
     const page = readFileSync(join(process.cwd(), "app/(auth)/auth/complete/page.tsx"), "utf8");
     const tryBlock = page.slice(page.indexOf("try {"), page.indexOf("} catch"));
     expect(tryBlock).not.toContain("redirect(");
+  });
+});
+
+describe("login destination", () => {
+  it("defaults direct login to the dashboard, keeping onboarding ahead of the destination", () => {
+    const url = new URL(loginContinueUrl(), "https://example.test");
+    expect(url.pathname).toBe("/auth/continue");
+    const returnTo = url.searchParams.get("returnTo");
+    expect(returnTo).toBe("/dashboard");
+    const session = { signedIn: true, publicRoleDeclared: false, returnTo };
+    expect(decideHandoff({ ...session, actor: { status: "ACTIVE" } }).href).toBe("/dashboard");
+    expect(decideHandoff({ ...session, actor: { status: "PENDING_VERIFICATION" } }).href).toBe("/onboarding");
+    expect(decideHandoff({ ...session, actor: null }).href).toBe("/auth/complete");
+  });
+  it("preserves an explicit local destination and falls back for ambiguous or external inputs", () => {
+    expect(loginContinueUrl("/orders?view=approval")).toBe("/auth/continue?returnTo=%2Forders%3Fview%3Dapproval");
+    expect(loginContinueUrl("/")).toBe("/auth/continue?returnTo=%2F");
+    expect(loginContinueUrl(["/a", "/b"])).toBe(loginContinueUrl());
+    expect(loginContinueUrl("https://example.test")).toBe(loginContinueUrl());
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addLine, clearLines, convertToRfqs, removeLine, setLineQuantity, type CartLine } from "./cart-model";
+import { addLine, clearLines, convertToRfqs, removeLine, rfqIdempotencyKey, setLineQuantity, type CartLine } from "./cart-model";
 
 const T0 = 1700000000000;
 
@@ -54,5 +54,20 @@ describe("device draft cart model", () => {
 
   it("clearLines returns an empty device list", () => {
     expect(clearLines()).toEqual([]);
+  });
+
+  it("derives a stable server-accepted RFQ idempotency key from the staged intent", () => {
+    const key = rfqIdempotencyKey("prod-123", 20, T0);
+    expect(key).toBe(rfqIdempotencyKey("prod-123", 20, T0));
+    expect(key).toMatch(/^[A-Za-z0-9][A-Za-z0-9._:-]{15,191}$/);
+    expect(rfqIdempotencyKey("prod-123", 21, T0)).not.toBe(key);
+    expect(rfqIdempotencyKey("prod-123", 20, T0 + 1)).not.toBe(key);
+  });
+
+  it("bounds unusual ids and attempts so the key stays within 191 characters", () => {
+    const key = rfqIdempotencyKey(`${"x".repeat(400)}/bad`, 999, "y".repeat(400));
+    expect(key.length).toBeLessThanOrEqual(191);
+    expect(key).toMatch(/^[A-Za-z0-9][A-Za-z0-9._:-]{15,191}$/);
+    expect(key).not.toContain("/");
   });
 });

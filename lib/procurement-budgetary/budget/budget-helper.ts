@@ -1,53 +1,91 @@
 /**
  * Procurement + Budgetary — Budget Helper (M2).
  *
- * `writeSpendRecords(po)` — idempotent `prisma.spendRecord.upsert` on
- * `(year, month, hotelId, category)` (§3 R6) writing `orderCount` + `amount`
- * aggregated from PO line items; called on `SUBMITTED`, `APPROVED`, `CONFIRMED`
- * transitions (M2-G4: re-run → 0 new/changed rows).
+ * `writeSpendRecords(po)` recomputes the month's absolute SpendRecord rows by
+ * category from all eligible non-deleted PurchaseOrders for the same tenant,
+ * hotel and calendar month (UTC). This is idempotent: re-running yields the
+ * same orderCount/amount values (M2-G4).
  *
- * Per-tenant scoping (G1): every query carries tenantId.
+ * `SpendRecord` has no compound unique key on (tenantId, hotelId, year, month,
+ * category), so the module uses a typed find + update/create inside a
+ * transaction rather than an invalid `upsert` with a cast.
+ *
+ * Per-tenant scoping (G1): every query carries tenantId. Rows without a hotel
+ * cannot be stored in SpendRecord (hotelId FK is required) and are skipped.
  */
 import { prisma } from "@/lib/prisma";
-import type { PurchaseOrder, ProductCategory } from "@prisma/client";
+import { Prisma, type PoJourneyState, type ProductCategory, type PurchaseOrder } from "@prisma/client";
 
-type LineItem = { id: string; total: Decimal | null; name: string; category: ProductCategory | null };
+const ELIGIBLE_JOURNEY_STATES: PoJourneyState[] = [
+  "SUBMITTED",
+  "APPROVAL_PENDING",
+  "APPROVED",
+  "CONFIRMED",
+  "IN_TRANSIT",
+  "DELIVERED",
+  "SETTLED",
+];
 
-/** M2-G4: writeSpendRecords is idempotent (re-run → 0 new/changed rows). */
-export async function writeSpendRecords(po: PurchaseOrder): Promise<{ changed: number; total: Decimal | null }> {
+export async function writeSpendRecords(po: PurchaseOrder): Promise<{ changed: number; total: Prisma.Decimal | null }> {
   if (!po.tenantId) return { changed: 0, total: po.totalAmount };
-  const lineItems: LineItem[] = await prisma.purchaseOrderLineItem.findMany({
-    where: { purchaseOrderId: po.id },
-    select: { id: true, total: true, name: true, category: true },
-  });
-  const byCategory = new Map<ProductCategory | null, { count: number; total: Decimal }>();
-  for (const line of lineItems) {
-    const key = line.category;
-    const bucket = byCategory.get(key) ?? { count: 0, total: 0 };
-    bucket.count += 1;
-    bucket.total += line.total ?? 0;
-    byCategory.set(key, bucket);
-  }
-  let changed = 0;
-  for (const [category, { count, total }] of byCategory) {
-    if (category === null) continue;
-    const month = po.createdAt.getUTCFullYear() + "-" + String(po.createdAt.getUTCMonth() + 1).padStart(2, "0");
-    const upserted = await prisma.spendRecord.upsert({
-      where: { tenantId_hotelId_year_month_category: { tenantId: po.tenantId, hotelId: po.hotelId ?? "", year: month.slice(0, 4), month: month.slice(5, 7), category } as never },
-      update: { orderCount: { increment: count }, amount: { increment: total } },
-      create: {
+  if (!po.hotelId) return { changed: 0, total: po.totalAmount };
+
+  const year = po.createdAt.getUTCFullYear();
+  const month = po.createdAt.getUTCMonth() + 1;
+  const monthStart = new Date(Date.UTC(year, month - 1, 1));
+  const monthEnd = new Date(Date.UTC(year, month, 1));
+
+  const lines = await prisma.purchaseOrderLineItem.findMany({
+    where: {
+      deletedAt: null,
+      purchaseOrder: {
         tenantId: po.tenantId,
-        hotelId: po.hotelId ?? "",
-        year: month.slice(0, 4),
-        month: month.slice(5, 7),
-        category,
-        orderCount: count,
-        amount: total,
+        hotelId: po.hotelId,
+        deletedAt: null,
+        createdAt: { gte: monthStart, lt: monthEnd },
+        journeyState: { in: ELIGIBLE_JOURNEY_STATES },
       },
-    });
-    void upserted;
-    changed += 1;
+    },
+    select: { category: true, total: true },
+  });
+
+  const byCategory = new Map<ProductCategory, { count: number; total: Prisma.Decimal }>();
+  for (const line of lines) {
+    if (!line.category) continue;
+    const bucket = byCategory.get(line.category) ?? { count: 0, total: new Prisma.Decimal(0) };
+    bucket.count += 1;
+    bucket.total = bucket.total.plus(line.total ?? 0);
+    byCategory.set(line.category, bucket);
   }
+
+  let changed = 0;
+  await prisma.$transaction(async (tx) => {
+    for (const [category, bucket] of byCategory) {
+      const existing = await tx.spendRecord.findFirst({
+        where: { tenantId: po.tenantId, hotelId: po.hotelId as string, year, month, category, deletedAt: null },
+        select: { id: true, orderCount: true, amount: true },
+      });
+      if (existing) {
+        const currentAmount = existing.amount ?? new Prisma.Decimal(0);
+        if (existing.orderCount === bucket.count && currentAmount.equals(bucket.total)) continue;
+        await tx.spendRecord.update({ where: { id: existing.id }, data: { orderCount: bucket.count, amount: bucket.total } });
+        changed += 1;
+      } else {
+        await tx.spendRecord.create({
+          data: {
+            tenantId: po.tenantId,
+            hotelId: po.hotelId as string,
+            year,
+            month,
+            category,
+            orderCount: bucket.count,
+            amount: bucket.total,
+          },
+        });
+        changed += 1;
+      }
+    }
+  });
   return { changed, total: po.totalAmount };
 }
 

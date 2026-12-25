@@ -15,4 +15,7 @@ if (!['postgres:', 'postgresql:'].includes(url.protocol) || !localHosts.has(url.
 }
 VERIFY_TEST_DATABASE
 
-DATABASE_URL="$test_url" npx prisma db push --skip-generate
+# Use the repository migration applier: on an empty database it creates the
+# PostgreSQL clean baseline (current schema + SQL-only controls + recorded
+# history); on an existing database it applies pending/current-series migrations.
+DATABASE_URL="$test_url" node scripts/db/migrate-via-client.mjs

@@ -14,7 +14,7 @@ export {
   procurementStageIndex,
   staggerDelayMs,
 } from "./checkpoint";
-export { useReduceMotion } from "./useReduceMotion";
+export { useReduceMotion, useReduceMotionPreference } from "./useReduceMotion";
 export { MotionEnter } from "./MotionEnter";
 export { CheckpointRail } from "./CheckpointRail";
 export { ProcurementStageRail } from "./ProcurementStageRail";

@@ -9,9 +9,30 @@ export default function Desk() {
   const phone = usePhoneContext();
   const { t } = useLocale();
   const router = useRouter();
+  // Never a dead end: every failing state offers a way back to sign-in.
+  if (phone.phase === "offline")
+    return (
+      <ScreenState
+        title={t("state.offline")}
+        detail={phone.failure ? `${t("state.reason")} HTTP ${phone.failure.status} ${phone.failure.code}` : undefined}
+        action={t("action.retry")}
+        onPress={() => void phone.refresh()}
+        secondaryLabel={t("action.signOut")}
+        onSecondary={() => { void phone.signOut().catch(() => undefined).finally(() => router.replace("/sign-in")); }}
+      />
+    );
+  if (phone.phase === "error")
+    return (
+      <ScreenState
+        title={t("state.error")}
+        detail={phone.failure ? `${t("state.reason")} HTTP ${phone.failure.status} ${phone.failure.code}` : undefined}
+        action={t("action.retry")}
+        onPress={() => void phone.refresh()}
+        secondaryLabel={t("action.signOut")}
+        onSecondary={() => { void phone.signOut().catch(() => undefined).finally(() => router.replace("/sign-in")); }}
+      />
+    );
   if (phone.phase === "loading" || !phone.home) return <ScreenState title={t("state.loading")} />;
-  if (phone.phase === "offline") return <ScreenState title={t("state.offline")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
-  if (phone.phase === "error") return <ScreenState title={t("state.error")} action={t("action.retry")} onPress={() => void phone.refresh()} />;
   const path = phone.home.plan.deskPath || "/";
   return (
     <DeskSurface

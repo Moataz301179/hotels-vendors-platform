@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import * as Crypto from "expo-crypto";
 import { useRouter } from "expo-router";
 import { HovinApiError } from "../../src/api/hovin";
@@ -16,6 +16,7 @@ export default function StockCount() {
   const [observed, setObserved] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
+  const pendingCount = useRef<{ scope: string; id: string; capturedAt: string } | null>(null);
 
   const resolve = async () => {
     if (busy) return;
@@ -35,14 +36,18 @@ export default function StockCount() {
     if (!Number.isInteger(quantity) || quantity < 0) { setNote("Enter a whole observed quantity, 0 or more."); return; }
     setBusy(true); setNote("");
     try {
-      const capturedAt = new Date().toISOString();
+      const scope = `${product.id}:${quantity}`;
+      if (pendingCount.current?.scope !== scope) {
+        pendingCount.current = { scope, id: Crypto.randomUUID(), capturedAt: new Date().toISOString() };
+      }
       const reply = await phone.client().submitPhysicalCount({
         productId: product.id,
-        clientSubmissionId: Crypto.randomUUID(),
+        clientSubmissionId: pendingCount.current.id,
         observedQuantity: quantity,
         barcode: barcode.trim() || undefined,
-        capturedAt,
+        capturedAt: pendingCount.current.capturedAt,
       });
+      pendingCount.current = null;
       setNote(`${reply.message} ${reply.count.status}`);
       setObserved("");
     } catch (error) {

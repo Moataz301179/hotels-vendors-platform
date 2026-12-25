@@ -12,6 +12,20 @@ describe("HOVIN phone workspace", () => {
     expect(planMobileWorkspace({ platformRole: "ADMIN", role: "OWNER" }, ["order:update"]).workspace).toBe("desk");
   });
 
+  it("enforces the owner access matrix: HOVIN hotels/suppliers/admin; web hotels/suppliers/carriers/funders/admin", async () => {
+    const policy = await import("@/lib/auth/role-policy");
+    for (const role of ["HOTEL", "SUPPLIER", "ADMIN"]) {
+      expect(policy.isHovinPlatformRole(role)).toBe(true);
+      expect(policy.isHotelsVendorsPlatformRole(role)).toBe(true);
+    }
+    for (const role of ["SHIPPING", "FACTORING"]) {
+      expect(policy.isHovinPlatformRole(role)).toBe(false);
+      expect(policy.isHotelsVendorsPlatformRole(role)).toBe(true);
+    }
+    expect(policy.isHovinPlatformRole("MARKETING")).toBe(false);
+    expect(policy.isHotelsVendorsPlatformRole("MARKETING")).toBe(false);
+  });
+
   it("gives a hotel receiver the phone, including receipt upload, and withholds supplier identity", () => {
     const plan = planMobileWorkspace({ platformRole: "HOTEL", role: "RECEIVING_CLERK" }, ["order:read", "order:update"]);
     expect(plan.workspace).toBe("hotel");
@@ -20,15 +34,16 @@ describe("HOVIN phone workspace", () => {
     expect(plan.withheld.join(" ")).toMatch(/Supplier identity/i);
   });
 
-  it("lets a supplier answer on the phone and keeps carrier acceptance on the portal", () => {
+  it("lets a supplier answer on the phone and routes carriers to the HOTELSVENDORS web desk", () => {
     const supplier = planMobileWorkspace({ platformRole: "SUPPLIER", role: "OWNER" }, ["order:read", "quote:submit"]);
     expect(supplier.workspace).toBe("supplier");
     expect(supplier.capabilities).toContain("supplier-response");
     expect(supplier.capabilities).not.toContain("upload-evidence");
     const carrier = planMobileWorkspace({ platformRole: "SHIPPING", role: "OWNER" }, ["order:update"]);
-    expect(carrier.workspace).toBe("carrier-code");
-    expect(carrier.capabilities).toEqual(["tracking", "delivery-code"]);
-    expect(carrier.summary).toMatch(/portal/i);
+    expect(carrier.workspace).toBe("desk");
+    expect(carrier.deskPath).toBe("/carrier");
+    expect(carrier.capabilities).toEqual([]);
+    expect(carrier.summary).toMatch(/HOTELSVENDORS web carrier desk/i);
     expect(carrier.capabilities.join(" ")).not.toMatch(/accept|decline/i);
   });
 });

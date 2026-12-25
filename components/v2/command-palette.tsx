@@ -46,12 +46,14 @@ export function CommandPalette({ role }: { role: string }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem(RECENTS_KEY) ?? '[]');
-      if (Array.isArray(stored)) setRecents(stored.filter((entry): entry is string => typeof entry === 'string'));
-    } catch {
-      setRecents([]);
-    }
+    queueMicrotask(() => {
+      try {
+        const stored = JSON.parse(localStorage.getItem(RECENTS_KEY) ?? '[]');
+        if (Array.isArray(stored)) setRecents(stored.filter((entry): entry is string => typeof entry === 'string'));
+      } catch {
+        setRecents([]);
+      }
+    });
   }, []);
 
   useEffect(() => {
@@ -76,8 +78,7 @@ export function CommandPalette({ role }: { role: string }) {
 
   useEffect(() => {
     if (open) {
-      setQuery('');
-      setActive(0);
+      queueMicrotask(() => { setQuery(''); setActive(0); });
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   }, [open]);
@@ -86,7 +87,7 @@ export function CommandPalette({ role }: { role: string }) {
     if (!open) return;
     const term = query.trim();
     if (term.length < 2) {
-      setResults([]);
+      queueMicrotask(() => setResults([]));
       return;
     }
     const controller = new AbortController();
@@ -124,12 +125,18 @@ export function CommandPalette({ role }: { role: string }) {
   );
 
   const actions = useMemo<Item[]>(
-    () => [
-      { id: 'action:new-requirement', group: 'Actions', label: 'New requirement', detail: 'Start a controlled sourcing request', icon: Workflow, href: '/workspace/marketplace' },
-      { id: 'action:orders', group: 'Actions', label: 'Open orders', detail: 'Approval and receiving queues', icon: ClipboardList, href: '/orders' },
-      { id: 'action:intelligence', group: 'Actions', label: 'Market Compass', detail: 'Recorded market signals', icon: Search, href: '/intelligence' },
-    ],
-    [],
+    () => {
+      const base: Item[] = [
+        { id: 'action:new-requirement', group: 'Actions', label: 'New requirement', detail: 'Start a controlled sourcing request', icon: Workflow, href: '/workspace/marketplace' },
+        { id: 'action:orders', group: 'Actions', label: 'Open orders', detail: 'Approval and receiving queues', icon: ClipboardList, href: '/orders' },
+        { id: 'action:intelligence', group: 'Actions', label: 'Market Compass', detail: 'Recorded market signals', icon: Search, href: '/intelligence' },
+      ];
+      if (role === 'HOTEL' || role === 'ADMIN') {
+        base.splice(2, 0, { id: 'action:payables', group: 'Actions', label: 'Accounts payable', detail: 'Invoice-backed payables, approvals, and reconciliation', icon: ClipboardList, href: '/payables' });
+      }
+      return base;
+    },
+    [role],
   );
 
   const recentItems = useMemo<Item[]>(
@@ -154,7 +161,7 @@ export function CommandPalette({ role }: { role: string }) {
   }, [query, results, pages, actions, recentItems]);
 
   useEffect(() => {
-    setActive(0);
+    queueMicrotask(() => setActive(0));
   }, [query]);
 
   const commit = useCallback(

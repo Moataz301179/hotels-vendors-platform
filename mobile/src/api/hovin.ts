@@ -207,6 +207,9 @@ export type PhoneNotification = {
   type: string;
   subject: string | null;
   body: string | null;
+  /** Durable deep-link target written by the notification service; null on older rows. */
+  targetType?: string | null;
+  targetId?: string | null;
   readAt: string | null;
   createdAt: string;
 };
