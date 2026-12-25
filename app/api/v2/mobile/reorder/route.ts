@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getActor } from "@/lib/v2-auth";
+import { requireHovinActor } from "@/lib/mobile/auth";
 import { buildParLevelSuggestions, type DeliveryLine, type ProductMeta } from "@/lib/procurement/par-levels";
 import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 
@@ -15,8 +15,9 @@ const BUYER_ROLES = ["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER", "RECE
 export async function GET(request: Request) {
   const limited = await mobileRateLimit(request);
   if (limited) return limited;
-  const actor = await getActor();
-  if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const authResult = await requireHovinActor();
+  if ("response" in authResult) return authResult.response;
+  const actor = authResult.actor;
   if (actor.platformRole !== "HOTEL" || !BUYER_ROLES.includes(actor.role)) {
     return NextResponse.json({ error: "HOTEL_ROLE_REQUIRED" }, { status: 403 });
   }

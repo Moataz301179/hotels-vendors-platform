@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getActor } from "@/lib/v2-auth";
+import { requireHovinActor } from "@/lib/mobile/auth";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { prisma } from "@/lib/prisma";
 import { mobileRateLimit } from "@/lib/mobile/rate-limit";
@@ -23,8 +23,9 @@ const querySchema = z.object({
 export async function GET(request: Request) {
   const limited = await mobileRateLimit(request);
   if (limited) return limited;
-  const actor = await getActor();
-  if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const authResult = await requireHovinActor();
+  if ("response" in authResult) return authResult.response;
+  const actor = authResult.actor;
   if (actor.platformRole !== "HOTEL" || !invoiceReadRoles.includes(actor.role)) {
     return NextResponse.json({ error: "INVOICE_READ_ROLE_REQUIRED" }, { status: 403 });
   }

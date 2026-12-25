@@ -35,11 +35,18 @@ export default function PhoneLayout() {
   if (!phone.isSignedIn) return <Redirect href="/sign-in" />;
   if (phone.phase === "config") return <BootSplash />;
   if (phone.phase === "loading" || !phone.home) {
+    const failureDetail = phone.failure
+      ? phone.failure.code === "HOVIN_ROLE_NOT_ALLOWED"
+        ? t("state.roleRestricted")
+        : phone.failure.code === "ACCOUNT_NOT_LINKED"
+          ? t("state.accountNotLinked")
+          : `${t("state.reason")} HTTP ${phone.failure.status} ${phone.failure.code}`
+      : undefined;
     if (phone.phase === "offline")
       return (
         <ScreenState
           title={t("state.offline")}
-          detail={phone.failure ? `${t("state.reason")} HTTP ${phone.failure.status} ${phone.failure.code}` : undefined}
+          detail={failureDetail}
           action={t("action.retry")}
           onPress={() => void phone.refresh()}
           secondaryLabel={t("action.switchAccount")}
@@ -50,7 +57,7 @@ export default function PhoneLayout() {
       return (
         <ScreenState
           title={t("state.error")}
-          detail={phone.failure ? `${t("state.reason")} HTTP ${phone.failure.status} ${phone.failure.code}` : undefined}
+          detail={failureDetail}
           action={t("action.retry")}
           onPress={() => void phone.refresh()}
           secondaryLabel={t("action.switchAccount")}
@@ -68,10 +75,12 @@ export default function PhoneLayout() {
   });
 
   type IconName = ComponentProps<typeof Ionicons>["name"];
-  const tabIcon = (on: IconName, off: IconName) =>
-    ({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) => (
-      <Ionicons name={focused ? on : off} size={size} color={typeof color === "string" ? color : colors.ink} />
-    );
+  const tabIcon = (on: IconName, off: IconName) => {
+    function TabIcon({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) {
+      return <Ionicons name={focused ? on : off} size={size} color={typeof color === "string" ? color : colors.ink} />;
+    }
+    return TabIcon;
+  };
 
   return (
     <Tabs

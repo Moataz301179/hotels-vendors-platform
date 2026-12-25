@@ -70,12 +70,21 @@ export function usePhone() {
         setQueued(summary.queued);
       }
     } catch (error) {
-      // An expired/revoked Clerk session must return to sign-in instead of
-      // leaving the receiver on an error screen with a stale account.
+      // A missing/invalid Clerk session must return to sign-in. But if the
+      // client still holds a valid session token, a 401 means the server could
+      // not resolve this Clerk identity to an app User row (provisioning gap) —
+      // signOut() here would loop the user straight back to login forever.
       if (error instanceof HovinApiError && error.status === 401) {
+        const token = await getToken().catch(() => null);
+        if (!token) {
+          setHome(null);
+          setPhase("loading");
+          await signOut().catch(() => undefined);
+          return;
+        }
         setHome(null);
-        setPhase("loading");
-        await signOut().catch(() => undefined);
+        setFailure({ status: 401, code: "ACCOUNT_NOT_LINKED" });
+        setPhase("error");
         return;
       }
       const offline = isRetryableReceiptFailure(error) || (error instanceof HovinApiError && error.status === 0);
@@ -92,7 +101,9 @@ export function usePhone() {
   }, [database, getToken, isSignedIn, origin.ok, signOut]);
 
   useEffect(() => {
-    if (isLoaded && isSignedIn && database) void refresh();
+    if (!isLoaded || !isSignedIn || !database) return;
+    const timer = setTimeout(() => { void refresh(); }, 0);
+    return () => clearTimeout(timer);
   }, [database, isLoaded, isSignedIn, refresh]);
 
   const client = useCallback(() => createHovinClient(getToken), [getToken]);

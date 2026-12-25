@@ -1,3 +1,5 @@
+import { isHovinPlatformRole } from "@/lib/auth/role-policy";
+
 export const HOTEL_PHONE_ROLES = [
   "OWNER",
   "REGIONAL_GM",
@@ -53,9 +55,10 @@ function can(permissions: readonly string[], code: string) {
 
 /**
  * Decides the signed-in phone workspace.
- * Hotels and suppliers work on the phone. Department heads, funders, and
- * administrators stay on the desk. Carriers get the delivery code only;
- * accept and decline stay on the carrier portal.
+ * HOVIN supports hotel operating roles, suppliers, and platform administrators.
+ * Carriers (SHIPPING) and funders (FACTORING) operate on the HOTELSVENDORS web
+ * workspace and are rejected by the mobile API gate before this plan is used.
+ * Administrators receive an explicit admin-desk handoff on the phone.
  */
 export function planMobileWorkspace(
   actor: { platformRole: string; role: string },
@@ -100,19 +103,19 @@ export function planMobileWorkspace(
 
   if (actor.platformRole === "SHIPPING") {
     return {
-      workspace: "carrier-code",
-      title: "Delivery code",
-      summary: "This phone shows the delivery confirmation code for a movement the carrier portal has already accepted. Accepting or declining an assignment stays on the carrier portal.",
+      workspace: "desk",
+      title: "Carrier desk",
+      summary: "Carrier operations stay on the HOTELSVENDORS web carrier desk. HOVIN is for hotel, supplier, and administrator accounts.",
       deskPath: "/carrier",
-      capabilities: ["tracking", "delivery-code"],
-      withheld: ["Assignment acceptance and decline", "Rates", "Hotel prices and invoices"],
+      capabilities: [],
+      withheld: ["HOVIN phone workspace", "Assignment acceptance and decline", "Rates", "Hotel prices and invoices"],
     };
   }
 
   const closed = actor.platformRole === "FACTORING"
-    ? { path: "/funding", title: "Funding desk", summary: "Funding review stays on the funder desk. This phone does not approve money." }
-    : actor.platformRole === "ADMIN"
-      ? { path: "/admin", title: "Network desk", summary: "Network control stays on the administrator desk. This phone is not a second control plane." }
+    ? { path: "/funding", title: "Funding desk", summary: "Funding review stays on the HOTELSVENDORS web funder desk. HOVIN is for hotel, supplier, and administrator accounts." }
+    : actor.platformRole === "ADMIN" && isHovinPlatformRole(actor.platformRole)
+      ? { path: "/admin", title: "Network desk", summary: "Network control stays on the administrator desk. This phone opens the administrator handoff." }
       : actor.platformRole === "HOTEL" && actor.role === "DEPARTMENT_HEAD"
         ? { path: "/orders", title: "Hotel desk", summary: "Department-head approval stays on the hotel desk. This phone opens once a hotel operating role is assigned." }
         : actor.platformRole === "HOTEL"

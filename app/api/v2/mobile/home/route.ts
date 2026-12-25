@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getActor } from "@/lib/v2-auth";
+import { requireHovinActor } from "@/lib/mobile/auth";
 import { loadHome, type PhoneActor } from "@/lib/mobile/phone-work";
 import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 
@@ -7,7 +7,8 @@ import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 export async function GET(request: Request) {
   const limited = await mobileRateLimit(request);
   if (limited) return limited;
-  const actor = await getActor();
-  if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const authResult = await requireHovinActor();
+  if ("response" in authResult) return authResult.response;
+  const actor = authResult.actor;
   return NextResponse.json(await loadHome(actor as PhoneActor));
 }
