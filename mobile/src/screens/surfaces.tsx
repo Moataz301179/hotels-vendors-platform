@@ -3,7 +3,7 @@ import { Image, ImageBackground, Pressable, RefreshControl, ScrollView, View } f
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import type { CatalogProduct, PhoneHome, PhoneNotification, PhoneOrder, PhoneOrderDetail, PhoneProposal, PhoneTask, ReorderSuggestion } from "../api/hovin";
-import { recordedQuoteSpan, type RecordedQuote } from "../intelligence/quotes";
+import { recordedQuoteSpan, recordedTotalCost, type RecordedQuote } from "../intelligence/quotes";
 import { useLocale } from "../i18n";
 import type { MessageKey } from "../i18n/messages";
 import {
@@ -109,6 +109,8 @@ function ActionCard({ icon, title, detail, onPress, testID, accent = false }: { 
   return (
     <Pressable
       testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={title}
       onPress={onPress}
       style={({ pressed }) => ({
         flexDirection: "row", alignItems: "center", gap: 12,
@@ -138,7 +140,7 @@ export function ProposalBlock({
   onPress: () => void;
   tone?: "dark" | "white";
 }) {
-  const { t } = useLocale();
+  const { t, isRtl } = useLocale();
   const title = t(`proposal.${proposal.action}.title` as MessageKey);
   return (
     <Pan tone={tone} style={{ gap: space.md }}>
@@ -147,8 +149,12 @@ export function ProposalBlock({
         <View style={{ gap: 8 }}>
           {proposal.evidence.map((fact) => (
             <View key={`${fact.key}-${fact.value}`} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: space.md }}>
-              <T kind="label" tone="muted">{t(factLabel(fact.key))}</T>
-              <T kind="headline">{fact.value}</T>
+              <View style={{ flexShrink: 1 }}>
+                <T kind="label" tone="muted">{t(factLabel(fact.key))}</T>
+              </View>
+              <View style={{ flexShrink: 0 }}>
+                <T kind="headline" style={{ writingDirection: "ltr", textAlign: isRtl ? "left" : "right" }}>{fact.value}</T>
+              </View>
             </View>
           ))}
         </View>
@@ -238,6 +244,8 @@ export function HomeSurface({
       </View>
       {onOpenAssistant ? (
         <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("home.ask.title")}
           onPress={onOpenAssistant}
           style={({ pressed }) => ({
             flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 16,
@@ -356,6 +364,8 @@ export function HomeSurface({
                 <MotionEnter key={task.id} index={index}>
                   <Pressable
                     testID={`task-${task.id}`}
+                    accessibilityRole="button"
+                    accessibilityLabel={copy.title}
                     onPress={() => onOpenTask(task)}
                     style={({ pressed }) => ({
                       borderRadius: 16,
@@ -464,12 +474,14 @@ export function WorkSurface({
 export function AlertsSurface({
   notifications,
   onMark,
+  onOpen,
   refreshing,
   onRefresh,
   testID = "screen-alerts",
 }: {
   notifications: PhoneNotification[];
   onMark: (id: string) => void;
+  onOpen?: (notification: PhoneNotification) => void;
   refreshing?: boolean;
   onRefresh?: () => void;
   testID?: string;
@@ -487,7 +499,11 @@ export function AlertsSurface({
           {notifications.map((note, index) => (
             <MotionEnter key={note.id} index={index}>
               <Pressable
-                onPress={note.readAt ? undefined : () => onMark(note.id)}
+                accessibilityRole={onOpen ? "button" : undefined}
+                onPress={() => {
+                  onOpen?.(note);
+                  if (!note.readAt) onMark(note.id);
+                }}
                 style={({ pressed }) => ({
                   flexDirection: "row", alignItems: "flex-start", gap: 12,
                   borderRadius: 16, borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame,
@@ -512,10 +528,12 @@ export function AlertsSurface({
 export function AccountSurface({
   account,
   onSignOut,
+  onOpenDesk,
   testID = "screen-account",
 }: {
   account: PhoneHome["account"];
   onSignOut: () => void;
+  onOpenDesk?: () => void;
   testID?: string;
 }) {
   const { t, language, setLanguage } = useLocale();
@@ -541,6 +559,7 @@ export function AccountSurface({
           <View style={{ flex: 1 }}><Button label={t("account.arabic")} tone={language === "ar" ? "blue" : "quiet"} onPress={() => setLanguage("ar")} testID="language-ar" /></View>
         </View>
       </View>
+      {onOpenDesk ? <Button label={t("action.openDesk")} tone="quiet" onPress={onOpenDesk} testID="open-desk" /> : null}
       <Button label={t("action.signOut")} tone="quiet" onPress={onSignOut} testID="sign-out" />
     </Page>
   );
@@ -659,7 +678,14 @@ function CatalogItem({ product, imageOrigin, imageToken, onRequest, onOpen }: {
   const [imageFailed, setImageFailed] = useState(false);
   const source = buyerImageSource(product.images?.[0], imageOrigin, imageToken);
   return (
-    <Pressable testID={`catalog-${product.id}`} onPress={onOpen} disabled={!onOpen} style={({ pressed }) => ({ borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame, borderRadius: 16, backgroundColor: colors.card, padding: space.sm, gap: space.sm })}>
+    <Pressable
+      testID={`catalog-${product.id}`}
+      accessibilityRole={onOpen ? "button" : undefined}
+      accessibilityLabel={product.name}
+      onPress={onOpen}
+      disabled={!onOpen}
+      style={({ pressed }) => ({ borderWidth: 1, borderColor: pressed ? colors.blue : colors.frame, borderRadius: 16, backgroundColor: colors.card, padding: space.sm, gap: space.sm })}
+    >
       <View style={{ flexDirection: "row", gap: space.md, alignItems: "center" }}>
         <View style={{ width: 104, height: 104, borderRadius: 10, overflow: "hidden", backgroundColor: colors.paperMid, alignItems: "center", justifyContent: "center" }}>
           {source && !imageFailed ? <Image source={source} resizeMode="cover" onError={() => setImageFailed(true)} style={{ width: 104, height: 104 }} /> : <T kind="caption" tone="muted">{t("catalog.noPhoto")}</T>}
@@ -692,11 +718,26 @@ export function QuotesSurface({ quotes, requestName, testID = "screen-quotes" }:
         </View>
       ) : <Notice>{t(requestName ? "quotes.emptyForRequest" : "quotes.empty")}</Notice>}
       {quotes.length ? (
-        <Group>
-          {quotes.map((quote, index) => (
-            <Row key={quote.reference} title={quote.reference} detail={`${quote.unitPrice} ${quote.currency}`} hairline={index < quotes.length - 1} />
-          ))}
-        </Group>
+        <View style={{ gap: space.sm }}>
+          {quotes.map((quote) => {
+            const total = recordedTotalCost(quote);
+            const facts = [
+              quote.quantity !== undefined ? `${t("quotes.quantity")}: ${quote.quantity}` : null,
+              quote.deliveryFee !== undefined ? `${t("quotes.delivery")}: ${quote.deliveryFee} ${quote.currency}` : null,
+              quote.taxAmount !== undefined ? `${t("quotes.tax")}: ${quote.taxAmount} ${quote.currency}` : null,
+              quote.leadTimeDays !== undefined && quote.leadTimeDays !== null ? `${t("quotes.lead")}: ${quote.leadTimeDays} ${t("quotes.days")}` : null,
+            ].filter(Boolean) as string[];
+            return (
+              <View key={quote.reference} style={{ backgroundColor: colors.card, borderColor: colors.frame, borderWidth: 1, borderRadius: 16, padding: space.md, gap: space.xs }}>
+                <T kind="headline">{quote.reference}</T>
+                {quote.productName ? <T kind="caption" tone="muted">{quote.productName}</T> : null}
+                <T kind="body">{`${quote.unitPrice} ${quote.currency} ${t("quotes.unit")}`}</T>
+                {facts.map((fact) => <T key={fact} kind="caption" tone="muted">{fact}</T>)}
+                <T kind="caption" tone="muted">{`${t("quotes.total")}: ${total !== null ? `${total} ${quote.currency}` : t("quotes.totalIncomplete")}`}</T>
+              </View>
+            );
+          })}
+        </View>
       ) : null}
     </Page>
   );

@@ -39,6 +39,21 @@ export function clearLines(): CartLine[] {
   return [];
 }
 
+/**
+ * Stable `x-idempotency-key` for one RFQ intent, accepted by `POST /api/v2/rfq`
+ * (`^[A-Za-z0-9][A-Za-z0-9._:-]{15,191}$`). Reusing the same key after a lost
+ * response returns the existing RFQ (`idempotent: true`) instead of creating a
+ * duplicate. `attempt` must be stable across retries and change when the buyer
+ * intentionally starts a new request (e.g. `line.stagedAt` or a per-attempt token).
+ */
+export function rfqIdempotencyKey(productId: string, quantity: number, attempt: string | number): string {
+  const safe = (value: string) => value.replace(/[^A-Za-z0-9._:-]/g, "_");
+  const prefix = "hovin-rfq:";
+  const tail = `:${quantity}:${safe(String(attempt)).slice(-40)}`;
+  const id = safe(productId).slice(0, Math.max(1, 191 - prefix.length - tail.length));
+  return `${prefix}${id}${tail}`;
+}
+
 /** Convert-to-RFQ payload the caller posts to the existing permission-gated route. */
 export function convertToRfqs(lines: CartLine[]): { productId: string; quantity: number }[] {
   return lines

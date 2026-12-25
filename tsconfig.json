@@ -40,7 +40,11 @@
     "lib/hovin-motion/**/*.ts",
     "components/marketing/hovin-receiving-preview.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    "lib/procurement-budgetary/department/department-budget-inheritance.ts",
+    "lib/procurement-budgetary/options/solver-wait-period.ts",
+    "lib/procurement-budgetary/dimension/dimension-store.ts",
+    "lib/procurement-budgetary/budget/budget-helper.ts"
   ],
   "exclude": [
     "node_modules",

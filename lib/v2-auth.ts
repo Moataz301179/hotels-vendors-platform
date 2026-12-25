@@ -3,6 +3,7 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import type { PlatformRole, User } from "@prisma/client";
 import { ensureHotelOwnerRole } from "@/lib/auth/hotel-owner-role";
+import { isHotelsVendorsPlatformRole } from "@/lib/auth/role-policy";
 import { redirect } from "next/navigation";
 
 export async function getActor(): Promise<User | null> {
@@ -199,6 +200,9 @@ export async function requireActor() {
 export async function requireActorRole(allowedRoles: PlatformRole[]) {
   const user = await getActor();
   if (!user) redirect("/login");
+  // HOTELSVENDORS serves hotels, suppliers, carriers, funders and platform admin.
+  // Any other legacy platform role (for example MARKETING) is not an app actor.
+  if (!isHotelsVendorsPlatformRole(user.platformRole)) redirect("/?access=denied");
   if (!allowedRoles.includes(user.platformRole)) redirect("/dashboard?access=denied");
   return user;
 }

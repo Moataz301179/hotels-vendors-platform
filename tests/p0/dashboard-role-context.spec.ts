@@ -103,4 +103,11 @@ describe("dashboard role context", () => {
     const payload = await (await GET()).json();
     expect(payload.hotel).toBeUndefined();
   });
+
+  it("rejects legacy roles that are not part of the HOTELSVENDORS access matrix", async () => {
+    m.actor.mockResolvedValue({ id: "user-legacy", tenantId: "legacy-1", platformRole: "MARKETING", role: "DEPARTMENT_HEAD" });
+    const response = await GET();
+    expect(response.status).toBe(403);
+    await expect(response.json()).resolves.toEqual({ error: "WEB_ROLE_NOT_ALLOWED" });
+  });
 });

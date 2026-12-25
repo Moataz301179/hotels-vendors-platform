@@ -2,14 +2,13 @@ import { Brand } from '@/components/v2/brand';
 import Link from 'next/link';
 import { ClerkLogin } from '@/components/v2/clerk-login';
 import { ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { safeReturnPath } from '@/lib/auth/return-path';
+import { loginContinueUrl } from '@/lib/auth/return-path';
 
 type LoginProps = { searchParams: Promise<{ redirect_url?: string }> };
 
 export default async function Login({ searchParams }: LoginProps) {
   const params = await searchParams;
-  const returnTo = safeReturnPath(params.redirect_url, "/");
-  const continueUrl = `/auth/continue?returnTo=${encodeURIComponent(returnTo)}`;
+  const continueUrl = loginContinueUrl(params.redirect_url);
 
   return (
     <main className="hv-auth-page">

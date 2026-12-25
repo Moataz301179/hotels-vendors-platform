@@ -40,7 +40,7 @@ export function BootSplash() {
           <Ionicons name="scan-outline" size={42} color={colors.blue} />
         </Animated.View>
         <Wordmark width={148} />
-        <T kind="headline" style={{ textAlign: "center" }}>{t("splash.quote")}</T>
+        {t("splash.quote").trim() ? <T kind="headline" style={{ textAlign: "center" }}>{t("splash.quote")}</T> : null}
         <T kind="caption" tone="muted" style={{ textAlign: "center" }}>{t("splash.credit")}</T>
       </Animated.View>
       <Animated.View entering={FadeIn.delay(400).duration(600)} style={{ position: "absolute", bottom: 48, flexDirection: "row", alignItems: "center", gap: 8 }}>

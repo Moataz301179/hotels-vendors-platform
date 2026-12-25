@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { getActor } from "@/lib/v2-auth";
+import { requireHovinActor } from "@/lib/mobile/auth";
 import { getUserPermissions } from "@/lib/auth/rbac";
+import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 
 /**
  * Mobile identity/context contract.
@@ -10,9 +11,12 @@ import { getUserPermissions } from "@/lib/auth/rbac";
  * render a task home without ever trusting a client role selector. This route
  * is additive and tenant-scoped; it changes no existing contract.
  */
-export async function GET() {
-  const user = await getActor();
-  if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+export async function GET(request: Request) {
+  const limited = await mobileRateLimit(request);
+  if (limited) return limited;
+  const authResult = await requireHovinActor();
+  if ("response" in authResult) return authResult.response;
+  const user = authResult.actor;
 
   const permissions = await getUserPermissions({
     userId: user.id,

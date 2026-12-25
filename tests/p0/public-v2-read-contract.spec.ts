@@ -53,7 +53,9 @@ describe("public v2 read contract", () => {
     const actorlessGetRoutes = routeFiles(join(root, "app/api/v2"))
       .filter((file) => {
         const source = readFileSync(file, "utf8");
-        return /export (async )?function GET|export const GET/.test(source) && !/getActor\(|getOnboardingActor\(/.test(source);
+        // requireHovinActor() is the shared mobile auth gate and itself calls
+        // getActor(); no mobile GET route may bypass authentication.
+        return /export (async )?function GET|export const GET/.test(source) && !/getActor\(|getOnboardingActor\(|requireHovinActor\(/.test(source);
       })
       .map((file) => relative(root, file))
       .sort();

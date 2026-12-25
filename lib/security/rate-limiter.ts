@@ -8,7 +8,6 @@
  */
 
 import { RateLimiterMemory, RateLimiterRedis, RateLimiterRes } from "rate-limiter-flexible";
-import { NextRequest } from "next/server";
 import { getRedis } from "@/lib/redis";
 
 // ── Limiter Factory ──────────────────────────────────────
@@ -72,7 +71,7 @@ const financialLimiter = createLimiter({
 
 // ── Helpers ──────────────────────────────────────────────────
 
-function getClientKey(req: NextRequest): string {
+function getClientKey(req: Request): string {
   // Use forwarded IP if behind nginx, fallback to direct IP
   const forwarded = req.headers.get("x-forwarded-for");
   if (forwarded) {
@@ -96,7 +95,7 @@ const limiters: Record<RateLimitTier, RateLimiterMemory | RateLimiterRedis> = {
  * Returns { allowed: true } or { allowed: false, retryAfter: seconds }.
  */
 export async function checkRateLimit(
-  req: NextRequest,
+  req: Request,
   tier: RateLimitTier = "api"
 ): Promise<{ allowed: boolean; retryAfter?: number }> {
   const key = getClientKey(req);
@@ -121,7 +120,7 @@ export async function checkRateLimit(
  * or null if allowed.
  */
 export async function rateLimitResponse(
-  req: NextRequest,
+  req: Request,
   tier: RateLimitTier = "api"
 ): Promise<Response | null> {
   const result = await checkRateLimit(req, tier);

@@ -1,4 +1,5 @@
 import { useRouter } from "expo-router";
+import { Linking } from "react-native";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { AccountSurface } from "../../src/screens/surfaces";
 
@@ -10,7 +11,12 @@ export default function Account() {
     <AccountSurface
       account={phone.home.account}
       onSignOut={() => {
-        void phone.signOut().then(() => router.replace("/sign-in"));
+        void phone.signOut().catch(() => undefined).finally(() => router.replace("/sign-in"));
+      }}
+      onOpenDesk={() => {
+        const path = phone.home?.plan.deskPath || "/";
+        const url = `https://www.hotelsvendors.com${path.startsWith("/") ? path : `/${path}`}`;
+        void Linking.openURL(url);
       }}
     />
   );

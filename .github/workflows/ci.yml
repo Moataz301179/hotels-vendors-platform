@@ -45,6 +45,8 @@ jobs:
       - run: npx prisma generate
       - name: Initialize CI database schema
         run: npx prisma db push --skip-generate
+      - name: Install Expo config used by shared mobile API tests
+        run: npm ci --prefix mobile --ignore-scripts --no-audit --no-fund
       - run: npm test
       - name: Prove procurement lifecycle against the isolated database
         # CI uses Prisma db push against a disposable PostgreSQL service. That

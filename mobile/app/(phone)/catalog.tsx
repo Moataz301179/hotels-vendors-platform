@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal, Pressable, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@clerk/expo";
@@ -7,6 +7,7 @@ import { useRouter } from "expo-router";
 import { HovinApiError, isRetryableReceiptFailure, type CatalogProduct } from "../../src/api/hovin";
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
+import { rfqIdempotencyKey } from "../../src/screens/cart-model";
 import { CatalogSurface } from "../../src/screens/surfaces";
 import { Button, ScreenState, T } from "../../src/components/ui";
 import { colors, space } from "../../src/theme";
@@ -24,6 +25,24 @@ export default function Catalog() {
   const [note, setNote] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
   const [selected, setSelected] = useState<CatalogProduct | null>(null);
+  const pendingKey = useRef<{ scope: string; key: string } | null>(null);
+  const submitRfq = useCallback((productId: string, amount: number, onSuccess?: () => void) => {
+    const scope = `${productId}:${amount}`;
+    if (pendingKey.current?.scope !== scope) {
+      pendingKey.current = { scope, key: rfqIdempotencyKey(productId, amount, Crypto.randomUUID()) };
+    }
+    const key = pendingKey.current.key;
+    setBusy(true);
+    setNote(undefined);
+    void phone.client().createRfq(productId, amount, key)
+      .then((result) => {
+        pendingKey.current = null;
+        onSuccess?.();
+        router.replace({ pathname: "/rfqs", params: { highlight: result.rfq.id } });
+      })
+      .catch((error: unknown) => setNote(error instanceof HovinApiError ? error.message : t("state.error")))
+      .finally(() => setBusy(false));
+  }, [phone, router, t]);
   const load = useCallback(async (nextQuery: string) => {
     try {
       const [result, token] = await Promise.all([phone.client().catalog(nextQuery), getToken()]);
@@ -57,12 +76,7 @@ export default function Catalog() {
           setNote(t("catalog.quantity"));
           return;
         }
-        setBusy(true);
-        setNote(undefined);
-        void phone.client().createRfq(productId, amount, Crypto.randomUUID())
-          .then((result) => router.replace({ pathname: "/rfqs", params: { highlight: result.rfq.id } }))
-          .catch((error: unknown) => setNote(error instanceof HovinApiError ? error.message : t("state.error")))
-          .finally(() => setBusy(false));
+        submitRfq(productId, amount);
       }}
         onOpenItem={setSelected}
       />
@@ -86,12 +100,7 @@ export default function Catalog() {
               if (!selected) return;
               const amount = Number(quantity);
               if (!Number.isInteger(amount) || amount < 1) { setNote(t("catalog.quantity")); return; }
-              setBusy(true);
-              setNote(undefined);
-              void phone.client().createRfq(selected.id, amount, Crypto.randomUUID())
-                .then((result) => { setSelected(null); router.replace({ pathname: "/rfqs", params: { highlight: result.rfq.id } }); })
-                .catch((error: unknown) => setNote(error instanceof HovinApiError ? error.message : t("state.error")))
-                .finally(() => setBusy(false));
+              submitRfq(selected.id, amount, () => setSelected(null));
             }}
           />
           <Button label={t("catalog.sheet.close")} tone="quiet" onPress={() => setSelected(null)} />

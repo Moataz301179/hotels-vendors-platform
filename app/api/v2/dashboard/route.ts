@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getActor } from "@/lib/v2-auth";
 import { buildProcurementSignals, type SpendRow } from "@/lib/intelligence/procurement-signals";
 import { buildReorderSurface, type ReorderSurfaceResult } from "@/lib/ai/reorder-surface";
+import { isHotelsVendorsPlatformRole } from "@/lib/auth/role-policy";
 
 const DAY_MS = 86_400_000;
 
@@ -133,6 +134,7 @@ async function countOpenRfqs(user: { platformRole: string; supplierId: string | 
 
 export async function GET() {
   const user = await getActor(); if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (!isHotelsVendorsPlatformRole(user.platformRole)) return NextResponse.json({ error: "WEB_ROLE_NOT_ALLOWED" }, { status: 403 });
   const supplierScope = user.platformRole === 'SUPPLIER' ? { supplierId: user.supplierId || '__unassigned__' } : { tenantId: user.tenantId };
   const [orders, rfqs, opportunities, savings, products, suppliers, shipments, fundingRequests, potential] = await Promise.all([
     prisma.order.count({ where: { ...supplierScope, deletedAt: null } }), countOpenRfqs(user, supplierScope),

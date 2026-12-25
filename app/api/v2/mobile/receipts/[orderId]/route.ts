@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { getActor } from '@/lib/v2-auth';
+import { requireHovinActor } from "@/lib/mobile/auth";
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { orderActions } from '@/lib/v2-order-actions';
+import { mobileRateLimit } from '@/lib/mobile/rate-limit';
 
 const receivingRoles = ['OWNER', 'REGIONAL_GM', 'GM', 'FINANCIAL_CONTROLLER', 'RECEIVING_CLERK'];
 
@@ -10,9 +11,12 @@ const receivingRoles = ['OWNER', 'REGIONAL_GM', 'GM', 'FINANCIAL_CONTROLLER', 'R
  * HOVIN reads the same protected purchase record as the web workspace.
  * The response intentionally excludes supplier, price, invoice, and source data.
  */
-export async function GET(_request: Request, context: { params: Promise<{ orderId: string }> }) {
-  const actor = await getActor();
-  if (!actor) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
+export async function GET(request: Request, context: { params: Promise<{ orderId: string }> }) {
+  const limited = await mobileRateLimit(request);
+  if (limited) return limited;
+  const authResult = await requireHovinActor();
+  if ("response" in authResult) return authResult.response;
+  const actor = authResult.actor;
   if (actor.platformRole !== 'HOTEL' || !receivingRoles.includes(actor.role)) return NextResponse.json({ error: 'RECEIVING_ROLE_REQUIRED' }, { status: 403 });
   try {
     await requirePermission({ userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole }, 'order:update');

@@ -3053,6 +3053,10 @@ model Notification {
   channel   NotificationChannel
   subject   String?
   body      String?
+  /// Durable deep-link target for in-app alerts. Additive nullable columns;
+  /// existing rows simply have no target.
+  targetType String?
+  targetId   String?
   readAt    DateTime?
   sentAt    DateTime?
   createdAt DateTime            @default(now())
@@ -6281,5 +6285,51 @@ model SupplierFeeInvoice {
   @@unique([orderId])
   @@index([tenantId])
   @@index([supplierId])
+  @@index([orderId])
+}
+
+enum PayableStatus {
+  PENDING_APPROVAL
+  APPROVED
+  ON_HOLD
+  PARTIALLY_PAID
+  PAID
+  CANCELLED
+}
+
+/// Accounts Payable lifecycle record built on Invoice + accepted GRN value.
+/// Additive, tenant-scoped; separate from the Invoice commercial record and
+/// linked to journal posting through the invoice/order ids.
+model Payable {
+  id                String        @id @default(cuid())
+  uuid              String?       @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  tenantId          String
+  hotelId           String
+  supplierId        String
+  orderId           String
+  invoiceId         String        @unique
+  currency          String        @default("EGP")
+  invoiceSubtotal   Decimal       @db.Decimal(12, 2)
+  invoiceTax        Decimal       @db.Decimal(12, 2)
+  invoiceTotal      Decimal       @db.Decimal(12, 2)
+  acceptedGrnValue  Decimal?      @db.Decimal(12, 2)
+  approvedAmount    Decimal?      @db.Decimal(12, 2)
+  creditNoteAmount  Decimal       @default(0) @db.Decimal(12, 2)
+  paidAmount        Decimal       @default(0) @db.Decimal(12, 2)
+  status            PayableStatus @default(PENDING_APPROVAL)
+  validationStatus  String        @default("VALIDATED")
+  discrepancyReason String?
+  approvalNote      String?
+  approvedById      String?
+  approvedAt        DateTime?
+  dueDate           DateTime?
+  idempotencyKey    String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  deletedAt         DateTime?
+
+  @@index([tenantId, status])
+  @@index([tenantId, hotelId])
+  @@index([tenantId, supplierId])
   @@index([orderId])
 }

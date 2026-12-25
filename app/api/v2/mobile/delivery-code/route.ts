@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
-import { getActor } from "@/lib/v2-auth";
+import { requireHovinActor } from "@/lib/mobile/auth";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { confirmDeliveryCode, ensureDeliveryCode, loadSession, type PhoneActor } from "@/lib/mobile/phone-work";
+import { mobileRateLimit } from "@/lib/mobile/rate-limit";
 
 export async function GET(request: Request) {
-  const actor = await getActor();
-  if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const limited = await mobileRateLimit(request);
+  if (limited) return limited;
+  const authResult = await requireHovinActor();
+  if ("response" in authResult) return authResult.response;
+  const actor = authResult.actor;
   const phone = actor as PhoneActor;
   const session = await loadSession(phone);
   if (session.plan.workspace === "desk") return NextResponse.json({ error: "MOBILE_DESK_REQUIRED", deskPath: session.plan.deskPath }, { status: 403 });
@@ -17,8 +21,11 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const actor = await getActor();
-  if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const limited = await mobileRateLimit(request, "financial");
+  if (limited) return limited;
+  const authResult = await requireHovinActor();
+  if ("response" in authResult) return authResult.response;
+  const actor = authResult.actor;
   const phone = actor as PhoneActor;
   if (phone.platformRole === "ADMIN" || phone.platformRole === "SHIPPING") {
     return NextResponse.json({ error: "RECEIVING_ROLE_REQUIRED" }, { status: 403 });

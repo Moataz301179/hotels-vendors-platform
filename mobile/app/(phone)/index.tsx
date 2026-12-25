@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import * as Crypto from "expo-crypto";
 import { hrefForProposal, hrefForTask } from "../../src/navigation/openWork";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { HomeSurface } from "../../src/screens/surfaces";
-import { addLine, type CartLine } from "../../src/screens/cart-model";
+import { addLine, rfqIdempotencyKey, type CartLine } from "../../src/screens/cart-model";
 import { readDraft, saveDraft } from "../../src/sync/offlineQueue";
 import { HovinApiError, type ReorderSuggestion } from "../../src/api/hovin";
 import { useLocale } from "../../src/i18n";
@@ -19,6 +19,7 @@ export default function Today() {
   const [cartCount, setCartCount] = useState(0);
   const [rfqBusyProductId, setRfqBusyProductId] = useState<string | null>(null);
   const [rfqNote, setRfqNote] = useState<string | undefined>();
+  const pendingKey = useRef<{ scope: string; key: string } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -58,10 +59,17 @@ export default function Today() {
   }, [phone.database, phone.accountId]);
 
   const sendRfq = useCallback((productId: string, _name: string, _unit: string, quantity: number) => {
+    const scope = `${productId}:${quantity}`;
+    if (pendingKey.current?.scope !== scope) {
+      pendingKey.current = { scope, key: rfqIdempotencyKey(productId, quantity, Crypto.randomUUID()) };
+    }
     setRfqBusyProductId(productId);
     setRfqNote(undefined);
-    void phone.client().createRfq(productId, quantity, Crypto.randomUUID())
-      .then(() => { phone.refresh().catch(() => undefined); })
+    void phone.client().createRfq(productId, quantity, pendingKey.current.key)
+      .then(() => {
+        pendingKey.current = null;
+        phone.refresh().catch(() => undefined);
+      })
       .catch((error: unknown) => {
         setRfqNote(error instanceof HovinApiError ? error.message : t("cart.error.sending"));
       })
