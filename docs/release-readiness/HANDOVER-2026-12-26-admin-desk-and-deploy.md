@@ -75,33 +75,71 @@ render: `one sealed commercial record from request to settlement.`
 | CI `build` job on `4f137e858` | see GitHub Actions |
 | Smoke assertions replayed locally | `/audit`, `/security`, `/intelligence`, `/demand-aggregation` → 307; `/api/v2/audit`, `/api/v2/funders`, `/api/v2/demand` → 401; 17 public paths → 200 |
 
+## Deployment outcome (verified)
+
+Deployed `3cb82537c` via `deploy-production.yml` run `51960846375` — all jobs
+green (`require-main-ref`, `database`, `deploy`, including
+`Activate release and verify`). The first dispatch failed on a **transient SSH
+timeout** from the GitHub runner; the same run passed on re-dispatch with no
+code change. The runner never reached sshd (nothing in `/var/log/auth.log`),
+so the drop was upstream of the host and did not recur.
+
+Verified after activation:
+
+| Check | Result |
+|---|---|
+| `https://www.hotelsvendors.com/api/health` | `200` |
+| PM2 `exec cwd` | `/var/www/hv-releases/github-3cb82537c79435fd95e2defba72ca28d8359be74` |
+| Homepage renders | `Control your margins.` + `one sealed commercial record from request to settlement.` |
+| `/admin` (anonymous) | `307` (guard intact) |
+| `/cashflow` (anonymous) | `307` (guard intact) |
+| `/deploy-proof.json` | `404` — see risk 2 |
+
+HOVIN: EAS build `0b091db7` (iOS, `1.0.0` build 29, commit `3cb82537c`)
+downloaded and installed on the owner's iPhone; app launched. This build
+carries the OLED surface ramp, the real lockup intro, the tab polish and the
+rebuilt desk handoff.
+
 ## Unresolved risks
 
-1. **Production is still on `1085f2497`.** The release is prepared and pushed;
-   the deploy workflow is `workflow_dispatch` and has not been run at the time
-   of writing.
-2. **`/deploy-proof.json` returns the 404 page in production.** The release
+1. **`/deploy-proof.json` returns the 404 page in production.** The release
    writer (`scripts/write-deploy-proof.mjs`) targets `public/deploy-proof.json`,
    which is in `.gitignore` (line 115). Release verification is therefore blind
    until the deploy job writes it. Not fixed in this change.
-3. **The admin desk was not visually verified in a signed-in browser.** It
+2. **The admin desk was not visually verified in a signed-in browser.** It
    typechecks, builds, renders through the same panels, and passes the palette
-   guard, but no authenticated screenshot exists yet.
-4. **`Arabic` desk boundaries.** The phone shows the server's `withheld`
+   guard, but no authenticated screenshot exists yet. The owner's sign-in is
+   the first real proof.
+3. **Arabic desk boundaries.** The phone shows the server's `withheld`
    sentences, which are English strings from `planMobileWorkspace`. An Arabic
    session sees Arabic headings over English boundary lines. Localising the
    server plan is a separate change.
+4. **Deploy transport is not proven reliable.** One dispatch timed out on SSH
+   before reaching the host and the identical re-dispatch succeeded. The
+   workflow has no SSH retry, so a transient drop fails the release. Adding a
+   bounded retry (or pinning the transport to IPv4) is worth doing.
+   Note: `srv1636307.hstgr.cloud` does publish an AAAA record while inbound
+   IPv6 on port 22 is unreachable — a likely future trap if the runner ever
+   prefers IPv6.
 5. **`docs/repo-isolation-20261226.md`** records the quarantine of dead copies;
    nothing in this work reads from those paths.
 
 ## Exact next action
 
-1. Confirm the CI run on `4f137e858` is green.
-2. Dispatch production deploy:
-   `gh workflow run deploy-production.yml --ref main -f production_migration_confirmation=APPLY_AFTER_NEON_BACKUP`
-   (no schema change ships, so the confirmation token is precautionary).
-3. Verify `https://www.hotelsvendors.com/api/health` returns 200 and
-   `/deploy-proof.json` reports the deployed sha.
-4. Sign in at `/login` as the administrator, confirm `/admin` opens the new
-   desk and that the HOVIN "Open the web desk" button no longer returns to
-   sign-in.
+Done: `3cb82537c` is live and HOVIN build 29 is installed.
+
+1. **Owner sign-in test.** Sign in at `/login` as the administrator, confirm
+   `/admin` opens the new desk, and open the desk from HOVIN to confirm it no
+   longer returns to sign-in.
+2. **Write the release proof** so verification stops depending on the release
+   directory name: add a step before `npm run build` in both `ci.yml` and
+   `deploy-production.yml` —
+   `node scripts/write-deploy-proof.mjs --commit "$GITHUB_SHA" --main origin/main`.
+3. **Add an SSH retry** to `Upload release` / `Upload protected production
+   runtime environment` / `Activate release and verify`, or set
+   `AddressFamily inet` in the runner's SSH config, so a transient drop cannot
+   fail a verified build.
+4. **Localise the server plan** (`planMobileWorkspace` `summary` and
+   `withheld`) so an Arabic session reads Arabic boundaries.
+5. Continue the premium web pass: category-orbit (1,573px),
+   advantage-panels (1,198px), registry-finale (2,141px).
