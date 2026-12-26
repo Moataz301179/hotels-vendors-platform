@@ -1,0 +1,42 @@
+{
+  "$comment": "Design gate allowlist. `sanctioned` are the shared primitives that are allowed to render record markup. `migrating` is a ratchet: it may only shrink. A stale entry (a file that no longer violates a rule) fails the build.",
+  "sanctioned": [
+    "components/ops/primitives.tsx",
+    "components/ui/table.tsx",
+    "components/ui/ui-primitives.tsx",
+    "components/shared/card-table.tsx",
+    "components/dashboards/shared/data-table-mini.tsx",
+    "components/v2/audit-trail-table.tsx"
+  ],
+  "migrating": [
+    "components/dashboard/financial-dashboard.tsx",
+    "components/dashboard/hotel/needs-action-orders.tsx",
+    "components/procurement/product-basket.tsx",
+    "components/procurement/requirement-basket.tsx",
+    "components/shared/order-detail-panel.tsx",
+    "components/v2/admin-client.tsx",
+    "components/v2/admin-operations-console.tsx",
+    "components/v2/carrier-handoff.tsx",
+    "components/v2/carrier-page-client.tsx",
+    "components/v2/cashflow-client.tsx",
+    "components/v2/catalog-client.tsx",
+    "components/v2/connections-center.tsx",
+    "components/v2/delegated-team-audit-panel.tsx",
+    "components/v2/demand-client.tsx",
+    "components/v2/eta-connect-panel.tsx",
+    "components/v2/fee-calculator.tsx",
+    "components/v2/funding-client.tsx",
+    "components/v2/funding-evidence.tsx",
+    "components/v2/hotel-integration-client.tsx",
+    "components/v2/intelligence-client.tsx",
+    "components/v2/network-licence-register.tsx",
+    "components/v2/order-drawer.tsx",
+    "components/v2/payables-client.tsx",
+    "components/v2/po-journey-client.tsx",
+    "components/v2/procurement-console.tsx",
+    "components/v2/role-audit-widget.tsx",
+    "components/v2/supplier-contract-register.tsx",
+    "components/v2/supplier-fee-invoices.tsx",
+    "components/v2/supplier-stock-client.tsx"
+  ]
+}

@@ -1,0 +1,64 @@
+# Design contract — operational surfaces
+
+This document exists because the same class of defect was found by hand, on a
+different screen, every week: a table invented here, a header invented there, an
+empty state that said nothing, rows with no order. The contract below is
+enforced by `scripts/guard-surfaces.mjs`, which runs on every build.
+
+Scope: `components/ops`, `components/ui`, `components/shared`,
+`components/dashboard`, `components/dashboards`, `components/procurement`,
+`components/v2`. Editorial marketing components are governed by the palette
+guard instead, because they legitimately own their layout.
+
+## The primitives
+
+Everything an operational screen needs is in `components/ops/primitives.tsx`.
+
+| Primitive | Use it for | Never |
+|---|---|---|
+| `OpsHeader` | The one page header: eyebrow, title, one lead sentence, optional actions | A second `h1`, a marketing headline, a paragraph stack |
+| `OpsToolbar` | Filters, search, saved views, and the record count | Filters floating without a count |
+| `OpsTable` | Every list of records: numbered rows, sticky head, aligned numerics | A hand-written `<table>` |
+| `OpsEmpty` | Every empty result, with the reason and the next step | "No data" with no explanation |
+| `OpsMetric` | A single count with its label and one line of context | A count with no unit or context |
+| `OpsSection` | A titled group of records, optionally counted | Nested cards |
+| `Chip` | Status. Tone carries meaning through shape: filled mark = settled, ring = waiting, double border = exception | Colour alone |
+
+## Rules
+
+1. **One header per page.** `OpsHeader` only.
+2. **Records are numbered and ordered.** `OpsTable` prints the index and the
+   caller states the order. A list without a stated order is not a queue.
+3. **Every list states its size.** `OpsToolbar summary` carries "N of M
+   records", or `OpsSection count`.
+4. **Two empty states, never one.** Nothing recorded, and nothing matching the
+   filters are different truths; say which.
+5. **Status never relies on colour.** `Chip` changes mark shape by tone.
+6. **Numeric columns are right-aligned and tabular.** Money carries its
+   currency; counts carry their unit.
+7. **Exceptions are separated from lists.** A record that needs a person is
+   shown with the reasons it needs one, not buried in a table.
+8. **No new colour.** Tokens only (`app/palette.css`, `app/globals.css`).
+   Changing colour requires the owner's explicit approval, in the task.
+
+## The gate
+
+`design-gate.allowlist.json` has two lists:
+
+- `sanctioned` — the shared primitives that may render record markup.
+- `migrating` — screens not yet converted. **A ratchet: it may only shrink.**
+
+The build fails when:
+
+- a file outside those lists renders its own `<table>` or uses
+  `workspace-page-header`;
+- a listed file no longer violates a rule (a stale entry — remove it).
+
+To migrate a screen: import the primitives, delete the hand-written markup,
+remove the file from `migrating`, run `npm run build`.
+
+## Current state
+
+`node scripts/guard-surfaces.mjs` prints the count of surfaces on the
+primitives and how many remain. That number is the honest measure of how far
+the product is from being one system.
