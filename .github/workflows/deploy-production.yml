@@ -214,11 +214,27 @@ jobs:
           printf '%s\n' "$VPS_SSH_HOST_KEY" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
           ssh-keygen -F "$VPS_HOST" -f ~/.ssh/known_hosts >/dev/null
+          # The host publishes an AAAA record while inbound IPv6 on 22 is
+          # unreachable, and runner egress has dropped the connection twice,
+          # failing an otherwise verified release. Pin the transport and give
+          # every connection a bounded timeout so a retry can take over.
+          printf 'Host *\n  AddressFamily inet\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 4\n' > ~/.ssh/config
+          chmod 600 ~/.ssh/config
       - name: Upload release
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
-        run: scp hv-release.tgz "$VPS_USER@$VPS_HOST:/tmp/hv-release-${GITHUB_SHA}.tgz"
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            if scp hv-release.tgz "$VPS_USER@$VPS_HOST:/tmp/hv-release-${GITHUB_SHA}.tgz"; then
+              exit 0
+            fi
+            echo "release upload attempt ${attempt} failed; retrying in $((attempt * 15))s" >&2
+            sleep $((attempt * 15))
+          done
+          echo "release upload failed after 4 attempts" >&2
+          exit 1
       - name: Upload protected production runtime environment
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
@@ -251,8 +267,16 @@ jobs:
             if [ -n "${OLLAMA_MODEL:-}" ]; then printf 'OLLAMA_MODEL=%q\n' "$OLLAMA_MODEL"; fi
             if [ -n "${ANA_WHATSAPP_NUMBER:-}" ]; then printf 'ANA_WHATSAPP_NUMBER=%q\n' "$ANA_WHATSAPP_NUMBER"; fi
           } > hv-runtime.env
-          scp hv-runtime.env "$VPS_USER@$VPS_HOST:/tmp/hv-runtime-${GITHUB_SHA}.env"
+          for attempt in 1 2 3 4; do
+            if scp hv-runtime.env "$VPS_USER@$VPS_HOST:/tmp/hv-runtime-${GITHUB_SHA}.env"; then
+              uploaded=1
+              break
+            fi
+            echo "runtime environment upload attempt ${attempt} failed; retrying" >&2
+            sleep $((attempt * 15))
+          done
           rm -f hv-runtime.env
+          test "${uploaded:-0}" = "1"
       - name: Activate release and verify
         env:
           PILOT_SEED: ${{ inputs.pilot_seed }}
