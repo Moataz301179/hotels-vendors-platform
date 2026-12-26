@@ -35,7 +35,6 @@
     "components/v2/procurement-console.tsx",
     "components/v2/role-audit-widget.tsx",
     "components/v2/supplier-contract-register.tsx",
-    "components/v2/supplier-fee-invoices.tsx",
     "components/v2/supplier-stock-client.tsx"
   ]
 }
