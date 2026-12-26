@@ -18,7 +18,6 @@
     "components/v2/admin-operations-console.tsx",
     "components/v2/carrier-handoff.tsx",
     "components/v2/carrier-page-client.tsx",
-    "components/v2/cashflow-client.tsx",
     "components/v2/catalog-client.tsx",
     "components/v2/connections-center.tsx",
     "components/v2/delegated-team-audit-panel.tsx",
