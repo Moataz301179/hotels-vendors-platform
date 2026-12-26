@@ -134,7 +134,10 @@ function ActionCard({ icon, title, detail, onPress, testID, accent = false }: { 
 export function ProposalBlock({
   proposal,
   onPress,
-  tone = "white",
+  // Owner direction: the app ground is OLED black. A full-width ivory block
+  // reads as a light theme on a dark screen, so the proposal defaults to the
+  // dark pan and the ivory fill is reserved for a deliberate second surface.
+  tone = "dark",
 }: {
   proposal: PhoneProposal;
   onPress: () => void;
@@ -332,7 +335,7 @@ export function HomeSurface({
           <Notice>{t("proposal.wait.reason")}</Notice>
           {home.plan.capabilities.includes("catalog") && onOpenCatalog ? <Button label={t("work.catalog")} tone="quiet" onPress={onOpenCatalog} /> : null}
         </View>
-      ) : <ProposalBlock tone="white" proposal={home.proposal} onPress={() => onOpenProposal(home.proposal)} />}
+      ) : <ProposalBlock proposal={home.proposal} onPress={() => onOpenProposal(home.proposal)} />}
       {home.plan.capabilities.includes("update-stock") && onOpenStock ? <Button label={t("stock.open")} onPress={onOpenStock} testID="open-stock" /> : null}
       {onOpenCount ? <Button label="Record a physical stock count" tone="quiet" onPress={onOpenCount} testID="open-count" /> : null}
       {onOpenFunding ? <Button label="Continue funding onboarding" tone="quiet" onPress={onOpenFunding} testID="open-funding-task" /> : null}
@@ -634,9 +637,9 @@ export function CatalogSurface({
                 accessibilityRole="button"
                 accessibilityState={{ selected }}
                 onPress={() => setSelectedCategory(value)}
-                style={{ minHeight: 38, justifyContent: "center", borderRadius: 20, paddingHorizontal: space.md, backgroundColor: selected ? colors.cardWhite : colors.card, borderWidth: 1, borderColor: selected ? colors.cardWhite : colors.frame }}
+                style={{ minHeight: 38, justifyContent: "center", borderRadius: 20, paddingHorizontal: space.md, backgroundColor: selected ? colors.paperRaised : colors.card, borderWidth: 1, borderColor: selected ? colors.blue : colors.frame }}
               >
-                <T kind="caption" style={{ color: selected ? colors.inkOnWhite : colors.ink }}>{value ?? t("catalog.all")}</T>
+                <T kind="caption" style={{ color: selected ? colors.ink : colors.muted }}>{value ?? t("catalog.all")}</T>
               </Pressable>
             );
           })}
@@ -894,7 +897,7 @@ export function DeskSurface({
       </Pan>
 
       {withheld.length > 0 ? (
-        <Pan tone="white" style={{ gap: space.sm }}>
+        <Pan style={{ gap: space.sm }}>
           <T kind="label" tone="muted">{t("desk.boundaryTitle")}</T>
           {withheld.map((line) => (
             <View key={line} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
