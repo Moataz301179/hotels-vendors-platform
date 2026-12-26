@@ -18,7 +18,7 @@ export const RECEIVING_ROLES = [
   "RECEIVING_CLERK",
 ] as const;
 
-export type MobileWorkspace = "hotel" | "supplier" | "carrier-code" | "desk";
+export type MobileWorkspace = "hotel" | "supplier" | "carrier-code" | "admin" | "desk";
 
 export type MobileCapability =
   | "catalog"
@@ -112,11 +112,30 @@ export function planMobileWorkspace(
     };
   }
 
+  // Administrators get a real phone workspace. They were previously sent to a
+  // desk handoff that opened Safari for every tab, which meant the one role
+  // responsible for the network had no mobile surface at all (owner report
+  // 2026-12-27). Network state, the autonomy outcome and the exception queue
+  // are readable on the phone; policy changes and bulk operations stay on the
+  // web desk.
+  if (actor.platformRole === "ADMIN" && isHovinPlatformRole(actor.platformRole)) {
+    return {
+      workspace: "admin",
+      title: "Network desk",
+      summary: "See what the network is doing and what still needs a person: open exceptions, verification state, and the decisions the platform made on its own.",
+      deskPath: "/admin",
+      capabilities: ["notifications"],
+      withheld: [
+        "Policy changes and authority matrix edits",
+        "Bulk catalogue and pricing operations",
+        "Release and deployment controls",
+      ],
+    };
+  }
+
   const closed = actor.platformRole === "FACTORING"
     ? { path: "/funding", title: "Funding desk", summary: "Funding review stays on the HOTELSVENDORS web funder desk. HOVIN is for hotel, supplier, and administrator accounts." }
-    : actor.platformRole === "ADMIN" && isHovinPlatformRole(actor.platformRole)
-      ? { path: "/admin", title: "Network desk", summary: "Network control stays on the administrator desk. This phone opens the administrator handoff." }
-      : actor.platformRole === "HOTEL" && actor.role === "DEPARTMENT_HEAD"
+    : actor.platformRole === "HOTEL" && actor.role === "DEPARTMENT_HEAD"
         ? { path: "/orders", title: "Hotel desk", summary: "Department-head approval stays on the hotel desk. This phone opens once a hotel operating role is assigned." }
         : actor.platformRole === "HOTEL"
           ? { path: "/orders", title: "Hotel desk", summary: "This hotel role has no phone workspace. Continue on the hotel desk." }

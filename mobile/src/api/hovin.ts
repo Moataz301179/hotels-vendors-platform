@@ -76,7 +76,7 @@ export type PhoneAccount = {
 };
 
 export type PhonePlan = {
-  workspace: "hotel" | "supplier" | "carrier-code" | "desk";
+  workspace: "hotel" | "supplier" | "carrier-code" | "admin" | "desk";
   title: string;
   summary: string;
   deskPath: string;
@@ -111,6 +111,38 @@ export type ReorderSuggestion = {
   quantity: number;
   confidence: "HIGH" | "MEDIUM";
   basis: string;
+};
+
+/** Administrator network state — the same read model the web desk uses. */
+export type AdminMonitor = {
+  generatedAt: string;
+  suppliers: { total: number; verified: number; pending: number; suspended: number };
+  catalog: { pendingReview: number; active: number };
+  orders: { total: number; last24h: number };
+  approvals: { waiting: number };
+  requests: { open: number; quoted: number };
+  returns: { open: number };
+  errors: { etaRetrying: number; etaFailed: number };
+  accounts: { active: number; pending: number; suspended: number };
+  activity: { last24h: number };
+};
+
+/** One record the autonomy policy has already decided, or escalated with reasons. */
+export type AdminCandidate = {
+  entity: "PRODUCT" | "RETURN";
+  id: string;
+  label: string;
+  supplier: string | null;
+  image: string | null;
+  createdAt: string;
+  detail: string;
+  decision: { action: "PUBLISH" | "APPROVE_RETURN" | "ESCALATE"; reasons: string[] };
+};
+
+export type AdminAutonomy = {
+  policy: { autoReturnCreditLimitEgp: number; autoReturnMaxUnits: number };
+  candidates: AdminCandidate[];
+  totals: { automatic: number; exceptions: number; published: number; credited: number };
 };
 
 export type PhoneHome = {
@@ -359,6 +391,8 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
       return reply;
     },
     orders: () => request<{ orders: PhoneOrder[] }>('/api/v2/mobile/orders'),
+    adminMonitor: () => request<AdminMonitor>('/api/v2/admin/operations?view=monitor'),
+    adminAutonomy: () => request<AdminAutonomy>('/api/v2/admin/autonomy'),
     order: (orderId: string) => request<{ order: PhoneOrderDetail }>(`/api/v2/mobile/orders/${encodeURIComponent(orderId)}`),
     deliveryCode: (orderId: string) => request<PhoneOrderDetail['deliveryCode']>(`/api/v2/mobile/delivery-code?orderId=${encodeURIComponent(orderId)}`),
     confirmDeliveryCode: (orderId: string, code: string) => request<{ ok: true; idempotent: boolean }>('/api/v2/mobile/delivery-code', {

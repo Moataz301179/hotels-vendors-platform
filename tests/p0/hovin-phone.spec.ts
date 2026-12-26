@@ -6,10 +6,15 @@ import { planMobileWorkspace } from "@/lib/mobile/workspace";
 import { inspectReceiptImage, stripReceiptMetadata } from "@/lib/evidence/receipt-image";
 
 describe("HOVIN phone workspace", () => {
-  it("keeps department heads, funders, and administrators on the desk", () => {
+  it("keeps department heads and funders on the desk, and gives administrators a real workspace", () => {
     expect(planMobileWorkspace({ platformRole: "HOTEL", role: "DEPARTMENT_HEAD" }, ["order:read", "order:update"]).workspace).toBe("desk");
     expect(planMobileWorkspace({ platformRole: "FACTORING", role: "OWNER" }, []).workspace).toBe("desk");
-    expect(planMobileWorkspace({ platformRole: "ADMIN", role: "OWNER" }, ["order:update"]).workspace).toBe("desk");
+    // Owner report 2026-12-27: every admin tab opened Safari. The administrator
+    // now has an in-app network desk; only policy and bulk work stays on the web.
+    const admin = planMobileWorkspace({ platformRole: "ADMIN", role: "OWNER" }, ["order:update"]);
+    expect(admin.workspace).toBe("admin");
+    expect(admin.deskPath).toBe("/admin");
+    expect(admin.withheld.length).toBeGreaterThan(0);
   });
 
   it("enforces the owner access matrix: HOVIN hotels/suppliers/admin; web hotels/suppliers/carriers/funders/admin", async () => {

@@ -17,7 +17,7 @@ import type { MessageKey } from "../i18n/messages";
  */
 export type IconName = ComponentProps<typeof Ionicons>["name"];
 
-export type ReceivingTabName = "index" | "work" | "orders" | "cart" | "alerts" | "handoff";
+export type ReceivingTabName = "index" | "work" | "orders" | "cart" | "alerts" | "handoff" | "admin";
 
 export interface ReceivingTab {
   name: ReceivingTabName;
@@ -37,8 +37,18 @@ export interface TabModelInput {
 export function receivingTabs({ workspace, canAlert, unread }: TabModelInput): ReceivingTab[] {
   const isHotel = workspace === "hotel";
   const isSupplier = workspace === "supplier";
+  // An administrator works from the network state and the exception queue, so
+  // the receiving/cart/handoff tabs are hotel-only and the order list is
+  // replaced by the network desk.
+  const isAdmin = workspace === "admin";
 
   return [
+    {
+      name: "admin",
+      titleKey: "nav.network",
+      on: "shield-checkmark", off: "shield-checkmark-outline",
+      visible: isAdmin,
+    },
     {
       name: "index",
       titleKey: isHotel ? "nav.inbound" : "nav.today",
@@ -62,7 +72,7 @@ export function receivingTabs({ workspace, canAlert, unread }: TabModelInput): R
       titleKey: isHotel ? "nav.inspect" : isSupplier ? "nav.track" : "nav.shipments",
       on: isHotel ? "scan" : isSupplier ? "cube" : "car-sport",
       off: isHotel ? "scan-outline" : isSupplier ? "cube-outline" : "car-sport-outline",
-      visible: true,
+      visible: !isAdmin,
     },
     {
       name: "alerts",
