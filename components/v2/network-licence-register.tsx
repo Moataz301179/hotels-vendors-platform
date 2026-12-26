@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import styles from './network-licence-register.module.css';
+import { OpsHeader } from '@/components/ops/primitives';
 
 type Evidence={
   fraLegalNameAr:string;fraLegalNameEn:string|null;fraLicenceNumber:number|null;fraLicensedActivity:string;
@@ -57,7 +58,7 @@ export function NetworkLicenceRegister({administrator}:{administrator:boolean}) 
     const value=evidence?.[key];
     return value === null || value === undefined ? '' : String(value);
   };
-  return <section className={styles.register}><header className="workspace-page-header"><div><h1>Network funder register</h1><p>Eligibility is based on recorded licence evidence. Evidence verification does not assign a funder to an order.</p></div></header>
+  return <section className={styles.register}><OpsHeader eyebrow="Funder network" title="Network funder register" lead="Eligibility is based on recorded licence evidence. Evidence verification does not assign a funder to an order." />
     <p className={styles.summary} data-tone={state.toLowerCase().includes('unable')||state.toLowerCase().includes('not saved')?'error':undefined} role="status" aria-live="polite">{state}</p>
     <div className={styles.funders}>{funders.map(funder=><article key={funder.id} className={`card ${styles.card}`}>
       <div className={styles.cardHead}><div><h2>{funder.name}</h2><p>{funder.eligibility.selectable && funder.eligibility.hvVerifiedOn

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, Pause, Play, Plus, RefreshCw, Trash2, Unplug } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
+import { OpsHeader } from '@/components/ops/primitives';
 
 type Connector = {
   id: string;
@@ -143,20 +144,16 @@ export function ConnectionsCenter() {
 
   return (
     <div className="connections-center">
-      <header className="workspace-page-header">
-        <div className="workspace-page-header-copy">
-          <div className="eyebrow">Connections &amp; Data</div>
-          <h1>Connect your existing systems</h1>
-          <p className="workspace-page-lead muted">
-            Bring procurement, inventory and accounting data in from the systems your property already runs.
-            File imports are snapshots — they are not continuous synchronization, and your source ledger stays
-            authoritative.
-          </p>
-        </div>
-        <button type="button" className="btn btn-blue" onClick={() => setShowForm((value) => !value)} disabled={permissionDenied}>
-          <Plus aria-hidden="true" /> New connection
-        </button>
-      </header>
+      <OpsHeader
+        eyebrow="Connections & data"
+        title="Connect your existing systems"
+        lead="Bring procurement, inventory and accounting data in from the systems your property already runs. File imports are snapshots — they are not continuous synchronization, and your source ledger stays authoritative."
+        actions={
+          <button type="button" className="btn btn-blue" onClick={() => setShowForm((value) => !value)} disabled={permissionDenied}>
+            <Plus aria-hidden="true" /> New connection
+          </button>
+        }
+      />
 
       {permissionDenied && (
         <section className="workspace-status" role="alert">
