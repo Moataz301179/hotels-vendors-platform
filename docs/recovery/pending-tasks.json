@@ -104,7 +104,31 @@
       "title": "Verify and repair Oracle/ERP CSV fallback, supplier/carrier/funder integrations and operational workflows",
       "state": "pending",
       "releaseClass": "external"
+    },
+    {
+      "id": "P1-HOVIN-EN-ONLY-RELEASE",
+      "title": "HOVIN English-only initial production release: C1-C10 core feature acceptance against FutureLog (auth, permissions, tenant isolation, procurement, ordering, receiving/GRN, supplier workflows, API v2, offline sync, EN launch/device UX)",
+      "state": "pending",
+      "releaseScope": "mobile",
+      "releaseClass": "future",
+      "scopePolicy": "English-only initial release effective 2026-12-24. Arabic translations, RTL layouts and Arabic-specific UI/device testing are deferred post-release and are non-blocking. Translation-ready i18n seam is preserved; no Arabic experience is implemented now. No core feature may be marked verified without implementation evidence and successful tests (unit plus staging/authenticated/device where applicable).",
+      "blockedBy": [
+        "Canonical Expo/EAS identity decision (9a64cbe1-fa27-4507-bcc1-b9a48d37f506 / hotelsvendorsmobileapp vs ec9544d2-fb7d-4806-95b3-dae26d8893e9 / hotelsvendors.com)",
+        "Source-of-truth and validator reconciliation (npm run test:mobile-source fails: Expo slug does not match the source-of-truth record)",
+        "English launch statement empty-slot approval (splash.quote currently non-empty on baseline)",
+        "Dedicated non-production Clerk test instance and authenticated session (signed-in skip-to-home UNVERIFIED)",
+        "Staging backend, test identities/tenants, RBAC/authority and cross-tenant denial evidence",
+        "ASC/TestFlight build 27 real-iPhone acceptance and EAS-to-ASC app association",
+        "Explicit owner approval before commit, push, EAS build, distribution or production config change"
+      ]
     }
   ],
+  "releaseScopePolicy": {
+    "effectiveAt": "2026-12-24",
+    "initialProductionReleaseLanguages": ["en"],
+    "deferredPostInitialRelease": ["Arabic translations", "RTL layouts", "Arabic-specific UI/device testing"],
+    "translationReadyArchitecture": "Preserved (LocaleProvider, Direction, t(), messages.en / messages.ar); Arabic experience not implemented in initial release.",
+    "referenceReport": "docs/hovin/HOVIN-ENGINEERING-RECOVERY-REPORT.md"
+  },
   "webProductionChecklist": "docs/recovery/web-production-deployment-checklist.md"
 }

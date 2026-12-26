@@ -48,7 +48,7 @@ export function receivingTabs({ workspace, canAlert, unread }: TabModelInput): R
     {
       name: "cart",
       titleKey: "nav.cart",
-      on: "basket", off: "basket-outline",
+      on: "clipboard", off: "clipboard-outline",
       visible: isHotel,
     },
     {

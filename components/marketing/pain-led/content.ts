@@ -605,7 +605,7 @@ export const securityContent: PainLedContent = {
 };
 
 export const gettingStartedContent: PainLedContent = {
-  image: { src: "/category-guest-supplies.webp", alt: ["Hotel guest supplies", "مستلزمات ضيافة الفندق"] },
+  image: { src: "/catalog/laundry-detergent.jpg", alt: ["Hotel linen and supply room", "غرفة مفروشات ومستلزمات الفندق"] },
   eyebrow: ["Before you join", "قبل الانضمام"],
   title: [
     "Start with the organisation that will do the work.",
@@ -789,7 +789,7 @@ export const aboutContent: PainLedContent = {
     originKey: 't("about.founder.origin")',
     todayKey: 't("about.founder.today")',
   },
-  image: { src: "/poolside.jpg", alt: ["Hotel poolside deck", "مسبح فندق"] },
+  image: { src: "/hero/source/terrace-table.jpeg", alt: ["Seaside hotel terrace", "تراس فندق على الساحل"] },
   eyebrow: ["About HOTELSVENDORS · Egypt", "عن HOTELSVENDORS · مصر"],
   title: [
     "Hospitality procurement, held to evidence.",
@@ -888,7 +888,7 @@ export const contactContent: PainLedContent = {
 };
 
 export const supportContent: PainLedContent = {
-  image: { src: "/category-housekeeping.png", alt: ["Housekeeping supplies in a hotel", "مستلزمات التدبير الفندقي"] },
+  image: { src: "/IMG_9943.PNG", alt: ["Housekeeping supplies in a hotel", "مستلزمات التدبير الفندقي"] },
   eyebrow: ["Support", "الدعم"],
   title: [
     "When something goes wrong in a purchase, where do you look?",
@@ -1072,7 +1072,7 @@ export const founderContent: PainLedContent = {
 };
 
 export const sandboxContent: PainLedContent = {
-  image: { src: "/solver-decision.jpg", alt: ["Decision surfaces on a hotel floor", "أسطح قرار في فندق"] },
+  image: { src: "/hero-chess-plate.png", alt: ["A decision on the board", "قرار على الرقعة"] },
   eyebrow: ["Platform", "المنصة"],
   title: [
     "See the workflow before connecting a property.",

@@ -1,62 +1,71 @@
 import { Platform, type TextStyle, type ViewStyle } from "react-native";
 
 /**
- * Color allocation (owner rules + exact Dribbble receiving reference sample):
- * - Page field `#303030` soft charcoal; near-black `#101010` is reserved for
- *   the chrome/sidebar so every page keeps a permanent contrast boundary
- * - Grey pans/fields with a fine thin outline frame
- * - When a screen has two pans, the other (secondary) pan is white fill
- * - `#0A7517` for CTA fills only — `#DAD8D8` type on the fill
- * - Pale cream `#F0F0D0` is reserved for special notices only (minimal use)
- * - The green accent is never used as a text substitute or full content pan
- * - Yellow type / yellow backfill rejected
- * - Large widgets stay short — title / facts / action
+ * Color allocation (owner direction 2026-12-25, matched to the live HV tokens):
+ * - Purple + black base — exactly as the current HOVIN logo (`#7A4E9C` on
+ *   rich-black `#111111`); the live site already carries the same purple
+ *   family (`#A18AA3` border, `#846F86` button on hotelsvendors.com)
+ * - Ivory `#F2EEE8` from DESIGN.md — light surfaces and text on dark
+ * - The HV action green `#0A7517` stays the CTA overlay fill
+ * - White fonts on dark grounds (owner rule, 2026-12-25)
+ * - Charcoal for panels inside the black ground
  *
- * Reference palette: #F0F0F0 off-white · #303030 charcoal · #101010 frame ·
- * #0A7517 action green · #DAD8D8 light type · #473F50 secondary. No new hues.
+ * OLED ground (owner direction 2026-12-26): the page ground is true black
+ * `#000000` — on an OLED iPhone every black pixel is off, so the base reads
+ * as ink rather than grey and the screen saves power. Depth comes from a
+ * surface ladder above it (`#0A0A0B` shade → `#0E0E10` sunken → `#141416`
+ * panel → `#161619` raised) plus the ivory hairline frames, never from
+ * lighter grey fills. The old `#111111` ground read as grey in daylight and
+ * is retired.
  *
  * Typeface (owner rule): Plus Jakarta Sans for the whole app.
  * Titles use medium (500) and bold (700).
  */
 export const colors = {
-  paper: "#303030",
-  paperDeep: "#303030",
-  paperMid: "#3a3a3a",
-  paperRaised: "#454545",
-  card: "#3a3a3a",
-  /** Secondary pan fill when two pans share a screen. */
-  cardWhite: "#ffffff",
-  chrome: "#101010",
-  chromeText: "#f0f0f0",
-  ink: "#f0f0f0",
-  inkOnWhite: "#1a1b1c",
-  muted: "#c4c4c4",
+  /** Page ground — true OLED black. */
+  paper: "#000000",
+  paperDeep: "#000000",
+  /** Sunken shade inside the ground (gradient top, wells). */
+  paperMid: "#0E0E10",
+  /** Raised surface — the top step of the ladder. */
+  paperRaised: "#161619",
+  /** Panel fill — one clear step above the ground. */
+  card: "#141416",
+  /** Secondary pan fill when two pans share a screen — ivory from DESIGN.md. */
+  cardWhite: "#F2EEE8",
+  chrome: "#000000",
+  chromeText: "#ffffff",
+  ink: "#ffffff",
+  inkOnWhite: "#111111",
+  muted: "#9B9A9A",
   mutedOnWhite: "#5c5e60",
-  line: "rgba(255,255,255,0.14)",
-  lineSoft: "rgba(255,255,255,0.08)",
+  line: "rgba(242,238,232,0.14)",
+  lineSoft: "rgba(242,238,232,0.08)",
   lineOnWhite: "rgba(0,0,0,0.1)",
-  /** Fine thin outline frame on pans (reference sample). */
-  frame: "rgba(255,255,255,0.12)",
+  /** Fine thin outline frame on pans. */
+  frame: "rgba(242,238,232,0.12)",
   frameOnWhite: "rgba(0,0,0,0.18)",
+  /** Brand purple — exactly the logo color. */
   blue: "#7A4E9C",
   blueStrong: "#7A4E9C",
   blueBright: "#7A4E9C",
-  onBlue: "#F2EEE8",
+  onBlue: "#ffffff",
   ice: "#7A4E9C",
-  iceWash: "#3a3a3a",
+  iceWash: "#0E0E10",
   /** Secondary accent — special notifications only (unchanged owner rule). */
   lime: "#C6F34D",
   onLime: "#000000",
   /** Pale cream from the receiving reference — special notices, minimal use. */
   cream: "#f0f0d0",
   onCream: "#000000",
-  green: "#4fa87a",
+  /** HV action green — the CTA overlay fill. */
+  green: "#0A7517",
   danger: "#e0705c",
   dangerSoft: "#5a2a24",
 } as const;
 
-/** Soft charcoal wash only — stays around `#303030`, never into black. */
-export const paperFade = ["#3a3a3a", "#303030", "#2c2c2c", "#303030"] as const;
+/** OLED shade wash — near-black steps only, no grey lift. */
+export const paperFade = ["#0A0A0B", "#000000", "#050505", "#000000"] as const;
 
 export const space = {
   xs: 4,

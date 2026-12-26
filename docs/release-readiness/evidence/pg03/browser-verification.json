@@ -1,0 +1,246 @@
+{
+  "generatedAt": "2026-12-25T04:05:39.361Z",
+  "database": "postgresql://postgres@127.0.0.1:55432/hv_pg03_e2e",
+  "baseUrl": "http://127.0.0.1:3103",
+  "transport": "Real Next.js app (proxy.ts + Clerk middleware + server pages + route handlers) with real Clerk test-instance sessions via @clerk/testing ticket sign-in and local Postgres hv_pg03_e2e",
+  "externalBoundaries": [
+    "Clerk test instance (probable-locust-9748.clerk.accounts.dev) — test identities only, no production account",
+    "Funder decision exercised via test-instance funder user in the actual funding UI/route; not a real lender approval",
+    "ETA clearance fixture applied directly to local Postgres after proving the ETA_CLEARANCE_REQUIRED gate; not a real ETA submission or clearance",
+    "Payments inserted directly as external provider confirmation fixtures (UNPAID/PENDING/PAID); HV did not execute any payment"
+  ],
+  "total": 43,
+  "passed": 43,
+  "failed": 0,
+  "results": [
+    {
+      "name": "auth: genuine Clerk sessions for HOTEL/APPROVER/FINANCE/RECEIVER/SUPPLIER/FACTORING/OTHER-TENANT resolved through /api/v2/me",
+      "ok": true,
+      "detail": "7 real sessions"
+    },
+    {
+      "name": "A1: buyer creates RFQ, supplier submits quote, buyer selects quote -> order PENDING_APPROVAL",
+      "ok": true,
+      "detail": "HV-ED5A4C5A-C00 total=476"
+    },
+    {
+      "name": "A2: duplicate supplier quote submission rejected",
+      "ok": true,
+      "detail": "{\"status\":409,\"body\":{\"error\":\"RFQ is no longer accepting a commercial response\"}}"
+    },
+    {
+      "name": "A3: duplicate RFQ idempotency key returns same RFQ without a second record",
+      "ok": true,
+      "detail": "{\"first\":201,\"second\":200,\"idem\":true}"
+    },
+    {
+      "name": "A4: unauthorized buyer approval rejected and order remains PENDING_APPROVAL",
+      "ok": true,
+      "detail": "alert=\"APPROVAL_DELEGATE_REQUIRED Retry\""
+    },
+    {
+      "name": "A5: designated approver approves order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A6: supplier accepts approved order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A7: hotel approver selects verified network funder (assignment PENDING)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A8: external funder decline leaves order SUPPLIER_ACCEPTED and unguaranteed",
+      "ok": true,
+      "detail": "{\"status\":\"SUPPLIER_ACCEPTED\",\"paymentGuaranteed\":false}"
+    },
+    {
+      "name": "A9: retry funder selection + external acceptance confirms order with guarantee",
+      "ok": true,
+      "detail": "{\"status\":\"CONFIRMED\",\"paymentGuaranteed\":true,\"paymentGuaranteeReference\":\"PG03-GUAR-0001\"}"
+    },
+    {
+      "name": "A10: supplier records invoice from locked order basis (DRAFT / ETA PENDING)",
+      "ok": true,
+      "detail": "{\"id\":\"cmy2grow7000u8zej4f4hj0wc\",\"invoiceNumber\":\"PG03-INV-A-001\",\"status\":\"DRAFT\"}"
+    },
+    {
+      "name": "A11: duplicate invoice submission rejected and only one invoice row exists",
+      "ok": true,
+      "detail": "alert=\"Invoice number already exists.\" status=409 count=1"
+    },
+    {
+      "name": "A12: dispatch without ETA clearance is rejected (ETA_CLEARANCE_REQUIRED) and order stays CONFIRMED",
+      "ok": true,
+      "detail": "{\"alert\":\"ETA_CLEARANCE_REQUIRED Retry\",\"status\":\"CONFIRMED\",\"response\":{\"status\":409,\"body\":{\"error\":\"ETA_CLEARANCE_REQUIRED\",\"detail\":\"ETA_CLEARANCE_REQUIRED\"}}}"
+    },
+    {
+      "name": "A13: retry dispatch with committed delivery time succeeds after external ETA clearance fixture",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A14: partial receipt creates GRN and moves order to PARTIALLY_DELIVERED",
+      "ok": true,
+      "detail": "{\"grn\":{\"id\":\"cmy2gryv2001s8zejk8vqdfe6\",\"grnNumber\":\"GRN-MY2GRYV1-2C8D5651\",\"status\":\"ACCEPTED\",\"orderId\":\"cmy2gr0sh00088zej28zadv96\"},\"order\":{\"status\":\"PARTIALLY_DELIVERED\"}}"
+    },
+    {
+      "name": "A14: payable created from invoice is held ON_HOLD while accepted receipts cover only part of the order",
+      "ok": true,
+      "detail": "{\"status\":\"ON_HOLD\",\"reason\":\"Invoice subtotal 420.00 differs from accepted GRN value 200.00 plus delivery 20.00 by 200.00.\"}"
+    },
+    {
+      "name": "A15: remaining receipt moves order to DELIVERED and issues supplier fee document",
+      "ok": true,
+      "detail": "{\"grn\":{\"id\":\"cmy2gs3re002w8zejcz3auk0w\",\"grnNumber\":\"GRN-MY2GS3RE-52C8175F\",\"status\":\"ACCEPTED\",\"orderId\":\"cmy2gr0sh00088zej28zadv96\"},\"order\":{\"status\":\"DELIVERED\"}}"
+    },
+    {
+      "name": "A16: revalidation after full receipt moves payable to PENDING_APPROVAL / MATCHED",
+      "ok": true,
+      "detail": "{\"status\":\"PENDING_APPROVAL\",\"validation\":\"MATCHED\",\"accepted\":\"400\"}"
+    },
+    {
+      "name": "A17: unauthorized AP approval by buyer rejected (403 PAYABLE_APPROVER_ROLE_REQUIRED)",
+      "ok": true,
+      "detail": "{\"attempt\":{\"status\":403,\"body\":{\"error\":\"PAYABLE_APPROVER_ROLE_REQUIRED\"}},\"disabled\":false}"
+    },
+    {
+      "name": "A18: Financial Controller approves matched payable (APPROVED, approved amount 476)",
+      "ok": true,
+      "detail": "{\"status\":\"APPROVED\",\"approved\":\"476\"}"
+    },
+    {
+      "name": "A19: unconfirmed/overdue-for-confirmation external payment records are shown but excluded from settlement",
+      "ok": true,
+      "detail": "{\"status\":\"APPROVED\",\"paid\":\"0\",\"confirmed\":0,\"payments\":2}"
+    },
+    {
+      "name": "A20: reconciliation reflects externally confirmed partial payment (PARTIALLY_PAID, remaining 276)",
+      "ok": true,
+      "detail": "{\"status\":\"PARTIALLY_PAID\",\"paid\":\"200\",\"remaining\":276}"
+    },
+    {
+      "name": "A21: reconciliation reaches PAID when externally confirmed payments cover the approved amount",
+      "ok": true,
+      "detail": "{\"status\":\"PAID\",\"paid\":\"476\",\"remaining\":0}"
+    },
+    {
+      "name": "A22: duplicate create-from-invoice returns idempotent existing payable",
+      "ok": true,
+      "detail": "{\"status\":200,\"idempotent\":true,\"count\":1}"
+    },
+    {
+      "name": "B1: second order confirmed/guaranteed/dispatched and invoice recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B2: rejected GRN persisted as REJECTED while order stays receivable",
+      "ok": true,
+      "detail": "{\"grn\":{\"id\":\"cmy2gtdzh005j8zejvluq6tin\",\"status\":\"REJECTED\"},\"order\":{\"status\":\"PARTIALLY_DELIVERED\"}}"
+    },
+    {
+      "name": "B3: payable created with only a rejected GRN is held ON_HOLD (no accepted goods receipt)",
+      "ok": true,
+      "detail": "{\"status\":\"ON_HOLD\",\"reason\":\"No accepted goods receipt exists for this order; invoice cannot be matched.\"}"
+    },
+    {
+      "name": "B4: retry receipt after rejection succeeds and delivers order",
+      "ok": true,
+      "detail": "{\"grn\":{\"id\":\"cmy2gtig2005p8zejhfewa74i\",\"grnNumber\":\"GRN-MY2GTIG1-0BCE8E23\",\"status\":\"ACCEPTED\",\"orderId\":\"cmy2gsuvj00488zej6m1923o0\"},\"order\":{\"status\":\"DELIVERED\"}}"
+    },
+    {
+      "name": "B5: revalidation after accepted retry receipt matches payable (accepted 240 + delivery 15 = invoice 255)",
+      "ok": true,
+      "detail": "{\"status\":\"PENDING_APPROVAL\",\"accepted\":\"240\",\"subtotal\":\"255\"}"
+    },
+    {
+      "name": "C1: altered invoice price is rejected (INVOICE_BASIS_MISMATCH); corrected submission persists once",
+      "ok": true,
+      "detail": "alert=\"INVOICE_BASIS_MISMATCH\""
+    },
+    {
+      "name": "C2: quantity shortfall creates ON_HOLD payable with discrepancy of 80",
+      "ok": true,
+      "detail": "{\"status\":\"ON_HOLD\",\"reason\":\"Invoice subtotal 330.00 differs from accepted GRN value 240.00 plus delivery 10.00 by 80.00.\"}"
+    },
+    {
+      "name": "C3: held discrepancy payable cannot be approved (409 PAYABLE_NOT_APPROVABLE)",
+      "ok": true,
+      "detail": "{\"status\":409,\"body\":{\"error\":\"PAYABLE_NOT_APPROVABLE\",\"detail\":\"Payable is on hold due to invoice/receipt discrepancy; resolve the discrepancy before approval.\"}}"
+    },
+    {
+      "name": "C4: revalidation keeps genuine quantity discrepancy ON_HOLD and approve disabled",
+      "ok": true,
+      "detail": "{\"disabled\":true,\"status\":\"ON_HOLD\"}"
+    },
+    {
+      "name": "AUTH1: cross-tenant order/payable reads and actions are denied / empty",
+      "ok": true,
+      "detail": "{\"orders\":0,\"detail\":404,\"patch\":404,\"payable\":404,\"create\":404}"
+    },
+    {
+      "name": "AUTH2: supplier is refused AP API (403) and redirected away from /payables",
+      "ok": true,
+      "detail": "{\"api\":403,\"url\":\"/dashboard?access=denied\"}"
+    },
+    {
+      "name": "AUTH3: unauthenticated API returns 401 and protected page redirects to /login",
+      "ok": true,
+      "detail": "{\"api\":401,\"url\":\"/login?redirect_url=%2Fpayables\"}"
+    },
+    {
+      "name": "AUTH4: real Clerk sign-out ends the session; protected API returns 401 and /payables redirects to /login",
+      "ok": true,
+      "detail": "{\"before\":200,\"after\":401,\"url\":\"/login?redirect_url=%2Fpayables\"}"
+    },
+    {
+      "name": "AUTH5: revoked Clerk session is rejected after token expiry (401 API; protected page redirects to /login)",
+      "ok": true,
+      "detail": "{\"revokedStatus\":\"revoked\",\"waitedMs\":60652,\"api\":401,\"url\":\"/login?redirect_url=%2Forders\"}"
+    },
+    {
+      "name": "DB1: order A persisted DELIVERED, guaranteed, with 2 accepted GRNs and fee document",
+      "ok": true,
+      "detail": "{\"order\":{\"id\":\"cmy2gr0sh00088zej28zadv96\",\"orderNumber\":\"HV-ED5A4C5A-C00\",\"status\":\"DELIVERED\",\"paymentGuaranteed\":true,\"paymentGuaranteeReference\":\"PG03-GUAR-0001\"},\"grns\":[\"ACCEPTED\",\"ACCEPTED\"],\"fee\":{\"feeNumber\":\"HVF-164EBAC3-758\",\"feeBase\":\"400.00\",\"appliedRate\":\"1.00\",\"feeAmount\":\"4.00\"}}"
+    },
+    {
+      "name": "DB2: payable A persisted APPROVED -> PAID with 476 approved/paid and audit trail",
+      "ok": true,
+      "detail": "{\"payable\":{\"id\":\"cmy2gs19f002u8zejc9uf2t4y\",\"status\":\"PAID\",\"approvedAmount\":\"476.00\",\"paidAmount\":\"476.00\",\"creditNoteAmount\":\"0.00\",\"validationStatus\":\"MATCHED\"},\"auditKinds\":[\"PAYABLE_CREATED\",\"PAYABLE_REVALIDATED\",\"PAYABLE_APPROVED\",\"PAYABLE_RECONCILED\",\"PAYABLE_RECONCILED\",\"PAYABLE_RECONCILED\"]}"
+    },
+    {
+      "name": "DB3: order B has REJECTED then ACCEPTED GRNs and DELIVERED status",
+      "ok": true,
+      "detail": "{\"order\":{\"status\":\"DELIVERED\"},\"grns\":[\"REJECTED\",\"ACCEPTED\"]}"
+    },
+    {
+      "name": "DB4: order C remains PARTIALLY_DELIVERED and payable C stays ON_HOLD/DISCREPANCY",
+      "ok": true,
+      "detail": "{\"order\":{\"status\":\"PARTIALLY_DELIVERED\"},\"payable\":{\"status\":\"ON_HOLD\",\"validationStatus\":\"DISCREPANCY\"}}"
+    },
+    {
+      "name": "DB5: network transaction ledger recorded events for order A chain",
+      "ok": true,
+      "detail": "{\"eventCount\":13}"
+    }
+  ],
+  "screenshots": [
+    "01-rfq-quote-selected.png",
+    "01b-unauthorized-approval.png",
+    "02-ap-reconciled-paid.png",
+    "02a-supplier-invoice-recorded.png",
+    "03-discrepancy-held.png",
+    "03a-partial-receipt.png",
+    "04-buyer-marketplace.png",
+    "04a-payable-approved.png",
+    "05-funding-workflow.png",
+    "05a-rejected-grn.png",
+    "06-supplier-invoices.png",
+    "07-receiver-orders.png"
+  ]
+}

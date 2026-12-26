@@ -15,7 +15,7 @@ export default async function Login({ searchParams }: LoginProps) {
       <div className="hv-auth-shell hv-auth-shell-login">
         <section className="hv-auth-story">
           <Link href="/" className="hv-auth-logo" aria-label="HOTELSVENDORS home"><Brand /></Link>
-          <div className="hv-auth-story-copy"><h1>Welcome back to HOTELSVENDORS.</h1><p>Return to your workspace to review procurement activity, evidence-backed signals and the next action assigned to your organisation.</p></div>
+          <div className="hv-auth-story-copy"><h1>Sign in to your HOTELSVENDORS workspace.</h1><p>Review procurement activity, evidence-backed signals and the next action assigned to your organisation.</p></div>
           <div className="hv-auth-trust"><span><ShieldCheck size={17}/></span><div><strong>Access follows your HotelsVendors organisation role.</strong><p>After sign in, the workspace checks your assigned organisation and role before showing purchasing records.</p></div></div>
         </section>
         <section className="hv-auth-form-panel" aria-labelledby="hv-login-title">

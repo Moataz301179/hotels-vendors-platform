@@ -1,0 +1,26 @@
+{
+  "business": "HV + HOVIN hospitality procurement SaaS (ILLUSTRATIVE Egypt scenario — all values are founder assumptions/hypotheses, not market facts)",
+  "unit": "active property-month subscription",
+  "price": 8000,
+  "variable": [
+    {"label": "Cloud hosting + support per property-month (assumption)", "cost": 500},
+    {"label": "Payment processing 1.9% (assumption)", "cost": 152},
+    {"label": "Messaging/notifications + storage (assumption)", "cost": 98}
+  ],
+  "fixed_monthly": [
+    {"label": "Engineering team (2 FTE, assumption)", "cost": 140000},
+    {"label": "Customer success / support (1 FTE, assumption)", "cost": 30000},
+    {"label": "Cloud, tooling, observability (assumption)", "cost": 15000},
+    {"label": "Compliance/legal/audit reserve (assumption)", "cost": 10000},
+    {"label": "Sales & marketing budget (assumption)", "cost": 40000}
+  ],
+  "startup": [
+    {"label": "Legal + company setup (assumption)", "cost": 30000},
+    {"label": "Security audit + pen test (assumption)", "cost": 45000},
+    {"label": "Pilot onboarding & training materials (assumption)", "cost": 25000}
+  ],
+  "days_per_month": 1,
+  "capacity_per_day": 200,
+  "plan_per_day": 50,
+  "ramp_per_day": [4, 6, 8, 10, 14, 18, 22, 28, 34, 40, 46, 52]
+}

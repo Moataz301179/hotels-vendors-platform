@@ -45,9 +45,9 @@ export function PhoneShell({ children, label, dark = false, set }: { children: R
 
 /** Clearly synthetic placeholders used when no licensed product imagery is available. */
 const CATALOGUE_IMG: Record<string, [string, string]> = {
-  "hovin.example.tea": ["/catalog/tea.jpg", "50% 50%"],
-  "hovin.example.linen": ["/catalog/bed-linen.jpg", "50% 50%"],
-  "hovin.example.amenities": ["/catalog/guest-amenities.jpg", "50% 50%"],
+  "hovin.example.tea": ["/hero/source/juice-dispensers.jpeg", "50% 50%"],
+  "hovin.example.linen": ["/IMG_9947.PNG", "50% 50%"],
+  "hovin.example.amenities": ["/IMG_9944.PNG", "50% 50%"],
   "hovin.example.cleaning": ["/catalog/cleaning-supplies.jpg", "50% 50%"],
 };
 const CATALOGUE_ITEMS = ["hovin.example.tea", "hovin.example.linen", "hovin.example.amenities", "hovin.example.cleaning"] as const;

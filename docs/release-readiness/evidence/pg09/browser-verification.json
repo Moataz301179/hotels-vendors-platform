@@ -1,0 +1,122 @@
+{
+  "generatedAt": "2026-12-25T03:53:42.043Z",
+  "database": "postgresql://postgres@127.0.0.1:55432/hv_credit_sandbox",
+  "transport": "local-only Vite harness rendering real PayablesClient + real Next.js payables route handlers + local Postgres; Clerk-authenticated production path not exercised",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "results": [
+    {
+      "name": "operator: summary loaded from DB",
+      "ok": true,
+      "detail": "[\"2\",\"3,500.00 EGP\",\"1\",\"0\"]"
+    },
+    {
+      "name": "operator: DB payables rendered with supplier/property/invoice refs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: detail shows invoice, confirmed payment, credit note, reconciliation evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: status filter narrows rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: search filter narrows rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: due filter narrows rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: reconcile action persisted notice",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: reconciliation evidence and audit entry visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: approved state and audit trail visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: create from matched invoice shows GRN line evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: discrepancy payable held ON_HOLD and approve disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: duplicate invoice prevented idempotently",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operator: invalid approve on discrepancy rejected",
+      "ok": true,
+      "detail": "{\"status\":409,\"body\":{\"error\":\"PAYABLE_NOT_APPROVABLE\",\"detail\":\"Payable is on hold due to invoice/receipt discrepancy; resolve the discrepancy before approval.\"}}"
+    },
+    {
+      "name": "operator: unsupported payment action rejected",
+      "ok": true,
+      "detail": "{\"status\":400,\"body\":{\"error\":\"PAYABLE_ACTION_REQUIRED\"}}"
+    },
+    {
+      "name": "operator: cross-tenant detail/action/create rejected",
+      "ok": true,
+      "detail": "[404,404,404]"
+    },
+    {
+      "name": "operator: pagination returns slice + total",
+      "ok": true,
+      "detail": "{\"total\":4,\"len\":2}"
+    },
+    {
+      "name": "operator: approve and create persisted to DB via API read-back",
+      "ok": true,
+      "detail": "{\"approved\":\"APPROVED\",\"created\":\"PENDING_APPROVAL\"}"
+    },
+    {
+      "name": "operator: no browser page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "viewer: APPROVE forbidden; reconcile/create allowed for PAYABLE_READ_ROLES per backend",
+      "ok": true,
+      "detail": "{\"approve\":{\"status\":403,\"body\":{\"error\":\"PAYABLE_APPROVER_ROLE_REQUIRED\"}},\"reconcile\":200,\"create\":200}"
+    },
+    {
+      "name": "supplier: portal refused with role message and 403 PAYABLE_ROLE_REQUIRED",
+      "ok": true,
+      "detail": "{\"alert\":\"Your role does not have access to this accounts payable action.\",\"api\":{\"status\":403,\"body\":{\"error\":\"PAYABLE_ROLE_REQUIRED\"}}}"
+    },
+    {
+      "name": "other tenant: isolated to own payable only",
+      "ok": true,
+      "detail": "Y-AP-OTHER\n25/12/2026\n\t\nOther Supplier\nOther Hotel\n\t\nINV-OTHER-001\nPO-OTHER-001\n\t\n28/12/2026\nDue in 3d\n\tPending approval\t999.00 EGP\t999.00 EGP"
+    }
+  ],
+  "screenshots": [
+    "01-operator-list-detail.png",
+    "02-operator-after-actions.png",
+    "03-viewer-readonly.png",
+    "04-supplier-denied.png",
+    "05-other-tenant.png"
+  ]
+}

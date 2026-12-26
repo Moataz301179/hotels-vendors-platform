@@ -1,5 +1,7 @@
-/* What it costs you now — explanatory lead-in + scroll-driven flip deck.
-   Light band after the dark solver, DESIGN.md title ramp, palette tokens only. */
+/* What it costs you now — a calm ledger list (owner premium-hospitality
+   direction, 2026-12-26). Light band after the dark solver, DESIGN.md title
+   ramp, palette tokens only. The scroll-driven 3D flip deck is gone: the four
+   leaks render the way a controller reads them, one quiet table. */
 
 .root {
   background: var(--pal-gray);
@@ -8,28 +10,10 @@
   font-family: var(--font-display), sans-serif;
 }
 
-/* The deck is tall so the inner stage can stay pinned while four cards flip. */
-.deck { height: calc(100svh + 168vh); }
-
-.sticky {
-  position: sticky;
-  top: 64px;
-  height: calc(100svh - 64px);
-  display: flex;
-  align-items: center;
-}
-
 .shell {
   width: min(1180px, 100%);
   margin: 0 auto;
   padding: clamp(56px, 6vw, 88px) clamp(20px, 4.5vw, 64px);
-}
-
-.shellDeck {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
 }
 
 .copy { min-width: 0; }
@@ -55,104 +39,76 @@
   line-height: 1.55;
 }
 
-.progress { display: flex; align-items: center; gap: 8px; }
-.progress span {
-  width: 30px;
-  height: 3px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--pal-taupe) 70%, transparent);
-  transition: background-color .25s ease, transform .25s ease;
-}
-.progress span[data-on="1"] { background: var(--pal-black); transform: scaleY(1.5); }
-
-.stage { perspective: 1200px; min-width: 0; }
-.slide { transform-origin: 50% 50%; will-change: transform, opacity; }
-
-.slideCard {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 280px;
-  padding: clamp(22px, 3vw, 36px);
-  border: 1px solid var(--pal-black);
-  border-radius: 14px;
-  background: var(--pal-charcoal);
-  color: var(--pal-ivory);
+/* Ledger rows: hairline-separated, numbered, one leak per row. */
+.rows {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.slideTop {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+.row {
+  display: grid;
+  grid-template-columns: minmax(64px, 96px) minmax(0, 1fr);
+  gap: clamp(16px, 2.5vw, 32px);
+  padding: clamp(20px, 2.6vw, 30px) 0;
+  border-top: 1px solid var(--pal-black);
+  min-width: 0;
 }
+
+.row:last-child { border-bottom: 1px solid var(--pal-black); }
 
 .num {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(26px, 2.6vw, 36px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -.02em;
   color: var(--pal-taupe);
   font-variant-numeric: tabular-nums;
+  align-self: start;
 }
 
-.count {
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--pal-gray);
-  font-variant-numeric: tabular-nums;
-}
+.rowBody { min-width: 0; display: grid; gap: 6px; }
 
 .tag {
-  margin: 4px 0 0;
-  color: var(--pal-taupe);
-  font-size: 11px;
+  margin: 0;
+  color: var(--pal-charcoal);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  letter-spacing: .06em;
 }
 
 .line {
   margin: 0;
-  color: var(--pal-ivory);
+  color: var(--pal-black);
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(22px, 2.2vw, 30px);
+  font-size: clamp(19px, 1.9vw, 26px);
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -.02em;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  text-wrap: balance;
 }
 
 .cost {
   margin: 0;
-  color: var(--pal-gray);
+  color: var(--pal-charcoal);
   font-size: 15px;
   line-height: 1.55;
+  max-width: 52ch;
 }
-
-/* Static fallback: mobile and reduced motion show the four cards as a grid. */
-.rows {
-  list-style: none;
-  margin: 28px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.row { min-width: 0; }
-.row .slideCard { height: 100%; }
 
 @media (max-width: 860px) {
-  .rows { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .progress span { transition: none; }
-  .slide { will-change: auto; }
+  .row {
+    grid-template-columns: minmax(48px, 64px) minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 0;
+  }
+  .line { font-size: 19px; }
 }
 
 /* Higher-specificity margins beat the page shell's h2/p reset. */
 .root .title { margin: 0 0 14px; }
 .root .intro { margin: 0 0 18px; }
-.root .tag { margin: 4px 0 0; }
+.root .tag { margin: 0; }

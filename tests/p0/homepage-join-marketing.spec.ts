@@ -22,7 +22,10 @@ describe("homepage network entry (legacy unmounted component)", () => {
     expect(editorial).toContain("<HomeCinematicHero");
     expect(editorial).toContain('data-section="registry-finale"');
     expect(editorial).toContain("<HomeCategoryOrbit");
-    expect(editorial).toContain('href="/suppliers/registry"');
+    // The standalone registry CTA was removed with the category rail: both
+    // duplicated the merged registry finale, and the join network entry
+    // lives in the hero only (asserted below), never twice on the page.
+    expect(editorial).not.toContain('data-section="join-network"');
     expect(hero).toContain("data-hero-portfolio");
     expect(hero).toContain('aria-labelledby="home-hero-title"');
     expect(hero).toContain("/hero-entrance.jpg");
