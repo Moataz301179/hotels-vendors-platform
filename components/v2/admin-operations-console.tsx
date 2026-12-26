@@ -92,11 +92,32 @@ type Activity = {
   receipts: Array<{ grnNumber: string; status: string; receivedAt: string | null; inspectedAt: string | null; acceptedAt: string | null }>;
 };
 
-type Tab = 'monitor' | 'autonomy' | 'orders' | 'returns' | 'users';
+type SupplierRow = {
+  id: string;
+  name: string;
+  legalName: string | null;
+  taxId: string;
+  commercialReg: string | null;
+  website: string | null;
+  email: string;
+  city: string;
+  status: string;
+  isVerified: boolean;
+  createdAt: string;
+  verificationNote: string | null;
+  tenantVerificationStatus: string | null;
+  documents: Array<{ id: string }>;
+};
+
+type ToolCheck = { id: string; label: string; state: 'PASS' | 'FAIL' | 'UNKNOWN'; evidence: string };
+type ToolResult = { decision: 'VERIFIED' | 'REJECTED' | 'ESCALATE'; summary: string; checks: ToolCheck[] };
+
+type Tab = 'monitor' | 'autonomy' | 'orders' | 'returns' | 'users' | 'suppliers';
 
 const tabs: Array<{ id: Tab; label: string }> = [
   { id: 'monitor', label: 'Monitor' },
   { id: 'autonomy', label: 'Autonomy' },
+  { id: 'suppliers', label: 'Suppliers' },
   { id: 'orders', label: 'Orders' },
   { id: 'returns', label: 'Returns' },
   { id: 'users', label: 'People' },
@@ -133,6 +154,11 @@ export function AdminOperationsConsole() {
   const [orders, setOrders] = useState<OrderRow[] | null>(null);
   const [returns, setReturns] = useState<ReturnRow[] | null>(null);
   const [users, setUsers] = useState<UserRow[] | null>(null);
+  const [suppliers, setSuppliers] = useState<SupplierRow[] | null>(null);
+  const [toolResults, setToolResults] = useState<Record<string, ToolResult>>({});
+  const [toolBusy, setToolBusy] = useState('');
+  const [authority, setAuthority] = useState<{ id: string; action: 'SUSPEND' | 'REINSTATE' | 'REMOVE' } | null>(null);
+  const [reason, setReason] = useState('');
   const [activity, setActivity] = useState<Activity | null>(null);
   const [openOrder, setOpenOrder] = useState<string | null>(null);
   const [drawerOrder, setDrawerOrder] = useState<string | null>(null);
@@ -175,7 +201,10 @@ export function AdminOperationsConsole() {
       const params = new URLSearchParams({ view: next });
       if (search.trim()) params.set('q', search.trim());
       if (state) params.set('status', state);
-      if (next === 'orders') {
+      if (next === 'suppliers') {
+        const result = await requestJson<{ suppliers: SupplierRow[] }>('/api/v2/suppliers/verification');
+        setSuppliers(result.suppliers);
+      } else if (next === 'orders') {
         const result = await requestJson<{ orders: OrderRow[] }>(`/api/v2/admin/operations?${params}`);
         setOrders(result.orders);
       } else if (next === 'returns') {
@@ -212,6 +241,41 @@ export function AdminOperationsConsole() {
       setError(cause instanceof Error ? cause.message : 'Automation could not run.');
     } finally {
       setRunning(false);
+    }
+  }
+
+  async function verifySupplier(id: string) {
+    setToolBusy(id);
+    setError('');
+    try {
+      const result = await requestJson<ToolResult>(`/api/v2/admin/suppliers/${encodeURIComponent(id)}/verify`, { method: 'POST' });
+      setToolResults((current) => ({ ...current, [id]: result }));
+      await loadTab('suppliers', query, status);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'The verification tools could not run.');
+    } finally {
+      setToolBusy('');
+    }
+  }
+
+  async function applyAuthority() {
+    if (!authority) return;
+    if (reason.trim().length < 10) {
+      setError('Write a reason of at least 10 characters before acting on a supplier account.');
+      return;
+    }
+    try {
+      await requestJson(`/api/v2/admin/suppliers/${encodeURIComponent(authority.id)}/authority`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: authority.action, reason: reason.trim() }),
+      });
+      setNotice(`Supplier ${authority.action.toLowerCase()} recorded with your reason.`);
+      setAuthority(null);
+      setReason('');
+      await loadTab('suppliers', query, status);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'The action could not be recorded.');
     }
   }
 
@@ -355,6 +419,93 @@ export function AdminOperationsConsole() {
             )}
           </>
         )
+      ) : null}
+
+      {tab === 'suppliers' ? (
+        <>
+          <p className="admin-ops-stamp">
+            Verification is performed by tools — tax identity, commercial registration, legal name, the supplier&apos;s own website over the network,
+            the contact domain and the documents on file. The administrator does not verify by hand; the administrator suspends, reinstates or removes an account, with a written reason.
+          </p>
+
+          {suppliers === null ? (
+            <p className="workspace-empty" role="status">Loading suppliers…</p>
+          ) : suppliers.length === 0 ? (
+            <p className="workspace-empty">No suppliers on record.</p>
+          ) : (
+            <div className="card workspace-table-wrap">
+              <table className="table">
+                <thead>
+                  <tr><th>Supplier</th><th>State</th><th>Tax identity</th><th>Website</th><th>Documents</th><th>Verification</th><th>Authority</th></tr>
+                </thead>
+                <tbody>
+                  {suppliers.map((supplier) => (
+                    <tr key={supplier.id}>
+                      <td>
+                        <strong>{supplier.name}</strong>
+                        <br /><small className="muted">{supplier.legalName ?? 'no legal name'} · {supplier.city}</small>
+                      </td>
+                      <td>
+                        <StatusPill status={supplier.status} />
+                        {supplier.isVerified ? <><br /><small className="muted">verified</small></> : <><br /><small className="muted">not verified</small></>}
+                      </td>
+                      <td>{supplier.taxId}<br /><small className="muted">{supplier.commercialReg ?? 'no registration'}</small></td>
+                      <td>{supplier.website ?? <small className="muted">none</small>}</td>
+                      <td>{supplier.documents.length}</td>
+                      <td>
+                        <button className="btn btn-ghost" type="button" disabled={toolBusy === supplier.id} onClick={() => void verifySupplier(supplier.id)}>
+                          {toolBusy === supplier.id ? 'Running tools…' : 'Verify with tools'}
+                        </button>
+                      </td>
+                      <td>
+                        <div className="admin-ops-authority">
+                          <button className="btn btn-ghost" type="button" onClick={() => { setAuthority({ id: supplier.id, action: 'SUSPEND' }); setReason(''); }}>Suspend</button>
+                          <button className="btn btn-ghost" type="button" onClick={() => { setAuthority({ id: supplier.id, action: 'REINSTATE' }); setReason(''); }}>Reinstate</button>
+                          <button className="btn btn-ghost" type="button" onClick={() => { setAuthority({ id: supplier.id, action: 'REMOVE' }); setReason(''); }}>Remove</button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {authority ? (
+            <div className="card" style={{ padding: 18, marginTop: 14 }}>
+              <div className="eyebrow">{authority.action.toLowerCase()} supplier</div>
+              <p className="muted" style={{ margin: '6px 0 10px' }}>
+                Recorded in the audit log with your name. A reason of at least 10 characters is required.
+              </p>
+              <label>
+                Reason
+                <textarea value={reason} onChange={(event) => setReason(event.target.value)} maxLength={500} rows={3} />
+              </label>
+              <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
+                <button className="btn btn-blue" type="button" onClick={() => void applyAuthority()}>Record {authority.action.toLowerCase()}</button>
+                <button className="btn btn-ghost" type="button" onClick={() => { setAuthority(null); setReason(''); }}>Cancel</button>
+              </div>
+            </div>
+          ) : null}
+
+          {Object.entries(toolResults).map(([id, result]) => {
+            const supplier = suppliers?.find((row) => row.id === id);
+            return (
+              <div className="card" key={id} style={{ padding: 18, marginTop: 14 }}>
+                <div className="eyebrow">Tool result · {supplier?.name ?? id}</div>
+                <p style={{ margin: '6px 0 12px' }}><strong>{result.decision === 'VERIFIED' ? 'Verified' : result.decision === 'REJECTED' ? 'Rejected' : 'Escalated'}</strong> — {result.summary}</p>
+                <ul className="admin-ops-list">
+                  {result.checks.map((check) => (
+                    <li key={check.id}>
+                      <span><strong>{check.label}</strong><br /><small className="muted">{check.evidence}</small></span>
+                      <StatusPill status={check.state.toLowerCase()} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </>
       ) : null}
 
       {tab === 'orders' ? (
