@@ -101,7 +101,9 @@ describe("approved homepage product story", () => {
     expect(hero).not.toContain("/hero-clean.jpeg");
     expect(solver).toContain("/solver-decision.jpg");
     expect(solver).toContain("SOLVER_DEMO_RUN");
-    expect(panels).toContain("/buffet-line.jpg");
+    // Lean panels (a152717f): the deck is copy plus one funding screen —
+    // no photography of its own; scene plates live on the hero and solver.
+    expect(panels).not.toMatch(/\.(jpe?g|png|webp)/);
     expect(hovin).not.toContain("/hovin-receiving-field.jpg");
     expect(hovin).toContain("/hovin-delivery-verification.png");
     expect(hovin).not.toContain("/poolside.jpg");

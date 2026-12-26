@@ -6,9 +6,9 @@ import { ArrowRight } from "@/components/ui/editorial-marks";
 import styles from "./hovin-app-tabs-preview.module.css";
 
 const products = [
-  { name: "Arabia Tea", detail: "Food service pack", image: "/catalog/tea.jpg" },
-  { name: "Guest Amenities", detail: "Room replenishment", image: "/catalog/guest-amenities.jpg" },
-  { name: "Cotton Towels", detail: "Linen & textile", image: "/catalog/bath-towel.jpg" },
+  { name: "Buffet Service", detail: "Food service pack", image: "/IMG_9946.PNG" },
+  { name: "Guest Amenities", detail: "Room replenishment", image: "/catalog/water-tumbler.jpg" },
+  { name: "Cotton Towels", detail: "Linen & textile", image: "/assets/suppliers/products/amreya-linens-linen-textiles.png" },
   { name: "Coffee Service", detail: "Hospitality supply", image: "/catalog/coffee.jpg" },
 ] as const;
 
