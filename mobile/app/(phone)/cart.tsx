@@ -144,7 +144,7 @@ export default function Cart() {
                 }}
                 testID={`cart-line-${line.productId}`}
               >
-                <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)" }}>
+                <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(122,78,156,0.16)" }}>
                   <Ionicons name="cube-outline" size={19} color={colors.blue} />
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
@@ -200,7 +200,7 @@ export default function Cart() {
           }}
         >
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)" }}>
+            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(122,78,156,0.16)" }}>
               <Ionicons name="cube-outline" size={18} color={colors.blue} />
             </View>
             <View style={{ flex: 1 }}>

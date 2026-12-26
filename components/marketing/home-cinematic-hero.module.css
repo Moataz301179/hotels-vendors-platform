@@ -1,108 +1,80 @@
-/* Cinematic full-bleed hero. Palette tokens only; display type follows the
-   DESIGN.md ramp (Plus Jakarta Sans 500). One hook, minimal overlays. */
+/* One-still split hero (owner premium-hospitality direction, 2026-12-26).
+   Palette tokens only; display type follows the DESIGN.md ramp (Plus Jakarta
+   Sans 500). No carousel, no dots, no pause — one composed photograph at
+   native portrait sharpness on the right half, the message on the left. */
 
 .hero {
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: clamp(620px, calc(100svh - 64px), 860px);
+  min-height: clamp(560px, calc(100svh - 64px), 820px);
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   overflow: clip;
-  background: var(--pal-stone);
+  background: var(--pal-black);
   color: var(--pal-ivory);
 }
 
-/* ---- full-bleed rotating photography ---- */
-.media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1200ms cubic-bezier(.22,.61,.36,1); will-change: opacity; }
-.frame[data-on="1"] { opacity: 1; }
-.image { object-fit: cover; object-position: 50% 50%; filter: brightness(.66) saturate(.9) contrast(1.02); }
-.scrim {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-color: color-mix(in srgb, var(--pal-charcoal) 56%, transparent);
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--pal-charcoal) 30%, transparent) 0%,
-    color-mix(in srgb, var(--pal-charcoal) 48%, transparent) 42%,
-    color-mix(in srgb, var(--pal-stone) 82%, transparent) 100%
-  );
-}
-
-/* ---- centred editorial content ---- */
+/* ---- message half ---- */
 .content {
-  width: min(1040px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: clamp(72px, 10vh, 120px) 0 clamp(88px, 12vh, 128px);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  justify-content: center;
+  padding: clamp(56px, 8vh, 112px) clamp(28px, 5vw, 96px);
 }
 
 .hero .title {
-  margin: 0 0 clamp(16px, 2.2vh, 24px);
-  max-width: 20ch;
+  margin: 0 0 clamp(14px, 2vh, 22px);
+  max-width: 16ch;
   color: var(--pal-ivory);
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(34px, 4.2vw, 60px);
+  font-size: clamp(36px, 4.4vw, 64px);
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -.03em;
   text-wrap: balance;
-  text-shadow: 0 2px 24px color-mix(in srgb, var(--pal-stone) 65%, transparent);
 }
 
 .hero .lead {
-  margin: 0 0 clamp(24px, 3.5vh, 36px);
-  max-width: 58ch;
-  color: color-mix(in srgb, var(--pal-ivory) 88%, var(--pal-taupe));
+  margin: 0 0 clamp(24px, 4vh, 40px);
+  max-width: 46ch;
+  color: color-mix(in srgb, var(--pal-ivory) 84%, var(--pal-taupe));
   font-family: var(--font-display), sans-serif;
   font-size: 17px;
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.6;
   text-wrap: balance;
-  text-shadow: 0 1px 18px color-mix(in srgb, var(--pal-stone) 70%, transparent);
 }
 
-.actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-.ctaPrimary, .ctaGhost {
+.actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.ctaPrimary, .ctaQuiet {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 52px; padding: 0 28px; border-radius: 10px;
   font-family: var(--font-display), sans-serif;
   font-size: 15px; font-weight: 600; text-decoration: none;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .ctaPrimary { background: var(--pal-ivory); color: var(--pal-black); border: 1px solid var(--pal-ivory); }
-.ctaPrimary:hover { background: var(--pal-taupe); border-color: var(--pal-taupe); transform: translateY(-1px); }
-.ctaGhost { background: transparent; color: var(--pal-ivory); border: 1px solid color-mix(in srgb, var(--pal-ivory) 70%, var(--pal-taupe)); }
-.ctaGhost:hover { background: color-mix(in srgb, var(--pal-ivory) 12%, transparent); border-color: var(--pal-ivory); transform: translateY(-1px); }
-.hero a:focus-visible, .hero button:focus-visible { outline: 2px solid var(--pal-ivory); outline-offset: 4px; }
+.ctaPrimary:hover { background: var(--pal-taupe); border-color: var(--pal-taupe); }
+.ctaQuiet {
+  background: transparent; color: var(--pal-ivory);
+  border: 1px solid color-mix(in srgb, var(--pal-ivory) 60%, var(--pal-taupe));
+}
+.ctaQuiet:hover { border-color: var(--pal-ivory); background: color-mix(in srgb, var(--pal-ivory) 10%, transparent); }
+.hero a:focus-visible { outline: 2px solid var(--pal-ivory); outline-offset: 4px; }
 
-/* ---- compact frame control ---- */
-.frameNav {
-  position: absolute; left: 50%; bottom: clamp(20px, 3.4vh, 34px); transform: translateX(-50%);
-  display: flex; align-items: center; gap: 8px; z-index: 2;
-  padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, var(--pal-taupe) 40%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--pal-stone) 52%, transparent);
+/* ---- still half: native portrait sharpness, no stretch ---- */
+.stillFrame {
+  position: relative;
+  margin: 0;
+  min-height: clamp(420px, 100%, 820px);
+  overflow: clip;
+  border-inline-start: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent);
 }
-.dot {
-  width: 26px; height: 3px; padding: 0; border: 0; border-radius: 2px;
-  background: color-mix(in srgb, var(--pal-ivory) 32%, transparent);
-  cursor: pointer; transition: background 200ms ease, transform 200ms ease;
-  transform: scaleX(0.7);
-}
-.dot[data-on="1"] { background: var(--pal-ivory); transform: scaleX(1); }
-.pause {
-  margin-inline-start: 4px; padding: 4px 12px;
-  border: 1px solid color-mix(in srgb, var(--pal-taupe) 50%, transparent);
-  border-radius: 999px; background: transparent;
-  color: var(--pal-ivory); font-family: var(--font-display), sans-serif;
-  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+.image {
+  object-fit: cover;
+  object-position: 50% 40%;
+  filter: brightness(.92) saturate(.96) contrast(1.02);
 }
 
 /* ---- entrance reveal: visible by default; @starting-style only where supported ---- */
@@ -110,22 +82,37 @@
   opacity: 1; transform: none;
   transition: opacity 700ms cubic-bezier(.22,.61,.36,1), transform 700ms cubic-bezier(.22,.61,.36,1);
 }
+.title { transition-delay: 80ms; }
+.lead { transition-delay: 180ms; }
+.actions { transition-delay: 260ms; }
 @starting-style {
   .title, .lead, .actions { opacity: 0; transform: translateY(16px); }
 }
-.isRevealed .title { transition-delay: 80ms; }
-.isRevealed .lead { transition-delay: 180ms; }
-.isRevealed .actions { transition-delay: 260ms; }
 
 @media (prefers-reduced-motion: reduce) {
-  .frame { transition: none; }
   .title, .lead, .actions { opacity: 1; transform: none; transition: none; }
 }
 
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(320px, 48svh);
+    min-height: 0;
+  }
+  .content {
+    padding: clamp(48px, 7vh, 72px) 22px clamp(28px, 4vh, 44px);
+  }
+  .stillFrame {
+    min-height: 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, transparent);
+  }
+}
+
 @media (max-width: 640px) {
-  .content { width: calc(100% - 32px); padding: 64px 0 84px; }
+  .content { padding: 44px 18px 24px; }
   .hero .title { font-size: clamp(34px, 9vw, 44px); }
-  .actions { flex-direction: column; width: 100%; }
-  .ctaPrimary, .ctaGhost { width: 100%; }
-  .frameNav { bottom: 16px; }
+  .hero .lead { font-size: 16px; }
+  .actions { flex-direction: column; width: 100%; align-items: stretch; }
+  .ctaPrimary, .ctaQuiet { width: 100%; }
 }

@@ -1812,12 +1812,13 @@ textarea:not(.cl-root *):focus {
 }
 .hv-auth-story-copy h1 {
   font-family: var(--font-heading);
-  font-size: clamp(36px, 4vw, 52px);
+  font-size: clamp(30px, 4vw, 52px);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.04;
   margin: 0 0 19px;
   max-width: 450px;
+  overflow-wrap: break-word;
 }
 .hv-auth-story-copy p {
   font-size: 12px;
@@ -2189,8 +2190,9 @@ textarea:not(.cl-root *):focus {
     padding: 0;
   }
   .hv-auth-story-copy h1 {
-    font-size: 36px;
+    font-size: clamp(26px, 6vw, 36px);
     max-width: 440px;
+    overflow-wrap: break-word;
   }
   .hv-auth-story-copy p {
     font-size: 11px;
@@ -8457,8 +8459,8 @@ html[data-theme]:root{--blue:#232323;--blue-strong:#232323;--cobalt-600:#232323;
 .hv-auth-story h1{font-size:28px!important;line-height:1.12!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
 
 /* rel3f */
-.hv-auth-story-copy{width:100%}
-.hv-auth-story h1,.hv-auth-story-copy h1{font-size:32px!important;width:100%;max-width:450px!important;white-space:normal}
+.hv-auth-story-copy{width:100%;container-type:inline-size}
+.hv-auth-story h1,.hv-auth-story-copy h1{font-size:clamp(24px,11cqw,40px)!important;width:100%;max-width:450px!important;white-space:normal}
 
 /* rel3g */
 .hovin-brand-wordmark{background:transparent;border:0;padding:0;width:min(100%,260px)}

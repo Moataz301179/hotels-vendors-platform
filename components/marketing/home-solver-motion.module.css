@@ -556,7 +556,7 @@
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: .06em;
-  text-transform: uppercase;
+  
   color: var(--pal-taupe);
 }
 @media (min-width: 600px) and (max-width: 980px) {

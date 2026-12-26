@@ -36,7 +36,7 @@ export function BootSplash() {
   return (
     <LinearGradient colors={[colors.paperMid, colors.paperDeep, colors.chrome]} style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: space.xl }}>
       <Animated.View entering={FadeIn.duration(500)} style={{ alignItems: "center", gap: 18 }}>
-        <Animated.View style={[{ width: 92, height: 92, borderRadius: 28, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(10,117,23,0.16)", borderWidth: 1, borderColor: colors.frame }, markStyle]}>
+        <Animated.View style={[{ width: 92, height: 92, borderRadius: 28, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(122,78,156,0.16)", borderWidth: 1, borderColor: colors.frame }, markStyle]}>
           <Ionicons name="scan-outline" size={42} color={colors.blue} />
         </Animated.View>
         <Wordmark width={148} />
