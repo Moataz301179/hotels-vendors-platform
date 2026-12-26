@@ -106,9 +106,9 @@ export default function PhoneLayout() {
           </Pressable>
         ),
         tabBarStyle: { backgroundColor: colors.chrome, borderTopColor: colors.frame, borderTopWidth: 1, height: 58, paddingBottom: 6, paddingTop: 4 },
-        tabBarActiveTintColor: colors.blue,
+        tabBarActiveTintColor: colors.chromeText,
         tabBarInactiveTintColor: colors.muted,
-        tabBarLabelStyle: { fontFamily: fonts.bodyMedium, fontSize: 11, letterSpacing: 0.2 },
+        tabBarLabelStyle: { fontFamily: fonts.bodyMedium, fontSize: 12, letterSpacing: 0.2 },
         sceneStyle: { backgroundColor: colors.paperDeep },
       }}
     >

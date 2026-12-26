@@ -62,7 +62,7 @@ export function Page({
   return (
     <FieldShade style={{ flex: 1 }} testID={testID}>
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md + 4, paddingBottom: space.xl + 12, gap: 18 }}
+        contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md + 4, paddingBottom: space.xl + 12, gap: 20 }}
         style={{ flex: 1, backgroundColor: "transparent" }}
         showsVerticalScrollIndicator={false}
         refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.ink} /> : undefined}
@@ -847,7 +847,7 @@ export function DeskSurface({ deskPath, onOpen, onSignOut, testID = "screen-desk
     <Page testID={testID}>
       <T kind="title">{t("workspace.desk.title")}</T>
       <T kind="body" tone="muted">{t("workspace.desk.summary")}</T>
-      <Notice>{deskPath}</Notice>
+      <Notice>{`hotelsvendors.com${deskPath}`}</Notice>
       <Button label={t("action.openDesk")} onPress={onOpen} />
       {onSignOut ? <Button label={t("action.signOut")} tone="quiet" onPress={onSignOut} testID="sign-out" /> : null}
     </Page>

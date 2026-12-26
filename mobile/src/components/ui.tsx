@@ -4,7 +4,8 @@ import { useLocale } from "../i18n";
 import { colors, fonts, onBlueType, panStyle, panWhiteStyle, pillCtaStyle, radius, space, type as typeScale } from "../theme";
 import type { MessageKey } from "../i18n/messages";
 
-const wordmark = require("../../assets/hovin-wordmark.png");
+/** The official Hotels Vendors lockup (logo-nav-paper.svg, rasterized 1100 × 254). */
+const wordmark = require("../../assets/hv-wordmark.png");
 
 type PanSurface = "dark" | "light";
 const PanSurfaceContext = createContext<PanSurface>("dark");
@@ -13,9 +14,9 @@ export function Wordmark({ width = 132 }: { width?: number }) {
   return (
     <Image
       source={wordmark}
-      accessibilityLabel="HOVIN"
+      accessibilityLabel="HOTELS VENDORS"
       resizeMode="contain"
-      style={{ width, height: width * (276 / 900), backgroundColor: "transparent" }}
+      style={{ width, height: width * (254 / 1100), backgroundColor: "transparent" }}
     />
   );
 }

@@ -8,20 +8,32 @@ import { Platform, type TextStyle, type ViewStyle } from "react-native";
  * - Ivory `#F2EEE8` from DESIGN.md — light surfaces and text on dark
  * - The HV action green `#0A7517` stays the CTA overlay fill
  * - White fonts on dark grounds (owner rule, 2026-12-25)
- * - Charcoal `#232323` (DESIGN.md) for panels inside the black ground
+ * - Charcoal for panels inside the black ground
+ *
+ * OLED ground (owner direction 2026-12-26): the page ground is true black
+ * `#000000` — on an OLED iPhone every black pixel is off, so the base reads
+ * as ink rather than grey and the screen saves power. Depth comes from a
+ * surface ladder above it (`#0A0A0B` shade → `#0E0E10` sunken → `#141416`
+ * panel → `#161619` raised) plus the ivory hairline frames, never from
+ * lighter grey fills. The old `#111111` ground read as grey in daylight and
+ * is retired.
  *
  * Typeface (owner rule): Plus Jakarta Sans for the whole app.
  * Titles use medium (500) and bold (700).
  */
 export const colors = {
-  paper: "#111111",
-  paperDeep: "#111111",
-  paperMid: "#232323",
-  paperRaised: "#2c2c2e",
-  card: "#232323",
+  /** Page ground — true OLED black. */
+  paper: "#000000",
+  paperDeep: "#000000",
+  /** Sunken shade inside the ground (gradient top, wells). */
+  paperMid: "#0E0E10",
+  /** Raised surface — the top step of the ladder. */
+  paperRaised: "#161619",
+  /** Panel fill — one clear step above the ground. */
+  card: "#141416",
   /** Secondary pan fill when two pans share a screen — ivory from DESIGN.md. */
   cardWhite: "#F2EEE8",
-  chrome: "#111111",
+  chrome: "#000000",
   chromeText: "#ffffff",
   ink: "#ffffff",
   inkOnWhite: "#111111",
@@ -39,7 +51,7 @@ export const colors = {
   blueBright: "#7A4E9C",
   onBlue: "#ffffff",
   ice: "#7A4E9C",
-  iceWash: "#232323",
+  iceWash: "#0E0E10",
   /** Secondary accent — special notifications only (unchanged owner rule). */
   lime: "#C6F34D",
   onLime: "#000000",
@@ -52,8 +64,8 @@ export const colors = {
   dangerSoft: "#5a2a24",
 } as const;
 
-/** Rich-black wash — stays inside the #111111/#232323 band pair. */
-export const paperFade = ["#232323", "#111111", "#0c0c0c", "#111111"] as const;
+/** OLED shade wash — near-black steps only, no grey lift. */
+export const paperFade = ["#0A0A0B", "#000000", "#050505", "#000000"] as const;
 
 export const space = {
   xs: 4,

@@ -14,11 +14,11 @@ export function assistantErrorMessage(error: unknown, language: AssistantLanguag
 
 export const assistantCopy = {
   en: {
-    title: "HOVIN intelligence",
+    title: "Procurement intelligence",
     description: "Ask about records this account is authorized to see.",
     boundary: "Read-only guidance. Requests, orders, approvals and payments stay in their own workflows.",
     prompt: "Ask about your procurement work",
-    send: "Ask HOVIN",
+    send: "Ask",
     thinking: "Checking available records…",
     empty: "Ask a question to see an answer from the connected assistant.",
     source: "Server records checked",
@@ -33,11 +33,11 @@ export const assistantCopy = {
     questionTwo: "Which procurement signals can you verify, and when were they observed?",
   },
   ar: {
-    title: "ذكاء HOVIN",
+    title: "ذكاء المشتريات",
     description: "اسأل عن السجلات التي يحق لهذا الحساب رؤيتها.",
     boundary: "إرشاد للقراءة فقط. تبقى الطلبات والأوامر والموافقات والمدفوعات في مساراتها المعتمدة.",
     prompt: "اسأل عن عمل المشتريات",
-    send: "اسأل HOVIN",
+    send: "اسأل",
     thinking: "جارٍ فحص السجلات المتاحة…",
     empty: "اطرح سؤالاً لعرض إجابة من المساعد المتصل.",
     source: "سجلات الخادم التي فُحصت",
