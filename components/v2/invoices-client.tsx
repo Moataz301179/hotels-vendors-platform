@@ -2,9 +2,27 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { FileText, Landmark } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
-import styles from './invoices.module.css';
+import {
+  Chip,
+  OpsEmpty,
+  OpsHeader,
+  OpsMetric,
+  OpsSection,
+  OpsTable,
+  type OpsColumn,
+} from '@/components/ops/primitives';
+
+/**
+ * Invoice and factoring surface.
+ *
+ * Rebuilt on the shared operational primitives: numbered records, a clear
+ * count, honest empty states and status chips whose meaning is not carried by
+ * colour alone. Behaviour is unchanged.
+ *
+ * The copy no longer prints shorthand figures with no reference ("100 in 90 @
+ * 0% · 180 = 107.5 · 88 in 48h"); it states the terms in words.
+ */
 
 type Invoice = {
   id: string;
@@ -46,11 +64,29 @@ type OrderRow = {
   invoices: Invoice[];
 };
 
-const fmt = (v: number | string | null) => (v == null ? '—' : Number(v) || 0);
-const etaTone = (s: string) => (s === 'ACCEPTED' ? styles.toneGreen : s === 'REJECTED' ? styles.toneRed : styles.toneAmber);
-const factoringTone = (s: string) => (s === 'FACTORABLE' || s === 'OFFERED' ? styles.toneGreen : s === 'BLOCKED' ? styles.toneRed : styles.toneAmber);
+const fmt = (value: number | string | null) => (value == null ? '—' : Number(value) || 0);
+const money = (value: number | string | null) => `${fmt(value).toLocaleString('en-EG')} EGP`;
+const day = (value: string | null) => (value ? new Date(value).toLocaleDateString('en-GB') : '—');
 const invoiceEligibleStatuses = ['CONFIRMED', 'IN_TRANSIT', 'PARTIALLY_DELIVERED', 'DELIVERED'];
-const moneyInput = (v: number | string | null) => (v == null ? '' : String(Number(v)));
+const moneyInput = (value: number | string | null) => (value == null ? '' : String(Number(value)));
+
+const columns: OpsColumn[] = [
+  { key: 'invoice', label: 'Invoice' },
+  { key: 'order', label: 'Order' },
+  { key: 'etaUuid', label: 'ETA identity' },
+  { key: 'eta', label: 'ETA status' },
+  { key: 'factoring', label: 'Factoring' },
+  { key: 'total', label: 'Total', align: 'right' },
+  { key: 'due', label: 'Due' },
+];
+
+const factoringColumns: OpsColumn[] = [
+  { key: 'status', label: 'Status' },
+  { key: 'requested', label: 'Requested', align: 'right' },
+  { key: 'company', label: 'Funder' },
+  { key: 'disbursed', label: 'Disbursed' },
+  { key: 'settled', label: 'Settled' },
+];
 
 export function InvoicesClient({ role }: { role: string }) {
   const [invoices, setInvoices] = useState<{ invoice: Invoice; orderNumber: string }[]>([]);
@@ -60,7 +96,15 @@ export function InvoicesClient({ role }: { role: string }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
-  const [invoiceForm, setInvoiceForm] = useState({ orderId: '', invoiceNumber: '', issueDate: new Date().toISOString().slice(0, 10), dueDate: '', subtotal: '', vatAmount: '', total: '' });
+  const [invoiceForm, setInvoiceForm] = useState({
+    orderId: '',
+    invoiceNumber: '',
+    issueDate: new Date().toISOString().slice(0, 10),
+    dueDate: '',
+    subtotal: '',
+    vatAmount: '',
+    total: '',
+  });
 
   const load = useCallback(async () => {
     const [o, f] = await Promise.all([
@@ -96,15 +140,13 @@ export function InvoicesClient({ role }: { role: string }) {
         setInvoices(flat);
         setOrders(o.orders ?? []);
         setRequests(f.requests ?? []);
-      } catch (e) {
-        if (active) setError(e instanceof Error ? e.message : 'Unable to load invoices.');
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : 'Unable to load invoices.');
       } finally {
         if (active) setLoading(false);
       }
     })();
-    return () => {
-      active = false;
-    };
+    return () => { active = false; };
   }, []);
 
   const canManagePayables = role === 'HOTEL' || role === 'ADMIN';
@@ -149,171 +191,137 @@ export function InvoicesClient({ role }: { role: string }) {
       setNotice(`Invoice ${result.invoice.invoiceNumber} recorded (${result.invoice.status}, ETA ${result.invoice.etaStatus}). Invoice ID ${result.invoice.id}.`);
       setInvoiceForm({ orderId: '', invoiceNumber: '', issueDate: new Date().toISOString().slice(0, 10), dueDate: '', subtotal: '', vatAmount: '', total: '' });
       await load();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Unable to record invoice.');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Unable to record invoice.');
     } finally {
       setBusy(false);
     }
   }
 
-  return <div className={styles.surface}>
-    <header className={styles.hero}>
-      <div>
-        <span className="eyebrow">Invoices · ETA compliance</span>
-        <h2>Every invoice, its ETA identity, its factoring status.</h2>
-        <p>1 ETA UUID = 1 factoring. No double-financing. Hotel pays 100 in 90 @ 0% / 180 = 107.5. Supplier gets 88 in 48h via licensed funder.</p>
-      </div>
-      <div className={styles.metrics} aria-label="Invoices summary">
-        <div className={styles.metric}><span>Total invoices</span><strong>{invoices.length}</strong></div>
-        <div className={styles.metric}><span>ETA verified</span><strong>{invoices.filter(({ invoice }) => invoice.etaStatus === 'ACCEPTED').length}</strong></div>
-        <div className={styles.metric}><span>Factoring</span><strong>{requests.length}</strong></div>
-      </div>
-    </header>
+  const etaVerified = invoices.filter(({ invoice }) => invoice.etaStatus === 'ACCEPTED').length;
 
-    {error && <div className={`${styles.notice} ${styles.noticeError}`} role="alert">{error}</div>}
-    {notice && <div className={styles.notice} role="status">{notice}</div>}
+  return (
+    <>
+      <OpsHeader
+        eyebrow="Invoices · ETA compliance"
+        title="Invoices"
+        lead="Every invoice with its ETA identity and factoring status. One ETA invoice can be financed once; the hotel settles on its agreed terms and the supplier is paid against a licensed funder."
+        actions={<Link className="btn btn-ghost" href="/cashflow">Cashflow overview</Link>}
+      />
 
-    {role === 'SUPPLIER' && <section className={styles.section} aria-labelledby="supplier-invoice-form-title">
-      <div className={styles.sectionHead}>
-        <div>
-          <span className="eyebrow">Supplier billing</span>
-          <h2 id="supplier-invoice-form-title">Record an invoice against a confirmed order</h2>
-          <p>The invoice must use the order&apos;s locked merchandise + delivery subtotal, VAT and total. The server validates every amount and records the invoice as DRAFT / ETA PENDING; no tax value is inferred.</p>
-        </div>
-        <FileText size={24} aria-hidden="true" />
+      <div className="ops-metrics">
+        <OpsMetric label="Invoices on record" value={invoices.length} detail="Across the orders you can see" />
+        <OpsMetric label="ETA verified" value={etaVerified} detail={`${invoices.length - etaVerified} awaiting an ETA decision`} />
+        <OpsMetric label="Factoring requests" value={requests.length} detail="Raised against a valid ETA invoice" />
       </div>
-      <form onSubmit={(event) => void recordInvoice(event)} style={{ display: 'grid', gap: 14 }}>
-        <label style={{ display: 'grid', gap: 6 }}>
-          Confirmed order
-          <select value={invoiceForm.orderId} onChange={(event) => chooseInvoiceOrder(event.target.value)} required>
-            <option value="">Select a guaranteed order</option>
-            {eligibleOrders.map((order) => (
-              <option key={order.id} value={order.id}>
-                {order.orderNumber ?? order.id.slice(-8).toUpperCase()} · {order.status.replaceAll('_', ' ')} · {order.hotel?.name ?? 'Hotel'}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label style={{ display: 'grid', gap: 6 }}>
-          Invoice number
-          <input value={invoiceForm.invoiceNumber} onChange={(event) => setInvoiceForm((current) => ({ ...current, invoiceNumber: event.target.value }))} placeholder="e.g. INV-2026-001" required />
-        </label>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12 }}>
-          <label style={{ display: 'grid', gap: 6 }}>
-            Issue date
-            <input type="date" value={invoiceForm.issueDate} onChange={(event) => setInvoiceForm((current) => ({ ...current, issueDate: event.target.value }))} required />
-          </label>
-          <label style={{ display: 'grid', gap: 6 }}>
-            Due date (optional)
-            <input type="date" value={invoiceForm.dueDate} onChange={(event) => setInvoiceForm((current) => ({ ...current, dueDate: event.target.value }))} />
-          </label>
-          <label style={{ display: 'grid', gap: 6 }}>
-            Subtotal · merchandise + delivery
-            <input type="number" min="0" step="0.01" value={invoiceForm.subtotal} onChange={(event) => setInvoiceForm((current) => ({ ...current, subtotal: event.target.value }))} required />
-          </label>
-          <label style={{ display: 'grid', gap: 6 }}>
-            VAT amount
-            <input type="number" min="0" step="0.01" value={invoiceForm.vatAmount} onChange={(event) => setInvoiceForm((current) => ({ ...current, vatAmount: event.target.value }))} required />
-          </label>
-          <label style={{ display: 'grid', gap: 6 }}>
-            Total
-            <input type="number" min="0" step="0.01" value={invoiceForm.total} onChange={(event) => setInvoiceForm((current) => ({ ...current, total: event.target.value }))} required />
-          </label>
-        </div>
-        <div>
-          <button className="btn btn-blue" disabled={busy || !invoiceForm.orderId || !invoiceForm.invoiceNumber.trim()} type="submit">{busy ? 'Recording invoice…' : 'Record invoice'}</button>
-        </div>
-      </form>
-    </section>}
 
-    <section className={styles.section} aria-labelledby="invoices-table-title">
-      <div className={styles.sectionHead}>
-        <div>
-          <span className="eyebrow">Invoice records</span>
-          <h2 id="invoices-table-title">ETA UUID and factoring status</h2>
-          <p>Invoice 100 in 90 @ 0% · Extend 180 = 107.5 · Supplier 88 in 48h via funder.</p>
-        </div>
-        <FileText size={24} aria-hidden="true" />
-      </div>
-      {loading ? <p className={styles.empty} role="status">Loading invoices…</p> : invoices.length ? (
-        <div className={styles.table}>
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Invoice</th>
-                <th>Order</th>
-                <th>ETA UUID</th>
-                <th>ETA status</th>
-                <th>Factoring</th>
-                <th>Total</th>
-                <th>Due</th>
-              </tr>
-            </thead>
-            <tbody>
-              {invoices.map(({ invoice, orderNumber }) => (
-                <tr key={invoice.id}>
-                  <td>
-                    <div>{invoice.invoiceNumber}</div>
-                    <div className={styles.uuid}>ID {invoice.id}</div>
-                    {canManagePayables && <Link href={`/payables?invoiceId=${encodeURIComponent(invoice.id)}`}>Create payable</Link>}
-                  </td>
-                  <td>{orderNumber}</td>
-                  <td className={styles.uuid}>{invoice.etaUuid ?? 'Not assigned'}</td>
-                  <td><span className={`chip ${etaTone(invoice.etaStatus)}`}>{invoice.etaStatus}</span></td>
-                  <td><span className={`chip ${factoringTone(invoice.factoringStatus)}`}>{invoice.factoringStatus}</span></td>
-                  <td className={styles.numeric}>{fmt(invoice.total).toLocaleString('en-EG')} EGP</td>
-                  <td>{invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString('en-EG') : '90 days'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <p className={styles.empty}>No invoices on record. Invoices appear after a confirmed, delivered, guaranteed order.</p>
-      )}
-    </section>
+      {error ? <div className="workspace-status" role="alert">{error}</div> : null}
+      {notice ? <div className="workspace-status" role="status">{notice}</div> : null}
 
-    <section className={styles.section} aria-labelledby="invoices-factoring-title">
-      <div className={styles.sectionHead}>
-        <div>
-          <span className="eyebrow">Factoring status</span>
-          <h2 id="invoices-factoring-title">Factoring requests</h2>
-          <p>One ETA UUID = one factoring. Cash 88 in 48h via licensed funder.</p>
-        </div>
-        <Landmark size={24} aria-hidden="true" />
-      </div>
-      {loading ? <p className={styles.empty} role="status">Loading factoring requests…</p> : requests.length ? (
-        <div className={styles.table}>
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Status</th>
-                <th>Requested</th>
-                <th>Company</th>
-                <th>Disbursed</th>
-                <th>Settled</th>
-              </tr>
-            </thead>
-            <tbody>
-              {requests.map((r) => (
-                <tr key={r.id}>
-                  <td><span className={`chip ${factoringTone(r.status)}`}>{r.status}</span></td>
-                  <td className={styles.numeric}>{fmt(r.requestedAmount).toLocaleString('en-EG')} EGP</td>
-                  <td>{r.factoringCompanyId ?? '—'}</td>
-                  <td>{r.disbursedAt ? new Date(r.disbursedAt).toLocaleDateString('en-EG') : '—'}</td>
-                  <td>{r.settledAt ? new Date(r.settledAt).toLocaleDateString('en-EG') : '—'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <p className={styles.empty}>No factoring requests on record.</p>
-      )}
-    </section>
+      {role === 'SUPPLIER' ? (
+        <OpsSection
+          title="Record an invoice against a confirmed order"
+          hint="The invoice must use the order's locked merchandise plus delivery subtotal, its VAT and its total. The server validates every amount and records the invoice as a draft with ETA pending — no tax value is inferred."
+        >
+          <form onSubmit={(event) => void recordInvoice(event)} className="ops-form">
+            <label className="ops-field">
+              Confirmed order
+              <select value={invoiceForm.orderId} onChange={(event) => chooseInvoiceOrder(event.target.value)} required>
+                <option value="">Select a guaranteed order</option>
+                {eligibleOrders.map((order) => (
+                  <option key={order.id} value={order.id}>
+                    {order.orderNumber ?? order.id.slice(-8).toUpperCase()} · {order.status.replaceAll('_', ' ')} · {order.hotel?.name ?? 'Hotel'}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="ops-field">
+              Invoice number
+              <input value={invoiceForm.invoiceNumber} onChange={(event) => setInvoiceForm((current) => ({ ...current, invoiceNumber: event.target.value }))} placeholder="e.g. INV-2026-001" required />
+            </label>
+            <div className="ops-form-grid">
+              <label className="ops-field">Issue date<input type="date" value={invoiceForm.issueDate} onChange={(event) => setInvoiceForm((current) => ({ ...current, issueDate: event.target.value }))} required /></label>
+              <label className="ops-field">Due date (optional)<input type="date" value={invoiceForm.dueDate} onChange={(event) => setInvoiceForm((current) => ({ ...current, dueDate: event.target.value }))} /></label>
+              <label className="ops-field">Subtotal · merchandise + delivery<input type="number" min="0" step="0.01" value={invoiceForm.subtotal} onChange={(event) => setInvoiceForm((current) => ({ ...current, subtotal: event.target.value }))} required /></label>
+              <label className="ops-field">VAT amount<input type="number" min="0" step="0.01" value={invoiceForm.vatAmount} onChange={(event) => setInvoiceForm((current) => ({ ...current, vatAmount: event.target.value }))} required /></label>
+              <label className="ops-field">Total<input type="number" min="0" step="0.01" value={invoiceForm.total} onChange={(event) => setInvoiceForm((current) => ({ ...current, total: event.target.value }))} required /></label>
+            </div>
+            <div>
+              <button className="btn btn-blue" disabled={busy || !invoiceForm.orderId || !invoiceForm.invoiceNumber.trim()} type="submit">
+                {busy ? 'Recording invoice…' : 'Record invoice'}
+              </button>
+            </div>
+          </form>
+        </OpsSection>
+      ) : null}
 
-    <p className={styles.disclaimer}>
-      Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
-    </p>
-  </div>;
+      <OpsSection
+        title="Invoice records"
+        count={invoices.length}
+        hint="ETA identity, ETA status and whether the invoice can be financed."
+      >
+        {loading ? (
+          <p className="ops-toolbar-summary" role="status">Loading invoices…</p>
+        ) : (
+          <OpsTable
+            columns={columns}
+            rows={invoices.map(({ invoice, orderNumber }) => ({
+              key: invoice.id,
+              cells: {
+                invoice: (
+                  <>
+                    <strong>{invoice.invoiceNumber}</strong>
+                    <br />
+                    <small className="muted">ID {invoice.id}</small>
+                    {canManagePayables ? (
+                      <>
+                        <br />
+                        <Link href={`/payables?invoiceId=${encodeURIComponent(invoice.id)}`}>Create payable</Link>
+                      </>
+                    ) : null}
+                  </>
+                ),
+                order: orderNumber,
+                etaUuid: invoice.etaUuid ? <small>{invoice.etaUuid}</small> : <span className="muted">Not assigned</span>,
+                eta: <Chip label={invoice.etaStatus} />,
+                factoring: <Chip label={invoice.factoringStatus} />,
+                total: money(invoice.total),
+                due: invoice.dueDate ? day(invoice.dueDate) : <span className="muted">Per terms</span>,
+              },
+            }))}
+            empty={<OpsEmpty title="No invoices on record" hint="An invoice appears here once a confirmed, guaranteed order is delivered and billed." />}
+          />
+        )}
+      </OpsSection>
+
+      <OpsSection
+        title="Factoring requests"
+        count={requests.length}
+        hint="One ETA invoice can be financed once. The funder's decision and settlement terms stay with the funder."
+      >
+        {loading ? (
+          <p className="ops-toolbar-summary" role="status">Loading factoring requests…</p>
+        ) : (
+          <OpsTable
+            columns={factoringColumns}
+            rows={requests.map((request) => ({
+              key: request.id,
+              cells: {
+                status: <Chip label={request.status} />,
+                requested: money(request.requestedAmount),
+                company: request.factoringCompanyId ?? <span className="muted">Not selected</span>,
+                disbursed: request.disbursedAt ? day(request.disbursedAt) : '—',
+                settled: request.settledAt ? day(request.settledAt) : '—',
+              },
+            }))}
+            empty={<OpsEmpty title="No factoring requests yet" hint="A request is raised only after an invoice is valid with ETA and financing is asked for." />}
+          />
+        )}
+      </OpsSection>
+
+      <p className="ops-toolbar-summary" style={{ marginTop: 22 }}>
+        Hotels Vendors operates strictly as a technical data orchestrator. Zero liability for counterparty collection defaults.
+      </p>
+    </>
+  );
 }

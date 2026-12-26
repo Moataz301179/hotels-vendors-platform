@@ -4138,6 +4138,21 @@ button:disabled {
   color: var(--muted);
   font-size: 13px;
 }
+.ops-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.ops-form {
+  display: grid;
+  gap: 14px;
+}
+.ops-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
 .ops-actions {
   display: flex;
   flex-wrap: wrap;
