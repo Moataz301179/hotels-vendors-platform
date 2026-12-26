@@ -100,6 +100,35 @@ downloaded and installed on the owner's iPhone; app launched. This build
 carries the OLED surface ramp, the real lockup intro, the tab polish and the
 rebuilt desk handoff.
 
+## Administrator desk, second pass — autonomy (owner direction 2026-12-26)
+
+Owner direction, verbatim intent: the platform is meant to run with no
+operating team. The administrator desk is the exception surface, so it must
+prove that level of intelligence — not present a queue of work for a human to
+type notes into.
+
+Built to that direction:
+
+| Piece | Where | What it does |
+|---|---|---|
+| Activity monitor | `operationsMonitor` + Operations → Monitor | Orders on record (all time and 24h), approvals waiting, listings to review, suppliers to verify/suspended, returns open, ETA failures, accounts to approve, suppliers/live listings/open requests/accounts, audited events in 24h |
+| Autonomy policy | `lib/admin/autonomy.ts` | `PUBLISH` a listing when the supplier is verified and active, an image exists, the source page is on the supplier's own domain and no duplicate SKU is active; `APPROVE_RETURN` for a delivered order within 5 units and 2,500 EGP; everything else `ESCALATE` with reasons |
+| Exception record | Operations → Autonomy | Shows product image, supplier name, waiting age and the exact reasons it escalated — the reviewer reads reasons instead of writing prose |
+| Audit trail | `applyAutonomy` | One audit entry per applied action (`AUTO_APPROVE`) carrying the policy name and the reasons that fired |
+| Guard rails | engine + route | ADMIN-only on read and apply; scope resolved from `managedHotelTenants`; a record is re-read before writing so a concurrent decision wins; escalated records are never touched; a submission the policy cannot publish is escalated, never destroyed |
+
+Deliberate limits at this revision:
+
+1. Autonomy covers two domains — catalogue publication and small return
+   credits. Supplier verification, order approvals and disputes still reach a
+   person.
+2. Applying decisions is an explicit action from the desk. Scheduling it to run
+   unattended is the next step; it is not enabled here because it mutates
+   production records without a human present.
+3. The monitor reads orders and returns inside the managed hotel-tenant set and
+   reads suppliers, listings and accounts platform-wide, matching how
+   `managedHotelTenants` already scopes administrator access.
+
 ## Unresolved risks
 
 1. **`/deploy-proof.json` returns the 404 page in production.** The release

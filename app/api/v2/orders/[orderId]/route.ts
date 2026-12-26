@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { getActor } from '@/lib/v2-auth';
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
 import { classifyEtaCompliance } from '@/lib/logistics/eta-compliance';
+import { managedHotelTenants } from '@/lib/admin/managed-hotel-tenants';
 
 const paramsSchema = z.object({ orderId: z.string().min(1).max(64) });
 
@@ -31,10 +32,21 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ord
   const parsed = paramsSchema.safeParse(await params);
   if (!parsed.success) return NextResponse.json({ error: 'ORDER_ID_INVALID' }, { status: 400 });
 
-  const scope =
-    user.platformRole === 'SUPPLIER'
-      ? { supplierId: user.supplierId || '__unassigned__' }
-      : { tenantId: user.tenantId };
+  // A platform administrator governs every managed hotel tenant, so the
+  // administrator desk may open any order inside that set. The set is resolved
+  // from the platform tenant, never from client input, and it replaces the
+  // tenant filter rather than widening it — an order outside the managed set
+  // is still NOT_FOUND.
+  let scope: { supplierId: string } | { tenantId: string } | { tenantId: { in: string[] } };
+  if (user.platformRole === 'SUPPLIER') {
+    scope = { supplierId: user.supplierId || '__unassigned__' };
+  } else if (user.platformRole === 'ADMIN') {
+    const managed = await managedHotelTenants(user.tenantId);
+    if (!managed) return NextResponse.json({ error: 'PLATFORM_TENANT_REQUIRED' }, { status: 403 });
+    scope = { tenantId: { in: managed.map((tenant) => tenant.id) } };
+  } else {
+    scope = { tenantId: user.tenantId };
+  }
 
   const order = await prisma.order.findFirst({
     where: { id: parsed.data.orderId, ...scope, deletedAt: null },
