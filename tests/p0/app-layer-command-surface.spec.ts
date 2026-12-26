@@ -76,7 +76,7 @@ describe("detail drawer (no context loss)", () => {
   const route = read("app/api/v2/orders/[orderId]/route.ts");
 
   it("opens from the order list and closes without unmounting the queue", () => {
-    expect(ordersClient).toContain("setDetailId(x.id)");
+    expect(ordersClient).toContain("setDetailId(order.id)");
     expect(ordersClient).toContain("<OrderDrawer");
     expect(drawer).toContain("event.key === 'Escape'");
     expect(drawer).toContain("drawer-backdrop");

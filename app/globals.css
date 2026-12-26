@@ -3947,6 +3947,240 @@ button:disabled {
     transition: none;
   }
 }
+/* ---------- Operational primitives (shared by every portal) ---------- */
+.ops-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.ops-header-copy h1 {
+  margin: 8px 0 0;
+  font-size: clamp(26px, 2.8vw, 38px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.ops-lead {
+  max-width: 62ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.ops-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ops-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ops-toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ops-toolbar-summary {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ops-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--paper-0);
+}
+.ops-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ops-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-100);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+}
+.ops-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.ops-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.ops-table tbody tr[data-emphasis="true"] {
+  background: var(--accent-wash);
+}
+.ops-table [data-align="right"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ops-index-col {
+  width: 42px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ops-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ops-chip-mark {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: 1px solid var(--ink);
+  background: transparent;
+}
+.ops-chip[data-tone="positive"] .ops-chip-mark {
+  background: var(--ink);
+}
+.ops-chip[data-tone="warning"] .ops-chip-mark {
+  border-radius: 50%;
+}
+.ops-chip[data-tone="alert"] {
+  border-width: 2px;
+}
+.ops-chip[data-tone="alert"] .ops-chip-mark {
+  background: var(--ink);
+}
+.ops-empty {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 40px 24px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+.ops-empty strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+.ops-empty p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ops-empty-mark {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.ops-metric {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper-0);
+}
+.ops-metric-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.ops-metric-value {
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.ops-metric-detail {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ops-section {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+.ops-section-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+}
+.ops-section-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ops-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ops-actions small {
+  display: block;
+  width: 100%;
+}
+.ops-inline-form {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ops-receipt-line {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.ops-field {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ops-field select,
+.ops-field textarea {
+  width: 100%;
+}
+.ops-count {
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Administrator operations ---------- */
 .admin-ops {
   display: grid;
