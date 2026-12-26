@@ -148,6 +148,37 @@ Deliberate limits at this revision:
    reads suppliers, listings and accounts platform-wide, matching how
    `managedHotelTenants` already scopes administrator access.
 
+## Operational primitives and the hotel order rebuild (owner direction 2026-12-26)
+
+Owner verdict on the desk: *"less than generic ... built other than intelligence"*,
+and the open question — *"how would be the scattered design for the suppliers and
+hotels"*. Measured answer: the same pattern everywhere.
+
+| Evidence | Value |
+|---|---|
+| `components/v2/orders-client.tsx` longest source line | **2,733 characters** (the whole table, filters and actions) |
+| Shared operational primitives before this change | none except `audit-trail-table` |
+| Ad-hoc `workspace-*` classes in `app/globals.css` | 53 |
+| Hotel / supplier / funder / admin surfaces | four independent client components, each with its own markup |
+
+Change (`776bed23`, deployed — run `52013512667`; health 200, PM2 on
+`github-776bed236…`, `/orders` and `/admin` both 307 for an anonymous caller,
+the rebuilt bundle present under `.next`):
+
+- `components/ops/primitives.tsx` — `OpsHeader`, `OpsToolbar`, `OpsTable`
+  (numbered, ordered, sticky head), `OpsEmpty`, `OpsMetric`, `OpsSection`, and
+  `Chip` whose tone never relies on colour alone (filled mark = positive,
+  ring = warning, double border + filled = alert).
+- The hotel order surface rebuilt on those primitives. Behaviour unchanged;
+  the table is now readable source, rows are numbered, the toolbar states the
+  record count, records needing a decision are emphasised, and there are two
+  distinct empty states (nothing recorded, versus nothing matching the filters).
+- Token-only styling; no colour introduced.
+
+This is one screen as proof by inspection. Supplier, funder and administrator
+surfaces still use their own markup and should be rebuilt on the same
+primitives once the owner accepts the result.
+
 ## Unresolved risks
 
 1. **`/deploy-proof.json` returns the 404 page in production.** The release
