@@ -82,7 +82,7 @@ export function CashflowClient() {
       <div className={styles.metrics} aria-label="Cashflow summary">
         <div className={styles.metric}><span>Open orders</span><strong>{pending}</strong></div>
         <div className={styles.metric}><span>Order value</span><strong>{totalOrders.toLocaleString('en-EG')} EGP</strong></div>
-        <div className={styles.metric}><span>Factoring reqs</span><strong>{requests.length}</strong></div>
+        <div className={styles.metric}><span>Factoring requests</span><strong>{requests.length}</strong></div>
       </div>
     </header>
 
@@ -93,7 +93,7 @@ export function CashflowClient() {
         <div>
           <span className="eyebrow">Factoring status</span>
           <h2 id="cashflow-requests-title">Factoring requests</h2>
-          <p>One ETA UUID = one factoring. No double-financing. 88 in 48h via licensed funder.</p>
+          <p>Funded against a valid ETA invoice through a licensed funder, so the same invoice can never be financed twice. Settlement is typically within 48 hours.</p>
         </div>
         <Landmark size={24} aria-hidden="true" />
       </div>
@@ -123,7 +123,7 @@ export function CashflowClient() {
           </table>
         </div>
       ) : (
-        <p className={styles.empty}>No factoring requests on record.</p>
+        <p className={styles.empty}>No factoring requests yet. A request is raised only after an invoice is valid with ETA.</p>
       )}
     </section>
 
@@ -132,7 +132,7 @@ export function CashflowClient() {
         <div>
           <span className="eyebrow">Orders</span>
           <h2 id="cashflow-orders-title">Order values</h2>
-          <p>Each row: order #, total, status. PENDING_APPROVAL / APPROVED / SUPPLIER_ACCEPTED / CONFIRMED / DELIVERED / SETTLED.</p>
+          <p>Every order with its total and payment term, following one status from approval through to settlement.</p>
         </div>
         <CreditCard size={24} aria-hidden="true" />
       </div>
@@ -160,7 +160,7 @@ export function CashflowClient() {
           </table>
         </div>
       ) : (
-        <p className={styles.empty}>No orders on record.</p>
+        <p className={styles.empty}>No orders yet. Approved purchase orders appear here with their value and payment term.</p>
       )}
     </section>
 
