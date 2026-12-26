@@ -532,14 +532,17 @@ export function AccountSurface({
   account,
   onSignOut,
   onOpenDesk,
+  onDeleteAccount,
   testID = "screen-account",
 }: {
   account: PhoneHome["account"];
   onSignOut: () => void;
   onOpenDesk?: () => void;
+  onDeleteAccount?: () => void;
   testID?: string;
 }) {
   const { t, language, setLanguage } = useLocale();
+  const [deleteArmed, setDeleteArmed] = useState(false);
   return (
     <Page testID={testID}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
@@ -564,6 +567,23 @@ export function AccountSurface({
       </View>
       {onOpenDesk ? <Button label={t("action.openDesk")} tone="quiet" onPress={onOpenDesk} testID="open-desk" /> : null}
       <Button label={t("action.signOut")} tone="quiet" onPress={onSignOut} testID="sign-out" />
+
+      {/* Apple 5.1.1(v): an account created in the app must be deletable in the
+          app. Two deliberate taps, because this cannot be undone. */}
+      {onDeleteAccount ? (
+        <Pan style={{ gap: space.sm }}>
+          <T kind="label" tone="muted">{t("account.delete")}</T>
+          <T kind="caption" tone="muted">{t("account.deleteHint")}</T>
+          {deleteArmed ? (
+            <>
+              <Button label={t("account.deleteConfirm")} tone="quiet" onPress={onDeleteAccount} testID="delete-account-confirm" />
+              <Button label={t("action.cancel")} tone="quiet" onPress={() => setDeleteArmed(false)} testID="delete-account-cancel" />
+            </>
+          ) : (
+            <Button label={t("account.delete")} tone="quiet" onPress={() => setDeleteArmed(true)} testID="delete-account" />
+          )}
+        </Pan>
+      ) : null}
     </Page>
   );
 }

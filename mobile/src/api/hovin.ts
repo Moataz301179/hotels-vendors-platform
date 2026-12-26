@@ -358,6 +358,12 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
 
   return {
     identity: () => request<{ user: MobileIdentity }>('/api/v2/me'),
+    /** Apple 5.1.1(v): an account created in the app must be deletable in the app. */
+    deleteAccount: () => request<{ deleted: true }>('/api/v2/me', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: 'DELETE' }),
+    }),
     handoffs: () => request<{ handoffs: ReceivingHandoff[] }>('/api/v2/mobile/receipts'),
     receiptContext: (orderId: string) => request<ReceiptContext>(`/api/v2/mobile/receipts/${encodeURIComponent(orderId)}`),
     submitReceipt: (payload: ReceiptSubmission, idempotencyKey: string) => request<{ grn: { id: string; grnNumber: string; status: string }; idempotent?: boolean }>('/api/v2/grn', {

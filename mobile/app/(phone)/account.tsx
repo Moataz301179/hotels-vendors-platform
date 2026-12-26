@@ -18,6 +18,13 @@ export default function Account() {
         const url = `https://www.hotelsvendors.com${path.startsWith("/") ? path : `/${path}`}`;
         void Linking.openURL(url);
       }}
+      onDeleteAccount={() => {
+        void phone
+          .client()
+          .deleteAccount()
+          .then(() => phone.signOut().catch(() => undefined))
+          .finally(() => router.replace("/sign-in"));
+      }}
     />
   );
 }
