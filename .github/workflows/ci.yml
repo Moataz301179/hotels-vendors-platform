@@ -106,7 +106,11 @@ jobs:
           # launch copy. This confirms the packaged route rendered without
           # tying the release gate to an obsolete marketing sentence.
           grep -Fq 'Control your margins.' /tmp/hv-home.html
-          grep -Fq 'Accelerate your cash flow.' /tmp/hv-home.html
+          # The premium homepage pass (a152717f) replaced the two-line
+          # "Accelerate your cash flow." headline with the single-still
+          # cinematic hero. Assert the sentence that actually renders, or the
+          # release gate blocks every deploy on copy it no longer ships.
+          grep -Fq 'one sealed commercial record from request to settlement.' /tmp/hv-home.html
           # Fees section was removed from the homepage (owner-approved 2026-11-30); assert absence.
           ! grep -Fq 'Fees follow the purchase order' /tmp/hv-home.html
           for path in /audit /security; do

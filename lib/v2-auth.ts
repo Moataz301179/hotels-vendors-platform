@@ -199,7 +199,17 @@ export async function requireActor() {
 /** Server-side page gate. Sidebar visibility is not authorization. */
 export async function requireActorRole(allowedRoles: PlatformRole[]) {
   const user = await getActor();
-  if (!user) redirect("/login");
+  if (!user) {
+    // A Clerk session that exists but resolves to no workspace must never go
+    // back to /login. Signing in again produces the same session, the callback
+    // returns here, and the browser ping-pongs between the guard and Clerk —
+    // exactly the loop the owner hit opening the admin desk from HOVIN
+    // (2026-12-26). /auth/complete is the terminal route: it resolves a
+    // provisionable workspace, or states the real reason in words. Only a
+    // genuinely session-less visitor sees the sign-in page.
+    const { userId } = await auth();
+    redirect(userId ? "/auth/complete" : "/login");
+  }
   // HOTELSVENDORS serves hotels, suppliers, carriers, funders and platform admin.
   // Any other legacy platform role (for example MARKETING) is not an app actor.
   if (!isHotelsVendorsPlatformRole(user.platformRole)) redirect("/?access=denied");

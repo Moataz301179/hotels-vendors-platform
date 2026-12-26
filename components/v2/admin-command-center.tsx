@@ -19,12 +19,24 @@ import { CatalogPublicationReview } from '@/components/v2/catalog-publication-re
 
 type WorkspaceMode = 'health' | 'trust' | 'catalogue' | 'register' | 'governance';
 
-const modes: Array<{ id: WorkspaceMode; label: string; description: string; icon: typeof DatabaseZap }> = [
-  { id: 'health', label: 'Network health', description: 'Review queues, recorded settlement status and the running release identity.', icon: DatabaseZap },
-  { id: 'trust', label: 'Trust & access', description: 'Review organizations, Vendor verification and activity records.', icon: ShieldCheck },
-  { id: 'catalogue', label: 'Catalogue governance', description: 'Approve permitted sources, review private candidates and route uncovered demand.', icon: FileSearch },
-  { id: 'register', label: 'Contracting register', description: 'Review target organizations by operating area before any commercial relationship exists.', icon: ShieldCheck },
-  { id: 'governance', label: 'Policy controls', description: 'Define scoped hotel controls only when policy changes are deliberate and auditable.', icon: ClipboardCheck },
+const modes: Array<{ id: WorkspaceMode; label: string; short: string; description: string; icon: typeof DatabaseZap }> = [
+  { id: 'health', label: 'Network health', short: 'Health', description: 'Review queues, recorded settlement status and the running release identity.', icon: DatabaseZap },
+  { id: 'trust', label: 'Trust & access', short: 'Trust', description: 'Review organizations, Vendor verification and activity records.', icon: ShieldCheck },
+  { id: 'catalogue', label: 'Catalogue governance', short: 'Catalogue', description: 'Approve permitted sources, review private candidates and route uncovered demand.', icon: FileSearch },
+  { id: 'register', label: 'Contracting register', short: 'Register', description: 'Review target organizations by operating area before any commercial relationship exists.', icon: ShieldCheck },
+  { id: 'governance', label: 'Policy controls', short: 'Policy', description: 'Define scoped hotel controls only when policy changes are deliberate and auditable.', icon: ClipboardCheck },
+];
+
+/**
+ * The three limits this desk operates inside. They are properties of the
+ * system, not slogans, so they sit on the header as a read-only record the
+ * administrator checks before acting — the earlier version stacked them as
+ * bullet points under a marketing headline.
+ */
+const boundaries: Array<{ term: string; state: string }> = [
+  { term: 'Tenant boundaries', state: 'Enforced' },
+  { term: 'Catalogue publication', state: 'Needs provenance' },
+  { term: 'Funder decisions', state: 'External' },
 ];
 
 function Panel({ children, id, labelledBy }: { children: ReactNode; id: string; labelledBy: string }) {
@@ -45,33 +57,37 @@ export function AdminCommandCenter() {
 
   return <div className="admin-command-center">
     <header className="admin-command-hero">
-      <div>
-        <span className="eyebrow">HotelsVendors operations</span>
-        <h1>Govern the network without becoming the transaction.</h1>
-        <p>Use this workspace to protect access, source quality, policy boundaries and audit evidence. It is not a generic registration form and it never creates a hotel purchase, Vendor offer or funder decision.</p>
+      <div className="admin-command-identity">
+        <span className="eyebrow">Platform administration</span>
+        <h1>Network desk</h1>
+        <p>Protect access, source quality and policy boundaries, and keep the audit evidence. This desk never creates a hotel purchase, Vendor offer or funder decision.</p>
       </div>
-      <div className="admin-command-principles" aria-label="Administration boundaries">
-        <span>Tenant boundaries stay enforced</span>
-        <span>Catalogue publication needs provenance</span>
-        <span>Funder decisions remain external</span>
-      </div>
+      <dl className="admin-command-bounds" aria-label="Administration boundaries">
+        {boundaries.map((boundary) => (
+          <div key={boundary.term}>
+            <dt>{boundary.term}</dt>
+            <dd>{boundary.state}</dd>
+          </div>
+        ))}
+      </dl>
     </header>
 
     <div className="admin-command-tabs" role="tablist" aria-label="Administration work modes">
       {modes.map((item) => {
         const Icon = item.icon;
         const selected = mode === item.id;
-        return <button key={item.id} id={`admin-tab-${item.id}`} type="button" role="tab" aria-selected={selected} aria-controls={`admin-panel-${item.id}`} onClick={() => setMode(item.id)}>
-          <Icon aria-hidden="true" /><span><strong>{item.label}</strong><small>{item.description}</small></span>
+        return <button key={item.id} id={`admin-tab-${item.id}`} type="button" role="tab" aria-selected={selected} aria-controls={`admin-panel-${item.id}`} title={item.description} onClick={() => setMode(item.id)}>
+          <Icon aria-hidden="true" /><span>{item.label}</span>
         </button>;
       })}
     </div>
+
+    <p className="admin-command-context"><strong>{active.label}.</strong> {active.description}</p>
 
     {mode === 'health' && <Panel id="admin-panel-health" labelledBy="admin-tab-health"><AdminOperationsOverview /><ReleaseIdentity /></Panel>}
     {mode === 'trust' && <Panel id="admin-panel-trust" labelledBy="admin-tab-trust"><div className="admin-command-stack"><PendingUserReview /><FunderAccountProvisioning /><SupplierVerificationReview /><AdminClient /><AdminFeeInvoices /></div></Panel>}
     {mode === 'catalogue' && <Panel id="admin-panel-catalogue" labelledBy="admin-tab-catalogue"><div className="admin-command-stack"><CatalogPublicationReview /><DirectorySourceGovernance /><DirectoryCandidateReview /><RequirementMatching /></div></Panel>}
     {mode === 'register' && <Panel id="admin-panel-register" labelledBy="admin-tab-register"><SupplierContractRegister /></Panel>}
     {mode === 'governance' && <Panel id="admin-panel-governance" labelledBy="admin-tab-governance"><div className="admin-command-stack"><div className="admin-command-notice"><strong>Policy changes are deliberate.</strong><span>Start only after selecting the hotel organization affected. Every permission, approval rule and department scope is recorded.</span></div><AdminControls /></div></Panel>}
-    <p className="admin-command-context"><strong>Current work mode:</strong> {active.label}. {active.description}</p>
   </div>;
 }

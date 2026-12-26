@@ -841,14 +841,72 @@ function taskCopy(task: PhoneTask, t: (key: MessageKey) => string) {
   return { title: task.title, detail: task.detail };
 }
 
-export function DeskSurface({ deskPath, onOpen, onSignOut, testID = "screen-desk" }: { deskPath: string; onOpen: () => void; onSignOut?: () => void; testID?: string }) {
+/**
+ * Desk handoff for accounts whose work stays in the browser (administrator,
+ * carrier, funder, department head, and any role with no phone workspace).
+ *
+ * The earlier version was three stacked lines: a title, a URL and a button.
+ * With no structure, no boundary record and no identity, it read as a
+ * placeholder — the owner rejected it on sight (2026-12-26). It now uses the
+ * same surface grammar as the rest of HOVIN: a header tile, one dark pan for
+ * where the work continues, one ivory pan for the boundaries the server
+ * actually enforces, and the two actions. Nothing here is invented: the
+ * boundaries are the `withheld` list the server returned with this plan.
+ */
+export function DeskSurface({
+  deskPath,
+  onOpen,
+  onSignOut,
+  title,
+  summary,
+  withheld = [],
+  testID = "screen-desk",
+}: {
+  deskPath: string;
+  onOpen: () => void;
+  onSignOut?: () => void;
+  /** Server plan title, e.g. "Network desk". Falls back to the generic label. */
+  title?: string;
+  /** Server plan summary, written for this role. */
+  summary?: string;
+  /** Server plan `withheld` list — what this role never does on a phone. */
+  withheld?: string[];
+  testID?: string;
+}) {
   const { t } = useLocale();
+  const heading = title?.trim() || t("workspace.desk.title");
+  const body = summary?.trim() || t("workspace.desk.summary");
+  const address = `hotelsvendors.com${deskPath.startsWith("/") ? deskPath : `/${deskPath}`}`;
+
   return (
     <Page testID={testID}>
-      <T kind="title">{t("workspace.desk.title")}</T>
-      <T kind="body" tone="muted">{t("workspace.desk.summary")}</T>
-      <Notice>{`hotelsvendors.com${deskPath}`}</Notice>
-      <Button label={t("action.openDesk")} onPress={onOpen} />
+      <SurfaceHeader icon="shield-checkmark-outline" title={heading} subtitle={t("desk.kicker")} />
+
+      <Pan style={{ gap: space.md }}>
+        <T kind="label" tone="muted">{t("desk.whereTitle")}</T>
+        <T kind="body">{body}</T>
+        <View style={{ height: 1, backgroundColor: colors.lineSoft }} />
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <Ionicons name="globe-outline" size={16} color={colors.blue} />
+          <T kind="caption" tone="muted">{address}</T>
+        </View>
+        <Button label={t("action.openDesk")} onPress={onOpen} testID="desk-open" />
+      </Pan>
+
+      {withheld.length > 0 ? (
+        <Pan tone="white" style={{ gap: space.sm }}>
+          <T kind="label" tone="muted">{t("desk.boundaryTitle")}</T>
+          {withheld.map((line) => (
+            <View key={line} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10 }}>
+              <Ionicons name="lock-closed-outline" size={14} color={colors.mutedOnWhite} style={{ marginTop: 3 }} />
+              <View style={{ flex: 1 }}>
+                <T kind="caption" tone="muted">{line}</T>
+              </View>
+            </View>
+          ))}
+        </Pan>
+      ) : null}
+
       {onSignOut ? <Button label={t("action.signOut")} tone="quiet" onPress={onSignOut} testID="sign-out" /> : null}
     </Page>
   );

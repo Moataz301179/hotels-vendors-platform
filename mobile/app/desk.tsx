@@ -33,10 +33,14 @@ export default function Desk() {
       />
     );
   if (phone.phase === "loading" || !phone.home) return <ScreenState title={t("state.loading")} />;
-  const path = phone.home.plan.deskPath || "/";
+  const plan = phone.home.plan;
+  const path = plan.deskPath || "/";
   return (
     <DeskSurface
       deskPath={path}
+      title={plan.title}
+      summary={plan.summary}
+      withheld={plan.withheld}
       onOpen={() => void Linking.openURL(`https://www.hotelsvendors.com${path.startsWith("/") ? path : `/${path}`}`)}
       onSignOut={() => { void phone.signOut().then(() => router.replace("/sign-in")); }}
     />

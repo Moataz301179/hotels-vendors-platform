@@ -15,7 +15,12 @@ describe("DevOps recovery — CI workflow contract", () => {
   it("parses the CI workflow YAML and asserts the smoke-test homepage markers", () => {
     const yaml = readFileSync(join(REPO, ".github/workflows/ci.yml"), "utf8");
     expect(yaml).toContain("grep -Fq 'Control your margins.' /tmp/hv-home.html");
-    expect(yaml).toContain("grep -Fq 'Accelerate your cash flow.' /tmp/hv-home.html");
+    // The premium homepage pass (a152717f) ships the single-still cinematic
+    // hero, whose lead sentence replaced the retired two-line headline. The
+    // gate must assert this sentence, or the packaged runtime smoke test
+    // blocks every release on copy the site no longer renders.
+    expect(yaml).toContain("grep -Fq 'one sealed commercial record from request to settlement.' /tmp/hv-home.html");
+    expect(yaml).not.toContain("grep -Fq 'Accelerate your cash flow.'");
     expect(yaml).toContain("grep -Fq 'Fees follow the purchase order' /tmp/hv-home.html");
   });
 
