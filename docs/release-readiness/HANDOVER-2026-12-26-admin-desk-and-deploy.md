@@ -100,7 +100,26 @@ downloaded and installed on the owner's iPhone; app launched. This build
 carries the OLED surface ramp, the real lockup intro, the tab polish and the
 rebuilt desk handoff.
 
-## Administrator desk, second pass — autonomy (owner direction 2026-12-26)
+## Administrator desk, second pass — autonomy (owner direction 2026-12-26) — DEPLOYED
+
+Deployed as `4016f6f75` (deploy run `51965703766`, all jobs green). Verified
+after activation:
+
+| Check | Result |
+|---|---|
+| `api/health` | `200` |
+| PM2 `exec cwd` | `/var/www/hv-releases/github-4016f6f75dd6cf8ad10cdad9e7aef7a9676ba530` |
+| `GET /api/v2/admin/operations?view=monitor` (anonymous) | `401` |
+| `GET /api/v2/admin/autonomy` (anonymous) | `401` |
+| `/admin` (anonymous) | `307` |
+| New UI present in the release bundle | `Waiting for a person`, `Handled automatically`, `autoReturnCreditLimitEgp` found under `.next` |
+
+Production data the monitor reads (read-only probe against the live database):
+administrator `pss.alexandria@gmail.com` is `ACTIVE` on a `PLATFORM` tenant;
+9 active hotel organizations, 17 suppliers (2 pending), 3 supplier listings
+awaiting review, 2 orders, 16 accounts pending verification.
+
+
 
 Owner direction, verbatim intent: the platform is meant to run with no
 operating team. The administrator desk is the exception surface, so it must
@@ -155,20 +174,32 @@ Deliberate limits at this revision:
 
 ## Exact next action
 
-Done: `3cb82537c` is live and HOVIN build 29 is installed.
+Done: `3cb82537c` shipped the desk and the auth fix, `4016f6f75` shipped the
+activity monitor and the autonomy policy, and HOVIN build 29 (commit
+`3cb82537c`) is installed on the owner's iPhone.
 
 1. **Owner sign-in test.** Sign in at `/login` as the administrator, confirm
    `/admin` opens the new desk, and open the desk from HOVIN to confirm it no
    longer returns to sign-in.
-2. **Write the release proof** so verification stops depending on the release
+2. **Schedule the autonomy policy.** `applyAutonomy` is deterministic and
+   audited but currently runs only when an administrator presses the button.
+   Running it unattended (cron/BullMQ, every 15 minutes) is what removes the
+   human from the happy path. Gate it behind an env flag, start it in
+   dry-run, then enable.
+3. **Widen autonomy coverage** in this order: supplier verification when the
+   submitted documents are complete and the website resolves; order approval
+   below the authority threshold; dispute triage. Each domain needs its own
+   written policy and threshold, in the same module, with the same audit
+   contract.
+4. **Write the release proof** so verification stops depending on the release
    directory name: add a step before `npm run build` in both `ci.yml` and
    `deploy-production.yml` —
    `node scripts/write-deploy-proof.mjs --commit "$GITHUB_SHA" --main origin/main`.
-3. **Add an SSH retry** to `Upload release` / `Upload protected production
+5. **Add an SSH retry** to `Upload release` / `Upload protected production
    runtime environment` / `Activate release and verify`, or set
    `AddressFamily inet` in the runner's SSH config, so a transient drop cannot
    fail a verified build.
-4. **Localise the server plan** (`planMobileWorkspace` `summary` and
+6. **Localise the server plan** (`planMobileWorkspace` `summary` and
    `withheld`) so an Arabic session reads Arabic boundaries.
-5. Continue the premium web pass: category-orbit (1,573px),
+7. Continue the premium web pass: category-orbit (1,573px),
    advantage-panels (1,198px), registry-finale (2,141px).
