@@ -23,29 +23,43 @@
       "id": "occupancy.driver",
       "question": "Does demand come from occupancy and guests, not from history alone?",
       "status": "partial",
-      "evidence": ["lib/requirements/engine.ts"],
+      "evidence": [
+        "lib/requirements/engine.ts"
+      ],
       "note": "Arithmetic accepts occupied rooms or guests, but nothing feeds it: four input tables have no writer."
     },
     {
       "id": "stock.onhand",
       "question": "Is stock on hand netted out before buying?",
       "status": "modelled",
-      "evidence": ["lib/requirements/engine.ts"],
-      "proof": ["tests/p0/property-requirements.spec.ts"]
+      "evidence": [
+        "lib/requirements/engine.ts"
+      ],
+      "proof": [
+        "tests/p0/property-requirements.spec.ts"
+      ]
     },
     {
       "id": "stock.inbound",
       "question": "Is supply already on order netted out before buying again?",
       "status": "modelled",
-      "evidence": ["lib/requirements/plan.ts"],
-      "proof": ["tests/p0/property-requirements.spec.ts"]
+      "evidence": [
+        "lib/requirements/plan.ts"
+      ],
+      "proof": [
+        "tests/p0/property-requirements.spec.ts"
+      ]
     },
     {
       "id": "budget.gate",
       "question": "Is a requirement checked against the period budget before it is bought?",
       "status": "modelled",
-      "evidence": ["lib/requirements/engine.ts"],
-      "proof": ["tests/p0/property-requirements.spec.ts"]
+      "evidence": [
+        "lib/requirements/engine.ts"
+      ],
+      "proof": [
+        "tests/p0/property-requirements.spec.ts"
+      ]
     },
     {
       "id": "budget.currency-match",
@@ -57,7 +71,9 @@
       "id": "lead-time",
       "question": "Does the plan respect supplier lead time, so goods arrive before they run out?",
       "status": "partial",
-      "evidence": ["lib/requirements/plan.ts"],
+      "evidence": [
+        "lib/requirements/plan.ts"
+      ],
       "note": "Delivery dates are considered, but supplier lead time is not an input to the requirement date."
     },
     {
@@ -70,57 +86,80 @@
       "id": "minimum-order",
       "question": "Are supplier minimum order quantities respected?",
       "status": "partial",
-      "evidence": ["public/proof/solver-demo-run.json"],
+      "evidence": [
+        "public/proof/solver-demo-run.json"
+      ],
       "note": "The solver honours minimum order in its recorded run; the requirement engine does not carry the constraint."
     },
     {
       "id": "seasonality",
       "question": "Does demand follow the property's season, not a flat monthly average?",
       "status": "partial",
-      "evidence": ["prisma/schema.prisma"],
+      "evidence": [
+        "prisma/schema.prisma"
+      ],
       "note": "ConsumptionForecast carries a seasonality factor, but nothing estimates or applies it."
     },
     {
       "id": "vat.tax",
       "question": "Is VAT treated as part of the cost basis?",
       "status": "modelled",
-      "evidence": ["prisma/schema.prisma"],
+      "evidence": [
+        "prisma/schema.prisma"
+      ],
       "note": "Order and invoice carry subotal, vat and total separately."
     },
     {
       "id": "eta.einvoice",
       "question": "Is every invoice filed with the tax authority, and failure treated as a defect?",
       "status": "modelled",
-      "evidence": ["lib/eta", "app/(app)/eta-compliance"],
-      "proof": ["tests/p0/hovin-phone.spec.ts"],
+      "evidence": [
+        "lib/eta",
+        "app/(app)/eta-compliance"
+      ],
+      "proof": [
+        "tests/p0/hovin-phone.spec.ts"
+      ],
       "note": "Dead-letter queue exists; production submission state is unverified."
     },
     {
       "id": "payment.guarantee",
       "question": "Can an order advance without a recorded payment guarantee?",
       "status": "modelled",
-      "evidence": ["lib/fintech"],
+      "evidence": [
+        "lib/fintech"
+      ],
       "note": "Guarantee gate blocks transitions; guaranteed at settlement is the supplier side of the promise."
     },
     {
       "id": "supplier.verification",
       "question": "Is a supplier verified by evidence rather than by a click?",
       "status": "modelled",
-      "evidence": ["lib/suppliers/verification-tools.ts"],
-      "proof": ["tests/p0/supplier-verification-tools.spec.ts"]
+      "evidence": [
+        "lib/suppliers/verification-tools.ts"
+      ],
+      "proof": [
+        "tests/p0/supplier-verification-tools.spec.ts"
+      ]
     },
     {
       "id": "delivery.dock",
       "question": "Is what actually arrived recorded, with variances, before payment?",
       "status": "modelled",
-      "evidence": ["app/api/v2/grn/route.ts"],
-      "proof": ["tests/p0/grn-acceptance.spec.ts"]
+      "evidence": [
+        "app/api/v2/grn/route.ts"
+      ],
+      "proof": [
+        "tests/p0/grn-acceptance.spec.ts"
+      ]
     },
     {
       "id": "multi-property",
       "question": "Can one organisation plan for many properties without a separate account per hotel?",
       "status": "partial",
-      "evidence": ["lib/requirements/plan.ts"],
+      "evidence": [
+        "lib/requirements/plan.ts"
+      ],
       "note": "Plan is per property under one tenant; there is no group view or group budget."
     },
     {
@@ -134,6 +173,81 @@
       "question": "Is the labour cost of receiving and storage considered?",
       "status": "excluded",
       "excludedReason": "Out of scope for v1: the platform plans goods, not staffing. Revisit if storage-to-revenue becomes a billed service."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "plan.cheapest",
+      "statement": "For a property and a delivery date, the hotel is offered the cheapest verified price for what it actually needs.",
+      "dependsOn": [
+        "occupancy.driver",
+        "stock.onhand",
+        "stock.inbound",
+        "budget.gate",
+        "currency.fx",
+        "inflation.index",
+        "savings.baseline",
+        "budget.currency-match",
+        "lead-time",
+        "minimum-order"
+      ]
+    },
+    {
+      "id": "plan.affordable",
+      "statement": "The plan fits the period budget, or states what it costs in service to defer.",
+      "dependsOn": [
+        "budget.gate",
+        "budget.currency-match",
+        "currency.fx",
+        "inflation.index"
+      ]
+    },
+    {
+      "id": "supply.no-stockout",
+      "statement": "The property does not run out before the next delivery arrives.",
+      "dependsOn": [
+        "occupancy.driver",
+        "stock.onhand",
+        "stock.inbound",
+        "lead-time",
+        "shelf-life",
+        "seasonality"
+      ]
+    },
+    {
+      "id": "supply.no-waste",
+      "statement": "Perishables are bought in quantities that will be consumed before they expire.",
+      "dependsOn": [
+        "shelf-life",
+        "seasonality",
+        "occupancy.driver"
+      ]
+    },
+    {
+      "id": "supplier.paid",
+      "statement": "The supplier is paid at settlement without chasing anyone.",
+      "dependsOn": [
+        "payment.guarantee",
+        "eta.einvoice",
+        "delivery.dock",
+        "supplier.verification"
+      ]
+    },
+    {
+      "id": "group.visibility",
+      "statement": "A group sees every property's plan and spend in one place.",
+      "dependsOn": [
+        "multi-property"
+      ]
+    },
+    {
+      "id": "money.exposure",
+      "statement": "A currency movement does not silently change what the hotel should buy.",
+      "dependsOn": [
+        "currency.fx",
+        "fx.revenue",
+        "inflation.index"
+      ]
     }
   ]
 }

@@ -81,9 +81,53 @@ for (const factor of register.factors ?? []) {
 
 const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
 
+/**
+ * Outcome soundness: which outcomes the product promises, and how many of the
+ * factors they depend on are actually modelled. This is the answer to "check
+ * what factors affect an outcome" — an outcome is only as trustworthy as its
+ * weakest input.
+ */
+const factorById = new Map((register.factors ?? []).map((factor) => [factor.id, factor]));
+const outcomes = [];
+
+for (const outcome of register.outcomes ?? []) {
+  const unknown = (outcome.dependsOn ?? []).filter((id) => !factorById.has(id));
+  if (unknown.length > 0) {
+    problems.push({ id: outcome.id, detail: `depends on unknown factor(s): ${unknown.join(", ")}` });
+  }
+  const deps = (outcome.dependsOn ?? []).map((id) => factorById.get(id)).filter(Boolean);
+  const missing = deps.filter((factor) => factor.status === "absent");
+  const partials = deps.filter((factor) => factor.status === "partial");
+  const state = missing.length > 0 ? "unsound" : partials.length > 0 ? "at-risk" : "sound";
+  outcomes.push({
+    id: outcome.id,
+    statement: outcome.statement,
+    state,
+    missing: missing.map((factor) => factor.id),
+    partial: partials.map((factor) => factor.id),
+    modelled: deps.filter((factor) => factor.status === "modelled").length,
+    total: deps.length,
+  });
+}
+
+const outcomeCounts = outcomes.reduce((acc, item) => ({ ...acc, [item.state]: (acc[item.state] ?? 0) + 1 }), {});
+
 if (asJson) {
-  console.log(JSON.stringify({ counts, total, absent, problems }, null, 2));
+  console.log(JSON.stringify({ counts, total, absent, outcomes, outcomeCounts, problems }, null, 2));
 } else {
+  const mark = { sound: "✓", "at-risk": "!", unsound: "✗" };
+  console.log(
+    `  outcomes: ${outcomeCounts.sound ?? 0} sound, ${outcomeCounts["at-risk"] ?? 0} at risk, ${outcomeCounts.unsound ?? 0} unsound`,
+  );
+  for (const outcome of outcomes) {
+    const detail = outcome.state === "sound"
+      ? `${outcome.modelled}/${outcome.total} inputs modelled`
+      : [
+          outcome.missing.length ? `missing ${outcome.missing.join(", ")}` : "",
+          outcome.partial.length ? `partial ${outcome.partial.join(", ")}` : "",
+        ].filter(Boolean).join(" · ");
+    console.log(`    ${mark[outcome.state]} ${outcome.id.padEnd(22)} ${outcome.state.padEnd(9)} ${detail}`);
+  }
   console.log(
     `domain gate: ${total} sector factor(s) — ${counts.modelled} modelled, ${counts.partial} partial, ${counts.absent} absent, ${counts.excluded} excluded`,
   );
