@@ -13,7 +13,7 @@ assertion.
 | 5 | Homepage solver shows unverifiable numbers | Certificate published at `/proof/solver-demo-run.json`; the page now renders its figures from it and states the bounded pool, the exact method and gap 0.000000 | **Closed today** |
 | 6 | Homepage spine order was changed by design work | Restored to the approved order and pinned by `tests/p0/homepage-approved-story.spec.ts` | **Closed today** |
 
-| 7 | The platform cannot know what a hotel needs — no requirement engine | `ConsumptionForecast` (occupancyRate, consumptionPerOccupiedRoom, monthlyForecast) exists and **nothing consumes it**. No code turns occupancy and guests (PAX) into a dated quantity per property, and nothing gates that requirement against the period budget, so the solver has no input in production | **Open — the core gap.** Every other surface is a window onto a brain that is not there yet |
+| 7 | Dated property requirements and period-budget gate | Working tree based on `70d34d6ab`. Room and guest demand, net supply and funding decisions: `lib/requirements/engine.ts`, `lib/requirements/plan.ts`. API and page: `app/api/v2/properties/[propertyId]/requirements/route.ts`, `app/(app)/properties/[propertyId]/requirements/page.tsx`. | **Locally verified; production pending.** Fixtures and refusal tests: `tests/p0/property-requirements.spec.ts`. Build, counts, migration and PM2 evidence: `docs/release-readiness/evidence/row-7/`. Next: release the migration and code together, supply dated property records and verify an authenticated plan. |
 
 ## Standing rule
 

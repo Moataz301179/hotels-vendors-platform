@@ -18,7 +18,30 @@
         "tests/p0/property-requirements.spec.ts"
       ],
       "requires": "Price comparison and payment guarantee are visible where a hotel decides; settlement certainty is visible where a supplier decides. Complexity stays behind those two surfaces.",
-      "gap": "The property plan exposes dated, budget-gated quantities. Live property inputs and downstream solver execution still need production evidence."
+      "gap": "The requirement engine now exists, but it is fed by forecasts rather than a live PMS feed, and no scheduled loop yet turns the plan into an executed order. Act 5-7 of the cycle remain unproven end to end."
+    },
+    {
+      "id": "requirement.engine",
+      "module": "Requirement engine",
+      "reason": "The machine must know what the hotel needs before anyone asks: occupancy and guests become a dated quantity per property, netted against stock and inbound supply, then gated against the period budget.",
+      "status": "enforced",
+      "evidence": [
+        "lib/requirements/engine.ts",
+        "lib/requirements/plan.ts",
+        "app/api/v2/properties/[propertyId]/requirements/route.ts"
+      ],
+      "proof": [
+        "tests/p0/property-requirements.spec.ts"
+      ],
+      "requires": "Missing or invalid inputs return null or flag, never a guessed quantity. Every row keeps its evidence: the forecast day, guest norm day, budget period and delivery item ids.",
+      "live": [
+        {
+          "url": "/api/v2/properties/x/requirements",
+          "expect": [
+            401
+          ]
+        }
+      ]
     },
     {
       "id": "chain.decide_approve_execute",

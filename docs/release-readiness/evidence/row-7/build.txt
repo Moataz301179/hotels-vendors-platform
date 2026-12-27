@@ -1,0 +1,293 @@
+
+> hotels-vendors@0.1.0 build
+> prisma generate && next build
+
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 539ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+▲ Next.js 16.3.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 248ms
+- Experiments (use with caution):
+  · clientTraceMetadata
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.4s
+  Running next.config.js provided runAfterProductionCompile ...
+✓ Completed runAfterProductionCompile in 2.1s
+  Running TypeScript ...
+  Finished TypeScript in 11.2s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/208) ...
+  Generating static pages using 9 workers (52/208) 
+  Generating static pages using 9 workers (104/208) 
+  Generating static pages using 9 workers (156/208) 
+✓ Generating static pages using 9 workers (208/208) in 456ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /activity
+├ ƒ /admin
+├ ƒ /admin/catalog/review
+├ ƒ /admin/suppliers/review
+├ ƒ /ai-wizard
+├ ƒ /api/health
+├ ƒ /api/v1/inventory/publishers/[slug]/items
+├ ƒ /api/v1/public-counts
+├ ƒ /api/v2/action-queue
+├ ƒ /api/v2/activity
+├ ƒ /api/v2/admin/alerts
+├ ƒ /api/v2/admin/authority-rules
+├ ƒ /api/v2/admin/autonomy
+├ ƒ /api/v2/admin/catalog-reviews
+├ ƒ /api/v2/admin/catalog-reviews/verify
+├ ƒ /api/v2/admin/department-category-access
+├ ƒ /api/v2/admin/departments
+├ ƒ /api/v2/admin/directory/candidates
+├ ƒ /api/v2/admin/directory/open-license-publish
+├ ƒ /api/v2/admin/directory/sources
+├ ƒ /api/v2/admin/fee-invoices
+├ ƒ /api/v2/admin/funder-accounts
+├ ƒ /api/v2/admin/members
+├ ƒ /api/v2/admin/operations
+├ ƒ /api/v2/admin/operations-summary
+├ ƒ /api/v2/admin/override/actions
+├ ƒ /api/v2/admin/pending-users
+├ ƒ /api/v2/admin/procurement-approval-policies
+├ ƒ /api/v2/admin/supplier-register
+├ ƒ /api/v2/admin/suppliers/[id]/authority
+├ ƒ /api/v2/admin/suppliers/[id]/verify
+├ ƒ /api/v2/admin/tenant-consent-policy
+├ ƒ /api/v2/admin/user-permissions
+├ ƒ /api/v2/alerts
+├ ƒ /api/v2/assistant
+├ ƒ /api/v2/audit
+├ ƒ /api/v2/audit/delegated
+├ ƒ /api/v2/audit/export
+├ ƒ /api/v2/auth/handoff
+├ ƒ /api/v2/auth/identity-review
+├ ƒ /api/v2/auth/workspace
+├ ƒ /api/v2/carrier-assignments
+├ ƒ /api/v2/carrier/trips
+├ ƒ /api/v2/carrier/trips/[tripId]
+├ ƒ /api/v2/catalog
+├ ƒ /api/v2/catalog/coverage
+├ ƒ /api/v2/catalog/import
+├ ƒ /api/v2/catalog/products/[productId]/images/[imageIndex]
+├ ƒ /api/v2/consent
+├ ƒ /api/v2/contract-baselines
+├ ƒ /api/v2/dashboard
+├ ƒ /api/v2/dashboard/trends
+├ ƒ /api/v2/demand
+├ ƒ /api/v2/directory
+├ ƒ /api/v2/disclosures
+├ ƒ /api/v2/discovery/runs
+├ ƒ /api/v2/disputes
+├ ƒ /api/v2/documents
+├ ƒ /api/v2/evidence
+├ ƒ /api/v2/evidence/files
+├ ƒ /api/v2/evidence/files/[fileId]
+├ ƒ /api/v2/finance/commissions
+├ ƒ /api/v2/finance/credit-ledger
+├ ƒ /api/v2/finance/ledger
+├ ƒ /api/v2/funders
+├ ƒ /api/v2/funding
+├ ƒ /api/v2/funding/apply
+├ ƒ /api/v2/funding/check
+├ ƒ /api/v2/funding/network-register
+├ ƒ /api/v2/funding/order-assignment
+├ ƒ /api/v2/funding/readiness
+├ ƒ /api/v2/ghost
+├ ƒ /api/v2/ghost/[findingId]
+├ ƒ /api/v2/grn
+├ ƒ /api/v2/grn/[grnId]/variance
+├ ƒ /api/v2/hotel/connectors
+├ ƒ /api/v2/hotel/connectors/[connectorId]
+├ ƒ /api/v2/hotel/connectors/[connectorId]/sync
+├ ƒ /api/v2/hotel/e-invoices/ingest
+├ ƒ /api/v2/hotel/excel-import
+├ ƒ /api/v2/hotel/manual-entry
+├ ƒ /api/v2/hotels
+├ ƒ /api/v2/hovin/sense
+├ ƒ /api/v2/integrations/einvoice-connectors
+├ ƒ /api/v2/intelligence/procurement-signals
+├ ƒ /api/v2/intelligence/scan
+├ ƒ /api/v2/intelligence/solver
+├ ƒ /api/v2/intelligence/solver/budget
+├ ƒ /api/v2/intelligence/solver/suppliers
+├ ƒ /api/v2/inventory/counts
+├ ƒ /api/v2/inventory/counts/[countId]/review
+├ ƒ /api/v2/invoices
+├ ƒ /api/v2/logistics/providers
+├ ƒ /api/v2/marketplace
+├ ƒ /api/v2/marketplace/compare
+├ ƒ /api/v2/me
+├ ƒ /api/v2/mobile/context
+├ ƒ /api/v2/mobile/delivery-code
+├ ƒ /api/v2/mobile/home
+├ ƒ /api/v2/mobile/invoice-status
+├ ƒ /api/v2/mobile/orders
+├ ƒ /api/v2/mobile/orders/[orderId]
+├ ƒ /api/v2/mobile/receipts
+├ ƒ /api/v2/mobile/receipts/[orderId]
+├ ƒ /api/v2/mobile/reorder
+├ ƒ /api/v2/mobile/session
+├ ƒ /api/v2/notifications
+├ ƒ /api/v2/onboarding
+├ ƒ /api/v2/onboarding/cr-uuid
+├ ƒ /api/v2/opportunities
+├ ƒ /api/v2/orders
+├ ƒ /api/v2/orders/[orderId]
+├ ƒ /api/v2/orders/export
+├ ƒ /api/v2/orders/guarantee
+├ ƒ /api/v2/payables
+├ ƒ /api/v2/payables/[payableId]
+├ ƒ /api/v2/po-journey/[correlationId]
+├ ƒ /api/v2/procurement/par-levels
+├ ƒ /api/v2/properties
+├ ƒ /api/v2/properties/[propertyId]/requirements
+├ ƒ /api/v2/quotes
+├ ƒ /api/v2/quotes/accept
+├ ƒ /api/v2/quotes/checkout-preview
+├ ƒ /api/v2/reorder
+├ ƒ /api/v2/reports/consolidated
+├ ƒ /api/v2/returns
+├ ƒ /api/v2/returns/[returnId]
+├ ƒ /api/v2/rfq
+├ ƒ /api/v2/rfq/match
+├ ƒ /api/v2/rfq/match/products
+├ ƒ /api/v2/search
+├ ƒ /api/v2/shipments
+├ ƒ /api/v2/shipments/[shipmentId]/milestone
+├ ƒ /api/v2/supplier/fee-invoices
+├ ƒ /api/v2/supplier/onboarding
+├ ƒ /api/v2/supplier/price-comparison/[productId]
+├ ƒ /api/v2/supplier/price-feed/consent
+├ ƒ /api/v2/supplier/profile
+├ ƒ /api/v2/supplier/stock
+├ ƒ /api/v2/supplier/verification
+├ ƒ /api/v2/suppliers/verification
+├ ƒ /api/v2/terms
+├ ƒ /api/v2/wallet
+├ ƒ /api/v2/wastage
+├ ƒ /ar/catalogue
+├ ƒ /ar/catalogue/food-beverage
+├ ƒ /ar/catalogue/hotel-linen
+├ ƒ /ar/company
+├ ƒ /ar/products
+├ ƒ /ar/suppliers/cairo
+├ ƒ /ar/suppliers/egypt
+├ ƒ /ar/suppliers/hurghada
+├ ƒ /ar/suppliers/sharm-el-sheikh
+├ ƒ /audit
+├ ƒ /auth/complete
+├ ƒ /auth/continue
+├ ƒ /carrier
+├ ƒ /carrier/handoff
+├ ƒ /carriers
+├ ƒ /carriers/portal
+├ ƒ /cashflow
+├ ƒ /catalog
+├ ƒ /catalog/p/[id]
+├ ƒ /catalogue
+├ ƒ /catalogue/food-beverage
+├ ƒ /catalogue/hotel-linen
+├ ƒ /company
+├ ƒ /connections
+├ ƒ /contact
+├ ƒ /dashboard
+├ ƒ /demand-aggregation
+├ ƒ /eta-compliance
+├ ƒ /eta-connect
+├ ƒ /founder
+├ ƒ /funders
+├ ƒ /funders/portal
+├ ƒ /funding
+├ ƒ /funding/evidence
+├ ƒ /funding/network
+├ ƒ /getting-started
+├ ƒ /hotel/integration
+├ ƒ /hotels
+├ ƒ /hotels/join
+├ ƒ /hotels/signup/[[...rest]]
+├ ƒ /hovin
+├ ƒ /intelligence
+├ ƒ /investors
+├ ƒ /invoices
+├ ƒ /login/[[...rest]]
+├ ƒ /marketplace
+├ ƒ /marketplace/[id]
+├ ƒ /notifications/documents
+├ ƒ /onboarding
+├ ƒ /onboarding/readiness
+├ ƒ /orders
+├ ƒ /payables
+├ ƒ /ping
+├ ƒ /platform
+├ ƒ /po-journey
+├ ƒ /pricing
+├ ƒ /privacy
+├ ƒ /products
+├ ƒ /properties/[propertyId]/requirements
+├ ƒ /register
+├ ƒ /rfq
+├ ○ /robots.txt
+├ ƒ /sandbox
+├ ƒ /security
+├ ƒ /security-overview
+├ ƒ /sign-in/[[...sign-in]]
+├ ƒ /sign-up/[[...sign-up]]
+├ ○ /sitemap.xml
+├ ƒ /solutions
+├ ƒ /solutions/carriers
+├ ƒ /solutions/funders
+├ ƒ /solutions/hotels
+├ ƒ /solutions/suppliers
+├ ƒ /supplier-fee-documents
+├ ƒ /suppliers
+├ ƒ /suppliers/cairo
+├ ƒ /suppliers/egypt
+├ ƒ /suppliers/fee-invoices
+├ ƒ /suppliers/hurghada
+├ ƒ /suppliers/join
+├ ƒ /suppliers/registry
+├ ƒ /suppliers/sharm-el-sheikh
+├ ƒ /suppliers/signup/[[...rest]]
+├ ƒ /suppliers/stock
+├ ƒ /support
+├ ƒ /terms
+├ ƒ /walkthrough
+├ ƒ /whatsapp
+├ ƒ /workspace/marketplace
+└ ƒ /workspace/marketplace/basket
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> hotels-vendors@0.1.0 postbuild
+> node scripts/guard-colours.mjs --built .next && node scripts/guard-surfaces.mjs && node scripts/guard-intent.mjs && node scripts/guard-copy.mjs
+
+palette guard: PASS, 20 homepage surfaces read colour only from app/palette.css, commit 70d34d6ab66e30d9d70b457ab8003796a3812205
+source fingerprint: 2abeda791bc960e2ba7f067017100634cfca8e31fe31f9141b75b9030bd17315
+built release: PASS, 1980 homepage rules checked across 21 CSS files; build T2Or17wp-7BNlf87xv5AL
+design gate: 17 surface(s) on the shared primitives, 15 still migrating, 6 sanctioned primitive(s)
+design gate: PASS
+intent gate: 9 enforced, 4 partial, 1 missing
+intent gate: PASS
+copy gate: 7 capability-phrase finding(s) in 4 file(s); baseline allows 7
+copy gate: PASS

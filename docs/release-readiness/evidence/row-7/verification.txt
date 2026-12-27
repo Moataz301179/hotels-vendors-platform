@@ -1,0 +1,67 @@
+Prior npm test
+ Test Files  269 passed (269)
+      Tests  1463 passed (1463)
+   Start at  05:42:36
+   Duration  4.69s (transform 4.75s, setup 0ms, import 13.17s, tests 4.18s, environment 13ms)
+
+New npm test
+ Test Files  270 passed (270)
+      Tests  1471 passed (1471)
+   Start at  05:45:30
+   Duration  6.92s (transform 9.58s, setup 0ms, import 23.97s, tests 5.54s, environment 18ms)
+
+Standalone gates
+design gate: 17 surface(s) on the shared primitives, 15 still migrating, 6 sanctioned primitive(s)
+design gate: PASS
+intent gate: 9 enforced, 4 partial, 1 missing
+intent gate: PASS
+
+Migration against local PostgreSQL
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+
+PM2 exec cwd
+│ exec cwd          │ /var/www/hv-releases/github-ca49b41c5a281e86381973530177c6337ec1954a                               │
+
+node scripts/intent-report.mjs
+intent report · https://www.hotelsvendors.com
+
+product.two_promises           partial                  Product promise
+chain.decide_approve_execute   live                     Decision chain
+  ✓ /proof/solver-demo-run.json            200
+solver.exact                   live                     Solver / decision compass
+  ✓ /proof/solver-demo-run.json            200
+audit.per_account              live                     Audit and assurance
+  ✓ /activity                              307
+  ✓ /api/v2/activity                       401
+  ✓ /api/v2/audit/export                   401
+supplier.verified_by_tools     enforced (no live check) Supplier verification
+autonomy.thresholded           partial                  Autonomy policy
+operator.network_state         live                     Administrator desk
+  ✓ /api/v2/admin/operations               401
+tenant.isolation               live                     Isolation
+  ✓ /api/v2/orders                         401
+surface.structure              live                     Operational surfaces
+  ✓ /orders                                307
+mobile.admin_workspace         live                     HOVIN mobile
+  ✓ /api/v2/mobile/home                    401
+account.deletion               live                     Account lifecycle
+  ✓ /api/v2/me                             401
+homepage.approved_spine        live                     Marketing homepage
+  ✓ /                                      200
+autopilot.monitoring           live                     Autopilot and alerting
+  ✓ /api/v2/admin/alerts                   401
+assistant.in_app               missing                  AI assistant
+
+14 invariant(s) · 0 degraded · 5 still open by design
+

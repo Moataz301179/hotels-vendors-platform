@@ -234,3 +234,7 @@ activity monitor and the autonomy policy, and HOVIN build 29 (commit
    `withheld`) so an Arabic session reads Arabic boundaries.
 7. Continue the premium web pass: category-orbit (1,573px),
    advantage-panels (1,198px), registry-finale (2,141px).
+
+## Row 7 — property requirements
+
+Working tree based on `70d34d6ab`. Scope, source paths and next release action are in row 7 of `docs/release-readiness/GAP-REGISTER-2026-12-27.md`. Local build and migration verification, suite counts and the observed PM2 release are in `docs/release-readiness/evidence/row-7/build.txt` and `docs/release-readiness/evidence/row-7/verification.txt`. Production migration, property inputs and authenticated acceptance are pending.
