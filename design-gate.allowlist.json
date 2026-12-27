@@ -31,7 +31,6 @@
     "components/v2/payables-client.tsx",
     "components/v2/po-journey-client.tsx",
     "components/v2/procurement-console.tsx",
-    "components/v2/supplier-contract-register.tsx",
     "components/v2/supplier-stock-client.tsx"
   ]
 }

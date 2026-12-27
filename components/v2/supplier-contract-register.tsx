@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { requestJson } from '@/lib/v2-http';
+import { Chip, OpsEmpty, OpsSection, OpsTable, type OpsColumn } from '@/components/ops/primitives';
+
+/** Contracting targets, on the shared operational primitives. */
 
 type OperatingArea = { code: string; group: string; subcategory: string };
 type Candidate = {
@@ -14,7 +17,18 @@ type Candidate = {
   status: string;
   operatingAreas: OperatingArea[];
 };
-type Register = { candidates: Candidate[]; coverage: Array<{ group: string; listings: number }>; boundary: string };
+type Register = {
+  candidates: Candidate[];
+  coverage: Array<{ group: string; listings: number }>;
+  boundary: string;
+};
+
+const columns: OpsColumn[] = [
+  { key: 'organization', label: 'Organization' },
+  { key: 'areas', label: 'Operating areas' },
+  { key: 'status', label: 'Status' },
+  { key: 'source', label: 'Source' },
+];
 
 export function SupplierContractRegister() {
   const [data, setData] = useState<Register | null>(null);
@@ -30,12 +44,16 @@ export function SupplierContractRegister() {
 
   useEffect(() => {
     let active = true;
-    requestJson<Register>('/api/v2/admin/supplier-register').then((register) => {
-      if (active) setData(register);
-    }).catch((cause: unknown) => {
-      if (active) setError(cause instanceof Error ? cause.message : 'Unable to load the contracting register.');
-    });
-    return () => { active = false; };
+    requestJson<Register>('/api/v2/admin/supplier-register')
+      .then((register) => {
+        if (active) setData(register);
+      })
+      .catch((cause: unknown) => {
+        if (active) setError(cause instanceof Error ? cause.message : 'Unable to load the contracting register.');
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function importRegister() {
@@ -53,20 +71,60 @@ export function SupplierContractRegister() {
     }
   }
 
-  return <section className="card supplier-register" aria-labelledby="supplier-register-title">
-    <div className="supplier-register-head">
-      <div>
-        <span className="eyebrow">Contracting register</span>
-        <h2 id="supplier-register-title">Organizations to approach</h2>
-        <p>{data?.boundary ?? 'These records stay inside administration. Hotels do not see them.'}</p>
-      </div>
-      <button className="btn btn-blue" type="button" disabled={busy} onClick={() => void importRegister()}>{busy ? 'Loading register…' : 'Load staging register'}</button>
+  return (
+    <div className="supplier-register">
+      <OpsSection
+        title="Organizations to approach"
+        count={data?.candidates.length}
+        hint={data?.boundary ?? 'These records stay inside administration. Hotels do not see them.'}
+      >
+        <div className="ops-toolbar">
+          <div className="ops-toolbar-controls">
+            {(data?.coverage ?? []).map((area) => (
+              <Chip key={area.group} label={`${area.listings} · ${area.group}`} />
+            ))}
+          </div>
+          <button className="btn btn-blue" type="button" disabled={busy} onClick={() => void importRegister()}>
+            {busy ? 'Loading register…' : 'Load staging register'}
+          </button>
+        </div>
+
+        {error ? <div className="workspace-status" role="alert">{error}</div> : null}
+        {message ? <div className="workspace-status" role="status">{message}</div> : null}
+
+        {!data ? (
+          <p className="ops-toolbar-summary" role="status">Loading contracting targets…</p>
+        ) : (
+          <OpsTable
+            columns={columns}
+            rows={data.candidates.map((candidate) => ({
+              key: candidate.id,
+              cells: {
+                organization: (
+                  <>
+                    <strong>{candidate.name}</strong>
+                    <br />
+                    <small className="muted">{candidate.candidateType.replaceAll('_', ' ').toLowerCase()}</small>
+                  </>
+                ),
+                areas: candidate.operatingAreas.map((area) => area.group).join(', ') || <span className="muted">Unmatched</span>,
+                status: <Chip label={candidate.status} />,
+                source: (
+                  <a href={candidate.website ?? candidate.sourceUrl}>
+                    {candidate.website ?? candidate.sourceUrl}
+                  </a>
+                ),
+              },
+            }))}
+            empty={
+              <OpsEmpty
+                title="No contracting targets are loaded"
+                hint="Use the staging register to bring the reviewed public-source list into this panel."
+              />
+            }
+          />
+        )}
+      </OpsSection>
     </div>
-    {error ? <p className="workspace-status" role="alert">{error}</p> : null}
-    {message ? <p className="workspace-status" role="status">{message}</p> : null}
-    <div className="supplier-register-coverage" aria-label="Catalog coverage by operating area">
-      {(data?.coverage ?? []).map((area) => <span key={area.group}><strong>{area.listings}</strong>{area.group}</span>)}
-    </div>
-    {!data ? <p role="status">Loading contracting targets…</p> : data.candidates.length === 0 ? <p className="workspace-empty">No contracting targets are loaded. Use the staging register to bring the reviewed public-source list into this panel.</p> : <div className="supplier-register-table"><table className="table"><thead><tr><th>Organization</th><th>Operating areas</th><th>Status</th><th>Source</th></tr></thead><tbody>{data.candidates.map((candidate) => <tr key={candidate.id}><td><strong>{candidate.name}</strong><small>{candidate.candidateType.replaceAll('_', ' ')}</small></td><td>{candidate.operatingAreas.map((area) => area.group).join(', ') || 'Unmatched'}</td><td>{candidate.status.replaceAll('_', ' ')}</td><td><a href={candidate.website ?? candidate.sourceUrl}>{candidate.website ?? candidate.sourceUrl}</a></td></tr>)}</tbody></table></div>}
-  </section>;
+  );
 }
