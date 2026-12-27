@@ -73,9 +73,8 @@ Two findings larger than the rate:
 | 4 · Region | Multi-property view shipped; 3 groups live |
 
 Execution rule unchanged: **no new surface while a promise is unsound**
-(`node scripts/soundness.mjs` — currently 1/7; `occupancy.driver` moved from
-partial to modelled in Move 2, but no outcome flipped until `shelf-life` and the
-FX/inflation factors land).
+(`node scripts/soundness.mjs` — now **7/7** after Move 3; all 19 in-scope sector
+factors are modelled, one is excluded with a recorded reason).
 
 ## 6. Decisions (answered, 2026-12-27; owner delegated)
 
@@ -99,9 +98,42 @@ FX/inflation factors land).
   (`ConsumptionForecast`, `RequirementGuestNorm`, `RequirementOpeningStock`,
   `RequirementBudgetBalance`) with Zod, RBAC and property scope resolved from the
   session. `occupancy.driver` → modelled.
-- **Next (Move 3)** — work the soundness queue: `shelf-life`, then
-  `currency.fx` + `budget.currency-match` + `inflation.index` +
-  `savings.baseline` + `fx.revenue`, then `multi-property`.
+- **Move 3** — soundness 1/7 → **7/7**:
+  - `shelf-life` + `seasonality` + `lead-time`: dated supply lots expire after
+    `Product.shelfLifeDays` (opening stock from today, deliveries from their
+    delivery date), expired lots are reported as waste, the recorded seasonal
+    factor scales the room norm, and each dated line carries its order-by date
+    (flagged when the lead time has already passed).
+  - FX group: recorded exchange rates (`RequirementFxRate`), inflation index
+    (`RequirementInflationIndex`), should-cost baselines (`RequirementShouldCost`)
+    and `Property.revenueCurrency` are recorded on the Sense screen. The plan
+    converts foreign prices into the budget currency, ages prices to the delivery
+    month, compares against the baseline, states cost in the revenue currency,
+    and raises purchases to `Product.minOrderQty` with excess carried as a lot.
+    A line with a missing rate/index/baseline is flagged, never guessed.
+    Schema migration: `20261227220000_requirement_economics` (additive).
+  - `multi-property`: `/properties` is the group plan — every property's dated
+    plan, decisions and committed spend by currency in one place.
+- **Move 4** — capability matrix and Account surfaces:
+  `capabilities/matrix.json` declares what each role can do on web
+  (HOTEL, SUPPLIER, SHIPPING, FACTORING, ADMIN) and HOVIN
+  (HOTEL, SUPPLIER, ADMIN), with English and Arabic labels.
+  `scripts/guard-capabilities.mjs` (in `postbuild`) fails the build when
+  `lib/auth/role-policy.ts`, the mobile capability vocabulary or mobile i18n
+  drifts. Web `/account` and the HOVIN Account screen show "what this device
+  can do" bilingually from it.
+- **Move 5** — 8-week pilot prepared, not started: `docs/pilot/PILOT-2026-12.md`
+  (3 properties, housekeeping consumables, existing suppliers, free,
+  reconciliation-first, week-by-week gates) and `lib/pilot/scorecard.ts`
+  (the six success criteria and ten kill criteria as arithmetic, proof
+  `tests/p0/pilot-scorecard.spec.ts`). Mobile work parked until the web
+  direction is settled.
+- **Deployment state** — Move 3's migration `20261227220000_requirement_economics`
+  needs the owner's explicit migration confirmation
+  (`workflow_dispatch` with `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP`
+  after a restorable Neon backup). Do not push a non-schema commit on top of a
+  schema commit before that confirmation: the deploy would auto-apply the
+  pending migration.
 
 ## 8. Still missing
 
