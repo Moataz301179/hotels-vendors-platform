@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, FileCheck2, Landmark, ShieldCheck } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
 import { RegulatoryConnectionNotice } from '@/components/v2/regulatory-connection-notice';
+import { OpsHeader } from '@/components/ops/primitives';
 
 export type FundingRole = 'HOTEL' | 'SUPPLIER' | 'FACTORING' | 'ADMIN';
 type FundingRequest = { id: string; status: string; requestedAmount: string | null; requestedAt: string; factoringCompanyId: string };
@@ -45,7 +46,14 @@ export function FundingClient({ role }: { role: FundingRole }) {
   const needsReference = action && ['DISBURSED', 'SETTLED', 'DEFAULTED'].includes(action.status);
 
   return <div className="funding-console">
-    <header className="workspace-page-header"><div className="workspace-page-header-copy"><div className="eyebrow">{role === 'FACTORING' ? 'Funder workspace' : 'Funding referral records'}</div><h1>{title}</h1><p className="workspace-page-lead muted">{detail}</p></div><div className="workspace-page-actions">{role === 'FACTORING' ? <Link href="/funding/evidence" className="btn btn-blue">Review released evidence <ArrowRight aria-hidden="true"/></Link> : <Link href="/onboarding" className="btn btn-ghost">Organization profile</Link>}</div></header>
+    <OpsHeader
+      eyebrow={role === 'FACTORING' ? 'Funder workspace' : 'Funding referral records'}
+      title={title}
+      lead={detail}
+      actions={role === 'FACTORING'
+        ? <Link href="/funding/evidence" className="btn btn-blue">Review released evidence <ArrowRight aria-hidden="true"/></Link>
+        : <Link href="/onboarding" className="btn btn-ghost">Organization profile</Link>}
+    />
     <section className="workspace-focus funding-boundary"><div><span className="eyebrow">External-provider boundary</span><h2>Provider facility records—not lending by HotelsVendors.</h2><p>Facility availability, transaction eligibility and any payment-protection status must come from a provisioned provider record. HotelsVendors does not underwrite, approve credit, disburse or settle funds.</p></div><div className="funding-boundary-points"><span><ShieldCheck aria-hidden="true"/>Authorized evidence only</span><span><Landmark aria-hidden="true"/>Provider decision only</span><span><FileCheck2 aria-hidden="true"/>Reconciliation reference required</span></div></section>
     <RegulatoryConnectionNotice compact />
     {error && <div className="workspace-status" role="alert">{error} <button className="btn btn-ghost" onClick={() => void load()} disabled={loading || busy}>Retry</button></div>}

@@ -18,8 +18,6 @@
     "components/v2/admin-operations-console.tsx",
     "components/v2/carrier-page-client.tsx",
     "components/v2/catalog-client.tsx",
-    "components/v2/demand-client.tsx",
-    "components/v2/funding-client.tsx",
     "components/v2/hotel-integration-client.tsx",
     "components/v2/intelligence-client.tsx",
     "components/v2/order-drawer.tsx",

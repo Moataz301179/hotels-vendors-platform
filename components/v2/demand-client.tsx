@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { Chip, OpsEmpty, OpsMetric, OpsSection, OpsTable, type OpsColumn } from "@/components/ops/primitives";
 
 type Opportunity = {
   sku: string; productName: string; category: string; unitOfMeasure: string; hotelCount: number;
@@ -43,45 +44,58 @@ export function DemandClient() {
       {!data && !error && <div className="h-32 animate-pulse rounded-lg border bg-muted/30" />}
       {data && (
         <>
-          <div className="grid gap-4 md:grid-cols-4">
-            <Metric label="Comparable products" value={data.summary.opportunities} />
-            <Metric label="Recorded units" value={data.summary.aggregatedQuantity.toLocaleString()} />
-            <Metric label="Recorded spend" value={formatSpend(data.summary.spendByCurrency)} />
-            <Metric label="High-volume signals" value={data.summary.highSignal} />
+          <div className="ops-metrics">
+            <OpsMetric label="Comparable products" value={data.summary.opportunities} />
+            <OpsMetric label="Recorded units" value={data.summary.aggregatedQuantity.toLocaleString()} />
+            <OpsMetric label="Recorded spend" value={formatSpend(data.summary.spendByCurrency)} />
+            <OpsMetric label="High-volume signals" value={data.summary.highSignal} />
           </div>
-          <section className="card" style={{marginTop:24,overflow:"auto"}}>
-            <div className="border-b p-6"><h2 className="text-lg font-semibold">Demand signals ready for supplier negotiation</h2></div>
-            <div className="overflow-x-auto p-2">
-              <table className="table">
-                <thead><tr className="border-b text-left muted">
-                  <th className="px-3 py-3">Product</th><th className="px-3 py-3">Hotels</th><th className="px-3 py-3">Volume</th>
-                  <th className="px-3 py-3">Avg. price</th><th className="px-3 py-3">Demand window</th><th className="px-3 py-3">Signal</th><th>Next action</th>
-                </tr></thead>
-                <tbody>{data.demand.map((item) => (
-                  <tr key={item.sku + item.currency} className="border-b last:border-0">
-                    <td className="px-3 py-4"><div className="font-medium">{item.productName}</div><div className="text-xs muted">{item.sku} · {item.category}</div></td>
-                    <td className="px-3 py-4">{item.hotelCount}</td>
-                    <td className="px-3 py-4">{item.requestedQuantity.toLocaleString()} {item.unitOfMeasure}</td>
-                    <td className="px-3 py-4">{item.weightedUnitPrice === null ? "Price unavailable" : item.currency + " " + item.weightedUnitPrice.toLocaleString()}{item.unpricedQuantity > 0 && <small className="block muted">Based on {item.pricedQuantity.toLocaleString()} priced units</small>}</td>
-                    <td className="px-3 py-4">{formatDate(item.deliveryFrom)}{item.deliveryTo ? " → " + formatDate(item.deliveryTo) : ""}</td>
-                    <td className="px-3 py-4"><span className="rounded-full border px-2 py-1 text-xs font-medium">{item.volumeDealSignal}</span></td>
-                    <td><Link className="btn btn-ghost" href={`/workspace/marketplace?product=${encodeURIComponent(item.productName)}`}>Compare supplier quotes</Link></td>
-                  </tr>
-                ))}</tbody>
-              </table>
-            </div>
-            {!data.demand.length && <p className="py-10 text-center text-sm muted">No shared demand signal yet. At least two hotels in your organization need recorded purchases of the same product. Other organizations’ demand remains private.</p>}
-          </section>
+          <OpsSection
+            title="Demand signals ready for supplier negotiation"
+            count={data.demand.length}
+            hint="Recorded purchasing volumes across your organization, not future commitments."
+          >
+            <OpsTable
+              columns={demandColumns}
+              rows={data.demand.map((item) => ({
+                key: item.sku + item.currency,
+                cells: {
+                  product: (<><strong>{item.productName}</strong><br /><small className="muted">{item.sku} · {item.category}</small></>),
+                  hotels: item.hotelCount,
+                  volume: `${item.requestedQuantity.toLocaleString()} ${item.unitOfMeasure}`,
+                  price: item.weightedUnitPrice === null
+                    ? <span className="muted">Price unavailable</span>
+                    : (<>{`${item.currency} ${item.weightedUnitPrice.toLocaleString()}`}{item.unpricedQuantity > 0 ? <><br /><small className="muted">Based on {item.pricedQuantity.toLocaleString()} priced units</small></> : null}</>),
+                  window: `${formatDate(item.deliveryFrom)}${item.deliveryTo ? ` → ${formatDate(item.deliveryTo)}` : ''}`,
+                  signal: <Chip label={item.volumeDealSignal} />,
+                  next: <Link className="btn btn-ghost" href={`/workspace/marketplace?product=${encodeURIComponent(item.productName)}`}>Compare supplier quotes</Link>,
+                },
+              }))}
+              empty={
+                <OpsEmpty
+                  title="No shared demand signal yet"
+                  hint="At least two hotels in your organization need recorded purchases of the same product. Other organizations’ demand remains private."
+                />
+              }
+            />
+          </OpsSection>
         </>
       )}
     </section>
   );
 }
 
+const demandColumns: OpsColumn[] = [
+  { key: "product", label: "Product" },
+  { key: "hotels", label: "Hotels", align: "right" },
+  { key: "volume", label: "Volume", align: "right" },
+  { key: "price", label: "Average price", align: "right" },
+  { key: "window", label: "Demand window" },
+  { key: "signal", label: "Signal" },
+  { key: "next", label: "Next action" },
+];
+
 function formatSpend(entries: Array<{currency:string;amount:number}>) { if (!entries.length) return "—"; return entries.map(({currency,amount}) => currency + " " + amount.toLocaleString()).join(" · "); }
-function Metric({ label, value }: { label: string; value: string | number }) {
-  return <div className="demand-metric"><div className="text-xs uppercase tracking-wider muted">{label}</div><div className="mt-2 text-2xl font-semibold">{value}</div></div>;
-}
 function formatDate(value: string | null) {
   return value ? new Date(value).toLocaleDateString("en-EG", { day: "2-digit", month: "short" }) : "Flexible";
 }
