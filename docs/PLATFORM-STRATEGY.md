@@ -90,3 +90,22 @@ for steps 1–4, and none should be attempted ahead of them.
 Egyptian hospitality, multi-property groups first: one organisation with several
 hotels, one standard of supply, one budget view. The value is not the discount —
 it is that nobody has to run procurement at all.
+
+## How the loop ends
+
+The failure mode the owner described: an input is never linked, so the promise
+it feeds is never true, so it gets buried, and the next release buries it again.
+
+The rule that replaces it:
+
+1. **Soundness is the only score.** `node scripts/soundness.mjs` prints how many
+   declared promises hold. Today: **1 of 7**.
+2. **Nothing new opens while a promise is unsound.** No surface, no feature, no
+   copy pass. The backlog is the ranked list in that output.
+3. **Work is ranked by promises unlocked, not by appeal.** A factor that
+   completes two promises outranks one that only advances three.
+4. **Every change re-prints the score.** If it did not move, the change did not
+   address a promise.
+
+That is the difference between a loop and a queue: an item leaves the queue when
+a promise becomes sound, not when it looks finished.
