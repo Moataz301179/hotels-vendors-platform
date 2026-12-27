@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import styles from './catalog.module.css';
 import { buildTree, itemsIn, type CatalogItem } from './catalog-taxonomy';
 
@@ -19,9 +20,23 @@ export default function CatalogExplorer({
   const [sub, setSub] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [limit, setLimit] = useState(PAGE_SIZE);
+  const [query, setQuery] = useState('');
 
   const tree = useMemo(() => buildTree(items), [items]);
-  const shown = useMemo(() => itemsIn(items, group, sub), [items, group, sub]);
+  const scoped = useMemo(() => itemsIn(items, group, sub), [items, group, sub]);
+
+  // A catalogue of three thousand items is unusable without search. Matching is
+  // on the words a buyer actually types: product name, sub-category, group.
+  const shown = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    if (!term) return scoped;
+    const words = term.split(/\s+/);
+    return scoped.filter((item) => {
+      const haystack = `${item.name} ${item.subcategory ?? ''} ${item.group} ${item.catalogId ?? ''}`.toLowerCase();
+      return words.every((word) => haystack.includes(word));
+    });
+  }, [scoped, query]);
+
   const visible = shown.slice(0, limit);
 
   function pick(g: string | null, s: string | null) {
@@ -88,6 +103,28 @@ export default function CatalogExplorer({
           })}
         </aside>
         <div>
+          <div className={styles.searchRow}>
+            <label className={styles.search}>
+              <Search size={18} aria-hidden="true" />
+              <span className="sr-only">Search the catalogue</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setLimit(PAGE_SIZE);
+                }}
+                placeholder="Search towels, linen, coffee, packaging…"
+                autoComplete="off"
+              />
+            </label>
+            {query ? (
+              <button type="button" className={styles.searchClear} onClick={() => setQuery('')}>
+                Clear
+              </button>
+            ) : null}
+          </div>
+
           <nav className={styles.chips} aria-label="Product groups">
             <button
               type="button"
@@ -111,9 +148,20 @@ export default function CatalogExplorer({
           </nav>
           <p className={styles.status} role="status">
             Showing {visible.length} of {shown.length} products
+            {query ? ` · “${query}”` : ''}
             {group ? ` · ${group}` : ''}
             {sub ? ` · ${sub}` : ''}
           </p>
+
+          {shown.length === 0 ? (
+            <div className={styles.empty}>
+              <strong>No product matches “{query}”.</strong>
+              <p>Try a shorter word — for example “towel”, “linen”, “coffee” or “packaging”.</p>
+              <button type="button" className={styles.moreBtn} onClick={() => setQuery('')}>
+                Clear the search
+              </button>
+            </div>
+          ) : null}
           <section className={styles.grid} aria-label="Products">
             {visible.map((i) => (
               <Link key={i.catalogId ?? i.rank} href={`/catalog/p/${i.catalogId}`} className={styles.cardLink}>
