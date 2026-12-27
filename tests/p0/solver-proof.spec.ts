@@ -52,9 +52,24 @@ describe("the solver certificate is published and self-consistent", () => {
 });
 
 describe("the page states its provenance instead of implying live data", () => {
-  it("shows where the numbers came from, in both languages", () => {
-    expect(solver).toContain('provenanceLabel: "Where these numbers come from"');
-    expect(solver).toContain('provenanceLabel: "من أين جاءت هذه الأرقام"');
+  it("states how the plan is produced, in both languages", () => {
+    expect(solver).toContain('provenanceLabel: "How the plan is produced"');
+    expect(solver).toContain('provenanceLabel: "كيف تُنتج الخطة"');
+  });
+
+  it("shows the bounded input pool the decision was made from", () => {
+    // The engine's authority comes from the pool being declared: without it the
+    // figure is a number; with it the figure is a decision.
+    expect(solver).toContain("solverProof.counts.input");
+    expect(solver).toContain("solverProof.offerCount");
+    expect(solver).toContain("solverProof.tierCount");
+    expect(solver).toContain("solverProof.checks");
+    expect(solver).toContain("solverProof.certificate.gap");
+  });
+
+  it("presents the result as proved optimal, not estimated", () => {
+    expect(solver).toContain("proved optimal, not estimated");
+    expect(solver).toContain("مُثبتة الأمثلية لا مُقدّرة");
   });
 
   it("says a preset changes quantities only, never the recorded awards", () => {

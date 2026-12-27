@@ -425,6 +425,20 @@
   color: var(--pal-charcoal);
   opacity: .85;
 }
+.provenanceFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 4px 0 6px;
+  font-size: 12px;
+  color: var(--pal-charcoal);
+  opacity: .85;
+  font-variant-numeric: tabular-nums;
+}
+.provenanceFacts strong {
+  font-weight: 700;
+  opacity: 1;
+}
 .provenance a {
   font-size: 12px;
   font-weight: 600;

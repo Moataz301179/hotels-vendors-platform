@@ -18,6 +18,9 @@ import Link from "next/link";
 import { CinemaPlate } from "./cinema-plate";
 
 import { SOLVER_DEMO_RUN } from "./solver-demo-run";
+// The published certificate, read at build time so the figures on the page and
+// the figures a visitor can fetch are the same numbers, never hand-copied.
+import solverProof from "../../public/proof/solver-demo-run.json";
 import styles from "./home-solver-motion.module.css";
 
 type Locale = "en" | "ar";
@@ -92,9 +95,15 @@ const COPY = {
       },
     ],
     presetNote: "A preset changes quantities only. Unit prices and supplier awards stay the recorded engine run.",
-    provenanceLabel: "Where these numbers come from",
+    provenanceLabel: "How the plan is produced",
     provenanceText:
-      "A recorded engine run — seed 42, 8 products, 3 periods. 103 constraints checked, 0 violations. The certificate recomputes the same objective the engine claimed, so the plan can be checked rather than trusted.",
+      "The engine is given a bounded pool and nothing else: products, demand per period, opening stock, par minimums, storage ceilings, every supplier offer and tier, and the budget. It returns the cheapest plan that satisfies all of them — proved optimal, not estimated. The certificate recomputes the objective independently, so the result can be checked rather than trusted.",
+    provenancePool: "The pool this run was given",
+    factRecords: "records admitted",
+    factOffers: "supplier offers",
+    factTiers: "price tiers",
+    factChecks: "constraints checked",
+    factGap: "optimality gap",
     provenanceLink: "Read the certificate",
   },
   ar: {
@@ -166,9 +175,15 @@ const COPY = {
       },
     ],
     presetNote: "الإعداد المسبق يغيّر الكميات فقط. أسعار الوحدات وترسيات الموردين من التشغيل المسجّل.",
-    provenanceLabel: "من أين جاءت هذه الأرقام",
+    provenanceLabel: "كيف تُنتج الخطة",
     provenanceText:
-      "تشغيل مسجّل للمحرك — بذرة ٤٢، ٨ أصناف، ٣ فترات. تم فحص ١٠٣ قيود، دون أي مخالفة. تعيد الشهادة حساب نفس الهدف الذي أعلنه المحرك، فيمكن التحقق من الخطة بدل الثقة بها.",
+      "تُعطى الأداة مجموعة محدودة لا أكثر: الأصناف، والطلب لكل فترة، والمخزون الافتتاحي، والحد الأدنى للمخزون، وسقف التخزين، وكل عروض الموردين وشرائح الأسعار، والميزانية. وتعيد أرخص خطة تستوفي كل ذلك — مُثبتة الأمثلية لا مُقدّرة. تعيد الشهادة حساب الهدف بشكل مستقل، فيمكن التحقق من النتيجة بدل الثقة بها.",
+    provenancePool: "المجموعة التي أُعطيت لهذا التشغيل",
+    factRecords: "سجلًا مقبولًا",
+    factOffers: "عرض مورد",
+    factTiers: "شريحة سعرية",
+    factChecks: "قيدًا مفحوصًا",
+    factGap: "فجوة الأمثلية",
     provenanceLink: "اطّلع على الشهادة",
   },
 } as const;
@@ -535,6 +550,13 @@ export function HomeSolverMotion({
           <div className={styles.provenance}>
             <span className={styles.provenanceLabel}>{t.provenanceLabel}</span>
             <p>{t.provenanceText}</p>
+            <div className={styles.provenanceFacts} aria-label={t.provenancePool}>
+              <span><strong>{solverProof.counts.input}</strong> {t.factRecords}</span>
+              <span><strong>{solverProof.offerCount}</strong> {t.factOffers}</span>
+              <span><strong>{solverProof.tierCount}</strong> {t.factTiers}</span>
+              <span><strong>{solverProof.checks}</strong> {t.factChecks}</span>
+              <span><strong>{solverProof.certificate.gap}</strong> {t.factGap}</span>
+            </div>
             <a className="hv-inline-link" href="/proof/solver-demo-run.json" target="_blank" rel="noreferrer">
               {t.provenanceLink} →
             </a>

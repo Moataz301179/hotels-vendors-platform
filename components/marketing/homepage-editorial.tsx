@@ -102,10 +102,10 @@ export function HomepageEditorial({
       <HomeCinematicHero />
       <HomeFitStrip />
 
-      {/* 2. HOVIN — immediately after the hero */}
+      {/* 2. HOVIN — the owner-approved order is hero → systems strip → HOVIN →
+             solver → cost → governance → help line → finale. Do not reorder
+             this on design judgement; the sequence is the product argument. */}
       <HomeHovinSection />
-
-      {/* 3. Solver — explanation + live showcase example, then the engine */}
       <div data-section="solver-explainer" className={styles.solverExplainer}>
         <EditorialReveal className={styles.solverExplainerInner}>
           <p className={styles.kicker}>{isArabic ? "عرض حي" : "Live solver showcase"}</p>
