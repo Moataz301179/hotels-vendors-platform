@@ -238,6 +238,10 @@ model Hotel {
 }
 
 model Property {
+  requirementStocks RequirementOpeningStock[]
+  requirementNorms RequirementGuestNorm[]
+  requirementBudgets RequirementBudgetBalance[]
+  @@unique([tenantId, id])
   id          String       @id @default(cuid())
   name        String
   address     String
@@ -570,6 +574,8 @@ model DeliveryZone {
 }
 
 model Product {
+  requirementGuestNorms RequirementGuestNorm[]
+  requirementOpeningStocks RequirementOpeningStock[]
   id                                String                             @id @default(cuid())
   sku                               String                             @unique
   name                              String
@@ -6332,4 +6338,42 @@ model Payable {
   @@index([tenantId, hotelId])
   @@index([tenantId, supplierId])
   @@index([orderId])
+}
+
+/// Property opening stock before today's dated deliveries, in the forecast product's units.
+model RequirementOpeningStock {
+  propertyId String
+  tenantId   String
+  productId  String
+  day        DateTime @db.Date
+  quantity   Decimal @db.Decimal(16, 4)
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+  @@id([tenantId, propertyId, day, productId])
+}
+
+/// Optional dated guest-based forecast overriding the monthly room-based driver.
+model RequirementGuestNorm {
+  propertyId String
+  tenantId   String
+  productId  String
+  day        DateTime @db.Date
+  guests     Int
+  perGuest   Decimal @db.Decimal(16, 4)
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  property Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+  @@id([tenantId, propertyId, day, productId])
+}
+
+/// Remaining property procurement budget after commitments, recorded at the start of asOfDay.
+model RequirementBudgetBalance {
+  propertyId String
+  tenantId   String
+  asOfDay    DateTime @db.Date
+  periodStart DateTime @db.Date
+  periodEnd   DateTime @db.Date
+  currency    String
+  available   Decimal @db.Decimal(16, 2)
+  property Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+  @@id([tenantId, propertyId, asOfDay, periodStart, currency])
 }

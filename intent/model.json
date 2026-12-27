@@ -9,13 +9,16 @@
       "evidence": [
         "docs/release-readiness/OWNER-DEFAULTS.md",
         "components/v2/orders-client.tsx",
-        "app/(marketing)/catalog/catalog-explorer.tsx"
+        "app/(marketing)/catalog/catalog-explorer.tsx",
+        "lib/requirements/plan.ts",
+        "lib/requirements/engine.ts"
       ],
       "proof": [
-        "tests/p0/decision-chain.spec.ts"
+        "tests/p0/decision-chain.spec.ts",
+        "tests/p0/property-requirements.spec.ts"
       ],
       "requires": "Price comparison and payment guarantee are visible where a hotel decides; settlement certainty is visible where a supplier decides. Complexity stays behind those two surfaces.",
-      "gap": "No requirement engine. ConsumptionForecast exists and nothing consumes it: nothing turns occupancy and guests (PAX) into a dated quantity per property, and nothing gates that requirement against the period budget. Until this exists the solver has no input, so the hotel cannot be told the cheapest plan for what it actually needs."
+      "gap": "The property plan exposes dated, budget-gated quantities. Live property inputs and downstream solver execution still need production evidence."
     },
     {
       "id": "chain.decide_approve_execute",

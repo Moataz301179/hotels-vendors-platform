@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HotelsVendors — the cycle, from scratch to settlement</title>
+<style>
+  :root{
+    --black:#111111; --charcoal:#232323; --ivory:#F2EEE8; --taupe:#B4ACA1;
+    --gray:#9B9A9A; --gold:#A67C1E; --sage:#6E8A5E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--black);color:var(--ivory);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+  #stage{position:relative;width:1280px;height:720px;margin:0 auto;overflow:hidden;background:var(--black)}
+  .scene{position:absolute;inset:0;display:grid;align-content:center;gap:26px;
+    padding:72px 84px;opacity:0;transform:translateY(14px);
+    transition:opacity .5s ease,transform .5s ease}
+  .scene.on{opacity:1;transform:none}
+  .kicker{color:var(--gray);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  h1{font-size:64px;line-height:1.02;letter-spacing:-.04em;max-width:19ch}
+  h2{font-size:46px;line-height:1.05;letter-spacing:-.03em;max-width:22ch}
+  .lead{max-width:60ch;color:var(--taupe);font-size:20px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .card{border:1px solid #3a3a3a;padding:18px 20px;display:grid;gap:8px;background:#171717}
+  .card b{font-size:16px}
+  .card span{color:var(--gray);font-size:13px;line-height:1.5}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .step{border:1px solid #3a3a3a;padding:12px 16px;font-size:15px;color:var(--ivory)}
+  .arrow{color:var(--gold);font-size:20px}
+  .big{font-size:96px;letter-spacing:-.05em;line-height:1}
+  .facts{display:flex;gap:34px;color:var(--gray);font-size:14px}
+  .facts b{color:var(--ivory);font-size:22px;display:block;letter-spacing:-.02em}
+  .ok{color:var(--sage)}
+  #hud{position:absolute;left:84px;bottom:38px;display:flex;gap:10px;align-items:center}
+  .dot{width:7px;height:7px;background:#3a3a3a}
+  .dot.on{background:var(--gold)}
+  #brand{position:absolute;right:84px;bottom:34px;color:var(--gray);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene" data-act="1">
+    <span class="kicker">HotelsVendors · the cycle</span>
+    <h1>The hotel never buys. It approves one number.</h1>
+    <p class="lead">Everything else — knowing what is needed, finding the cheapest verified price, and guaranteeing the payment — runs without a person.</p>
+  </section>
+
+  <section class="scene" data-act="2">
+    <span class="kicker">Act 1 · sense</span>
+    <h2>The system knows what the hotel needs before anyone asks.</h2>
+    <div class="grid">
+      <div class="card"><b>Rooms &amp; guests</b><span>Reserved rooms, occupancy and PAX read from the property's system.</span></div>
+      <div class="card"><b>Consumption norms</b><span>Linen per occupied room, amenities per guest, F&amp;B per meal plan.</span></div>
+      <div class="card"><b>Stock &amp; on order</b><span>What is already in the store, what is already coming.</span></div>
+    </div>
+  </section>
+
+  <section class="scene" data-act="3">
+    <span class="kicker">Act 2 · decide the requirement</span>
+    <h2>Requirement, not an opinion.</h2>
+    <div class="row">
+      <span class="step">Occupancy × norm</span><span class="arrow">−</span>
+      <span class="step">stock on hand</span><span class="arrow">−</span>
+      <span class="step">already on order</span><span class="arrow">=</span>
+      <span class="step">a dated quantity, per property</span>
+    </div>
+    <p class="lead">One arithmetic, traceable to records. If an input is missing, the plan says so instead of guessing.</p>
+  </section>
+
+  <section class="scene" data-act="4">
+    <span class="kicker">Act 3 · fund</span>
+    <h2>Inside the budget, or it says what it costs to do without.</h2>
+    <div class="grid">
+      <div class="card"><b class="ok">Fund</b><span>The requirement fits the period budget.</span></div>
+      <div class="card"><b>Defer</b><span>Not now, with the service impact named.</span></div>
+      <div class="card"><b>Flag</b><span>Outside policy — a person decides, with the evidence.</span></div>
+    </div>
+  </section>
+
+  <section class="scene" data-act="5">
+    <span class="kicker">Act 4 · source</span>
+    <h2>Verified suppliers priced against each other. The cheapest that can deliver.</h2>
+    <div class="row">
+      <span class="step">One specification</span><span class="arrow">→</span>
+      <span class="step">Verified offers</span><span class="arrow">→</span>
+      <span class="step">Proved optimal plan</span>
+    </div>
+    <p class="lead">The solver returns a plan with a published certificate: 103 constraints checked, zero violations, optimality gap 0.000000.</p>
+  </section>
+
+  <section class="scene" data-act="6">
+    <span class="kicker">Act 5 · approve</span>
+    <h2>The only decision a person makes.</h2>
+    <div class="row"><span class="step">Approve one number</span><span class="arrow">→</span><span class="step">Payment guaranteed</span></div>
+    <p class="lead">No forms, no spreadsheets, no chasing. The guarantee is recorded, not promised.</p>
+  </section>
+
+  <section class="scene" data-act="7">
+    <span class="kicker">Act 6 · execute</span>
+    <h2>The autopilot runs inside written rules, and records why.</h2>
+    <div class="grid">
+      <div class="card"><b>Dispatch</b><span>Suppliers see what to prepare and when to deliver.</span></div>
+      <div class="card"><b>Dock</b><span>Quantities, variances and evidence recorded at the door.</span></div>
+      <div class="card"><b>Audit</b><span>Every action carries the rule that fired and its reasons.</span></div>
+    </div>
+  </section>
+
+  <section class="scene" data-act="8">
+    <span class="kicker">Act 7 · settle</span>
+    <h2>The supplier is paid. The hotel did nothing.</h2>
+    <div class="facts">
+      <span><b>48h</b>supplier settlement</span>
+      <span><b>1</b>approved number</span>
+      <span><b>0</b>chase calls</span>
+      <span><b>E-invoice</b>filed with ETA</span>
+    </div>
+  </section>
+
+  <section class="scene" data-act="9">
+    <span class="kicker">The promise</span>
+    <h1>Buy at the lowest verified price. Never think about payment.</h1>
+    <p class="lead">That is the hotel's side. On the supplier's side: sell, and know the money is guaranteed.</p>
+  </section>
+
+  <div id="hud"></div>
+  <div id="brand">Hotels Vendors · Leaping the market</div>
+</div>
+
+<script>
+  const scenes = [...document.querySelectorAll('.scene')];
+  const hud = document.getElementById('hud');
+  const DURATION = 4200;
+  let index = 0;
+
+  scenes.forEach(() => {
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    hud.appendChild(dot);
+  });
+  const dots = [...hud.children];
+
+  function show(next) {
+    scenes.forEach((scene, i) => scene.classList.toggle('on', i === next));
+    dots.forEach((dot, i) => dot.classList.toggle('on', i === next));
+  }
+
+  // Driven by ?act=N for stills/recording, otherwise a self-running loop.
+  const params = new URLSearchParams(location.search);
+  const still = params.get('act');
+  if (still) {
+    show(Number(still) - 1);
+  } else {
+    show(0);
+    setInterval(() => {
+      index = (index + 1) % scenes.length;
+      show(index);
+    }, DURATION);
+  }
+</script>
+</body>
+</html>
