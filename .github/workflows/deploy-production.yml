@@ -6,6 +6,13 @@ on:
   # workflow_dispatch with confirmation for any push that changes prisma/.
   push:
     branches: [main]
+    # Documentation and skill files cannot affect the running app; they should
+    # not occupy a production deploy slot.
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - '.agents/**'
+      - 'intent/**'
   workflow_dispatch:
     inputs:
       production_migration_confirmation:
