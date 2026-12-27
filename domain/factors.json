@@ -4,20 +4,43 @@
     {
       "id": "currency.fx",
       "question": "Is a foreign-currency purchase converted into the hotel's budget currency, at a recorded rate?",
-      "status": "absent",
-      "note": "No exchange-rate model or conversion anywhere. Budget gate refuses cross-currency comparisons instead of converting."
+      "status": "modelled",
+      "evidence": [
+        "lib/requirements/engine.ts",
+        "lib/requirements/plan.ts",
+        "lib/requirements/sense.ts"
+      ],
+      "proof": [
+        "tests/p0/plan-economics.spec.ts"
+      ],
+      "note": "Rates are recorded per property (RequirementFxRate, 1 from = rate to) through the sense screen and dated. The plan converts a foreign-currency price into the budget currency at the latest recorded rate on or before today, uses the inverse of the reverse pair, and flags a cross-currency line with no recorded rate."
     },
     {
       "id": "inflation.index",
       "question": "Does the plan age prices, so a decision made in January is not applied in June?",
-      "status": "absent",
-      "note": "No inflation index and no price validity date on product prices."
+      "status": "modelled",
+      "evidence": [
+        "lib/requirements/engine.ts",
+        "lib/requirements/plan.ts",
+        "lib/requirements/sense.ts"
+      ],
+      "proof": [
+        "tests/p0/plan-economics.spec.ts"
+      ],
+      "note": "The sense screen records an annual inflation rate (RequirementInflationIndex). The plan ages Product.unitPrice from Product.updatedAt to the delivery month by monthly compounding and flags a purchase when no index is recorded."
     },
     {
       "id": "savings.baseline",
       "question": "Is there a should-cost baseline, so 'cheapest' means cheaper than a reference?",
-      "status": "absent",
-      "note": "Solver reports 'Savings vs should-cost: insufficient history'."
+      "status": "modelled",
+      "evidence": [
+        "lib/requirements/plan.ts",
+        "lib/requirements/sense.ts"
+      ],
+      "proof": [
+        "tests/p0/plan-economics.spec.ts"
+      ],
+      "note": "A should-cost baseline per product (RequirementShouldCost, in the product currency) is recorded on the sense screen. The plan converts it to the budget currency, reports the saving against the aged price, and flags a purchase with no baseline instead of claiming a saving. The marketing solver demo is static and still says 'insufficient history'."
     },
     {
       "id": "occupancy.driver",
@@ -69,41 +92,67 @@
     {
       "id": "budget.currency-match",
       "question": "Can a budget in one currency govern a purchase priced in another?",
-      "status": "absent",
-      "note": "Gate only compares identical currencies; mixed-currency lines become 'evidence incomplete'."
+      "status": "modelled",
+      "evidence": [
+        "lib/requirements/engine.ts",
+        "lib/requirements/plan.ts"
+      ],
+      "proof": [
+        "tests/p0/plan-economics.spec.ts"
+      ],
+      "note": "A budget in one currency now governs a purchase priced in another: the aged price is converted at the recorded rate before budgetGate compares it with the available balance."
     },
     {
       "id": "lead-time",
       "question": "Does the plan respect supplier lead time, so goods arrive before they run out?",
-      "status": "partial",
+      "status": "modelled",
       "evidence": [
         "lib/requirements/plan.ts"
       ],
-      "note": "Delivery dates are considered, but supplier lead time is not an input to the requirement date."
+      "proof": [
+        "tests/p0/perishable-and-timing.spec.ts"
+      ],
+      "note": "Each dated line carries its order-by date (delivery date minus Product.leadTimeDays) and flags a purchase whose order-by date has already passed."
     },
     {
       "id": "shelf-life",
       "question": "Are perishables constrained by shelf life and delivery frequency?",
-      "status": "absent",
-      "note": "No shelf-life field is used in planning; food and beverage is treated like durable goods."
+      "status": "modelled",
+      "evidence": [
+        "lib/requirements/engine.ts",
+        "lib/requirements/plan.ts"
+      ],
+      "proof": [
+        "tests/p0/perishable-and-timing.spec.ts"
+      ],
+      "note": "Product.shelfLifeDays gives each supply lot an expiry: opening stock expires shelfLifeDays from today (age is not recorded), a delivery expires shelfLifeDays from its delivery date. Expired lots are dropped and stated as waste, so a delivery cannot cover demand beyond its shelf life."
     },
     {
       "id": "minimum-order",
       "question": "Are supplier minimum order quantities respected?",
-      "status": "partial",
+      "status": "modelled",
       "evidence": [
+        "lib/requirements/plan.ts",
         "public/proof/solver-demo-run.json"
       ],
-      "note": "The solver honours minimum order in its recorded run; the requirement engine does not carry the constraint."
+      "proof": [
+        "tests/p0/plan-economics.spec.ts"
+      ],
+      "note": "A purchase is raised to Product.minOrderQty; the excess arrives on the delivery day, is priced in the budget gate, and carries as a dated lot (so it can expire for perishables)."
     },
     {
       "id": "seasonality",
       "question": "Does demand follow the property's season, not a flat monthly average?",
-      "status": "partial",
+      "status": "modelled",
       "evidence": [
-        "prisma/schema.prisma"
+        "lib/requirements/plan.ts",
+        "lib/requirements/sense.ts"
       ],
-      "note": "ConsumptionForecast carries a seasonality factor, but nothing estimates or applies it."
+      "proof": [
+        "tests/p0/perishable-and-timing.spec.ts",
+        "tests/p0/property-sense.spec.ts"
+      ],
+      "note": "The Act 2 sense screen records a monthly seasonal factor on the room-based forecast; the plan scales the per-room norm by it. Guest-based norms have no separate seasonal factor."
     },
     {
       "id": "vat.tax",
@@ -161,17 +210,30 @@
     {
       "id": "multi-property",
       "question": "Can one organisation plan for many properties without a separate account per hotel?",
-      "status": "partial",
+      "status": "modelled",
       "evidence": [
-        "lib/requirements/plan.ts"
+        "lib/requirements/plan.ts",
+        "lib/requirements/group.ts",
+        "app/(app)/properties/page.tsx"
       ],
-      "note": "Plan is per property under one tenant; there is no group view or group budget."
+      "proof": [
+        "tests/p0/group-plan.spec.ts"
+      ],
+      "note": "One organisation plans for many properties under a single tenant: the /properties group view summarises every property's dated plan, funded/deferred/flagged lines and committed spend by budget currency in one place. A hotel-bound actor is still held to its own property; a group budget is not modelled."
     },
     {
       "id": "fx.revenue",
       "question": "Does the plan know the hotel earns in foreign currency and buys in local currency?",
-      "status": "absent",
-      "note": "No revenue currency, no exposure view, no moment where a rate change alters the buying decision."
+      "status": "modelled",
+      "evidence": [
+        "prisma/schema.prisma",
+        "lib/requirements/plan.ts",
+        "lib/requirements/sense.ts"
+      ],
+      "proof": [
+        "tests/p0/plan-economics.spec.ts"
+      ],
+      "note": "Property.revenueCurrency is recorded on the sense screen. When it differs from the budget currency, the plan converts the purchase cost into the revenue currency at a recorded rate and flags the line if no rate exists. A budget recorded in the revenue currency is gated through the same conversion, so a rate movement changes the fund/defer decision."
     },
     {
       "id": "labour.cost",

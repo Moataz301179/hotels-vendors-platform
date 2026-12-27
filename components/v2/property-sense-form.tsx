@@ -14,8 +14,9 @@ import type { PropertySenseContext } from "@/lib/requirements/sense";
  * repeated here; the result is read back on the plan screen.
  */
 
-type Row = { key: string; productId: string; norm: string; openingStock: string };
+type Row = { key: string; productId: string; norm: string; openingStock: string; shouldCost: string };
 type Basis = "ROOMS" | "GUESTS";
+type Recorded = { forecasts: number; guestNorms: number; openingStock: number; budget: number; fxRate: number; inflation: number; shouldCost: number };
 
 const errorText = (code: string | undefined, message: string | undefined, issues?: Array<{ message: string }>) => {
   if (code === "INVALID_SENSE_INPUT") return issues?.[0]?.message ?? "Check the values and try again.";
@@ -31,14 +32,20 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
   const [basis, setBasis] = useState<Basis>(context.roomCount === null ? "GUESTS" : context.basis);
   const [month, setMonth] = useState(context.month);
   const [occupancyPercent, setOccupancyPercent] = useState(context.occupancyPercent);
+  const [seasonalityFactor, setSeasonalityFactor] = useState(context.seasonalityFactor);
   const [guestsPerDay, setGuestsPerDay] = useState(context.guestsPerDay);
   const [rows, setRows] = useState<Row[]>(() => context.items.length > 0
     ? context.items.map((item) => ({ key: `row-${item.productId}`, ...item }))
-    : [{ key: "row-new", productId: "", norm: "", openingStock: "" }]);
+    : [{ key: "row-new", productId: "", norm: "", openingStock: "", shouldCost: "" }]);
   const [budgetCurrency, setBudgetCurrency] = useState(context.budget.currency);
   const [budgetAvailable, setBudgetAvailable] = useState(context.budget.available);
   const [periodStart, setPeriodStart] = useState(context.budget.periodStart);
   const [periodEnd, setPeriodEnd] = useState(context.budget.periodEnd);
+  const [revenueCurrency, setRevenueCurrency] = useState(context.revenueCurrency);
+  const [fxFrom, setFxFrom] = useState(context.fxRate.fromCurrency);
+  const [fxTo, setFxTo] = useState(context.fxRate.toCurrency);
+  const [fxRate, setFxRate] = useState(context.fxRate.rate);
+  const [inflationPercent, setInflationPercent] = useState(context.inflation.annualRatePercent);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
@@ -57,13 +64,13 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
     const next = context.products.find((product) => !usedProducts.has(product.id));
     if (!next) return;
     rowCounter.current += 1;
-    setRows((current) => [...current, { key: `row-${rowCounter.current}`, productId: next.id, norm: "", openingStock: "" }]);
+    setRows((current) => [...current, { key: `row-${rowCounter.current}`, productId: next.id, norm: "", openingStock: "", shouldCost: "" }]);
     setSaved(null);
   };
 
   const removeRow = (key: string) => {
     setRows((current) => current.length === 1
-      ? [{ key: current[0].key, productId: "", norm: "", openingStock: "" }]
+      ? [{ key: current[0].key, productId: "", norm: "", openingStock: "", shouldCost: "" }]
       : current.filter((row) => row.key !== key));
     setSaved(null);
   };
@@ -73,7 +80,7 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
     setError(null);
     setSaved(null);
 
-    const items: Array<{ productId: string; norm: number; openingStock?: number }> = [];
+    const items: Array<{ productId: string; norm: number; openingStock?: number; shouldCost?: number }> = [];
     for (const row of rows) {
       if (!row.productId) continue;
       const norm = Number(row.norm);
@@ -81,7 +88,7 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
         setError(`Enter a norm for ${productById.get(row.productId)?.name ?? "every product"}.`);
         return;
       }
-      const item: { productId: string; norm: number; openingStock?: number } = { productId: row.productId, norm };
+      const item: { productId: string; norm: number; openingStock?: number; shouldCost?: number } = { productId: row.productId, norm };
       if (row.openingStock.trim() !== "") {
         const stock = Number(row.openingStock);
         if (!Number.isFinite(stock) || stock < 0) {
@@ -90,6 +97,14 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
         }
         item.openingStock = stock;
       }
+      if (row.shouldCost.trim() !== "") {
+        const shouldCost = Number(row.shouldCost);
+        if (!Number.isFinite(shouldCost) || shouldCost < 0) {
+          setError("Should-cost must be zero or more.");
+          return;
+        }
+        item.shouldCost = shouldCost;
+      }
       items.push(item);
     }
     if (items.length === 0) {
@@ -97,14 +112,19 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
       return;
     }
 
-    let driver: { occupancyRate: number } | { guestsPerDay: number };
+    let driver: { occupancyRate: number; seasonalityFactor: number } | { guestsPerDay: number };
     if (basis === "ROOMS") {
       const percent = Number(occupancyPercent);
       if (occupancyPercent.trim() === "" || !Number.isFinite(percent) || percent < 0 || percent > 100) {
         setError("Occupancy must be between 0 and 100 percent.");
         return;
       }
-      driver = { occupancyRate: percent / 100 };
+      const factor = Number(seasonalityFactor.trim() === "" ? "1" : seasonalityFactor);
+      if (!Number.isFinite(factor) || factor < 0.1 || factor > 10) {
+        setError("Season factor must be between 0.1 and 10; use 1 for an ordinary month.");
+        return;
+      }
+      driver = { occupancyRate: percent / 100, seasonalityFactor: factor };
     } else {
       const guests = Number(guestsPerDay);
       if (guestsPerDay.trim() === "" || !Number.isInteger(guests) || guests < 0) {
@@ -137,7 +157,49 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
       budget = { currency, available, periodStart, periodEnd };
     }
 
-    const payload = { month, basis, ...driver, items, ...(budget ? { budget } : {}) };
+    const revenue = revenueCurrency.trim().toUpperCase();
+    if (revenue !== "" && !/^[A-Z]{3}$/.test(revenue)) {
+      setError("Revenue currency must be a three-letter code, for example USD or EGP.");
+      return;
+    }
+
+    let fx: { fromCurrency: string; toCurrency: string; rate: number; asOfDay: string; source?: string } | undefined;
+    if (fxRate.trim() !== "") {
+      const from = fxFrom.trim().toUpperCase();
+      const to = fxTo.trim().toUpperCase();
+      const rate = Number(fxRate);
+      if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) {
+        setError("Exchange-rate currencies must be three-letter codes, for example USD and EGP.");
+        return;
+      }
+      if (from === to) {
+        setError("Exchange-rate currencies must differ.");
+        return;
+      }
+      if (!Number.isFinite(rate) || rate <= 0) {
+        setError("Exchange rate must be greater than zero.");
+        return;
+      }
+      fx = { fromCurrency: from, toCurrency: to, rate, asOfDay: context.today };
+    }
+
+    let inflation: { annualRate: number; asOfDay: string } | undefined;
+    if (inflationPercent.trim() !== "") {
+      const percent = Number(inflationPercent);
+      if (!Number.isFinite(percent) || percent < 0 || percent > 500) {
+        setError("Inflation must be between 0 and 500 percent a year.");
+        return;
+      }
+      inflation = { annualRate: percent / 100, asOfDay: context.today };
+    }
+
+    const payload = {
+      month, basis, ...driver, items,
+      ...(budget ? { budget } : {}),
+      ...(revenue ? { revenueCurrency: revenue } : {}),
+      ...(fx ? { fxRate: fx } : {}),
+      ...(inflation ? { inflation } : {}),
+    };
 
     setBusy(true);
     try {
@@ -147,7 +209,7 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
         body: JSON.stringify(payload),
       });
       const body = await response.json().catch(() => null) as
-        | { error?: string; message?: string; issues?: Array<{ message: string }>; recorded?: { forecasts: number; guestNorms: number; openingStock: number; budget: number } }
+        | { error?: string; message?: string; issues?: Array<{ message: string }>; recorded?: Recorded }
         | null;
       if (!response.ok) {
         setError(errorText(body?.error, body?.message, body?.issues));
@@ -158,7 +220,10 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
         recorded?.forecasts ? `${recorded.forecasts} monthly forecast${recorded.forecasts === 1 ? "" : "s"}` : null,
         recorded?.guestNorms ? `${recorded.guestNorms} dated guest norm${recorded.guestNorms === 1 ? "" : "s"}` : null,
         recorded?.openingStock ? `${recorded.openingStock} opening stock row${recorded.openingStock === 1 ? "" : "s"}` : null,
+        recorded?.shouldCost ? `${recorded.shouldCost} should-cost baseline${recorded.shouldCost === 1 ? "" : "s"}` : null,
         recorded?.budget ? "1 period budget" : null,
+        recorded?.fxRate ? "1 exchange rate" : null,
+        recorded?.inflation ? "1 inflation index" : null,
       ].filter(Boolean);
       setSaved(`Recorded ${parts.join(", ")}. The requirement plan now reads these inputs.`);
       router.refresh();
@@ -197,6 +262,10 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
             <input type="number" inputMode="decimal" min={0} max={100} step={0.1} value={occupancyPercent} placeholder="e.g. 65"
               onChange={(event) => { setOccupancyPercent(event.target.value); setSaved(null); }} required />
           </label>
+          <label className="ops-field">Season factor
+            <input type="number" inputMode="decimal" min={0.1} max={10} step={0.05} value={seasonalityFactor} placeholder="1 = normal month"
+              onChange={(event) => { setSeasonalityFactor(event.target.value); setSaved(null); }} />
+          </label>
         </> : <>
           <label className="ops-field">Guests per day
             <input type="number" inputMode="numeric" min={0} step={1} value={guestsPerDay} placeholder="e.g. 240"
@@ -206,7 +275,7 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
       </div>
       <p className="ops-lead">
         {basis === "ROOMS"
-          ? `Occupancy comes from the hotel's own forecast${roomCount !== null ? ` for ${roomCount} rooms` : ""}. It applies to every day of the forecast month.`
+          ? `Occupancy comes from the hotel's own forecast${roomCount !== null ? ` for ${roomCount} rooms` : ""}. It applies to every day of the forecast month. The season factor scales the base norm for that month (1.0 ordinary, 1.2 = 20% above base).`
           : `Guests per day comes from the arrival list or front office. It applies to the seven-day plan window starting ${context.today}.`}
       </p>
 
@@ -235,6 +304,11 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
               <input type="number" inputMode="decimal" min={0} step={0.001} value={row.openingStock} placeholder="counted on hand" aria-label={`Opening stock for product ${index + 1}`}
                 onChange={(event) => updateRow(row.key, { openingStock: event.target.value })} />
             </label>
+            <label className="ops-field">
+              Should-cost{product ? ` (${product.currency}/${product.unit})` : ""}
+              <input type="number" inputMode="decimal" min={0} step={0.001} value={row.shouldCost} placeholder="reference unit cost" aria-label={`Should-cost for product ${index + 1}`}
+                onChange={(event) => updateRow(row.key, { shouldCost: event.target.value })} />
+            </label>
             <div className="ops-actions">
               <button type="button" className="btn btn-ghost" onClick={() => removeRow(row.key)} disabled={busy}>Remove</button>
             </div>
@@ -242,7 +316,7 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
         })}
         <div className="ops-actions">
           <button type="button" className="btn btn-ghost" onClick={addRow} disabled={busy || !canAddProduct}>Add product</button>
-          <small>Norm: units used per occupied room-night or per guest, from housekeeping or F&amp;B usage records. Opening stock: what the last count found on hand today.</small>
+          <small>Norm: units used per occupied room-night or per guest, from housekeeping or F&amp;B usage records. Opening stock: what the last count found on hand today. Should-cost: the reference unit price finance compares the catalogue price with (in the product&apos;s currency).</small>
         </div>
       </fieldset>
 
@@ -264,6 +338,36 @@ export function PropertySenseForm({ context }: { context: PropertySenseContext }
           </label>
         </div>
         <p className="ops-lead">The period budget comes from the approved monthly budget after commitments. Leave the amount empty if none is approved; the plan will flag the line instead of funding it.</p>
+      </fieldset>
+
+      <fieldset className="ops-form">
+        <legend>Currency and price ageing</legend>
+        <div className="ops-form-grid">
+          <label className="ops-field">Revenue currency
+            <input type="text" value={revenueCurrency} maxLength={3} placeholder="e.g. USD or EGP" aria-label="Revenue currency"
+              onChange={(event) => { setRevenueCurrency(event.target.value); setSaved(null); }} />
+          </label>
+          <label className="ops-field">Inflation (% per year)
+            <input type="number" inputMode="decimal" min={0} max={500} step={0.1} value={inflationPercent} placeholder="e.g. 14.3" aria-label="Annual inflation percent"
+              onChange={(event) => { setInflationPercent(event.target.value); setSaved(null); }} />
+          </label>
+        </div>
+        <p className="ops-lead">Revenue currency is what the hotel earns in; the plan states each cost in it when it differs from the budget currency. Inflation ages a catalogue price from the month it was last set to the delivery month. Record the rate and the source you can defend.</p>
+        <div className="ops-form-grid">
+          <label className="ops-field">Rate from
+            <input type="text" value={fxFrom} maxLength={3} aria-label="Exchange rate from currency"
+              onChange={(event) => { setFxFrom(event.target.value); setSaved(null); }} />
+          </label>
+          <label className="ops-field">Rate to
+            <input type="text" value={fxTo} maxLength={3} aria-label="Exchange rate to currency"
+              onChange={(event) => { setFxTo(event.target.value); setSaved(null); }} />
+          </label>
+          <label className="ops-field">Rate (1 from = ? to)
+            <input type="number" inputMode="decimal" min={0} step={0.0001} value={fxRate} placeholder="e.g. 48.5" aria-label="Exchange rate"
+              onChange={(event) => { setFxRate(event.target.value); setSaved(null); }} />
+          </label>
+        </div>
+        <p className="ops-lead">The recorded exchange rate converts a foreign-currency purchase into the budget currency and, when the revenue currency differs, states the cost in the currency the hotel earns. Leave the rate empty until you have a rate you can defend; the plan flags a foreign-currency line that has no recorded rate.</p>
       </fieldset>
 
       <div className="ops-actions">

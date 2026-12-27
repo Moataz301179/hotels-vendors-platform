@@ -11,6 +11,8 @@ vi.mock("@/lib/prisma", () => ({ prisma: {
   consumptionForecast: { findMany: vi.fn() }, requirementGuestNorm: { findMany: vi.fn() },
   requirementOpeningStock: { findMany: vi.fn() }, requirementBudgetBalance: { findMany: vi.fn() },
   orderItem: { findMany: vi.fn() },
+  requirementFxRate: { findMany: vi.fn() }, requirementInflationIndex: { findFirst: vi.fn() },
+  requirementShouldCost: { findMany: vi.fn() },
 } }));
 vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: mocks.managed }));
 vi.mock("@/lib/auth/rbac", () => ({
@@ -51,7 +53,9 @@ it("plans seven dated rows, consumes inbound supply once and switches budget per
   const product = { name: "Towels", unitOfMeasure: "piece", unitPrice: decimal(2), currency: "EGP" };
   const forecast = { productId: "towel", product, occupancyRate: 0.5, consumptionPerOccupiedRoom: 2 };
   const budget = { currency: "EGP", available: decimal(20) };
-  mocks.property.mockResolvedValue({ tenantId: "own", hotelId: "hotel", name: "Central", roomCount: 10 });
+  const inflation = { asOfDay: new Date("2026-12-01"), annualRate: decimal(0), source: "test" };
+  const shouldCost = { productId: "towel", unitCost: decimal(2), currency: "EGP", asOfDay: new Date("2026-12-01"), source: "test" };
+  mocks.property.mockResolvedValue({ tenantId: "own", hotelId: "hotel", name: "Central", roomCount: 10, revenueCurrency: null });
   mocks.transaction.mockResolvedValue([
     [{ ...forecast, id: "dec", year: 2026, monthNum: 12 }, { ...forecast, id: "jan", year: 2027, monthNum: 1 }],
     [{ productId: "towel", quantity: decimal(12) }],
@@ -60,6 +64,9 @@ it("plans seven dated rows, consumes inbound supply once and switches budget per
      { ...budget, periodStart: new Date("2027-01-01"), periodEnd: new Date("2027-01-31") }],
     [{ id: "delivery", productId: "towel", quantity: 9, receivedQuantity: 3,
       order: { estimatedDelivery: new Date("2026-12-31"), deliveryDate: start } }],
+    [],
+    inflation,
+    [shouldCost],
   ]);
   const plan = await propertyPlan({ tenantId: "own", platformRole: "HOTEL" }, "central", start);
   expect(plan?.rows.map(row => [row.date, row.quantity, row.decision])).toEqual([

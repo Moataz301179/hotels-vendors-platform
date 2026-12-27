@@ -16,6 +16,13 @@ const mocks = vi.hoisted(() => ({
   guestFindMany: vi.fn(),
   stockFindMany: vi.fn(),
   budgetFindMany: vi.fn(),
+  fxFindFirst: vi.fn(),
+  inflationFindFirst: vi.fn(),
+  shouldCostFindMany: vi.fn(),
+  propertyUpdate: vi.fn(),
+  fxUpsert: vi.fn(),
+  inflationUpsert: vi.fn(),
+  shouldCostUpsert: vi.fn(),
   managed: vi.fn(),
 }));
 
@@ -28,6 +35,9 @@ vi.mock("@/lib/prisma", () => ({
     requirementGuestNorm: { findMany: mocks.guestFindMany },
     requirementOpeningStock: { findMany: mocks.stockFindMany },
     requirementBudgetBalance: { findMany: mocks.budgetFindMany },
+    requirementFxRate: { findFirst: mocks.fxFindFirst },
+    requirementInflationIndex: { findFirst: mocks.inflationFindFirst },
+    requirementShouldCost: { findMany: mocks.shouldCostFindMany },
     $transaction: mocks.transaction,
   },
 }));
@@ -42,19 +52,23 @@ import { PermissionDeniedError } from "@/lib/auth/rbac";
 import { propertySenseContext, recordPropertySense, senseInputSchema, SenseError } from "@/lib/requirements/sense";
 import { POST } from "@/app/api/v2/properties/[propertyId]/sense/route";
 
-const property = { id: "prop-1", name: "Hurghada Resort", city: "Hurghada", hotelId: "hotel-1", tenantId: "tenant-1", roomCount: 100 };
+const property = { id: "prop-1", name: "Hurghada Resort", city: "Hurghada", hotelId: "hotel-1", tenantId: "tenant-1", roomCount: 100, revenueCurrency: null };
 const hotelActor = { id: "user-1", tenantId: "tenant-1", platformRole: "HOTEL" };
 
 beforeEach(() => {
   vi.resetAllMocks();
   mocks.requirePermission.mockResolvedValue(undefined);
   mocks.transaction.mockImplementation(async (run: (tx: unknown) => Promise<unknown>) => run({
+    property: { update: mocks.propertyUpdate },
     consumptionForecast: { upsert: mocks.forecastUpsert },
     requirementGuestNorm: { upsert: mocks.guestUpsert },
     requirementOpeningStock: { upsert: mocks.stockUpsert },
     requirementBudgetBalance: { upsert: mocks.budgetUpsert },
+    requirementFxRate: { upsert: mocks.fxUpsert },
+    requirementInflationIndex: { upsert: mocks.inflationUpsert },
+    requirementShouldCost: { upsert: mocks.shouldCostUpsert },
   }));
-  mocks.productFindMany.mockResolvedValue([{ id: "p1" }, { id: "p2" }]);
+  mocks.productFindMany.mockResolvedValue([{ id: "p1", currency: "EGP" }, { id: "p2", currency: "EGP" }]);
 });
 
 describe("sense input contract", () => {
@@ -66,6 +80,22 @@ describe("sense input contract", () => {
     expect(senseInputSchema.safeParse({ ...base, occupancyRate: 0.65 }).success).toBe(true);
     expect(senseInputSchema.safeParse({ ...base, basis: "GUESTS" }).success).toBe(false);
     expect(senseInputSchema.safeParse({ ...base, basis: "GUESTS", guestsPerDay: 240 }).success).toBe(true);
+  });
+
+  it("keeps the seasonal factor in a sane range and defaults to an ordinary month", () => {
+    const parsed = senseInputSchema.parse({ ...base, occupancyRate: 0.5 });
+    expect(parsed.seasonalityFactor).toBeUndefined();
+    expect(senseInputSchema.safeParse({ ...base, occupancyRate: 0.5, seasonalityFactor: 0 }).success).toBe(false);
+    expect(senseInputSchema.safeParse({ ...base, occupancyRate: 0.5, seasonalityFactor: 11 }).success).toBe(false);
+    expect(senseInputSchema.safeParse({ ...base, occupancyRate: 0.5, seasonalityFactor: 1.2 }).success).toBe(true);
+  });
+
+  it("normalises currency codes and refuses a same-currency exchange rate", () => {
+    const parsed = senseInputSchema.parse({ ...base, occupancyRate: 0.5, revenueCurrency: "usd", fxRate: { fromCurrency: "usd", toCurrency: "egp", rate: 48.5 } });
+    expect(parsed.revenueCurrency).toBe("USD");
+    expect(parsed.fxRate).toMatchObject({ fromCurrency: "USD", toCurrency: "EGP", rate: 48.5 });
+    expect(senseInputSchema.safeParse({ ...base, occupancyRate: 0.5, fxRate: { fromCurrency: "EGP", toCurrency: "egp", rate: 1 } }).success).toBe(false);
+    expect(senseInputSchema.safeParse({ ...base, occupancyRate: 0.5, fxRate: { fromCurrency: "USD", toCurrency: "EGP", rate: 0 } }).success).toBe(false);
   });
 
   it("rejects duplicate products, a reversed budget period and a malformed month", () => {
@@ -87,25 +117,26 @@ describe("recording the property's inputs", () => {
     mocks.property.mockResolvedValue(property);
     const now = new Date("2026-12-27T10:00:00.000Z");
     const input = senseInputSchema.parse({
-      month: "2026-12", basis: "ROOMS", occupancyRate: 0.5,
+      month: "2026-12", basis: "ROOMS", occupancyRate: 0.5, seasonalityFactor: 1.25,
       items: [{ productId: "p1", norm: 2, openingStock: 12 }, { productId: "p2", norm: 0.5 }],
       budget: { currency: "egp", available: 5000, periodStart: "2026-12-01", periodEnd: "2026-12-31" },
     });
 
     const result = await recordPropertySense(hotelActor, "prop-1", input, now);
 
-    expect(result.recorded).toEqual({ forecasts: 2, guestNorms: 0, openingStock: 1, budget: 1 });
+    expect(result.recorded).toEqual({ forecasts: 2, guestNorms: 0, openingStock: 1, budget: 1, fxRate: 0, inflation: 0, shouldCost: 0 });
     expect(mocks.property.mock.calls[0][0].where).toMatchObject({ id: "prop-1", deletedAt: null, tenantId: "tenant-1" });
 
     const first = mocks.forecastUpsert.mock.calls[0][0];
     expect(first.where.tenantId_hotelId_productId_month).toEqual({ tenantId: "tenant-1", hotelId: "hotel-1", productId: "p1", month: "2026-12" });
     expect(first.create).toMatchObject({
       tenantId: "tenant-1", hotelId: "hotel-1", productId: "p1", month: "2026-12",
-      year: 2026, monthNum: 12, occupancyRate: 0.5,
-      avgDailyConsumption: 100, totalConsumption: 3100, monthlyForecast: 3100,
+      year: 2026, monthNum: 12, occupancyRate: 0.5, seasonalityFactor: 1.25,
+      avgDailyConsumption: 125, totalConsumption: 3875, monthlyForecast: 3875,
       consumptionPerOccupiedRoom: 2,
     });
     expect(first.create.notes).toContain("50.0% of 100 rooms");
+    expect(first.create.notes).toContain("season factor 1.25");
 
     expect(mocks.stockUpsert).toHaveBeenCalledTimes(1);
     expect(mocks.stockUpsert.mock.calls[0][0].create).toMatchObject({
@@ -138,13 +169,42 @@ describe("recording the property's inputs", () => {
 
     const result = await recordPropertySense(hotelActor, "prop-1", input, now);
 
-    expect(result.recorded).toEqual({ forecasts: 0, guestNorms: 7, openingStock: 1, budget: 0 });
+    expect(result.recorded).toEqual({ forecasts: 0, guestNorms: 7, openingStock: 1, budget: 0, fxRate: 0, inflation: 0, shouldCost: 0 });
     expect(mocks.forecastUpsert).not.toHaveBeenCalled();
     expect(mocks.guestUpsert).toHaveBeenCalledTimes(7);
     const days = mocks.guestUpsert.mock.calls.map((call) => call[0].create.day.toISOString().slice(0, 10));
     expect(days).toEqual(["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"]);
     expect(mocks.guestUpsert.mock.calls[0][0].create).toMatchObject({
       tenantId: "tenant-1", propertyId: "prop-1", productId: "p1", guests: 40, perGuest: new Prisma.Decimal(0.25),
+    });
+  });
+
+  it("records revenue currency, exchange rate, inflation index and should-cost baseline in the same transaction", async () => {
+    mocks.property.mockResolvedValue(property);
+    const now = new Date("2026-12-27T10:00:00.000Z");
+    const input = senseInputSchema.parse({
+      month: "2026-12", basis: "GUESTS", guestsPerDay: 40,
+      items: [{ productId: "p1", norm: 0.25, shouldCost: 1.75 }],
+      revenueCurrency: "usd",
+      fxRate: { fromCurrency: "usd", toCurrency: "egp", rate: 48.5, source: "CBE" },
+      inflation: { annualRate: 0.143, source: "CAPMAS" },
+    });
+
+    const result = await recordPropertySense(hotelActor, "prop-1", input, now);
+
+    expect(result.recorded).toMatchObject({ fxRate: 1, inflation: 1, shouldCost: 1 });
+    expect(mocks.propertyUpdate).toHaveBeenCalledWith({ where: { id: "prop-1" }, data: { revenueCurrency: "USD" } });
+    expect(mocks.fxUpsert.mock.calls[0][0]).toMatchObject({
+      where: { tenantId_propertyId_fromCurrency_toCurrency_asOfDay: { tenantId: "tenant-1", propertyId: "prop-1", fromCurrency: "USD", toCurrency: "EGP", asOfDay: new Date("2026-12-27") } },
+      create: { rate: new Prisma.Decimal(48.5), source: "CBE" },
+    });
+    expect(mocks.inflationUpsert.mock.calls[0][0]).toMatchObject({
+      where: { tenantId_propertyId_asOfDay: { tenantId: "tenant-1", propertyId: "prop-1", asOfDay: new Date("2026-12-27") } },
+      create: { annualRate: new Prisma.Decimal(0.143), source: "CAPMAS" },
+    });
+    expect(mocks.shouldCostUpsert.mock.calls[0][0]).toMatchObject({
+      where: { tenantId_propertyId_productId_asOfDay: { tenantId: "tenant-1", propertyId: "prop-1", productId: "p1", asOfDay: new Date("2026-12-27") } },
+      create: { unitCost: new Prisma.Decimal(1.75), currency: "EGP" },
     });
   });
 
@@ -167,19 +227,26 @@ describe("recording the property's inputs", () => {
 describe("sense context for the screen", () => {
   it("prefills existing forecasts, guest norms, stock and budget inside the property scope", async () => {
     mocks.property.mockResolvedValue(property);
-    mocks.forecastFindMany.mockResolvedValue([{ productId: "p1", month: "2026-12", occupancyRate: 0.6, consumptionPerOccupiedRoom: 2 }]);
+    mocks.forecastFindMany.mockResolvedValue([{ productId: "p1", month: "2026-12", occupancyRate: 0.6, consumptionPerOccupiedRoom: 2, seasonalityFactor: 1.25 }]);
     mocks.guestFindMany.mockResolvedValue([]);
     mocks.stockFindMany.mockResolvedValue([{ productId: "p1", quantity: new Prisma.Decimal(15) }]);
     mocks.budgetFindMany.mockResolvedValue([{ currency: "EGP", available: new Prisma.Decimal(25000), periodStart: new Date("2026-12-01"), periodEnd: new Date("2026-12-31") }]);
     mocks.productFindMany.mockResolvedValue([{ id: "p1", name: "Bath towel", sku: "TOW-01", unitOfMeasure: "piece", currency: "EGP" }]);
+    mocks.fxFindFirst.mockResolvedValue({ fromCurrency: "USD", toCurrency: "EGP", rate: new Prisma.Decimal(48.5), asOfDay: new Date("2026-12-27"), source: "CBE" });
+    mocks.inflationFindFirst.mockResolvedValue({ annualRate: new Prisma.Decimal(0.143), asOfDay: new Date("2026-12-01"), source: "CAPMAS" });
+    mocks.shouldCostFindMany.mockResolvedValue([{ productId: "p1", unitCost: new Prisma.Decimal(1.75), asOfDay: new Date("2026-12-01") }]);
+    mocks.property.mockResolvedValue({ ...property, revenueCurrency: "USD" });
 
     const context = await propertySenseContext(hotelActor, "prop-1", new Date("2026-12-27T10:00:00.000Z"));
 
     expect(context).toMatchObject({
       propertyId: "prop-1", propertyName: "Hurghada Resort", roomCount: 100,
-      today: "2026-12-27", month: "2026-12", basis: "ROOMS", occupancyPercent: "60",
+      today: "2026-12-27", month: "2026-12", basis: "ROOMS", occupancyPercent: "60", seasonalityFactor: "1.25",
+      revenueCurrency: "USD",
+      fxRate: { fromCurrency: "USD", toCurrency: "EGP", rate: "48.5", asOfDay: "2026-12-27", source: "CBE" },
+      inflation: { annualRatePercent: "14.3", asOfDay: "2026-12-01", source: "CAPMAS" },
     });
-    expect(context?.items).toEqual([{ productId: "p1", norm: "2", openingStock: "15" }]);
+    expect(context?.items).toEqual([{ productId: "p1", norm: "2", openingStock: "15", shouldCost: "1.75" }]);
     expect(context?.budget).toEqual({ currency: "EGP", available: "25000", periodStart: "2026-12-01", periodEnd: "2026-12-31" });
     expect(mocks.forecastFindMany.mock.calls[0][0].where).toMatchObject({ tenantId: "tenant-1", hotelId: "hotel-1" });
     expect(mocks.stockFindMany.mock.calls[0][0].where).toMatchObject({ propertyId: "prop-1", tenantId: "tenant-1" });

@@ -241,6 +241,9 @@ model Property {
   requirementStocks RequirementOpeningStock[]
   requirementNorms RequirementGuestNorm[]
   requirementBudgets RequirementBudgetBalance[]
+  requirementFxRates RequirementFxRate[]
+  requirementInflationIndices RequirementInflationIndex[]
+  requirementShouldCosts RequirementShouldCost[]
   @@unique([tenantId, id])
   id          String       @id @default(cuid())
   name        String
@@ -248,6 +251,10 @@ model Property {
   city        String
   governorate String
   roomCount   Int?
+  /// The currency the property earns in (for example USD for a tour-operator
+  /// paid resort whose budget is EGP). Used to state cost exposure in the
+  /// currency the hotel actually receives.
+  revenueCurrency String?  @db.VarChar(3)
   type        PropertyType @default(HOTEL)
   hotelId     String
   tenantId    String
@@ -576,6 +583,7 @@ model DeliveryZone {
 model Product {
   requirementGuestNorms RequirementGuestNorm[]
   requirementOpeningStocks RequirementOpeningStock[]
+  requirementShouldCosts RequirementShouldCost[]
   id                                String                             @id @default(cuid())
   sku                               String                             @unique
   name                              String
@@ -6376,4 +6384,42 @@ model RequirementBudgetBalance {
   available   Decimal @db.Decimal(16, 2)
   property Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
   @@id([tenantId, propertyId, asOfDay, periodStart, currency])
+}
+
+/// A recorded exchange rate for the property's plan: 1 fromCurrency = rate toCurrency on asOfDay.
+model RequirementFxRate {
+  tenantId     String
+  propertyId   String
+  fromCurrency String
+  toCurrency   String
+  asOfDay      DateTime @db.Date
+  rate         Decimal  @db.Decimal(18, 8)
+  source       String?
+  property     Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+  @@id([tenantId, propertyId, fromCurrency, toCurrency, asOfDay])
+}
+
+/// A recorded annual inflation rate used to age catalogue prices to the delivery date.
+model RequirementInflationIndex {
+  tenantId   String
+  propertyId String
+  asOfDay    DateTime @db.Date
+  annualRate Decimal  @db.Decimal(9, 6)
+  source     String?
+  property   Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+  @@id([tenantId, propertyId, asOfDay])
+}
+
+/// A recorded should-cost baseline for a product: the reference unit cost the plan compares a price with.
+model RequirementShouldCost {
+  tenantId   String
+  propertyId String
+  productId  String
+  asOfDay    DateTime @db.Date
+  unitCost   Decimal  @db.Decimal(16, 4)
+  currency   String   @default("EGP")
+  source     String?
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+  @@id([tenantId, propertyId, productId, asOfDay])
 }

@@ -45,6 +45,15 @@ which upserts `ConsumptionForecast`, `RequirementGuestNorm`,
 `RequirementOpeningStock` and `RequirementBudgetBalance` in one transaction with
 an audit entry. No new engine, no new concept — the missing input.
 
+The same screen also records the economics the plan needs to price a line
+honestly: the property's revenue currency, a dated exchange rate, a dated annual
+inflation index, and a should-cost baseline per product. The plan flags a line
+whose rate, index or baseline is missing instead of guessing.
+
+The `/properties` index is the group view (one organisation, many properties):
+every property's dated plan, funded/deferred/flagged line counts and committed
+spend by budget currency in one place.
+
 Open item: opening stock is entered on screen; file import is not built yet.
 A live PMS feed is also not connected; inputs are recorded by the hotel.
 

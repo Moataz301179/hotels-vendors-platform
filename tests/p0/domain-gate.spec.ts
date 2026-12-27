@@ -20,15 +20,29 @@ describe("domain gate", () => {
     expect(result.status).toBe(0);
   });
 
-  it("names every absent sector factor in the build output", () => {
+  it("names every absent sector factor, and the three owner-raised factors are absent-and-named or modelled with proof", () => {
     const report = JSON.parse(runGate(["--json"]).stdout) as { counts: Record<string, number>; absent: Array<{ id: string }> };
+    const register = JSON.parse(readFileSync(`${root}/domain/factors.json`, "utf8")) as {
+      factors: Array<{ id: string; status: string; evidence?: string[]; proof?: string[] }>;
+    };
     expect(report.absent.length).toBe(report.counts.absent);
-    expect(report.absent.length).toBeGreaterThan(0);
-    // The three the owner raised must stay visible until they are modelled.
     const ids = report.absent.map((item) => item.id);
-    expect(ids).toContain("currency.fx");
-    expect(ids).toContain("inflation.index");
-    expect(ids).toContain("savings.baseline");
+    for (const factor of register.factors.filter((entry) => entry.status === "absent")) {
+      expect(ids, factor.id).toContain(factor.id);
+    }
+    // The three the owner raised may leave the absent list only by being
+    // modelled with evidence and a proof test — never by being dropped.
+    for (const id of ["currency.fx", "inflation.index", "savings.baseline"]) {
+      const factor = register.factors.find((entry) => entry.id === id);
+      expect(factor, id).toBeDefined();
+      if (factor!.status === "absent") {
+        expect(ids, id).toContain(id);
+      } else {
+        expect(factor!.status, id).toBe("modelled");
+        expect(factor!.evidence?.length, id).toBeGreaterThan(0);
+        expect(factor!.proof?.length, id).toBeGreaterThan(0);
+      }
+    }
   });
 
   it("cannot drop a modelled factor silently", () => {
