@@ -1,0 +1,88 @@
+# Strategy — December 2026
+
+Synthesis of three specialist briefs (`docs/research/`): hospitality demand, unit
+economics, go-to-market. Sources and dates live in those files; this document is
+the decision layer.
+
+## 1. The market, corrected
+
+| Claim the repo repeats | What the evidence says |
+|---|---|
+| "Chain hotels are 51.2% of inventory" | **Wrong.** ~220,000 rooms nationally; branded keys ~80,000 in 2025 ≈ **36%**, forecast 92,800 by 2028 (Colliers/Zawya 2026-12-21; MOTA via Egypt Today 2024-05-20) |
+| "Demand is on the coast" | **Contradicted.** Cairo branded keys 20,400 → 26,900 (+32%) taking **72%** of new keys by 2028; Hurghada adds ~640, Sharm ~400 |
+| "No ETA-native hospitality platform exists" | **Unverifiable negative**, and the compliance is a floor: B2B e-invoicing mandatory since 2022-12-15, fines EGP 20k–100k, no cost deduction without an e-document |
+| "No local competitor" | **Wrong.** **Suplyd** (Cairo, explicitly HORECA) raised $2M pre-Series A in Aug 2025, claims 5,000+ customers |
+| "$21.54B TAM", "MaxAB $251M/450K", "1,853 factories", "60% storage freed", "$780K found money" | **Unsourced in this pass.** Do not repeat until sourced |
+
+Other structural facts that change decisions:
+- Fifty properties is **one enterprise sale** (Travco 68+, Pickalbatros 35) or **dozens of SME sales**. Different products, different sales motion.
+- Demand is **sub-market**: in the same half-year El Gouna ran 76% occupancy while Taba Heights ran 20%. One national demand curve is meaningless.
+- The pound fell **19.16 → 53.88** per USD since 2022; inflation 33.9% / 28.3% / 14.1%, back to 14.3% in Nov 2026. Price **validity windows**, not discounts, are the binding constraint.
+- Factoring is the fast-moving adjacent market: EGP 132.2bn in 2025 (+77.8%), and the FRA now reserves invoices to the factor until disbursement — **the ETA UUID is the receivable's identity**.
+
+## 2. What the customer is actually buying
+
+Not savings, not "AI". **Reconciliation of invoices that already exist.**
+
+A group buying linen from four vendors over WhatsApp cannot show which invoice
+covers which delivery — and without an e-document the VAT is not recoverable.
+The recurring job that brings them back is the **month-end close**: par count vs
+laundry statement vs supplier invoice vs what arrived. If HV is the only place
+those four agree, they return monthly because stopping restarts the argument.
+
+## 3. The wedge
+
+Housekeeping consumables (linen/terry → chemicals) for Egyptian-owned Red Sea
+groups of **3–12 properties**, onboarded through their **existing suppliers**.
+F&B is not first: HORECA distributors already deliver consistent pricing with
+embedded financing, and cold chain adds hard FEFO constraints.
+
+Named targets (targets only — no contact, nothing signed): Pickalbatros,
+Sunrise, JAZ/Travco, Pyramisa, Baron — routed via industrial laundries, who hold
+the statement the buyer cannot reconcile.
+
+## 4. The money
+
+Revenue is **EGP 0 today**: `chargeable: false` in `lib/fintech/fee-math.ts`, and
+commission was retired for new orders (referral-only, 2026-11-21). Code carries a
+flat **100 bps**, not the 1.5–2.5% tiers in older documents.
+
+Fixed base **EGP 9,575,130/yr**. At 2.0% take: **104 properties** to break even;
+521,521 EGP GMV per property per month needed at 150 properties.
+
+**Recommended:** supplier 2.0% (1.75% above 500k/mo, 1.5% above 1.5M/mo), hotel
+**0%**. Interior optimum; payer-invariant revenue per order; adoption 85% vs 72%.
+
+Two findings larger than the rate:
+- **The 48-hour promise cannot be funded by the fee.** CBE 20% + 6% spread over 73
+  days = 5.2% of order value = 2.6× the take rate; supplier nets −0.2%. It is a
+  funder product, and any surface promising it today overstates.
+- **A 1% payment-guarantee reserve consumes 98% of profit** and sits outside the
+  FRA licence (no cash custody).
+
+## 5. Roadmap with gates
+
+| Stage | Gate to pass |
+|---|---|
+| 0 · Make it chargeable | Owner authorises `chargeable: true`; one real fee calculated end to end |
+| 1 · Pilot (8 weeks, 3 properties, free) | ≥1 variance ≥3% the FC did not know; ≥2 repeat orders before any fee exists |
+| 2 · First paid group | Monthly close delivered twice; fee collected once |
+| 3 · 20 properties | Soundness ≥5/7; £-cost per property under 12 person-days |
+| 4 · Region | Multi-property view shipped; 3 groups live |
+
+Execution rule unchanged: **no new surface while a promise is unsound**
+(`node scripts/soundness.mjs` — currently 1/7).
+
+## 6. Decisions only the owner can make
+
+1. **Authorise charging** and reverse referral-only for new orders?
+2. **Take rate:** supplier-paid 2.0%, or hold at 1%?
+3. **The 48-hour claim:** fund it through a partner, or correct the copy?
+4. **The false premises above:** withdraw them from strategy documents, or keep
+   them with a source we can defend?
+
+## 7. Still missing
+
+The moat assessment failed to run (capacity). It is the one piece that answers
+"what stops Suplyd or MaxAB copying this in six months", and it should be run
+before Stage 2.
