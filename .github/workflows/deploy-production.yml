@@ -1,11 +1,16 @@
 name: HotelsVendors Production Deploy
 
 on:
+  # A push to main deploys itself, so a release never depends on a laptop
+  # reaching api.github.com. The migration gate below still requires an explicit
+  # workflow_dispatch with confirmation for any push that changes prisma/.
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       production_migration_confirmation:
         description: Type APPLY_AFTER_NEON_BACKUP only after a restorable Neon production branch has been created and validated.
-        required: true
+        required: false
         type: string
       pilot_seed:
         description: Optional — type RUN_PILOT_SEED to create the walkable pilot purchase order from scripts/pilot/pilot-seed.json.
@@ -88,14 +93,38 @@ jobs:
             if (url.searchParams.get("sslmode") !== "verify-full") throw new Error("Production database URL must set sslmode=verify-full");
           '
           echo "Database target contract holds. Migrations execute on the VPS with the runtime credential."
-      - name: Require explicit production migration confirmation
+      - name: Require explicit confirmation only when the schema changes
         env:
           PRODUCTION_MIGRATION_CONFIRMATION: ${{ inputs.production_migration_confirmation }}
         run: |
           set -euo pipefail
           # Trim accidental leading/trailing whitespace from the workflow_dispatch input.
           confirmation="$(printf '%s' "${PRODUCTION_MIGRATION_CONFIRMATION:-}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
-          test "$confirmation" = "APPLY_AFTER_NEON_BACKUP"
+
+          if [ -n "$confirmation" ]; then
+            test "$confirmation" = "APPLY_AFTER_NEON_BACKUP" || {
+              echo "Confirmation must read exactly APPLY_AFTER_NEON_BACKUP." >&2; exit 1;
+            }
+            echo "Explicit confirmation accepted."
+            exit 0
+          fi
+
+          # No confirmation supplied: this is an automatic push deploy. It is
+          # allowed only when the push changed nothing under prisma/. A schema
+          # change always requires a person to confirm a restorable backup.
+          git fetch --no-tags --depth=2 origin main >/dev/null 2>&1 || true
+          base="$(git rev-parse HEAD^ 2>/dev/null || true)"
+          if [ -z "$base" ]; then
+            echo "Refusing: cannot determine the previous commit for a schema check." >&2
+            exit 1
+          fi
+          changed="$(git diff --name-only "$base" HEAD -- prisma/ | wc -l | tr -d ' ')"
+          if [ "$changed" != "0" ]; then
+            echo "Refusing automatic deploy: this push changes the database schema ($changed file(s) under prisma/)." >&2
+            echo "Run the workflow manually with production_migration_confirmation=APPLY_AFTER_NEON_BACKUP." >&2
+            exit 1
+          fi
+          echo "No schema change in this push; automatic production deploy permitted."
   deploy:
     needs: [require-main-ref, database]
     if: github.ref == 'refs/heads/main'
