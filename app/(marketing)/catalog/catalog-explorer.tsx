@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
+import { useAutoAnimate } from '@formkit/auto-animate/react';
 import styles from './catalog.module.css';
 import { buildTree, itemsIn, type CatalogItem } from './catalog-taxonomy';
 
@@ -21,6 +22,9 @@ export default function CatalogExplorer({
   const [open, setOpen] = useState(false);
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [query, setQuery] = useState('');
+  // Motion that explains a change: when the filter reflows the list, items move
+  // instead of teleporting. No decoration, 200ms, and it respects reduced motion.
+  const [gridRef] = useAutoAnimate<HTMLElement>();
 
   const tree = useMemo(() => buildTree(items), [items]);
   const scoped = useMemo(() => itemsIn(items, group, sub), [items, group, sub]);
@@ -162,7 +166,7 @@ export default function CatalogExplorer({
               </button>
             </div>
           ) : null}
-          <section className={styles.grid} aria-label="Products">
+          <section className={styles.grid} aria-label="Products" ref={gridRef}>
             {visible.map((i) => (
               <Link key={i.catalogId ?? i.rank} href={`/catalog/p/${i.catalogId}`} className={styles.cardLink}>
                 <article className={styles.card} data-group={i.group}>
