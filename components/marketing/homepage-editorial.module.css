@@ -153,6 +153,7 @@
   font-weight: 600;
   letter-spacing: .08em;
   line-height: 1.4;
+  text-transform: uppercase;
 }
 
 /* Solver explainer band: on its own dark ground so the boundary after the

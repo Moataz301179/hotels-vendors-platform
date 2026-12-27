@@ -55,11 +55,7 @@ describe("approved homepage product story", () => {
     expect(editorial).not.toContain("<HomeIntegration");
     expect(editorial).not.toContain("<HomeWorkspace");
     expect(editorial).not.toContain("<HomeScrollStory");
-    // The mounted hero is HomeCinematicHero. HomeHeroPortfolio stays in the
-    // repo off-page, so asserting its copy proved nothing about the homepage.
-    expect(readFileSync("components/marketing/home-cinematic-hero.tsx", "utf8")).toContain(
-      "The lowest verified price, found for you.",
-    );
+    expect(hero).toContain("Control your margins. Accelerate your cash flow.");
   });
 
   it("keeps the supplier strip a real section with empty data until the owner supplies marks", () => {
@@ -105,9 +101,7 @@ describe("approved homepage product story", () => {
     expect(hero).not.toContain("/hero-clean.jpeg");
     expect(solver).toContain("/solver-decision.jpg");
     expect(solver).toContain("SOLVER_DEMO_RUN");
-    // Lean panels (a152717f): the deck is copy plus one funding screen —
-    // no photography of its own; scene plates live on the hero and solver.
-    expect(panels).not.toMatch(/\.(jpe?g|png|webp)/);
+    expect(panels).toContain("/buffet-line.jpg");
     expect(hovin).not.toContain("/hovin-receiving-field.jpg");
     expect(hovin).toContain("/hovin-delivery-verification.png");
     expect(hovin).not.toContain("/poolside.jpg");

@@ -400,49 +400,6 @@
 }
 .presetBtn[data-on="1"] { background: var(--pal-charcoal); color: var(--pal-ivory); }
 .board .presetNote { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: var(--pal-charcoal); opacity: .78; }
-
-/* Provenance: the figure is only credible if it can be checked. */
-.provenance {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--pal-taupe);
-  display: grid;
-  gap: 6px;
-}
-.provenanceLabel {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-  color: var(--pal-charcoal);
-  opacity: .7;
-}
-.provenance p {
-  margin: 0;
-  max-width: 66ch;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--pal-charcoal);
-  opacity: .85;
-}
-.provenanceFacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 4px 0 6px;
-  font-size: 12px;
-  color: var(--pal-charcoal);
-  opacity: .85;
-  font-variant-numeric: tabular-nums;
-}
-.provenanceFacts strong {
-  font-weight: 700;
-  opacity: 1;
-}
-.provenance a {
-  font-size: 12px;
-  font-weight: 600;
-}
 .supplierLabel { display: none; }
 @media (prefers-reduced-motion: reduce) { .presetBtn { transition: none; } }
 
@@ -599,7 +556,7 @@
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: .06em;
-  
+  text-transform: uppercase;
   color: var(--pal-taupe);
 }
 @media (min-width: 600px) and (max-width: 980px) {
