@@ -13,6 +13,8 @@ assertion.
 | 5 | Homepage solver shows unverifiable numbers | Certificate published at `/proof/solver-demo-run.json`; the page now renders its figures from it and states the bounded pool, the exact method and gap 0.000000 | **Closed today** |
 | 6 | Homepage spine order was changed by design work | Restored to the approved order and pinned by `tests/p0/homepage-approved-story.spec.ts` | **Closed today** |
 
+| 7 | The platform cannot know what a hotel needs — no requirement engine | `ConsumptionForecast` (occupancyRate, consumptionPerOccupiedRoom, monthlyForecast) exists and **nothing consumes it**. No code turns occupancy and guests (PAX) into a dated quantity per property, and nothing gates that requirement against the period budget, so the solver has no input in production | **Open — the core gap.** Every other surface is a window onto a brain that is not there yet |
+
 ## Standing rule
 
 When the owner reports a gap, it enters this table with an evidence line. It

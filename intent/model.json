@@ -15,7 +15,7 @@
         "tests/p0/decision-chain.spec.ts"
       ],
       "requires": "Price comparison and payment guarantee are visible where a hotel decides; settlement certainty is visible where a supplier decides. Complexity stays behind those two surfaces.",
-      "gap": "The buyer surface is a procurement console (frame demand, governance) rather than a catalogue where a hotel finds the cheapest verified price. Browsing, search, basket and drawer are not yet a premium shopping-grade experience."
+      "gap": "No requirement engine. ConsumptionForecast exists and nothing consumes it: nothing turns occupancy and guests (PAX) into a dated quantity per property, and nothing gates that requirement against the period budget. Until this exists the solver has no input, so the hotel cannot be told the cheapest plan for what it actually needs."
     },
     {
       "id": "chain.decide_approve_execute",
