@@ -19,7 +19,6 @@
     "components/v2/carrier-handoff.tsx",
     "components/v2/carrier-page-client.tsx",
     "components/v2/catalog-client.tsx",
-    "components/v2/delegated-team-audit-panel.tsx",
     "components/v2/demand-client.tsx",
     "components/v2/eta-connect-panel.tsx",
     "components/v2/fee-calculator.tsx",
