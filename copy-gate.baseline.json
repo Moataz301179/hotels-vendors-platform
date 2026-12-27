@@ -1,0 +1,9 @@
+{
+  "$comment": "Copy gate baseline — may only shrink. Regenerate with --write-baseline only after a deliberate cleanup.",
+  "counts": {
+    "components/marketing/company-pages/eta-connect-page.tsx": 1,
+    "components/marketing/company-pages/security-overview-page.tsx": 3,
+    "components/marketing/goal-proof-workflow.tsx": 2,
+    "components/marketing/security-compliance-strip.tsx": 1
+  }
+}
