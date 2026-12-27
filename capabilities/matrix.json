@@ -1,0 +1,88 @@
+{
+  "$comment": "Canonical capability matrix: which role can do what on each surface. scripts/guard-capabilities.mjs fails the build when the role lists in lib/auth/role-policy.ts drift, when the MobileCapability vocabulary in lib/mobile/workspace.ts drifts, when a capability has no English/Arabic label, or when mobile i18n labels drift from these labels. The web Account page and the HOVIN Account screen read their 'what this device can do' lists from here.",
+  "roles": {
+    "web": ["HOTEL", "SUPPLIER", "SHIPPING", "FACTORING", "ADMIN"],
+    "hovin": ["HOTEL", "SUPPLIER", "ADMIN"]
+  },
+  "surfaces": {
+    "web": {
+      "label": { "en": "HotelsVendors web workspace", "ar": "مساحة عمل HotelsVendors على الويب" },
+      "roles": {
+        "HOTEL": {
+          "can": ["requirements-plan", "group-plan", "discover-catalogue", "compare-quotes", "approve-order", "receive-goods", "invoices-eta", "cashflow"],
+          "deskOnly": []
+        },
+        "SUPPLIER": {
+          "can": ["catalogue-evidence", "respond-to-rfqs", "confirm-fulfilment", "invoices-eta", "fee-invoices"],
+          "deskOnly": []
+        },
+        "SHIPPING": {
+          "can": ["delivery-tasks", "handoff-confirmation", "shipment-evidence"],
+          "deskOnly": []
+        },
+        "FACTORING": {
+          "can": ["funding-referrals", "protected-evidence"],
+          "deskOnly": []
+        },
+        "ADMIN": {
+          "can": ["network-health", "trust-access", "catalogue-governance", "authority-policy", "audit-export"],
+          "deskOnly": []
+        }
+      }
+    },
+    "hovin": {
+      "label": { "en": "HOVIN mobile", "ar": "تطبيق HOVIN للهاتف" },
+      "roles": {
+        "HOTEL": {
+          "can": ["catalog", "create-rfq", "compare-quotes", "orders", "receive", "upload-evidence", "tracking", "delivery-code", "confirm-delivery-code", "notifications"],
+          "deskOnly": ["approve-order", "invoices-eta", "requirements-plan", "group-plan", "cashflow"]
+        },
+        "SUPPLIER": {
+          "can": ["tracking", "orders", "supplier-response", "update-stock", "notifications"],
+          "deskOnly": ["catalogue-evidence", "confirm-fulfilment", "invoices-eta", "fee-invoices"]
+        },
+        "ADMIN": {
+          "can": ["notifications"],
+          "deskOnly": ["network-health", "trust-access", "catalogue-governance", "authority-policy", "audit-export"]
+        }
+      }
+    }
+  },
+  "labels": {
+    "capabilities": {
+      "requirements-plan": { "en": "Plan requirements, norms, stock and budgets per property", "ar": "تخطيط المتطلبات والمعايير والمخزون والميزانيات لكل عقار" },
+      "group-plan": { "en": "See every property's plan and committed spend in one place", "ar": "الاطلاع على خطة كل عقار والتزاماته المالية في مكان واحد" },
+      "discover-catalogue": { "en": "Discover verified catalogue items", "ar": "استكشاف أصناف الكتالوج الموثّقة" },
+      "compare-quotes": { "en": "Compare commercial responses", "ar": "مقارنة الردود التجارية" },
+      "approve-order": { "en": "Approve orders within your authority", "ar": "اعتماد الطلبات ضمن صلاحيتك" },
+      "receive-goods": { "en": "Record goods received and variances", "ar": "تسجيل البضائع المستلمة والفروقات" },
+      "invoices-eta": { "en": "Review invoices and ETA filing state", "ar": "مراجعة الفواتير وحالة الإرسال إلى مصلحة الضرائب" },
+      "cashflow": { "en": "Track cashflow and payables", "ar": "متابعة التدفق النقدي والمستحقات" },
+      "catalogue-evidence": { "en": "Maintain catalogue evidence and stock", "ar": "تحديث أدلة الكتالوج والمخزون" },
+      "respond-to-rfqs": { "en": "Respond to assigned requests for quote", "ar": "الرد على طلبات العروض المُسندة إليك" },
+      "confirm-fulfilment": { "en": "Confirm and fulfil awarded orders", "ar": "تأكيد وتنفيذ الطلبات المُرساة" },
+      "fee-invoices": { "en": "Review platform fee invoices", "ar": "مراجعة فواتير رسوم المنصة" },
+      "delivery-tasks": { "en": "Review assigned delivery tasks", "ar": "مراجعة مهام التوصيل المُسندة" },
+      "handoff-confirmation": { "en": "Confirm controlled pickups and handoffs", "ar": "تأكيد الاستلام والتسليم المحكوم" },
+      "shipment-evidence": { "en": "Record delivery evidence and exceptions", "ar": "تسجيل أدلة التسليم والاستثناءات" },
+      "funding-referrals": { "en": "Review released funding referrals", "ar": "مراجعة إحالات التمويل المُفرج عنها" },
+      "protected-evidence": { "en": "Inspect authorised purchase evidence", "ar": "فحص أدلة الشراء المصرّح بها" },
+      "network-health": { "en": "Read network health and queues", "ar": "الاطلاع على صحة الشبكة والطوابير" },
+      "trust-access": { "en": "Review trust and access", "ar": "مراجعة الثقة والصلاحيات" },
+      "catalogue-governance": { "en": "Govern catalogue evidence", "ar": "إدارة أدلة الكتالوج" },
+      "authority-policy": { "en": "Set authority and autonomy policy", "ar": "ضبط سياسة الصلاحيات والاستقلالية" },
+      "audit-export": { "en": "Export the audit trail", "ar": "تصدير سجل التدقيق" },
+      "catalog": { "en": "Browse the hotel catalogue", "ar": "تصفّح كتالوج الفندق" },
+      "create-rfq": { "en": "Send a request for quote", "ar": "أرسل طلب عرض سعر" },
+      "orders": { "en": "Follow orders", "ar": "تابع الطلبات" },
+      "receive": { "en": "Receive and inspect deliveries", "ar": "استلم وافحص التوصيلات" },
+      "upload-evidence": { "en": "Attach receipt evidence", "ar": "أرفق أدلة الاستلام" },
+      "tracking": { "en": "Track assigned deliveries", "ar": "تتبّع التوصيلات المُسندة" },
+      "delivery-code": { "en": "Show the delivery code", "ar": "اعرض رمز التسليم" },
+      "confirm-delivery-code": { "en": "Confirm the delivery code", "ar": "أكّد رمز التسليم" },
+      "supplier-response": { "en": "Respond to assigned requests", "ar": "أجب على الطلبات المُسندة" },
+      "update-stock": { "en": "Update stock counts", "ar": "حدّث أرصدة المخزون" },
+      "notifications": { "en": "Receive activity alerts", "ar": "استلم تنبيهات النشاط" }
+    }
+  }
+}

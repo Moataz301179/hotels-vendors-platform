@@ -530,12 +530,15 @@ export function AlertsSurface({
 
 export function AccountSurface({
   account,
+  capabilities,
   onSignOut,
   onOpenDesk,
   onDeleteAccount,
   testID = "screen-account",
 }: {
   account: PhoneHome["account"];
+  /** The plan's capabilities for this phone; labels come from i18n, checked against capabilities/matrix.json. */
+  capabilities?: string[];
   onSignOut: () => void;
   onOpenDesk?: () => void;
   onDeleteAccount?: () => void;
@@ -558,6 +561,17 @@ export function AccountSurface({
         <Ionicons name="shield-checkmark-outline" size={18} color={colors.blue} />
         <T kind="caption" tone="muted">{`${t("account.role")}: ${account.role}`}</T>
       </View>
+      {capabilities ? (
+        <View style={{ gap: space.sm }} testID="account-device-capabilities">
+          <T kind="caption" tone="muted">{t("account.device")}</T>
+          {capabilities.length > 0
+            ? capabilities.map((capability) => (
+                <T key={capability} kind="body">{`• ${t(`capability.${capability}` as MessageKey)}`}</T>
+              ))
+            : <T kind="caption" tone="muted">{t("account.noCapabilities")}</T>}
+          <T kind="caption" tone="muted">{t("account.deskOnly")}</T>
+        </View>
+      ) : null}
       <View style={{ gap: space.sm }}>
         <T kind="caption" tone="muted">{t("account.language")}</T>
         <View style={{ flexDirection: "row", gap: space.sm }}>

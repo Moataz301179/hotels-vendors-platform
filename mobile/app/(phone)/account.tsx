@@ -10,6 +10,7 @@ export default function Account() {
   return (
     <AccountSurface
       account={phone.home.account}
+      capabilities={phone.home.plan.capabilities}
       onSignOut={() => {
         void phone.signOut().catch(() => undefined).finally(() => router.replace("/sign-in"));
       }}

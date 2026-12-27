@@ -50,7 +50,7 @@ export default function Review() {
   if (name === "arabic-home") return <Frame><HomeSurface home={hotelHome} review onOpenProposal={() => undefined} onOpenTask={() => undefined} testID="screen-arabic" /></Frame>;
   if (name === "work") return <Frame><WorkSurface workspace="hotel" home={hotelHome} onOpen={() => undefined} onOpenTask={() => undefined} /></Frame>;
   if (name === "alerts") return <Frame><AlertsSurface notifications={reviewNotifications} onMark={() => undefined} /></Frame>;
-  if (name === "account") return <Frame><AccountSurface account={hotelHome.account} onSignOut={() => undefined} /></Frame>;
+  if (name === "account") return <Frame><AccountSurface account={hotelHome.account} capabilities={hotelHome.plan.capabilities} onSignOut={() => undefined} /></Frame>;
   if (name === "catalog") return <CatalogSurface products={reviewProducts} query="" onQuery={() => undefined} quantity="4" onQuantity={() => undefined} onRequest={() => undefined} />;
   if (name === "quotes") return <QuotesSurface quotes={reviewQuotesForSurface} />;
   if (name === "orders") return <OrdersSurface orders={reviewOrders} onOpen={() => undefined} />;

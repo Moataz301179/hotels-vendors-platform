@@ -325,6 +325,40 @@
       "proof": [],
       "requires": "The component exists but is mounted nowhere; the marketing layout mounts Ana instead.",
       "gap": "Decision needed: restore the floating assistant, or make Ana the only entry point."
+    },
+    {
+      "id": "capability.matrix",
+      "module": "Capability matrix and Account surfaces",
+      "reason": "A person should be able to see, in their own language, what this account can do on this device and on the other one. The answer must not drift from who is actually allowed on each surface, or from what the mobile plan grants.",
+      "status": "enforced",
+      "evidence": [
+        "capabilities/matrix.json",
+        "lib/capabilities/matrix.ts",
+        "scripts/guard-capabilities.mjs",
+        "app/(app)/account/page.tsx",
+        "components/v2/device-capabilities.tsx",
+        "mobile/app/(phone)/account.tsx",
+        "mobile/src/screens/surfaces.tsx"
+      ],
+      "proof": [
+        "tests/p0/capability-matrix.spec.ts"
+      ],
+      "requires": "The matrix roles equal lib/auth/role-policy.ts (web: HOTEL, SUPPLIER, SHIPPING, FACTORING, ADMIN; HOVIN: HOTEL, SUPPLIER, ADMIN); every capability has English and Arabic labels; mobile i18n matches the matrix; the mobile plan grants no capability outside its role's matrix list; every web role reaches /account."
+    },
+    {
+      "id": "pilot.scorecard",
+      "module": "8-week pilot scorecard",
+      "reason": "A free pilot must be stopped by arithmetic, not optimism. The six success criteria and the kill criteria are fixed before any hotel is contacted, so the pilot cannot be extended on a feeling.",
+      "status": "partial",
+      "evidence": [
+        "lib/pilot/scorecard.ts",
+        "docs/pilot/PILOT-2026-12.md"
+      ],
+      "proof": [
+        "tests/p0/pilot-scorecard.spec.ts"
+      ],
+      "requires": "evaluatePilot reports success only when at least 2 properties pass all six criteria and no kill criterion has fired; a kill criterion fires only from the week it is due.",
+      "gap": "The scorecard and the plan exist, but the pilot has not started: no hotel contacted, no data permission, no weekly metrics entered."
     }
   ]
 }

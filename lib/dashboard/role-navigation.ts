@@ -5,6 +5,7 @@ export type NavigationItem = { href: string; label: string; icon: NavigationIcon
 export type NavigationGroup = { label: string; items: NavigationItem[] };
 
 const sharedAccount: NavigationItem[] = [
+  { href: '/account', label: 'Account', icon: 'profile' },
   { href: '/onboarding', label: 'Organization profile', icon: 'profile' },
   { href: '/onboarding/readiness', label: 'Financing readiness', icon: 'readiness' },
   { href: '/security', label: 'Security & access', icon: 'security' },
@@ -33,7 +34,7 @@ const navigation: Record<WorkspaceRole, NavigationGroup[]> = {
   ADMIN: [
     { label: 'Network controls', items: [{ href: '/dashboard', label: 'Control overview', icon: 'home' }, { href: '/admin?mode=operations', label: 'Orders & operations', icon: 'approval' }, { href: '/admin', label: 'Access & governance', icon: 'governance' }, { href: '/admin?mode=register', label: 'Contracting register', icon: 'catalogue' }, { href: '/audit', label: 'Audit trail', icon: 'audit' }, { href: '/funding/network', label: 'Funder network register', icon: 'evidence' }] },
     { label: 'Finance', items: [{ href: '/invoices', label: 'Invoices', icon: 'invoice' }, { href: '/payables', label: 'Accounts payable', icon: 'funding' }, { href: '/cashflow', label: 'Cashflow', icon: 'insights' }] },
-    { label: 'Organization', items: [{ href: '/security', label: 'Security & access', icon: 'security' }] },
+    { label: 'Organization', items: [{ href: '/account', label: 'Account', icon: 'profile' }, { href: '/security', label: 'Security & access', icon: 'security' }] },
   ],
 };
 
