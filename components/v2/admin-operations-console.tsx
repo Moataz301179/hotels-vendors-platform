@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { requestJson } from '@/lib/v2-http';
 import { OrderDrawer } from '@/components/v2/order-drawer';
+import { Chip } from '@/components/ops/primitives';
 
 /**
  * The administrator desk.
@@ -112,10 +113,21 @@ type SupplierRow = {
 type ToolCheck = { id: string; label: string; state: 'PASS' | 'FAIL' | 'UNKNOWN'; evidence: string };
 type ToolResult = { decision: 'VERIFIED' | 'REJECTED' | 'ESCALATE'; summary: string; checks: ToolCheck[] };
 
-type Tab = 'monitor' | 'autonomy' | 'orders' | 'returns' | 'users' | 'suppliers';
+type AutopilotAlert = {
+  id: string;
+  severity: 'critical' | 'warning';
+  title: string;
+  detail: string;
+  count: number;
+  oldestHours: number;
+  href: string;
+};
+
+type Tab = 'monitor' | 'alerts' | 'autonomy' | 'orders' | 'returns' | 'users' | 'suppliers';
 
 const tabs: Array<{ id: Tab; label: string }> = [
   { id: 'monitor', label: 'Monitor' },
+  { id: 'alerts', label: 'Alerts' },
   { id: 'autonomy', label: 'Autonomy' },
   { id: 'suppliers', label: 'Suppliers' },
   { id: 'orders', label: 'Orders' },
@@ -155,6 +167,7 @@ export function AdminOperationsConsole() {
   const [returns, setReturns] = useState<ReturnRow[] | null>(null);
   const [users, setUsers] = useState<UserRow[] | null>(null);
   const [suppliers, setSuppliers] = useState<SupplierRow[] | null>(null);
+  const [alerts, setAlerts] = useState<AutopilotAlert[] | null>(null);
   const [toolResults, setToolResults] = useState<Record<string, ToolResult>>({});
   const [toolBusy, setToolBusy] = useState('');
   const [authority, setAuthority] = useState<{ id: string; action: 'SUSPEND' | 'REINSTATE' | 'REMOVE' } | null>(null);
@@ -196,6 +209,19 @@ export function AdminOperationsConsole() {
   const loadTab = useCallback(async (next: Tab, search: string, state: string) => {
     if (next === 'monitor') return loadMonitor();
     if (next === 'autonomy') return loadAutonomy();
+    if (next === 'alerts') {
+      setLoading(true);
+      try {
+        const result = await requestJson<{ alerts: AutopilotAlert[] }>('/api/v2/admin/alerts');
+        setAlerts(result.alerts);
+        setError('');
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : 'Unable to read the autopilot alerts.');
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
     setLoading(true);
     try {
       const params = new URLSearchParams({ view: next });
@@ -349,6 +375,39 @@ export function AdminOperationsConsole() {
             </div>
           </>
         ) : null
+      ) : null}
+
+      {tab === 'alerts' ? (
+        alerts === null ? (
+          <p className="workspace-empty" role="status">Reading the network for exceptions…</p>
+        ) : alerts.length === 0 ? (
+          <p className="workspace-empty">Nothing needs attention. No approval, return, listing or delivery has passed its threshold.</p>
+        ) : (
+          <>
+            <p className="admin-ops-stamp">
+              The autopilot watches the records and raises what has passed its threshold. It reports only — a person acts on the link.
+            </p>
+            <ul className="admin-ops-decisions">
+              {alerts.map((alert) => (
+                <li key={alert.id}>
+                  <span className="admin-ops-thumb" aria-hidden="true" />
+                  <div>
+                    <strong>{alert.title}</strong>
+                    <small className="muted">{alert.detail}</small>
+                    <small className="muted">
+                      {alert.count} record{alert.count === 1 ? '' : 's'}
+                      {alert.oldestHours > 0 ? ` · oldest ${alert.oldestHours}h` : ''}
+                    </small>
+                  </div>
+                  <div style={{ display: 'grid', gap: 6, justifyItems: 'end' }}>
+                    <Chip label={alert.severity} />
+                    <a className="btn btn-ghost" href={alert.href}>Open</a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
       ) : null}
 
       {tab === 'autonomy' ? (

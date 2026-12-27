@@ -226,11 +226,25 @@
       "id": "autopilot.monitoring",
       "module": "Autopilot and alerting",
       "reason": "A platform that runs without operators must watch itself and raise an alert before a person notices a failure.",
-      "status": "missing",
-      "evidence": [],
-      "proof": [],
-      "requires": "No surface exists. Library references only.",
-      "gap": "Not built. Needs the owner's definition of what it decides and what it alerts on."
+      "status": "partial",
+      "evidence": [
+        "lib/admin/autopilot.ts",
+        "app/api/v2/admin/alerts/route.ts",
+        "components/v2/admin-operations-console.tsx"
+      ],
+      "proof": [
+        "tests/p0/autopilot.spec.ts"
+      ],
+      "requires": "Thresholds live in one policy; the autopilot reports and never mutates a record.",
+      "gap": "The alerts surface exists and is thresholded, but nothing runs it on a schedule and no channel notifies a person outside the app.",
+      "live": [
+        {
+          "url": "/api/v2/admin/alerts",
+          "expect": [
+            401
+          ]
+        }
+      ]
     },
     {
       "id": "assistant.in_app",
