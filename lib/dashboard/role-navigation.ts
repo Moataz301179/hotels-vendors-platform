@@ -14,7 +14,7 @@ const navigation: Record<WorkspaceRole, NavigationGroup[]> = {
   HOTEL: [
     { label: 'Hotel operations', items: [{ href: '/dashboard', label: 'Today', icon: 'home' }, { href: '/workspace/marketplace', label: 'Source supplies', icon: 'search' }, { href: '/orders?view=approval', label: 'Approvals', icon: 'approval' }, { href: '/orders?view=receiving', label: 'Receiving', icon: 'receipt' }] },
     { label: 'Finance and control', items: [{ href: '/invoices', label: 'Invoices', icon: 'invoice' }, { href: '/payables', label: 'Accounts payable', icon: 'funding' }, { href: '/funding', label: 'Funding records', icon: 'funding' }, { href: '/cashflow', label: 'Cashflow', icon: 'insights' }] },
-    { label: 'Plan and control', items: [{ href: '/intelligence', label: 'Market Compass', icon: 'insights' }, { href: '/connections', label: 'Connections & Data', icon: 'catalogue' }, { href: '/demand-aggregation', label: 'Volume planning', icon: 'planning' }] },
+    { label: 'Plan and control', items: [{ href: '/intelligence', label: 'Market Compass', icon: 'insights' }, { href: '/connections', label: 'Connections & Data', icon: 'catalogue' }, { href: '/hotel/integration', label: 'Hotel system integration', icon: 'evidence' }, { href: '/demand-aggregation', label: 'Volume planning', icon: 'planning' }] },
     { label: 'Organization', items: sharedAccount },
   ],
   SUPPLIER: [
