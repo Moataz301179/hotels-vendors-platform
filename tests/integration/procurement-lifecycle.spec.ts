@@ -413,11 +413,11 @@ describe('procurement lifecycle against the isolated database', () => {
     expect(receiptResponse.status).toBe(201);
     const feeDocument = await prisma.supplierFeeInvoice.findFirstOrThrow({ where: { orderId: order.id } });
     expect({ supplierId: feeDocument.supplierId, feeBase: Number(feeDocument.feeBase), appliedRate: Number(feeDocument.appliedRate), feeAmount: Number(feeDocument.feeAmount), currency: feeDocument.currency })
-      .toEqual({ supplierId, feeBase: 400, appliedRate: 1, feeAmount: 4, currency: 'EGP' });
+      .toEqual({ supplierId, feeBase: 400, appliedRate: 2, feeAmount: 8, currency: 'EGP' });
     asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
     const supplierFees = await listSupplierFeeInvoices();
     expect(supplierFees.status).toBe(200);
-    await expect(supplierFees.json()).resolves.toMatchObject({ invoices: [expect.objectContaining({ id: feeDocument.id, feeBase: '400', feeAmount: '4' })] });
+    await expect(supplierFees.json()).resolves.toMatchObject({ invoices: [expect.objectContaining({ id: feeDocument.id, feeBase: '400', feeAmount: '8' })] });
     asActor({ id: ids.buyer, tenantId: ids.hotelTenant, platformRole: 'HOTEL', role: 'GM', departmentId });
     expect((await listSupplierFeeInvoices()).status).toBe(403);
     const hotelOrders = await listOrders(new Request('https://hotelsvendors.test/api/v2/orders'));
