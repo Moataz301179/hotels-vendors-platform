@@ -18,9 +18,6 @@ import Link from "next/link";
 import { CinemaPlate } from "./cinema-plate";
 
 import { SOLVER_DEMO_RUN } from "./solver-demo-run";
-// The published certificate, read at build time so the figures on the page and
-// the figures a visitor can fetch are the same numbers, never hand-copied.
-import solverProof from "../../public/proof/solver-demo-run.json";
 import styles from "./home-solver-motion.module.css";
 
 type Locale = "en" | "ar";
@@ -95,16 +92,6 @@ const COPY = {
       },
     ],
     presetNote: "A preset changes quantities only. Unit prices and supplier awards stay the recorded engine run.",
-    provenanceLabel: "How the plan is produced",
-    provenanceText:
-      "The engine is given a bounded pool and nothing else: products, demand per period, opening stock, par minimums, storage ceilings, every supplier offer and tier, and the budget. It returns the cheapest plan that satisfies all of them — proved optimal, not estimated. The certificate recomputes the objective independently, so the result can be checked rather than trusted.",
-    provenancePool: "The pool this run was given",
-    factRecords: "records admitted",
-    factOffers: "supplier offers",
-    factTiers: "price tiers",
-    factChecks: "constraints checked",
-    factGap: "optimality gap",
-    provenanceLink: "Read the certificate",
   },
   ar: {
     title: "تعود الخطة ضمن ميزانيتك ومخزونك وموعد تسليمك.",
@@ -175,16 +162,6 @@ const COPY = {
       },
     ],
     presetNote: "الإعداد المسبق يغيّر الكميات فقط. أسعار الوحدات وترسيات الموردين من التشغيل المسجّل.",
-    provenanceLabel: "كيف تُنتج الخطة",
-    provenanceText:
-      "تُعطى الأداة مجموعة محدودة لا أكثر: الأصناف، والطلب لكل فترة، والمخزون الافتتاحي، والحد الأدنى للمخزون، وسقف التخزين، وكل عروض الموردين وشرائح الأسعار، والميزانية. وتعيد أرخص خطة تستوفي كل ذلك — مُثبتة الأمثلية لا مُقدّرة. تعيد الشهادة حساب الهدف بشكل مستقل، فيمكن التحقق من النتيجة بدل الثقة بها.",
-    provenancePool: "المجموعة التي أُعطيت لهذا التشغيل",
-    factRecords: "سجلًا مقبولًا",
-    factOffers: "عرض مورد",
-    factTiers: "شريحة سعرية",
-    factChecks: "قيدًا مفحوصًا",
-    factGap: "فجوة الأمثلية",
-    provenanceLink: "اطّلع على الشهادة",
   },
 } as const;
 
@@ -542,24 +519,6 @@ export function HomeSolverMotion({
             <Link className={styles.create} href="/register?type=hotel">
               {t.createAccount}
             </Link>
-          </div>
-
-          {/* Credibility, not decoration: the figure above is only meaningful if
-              a reader can check where it came from. The certificate is served
-              as a public JSON file so it can be fetched and inspected. */}
-          <div className={styles.provenance}>
-            <span className={styles.provenanceLabel}>{t.provenanceLabel}</span>
-            <p>{t.provenanceText}</p>
-            <div className={styles.provenanceFacts} aria-label={t.provenancePool}>
-              <span><strong>{solverProof.counts.input}</strong> {t.factRecords}</span>
-              <span><strong>{solverProof.offerCount}</strong> {t.factOffers}</span>
-              <span><strong>{solverProof.tierCount}</strong> {t.factTiers}</span>
-              <span><strong>{solverProof.checks}</strong> {t.factChecks}</span>
-              <span><strong>{solverProof.certificate.gap}</strong> {t.factGap}</span>
-            </div>
-            <a className="hv-inline-link" href="/proof/solver-demo-run.json" target="_blank" rel="noreferrer">
-              {t.provenanceLink} →
-            </a>
           </div>
           <span className={styles.srOnly} aria-live="polite">{announce}</span>
         </div>

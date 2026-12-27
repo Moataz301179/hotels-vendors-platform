@@ -86,15 +86,15 @@ export function HomeCinematicHero() {
       <div className={styles.content}>
         <h1 id="cinema-title" className={styles.title}>
           {T(
-            "The lowest verified price, found for you.",
-            "أقل سعر موثّق، نجده لك.",
+            "Control your margins. Accelerate your cash flow.",
+            "تحكّم في هوامشك. سرّع تدفّقك النقدي.",
           )}
         </h1>
 
         <p className={styles.lead}>
           {T(
-            "Tell it what the hotel needs. It prices the verified suppliers against each other, brings back the cheapest, and covers the payment. You approve one number.",
-            "قل له ما يحتاجه الفندق. يسعّر الموردين الموثّقين مقابل بعضهم، ويعيد أرخص سعر، ويغطي الدفع. أنت توافق على رقم واحد.",
+            "Protected spend for hotels. Faster cash for suppliers. One verified commercial record from request to settlement.",
+            "إنفاق محمي للفنادق، ونقد أسرع للموردين، وسجل تجاري واحد موثّق من الطلب إلى التسوية.",
           )}
         </p>
 

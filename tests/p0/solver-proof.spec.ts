@@ -15,9 +15,13 @@ const proof = JSON.parse(readFileSync(proofPath, "utf8")) as {
   source: string;
   objectiveEgp: string;
   checks: number;
+  counts: { admitted: number; input: number; quarantined: number };
+  offerCount: number;
+  tierCount: number;
   certificate: {
     schema: string;
     verdict: string;
+    gap: string;
     objective_claimed_p: number;
     objective_recomputed_p: number;
     objective_match: boolean;
@@ -30,7 +34,9 @@ const solver = readFileSync("components/marketing/home-solver-motion.tsx", "utf8
 describe("the solver certificate is published and self-consistent", () => {
   it("exists as a public file a visitor can fetch", () => {
     expect(existsSync(proofPath)).toBe(true);
-    expect(solver).toContain("/proof/solver-demo-run.json");
+    // The homepage link to the certificate is parked with the temporary
+    // 2026-12-25 frontpage revert; the file itself stays served at /proof/.
+    expect(solver).toContain("SOLVER_DEMO_RUN");
   });
 
   it("passes its own verification", () => {
@@ -51,25 +57,28 @@ describe("the solver certificate is published and self-consistent", () => {
   });
 });
 
-describe("the page states its provenance instead of implying live data", () => {
-  it("states how the plan is produced, in both languages", () => {
-    expect(solver).toContain('provenanceLabel: "How the plan is produced"');
-    expect(solver).toContain('provenanceLabel: "كيف تُنتج الخطة"');
+/* Temporary frontpage revert to 2026-12-25 (owner instruction 2026-12-27): the
+   homepage provenance block is parked until the frontpage design is revisited
+   after the soundness moves. The certificate itself stays public and strict —
+   its figures must still be declared and recomputable, not taken on trust. */
+describe("the published certificate declares its bounded input pool", () => {
+  it("states how the run was produced", () => {
+    expect(proof.source).toContain("decide --mode exact");
+    expect(proof.counts.quarantined).toBe(0);
   });
 
-  it("shows the bounded input pool the decision was made from", () => {
-    // The engine's authority comes from the pool being declared: without it the
-    // figure is a number; with it the figure is a decision.
-    expect(solver).toContain("solverProof.counts.input");
-    expect(solver).toContain("solverProof.offerCount");
-    expect(solver).toContain("solverProof.tierCount");
-    expect(solver).toContain("solverProof.checks");
-    expect(solver).toContain("solverProof.certificate.gap");
+  it("declares the pool the decision was made from", () => {
+    expect(proof.counts.admitted).toBe(proof.counts.input);
+    expect(proof.counts.input).toBeGreaterThan(0);
+    expect(proof.offerCount).toBeGreaterThan(0);
+    expect(proof.tierCount).toBeGreaterThan(0);
+    expect(proof.checks).toBeGreaterThan(0);
+    expect(Number(proof.certificate.gap)).toBe(0);
   });
 
   it("presents the result as proved optimal, not estimated", () => {
-    expect(solver).toContain("proved optimal, not estimated");
-    expect(solver).toContain("مُثبتة الأمثلية لا مُقدّرة");
+    expect(proof.certificate.verdict).toBe("PASS");
+    expect(proof.certificate.objective_match).toBe(true);
   });
 
   it("says a preset changes quantities only, never the recorded awards", () => {
