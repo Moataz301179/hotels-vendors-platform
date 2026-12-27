@@ -14,6 +14,7 @@ assertion.
 | 6 | Homepage spine order was changed by design work | Restored to the approved order and pinned by `tests/p0/homepage-approved-story.spec.ts` | **Closed today** |
 
 | 7 | Dated property requirements and period-budget gate | Working tree based on `70d34d6ab`. Room and guest demand, net supply and funding decisions: `lib/requirements/engine.ts`, `lib/requirements/plan.ts`. API and page: `app/api/v2/properties/[propertyId]/requirements/route.ts`, `app/(app)/properties/[propertyId]/requirements/page.tsx`. | **Locally verified; production pending.** Fixtures and refusal tests: `tests/p0/property-requirements.spec.ts`. Build, counts, migration and PM2 evidence: `docs/release-readiness/evidence/row-7/`. Next: release the migration and code together, supply dated property records and verify an authenticated plan. |
+| 8 | The plan ignores FX, inflation and any savings target | Zero occurrences of `exchangeRate`/`fxRate`/`forex` in the schema or the requirement engine; zero occurrences of `inflation`. `budgetGate` compares only when the budget currency **exactly equals** the product currency (`plan.ts:58`), so an EGP budget against a USD-priced product yields "evidence incomplete" rather than a converted figure. There is no should-cost baseline: the solver reports "Savings vs should-cost: insufficient history" | **Open.** Three separate absences: no rate, no index, no baseline. In an economy where the pound moves and hotels earn in FX, "cheapest" is computed on static prices |
 
 ## Standing rule
 
