@@ -24,7 +24,6 @@
     "components/v2/eta-connect-panel.tsx",
     "components/v2/fee-calculator.tsx",
     "components/v2/funding-client.tsx",
-    "components/v2/funding-evidence.tsx",
     "components/v2/hotel-integration-client.tsx",
     "components/v2/intelligence-client.tsx",
     "components/v2/order-drawer.tsx",
