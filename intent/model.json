@@ -1,0 +1,128 @@
+{
+  "$comment": "The product's reasons, as checked statements. Each invariant states what a module is FOR and what must stay true. `evidence` names the file that implements it; `proof` names the test that would fail if it stopped being true. scripts/guard-intent.mjs fails the build when a claim marked `enforced` loses its evidence. This is the semantic layer the design contract cannot cover.",
+  "invariants": [
+    {
+      "id": "solver.exact",
+      "module": "Solver / decision compass",
+      "reason": "A hotel decision must be the provably optimal plan over a declared pool, not an estimate or a demonstration.",
+      "status": "enforced",
+      "evidence": [
+        "public/proof/solver-demo-run.json",
+        "components/marketing/home-solver-motion.tsx"
+      ],
+      "proof": ["tests/p0/solver-proof.spec.ts"],
+      "requires": "The published certificate must recompute the claimed objective (gap 0) and the page must state the bounded pool it decided from."
+    },
+    {
+      "id": "audit.per_account",
+      "module": "Audit and assurance",
+      "reason": "Every account — company, hotel, supplier — must review, recall and export its own history without asking the platform.",
+      "status": "enforced",
+      "evidence": [
+        "app/api/v2/activity/route.ts",
+        "components/v2/tenant-activity.tsx",
+        "app/api/v2/audit/export/route.ts"
+      ],
+      "proof": ["tests/p0/audit-export.spec.ts"],
+      "requires": "Self-service reads are scoped to the actor's own tenant; the export carries previousHash and hash so a chain can be recomputed."
+    },
+    {
+      "id": "supplier.verified_by_tools",
+      "module": "Supplier verification",
+      "reason": "Verification is evidence produced by tools, not an administrator clicking approve. The administrator keeps authority to suspend or remove.",
+      "status": "enforced",
+      "evidence": [
+        "lib/suppliers/verification-tools.ts",
+        "app/api/v2/admin/suppliers/[id]/verify/route.ts",
+        "app/api/v2/admin/suppliers/[id]/authority/route.ts"
+      ],
+      "proof": ["tests/p0/supplier-verification-tools.spec.ts"],
+      "requires": "An uncertain check escalates; it never passes as verified. Reinstating an account can never mark it verified."
+    },
+    {
+      "id": "autonomy.thresholded",
+      "module": "Autonomy policy",
+      "reason": "The platform decides inside written limits and only escalates what falls outside them, so the human is the exception rather than the throughput.",
+      "status": "partial",
+      "evidence": ["lib/admin/autonomy.ts", "app/api/v2/admin/autonomy/route.ts"],
+      "proof": ["tests/p0/admin-autonomy.spec.ts"],
+      "requires": "Every applied decision is audited with the rule that fired. Running unattended on a schedule is NOT yet enabled.",
+      "gap": "The policy runs only when a person presses the button. Scheduled unattended execution is the remaining distance to 'no operators'."
+    },
+    {
+      "id": "operator.network_state",
+      "module": "Administrator desk",
+      "reason": "Whoever operates the network must see what is waiting for a person, what failed, and what the machine already decided.",
+      "status": "enforced",
+      "evidence": ["lib/admin/operations.ts", "components/v2/admin-operations-console.tsx"],
+      "proof": ["tests/p0/admin-operations.spec.ts"],
+      "requires": "Counts are read from records, never estimated; order and return reads stay inside the managed hotel-tenant set."
+    },
+    {
+      "id": "tenant.isolation",
+      "module": "Isolation",
+      "reason": "One organization must never read another's commercial record. Cross-tenant access is only a platform administrator acting on the tenants it manages.",
+      "status": "enforced",
+      "evidence": ["lib/admin/operations.ts", "app/api/v2/orders/route.ts", "app/api/v2/orders/[orderId]/route.ts"],
+      "proof": ["tests/p0/admin-operations.spec.ts", "tests/p0/hovin-phone.spec.ts"],
+      "requires": "Tenant filters are resolved from the session, never from a client-supplied parameter."
+    },
+    {
+      "id": "surface.structure",
+      "module": "Operational surfaces",
+      "reason": "Every record screen must share one vocabulary — one header, ordered rows, a stated count, two empty states, status not carried by colour.",
+      "status": "partial",
+      "evidence": ["components/ops/primitives.tsx", "design-gate.allowlist.json"],
+      "proof": ["tests/p0/design-gate.spec.ts"],
+      "requires": "New invented structure fails the build.",
+      "gap": "21 surfaces are still on the migration allowlist."
+    },
+    {
+      "id": "mobile.admin_workspace",
+      "module": "HOVIN mobile",
+      "reason": "An administrator must operate inside the app, not be handed off to a browser for every tab.",
+      "status": "enforced",
+      "evidence": ["lib/mobile/workspace.ts", "mobile/app/(phone)/admin.tsx"],
+      "proof": ["mobile/src/navigation/admin-tabs.spec.ts"],
+      "requires": "Only carrier and funder accounts use the desk handoff."
+    },
+    {
+      "id": "account.deletion",
+      "module": "Account lifecycle",
+      "reason": "Apple 5.1.1(v): an account created in the app must be deletable in the app.",
+      "status": "enforced",
+      "evidence": ["app/api/v2/me/route.ts", "mobile/src/screens/surfaces.tsx"],
+      "proof": ["tests/p0/account-deletion.spec.ts"],
+      "requires": "Two-tap confirmation, anonymisation in place, session ended everywhere, audited."
+    },
+    {
+      "id": "homepage.approved_spine",
+      "module": "Marketing homepage",
+      "reason": "The page order is the product argument and was approved by the owner; design work must not reorder it.",
+      "status": "enforced",
+      "evidence": ["components/marketing/homepage-editorial.tsx"],
+      "proof": ["tests/p0/homepage-approved-story.spec.ts"],
+      "requires": "hero → systems strip → HOVIN → solver → cost → governance → help line → finale."
+    },
+    {
+      "id": "autopilot.monitoring",
+      "module": "Autopilot and alerting",
+      "reason": "A platform that runs without operators must watch itself and raise an alert before a person notices a failure.",
+      "status": "missing",
+      "evidence": [],
+      "proof": [],
+      "requires": "No surface exists. Library references only.",
+      "gap": "Not built. Needs the owner's definition of what it decides and what it alerts on."
+    },
+    {
+      "id": "assistant.in_app",
+      "module": "AI assistant",
+      "reason": "The in-app assistant answers a customer's question in context; Ana is a WhatsApp channel, not a replacement.",
+      "status": "missing",
+      "evidence": ["components/Assistant.tsx"],
+      "proof": [],
+      "requires": "The component exists but is mounted nowhere; the marketing layout mounts Ana instead.",
+      "gap": "Decision needed: restore the floating assistant, or make Ana the only entry point."
+    }
+  ]
+}
