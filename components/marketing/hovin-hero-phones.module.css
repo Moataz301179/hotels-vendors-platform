@@ -288,9 +288,12 @@
 .nav span {
   padding: 6px 2px;
   color: var(--hv-text-secondary);
-  font-size: 15px;
+  /* Three labels share ~195px of phone width; 15px clipped "Catalogue" and
+     "Evidence" outside their cells (text-overflow gate, owner-reported). */
+  font-size: 12px;
   font-weight: 700;
   text-align: center;
+  white-space: nowrap;
 }
 
 .nav span:first-child {
