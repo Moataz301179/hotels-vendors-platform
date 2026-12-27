@@ -23,8 +23,28 @@ const dryRun = process.argv.includes("--dry-run");
 const repo = process.cwd();
 
 const run = (command, args) => execFileSync(command, args, { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
-const gh = (...args) => run("gh", args);
 const sleep = (ms) => execFileSync("sleep", [String(ms / 1000)], { stdio: "ignore" });
+
+/**
+ * The runner's own network drops connections to api.github.com
+ * ("read: connection reset by peer"). That is not a check failure and must not
+ * abort a release, so every read retries with backoff.
+ */
+const gh = (...args) => {
+  const attempts = 6;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return run("gh", args);
+    } catch (error) {
+      const message = String(error.stderr ?? error.message ?? "");
+      const transient = /connection reset|timed out|TLS handshake|502|503|504|Could not resolve/i.test(message);
+      if (!transient || attempt === attempts) throw error;
+      console.log(`gh ${args[0]} ${args[1] ?? ""} failed (attempt ${attempt}); retrying`);
+      sleep(5_000 * attempt);
+    }
+  }
+  throw new Error("unreachable");
+};
 
 const sha = run("git", ["rev-parse", "HEAD"]);
 const short = sha.slice(0, 9);

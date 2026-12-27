@@ -4,6 +4,16 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, FileSpreadsheet, RotateCcw, Server, ShieldCheck, XCircle } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
 import styles from './hotel-integration.module.css';
+import { Chip, OpsEmpty, OpsTable, type OpsColumn } from '@/components/ops/primitives';
+
+const connectorColumns: OpsColumn[] = [
+  { key: 'adapter', label: 'Adapter' },
+  { key: 'status', label: 'Status' },
+  { key: 'config', label: 'Configuration' },
+  { key: 'lastSync', label: 'Last sync' },
+  { key: 'error', label: 'Error' },
+  { key: 'action', label: 'Action' },
+];
 
 type Connector = {
   id: string;
@@ -91,26 +101,33 @@ export function HotelIntegrationClient() {
         </div>
         <Server size={24} aria-hidden="true" />
       </div>
-      {loading ? <p className={styles.empty} role="status">Loading connectors…</p> : connectors.length ? (
-        <div className={styles.table}>
-          <table className="table">
-            <thead><tr><th>Adapter</th><th>Status</th><th>Config</th><th>Last sync</th><th>Error</th><th>Action</th></tr></thead>
-            <tbody>
-              {connectors.map(c => (
-                <tr key={c.id}>
-                  <td><span className={`chip ${c.status === 'ACTIVE' ? styles.chipActive : styles.chipPending}`}>{c.adapterType}</span></td>
-                  <td>{c.status}</td>
-                  <td className={styles.config}>{JSON.stringify(c.config)}</td>
-                  <td>{c.lastSyncAt ? new Date(c.lastSyncAt).toLocaleString('en-EG') : 'Never'}</td>
-                  <td>{c.lastError ?? '—'}</td>
-                  <td><button className="btn btn-ghost" onClick={() => void handleSync(c.id)}><RotateCcw size={16} /> Sync (stub)</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {loading ? (
+        <p className="ops-toolbar-summary" role="status">Loading connectors…</p>
       ) : (
-        <p className={styles.empty}>No connectors configured. Add a connector via Admin → Contracting register.</p>
+        <OpsTable
+          columns={connectorColumns}
+          rows={connectors.map((c) => ({
+            key: c.id,
+            cells: {
+              adapter: <Chip label={c.adapterType} tone={c.status === 'ACTIVE' ? 'positive' : 'warning'} />,
+              status: <span className="muted">{c.status.toLowerCase()}</span>,
+              config: <small className="muted">{JSON.stringify(c.config)}</small>,
+              lastSync: c.lastSyncAt ? new Date(c.lastSyncAt).toLocaleString('en-GB') : <span className="muted">Never</span>,
+              error: c.lastError ?? <span className="muted">—</span>,
+              action: (
+                <button className="btn btn-ghost" type="button" onClick={() => void handleSync(c.id)}>
+                  <RotateCcw size={16} /> Sync (stub)
+                </button>
+              ),
+            },
+          }))}
+          empty={
+            <OpsEmpty
+              title="No connectors configured"
+              hint="A connector is added from the administrator desk once a property provides PMS or ERP credentials."
+            />
+          }
+        />
       )}
     </section>
 
