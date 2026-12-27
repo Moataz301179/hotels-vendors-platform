@@ -48,10 +48,16 @@ Everything an operational screen needs is in `components/ops/primitives.tsx`.
 - `sanctioned` — the shared primitives that may render record markup.
 - `migrating` — screens not yet converted. **A ratchet: it may only shrink.**
 
+A **record list** and a **data table** are different objects. A record list
+(orders, invoices, returns) must use `OpsTable`. A genuine data table — a
+computed breakdown or comparison, carrying a `<caption>` and `scope="row"`
+headers — is recognised as such and is not forced into the record primitive,
+because that would lose its semantics.
+
 The build fails when:
 
-- a file outside those lists renders its own `<table>` or uses
-  `workspace-page-header`;
+- a file outside those lists renders its own record `<table>` (one without a
+  caption and row headers) or uses `workspace-page-header`;
 - a listed file no longer violates a rule (a stale entry — remove it).
 
 To migrate a screen: import the primitives, delete the hand-written markup,

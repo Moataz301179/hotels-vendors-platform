@@ -19,7 +19,6 @@
     "components/v2/carrier-page-client.tsx",
     "components/v2/catalog-client.tsx",
     "components/v2/demand-client.tsx",
-    "components/v2/fee-calculator.tsx",
     "components/v2/funding-client.tsx",
     "components/v2/hotel-integration-client.tsx",
     "components/v2/intelligence-client.tsx",

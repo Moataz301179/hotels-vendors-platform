@@ -39,8 +39,16 @@ try {
 const sanctioned = new Set(allowlist.sanctioned ?? []);
 const migrating = new Set(allowlist.migrating ?? []);
 
+/**
+ * A record list must use OpsTable. A genuine data table — one with a caption
+ * and row headers — is a different object (a computed breakdown, a comparison),
+ * and forcing it into the record primitive would lose its semantics. Those are
+ * recognised by carrying both `caption` and `scope="row"`.
+ */
+const isDataTable = (source) => /<caption/.test(source) && /scope="row"/.test(source);
+
 const RULES = [
-  { id: "raw-table", pattern: /<table[\s>]/, message: "renders its own <table> instead of OpsTable" },
+  { id: "raw-table", pattern: /<table[\s>]/, message: "renders its own <table> instead of OpsTable", unless: isDataTable },
   { id: "legacy-header", pattern: /workspace-page-header/, message: "builds its own page header instead of OpsHeader" },
 ];
 
@@ -74,7 +82,7 @@ for (const file of files) {
   const rel = relative(root, file).split("\\").join("/");
   if (sanctioned.has(rel)) continue;
   const source = readFileSync(file, "utf8");
-  const hits = RULES.filter((rule) => rule.pattern.test(source));
+  const hits = RULES.filter((rule) => rule.pattern.test(source) && !(rule.unless && rule.unless(source)));
   if (hits.length > 0) {
     if (migrating.has(rel)) continue;
     violations.push({ file: rel, rules: hits.map((rule) => rule.id), detail: hits.map((rule) => rule.message) });
