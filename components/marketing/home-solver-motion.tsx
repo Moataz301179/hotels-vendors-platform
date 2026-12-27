@@ -92,6 +92,10 @@ const COPY = {
       },
     ],
     presetNote: "A preset changes quantities only. Unit prices and supplier awards stay the recorded engine run.",
+    provenanceLabel: "Where these numbers come from",
+    provenanceText:
+      "A recorded engine run — seed 42, 8 products, 3 periods. 103 constraints checked, 0 violations. The certificate recomputes the same objective the engine claimed, so the plan can be checked rather than trusted.",
+    provenanceLink: "Read the certificate",
   },
   ar: {
     title: "تعود الخطة ضمن ميزانيتك ومخزونك وموعد تسليمك.",
@@ -162,6 +166,10 @@ const COPY = {
       },
     ],
     presetNote: "الإعداد المسبق يغيّر الكميات فقط. أسعار الوحدات وترسيات الموردين من التشغيل المسجّل.",
+    provenanceLabel: "من أين جاءت هذه الأرقام",
+    provenanceText:
+      "تشغيل مسجّل للمحرك — بذرة ٤٢، ٨ أصناف، ٣ فترات. تم فحص ١٠٣ قيود، دون أي مخالفة. تعيد الشهادة حساب نفس الهدف الذي أعلنه المحرك، فيمكن التحقق من الخطة بدل الثقة بها.",
+    provenanceLink: "اطّلع على الشهادة",
   },
 } as const;
 
@@ -519,6 +527,17 @@ export function HomeSolverMotion({
             <Link className={styles.create} href="/register?type=hotel">
               {t.createAccount}
             </Link>
+          </div>
+
+          {/* Credibility, not decoration: the figure above is only meaningful if
+              a reader can check where it came from. The certificate is served
+              as a public JSON file so it can be fetched and inspected. */}
+          <div className={styles.provenance}>
+            <span className={styles.provenanceLabel}>{t.provenanceLabel}</span>
+            <p>{t.provenanceText}</p>
+            <a className="hv-inline-link" href="/proof/solver-demo-run.json" target="_blank" rel="noreferrer">
+              {t.provenanceLink} →
+            </a>
           </div>
           <span className={styles.srOnly} aria-live="polite">{announce}</span>
         </div>

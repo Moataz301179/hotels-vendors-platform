@@ -400,6 +400,35 @@
 }
 .presetBtn[data-on="1"] { background: var(--pal-charcoal); color: var(--pal-ivory); }
 .board .presetNote { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: var(--pal-charcoal); opacity: .78; }
+
+/* Provenance: the figure is only credible if it can be checked. */
+.provenance {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pal-taupe);
+  display: grid;
+  gap: 6px;
+}
+.provenanceLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--pal-charcoal);
+  opacity: .7;
+}
+.provenance p {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--pal-charcoal);
+  opacity: .85;
+}
+.provenance a {
+  font-size: 12px;
+  font-weight: 600;
+}
 .supplierLabel { display: none; }
 @media (prefers-reduced-motion: reduce) { .presetBtn { transition: none; } }
 
