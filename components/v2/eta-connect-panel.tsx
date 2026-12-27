@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CheckCircle2, AlertTriangle, RefreshCw, FileText, TrendingUp } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, RefreshCw, FileText } from 'lucide-react';
 import { requestJson } from '@/lib/v2-http';
+import { Chip, OpsEmpty, OpsSection, OpsTable, type OpsColumn } from '@/components/ops/primitives';
 
 interface ImportRecord {
   id: string;
@@ -69,69 +70,76 @@ export function EtaConnectPanel() {
 
   if (loading) return <div className="workspace-empty" role="status"><RefreshCw size={20} className="animate-spin mx-auto mb-2" /> Loading e-invoice imports…</div>;
 
+  const columns: OpsColumn[] = [
+    { key: 'source', label: 'Source' },
+    { key: 'reference', label: 'Reference' },
+    { key: 'records', label: 'Records', align: 'right' },
+    { key: 'status', label: 'Status' },
+    { key: 'recorded', label: 'Recorded' },
+  ];
+
   return (
     <div className="eta-connect-panel">
-      <div className="workspace-section-heading">
-        <div>
-          <span className="eyebrow">E-invoice intake</span>
-          <h2>Record an authorized import request</h2>
-        </div>
-      </div>
-
       {error && <div className="workspace-status" role="alert"><AlertTriangle size={16} /> {error}</div>}
       {message && <div className="workspace-status" role="status"><CheckCircle2 size={16} /> {message}</div>}
 
-      <div className="card" style={{ padding: 24, marginTop: 16 }}>
-        <h3 className="font-semibold mb-3">Submit a new import request</h3>
-        <p className="text-sm text-foreground-muted mb-4">Use this only for an organization-authorized source. Recording a request does not verify ETA registration, credentials, e-seal, or an active connection.</p>
-        <form onSubmit={submit} className="workspace-form">
-          <label>Source type
+      <OpsSection
+        title="Submit a new import request"
+        hint="Use this only for an organization-authorized source. Recording a request does not verify ETA registration, credentials, e-seal, or an active connection."
+      >
+        <form onSubmit={submit} className="ops-form">
+          <label className="ops-field">
+            Source type
             <select value={form.sourceType} onChange={e => setForm({ ...form, sourceType: e.target.value })}>
               <option value="ETA_EINVOICE_FEED">ETA E-Invoice Feed</option>
               <option value="ERP_EXPORT">ERP Export</option>
               <option value="CSV_PORTAL">CSV Portal</option>
             </select>
           </label>
-          <label>Source reference
+          <label className="ops-field">
+            Source reference
             <input required maxLength={160} value={form.sourceReference} placeholder="e.g. ETA-tenant-abc123" onChange={e => setForm({ ...form, sourceReference: e.target.value })} />
           </label>
-          <button type="submit" className="btn btn-blue" disabled={busy}>{busy ? 'Recording…' : 'Record import request'}</button>
+          <div>
+            <button type="submit" className="btn btn-blue" disabled={busy}>{busy ? 'Recording…' : 'Record import request'}</button>
+          </div>
         </form>
-      </div>
+      </OpsSection>
 
-      <div className="card" style={{ padding: 24, marginTop: 16 }}>
-        <h3 className="font-semibold mb-3">Recorded import requests ({imports.length})</h3>
-        {imports.length === 0 ? (
-          <p className="workspace-empty">No import request is recorded yet. Recording one does not activate a connection.</p>
-        ) : (
-          <table className="table">
-            <thead>
-              <tr><th>Source</th><th>Reference</th><th>Records</th><th>Status</th><th>Recorded</th></tr>
-            </thead>
-            <tbody>
-              {imports.map((imp) => (
-                <tr key={imp.id}>
-                  <td><FileText size={14} className="inline mr-1" />{imp.sourceType.replaceAll('_', ' ')}</td>
-                  <td className="font-mono text-xs">{imp.sourceReference}</td>
-                  <td>{imp.recordCount}</td>
-                  <td><span className="pill">{imp.status}</span></td>
-                  <td className="text-xs text-foreground-muted">{new Date(imp.createdAt).toLocaleDateString()}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
+      <OpsSection
+        title="Recorded import requests"
+        count={imports.length}
+        hint="Recording a request does not activate a connection."
+      >
+        <OpsTable
+          columns={columns}
+          rows={imports.map((imp) => ({
+            key: imp.id,
+            cells: {
+              source: (<><FileText size={14} className="inline mr-1" />{imp.sourceType.replaceAll('_', ' ').toLowerCase()}</>),
+              reference: <small>{imp.sourceReference}</small>,
+              records: imp.recordCount,
+              status: <Chip label={imp.status} />,
+              recorded: <span className="muted">{new Date(imp.createdAt).toLocaleDateString('en-GB')}</span>,
+            },
+          }))}
+          empty={
+            <OpsEmpty
+              title="No import request is recorded yet"
+              hint="Recording one does not activate a connection; it records an authorized request for review."
+            />
+          }
+        />
+      </OpsSection>
 
-      <div className="card" style={{ padding: 24, marginTop: 16, background: 'var(--surface-raised)' }}>
-        <h3 className="font-semibold mb-3 flex items-center gap-2"><TrendingUp size={18} /> What happens after intake</h3>
-        <ol className="text-sm text-foreground-secondary space-y-2 list-decimal list-inside">
+      <OpsSection title="What happens after intake">
+        <ol className="ops-list" style={{ paddingLeft: 18, listStyle: 'decimal', display: 'grid', gap: 8 }}>
           <li>An authorized organization submits a source reference and records the purpose for import.</li>
           <li>HotelsVendors records the intake request as pending; this does not validate ETA credentials or establish a live government connection.</li>
           <li>Only a separately verified and authorized source may be ingested for organization-scoped analysis.</li>
           <li>Any future procurement insight remains reviewable; it does not create an automatic award or commercial commitment.</li>
         </ol>
-      </div>
+      </OpsSection>
     </div>
   );
 }
