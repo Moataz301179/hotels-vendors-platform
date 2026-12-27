@@ -5,9 +5,20 @@ const workflow = readFileSync(".github/workflows/deploy-production.yml", "utf8")
 const launcher = readFileSync("deploy/pm2/start-protected.sh", "utf8");
 
 describe("production release gate", () => {
-  it("requires a manual dispatch and verifies the running source identity", () => {
+  /* Policy changed 2026-12-27 on the owner's instruction: a release must not
+     depend on a laptop reaching api.github.com. A push to main deploys itself,
+     but a schema change still refuses the automatic path and demands a manual
+     dispatch carrying the confirmation token. The gate moved, it was not
+     removed. */
+  it("deploys on push, while a schema change still demands a confirmed dispatch", () => {
     expect(workflow).toContain("workflow_dispatch:");
-    expect(workflow).not.toMatch(/push:\s*\n\s*branches:\s*\[main\]/);
+    expect(workflow).toMatch(/push:\s*\n\s*branches:\s*\[main\]/);
+    expect(workflow).toContain('changed="$(git diff --name-only "$base" HEAD -- prisma/ | wc -l | tr -d \' \')"');
+    expect(workflow).toContain("Refusing automatic deploy: this push changes the database schema");
+    expect(workflow).toContain('test "$confirmation" = "APPLY_AFTER_NEON_BACKUP"');
+  });
+
+  it("verifies the running source identity after activation", () => {
     expect(workflow).toContain("- run: npm test");
     expect(workflow).toContain('HV_RELEASE_ID="github-${GITHUB_SHA}"');
     expect(workflow).toContain('HV_SOURCE_SHA="$GITHUB_SHA"');

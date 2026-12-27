@@ -625,3 +625,32 @@ jobs:
           pm2 save
           rm -f "$VERIFIER"
           REMOTE
+      - name: Prune old releases
+        # The host filled to 34 MB free on 2026-12-27 and every deploy died
+        # mid-extract with "No space left on device". Each release is ~500 MB,
+        # so without a prune the disk fills again roughly every 20 deploys.
+        # Keep the active release plus the two previous ones for rollback.
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          ssh "$VPS_USER@$VPS_HOST" 'bash -s' <<'PRUNE'
+          set -euo pipefail
+          ACTIVE=$(basename "$(pm2 describe hotels-vendors-production 2>/dev/null | grep "exec cwd" | sed "s/.*│ \([^ ]*\) *│.*/\1/")")
+          keep=" $(ls -1dt /var/www/hv-releases/*/ 2>/dev/null | head -3 | xargs -n1 basename | tr "\n" " ") "
+          case "$keep" in
+            *" $ACTIVE "*) ;;
+            *) keep="$keep$ACTIVE " ;;
+          esac
+          removed=0
+          for dir in /var/www/hv-releases/*/; do
+            name=$(basename "$dir")
+            case "$keep" in
+              *" $name "*) ;;
+              *) rm -rf "$dir"; removed=$((removed+1)) ;;
+            esac
+          done
+          echo "pruned $removed inactive release(s); kept:$(printf " %s" $keep)"
+          df -h / | tail -1
+          PRUNE
