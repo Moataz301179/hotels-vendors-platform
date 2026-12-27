@@ -1,0 +1,139 @@
+{
+  "$comment": "The factors hospitality procurement cannot ignore, with the evidence that each is actually handled. scripts/guard-domain.mjs fails when a factor marked modelled loses its evidence, and prints every factor that is absent so the gap is named by the system rather than discovered by the owner. Adding a factor here is the cheapest way to make the platform check its own completeness.",
+  "factors": [
+    {
+      "id": "currency.fx",
+      "question": "Is a foreign-currency purchase converted into the hotel's budget currency, at a recorded rate?",
+      "status": "absent",
+      "note": "No exchange-rate model or conversion anywhere. Budget gate refuses cross-currency comparisons instead of converting."
+    },
+    {
+      "id": "inflation.index",
+      "question": "Does the plan age prices, so a decision made in January is not applied in June?",
+      "status": "absent",
+      "note": "No inflation index and no price validity date on product prices."
+    },
+    {
+      "id": "savings.baseline",
+      "question": "Is there a should-cost baseline, so 'cheapest' means cheaper than a reference?",
+      "status": "absent",
+      "note": "Solver reports 'Savings vs should-cost: insufficient history'."
+    },
+    {
+      "id": "occupancy.driver",
+      "question": "Does demand come from occupancy and guests, not from history alone?",
+      "status": "partial",
+      "evidence": ["lib/requirements/engine.ts"],
+      "note": "Arithmetic accepts occupied rooms or guests, but nothing feeds it: four input tables have no writer."
+    },
+    {
+      "id": "stock.onhand",
+      "question": "Is stock on hand netted out before buying?",
+      "status": "modelled",
+      "evidence": ["lib/requirements/engine.ts"],
+      "proof": ["tests/p0/property-requirements.spec.ts"]
+    },
+    {
+      "id": "stock.inbound",
+      "question": "Is supply already on order netted out before buying again?",
+      "status": "modelled",
+      "evidence": ["lib/requirements/plan.ts"],
+      "proof": ["tests/p0/property-requirements.spec.ts"]
+    },
+    {
+      "id": "budget.gate",
+      "question": "Is a requirement checked against the period budget before it is bought?",
+      "status": "modelled",
+      "evidence": ["lib/requirements/engine.ts"],
+      "proof": ["tests/p0/property-requirements.spec.ts"]
+    },
+    {
+      "id": "budget.currency-match",
+      "question": "Can a budget in one currency govern a purchase priced in another?",
+      "status": "absent",
+      "note": "Gate only compares identical currencies; mixed-currency lines become 'evidence incomplete'."
+    },
+    {
+      "id": "lead-time",
+      "question": "Does the plan respect supplier lead time, so goods arrive before they run out?",
+      "status": "partial",
+      "evidence": ["lib/requirements/plan.ts"],
+      "note": "Delivery dates are considered, but supplier lead time is not an input to the requirement date."
+    },
+    {
+      "id": "shelf-life",
+      "question": "Are perishables constrained by shelf life and delivery frequency?",
+      "status": "absent",
+      "note": "No shelf-life field is used in planning; food and beverage is treated like durable goods."
+    },
+    {
+      "id": "minimum-order",
+      "question": "Are supplier minimum order quantities respected?",
+      "status": "partial",
+      "evidence": ["public/proof/solver-demo-run.json"],
+      "note": "The solver honours minimum order in its recorded run; the requirement engine does not carry the constraint."
+    },
+    {
+      "id": "seasonality",
+      "question": "Does demand follow the property's season, not a flat monthly average?",
+      "status": "partial",
+      "evidence": ["prisma/schema.prisma"],
+      "note": "ConsumptionForecast carries a seasonality factor, but nothing estimates or applies it."
+    },
+    {
+      "id": "vat.tax",
+      "question": "Is VAT treated as part of the cost basis?",
+      "status": "modelled",
+      "evidence": ["prisma/schema.prisma"],
+      "note": "Order and invoice carry subotal, vat and total separately."
+    },
+    {
+      "id": "eta.einvoice",
+      "question": "Is every invoice filed with the tax authority, and failure treated as a defect?",
+      "status": "modelled",
+      "evidence": ["lib/eta", "app/(app)/eta-compliance"],
+      "proof": ["tests/p0/hovin-phone.spec.ts"],
+      "note": "Dead-letter queue exists; production submission state is unverified."
+    },
+    {
+      "id": "payment.guarantee",
+      "question": "Can an order advance without a recorded payment guarantee?",
+      "status": "modelled",
+      "evidence": ["lib/fintech"],
+      "note": "Guarantee gate blocks transitions; guaranteed at settlement is the supplier side of the promise."
+    },
+    {
+      "id": "supplier.verification",
+      "question": "Is a supplier verified by evidence rather than by a click?",
+      "status": "modelled",
+      "evidence": ["lib/suppliers/verification-tools.ts"],
+      "proof": ["tests/p0/supplier-verification-tools.spec.ts"]
+    },
+    {
+      "id": "delivery.dock",
+      "question": "Is what actually arrived recorded, with variances, before payment?",
+      "status": "modelled",
+      "evidence": ["app/api/v2/grn/route.ts"],
+      "proof": ["tests/p0/grn-acceptance.spec.ts"]
+    },
+    {
+      "id": "multi-property",
+      "question": "Can one organisation plan for many properties without a separate account per hotel?",
+      "status": "partial",
+      "evidence": ["lib/requirements/plan.ts"],
+      "note": "Plan is per property under one tenant; there is no group view or group budget."
+    },
+    {
+      "id": "fx.revenue",
+      "question": "Does the plan know the hotel earns in foreign currency and buys in local currency?",
+      "status": "absent",
+      "note": "No revenue currency, no exposure view, no moment where a rate change alters the buying decision."
+    },
+    {
+      "id": "labour.cost",
+      "question": "Is the labour cost of receiving and storage considered?",
+      "status": "excluded",
+      "excludedReason": "Out of scope for v1: the platform plans goods, not staffing. Revisit if storage-to-revenue becomes a billed service."
+    }
+  ]
+}
