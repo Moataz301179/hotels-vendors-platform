@@ -50,7 +50,7 @@ type CommandItem = {
 const ROLE_NAV_ITEMS: Record<string, CommandItem[]> = {
   hotel: [
     { id: "nav-dashboard", label: "Dashboard", group: "navigation", icon: LayoutDashboard, href: "/hotel" },
-    { id: "nav-properties", label: "Properties", group: "navigation", icon: Building2, href: "/hotel/properties" },
+    { id: "nav-properties", label: "Properties", group: "navigation", icon: Building2, href: "/properties" },
     { id: "nav-catalog", label: "Catalog", group: "navigation", icon: PackageSearch, href: "/hotel/catalog" },
     { id: "nav-orders", label: "Orders", group: "navigation", icon: ClipboardList, href: "/hotel/order" },
     { id: "nav-invoices", label: "Invoices", group: "navigation", icon: FileText, href: "/hotel/invoices" },

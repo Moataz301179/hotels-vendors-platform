@@ -3,18 +3,38 @@ import { prisma } from "@/lib/prisma";
 import { managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
 import { budgetGate, requirement } from "./engine";
 
-type Actor = { platformRole: string; tenantId: string; hotelId?: string | null };
+export type PlanActor = { platformRole: string; tenantId: string; hotelId?: string | null; id?: string };
 const D = Prisma.Decimal;
-const dayKey = (day: Date) => day.toISOString().slice(0, 10);
+export const dayKey = (day: Date) => day.toISOString().slice(0, 10);
 
-export async function propertyPlan(actor: Actor, propertyId: string, now = new Date()) {
+/**
+ * The one property-scope rule shared by the reader (plan) and the writer
+ * (sense): a HOTEL actor reaches only properties in its tenant and, when bound
+ * to a hotel, only that hotel; an ADMIN reaches only managed hotel tenants.
+ */
+export async function findPropertyForActor(actor: PlanActor, propertyId: string) {
   const managed = actor.platformRole === "ADMIN" ? await managedHotelTenants(actor.tenantId) : null;
   if (actor.platformRole !== "HOTEL" && !managed) return null;
-  const property = await prisma.property.findFirst({
+  return prisma.property.findFirst({
     where: { id: propertyId, deletedAt: null, tenantId: managed ? { in: managed.map(t => t.id) } : actor.tenantId,
       ...(actor.platformRole === "HOTEL" && actor.hotelId ? { hotelId: actor.hotelId } : {}) },
-    select: { id: true, name: true, hotelId: true, tenantId: true, roomCount: true },
+    select: { id: true, name: true, hotelId: true, tenantId: true, roomCount: true, city: true },
   });
+}
+
+export async function propertiesForActor(actor: PlanActor) {
+  const managed = actor.platformRole === "ADMIN" ? await managedHotelTenants(actor.tenantId) : null;
+  if (actor.platformRole !== "HOTEL" && !managed) return [];
+  return prisma.property.findMany({
+    where: { deletedAt: null, tenantId: managed ? { in: managed.map(t => t.id) } : actor.tenantId,
+      ...(actor.platformRole === "HOTEL" && actor.hotelId ? { hotelId: actor.hotelId } : {}) },
+    select: { id: true, name: true, city: true, roomCount: true },
+    orderBy: { name: "asc" }, take: 200,
+  });
+}
+
+export async function propertyPlan(actor: PlanActor, propertyId: string, now = new Date()) {
+  const property = await findPropertyForActor(actor, propertyId);
   if (!property) return null;
   const today = new Date(dayKey(now));
   const days = Array.from({ length: 7 }, (_, i) => new Date(today.getTime() + i * 86400000));

@@ -28,12 +28,15 @@
       "evidence": [
         "lib/requirements/engine.ts",
         "lib/requirements/plan.ts",
-        "app/api/v2/properties/[propertyId]/requirements/route.ts"
+        "lib/requirements/sense.ts",
+        "app/api/v2/properties/[propertyId]/requirements/route.ts",
+        "app/api/v2/properties/[propertyId]/sense/route.ts"
       ],
       "proof": [
-        "tests/p0/property-requirements.spec.ts"
+        "tests/p0/property-requirements.spec.ts",
+        "tests/p0/property-sense.spec.ts"
       ],
-      "requires": "Missing or invalid inputs return null or flag, never a guessed quantity. Every row keeps its evidence: the forecast day, guest norm day, budget period and delivery item ids.",
+      "requires": "Missing or invalid inputs return null or flag, never a guessed quantity. The four input tables are written only by the scoped sense endpoint from authenticated hotel or admin roles. Every row keeps its evidence: the forecast day, guest norm day, budget period and delivery item ids.",
       "live": [
         {
           "url": "/api/v2/properties/x/requirements",

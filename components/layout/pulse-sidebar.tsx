@@ -76,7 +76,7 @@ const ROLE_NAV: Record<
       section: "OPERATIONS",
       items: [
         { icon: LayoutDashboard, label: "Dashboard", href: "/hotel" },
-        { icon: Building2, label: "Properties", href: "/hotel/properties" },
+        { icon: Building2, label: "Properties", href: "/properties" },
         { icon: PackageSearch, label: "Catalog", href: "/hotel/catalog" },
         { icon: ClipboardList, label: "Orders", href: "/hotel/order" },
         { icon: FileText, label: "Invoices", href: "/hotel/invoices" },

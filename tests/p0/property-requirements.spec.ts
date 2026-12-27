@@ -13,6 +13,10 @@ vi.mock("@/lib/prisma", () => ({ prisma: {
   orderItem: { findMany: vi.fn() },
 } }));
 vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: mocks.managed }));
+vi.mock("@/lib/auth/rbac", () => ({
+  PermissionDeniedError: class PermissionDeniedError extends Error {},
+  requirePermission: vi.fn().mockResolvedValue(undefined),
+}));
 const decimal = (n: number) => new Prisma.Decimal(n);
 
 describe("property requirements", () => {

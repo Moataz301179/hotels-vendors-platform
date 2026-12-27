@@ -22,11 +22,16 @@
     {
       "id": "occupancy.driver",
       "question": "Does demand come from occupancy and guests, not from history alone?",
-      "status": "partial",
+      "status": "modelled",
       "evidence": [
-        "lib/requirements/engine.ts"
+        "lib/requirements/engine.ts",
+        "lib/requirements/sense.ts",
+        "app/api/v2/properties/[propertyId]/sense/route.ts"
       ],
-      "note": "Arithmetic accepts occupied rooms or guests, but nothing feeds it: four input tables have no writer."
+      "proof": [
+        "tests/p0/property-sense.spec.ts"
+      ],
+      "note": "Occupancy or guest norms, opening stock and the period budget are recorded per property through the Act 2 sense endpoint; the plan reads those rows. A live PMS feed is not connected yet."
     },
     {
       "id": "stock.onhand",

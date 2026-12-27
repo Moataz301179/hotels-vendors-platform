@@ -43,9 +43,11 @@ the statement the buyer cannot reconcile.
 
 ## 4. The money
 
-Revenue is **EGP 0 today**: `chargeable: false` in `lib/fintech/fee-math.ts`, and
-commission was retired for new orders (referral-only, 2026-11-21). Code carries a
-flat **100 bps**, not the 1.5–2.5% tiers in older documents.
+Revenue is **EGP 0 today** (no order has been charged yet), but charging is now
+authorised in code: `chargeable: true` in `lib/fintech/fee-math.ts` (Move 0,
+commit `d17683349`), supplier-paid 2.0% stepping to 1.75% above 500k/month and
+1.5% above 1.5M/month, hotel 0%, no guarantee reserve. Referral-only is retired
+for new orders.
 
 Fixed base **EGP 9,575,130/yr**. At 2.0% take: **104 properties** to break even;
 521,521 EGP GMV per property per month needed at 150 properties.
@@ -64,25 +66,46 @@ Two findings larger than the rate:
 
 | Stage | Gate to pass |
 |---|---|
-| 0 · Make it chargeable | Owner authorises `chargeable: true`; one real fee calculated end to end |
+| 0 · Make it chargeable | Owner authorises `chargeable: true`; one real fee calculated end to end — **done in code (Move 0)** |
 | 1 · Pilot (8 weeks, 3 properties, free) | ≥1 variance ≥3% the FC did not know; ≥2 repeat orders before any fee exists |
 | 2 · First paid group | Monthly close delivered twice; fee collected once |
-| 3 · 20 properties | Soundness ≥5/7; £-cost per property under 12 person-days |
+| 3 · 20 properties | Soundness ≥5/7; cost per property under 12 person-days |
 | 4 · Region | Multi-property view shipped; 3 groups live |
 
 Execution rule unchanged: **no new surface while a promise is unsound**
-(`node scripts/soundness.mjs` — currently 1/7).
+(`node scripts/soundness.mjs` — currently 1/7; `occupancy.driver` moved from
+partial to modelled in Move 2, but no outcome flipped until `shelf-life` and the
+FX/inflation factors land).
 
-## 6. Decisions only the owner can make
+## 6. Decisions (answered, 2026-12-27; owner delegated)
 
-1. **Authorise charging** and reverse referral-only for new orders?
-2. **Take rate:** supplier-paid 2.0%, or hold at 1%?
-3. **The 48-hour claim:** fund it through a partner, or correct the copy?
-4. **The false premises above:** withdraw them from strategy documents, or keep
-   them with a source we can defend?
+1. **Authorise charging** — yes: `chargeable: true`, supplier-paid, referral-only
+   retired for new orders, no guarantee reserve.
+2. **Take rate** — supplier-paid **2.0%** (1.75% >500k/mo, 1.5% >1.5M/mo), hotel
+   **0%**.
+3. **The 48-hour claim** — correct the copy, do not fund it: "published funder
+   target, funder-decided".
+4. **The false premises** — withdrawn from customer copy and blocked by
+   `scripts/guard-claims.mjs`.
 
-## 7. Still missing
+## 7. Moves log
 
-The moat assessment failed to run (capacity). It is the one piece that answers
-"what stops Suplyd or MaxAB copying this in six months", and it should be run
-before Stage 2.
+- **Move 0** (`d17683349`) — commercial decisions in code and a claims gate.
+- **Frontpage temporary revert** (`609fedd1b`) — homepage design restored to the
+  2026-12-25 state while the soundness moves continue; claim/copy-gate corrections
+  kept. CI integration fee expectation fixed to the authorised 2%.
+- **Move 2** — Act 2 "Sense" built: `/properties/[propertyId]/sense` and
+  `POST /api/v2/properties/[propertyId]/sense` write the four input tables
+  (`ConsumptionForecast`, `RequirementGuestNorm`, `RequirementOpeningStock`,
+  `RequirementBudgetBalance`) with Zod, RBAC and property scope resolved from the
+  session. `occupancy.driver` → modelled.
+- **Next (Move 3)** — work the soundness queue: `shelf-life`, then
+  `currency.fx` + `budget.currency-match` + `inflation.index` +
+  `savings.baseline` + `fx.revenue`, then `multi-property`.
+
+## 8. Still missing
+
+The moat assessment did not run (the background subagent hit a usage limit). It is
+the one piece that answers "what stops Suplyd or MaxAB copying this in six
+months", and it should be run before Stage 2. Act 2 also has no file import for
+opening stock and no live PMS feed yet.

@@ -7,7 +7,7 @@ are we building", and it replaces guessing.
 | Act | What it says | Screen | State |
 |---|---|---|---|
 | 1 | The hotel never buys; it approves one number | `/` (marketing) | exists |
-| 2 | **Sense** — rooms, guests, norms, stock | **none** | **MISSING** |
+| 2 | **Sense** — rooms, guests, norms, stock, budget | `/properties/[propertyId]/sense` (index: `/properties`) | **built** (2026-12-27) |
 | 3 | **Requirement** — occupancy × norm − stock − on order | `/properties/[propertyId]/requirements` | **built** |
 | 4 | **Fund** — fund / defer / flag vs budget | same screen, "Budget decision" + "Service impact" columns | **built** |
 | 5 | **Source** — verified suppliers priced against each other | `/workspace/marketplace` + the quotes surface | partial |
@@ -16,30 +16,37 @@ are we building", and it replaces guessing.
 | 8 | **Settle** — supplier paid, hotel did nothing | `/invoices`, `/cashflow` | built |
 | 9 | The promise, both sides | `/` closing | exists |
 
-## The one missing screen — Act 2
+## Act 2 — built 2026-12-27
 
-The plan screen tells the user what to do when there is no forecast:
+The plan screen told the user what to do when there is no forecast:
 
 > *"No forecast for this period — Record a consumption forecast for this hotel's
 > products."*
 
-**There is no screen to do that.** `ConsumptionForecast` can only be written by
-an engineer, so in production every plan is empty. That is why the product looks
-like it does nothing: the brain exists, and it is unfeedable.
+No screen could do that: the four input tables had no writer, so in production
+every plan was empty. Act 2 now exists at `/properties/[propertyId]/sense`, with
+`/properties` as the property index.
 
-### What Act 2 must be
+### What Act 2 is
 
 One screen, per property:
 
-1. **Occupancy** — occupied rooms for the period, or guests (PAX), whichever the
-   hotel actually knows.
-2. **Norms** — per room-night or per guest, per product, with a sensible default
-   and a clear "where did this number come from".
-3. **Stock** — opening stock per product, importable by file.
-4. **Budget** — the period's available amount, per currency.
+1. **Occupancy or guests** — occupancy share per month for the occupied-room
+   driver, or guests per day for the seven-day plan window.
+2. **Norms** — units per occupied room-night or per guest, per product, with the
+   source stated on the screen (housekeeping/F&B usage records).
+3. **Stock** — opening stock counted today per product.
+4. **Budget** — the period's available amount and currency; optional, and left
+   empty the plan flags the line instead of funding it.
 
-Saving it produces a `ConsumptionForecast` row per product per month, which the
-plan screen already consumes. No new engine, no new concept — the missing input.
+Saving posts to `POST /api/v2/properties/[propertyId]/sense` (Zod validated,
+`HOTEL`/`ADMIN` with `order:create`, property resolved from the session actor),
+which upserts `ConsumptionForecast`, `RequirementGuestNorm`,
+`RequirementOpeningStock` and `RequirementBudgetBalance` in one transaction with
+an audit entry. No new engine, no new concept — the missing input.
+
+Open item: opening stock is entered on screen; file import is not built yet.
+A live PMS feed is also not connected; inputs are recorded by the hotel.
 
 ## Screens that should not exist
 
