@@ -37,3 +37,57 @@
 .hero .primary{background:var(--pal-ivory);color:var(--pal-black);border-color:var(--pal-ivory)}
 .hero .secondary{background:transparent;color:var(--pal-ivory);border-color:var(--pal-taupe)}
 .page h2{font-family:var(--hv-serif);font-weight:500}
+
+/* ---------- Composition: 60 / 30 / 10 ----------
+   Owner note 2026-12-27: "a page like about is done all in white ... use the
+   colours in the ratio 60 30 10". The page had one dark hero and four pale
+   sections, so it read as a white document.
+
+   Rhythm now: dark hero (opening) → light evidence → dark founder band →
+   light roles → dark close. The 10% is the action colour, which stays on the
+   primary button and links only.
+
+   Every value below is an existing palette token. No new colour is introduced. */
+
+.founder {
+  background: var(--pal-charcoal);
+  color: var(--pal-ivory);
+}
+.founder h2,
+.founder h3,
+.founder .founderName,
+.founder a {
+  color: var(--pal-ivory);
+}
+.founder p,
+.founder .eyebrow {
+  color: var(--pal-gray);
+}
+.founder .foundationList,
+.founder .foundation {
+  border-color: color-mix(in srgb, var(--pal-ivory) 22%, transparent);
+}
+.founder a {
+  text-decoration-color: var(--pal-taupe);
+}
+
+.closing {
+  background: var(--pal-black);
+  color: var(--pal-ivory);
+}
+.closing h2,
+.closing .eyebrow {
+  color: var(--pal-ivory);
+}
+.closing p {
+  color: var(--pal-gray);
+}
+.closing .primary {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  border-color: var(--pal-ivory);
+}
+.closing .secondary {
+  color: var(--pal-ivory);
+  border-color: color-mix(in srgb, var(--pal-ivory) 32%, transparent);
+}

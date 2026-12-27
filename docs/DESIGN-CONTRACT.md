@@ -41,6 +41,30 @@ Everything an operational screen needs is in `components/ops/primitives.tsx`.
 8. **No new colour.** Tokens only (`app/palette.css`, `app/globals.css`).
    Changing colour requires the owner's explicit approval, in the task.
 
+## Composition — the rule the component contract was missing
+
+A page can pass every structural rule and still look like a blank document.
+Owner note 2026-12-27 on `/about`: *"all in white … use the colours in the ratio
+60 30 10"*. Structure was enforced; proportion was not. It is now.
+
+1. **60 / 30 / 10.** Roughly 60% of the viewport is the dominant ground, 30%
+   carries structure (section bands, cards, borders), 10% is accent — and the
+   accent belongs to the action and the exception, never to decoration.
+2. **One dark anchor per screen, and at least one dark band per long page.**
+   A page that is pale from hero to footer has no rhythm; the eye has nothing
+   to rest on.
+3. **Bands alternate.** Dark → light → dark → light. Two adjacent sections must
+   not share the same ground unless they are one section.
+4. **Text follows its ground.** Any dark band flips its children to the light
+   text token and its muted text to the muted-on-dark token; inheriting is not
+   enough, or a heading will vanish.
+5. **Accent is earned.** The action colour appears on primary actions, selected
+   state and exceptions. It does not appear on borders, dividers or headings.
+6. **No new colours.** Every value comes from `app/palette.css`.
+
+The colour ratio is not machine-checked — it is judged by looking at the page.
+That is why the owner reviews composition and the gates review structure.
+
 ## The gate
 
 `design-gate.allowlist.json` has two lists:
