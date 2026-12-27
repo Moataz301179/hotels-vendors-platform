@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 
 const LINES = [
   "Free to start — no subscription for hotels & suppliers",
-  "48-hour early payout on approved orders",
+  "2.0% supplier fee · hotels pay 0",
   "Multi-tier approval matrix · budget locks · AI spend forecasting",
   "RFQ auctions & cross-supplier price comparison built in",
   "Dock camera GRN in the HOVIN app — instant credit notes",

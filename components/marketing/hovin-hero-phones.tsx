@@ -95,7 +95,7 @@ export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogP
             <div className={styles.statRow}>
               <div><strong>03</strong><span>Ready</span></div>
               <div><strong>01</strong><span>Exception</span></div>
-              <div><strong>48h</strong><span>Settlement</span></div>
+              <div><strong>Funder</strong><span>Settlement</span></div>
             </div>
             <div className={styles.handoffCard}>
               <span>NEXT HANDOFF</span>
@@ -182,7 +182,7 @@ export function HovinScreenReceiving() {
             <div className={styles.statRow}>
               <div><strong>03</strong><span>Ready</span></div>
               <div><strong>01</strong><span>Exception</span></div>
-              <div><strong>48h</strong><span>Settlement</span></div>
+              <div><strong>Funder</strong><span>Settlement</span></div>
             </div>
             <div className={styles.handoffCard}>
               <span>NEXT HANDOFF</span>

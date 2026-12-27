@@ -13,7 +13,7 @@ import { Menu, X, ChevronDown, Store, ShieldCheck, Banknote, Cpu, PackageSearch,
 /* ── The single rotating strap line (tier 1) — cycles our app's product features only ── */
 const STRAP_LINES = [
   "Free to start — no subscription for hotels & suppliers",
-  "48-hour early payout on approved orders",
+  "2.0% supplier fee · hotels pay 0",
   "Multi-tier approval matrix · budget locks · AI spend forecasting",
   "RFQ auctions & cross-supplier price comparison built in",
   "Dock camera GRN in the HOVIN app — instant credit notes",
@@ -42,10 +42,10 @@ const GROUPS: NavGroup[] = [
   {
     label: "Fintech",
     children: [
-      { href: "/solutions/funders", icon: Banknote, label: "Payout", desc: "48-hour early payout, funder-decided" },
+      { href: "/solutions/funders", icon: Banknote, label: "Payout", desc: "Early payout, funder-decided" },
       { href: "/eta-connect", icon: ShieldCheck, label: "ETA Connect", desc: "e-Invoicing & e-waybill, no rejected lines" },
       { href: "/hotels/join", icon: Hotel, label: "For Hotels", desc: "Approval matrix, budget locks" },
-      { href: "/suppliers/join", icon: Factory, label: "For Suppliers", desc: "HOVIN app, 48h cash-out" },
+      { href: "/suppliers/join", icon: Factory, label: "For Suppliers", desc: "HOVIN app, verified orders" },
     ],
   },
   {

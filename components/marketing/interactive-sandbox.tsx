@@ -145,10 +145,10 @@ export function InteractiveSandbox() {
 
           {role === "supplier" && (
             <>
-              {actionBtn("Trigger 48h Cash-Out via Licensed Funder", Landmark, runCashOut)}
+              {actionBtn("Request Early Payout via Licensed Funder", Landmark, runCashOut)}
               {actionBtn("Simulate HOVIN Dock Scan", ScanLine, runDockScan)}
               <div className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs text-stone-800">
-                <span className="font-bold">Licensed Funder Referral</span> · 0% subscription · 48h target liquidity fixing
+                <span className="font-bold">Licensed Funder Referral</span> · 0% subscription · funder-decided payout target
               </div>
             </>
           )}

@@ -11,6 +11,7 @@
  */
 
 import {
+  OWNER_AUTHORIZATION_REFERENCE,
   calculateFullFeeBreakdown,
   calculatePlatformFee,
   fromCents,
@@ -29,10 +30,12 @@ export interface ApplyFeesArgs {
   tenantId: string;
   /**
    * Reference to traceable owner authorization for the applied rate.
-   * Without it the write is REFUSED — the internal Decision Log is a summary
-   * label, not authorization, so no live fee may be posted.
+   * Without the recorded reference the write is REFUSED — a fee is never posted
+   * on an inferred or internal summary label.
    */
   authorizationEvidence?: string;
+  /** Supplier's monthly GMV, which selects the stepped rate. */
+  monthlyGmvEgp?: number;
   /** Caller must already hold this permission; enforced before any write. */
   requirePermission: (permission: string) => Promise<void> | void;
 }
@@ -54,13 +57,13 @@ export class FeeApplicationBlockedError extends Error {
 export async function applyPlatformFees(args: ApplyFeesArgs): Promise<
   FeeBreakdown & { alreadyApplied: boolean }
 > {
-  const { invoiceId, hotelTier, documentCount = 1, tenantId, authorizationEvidence, requirePermission } = args;
+  const { invoiceId, hotelTier, documentCount = 1, tenantId, authorizationEvidence, monthlyGmvEgp = 0, requirePermission } = args;
 
   // Permission is enforced before the tenant-scoped lookup.
   await requirePermission("invoice:update");
 
-  // No live fee may be posted without traceable owner authorization for the rate.
-  if (!authorizationEvidence || authorizationEvidence.trim().length === 0) {
+  // No live fee may be posted without the recorded owner authorization reference.
+  if (authorizationEvidence !== OWNER_AUTHORIZATION_REFERENCE) {
     throw new FeeApplicationBlockedError();
   }
 
@@ -91,9 +94,9 @@ export async function applyPlatformFees(args: ApplyFeesArgs): Promise<
         baseAmount: Number(existingFee.feeBase),
         breakdown: `Already applied: EGP ${applied.toLocaleString()}`,
         currency: "EGP",
-        basis: "approved-tier-structure",
+        basis: "owner-authorized",
       },
-      factoringReferralFee: calculatePlatformFee(feeBase, hotelTier, "FACTORING_REFERRAL"),
+      factoringReferralFee: calculatePlatformFee(feeBase, hotelTier, "FACTORING_REFERRAL", monthlyGmvEgp),
       documentProcessingFee: {
         feeType: "DOCUMENT_PROCESSING",
         amount: fromCents(BigInt(500) * BigInt(documentCount)),
@@ -104,15 +107,17 @@ export async function applyPlatformFees(args: ApplyFeesArgs): Promise<
         basis: "hypothetical",
       },
       claimedRateTotal: applied,
-      hypotheticalTotal: fromCents(BigInt(500) * BigInt(documentCount)) + calculatePlatformFee(feeBase, hotelTier, "FACTORING_REFERRAL").amount,
+      hypotheticalTotal: fromCents(BigInt(500) * BigInt(documentCount)) + calculatePlatformFee(feeBase, hotelTier, "FACTORING_REFERRAL", monthlyGmvEgp).amount,
       illustrativeTotal: applied,
-      chargeable: false,
+      chargeable: true,
+      payer: "supplier",
+      hotelFee: 0,
       alreadyApplied: true,
     };
   }
 
-  const breakdown = calculateFullFeeBreakdown(feeBase, hotelTier, documentCount);
-  const appliedRatePercent = Math.round((transactionRateBps(hotelTier) / 100) * 100) / 100;
+  const breakdown = calculateFullFeeBreakdown(feeBase, hotelTier, documentCount, monthlyGmvEgp);
+  const appliedRatePercent = Math.round((transactionRateBps(hotelTier, monthlyGmvEgp) / 100) * 100) / 100;
 
   await prisma.supplierFeeInvoice.create({
     data: {

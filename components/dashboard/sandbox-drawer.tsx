@@ -89,7 +89,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
           {[
             { id: "grn", label: "Goods Received Note", icon: FileText },
             { id: "eta", label: "ETA e-Invoice", icon: Receipt },
-            { id: "factoring", label: "48h Factoring", icon: Landmark },
+            { id: "factoring", label: "Funder Factoring", icon: Landmark },
           ].map((tab) => {
             const Icon = tab.icon;
             return (
@@ -156,7 +156,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
                     <Landmark size={14} className="text-stone-700" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-slate-900">48-Hour Factoring via Licensed Funder</div>
+                    <div className="text-sm font-semibold text-slate-900">Factoring via Licensed Funder</div>
                     <div className="text-[11px] text-slate-500">FRA compliant · Non-recourse</div>
                   </div>
                 </div>
@@ -181,13 +181,13 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
                 </div>
 
                 <button className="w-full mt-3 py-2.5 rounded-md bg-[#314B43] text-white text-xs font-semibold hover:bg-[#3a544a] transition-colors flex items-center justify-center gap-2">
-                  Trigger 48h Cash-Out via Licensed Funder
+                  Request Early Payout via Licensed Funder
                   <ChevronRight size={14} />
                 </button>
               </div>
 
               <div className="text-[10px] text-slate-400 text-center">
-                Funds disbursed within 38–48 hours via InstaPay / Bank Transfer
+                Published funder payout target via InstaPay / Bank Transfer · funding cost ~5.2% of order value
               </div>
             </div>
           )}

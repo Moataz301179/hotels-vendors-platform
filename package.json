@@ -28,7 +28,7 @@
     "test:recovery": "node --test scripts/recovery/incident-router.test.mjs scripts/recovery/repair-loop.test.mjs scripts/recovery/recovery-gate.test.mjs",
     "test:mobile-source": "node scripts/recovery/validate-mobile-source-of-truth.mjs",
     "recovery:repair-loop": "node scripts/recovery/repair-loop.mjs",
-    "postbuild": "node scripts/guard-colours.mjs --built .next && node scripts/guard-surfaces.mjs && node scripts/guard-intent.mjs && node scripts/guard-copy.mjs && node scripts/guard-domain.mjs"
+    "postbuild": "node scripts/guard-colours.mjs --built .next && node scripts/guard-surfaces.mjs && node scripts/guard-intent.mjs && node scripts/guard-copy.mjs && node scripts/guard-domain.mjs && node scripts/guard-claims.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

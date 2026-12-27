@@ -92,7 +92,7 @@ export function FinancingReferralCTA({
         </div>
         <div className="flex items-center gap-1.5 text-[11px] text-white/30">
           <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: "var(--accent-base)" }} />
-          Published 48h Target
+          Published funder target
         </div>
       </div>
       <a

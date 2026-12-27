@@ -35,10 +35,10 @@ const PERSONAS: Record<Audience, { heading: string; points: string[]; ctaPrimary
     ),
   },
   supplier: {
-    heading: "List free, get paid in 48 hours. Zero platform friction.",
+    heading: "List free, reach every hotel asking for it.",
     points: [
       "Keep more of every order",
-      "Cash-out through the licensed funder's published 48h target",
+      "Early payout through the licensed funder's published target",
       "HOVIN scan-to-fulfill — accept orders, scan, ship from your phone",
       "3× profile verification boost for faster buyer trust",
     ],
@@ -54,7 +54,7 @@ const PERSONAS: Record<Audience, { heading: string; points: string[]; ctaPrimary
       "FRA-compliant e-factoring registry with single-instance invoice locks",
       "Licensed funder facility for pooled liquidity",
       "Automated credit-risk scoring on verified GRN-backed invoices",
-      "48h reverse-factoring pool across Egyptian hospitality suppliers",
+      "Funder reverse-factoring pool across Egyptian hospitality suppliers",
     ],
     ctaPrimary: (
       <Link href="/funders" className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#314B43] text-white text-sm font-semibold rounded-md hover:bg-[#3a544a]">
@@ -157,7 +157,7 @@ export function AudienceRouter() {
               {active === "supplier" && (
                 <>
                   <p className="flex justify-between"><span className="text-slate-500">Platform + listing fees</span><span className="font-medium text-stone-700">0%</span></p>
-                  <p className="flex justify-between"><span className="text-slate-500">Cash-out</span><span className="font-medium text-slate-900">48h via licensed funder</span></p>
+                  <p className="flex justify-between"><span className="text-slate-500">Cash-out</span><span className="font-medium text-slate-900">Funder target, funder-decided</span></p>
                   <p className="flex justify-between"><span className="text-slate-500">Profile verification</span><span className="font-medium text-stone-700">3× boost</span></p>
                 </>
               )}

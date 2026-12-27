@@ -14,7 +14,7 @@ const FRAMES = [
   { src: "/hero/source/buffet-line.jpeg", caption: "Compare every supplier against the same specification." },
   { src: "/hero/source/kitchen-cold.jpeg", caption: "Compete on clear hotel terms, not back-door undercutting." },
   { src: "/hero/source/linen-store.jpeg", caption: "Pay only for what arrives at your dock." },
-  { src: "/hero/source/amenity-tray.jpeg", caption: "Turn verified deliveries into cash in 48 hours." },
+  { src: "/hero/source/amenity-tray.jpeg", caption: "Turn verified deliveries into cash through a licensed funder." },
   { src: "/hero/source/lobby-marble.jpeg", caption: "One protected record from request to settlement." },
 ] as const;
 

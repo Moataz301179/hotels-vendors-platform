@@ -151,7 +151,7 @@ const procurementStages = [
   },
   {
     id: "settlement-eta",
-    label: "04 48h Settlement & ETA",
+    label: "04 Settlement & ETA",
     title: "ETA evidence and settlement routing resolve together.",
     summary:
       "The sealed trail hands a verified invoice to the settlement path selected for the buyer.",
@@ -162,10 +162,10 @@ const procurementStages = [
       ["400 Egyptian Cotton Bath Towels", "ETA UUID attached · settlement eligible"],
       ["Commercial Espresso System", "ETA UUID attached · settlement eligible"],
     ],
-    meta: "ETA evidence complete · 48h route requested · external approval and terms apply",
+    meta: "ETA evidence complete · funder route requested · external approval and terms apply",
     controls: [
       ["ETA status", "Verified"],
-      ["Settlement route", "48h requested"],
+      ["Settlement route", "funder target"],
       ["Record", "UUID sealed"],
     ],
     eta: "ETA VERIFIED · UUID SEALED TO RECORD",
@@ -217,14 +217,14 @@ const procurementStagesArabic: Record<string, {
     eta: "حالة ETA · جاهز للتحقق",
   },
   "settlement-eta": {
-    label: "04 تسوية 48 ساعة والفاتورة الإلكترونية",
+    label: "04 التسوية والفاتورة الإلكترونية",
     title: "دليل ETA ومسار التسوية يتحققان معاً.",
     summary: "يسلم المسار المحكم فاتورة موثقة إلى مسار التسوية الذي اختاره المشتري.",
     status: "ETA موثقة · تم توجيه التسوية",
     stepLabel: "اكتمل الإثبات",
     rows: [["250 كجم أرز طويل الحبة", "UUID من ETA مرفق · مؤهل للتسوية"], ["400 منشفة حمام قطن مصري", "UUID من ETA مرفق · مؤهل للتسوية"], ["نظام إسبريسو تجاري", "UUID من ETA مرفق · مؤهل للتسوية"]],
-    meta: "دليل ETA مكتمل · طلب مسار 48 ساعة · تسري الموافقة والشروط الخارجية",
-    controls: [["حالة ETA", "موثقة"], ["مسار التسوية", "48 ساعة مطلوبة"], ["السجل", "UUID محكم"]],
+    meta: "دليل ETA مكتمل · طلب مسار الممول · تسري الموافقة والشروط الخارجية",
+    controls: [["حالة ETA", "موثقة"], ["مسار التسوية", "هدف الممول"], ["السجل", "UUID محكم"]],
     eta: "ETA موثقة · UUID محكم بالسجل",
   },
 };

@@ -20,7 +20,7 @@ const HERO_FRAMES = [
   { src: "/hero/source/buffet-line.jpeg", caption: "Hotels: Compare every supplier side by side — and award the best total value before you commit." },
   { src: "/hero/source/kitchen-cold.jpeg", caption: "Suppliers: Compete on clear hotel specifications — no back-door undercutting, no wasted sales chases." },
   { src: "/hero/source/linen-store.jpeg", caption: "Hotels: Pay only for what arrives at your dock — shortages and ETA mismatches hold automatically." },
-  { src: "/hero/source/amenity-tray.jpeg", caption: "Suppliers: Turn verified hotel deliveries into cash in 48 hours instead of waiting 90 days (subject to funder underwriting)." },
+  { src: "/hero/source/amenity-tray.jpeg", caption: "Suppliers: Turn verified hotel deliveries into cash through a licensed funder instead of waiting 90 days." },
   { src: "/hero/source/lobby-marble.jpeg", caption: "Leaping the market — one protected commercial record connecting hotels, suppliers, carriers, and funders." },
 ] as const;
 

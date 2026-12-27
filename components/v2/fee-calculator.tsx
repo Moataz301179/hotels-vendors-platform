@@ -26,7 +26,7 @@ export function FeeCalculator({ defaultTier = "CORE" }: { defaultTier?: HotelTie
     if (total.trim() === "") return { result: null, error: null };
     try {
       const count = documents.trim() === "" ? 1 : Number(documents);
-      return { result: calculateFullFeeBreakdown(parsed, tier, count), error: null };
+      return { result: calculateFullFeeBreakdown(parsed, tier, count, 0), error: null };
     } catch (err) {
       return { result: null, error: err instanceof FeeInputError ? err.message : "Invalid input." };
     }
@@ -34,7 +34,7 @@ export function FeeCalculator({ defaultTier = "CORE" }: { defaultTier?: HotelTie
 
   const rows: Array<{ label: string; fee: FeeBreakdown["transactionFee"]; hint: string }> = result
     ? [
-        { label: "Transaction fee", fee: result.transactionFee, hint: `${tier} tier · illustrative rate` },
+        { label: "Transaction fee", fee: result.transactionFee, hint: "owner-authorized · carried by supplier" },
         { label: "Factoring referral", fee: result.factoringReferralFee, hint: "hypothetical rate" },
         { label: "Document processing", fee: result.documentProcessingFee, hint: "hypothetical flat fee" },
       ]
@@ -44,7 +44,7 @@ export function FeeCalculator({ defaultTier = "CORE" }: { defaultTier?: HotelTie
     <section className="fee-calculator card" aria-label="Platform fee calculator">
       <header className="fee-calculator__head">
         <h3>Platform fee calculator</h3>
-        <span className="pill pill-muted">Hypothetical scenario — not a payable commitment</span>
+        <span className="pill pill-muted">Supplier-paid · hotel pays 0</span>
       </header>
 
       <div className="fee-calculator__inputs">
@@ -117,10 +117,10 @@ export function FeeCalculator({ defaultTier = "CORE" }: { defaultTier?: HotelTie
           <tfoot>
             <tr>
               <th scope="row" colSpan={2}>
-                Estimated tier fee (not authorized)
+                Authorized supplier fee
               </th>
               <td>{result.claimedRateTotal.toFixed(2)}</td>
-              <td>EGP · internal estimate — no signed authorization</td>
+              <td>EGP · payable by supplier, never added to hotel total</td>
             </tr>
             <tr>
               <th scope="row" colSpan={2}>
@@ -133,10 +133,10 @@ export function FeeCalculator({ defaultTier = "CORE" }: { defaultTier?: HotelTie
             </tr>
             <tr>
               <th scope="row" colSpan={2}>
-                Illustrative total
+                Total including hypothetical extras
               </th>
               <td>{result.illustrativeTotal.toFixed(2)}</td>
-              <td>EGP · illustration only</td>
+              <td>EGP · only the authorized supplier fee is charged</td>
             </tr>
           </tfoot>
         </table>
@@ -145,8 +145,9 @@ export function FeeCalculator({ defaultTier = "CORE" }: { defaultTier?: HotelTie
       )}
 
       <p className="fee-calculator__note muted">
-        Formula: integer-cent arithmetic × basis-point rates (2.5% / 2.0% / 1.5%). These rates are illustrative and not final;
-        factoring referral and document fees are hypothetical until confirmed. Calculating a fee is not an approval and does not post anything.
+        Supplier-paid 2.0% on the merchandise subtotal, stepping to 1.75% above EGP 500,000/month and 1.5% above
+        EGP 1,500,000/month. Hotel fee 0%; no payment-guarantee reserve. Integer-cent arithmetic; factoring referral
+        and document fees remain hypothetical. Calculating a fee is not an approval and does not post anything.
       </p>
     </section>
   );

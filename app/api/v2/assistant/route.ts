@@ -108,8 +108,8 @@ async function feeCalculationTool(question: string): Promise<ToolSnapshot | null
       ratePercent: fee.rate,
       feeAmount: fee.amount,
       carriedBy: "supplier",
-      chargeable: false,
-      note: "Estimate on the merchandise subtotal at the current platform setting. The supplier carries it; the hotel pays HV nothing. Never persist it as a payable amount.",
+      chargeable: true,
+      note: "Authorized supplier-paid fee on the merchandise subtotal at the current platform setting. The hotel pays HV nothing. No guarantee reserve is included.",
     },
     "platform settings"
   );

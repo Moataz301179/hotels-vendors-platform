@@ -512,8 +512,8 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
     ? "للفنادق: يُسرَّع الدفع من التمويل ويبقى نقدك التشغيلي داخل الفندق."
     : "Hotels: payment is funded against the verified record, so operating cash stays in the hotel.";
   const supplierBenefit = locale === "ar"
-    ? "للموردين: تسوية خلال 48 ساعة مقابل سجل موثّق، دون انتظار شروط دفع طويلة."
-    : "Suppliers: settle in 48 hours against a verified record, instead of waiting out long payment terms.";
+    ? "للموردين: مسار تسوية عبر ممول مرخّص مقابل سجل موثّق، بدل انتظار شروط دفع طويلة."
+    : "Suppliers: reach a licensed funder's payout path against a verified record, instead of waiting out long payment terms.";
   const fundingCta = locale === "ar" ? "إنشاء حساب" : "Create account";
   const fundingNote = locale === "ar"
     ? "قرار التمويل يبقى للممول."

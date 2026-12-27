@@ -95,7 +95,7 @@ export function HovinPhoneMockup() {
 
       {/* Floating "cash out" pill */}
       <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#ABA294] text-[#4D4A46] text-[11px] font-bold px-4 py-2 shadow-lg flex items-center gap-1.5">
-        <FileCheck size={12} /> 48h cash-out
+        <FileCheck size={12} /> Funder payout target
         <CheckCircle2 size={12} className="text-[#314B43]" />
       </div>
     </div>

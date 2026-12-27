@@ -6,7 +6,7 @@ import { HV_THEME } from "@/components/theme/tokens";
  * HOTELSVENDORS Institutional Header
  * Dark institutional header:
  * - Solid #0A0A0A background (owner-locked)
- * - Top utility bar with trust badges (ETA compliant, 48h payout)
+ * - Top utility bar with trust badges (ETA compliant, funder payout target)
  * - Main navigation (Products | Suppliers | Insights | Solutions | Support)
  * - Search + mobile menu
  * - 2px borders, no bold fonts (font-weight: 400)
@@ -136,12 +136,12 @@ export function InstitutionalHeader({ showTrustBar = true }: InstitutionalHeader
 
 /**
  * Trust bar — institutional trust indicators
- * Shows: ETA e-invoicing compliance badge, 48h payout badge
+ * Shows: ETA e-invoicing compliance badge, funder payout target badge
  */
 function TrustBar() {
   const badges = [
     { label: "ETA E-Invoicing Integrated", icon: "🧾" },
-    { label: "48h Supplier Payouts", icon: "⚡" },
+    { label: "Funder Payout Target", icon: "⚡" },
   ];
   return (
     <div

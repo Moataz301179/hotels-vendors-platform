@@ -109,7 +109,7 @@ const ROUTE_COPY: Record<Route, { eyebrow: string; title: string; body: string; 
     body: 'Sales financing advances against invoices your customer has already ordered from you, so cash arrives before your customer settles. You apply; the funder assesses the application and each invoice.',
     terms: [
       'The supplier is the applicant.',
-      'The published target for funds is 48 hours from assessment; repayment runs up to 90 days.',
+      'The licensed funder sets the payout target after assessment; repayment runs up to 90 days.',
       'The funder decides the limit, the pricing and which invoices qualify.',
     ],
   },

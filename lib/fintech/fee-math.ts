@@ -5,8 +5,14 @@
  * integer cents and all rates as integer basis points, so every result is exact
  * and reproducible. No binary floating-point rounding is used for payable figures.
  *
- * The owner-authorized supplier platform fee is fixed at one percent of the
- * merchandise subtotal. It is never added to the hotel total.
+ * The owner-authorized supplier platform fee is 2.0% of the merchandise
+ * subtotal, stepping to 1.75% above EGP 500,000/month and 1.5% above
+ * EGP 1,500,000/month. It is carried by the supplier, never added to the hotel
+ * total. The hotel pays HV no transaction fee.
+ *
+ * Owner authorization: 2026-12-27, recorded in docs/STRATEGY-2026-12.md.
+ * No payment-guarantee reserve or factoring fee is charged here — a 1% reserve
+ * consumes 98% of contribution and sits outside the FRA licence (no cash custody).
  *
  * ⚠️  HotelsVendors does NOT hold cash. Calculating a fee is never an approval.
  */
@@ -25,26 +31,25 @@ export interface FeeCalculationResult {
   breakdown: string;
   currency: string;
   /** Rates not confirmed by an approved commercial term are labelled hypothetical. */
-  basis: "approved-tier-structure" | "hypothetical";
+  basis: "owner-authorized" | "hypothetical";
 }
 
 export interface FeeBreakdown {
   transactionFee: FeeCalculationResult;
   factoringReferralFee: FeeCalculationResult;
   documentProcessingFee: FeeCalculationResult;
-  /**
-   * Sum of components computed at the tier rates recorded in the internal
-   * Decision Log. This is NOT traceable owner authorization: the log is an
-   * internal summary label with no signed term sheet behind it. Treat as an
-   * ESTIMATE only.
-   */
+  /** Authorized supplier-paid transaction fee — the only payable component. */
   claimedRateTotal: number;
   /** Sum of components with no approval evidence at all. Never a payable figure. */
   hypotheticalTotal: number;
-  /** claimedRateTotal + hypotheticalTotal — illustrative only, never a charge. */
+  /** claimedRateTotal + hypotheticalTotal. Only claimedRateTotal is chargeable. */
   illustrativeTotal: number;
-  /** No fee in this system is chargeable until owner authorization is evidenced. */
-  chargeable: false;
+  /** Owner authorization is evidenced in docs/STRATEGY-2026-12.md (2026-12-27). */
+  chargeable: boolean;
+  /** The supplier carries the fee; the hotel total is never increased. */
+  payer: "supplier";
+  /** Hotels pay no transaction fee. */
+  hotelFee: 0;
 }
 
 export class FeeInputError extends Error {
@@ -58,11 +63,32 @@ export class FeeInputError extends Error {
 // RATE TABLE (basis points, integer)
 // ─────────────────────────────────────────
 
-const SUPPLIER_PLATFORM_FEE_BPS = 100;
+export const OWNER_AUTHORIZATION_REFERENCE = "owner-2026-12-27:supplier-2pct-chargeable";
+
+/** Supplier-paid rate steps on monthly supplier GMV, not on hotel tier. */
+export const SUPPLIER_FEE_TIERS_BPS = {
+  BASE: 200,
+  ABOVE_500K: 175,
+  ABOVE_1_5M: 150,
+} as const;
+export const SUPPLIER_FEE_THRESHOLDS_EGP = {
+  ABOVE_500K: 500_000,
+  ABOVE_1_5M: 1_500_000,
+} as const;
+
+export function supplierFeeBps(monthlyGmvEgp = 0): number {
+  if (!Number.isFinite(monthlyGmvEgp) || monthlyGmvEgp < 0) {
+    throw new FeeInputError("Monthly GMV must be a non-negative finite number.");
+  }
+  if (monthlyGmvEgp > SUPPLIER_FEE_THRESHOLDS_EGP.ABOVE_1_5M) return SUPPLIER_FEE_TIERS_BPS.ABOVE_1_5M;
+  if (monthlyGmvEgp > SUPPLIER_FEE_THRESHOLDS_EGP.ABOVE_500K) return SUPPLIER_FEE_TIERS_BPS.ABOVE_500K;
+  return SUPPLIER_FEE_TIERS_BPS.BASE;
+}
+
 const TRANSACTION_RATES_BPS: Partial<Record<HotelTier, number>> = {
-  CORE: SUPPLIER_PLATFORM_FEE_BPS,
-  PREMIER: SUPPLIER_PLATFORM_FEE_BPS,
-  COASTAL: SUPPLIER_PLATFORM_FEE_BPS,
+  CORE: SUPPLIER_FEE_TIERS_BPS.BASE,
+  PREMIER: SUPPLIER_FEE_TIERS_BPS.BASE,
+  COASTAL: SUPPLIER_FEE_TIERS_BPS.BASE,
 };
 
 const FACTORING_REFERRAL_BPS = 0;
@@ -73,8 +99,11 @@ const MAX_INVOICE_CENTS = BigInt("100000000000"); // EGP 1,000,000,000 ceiling
 
 export const FEE_RATE_TABLE = {
   transactionBps: TRANSACTION_RATES_BPS,
+  monthlyVolumeTiersBps: SUPPLIER_FEE_TIERS_BPS,
   factoringReferralBps: FACTORING_REFERRAL_BPS,
   documentProcessingCents: DOCUMENT_PROCESSING_FEE_CENTS,
+  hotelFeeBps: 0,
+  guaranteeReserveBps: 0,
 } as const;
 
 // ─────────────────────────────────────────
@@ -118,12 +147,11 @@ function bpsToPercent(bps: number): string {
   return `${(bps / 100).toFixed(2).replace(/\.00$/, "")}%`;
 }
 
-export function transactionRateBps(tier: HotelTier): number {
-  const bps = TRANSACTION_RATES_BPS[tier];
-  if (bps === undefined) {
-    throw new FeeInputError("No rate is configured here. Rates come from PlatformSettings.");
+export function transactionRateBps(tier: HotelTier, monthlyGmvEgp = 0): number {
+  if (TRANSACTION_RATES_BPS[tier] === undefined) {
+    throw new FeeInputError("No rate is configured here. Rates come from the authorized supplier fee table.");
   }
-  return bps;
+  return supplierFeeBps(monthlyGmvEgp);
 }
 
 // ─────────────────────────────────────────
@@ -136,27 +164,29 @@ export function transactionRateBps(tier: HotelTier): number {
  * @param invoiceTotal — invoice gross amount in EGP (finite, non-negative)
  * @param hotelTier — CORE | PREMIER | COASTAL
  * @param feeType — fee to calculate
+ * @param monthlyGmvEgp — supplier's monthly GMV, which sets the stepped rate
  */
 export function calculatePlatformFee(
   invoiceTotal: number,
   hotelTier: HotelTier,
-  feeType: FeeType
+  feeType: FeeType,
+  monthlyGmvEgp = 0
 ): FeeCalculationResult {
   const cents = toCents(invoiceTotal);
   const currency = "EGP";
 
   switch (feeType) {
     case "TRANSACTION": {
-      const bps = transactionRateBps(hotelTier);
+      const bps = transactionRateBps(hotelTier, monthlyGmvEgp);
       const feeCents = applyBps(cents, bps);
       return {
         feeType,
         amount: fromCents(feeCents),
         rate: bps / 10_000,
         baseAmount: fromCents(cents),
-        breakdown: `Transaction fee: ${bpsToPercent(bps)} of EGP ${formatEgp(cents)} (${hotelTier} tier) = EGP ${formatEgp(feeCents)}`,
+        breakdown: `Supplier transaction fee: ${bpsToPercent(bps)} of EGP ${formatEgp(cents)} = EGP ${formatEgp(feeCents)} (hotel pays 0)`,
         currency,
-        basis: "approved-tier-structure",
+        basis: "owner-authorized",
       };
     }
 
@@ -194,14 +224,15 @@ export function calculatePlatformFee(
 export function calculateFullFeeBreakdown(
   invoiceTotal: number,
   hotelTier: HotelTier,
-  documentCount = 1
+  documentCount = 1,
+  monthlyGmvEgp = 0
 ): FeeBreakdown {
   if (!Number.isInteger(documentCount) || documentCount < 0) {
     throw new FeeInputError("Document count must be a non-negative integer.");
   }
 
-  const transactionFee = calculatePlatformFee(invoiceTotal, hotelTier, "TRANSACTION");
-  const factoringReferralFee = calculatePlatformFee(invoiceTotal, hotelTier, "FACTORING_REFERRAL");
+  const transactionFee = calculatePlatformFee(invoiceTotal, hotelTier, "TRANSACTION", monthlyGmvEgp);
+  const factoringReferralFee = calculatePlatformFee(invoiceTotal, hotelTier, "FACTORING_REFERRAL", monthlyGmvEgp);
 
   const cents = toCents(invoiceTotal);
   const docCents = DOCUMENT_PROCESSING_FEE_CENTS * BigInt(documentCount);
@@ -225,7 +256,9 @@ export function calculateFullFeeBreakdown(
     claimedRateTotal: fromCents(approvedCents),
     hypotheticalTotal: fromCents(hypotheticalCents),
     illustrativeTotal: fromCents(approvedCents + hypotheticalCents),
-    chargeable: false,
+    chargeable: true,
+    payer: "supplier",
+    hotelFee: 0,
   };
 }
 
