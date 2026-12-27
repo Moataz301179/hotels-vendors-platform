@@ -416,7 +416,11 @@ export function AdminOperationsConsole() {
         ) : (
           <>
             <p className="admin-ops-stamp">
-              Policy: a supplier listing publishes itself when the supplier is verified, an image is recorded and the source page sits on the supplier&apos;s own domain.
+              The solver decides, a person approves, the autopilot executes. A preset rule stands in for approval only inside the limits below — outside them nothing moves
+              without a person. Every execution records the rule that fired and why.
+            </p>
+            <p className="admin-ops-stamp">
+              Limits: a listing publishes itself when the supplier is verified, an image is recorded and the source page sits on the supplier&apos;s own domain.
               A return credits itself up to {assessment.policy.autoReturnMaxUnits} units and {egp(assessment.policy.autoReturnCreditLimitEgp)}. Everything else is an exception.
             </p>
 

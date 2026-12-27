@@ -2,6 +2,29 @@
   "$comment": "The product's reasons, as checked statements. Each invariant states what a module is FOR and what must stay true. `evidence` names the file that implements it; `proof` names the test that would fail if it stopped being true. scripts/guard-intent.mjs fails the build when a claim marked `enforced` loses its evidence. This is the semantic layer the design contract cannot cover.",
   "invariants": [
     {
+      "id": "chain.decide_approve_execute",
+      "module": "Decision chain",
+      "reason": "The solver makes the decision, a person approves it, and the autopilot executes it under preset rules with the reasoning recorded. No stage may skip the one before it.",
+      "status": "enforced",
+      "evidence": [
+        "public/proof/solver-demo-run.json",
+        "lib/auth/authority-matrix.ts",
+        "lib/admin/autonomy.ts"
+      ],
+      "proof": [
+        "tests/p0/decision-chain.spec.ts"
+      ],
+      "requires": "Execution either carries a human approval or sits inside a written policy limit; every execution writes an audit entry naming the rule and the reasons.",
+      "live": [
+        {
+          "url": "/proof/solver-demo-run.json",
+          "expect": [
+            200
+          ]
+        }
+      ]
+    },
+    {
       "id": "solver.exact",
       "module": "Solver / decision compass",
       "reason": "A hotel decision must be the provably optimal plan over a declared pool, not an estimate or a demonstration.",
