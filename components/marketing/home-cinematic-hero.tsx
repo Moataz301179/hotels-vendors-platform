@@ -31,13 +31,13 @@ export function HomeCinematicHero() {
     >
       <div className={styles.content}>
         <h1 id="cinema-title" className={styles.title}>
-          {T("Control your margins.", "تحكّم في هوامشك.")}
+          {T("Buy hotel supplies at the lowest verified price.", "اشترِ مستلزمات الفندق بأقل سعر موثّق.")}
         </h1>
 
         <p className={styles.lead}>
           {T(
-            "Protected spend for hotels, faster cash for suppliers — one sealed commercial record from request to settlement.",
-            "إنفاق محمي للفنادق ونقد أسرع للموردين — سجل تجاري واحد محكم من الطلب إلى التسوية.",
+            "One request reaches verified suppliers. You compare real prices side by side, and payment is guaranteed so you never chase it.",
+            "طلب واحد يصل إلى موردين موثّقين. تقارن الأسعار الحقيقية جنبًا إلى جنب، والدفع مضمون فلا تتابعه بنفسك.",
           )}
         </p>
 

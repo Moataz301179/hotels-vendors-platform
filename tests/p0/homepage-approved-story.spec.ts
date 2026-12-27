@@ -55,7 +55,11 @@ describe("approved homepage product story", () => {
     expect(editorial).not.toContain("<HomeIntegration");
     expect(editorial).not.toContain("<HomeWorkspace");
     expect(editorial).not.toContain("<HomeScrollStory");
-    expect(hero).toContain("Control your margins. Accelerate your cash flow.");
+    // The mounted hero is HomeCinematicHero. HomeHeroPortfolio stays in the
+    // repo off-page, so asserting its copy proved nothing about the homepage.
+    expect(readFileSync("components/marketing/home-cinematic-hero.tsx", "utf8")).toContain(
+      "Buy hotel supplies at the lowest verified price.",
+    );
   });
 
   it("keeps the supplier strip a real section with empty data until the owner supplies marks", () => {
