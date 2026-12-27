@@ -58,7 +58,7 @@ describe("approved homepage product story", () => {
     // The mounted hero is HomeCinematicHero. HomeHeroPortfolio stays in the
     // repo off-page, so asserting its copy proved nothing about the homepage.
     expect(readFileSync("components/marketing/home-cinematic-hero.tsx", "utf8")).toContain(
-      "Buy hotel supplies at the lowest verified price.",
+      "The lowest verified price, found for you.",
     );
   });
 
