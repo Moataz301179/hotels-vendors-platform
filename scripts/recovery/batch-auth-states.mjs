@@ -15,11 +15,11 @@ await clerkSetup();
 const baseURL = process.env.HV_E2E_BASE_URL ?? 'http://127.0.0.1:3100';
 const stateDir = path.resolve(process.env.HV_AUTH_STATE_DIR ?? '.auth');
 const roles = [
-  ['hotel', process.env.HV_E2E_EMAIL_HOTEL ?? 'e2e-hotel@hotelsvendors.test'],
-  ['supplier', process.env.HV_E2E_EMAIL_SUPPLIER ?? 'e2e-supplier@hotelsvendors.test'],
-  ['carrier', process.env.HV_E2E_EMAIL_CARRIER ?? 'e2e-carrier@hotelsvendors.test'],
-  ['funder', process.env.HV_E2E_EMAIL_FUNDER ?? 'e2e-funder@hotelsvendors.test'],
-  ['admin', process.env.HV_E2E_EMAIL_ADMIN ?? 'e2e-admin@hotelsvendors.test'],
+  ['hotel', process.env.HV_E2E_EMAIL_HOTEL ?? 'e2e-hotel@hotelsvendors-e2e.com'],
+  ['supplier', process.env.HV_E2E_EMAIL_SUPPLIER ?? 'e2e-supplier@hotelsvendors-e2e.com'],
+  ['carrier', process.env.HV_E2E_EMAIL_CARRIER ?? 'e2e-carrier@hotelsvendors-e2e.com'],
+  ['funder', process.env.HV_E2E_EMAIL_FUNDER ?? 'e2e-funder@hotelsvendors-e2e.com'],
+  ['admin', process.env.HV_E2E_EMAIL_ADMIN ?? 'e2e-admin@hotelsvendors-e2e.com'],
 ];
 const target = new URL(baseURL);
 if (!['127.0.0.1', 'localhost', '::1'].includes(target.hostname) || process.env.HV_AUTH_ENV !== 'local') {

@@ -126,13 +126,14 @@ test.describe('authenticated role and tenant boundaries', () => {
       expect(taxQueue.status).toBe(403);
       const onboarding = await page.goto('/onboarding');
       expect(onboarding?.status()).toBe(200);
-      const body = await page.locator('body').innerText();
+      // The onboarding screen loads the actor's profile asynchronously.
+      await expect(page.getByRole('heading', { name: /Tell us only|Profile connected|Application submitted/ })).toBeVisible();
       if ((await page.getByRole('button', { name: 'Continue' }).count()) > 0) {
         for (const label of ['City', 'Governorate', 'Operating address', 'Contact phone']) {
           await expect(page.getByLabel(label, { exact: false })).toBeVisible();
         }
       } else {
-        expect(body).toMatch(/Profile connected|Application submitted/);
+        await expect(page.locator('body')).toContainText(/Profile connected|Application submitted/);
       }
       await context.close();
     });

@@ -110,14 +110,24 @@ ETA document UUIDs remain per-invoice `Invoice.etaUuid` issued by the ETA bridge
   reserve / 48h qualification), capabilities (34).
 
 ## Outstanding / not yet proven
-- The GitHub authenticated workflow has not run in CI yet because the dedicated
-  non-production Clerk secrets are not configured in the repository. Add
-  `HV_CLERK_TEST_PUBLISHABLE_KEY` (`pk_test_…`) and `HV_CLERK_TEST_SECRET_KEY`
-  (`sk_test_…`) from a dedicated test instance; the skip/refusal guard is in
-  place and the suite runs automatically once configured.
-- Authenticated Playwright tests were not re-run locally in this session; the
-  local key/DB scratch path remains available via the same scripts.
-- No other blockers were found in the built route output: the removed
-  `/api/v2/onboarding/cr-uuid` route is absent, and the new
+- GitHub repository secrets do not contain `HV_CLERK_TEST_PUBLISHABLE_KEY` or
+  `HV_CLERK_TEST_SECRET_KEY`; the only Clerk secrets currently configured are
+  `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`, which the
+  production deploy workflow requires to be `pk_live_`/`sk_live_`. Those live
+  production keys are deliberately refused by the authenticated E2E guard, so
+  the workflow skips the `authenticated` job (`configured=false`).
+- The harness itself was validated locally against `http://127.0.0.1:3100`
+  using a fresh scratch database (`hv_scratch_auth_20261228`) and the
+  non-production dev Clerk keys already in `.env.local`: seed created the five
+  isolated `@hotelsvendors-e2e.com` test users, batch state generation
+  produced all five approved states, preflight passed, and the authenticated
+  Playwright project passed **14/14** against the built app.
+- To activate CI, add repository secrets `HV_CLERK_TEST_PUBLISHABLE_KEY`
+  (`pk_test_…`) and `HV_CLERK_TEST_SECRET_KEY` (`sk_test_…`) from a dedicated
+  non-production Clerk test instance, then run the workflow manually or push
+  to `main`. The workflow creates the isolated test users via the Clerk Backend
+  API if they do not exist.
+- No stale routes were found in the built output: the removed
+  `/api/v2/onboarding/cr-uuid` route is absent, and
   `/api/v2/profile/completion`, `/api/v2/admin/tax-verification`, and
-  `/api/v2/pilot/properties/[propertyId]/sync` routes are present in `.next`.
+  `/api/v2/pilot/properties/[propertyId]/sync` are present in `.next`.

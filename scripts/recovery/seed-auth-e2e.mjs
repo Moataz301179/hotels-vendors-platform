@@ -13,7 +13,13 @@ import { PrismaClient } from '@prisma/client';
 const databaseUrl = process.env.DATABASE_URL || '';
 const publishable = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || '';
 const secret = process.env.CLERK_SECRET_KEY || '';
-const local = /(^|\/\/)(localhost|127\.0\.0\.1)(:|\/|$)/.test(databaseUrl);
+let local = false;
+try {
+  const host = new URL(databaseUrl).hostname;
+  local = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(host);
+} catch {
+  local = false;
+}
 if (process.env.HV_AUTH_E2E_SEED !== '1' || !local) throw new Error('Refusing: seed requires HV_AUTH_E2E_SEED=1 and a local disposable DATABASE_URL.');
 if (!publishable.startsWith('pk_test_') || !secret.startsWith('sk_test_')) throw new Error('Refusing: dedicated non-production Clerk test keys (pk_test_ / sk_test_) are required.');
 
@@ -29,7 +35,7 @@ async function clerkUserIdFor(email, role) {
   // Dedicated test instance: create the isolated e2e user when it does not exist yet.
   const createdResponse = await fetch('https://api.clerk.com/v1/users', {
     method: 'POST', headers,
-    body: JSON.stringify({ email_address: [email], first_name: `E2E ${role}`, last_name: 'Test', skip_password_requirement: true }),
+    body: JSON.stringify({ email_address: [email], username: `e2e-${role}`, first_name: `E2E ${role}`, last_name: 'Test', skip_password_requirement: true }),
   });
   if (!createdResponse.ok) throw new Error(`Clerk test user creation failed with HTTP ${createdResponse.status}`);
   const created = await createdResponse.json();
@@ -45,11 +51,11 @@ async function clerkUserIdFor(email, role) {
 }
 
 const identities = [
-  { role: 'hotel', email: process.env.HV_E2E_EMAIL_HOTEL ?? 'e2e-hotel@hotelsvendors.test', platformRole: 'HOTEL', tenantType: 'HOTEL_GROUP', userRole: 'OWNER' },
-  { role: 'supplier', email: process.env.HV_E2E_EMAIL_SUPPLIER ?? 'e2e-supplier@hotelsvendors.test', platformRole: 'SUPPLIER', tenantType: 'SUPPLIER', userRole: 'OWNER' },
-  { role: 'carrier', email: process.env.HV_E2E_EMAIL_CARRIER ?? 'e2e-carrier@hotelsvendors.test', platformRole: 'SHIPPING', tenantType: 'SHIPPING_PROVIDER', userRole: 'LOGISTICS_COORDINATOR' },
-  { role: 'funder', email: process.env.HV_E2E_EMAIL_FUNDER ?? 'e2e-funder@hotelsvendors.test', platformRole: 'FACTORING', tenantType: 'FACTORING_COMPANY', userRole: 'OWNER' },
-  { role: 'admin', email: process.env.HV_E2E_EMAIL_ADMIN ?? 'e2e-admin@hotelsvendors.test', platformRole: 'ADMIN', tenantType: 'PLATFORM', userRole: 'OWNER' },
+  { role: 'hotel', email: process.env.HV_E2E_EMAIL_HOTEL ?? 'e2e-hotel@hotelsvendors-e2e.com', platformRole: 'HOTEL', tenantType: 'HOTEL_GROUP', userRole: 'OWNER' },
+  { role: 'supplier', email: process.env.HV_E2E_EMAIL_SUPPLIER ?? 'e2e-supplier@hotelsvendors-e2e.com', platformRole: 'SUPPLIER', tenantType: 'SUPPLIER', userRole: 'OWNER' },
+  { role: 'carrier', email: process.env.HV_E2E_EMAIL_CARRIER ?? 'e2e-carrier@hotelsvendors-e2e.com', platformRole: 'SHIPPING', tenantType: 'SHIPPING_PROVIDER', userRole: 'LOGISTICS_COORDINATOR' },
+  { role: 'funder', email: process.env.HV_E2E_EMAIL_FUNDER ?? 'e2e-funder@hotelsvendors-e2e.com', platformRole: 'FACTORING', tenantType: 'FACTORING_COMPANY', userRole: 'OWNER' },
+  { role: 'admin', email: process.env.HV_E2E_EMAIL_ADMIN ?? 'e2e-admin@hotelsvendors-e2e.com', platformRole: 'ADMIN', tenantType: 'PLATFORM', userRole: 'OWNER' },
 ];
 
 try {
