@@ -4,8 +4,17 @@
 
 - Base: `7bb1e0348` (HOVIN nav fit; frontpage revert `609fedd1b` + Move 2
   `5b275e65d` + this base deploy together).
-- Move 3 (`264f66c09`) is the schema commit: it sits on top and waits for the
-  owner's migration confirmation (see Deployment sequencing).
+- `4bf4da9fe` — **deployed and verified in production** (Move 4 + Move 5 code
+  and docs; deploy run `52168231234`). `https://www.hotelsvendors.com/api/health`
+  reports `sourceCommit: 4bf4da9fe…`, `database: ready`, `releaseId:
+  github-4bf4da9fe…`. The deploy applied `20261227120000_requirement_inputs`
+  (93 migrations recorded). The homepage renders the restored 2026-12-25
+  headline and lead.
+- `bf8fe4046` — Move 3 (the schema commit) pushed; CI and Browser E2E are green,
+  and the deploy was **refused at the `database` job** ("Refusing automatic
+  deploy: this push changes the database schema (2 file(s) under prisma/)"), as
+  designed. Production stays on `4bf4da9fe` until the owner confirms the
+  migration.
 
 ## Move 4 — capability matrix and Account surfaces
 
@@ -56,31 +65,34 @@
   (7/7 sound), claims, capabilities (web 5 roles, hovin 3 roles, 33 capabilities
   with en+ar labels, mobile i18n matches the matrix).
 
-## Deployment sequencing (important)
+## Deployment sequencing (result)
 
 The deploy workflow refuses automatic deploys only when the **pushed commit's
 own diff** changes `prisma/`, but every deploy runs the pending migration
-applier on the VPS. To keep the owner's explicit migration confirmation
-meaningful, the history is ordered so the schema-free commits (Move 4 + Move 5)
-land before the schema commit (Move 3):
+applier on the VPS. The history was therefore ordered so the schema-free
+commits (Move 4 + Move 5) landed before the schema commit (Move 3):
 
-1. Push Move 4 + Move 5 → CI + browser green → auto-deploy allowed (no pending
-   `prisma/` change in the pushed history; Move 3 is not on origin yet).
-2. Push Move 3 (`prisma/` change) → CI + browser green → deploy refuses at the
-   `database` job with "this push changes the database schema… Run the workflow
-   manually with production_migration_confirmation=APPLY_AFTER_NEON_BACKUP".
-3. Owner runs `workflow_dispatch` on `main` with
-   `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP` after validating
-   a restorable Neon backup → VPS applies
-   `20261227220000_requirement_economics` and releases Move 3.
+1. `4bf4da9fe` pushed → CI + browser green → auto-deploy allowed and succeeded
+   (production verified: frontpage revert + Move 2 + Move 4 + Move 5 live).
+2. `bf8fe4046` (Move 3) pushed → CI + browser green → deploy refused at the
+   `database` job with "this push changes the database schema (2 file(s) under
+   prisma/). Run the workflow manually with production_migration_confirmation=
+   APPLY_AFTER_NEON_BACKUP." Production remains on `4bf4da9fe`.
+3. Owner action: after validating a restorable Neon backup, run
+   `gh workflow run "HotelsVendors Production Deploy" --ref main -f production_migration_confirmation=APPLY_AFTER_NEON_BACKUP`
+   → the VPS applies `20261227220000_requirement_economics` and releases Move 3.
 
-Do not push any other commit on top of the Move 3 commit before step 3: a
+Do not push any non-documentation commit on top of `bf8fe4046` before step 3: a
 schema-free push would be auto-deployed and would apply the pending migration
-without the confirmation.
+without the confirmation. Documentation-only commits are safe (the deploy
+workflow ignores `docs/**` and `**/*.md`).
 
 ## Unresolved risks
 
-- Move 3/4/5 code is not production-verified until the migration confirmation.
+- Move 3 is not production-verified until the owner runs the migration
+  confirmation. The four input tables are live (`20261227120000_requirement_inputs`
+  applied), but the economics tables and the shelf-life/economics plan logic are
+  not.
 - The web `/account` page has no browser test yet; it is type-checked and the
   capability matrix is unit-tested, not screenshot-verified.
 - Arabic Account copy in the web workspace has not been read by a native
@@ -90,8 +102,9 @@ without the confirmation.
 
 ## Exact next action
 
-1. Confirm the `7bb1e0348` deploy on production and verify the deployed sha.
-2. Push Move 4 + Move 5 history, confirm green, then push Move 3; run the
-   migration workflow with the confirmation.
-3. Start the pilot's week 1 entry filter with the owner (targets are public
+1. Owner: validate a restorable Neon backup, then run the production deploy
+   workflow with `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP`
+   and verify `/api/health` reports `sourceCommit: bf8fe4046…` and database
+   `ready`.
+2. Start the pilot's week 1 entry filter with the owner (targets are public
    knowledge only; no contact made).

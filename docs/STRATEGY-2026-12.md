@@ -128,12 +128,15 @@ factors are modelled, one is excluded with a recorded reason).
   (the six success criteria and ten kill criteria as arithmetic, proof
   `tests/p0/pilot-scorecard.spec.ts`). Mobile work parked until the web
   direction is settled.
-- **Deployment state** — Move 3's migration `20261227220000_requirement_economics`
-  needs the owner's explicit migration confirmation
-  (`workflow_dispatch` with `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP`
-  after a restorable Neon backup). Do not push a non-schema commit on top of a
-  schema commit before that confirmation: the deploy would auto-apply the
-  pending migration.
+- **Deployment state** — production is on **`4bf4da9fe`** (verified via
+  `/api/health`): frontpage revert, Move 2, Move 4 and Move 5 are live, and
+  `20261227120000_requirement_inputs` is applied. Move 3 (`bf8fe4046`) is
+  pushed with green CI and browser E2E but its deploy is refused at the
+  database gate because it changes `prisma/`; the owner must validate a
+  restorable Neon backup and run `workflow_dispatch` with
+  `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP` to apply
+  `20261227220000_requirement_economics`. Do not push a non-doc commit on top
+  before then, or the pending migration would auto-apply without confirmation.
 
 ## 8. Still missing
 
