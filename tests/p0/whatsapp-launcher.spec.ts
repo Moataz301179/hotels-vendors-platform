@@ -36,20 +36,27 @@ describe("Ana WhatsApp launcher", () => {
     expect(res.status).toBe(503);
   });
 
-  it("redirects 307 to wa.me when the number is configured", async () => {
-    process.env.ANA_WHATSAPP_NUMBER = "97466299559";
+  it("redirects 307 to wa.me when an Egyptian number is configured", async () => {
+    process.env.ANA_WHATSAPP_NUMBER = "201012345678";
     const res = await call();
     expect(res.status).toBe(307);
     const location = res.headers.get("location") ?? "";
-    expect(location.startsWith("https://wa.me/97466299559?text=")).toBe(true);
-    expect(decodeURIComponent(location.slice("https://wa.me/97466299559?text=".length))).toBe(MESSAGE);
+    expect(location.startsWith("https://wa.me/201012345678?text=")).toBe(true);
+    expect(decodeURIComponent(location.slice("https://wa.me/201012345678?text=".length))).toBe(MESSAGE);
   });
 
-  it("accepts a formatted number and keeps only digits", async () => {
-    process.env.ANA_WHATSAPP_NUMBER = "+974 6629 9559";
+  it("refuses a non-Egyptian number instead of sending a hotel to the wrong country", async () => {
+    process.env.ANA_WHATSAPP_NUMBER = "97466299559";
+    const res = await call();
+    expect(res.status).toBe(503);
+    expect(res.headers.get("location")).toBeNull();
+  });
+
+  it("accepts a formatted Egyptian number and keeps only digits", async () => {
+    process.env.ANA_WHATSAPP_NUMBER = "+20 100 123 4567";
     const res = await call();
     expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toContain("https://wa.me/97466299559?");
+    expect(res.headers.get("location")).toContain("https://wa.me/201001234567?");
   });
 
   it("keeps the number out of the source, the example env and the workflow", () => {

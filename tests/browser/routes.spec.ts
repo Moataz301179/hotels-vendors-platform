@@ -6,6 +6,12 @@ for (const path of ['/dashboard','/onboarding','/account']) {
  test('protects '+path, async ({page}) => {await page.goto(path); await expect.poll(()=>new URL(page.url()).pathname).not.toBe(path);});
 }
 
+test('the Ana endpoint does not redirect when no Egyptian number is configured', async ({ page }) => {
+  await page.goto('/whatsapp');
+  await expect(page).toHaveURL(/\/whatsapp$/);
+  await expect(page.locator('body')).toContainText('Chat with Ana');
+});
+
 test('public chrome uses a charcoal header, a dark footer and no rejected homepage copy', async ({ page }) => {
   await page.goto('/');
   const header = page.locator('nav[aria-label="Main navigation"]');

@@ -3,6 +3,7 @@ import { ThemeProvider } from "@/components/theme/theme-provider";
 import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { AnaWhatsAppLauncher } from "@/components/marketing/ana-whatsapp-launcher";
+import { isEgyptianAnaNumber } from "@/lib/marketing/ana-number";
 
 /**
  * Site-wide defaults only. Canonicals and hreflang sets belong to individual
@@ -142,7 +143,7 @@ export default function MarketingLayout({
       <SiteNav />
       <main id="main-content" className="hv-marketing-shell" data-public-chrome>{children}</main>
       <SiteFooter />
-      <AnaWhatsAppLauncher />
+      {isEgyptianAnaNumber(process.env.ANA_WHATSAPP_NUMBER) ? <AnaWhatsAppLauncher /> : null}
     </ThemeProvider>
   );
 }
