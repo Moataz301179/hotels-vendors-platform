@@ -109,25 +109,23 @@ ETA document UUIDs remain per-invoice `Invoice.etaUuid` issued by the ETA bridge
   missing), copy, domain (7 sound), claims (2.0% supplier / 0% hotel / no
   reserve / 48h qualification), capabilities (34).
 
-## Outstanding / not yet proven
-- GitHub repository secrets do not contain `HV_CLERK_TEST_PUBLISHABLE_KEY` or
-  `HV_CLERK_TEST_SECRET_KEY`; the only Clerk secrets currently configured are
-  `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`, which the
-  production deploy workflow requires to be `pk_live_`/`sk_live_`. Those live
-  production keys are deliberately refused by the authenticated E2E guard, so
-  the workflow skips the `authenticated` job (`configured=false`).
-- The harness itself was validated locally against `http://127.0.0.1:3100`
-  using a fresh scratch database (`hv_scratch_auth_20261228`) and the
-  non-production dev Clerk keys already in `.env.local`: seed created the five
-  isolated `@hotelsvendors-e2e.com` test users, batch state generation
-  produced all five approved states, preflight passed, and the authenticated
-  Playwright project passed **14/14** against the built app.
-- To activate CI, add repository secrets `HV_CLERK_TEST_PUBLISHABLE_KEY`
-  (`pk_test_…`) and `HV_CLERK_TEST_SECRET_KEY` (`sk_test_…`) from a dedicated
-  non-production Clerk test instance, then run the workflow manually or push
-  to `main`. The workflow creates the isolated test users via the Clerk Backend
-  API if they do not exist.
+## Authenticated CI — verified
+- Dedicated non-production Clerk test secrets are configured in the repository
+  (`HV_CLERK_TEST_PUBLISHABLE_KEY`, `HV_CLERK_TEST_SECRET_KEY`; tested by the
+  guard as `pk_test_`/`sk_test_`).
+- GitHub Actions run **52412066456** on commit `7b96f7346` completed **success**:
+  guard, Playwright install, schema + PostgreSQL controls, isolated seed,
+  build, app start, five Clerk role states (`BATCH_AUTH_OK` ×5), preflight, and
+  authenticated browser acceptance **14 passed**.
+- The harness creates isolated `e2e-*@hotelsvendors-e2e.com` test users and a
+  per-role test organisation through the Clerk Backend API, then signs in with
+  an org-activated ticket so instances requiring choose-organization complete.
+- Remaining caveat: if a future Clerk test instance has organizations disabled,
+  the harness falls back to plain ticket sign-in (local dev instance path).
+
+## Other checks
 - No stale routes were found in the built output: the removed
   `/api/v2/onboarding/cr-uuid` route is absent, and
   `/api/v2/profile/completion`, `/api/v2/admin/tax-verification`, and
   `/api/v2/pilot/properties/[propertyId]/sync` are present in `.next`.
+- Real-DB integration suite (11 files, 57 tests) passes on disposable Postgres.
