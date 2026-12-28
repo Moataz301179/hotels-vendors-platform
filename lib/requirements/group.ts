@@ -1,4 +1,4 @@
-import { dayKey, propertiesForActor, propertyPlan, type PlanActor } from "./plan";
+import { computePropertyPlan, dayKey, loadPlanDataForGroup, propertiesForActor, type PlanActor } from "./plan";
 
 /**
  * One organisation, many properties: the same property plans the hotel reads
@@ -21,12 +21,13 @@ export type GroupPropertySummary = {
 
 export async function groupPlan(actor: PlanActor, now = new Date()) {
   const today = new Date(dayKey(now));
+  const days = Array.from({ length: 7 }, (_, i) => new Date(today.getTime() + i * 86400000));
   const properties = await propertiesForActor(actor);
+  const batch = await loadPlanDataForGroup(properties, today, days);
   const summaries: GroupPropertySummary[] = [];
 
   for (const listed of properties) {
-    const plan = await propertyPlan(actor, listed.id, now);
-    if (!plan) continue;
+    const plan = computePropertyPlan(listed, batch.dataFor(listed), now, today, days);
     const summary: GroupPropertySummary = {
       propertyId: listed.id, property: listed.name, city: listed.city, roomCount: listed.roomCount,
       rows: plan.rows.length, fund: 0, defer: 0, flag: 0, spendByCurrency: {},

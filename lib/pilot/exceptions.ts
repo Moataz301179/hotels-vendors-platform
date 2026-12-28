@@ -31,6 +31,13 @@ export type ExceptionMarkInput = z.infer<typeof exceptionMarkSchema>;
  * no longer derive are kept in history but not returned in the active queue.
  */
 export async function syncPilotExceptions(property: { id: string; tenantId: string }, derived: DerivedException[]) {
+  if (derived.length === 0) return { exceptions: [], created: 0 };
+  const existing = await prisma.pilotException.findMany({
+    where: { tenantId: property.tenantId, propertyId: property.id, fingerprint: { in: derived.map((item) => item.fingerprint) } },
+    select: { fingerprint: true },
+  });
+  const existingKeys = new Set(existing.map((row) => row.fingerprint));
+  const created = derived.filter((item) => !existingKeys.has(item.fingerprint)).length;
   for (const exception of derived) {
     const amount = exception.amount === null ? null : new Prisma.Decimal(exception.amount).toDecimalPlaces(2);
     await prisma.pilotException.upsert({
@@ -43,6 +50,15 @@ export async function syncPilotExceptions(property: { id: string; tenantId: stri
       },
     });
   }
+  const exceptions = await prisma.pilotException.findMany({
+    where: { tenantId: property.tenantId, propertyId: property.id, fingerprint: { in: derived.map((item) => item.fingerprint) } },
+    orderBy: [{ verdict: "asc" }, { createdAt: "desc" }],
+  });
+  return { exceptions, created };
+}
+
+/** Read-only lookup of stored exceptions for the current derived set (no writes). */
+export async function readPilotExceptions(property: { id: string; tenantId: string }, derived: DerivedException[]) {
   if (derived.length === 0) return [];
   return prisma.pilotException.findMany({
     where: { tenantId: property.tenantId, propertyId: property.id, fingerprint: { in: derived.map((item) => item.fingerprint) } },

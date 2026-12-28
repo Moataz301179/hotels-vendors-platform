@@ -6,29 +6,28 @@ import { requestJson } from '@/lib/v2-http';
 import { useLanguage } from '@/lib/i18n/language-context';
 import { VirtualShadow } from '@/components/onboarding/virtual-shadow';
 import { HotelReadinessStep } from '@/components/v2/hotel-readiness-step';
-import { OlivCreditLineStep } from '@/components/v2/oliv-credit-line-step';
 
 type State = { complete: boolean; platformRole: string; status: string; pendingVerification: boolean; resources: Record<string, number> };
 const KNOWN_MESSAGES = new Set(['Organization details submitted for verification.', 'An organization with this tax ID or contact identity already exists.']);
 const ROLE_LABEL: Record<string, string> = { HOTEL: 'Hotel workspace', SUPPLIER: 'Vendor workspace', SHIPPING: 'Carrier workspace', FACTORING: 'Funder workspace', ADMIN: 'Administrator workspace' };
-const labels = { name: 'Organization name', taxId: 'Tax ID', city: 'City', governorate: 'Governorate', address: 'Operating address', phone: 'Contact phone', cr: 'Commercial Registration (CR)', uuid: 'Tax UUID (ETA)' };
+const labels = { name: 'Organization name', taxId: 'Tax ID', city: 'City', governorate: 'Governorate', address: 'Operating address', phone: 'Contact phone' };
 const governorates = ['Alexandria', 'Aswan', 'Asyut', 'Beheira', 'Beni Suef', 'Cairo', 'Dakahlia', 'Damietta', 'Faiyum', 'Gharbia', 'Giza', 'Ismailia', 'Kafr El Sheikh', 'Luxor', 'Matrouh', 'Minya', 'Monufia', 'New Valley', 'North Sinai', 'Port Said', 'Qalyubia', 'Qena', 'Red Sea', 'Sharqia', 'Sohag', 'South Sinai', 'Suez'];
 
-type FormStep = 'org' | 'cr' | 'oliv';
-
+/**
+ * Organisation onboarding. Hotel and supplier accounts with a verified email
+ * are activated on submission (hybrid activation); controller roles (carrier,
+ * funder) remain pending admin approval. Commercial Registration is completed
+ * afterwards on /account before financial actions; ETA UUIDs are issued per
+ * invoice by the ETA bridge.
+ */
 export default function Onboarding() {
   const { tx } = useLanguage();
   const known = (m: string) => (KNOWN_MESSAGES.has(m) ? tx(m) : m);
   const [state, setState] = useState<State | null>(null);
-  const [form, setForm] = useState({ name: '', taxId: '', city: '', governorate: '', address: '', phone: '', cr: '', uuid: '', propertyName: '', roomCount: '' });
-  const [step, setStep] = useState<FormStep>('org');
+  const [form, setForm] = useState({ name: '', taxId: '', city: '', governorate: '', address: '', phone: '', propertyName: '', roomCount: '' });
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-
-  const step1Active = step === 'org';
-  const step2Active = step === 'cr';
-  const step3Active = step === 'oliv';
 
   async function load() { return requestJson<State>('/api/v2/onboarding'); }
   useEffect(() => {
@@ -54,25 +53,14 @@ export default function Onboarding() {
       });
       setState(await load());
       setMessage('Organization details submitted for verification.');
-      setStep('cr');
     }
     catch (e) { setError(e instanceof Error ? e.message : 'Unable to submit organization details.'); }
     finally { setBusy(false); }
   }
 
-  async function saveCrUuid() {
-    setBusy(true); setMessage(''); setError('');
-    try {
-      await requestJson('/api/v2/onboarding/cr-uuid', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cr: form.cr, uuid: form.uuid }) });
-      setMessage('CR and UUID recorded.');
-      setStep('oliv');
-    }
-    catch (e) { setError(e instanceof Error ? e.message : 'Unable to record CR and UUID.'); }
-    finally { setBusy(false); }
-  }
-
   const needsTaxId = state?.platformRole !== 'SHIPPING';
   const canContinue = Boolean(form.name.trim() && (!needsTaxId || form.taxId.trim()) && form.city.trim() && form.governorate);
+  const needsAccountApproval = state?.platformRole === 'SHIPPING' || state?.platformRole === 'FACTORING';
 
   return (
     <>
@@ -107,82 +95,47 @@ export default function Onboarding() {
                       <>
                         <h2 id="onboarding-title">{tx('Profile connected')}</h2>
                         <p className="muted">{tx('Your organisation profile is connected to this workspace.')}</p>
-                        <Link href="/dashboard" className="btn btn-blue">{tx('Continue to workspace')}</Link>
+                        {needsAccountApproval
+                          ? <p className="muted">{tx('This workspace remains pending organisation verification before its operational actions open.')}</p>
+                          : <p className="muted">{tx('Before RFQ, purchase orders or funding, complete your Commercial Registration in Account. Tax-ID verification is a separate step.')}</p>}
+                        <div className="workspace-form-actions">
+                          <Link href="/account" className="btn btn-ghost">{tx('Complete profile')}</Link>
+                          {!needsAccountApproval ? <Link href="/dashboard" className="btn btn-blue">{tx('Continue to workspace')}</Link> : null}
+                        </div>
                       </>
                     )
                     : (
                       <>
-                        {step === 'org'
-                          ? (
-                            <>
-                              <h2 id="onboarding-title">{tx('Tell us only what the operating record needs.')}</h2>
-                              <div className="workspace-stepper" aria-label={tx('Organization setup progress')}>
-                                <span className={step1Active ? 'active' : ''}>{tx('1. Organisation')}</span>
-                                <span className={step2Active ? 'active' : ''}>{tx('2. CR & UUID')}</span>
-                                <span className={step3Active ? 'active' : ''}>{tx('3. Credit line')}</span>
-                              </div>
-                              <form onSubmit={(e) => { e.preventDefault(); void saveOrg(); }}>
-                                <div className="workspace-form workspace-form-single">
-                                  <label>{tx(labels.name)}<input required autoComplete="organization" maxLength={160} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={tx('Your legal or operating name')} /></label>
-                                  {needsTaxId
-                                    ? (
-                                      <label>{tx(labels.taxId)}<input required inputMode="numeric" autoComplete="off" maxLength={80} value={form.taxId} onChange={(e) => setForm({ ...form, taxId: e.target.value })} placeholder={tx('Tax registration number')} /></label>
-                                    )
-                                    : null}
-                                  <label>{tx(labels.city)}<input required autoComplete="address-level2" maxLength={100} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder={tx('City')} /></label>
-                                  <label>{tx(labels.governorate)}<select required value={form.governorate} onChange={(e) => setForm({ ...form, governorate: e.target.value })}><option value="">{tx('Select governorate')}</option>{governorates.map((governorate) => (<option key={governorate} value={governorate}>{governorate}</option>))}</select></label>
-                                  <label>{tx(labels.address)}<input maxLength={300} autoComplete="street-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} placeholder={tx('Street and building')} /></label>
-                                  <label>{tx(labels.phone)}<input maxLength={50} inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={tx('Contact phone')} /></label>
-                                  {state.platformRole === 'HOTEL'
-                                    ? (
-                                      <>
-                                        <label>{tx('Property name (optional)')}<input maxLength={160} value={form.propertyName} onChange={(e) => setForm({ ...form, propertyName: e.target.value })} placeholder={tx('Defaults to the organisation name')} /></label>
-                                        <label>{tx('Rooms (optional)')}<input type="number" inputMode="numeric" min={1} max={20000} value={form.roomCount} onChange={(e) => setForm({ ...form, roomCount: e.target.value })} placeholder={tx('Number of rooms')} /></label>
-                                      </>
-                                    )
-                                    : null}
-                                  <div className="workspace-form-actions"><button type="button" className="btn btn-blue" disabled={!canContinue || busy} onClick={saveOrg}>{busy ? tx('Saving…') : tx('Continue')}</button></div>
-                                </div>
-                              </form>
-                              {state.platformRole === 'HOTEL' && state.complete
-                                ? <HotelReadinessStep />
-                                : null}
-                            </>
-                          )
-                          : step === 'cr'
-                            ? (
-                              <>
-                                <h2 id="onboarding-title">{tx('Tax registration identifiers')}</h2>
-                                <p className="muted">{tx('Provide your Commercial Registration number and ETA tax UUID so invoices can be issued and verified.')}</p>
-                                <div className="workspace-stepper" aria-label={tx('Organization setup progress')}>
-                                  <span className={step1Active ? 'active' : ''}>{tx('1. Organisation')}</span>
-                                  <span className={step2Active ? 'active' : ''}>{tx('2. CR & UUID')}</span>
-                                  <span className={step3Active ? 'active' : ''}>{tx('3. Credit line')}</span>
-                                </div>
-                                <form onSubmit={(e) => { e.preventDefault(); void saveCrUuid(); }}>
-                                  <div className="workspace-form workspace-form-single">
-                                    <label>{tx(labels.cr)}<input required autoComplete="off" maxLength={100} value={form.cr} onChange={(e) => setForm({ ...form, cr: e.target.value })} placeholder={tx('Commercial registration number')} /></label>
-                                    <label>{tx(labels.uuid)}<input required autoComplete="off" maxLength={100} value={form.uuid} onChange={(e) => setForm({ ...form, uuid: e.target.value })} placeholder={tx('ETA tax UUID')} /></label>
-                                    <div className="workspace-form-actions"><button type="button" className="btn btn-ghost" onClick={() => setStep('org')}>{tx('Back')}</button><button className="btn btn-blue" disabled={busy || !form.cr.trim() || !form.uuid.trim()} onClick={saveCrUuid}>{busy ? tx('Recording…') : tx('Continue to credit line')}</button></div>
-                                  </div>
-                                </form>
-                                {message
-                                  ? (<p className="workspace-status" role="status">{known(message)}</p>)
-                                  : null}
-                              </>
-                            )
-                            : step === 'oliv'
-                              ? (<OlivCreditLineStep role={state.platformRole as 'HOTEL' | 'SUPPLIER'} onComplete={() => setMessage(tx('Credit line step recorded. Your workspace is ready.'))} />)
+                        <h2 id="onboarding-title">{tx('Tell us only what the operating record needs.')}</h2>
+                        <p className="muted">{tx('Your verified email activates the basic workspace after this step. Tax-ID verification and the required identifiers are completed separately.')}</p>
+                        <form onSubmit={(e) => { e.preventDefault(); void saveOrg(); }}>
+                          <div className="workspace-form workspace-form-single">
+                            <label>{tx(labels.name)}<input required autoComplete="organization" maxLength={160} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={tx('Your legal or operating name')} /></label>
+                            {needsTaxId
+                              ? (
+                                <label>{tx(labels.taxId)}<input required inputMode="numeric" autoComplete="off" maxLength={80} value={form.taxId} onChange={(e) => setForm({ ...form, taxId: e.target.value })} placeholder={tx('Tax registration number')} /></label>
+                              )
                               : null}
-                        {message && step !== 'cr'
-                          ? (<p className="workspace-status" role="status">{known(message)}</p>)
-                          : null}
+                            <label>{tx(labels.city)}<input required autoComplete="address-level2" maxLength={100} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder={tx('City')} /></label>
+                            <label>{tx(labels.governorate)}<select required value={form.governorate} onChange={(e) => setForm({ ...form, governorate: e.target.value })}><option value="">{tx('Select governorate')}</option>{governorates.map((governorate) => (<option key={governorate} value={governorate}>{governorate}</option>))}</select></label>
+                            <label>{tx(labels.address)}<input maxLength={300} autoComplete="street-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} placeholder={tx('Street and building')} /></label>
+                            <label>{tx(labels.phone)}<input maxLength={50} inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={tx('Contact phone')} /></label>
+                            {state.platformRole === 'HOTEL'
+                              ? (
+                                <>
+                                  <label>{tx('Property name (optional)')}<input maxLength={160} value={form.propertyName} onChange={(e) => setForm({ ...form, propertyName: e.target.value })} placeholder={tx('Defaults to the organisation name')} /></label>
+                                  <label>{tx('Rooms (optional)')}<input type="number" inputMode="numeric" min={1} max={20000} value={form.roomCount} onChange={(e) => setForm({ ...form, roomCount: e.target.value })} placeholder={tx('Number of rooms')} /></label>
+                                </>
+                              )
+                              : null}
+                            <div className="workspace-form-actions"><button type="submit" className="btn btn-blue" disabled={!canContinue || busy}>{busy ? tx('Saving…') : tx('Continue')}</button></div>
+                          </div>
+                        </form>
                       </>
                     )}
+                {message ? (<p className="workspace-status" role="status">{known(message)}</p>) : null}
               </section>
-              {state.platformRole === 'HOTEL' && state.complete
-                ? <HotelReadinessStep />
-                : null}
+              {state.platformRole === 'HOTEL' && state.complete ? <HotelReadinessStep /> : null}
             </>
           )}
     </>

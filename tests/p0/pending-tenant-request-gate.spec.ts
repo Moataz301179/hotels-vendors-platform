@@ -72,7 +72,7 @@ describe('pending tenant request path', () => {
     m.hotel.mockImplementation(({ where }: { where: Record<string, any> }) => {
       if (!hotelRow) return null;
       if (where.taxId && where.taxId.not !== undefined && hotelRow.taxId === where.taxId.not) return null;
-      return { id: 'hotel' };
+      return { id: 'hotel', commercialReg: 'CR-100' };
     });
     m.supplier.mockResolvedValue({ id: 'supplier' });
     m.product.mockResolvedValue({ id: 'product', status: 'ACTIVE', source: 'SUPPLIER_SYNC', sourceProvider: null, sourceKey: 'https://supplier.example/product', supplierId: 'supplier', supplier: { tenantId: 'supplier-tenant', status: 'ACTIVE', isVerified: true } });

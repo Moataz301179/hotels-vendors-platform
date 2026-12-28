@@ -63,8 +63,8 @@ describe('funder console account provisioning (real database, simulated Clerk id
   expect(funderActor?.clerkUserId).toBe(`clerk-${suffix}`);
 
   // 5. The funder accepts an assignment and the order leaves SUPPLIER_ACCEPTED.
-  const supplier=await prisma.supplier.create({data:{tenantId:hotelTenant.id,name:'Sample supplier',city:'Cairo',governorate:'Cairo',taxId:`supplier-${suffix}`,email:`supplier-${suffix}@example.test`}});
-  const hotel=await prisma.hotel.create({data:{tenantId:hotelTenant.id,name:'Sample hotel',taxId:`hotel-tax-${suffix}`,city:'Cairo',governorate:'Cairo'}});
+  const supplier=await prisma.supplier.create({data:{ commercialReg: 'CR-INT',tenantId:hotelTenant.id,name:'Sample supplier',city:'Cairo',governorate:'Cairo',taxId:`supplier-${suffix}`,email:`supplier-${suffix}@example.test`}});
+  const hotel=await prisma.hotel.create({data:{ commercialReg: 'CR-INT',tenantId:hotelTenant.id,name:'Sample hotel',taxId:`hotel-tax-${suffix}`,city:'Cairo',governorate:'Cairo'}});
   await prisma.creditLine.create({data:{tenantId:hotelTenant.id,hotelId:hotel.id,limit:1_000_000,used:0,status:'ACTIVE',validFrom:new Date(),validTo:new Date(Date.now()+365*86_400_000)}});
   const order=await prisma.order.create({data:{tenantId:hotelTenant.id,hotelId:hotel.id,supplierId:supplier.id,requesterId:hotelUser.id,orderNumber:`SAMPLE-${suffix}`,status:'SUPPLIER_ACCEPTED',supplierAcceptedAt:new Date(),total:550}});
   const assignment=await prisma.orderFunderAssignment.create({data:{orderId:order.id,tenantId:hotelTenant.id,factoringCompanyId:factoringCompany.id,selectedById:hotelUser.id}});

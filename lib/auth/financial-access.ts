@@ -1,16 +1,25 @@
 import { prisma } from "@/lib/prisma";
 
 type FinancialActor = {
+  id?: string;
   tenantId: string;
   platformRole: "HOTEL" | "SUPPLIER" | "ADMIN" | string;
   supplierId?: string | null;
 };
 
+export type FinancialAccessDeniedCode =
+  | "TAX_ID_VERIFICATION_REQUIRED"
+  | "HOTEL_TAX_ID_VERIFICATION_REQUIRED"
+  | "SUPPLIER_TAX_ID_VERIFICATION_REQUIRED"
+  | "PROFILE_IDENTIFIERS_REQUIRED";
+
 export class FinancialAccessDeniedError extends Error {
-  constructor(public readonly code: "TAX_ID_VERIFICATION_REQUIRED" | "HOTEL_TAX_ID_VERIFICATION_REQUIRED" | "SUPPLIER_TAX_ID_VERIFICATION_REQUIRED") {
+  constructor(public readonly code: FinancialAccessDeniedCode) {
     super(code);
   }
 }
+
+const hasIdentifier = (value: string | null | undefined): boolean => typeof value === "string" && value.trim().length > 0;
 
 /**
  * Single switch for the pending-tenant request path. Anything other than the
@@ -75,9 +84,12 @@ export async function requireFinancialAccess(actor: FinancialActor, options: Fin
         deletedAt: null,
         taxId: { not: "" },
       },
-      select: { id: true },
+      select: { id: true, commercialReg: true },
     });
     if (!hotel) throw new FinancialAccessDeniedError("HOTEL_TAX_ID_VERIFICATION_REQUIRED");
+    // Post-approval profile completion: RFQ/order eligibility requires the organisation's
+    // commercial registration. Missing is never treated as verified.
+    if (!hasIdentifier(hotel.commercialReg)) throw new FinancialAccessDeniedError("PROFILE_IDENTIFIERS_REQUIRED");
   }
   if (actor.platformRole === "SUPPLIER") {
     const supplier = await prisma.supplier.findFirst({
@@ -89,8 +101,10 @@ export async function requireFinancialAccess(actor: FinancialActor, options: Fin
         taxId: { not: "" },
         deletedAt: null,
       },
-      select: { id: true },
+      select: { id: true, commercialReg: true },
     });
     if (!supplier) throw new FinancialAccessDeniedError("SUPPLIER_TAX_ID_VERIFICATION_REQUIRED");
+    if (!hasIdentifier(supplier.commercialReg)) throw new FinancialAccessDeniedError("PROFILE_IDENTIFIERS_REQUIRED");
   }
+
 }

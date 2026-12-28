@@ -3,13 +3,14 @@ import { notFound } from "next/navigation";
 import { OpsEmpty, OpsHeader, OpsMetric, OpsSection, OpsTable } from "@/components/ops/primitives";
 import { requireActorRole } from "@/lib/v2-auth";
 import { PilotError, isoDay } from "@/lib/pilot/access";
-import { closePackQuerySchema, refreshPilotClosePack } from "@/lib/pilot/close-pack";
-import { recordQueueOpen } from "@/lib/pilot/habit";
+import { buildClosePack, closePackQuerySchema } from "@/lib/pilot/close-pack";
+import { readPilotExceptions } from "@/lib/pilot/exceptions";
 import { getWeeklyMetrics } from "@/lib/pilot/weekly";
 import { PilotExceptionQueue, type PilotExceptionView } from "@/components/v2/pilot-exception-queue";
 import { PilotInvoiceIntake } from "@/components/v2/pilot-invoice-intake";
 import { PilotWeeklyForm } from "@/components/v2/pilot-weekly-form";
 import { PilotPrintButton } from "@/components/v2/pilot-print-button";
+import { PilotVisitSync } from "@/components/v2/pilot-visit-sync";
 
 const pct = (value: number | null) => (value === null ? "—" : `${(value * 100).toFixed(1)}%`);
 const money = (value: number, currency = "EGP") => `${Number(value).toLocaleString("en-EG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
@@ -25,28 +26,35 @@ export default async function PropertyPilotPage({ params, searchParams }: {
   const parsedQuery = closePackQuerySchema.safeParse({ from: pick(raw.from), to: pick(raw.to), category: pick(raw.category) });
   const query = parsedQuery.success ? parsedQuery.data : {};
 
-  let pack: Awaited<ReturnType<typeof refreshPilotClosePack>>["pack"];
-  let exceptions: Awaited<ReturnType<typeof refreshPilotClosePack>>["exceptions"];
+  let pack: Awaited<ReturnType<typeof buildClosePack>>;
+  let storedExceptions: Awaited<ReturnType<typeof readPilotExceptions>>;
   try {
-    ({ pack, exceptions } = await refreshPilotClosePack(actor, propertyId, query));
+    // The page is read-only: exceptions are merged with stored verdicts and synced
+    // by the client's explicit POST after mount (also records eligible habit).
+    pack = await buildClosePack(actor, propertyId, query);
+    storedExceptions = await readPilotExceptions({ id: pack.propertyId, tenantId: pack.tenantId }, pack.exceptions);
   } catch (error) {
     if (error instanceof PilotError) notFound();
     throw error;
   }
   const today = isoDay(new Date());
-  await recordQueueOpen(actor, propertyId);
   const weekly = await getWeeklyMetrics(actor, propertyId);
 
-  const exceptionViews: PilotExceptionView[] = exceptions.map((exception) => ({
-    id: exception.id, kind: exception.kind, title: exception.title, detail: exception.detail,
-    amount: exception.amount === null ? null : exception.amount.toString(), currency: exception.currency,
-    verdict: exception.verdict, verdictNote: exception.verdictNote,
-  }));
+  const storedByFingerprint = new Map(storedExceptions.map((row) => [row.fingerprint, row]));
+  const exceptionViews: PilotExceptionView[] = pack.exceptions.map((exception) => {
+    const stored = storedByFingerprint.get(exception.fingerprint);
+    return {
+      id: stored?.id ?? null, kind: exception.kind, title: exception.title, detail: exception.detail,
+      amount: exception.amount === null ? null : String(exception.amount), currency: exception.currency,
+      verdict: stored?.verdict ?? "OPEN", verdictNote: stored?.verdictNote ?? null,
+    };
+  });
   const openCount = exceptionViews.filter((exception) => exception.verdict === "OPEN").length;
   const tpCount = exceptionViews.filter((exception) => exception.verdict === "TRUE_POSITIVE").length;
   const fpCount = exceptionViews.filter((exception) => exception.verdict === "FALSE_POSITIVE").length;
 
   return <>
+    <PilotVisitSync propertyId={propertyId} from={pack.from} to={pack.to} category={pack.category} />
     <OpsHeader
       eyebrow={`${pack.propertyName} · Pilot close pack`}
       title="Reconciliation close pack"
@@ -117,6 +125,20 @@ export default async function PropertyPilotPage({ params, searchParams }: {
         <p className="ops-lead">{pack.invoices.flatMap((invoice) => invoice.notes.map((note) => `${invoice.invoiceNumber}: ${note}`)).join(" ")}</p>
       ) : null}
     </OpsSection>
+
+    {pack.disputed.length > 0 || pack.creditNotes.length > 0 ? (
+      <OpsSection title="Disputed invoices and credit notes" count={pack.disputed.length + pack.creditNotes.length}
+        hint="Reported separately from the clean invoice universe (ISSUED, SUBMITTED, VALIDATED) and never included in matched or payable totals.">
+        {pack.disputed.length > 0 ? (
+          <OpsTable columns={[{ key: "invoice", label: "Disputed invoice" }, { key: "supplier", label: "Supplier" }, { key: "date", label: "Date" }, { key: "total", label: "Total", align: "right" }]}
+            rows={pack.disputed.map((invoice) => ({ key: invoice.id, cells: { invoice: invoice.invoiceNumber, supplier: invoice.supplierName, date: invoice.invoiceDate, total: money(invoice.total, invoice.currency) } }))} />
+        ) : null}
+        {pack.creditNotes.length > 0 ? (
+          <OpsTable columns={[{ key: "invoice", label: "Credit note" }, { key: "supplier", label: "Supplier" }, { key: "date", label: "Date" }, { key: "adjustment", label: "Adjustment", align: "right" }]}
+            rows={pack.creditNotes.map((invoice) => ({ key: invoice.id, cells: { invoice: invoice.invoiceNumber, supplier: invoice.supplierName, date: invoice.invoiceDate, adjustment: money(invoice.returnedAmount ?? invoice.total, invoice.currency) } }))} />
+        ) : null}
+      </OpsSection>
+    ) : null}
 
     <OpsSection title="Exception queue" count={exceptionViews.length} hint="Mark each derived exception true or false positive; the share of true positives is the signal-to-noise measure.">
       <PilotExceptionQueue propertyId={propertyId} exceptions={exceptionViews} />

@@ -64,8 +64,14 @@ describe("identity boundary: pending users and verified email", () => {
     expect(await getActor()).toBeNull();
   });
 
-  it("getOnboardingActor ALLOWS a pending-verification user so the handoff can route to onboarding", async () => {
+  it("getOnboardingActor rejects a pending-verification user whose email is unverified", async () => {
     m.current.mockResolvedValue(verifiedClerkUser("pending@example.com", { emailAddresses: [{ id: "primary", emailAddress: "pending@example.com", verification: { status: "unverified" } }] }));
+    m.user.mockResolvedValue({ id: "u", platformRole: "HOTEL", tenantId: "own", status: "PENDING_VERIFICATION", deletedAt: null, clerkUserId: "clerk-user" });
+    expect(await getOnboardingActor()).toBeNull();
+  });
+
+  it("getOnboardingActor allows a pending-verification user with a verified email", async () => {
+    m.current.mockResolvedValue(verifiedClerkUser("pending@example.com"));
     m.user.mockResolvedValue({ id: "u", platformRole: "HOTEL", tenantId: "own", status: "PENDING_VERIFICATION", deletedAt: null, clerkUserId: "clerk-user" });
     expect(await getOnboardingActor()).toMatchObject({ status: "PENDING_VERIFICATION" });
   });

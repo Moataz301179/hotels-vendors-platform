@@ -20,7 +20,7 @@ const ids = {
   hotelTenant: `itp-hotel-${run}`, supplierTenant: `itp-supplier-${run}`, owner: `itp-owner-${run}`,
   hotel: "", property: "", supplier: "", towel: "", detergent: "",
 };
-const actor = { id: ids.owner, tenantId: ids.hotelTenant, platformRole: "HOTEL", hotelId: null };
+const actor = { id: ids.owner, tenantId: ids.hotelTenant, platformRole: "HOTEL", hotelId: null, role: "OWNER" };
 
 describe("pilot reconciliation pack against the isolated database", () => {
   beforeAll(async () => {
@@ -35,11 +35,11 @@ describe("pilot reconciliation pack against the isolated database", () => {
     ]);
     await prisma.rolePermission.createMany({ data: permissions.map((permission) => ({ roleId: role.id, permissionId: permission.id })) });
 
-    const hotel = await prisma.hotel.create({ data: { tenantId: ids.hotelTenant, name: "Pilot Hurghada Resort", taxId: `PHotel${run}`, city: "Hurghada", governorate: "Red Sea", status: "ACTIVE", riskTier: "LOW" } });
+    const hotel = await prisma.hotel.create({ data: { commercialReg: 'CR-INT', tenantId: ids.hotelTenant, name: "Pilot Hurghada Resort", taxId: `PHotel${run}`, city: "Hurghada", governorate: "Red Sea", status: "ACTIVE", riskTier: "LOW" } });
     ids.hotel = hotel.id;
     const property = await prisma.property.create({ data: { tenantId: ids.hotelTenant, hotelId: hotel.id, name: "Pilot North Wing", address: "Hurghada", city: "Hurghada", governorate: "Red Sea", roomCount: 200 } });
     ids.property = property.id;
-    const supplier = await prisma.supplier.create({ data: { tenantId: ids.supplierTenant, name: "Delta Linen", taxId: `PSup${run}`, email: `pilot-supplier-${run}@example.test`, city: "Cairo", governorate: "Cairo", status: "ACTIVE", isVerified: true } });
+    const supplier = await prisma.supplier.create({ data: { commercialReg: 'CR-INT', tenantId: ids.supplierTenant, name: "Delta Linen", taxId: `PSup${run}`, email: `pilot-supplier-${run}@example.test`, city: "Cairo", governorate: "Cairo", status: "ACTIVE", isVerified: true } });
     ids.supplier = supplier.id;
     const towel = await prisma.product.create({ data: { tenantId: ids.supplierTenant, supplierId: supplier.id, sku: `ITP-T-${run}`, name: "Bath towel 70x140", category: "CONSUMABLES", subcategory: "Bed Linens", unitOfMeasure: "piece", unitPrice: 85, status: "ACTIVE" } });
     ids.towel = towel.id;

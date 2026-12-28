@@ -146,7 +146,7 @@ describe.sequential('existing RFQ cycle against the disposable database (schema-
     ];
     const supplierRows: [keyof typeof supplierId, Who, boolean][] = [['s1', who.s1, true], ['s2', who.s2, true], ['s3', who.s3, false], ['s4', who.s4, true]];
     for (const [k, w, verified] of supplierRows) {
-      await prisma.supplier.create({ data: { id: supplierId[k], name: `Supplier ${k} ${run}`, taxId: `IT-SUP-${k}-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', email: w.email, status: 'ACTIVE', isVerified: verified, tenantId: w.tenant } });
+      await prisma.supplier.create({ data: { commercialReg: 'CR-INT', id: supplierId[k], name: `Supplier ${k} ${run}`, taxId: `IT-SUP-${k}-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', email: w.email, status: 'ACTIVE', isVerified: verified, tenantId: w.tenant } });
     }
     for (const [w, platformRole, g, sup] of users) {
       const role = await prisma.role.create({ data: { name: w.role, tenantId: w.tenant } });
@@ -154,7 +154,7 @@ describe.sequential('existing RFQ cycle against the disposable database (schema-
       await prisma.user.create({ data: { id: w.user, email: w.email, name: w.key, platformRole, status: 'ACTIVE', tenantId: w.tenant, roleId: role.id, supplierId: sup, clerkUserId: w.clerkId } });
     }
     for (const h of [who.h1, who.h2, who.h3]) {
-      await prisma.hotel.create({ data: { tenantId: h.tenant, name: `Hotel ${h.key} ${run}`, taxId: `IT-HOTEL-${h.key}-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', status: 'ACTIVE' } });
+      await prisma.hotel.create({ data: { commercialReg: 'CR-INT', tenantId: h.tenant, name: `Hotel ${h.key} ${run}`, taxId: `IT-HOTEL-${h.key}-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', status: 'ACTIVE' } });
     }
     for (const k of ['s1', 's2', 's3'] as const) {
       const w = who[k];

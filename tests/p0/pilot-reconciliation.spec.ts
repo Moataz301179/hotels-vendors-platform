@@ -210,6 +210,31 @@ describe("close pack assembly", () => {
       totalInvoiced: 30950, totalPaid: 17000,
       paymentStatus: { paid: 1, partial: 0, unpaid: 2, unrecorded: 1 },
       opportunityTotal: 2040,
+      disputedCount: 0, disputedTotal: 0, creditNoteCount: 0, creditNoteTotal: 0,
+    });
+  });
+
+  it("includes only ISSUED, SUBMITTED and VALIDATED invoices; reports DISPUTED and CREDIT_NOTE separately and excludes DRAFT", () => {
+    const statuses = ["DRAFT", "ISSUED", "SUBMITTED", "VALIDATED", "DISPUTED", "CREDIT_NOTE"] as const;
+    const invoiceRow = (status: string, index: number, extra: Record<string, unknown> = {}) => ({
+      id: `i-${status}`, invoiceNumber: `INV-${status}`, issueDate: day(`2026-12-${String(10 + index).padStart(2, "0")}T00:00:00.000Z`),
+      createdAt: day(`2026-12-${String(10 + index).padStart(2, "0")}T09:00:00.000Z`), currency: "EGP",
+      status, subtotal: 1000, vatAmount: 0, total: 1000, payments: [], ...extra,
+    });
+    const statusOrder = rawOrder({
+      id: "order-status", orderNumber: "PO-STATUS",
+      items: [{ id: "s1", quantity: 10, unitPrice: 100, product: product("Bath towel 70x140", "Bed Linens", "piece", 100) }],
+      goodsReceiptNotes: [{ id: "gs", grnNumber: "GRN-S", acceptedAt: day("2026-12-08T09:00:00.000Z"), receivedAt: null, createdAt: day("2026-12-08T00:00:00.000Z"), lineItems: [{ orderItemId: "s1", acceptedQuantity: 10 }] }],
+      invoices: statuses.map((status, index) => invoiceRow(status, index, status === "CREDIT_NOTE" ? { returnedAmount: 400 } : {})),
+    });
+    const pack = assembleClosePack({ ...base, category: "ALL", orders: [statusOrder], pilotInvoices: [], payables: [] });
+    expect(pack.invoices.map((invoice) => invoice.invoiceNumber)).toEqual(["INV-ISSUED", "INV-SUBMITTED", "INV-VALIDATED"]);
+    expect(pack.disputed.map((invoice) => [invoice.invoiceNumber, invoice.status, invoice.total])).toEqual([["INV-DISPUTED", "DISPUTED", 1000]]);
+    expect(pack.creditNotes.map((invoice) => [invoice.invoiceNumber, invoice.status, invoice.total, invoice.returnedAmount])).toEqual([["INV-CREDIT_NOTE", "CREDIT_NOTE", 1000, 400]]);
+    expect(pack.invoices.some((invoice) => invoice.invoiceNumber === "INV-DRAFT")).toBe(false);
+    expect(pack.summary).toMatchObject({
+      invoiceCount: 3, hvInvoiceCount: 3, externalInvoiceCount: 0, matchedCount: 3, matchedRate: 1,
+      totalInvoiced: 3000, totalPaid: 0, disputedCount: 1, disputedTotal: 1000, creditNoteCount: 1, creditNoteTotal: 400,
     });
   });
 

@@ -98,4 +98,67 @@ test.describe('authenticated role and tenant boundaries', () => {
       });
     }
   });
+
+  test.describe('role permissions and protected workflows', () => {
+    test('unauthenticated visitors are redirected from protected workspace routes', async ({ browser }) => {
+      const context = await browser.newContext();
+      const page = await context.newPage();
+      for (const path of ['/properties', '/account', '/properties/any/pilot', '/admin']) {
+        await page.goto(path);
+        expect(new URL(page.url()).pathname).toBe('/login');
+        await expect(page.locator('body')).not.toContainText('Internal Server Error');
+      }
+      await context.close();
+    });
+
+    test('hotel opens properties and account profile completion, and is refused admin endpoints', async ({ browser }) => {
+      const context = await browser.newContext({ storageState: statePath('hotel') });
+      const page = await context.newPage();
+      const properties = await page.goto('/properties');
+      expect(properties?.status()).toBe(200);
+      await expect(page.locator('body')).toContainText('Group plan');
+      const account = await page.goto('/account');
+      expect(account?.status()).toBe(200);
+      await expect(page.locator('body')).toContainText('Commercial Registration');
+      const pending = await browserFetch(page, '/api/v2/admin/pending-users');
+      expect(pending.status).toBe(403);
+      const taxQueue = await browserFetch(page, '/api/v2/admin/tax-verification');
+      expect(taxQueue.status).toBe(403);
+      const onboarding = await page.goto('/onboarding');
+      expect(onboarding?.status()).toBe(200);
+      const body = await page.locator('body').innerText();
+      if ((await page.getByRole('button', { name: 'Continue' }).count()) > 0) {
+        for (const label of ['City', 'Governorate', 'Operating address', 'Contact phone']) {
+          await expect(page.getByLabel(label, { exact: false })).toBeVisible();
+        }
+      } else {
+        expect(body).toMatch(/Profile connected|Application submitted/);
+      }
+      await context.close();
+    });
+
+    test('supplier is kept out of hotel property surfaces and admin endpoints', async ({ browser }) => {
+      const context = await browser.newContext({ storageState: statePath('supplier') });
+      const page = await context.newPage();
+      await page.goto('/dashboard');
+      await page.goto('/properties');
+      expect(new URL(page.url()).pathname).not.toBe('/properties');
+      const taxQueue = await browserFetch(page, '/api/v2/admin/tax-verification');
+      expect(taxQueue.status).toBe(403);
+      await context.close();
+    });
+
+    test('admin opens the trust and tax verification queues', async ({ browser }) => {
+      const context = await browser.newContext({ storageState: statePath('admin') });
+      const page = await context.newPage();
+      const admin = await page.goto('/admin?mode=trust');
+      expect(admin?.status()).toBe(200);
+      await expect(page.locator('body')).not.toContainText('Internal Server Error');
+      const taxQueue = await browserFetch(page, '/api/v2/admin/tax-verification');
+      expect(taxQueue.status).toBe(200);
+      const pending = await browserFetch(page, '/api/v2/admin/pending-users');
+      expect(pending.status).toBe(200);
+      await context.close();
+    });
+  });
 });

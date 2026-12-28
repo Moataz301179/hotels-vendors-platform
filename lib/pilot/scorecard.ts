@@ -75,6 +75,8 @@ export type PilotKillHit = { id: string; week: number; detail: string };
 
 export type PilotVerdict = {
   currentWeek: number;
+  measuredProperties: number;
+  expectedProperties: number;
   properties: PilotPropertyScore[];
   passing: number;
   success: boolean;
@@ -119,10 +121,15 @@ export function scoreProperty(property: PilotPropertyInput): PilotPropertyScore 
   };
 }
 
-export function evaluatePilot(input: { properties: PilotPropertyInput[]; neutralityDemandPersists?: boolean }): PilotVerdict {
+export function evaluatePilot(input: { properties: PilotPropertyInput[]; neutralityDemandPersists?: boolean; expectedProperties?: number }): PilotVerdict {
   const { properties, neutralityDemandPersists = false } = input;
   const T = PILOT_THRESHOLDS;
+  const expectedProperties = input.expectedProperties ?? 3;
   const currentWeek = properties.reduce((max, property) => Math.max(max, ...property.weekly.map((week) => week.week), 0), 0);
+  // Count-based kill criteria ("fewer than 2 of 3 properties") are only meaningful
+  // once all expected pilot properties have recorded the week. Partial data entry
+  // must never be reported as a kill criterion firing.
+  const allPropertiesMeasured = properties.length >= expectedProperties;
 
   const scores: PilotPropertyScore[] = properties.map(scoreProperty);
 
@@ -130,13 +137,13 @@ export function evaluatePilot(input: { properties: PilotPropertyInput[]; neutral
   const count = (holds: (property: PilotPropertyInput) => boolean) => properties.filter(holds).length;
   const killHits: PilotKillHit[] = [];
 
-  if (currentWeek >= 2 && count((property) => property.asksReturned === true) < 2) {
+  if (allPropertiesMeasured && currentWeek >= 2 && count((property) => property.asksReturned === true) < 2) {
     killHits.push({ id: "onboarding-asks", week: 2, detail: "Fewer than 2 of 3 properties returned the four asks by week 2." });
   }
-  if (currentWeek >= 3 && count((property) => property.priceVarianceAtLeast3Pct === true) < 2) {
+  if (allPropertiesMeasured && currentWeek >= 3 && count((property) => property.priceVarianceAtLeast3Pct === true) < 2) {
     killHits.push({ id: "no-price-variance", week: 3, detail: "No price variance of at least 3% was found at 2 of 3 properties by week 3." });
   }
-  if (currentWeek >= 4 && count((property) => property.firstPoPlaced === true) < 2) {
+  if (allPropertiesMeasured && currentWeek >= 4 && count((property) => property.firstPoPlaced === true) < 2) {
     killHits.push({ id: "no-first-po", week: 4, detail: "A first real PO was not placed at 2 of 3 properties by week 4." });
   }
   if (currentWeek >= 6) {
@@ -176,6 +183,8 @@ export function evaluatePilot(input: { properties: PilotPropertyInput[]; neutral
   const stop = killHits.length > 0;
   return {
     currentWeek,
+    measuredProperties: properties.length,
+    expectedProperties,
     properties: scores,
     passing,
     success: !stop && passing >= T.propertiesRequired,

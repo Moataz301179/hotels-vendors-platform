@@ -1,7 +1,7 @@
 import { findPropertyForActor, type PlanActor } from "@/lib/requirements/plan";
 
 /** Shared scope rule + error type for the pilot reconciliation pack. */
-export type PilotActor = PlanActor & { id?: string };
+export type PilotActor = PlanActor & { id?: string; role?: string | null };
 
 export class PilotError extends Error {
   constructor(public code: string, public status: number, message: string) {

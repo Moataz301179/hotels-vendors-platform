@@ -8,6 +8,7 @@ import { appendNetworkTransactionEvent } from '@/lib/procurement/network-transac
 import { dispatchReleaseIntent, persistReleaseIntent } from '@/lib/procurement/release-outbox';
 import { notifyOrderTransition } from '@/lib/orders/notify';
 import { PermissionDeniedError, requirePermission } from '@/lib/auth/rbac';
+import { FinancialAccessDeniedError, requireFinancialAccess } from '@/lib/auth/financial-access';
 import { managedHotelTenants } from '@/lib/admin/managed-hotel-tenants';
 import { networkLicenceEligibility } from '@/lib/funding/network-licence';
 import {
@@ -69,6 +70,14 @@ export async function POST(request: Request) {
     await requirePermission({ userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole }, 'order:approve');
   } catch (error) {
     if (error instanceof PermissionDeniedError) return NextResponse.json({ error: 'ORDER_APPROVE_PERMISSION_REQUIRED' }, { status: 403 });
+    throw error;
+  }
+  // Funding eligibility enforces the applicable tax and profile verification in
+  // addition to the financing-readiness check below.
+  try {
+    await requireFinancialAccess(actor);
+  } catch (error) {
+    if (error instanceof FinancialAccessDeniedError) return NextResponse.json({ error: error.code }, { status: 403 });
     throw error;
   }
   const parsed = selectInput.safeParse(await request.json().catch(() => null));

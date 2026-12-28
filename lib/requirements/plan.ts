@@ -31,9 +31,83 @@ export async function propertiesForActor(actor: PlanActor) {
   return prisma.property.findMany({
     where: { deletedAt: null, tenantId: managed ? { in: managed.map(t => t.id) } : actor.tenantId,
       ...(actor.platformRole === "HOTEL" && actor.hotelId ? { hotelId: actor.hotelId } : {}) },
-    select: { id: true, name: true, city: true, roomCount: true, tenantId: true },
+    select: { id: true, name: true, city: true, roomCount: true, tenantId: true, hotelId: true, revenueCurrency: true },
     orderBy: { name: "asc" }, take: 200,
   });
+}
+
+type PlanProperty = { id: string; name: string; hotelId: string; tenantId: string; roomCount: number | null; city: string; revenueCurrency: string | null };
+type PlanScope = { propertyId: string; tenantId: string; hotelId: string };
+
+const productFields = { name: true, unitOfMeasure: true, unitPrice: true, currency: true, shelfLifeDays: true, leadTimeDays: true, minOrderQty: true, updatedAt: true } as const;
+const monthsFor = (days: Date[]) => [...new Set(days.map(d => dayKey(d).slice(0, 7)))];
+
+/**
+ * Batch load of every plan input for one or many properties in a single
+ * read-only transaction. Group reads use one call for all properties instead
+ * of one transaction per property.
+ */
+async function loadPlanData(scopes: PlanScope[], today: Date, end: Date, months: string[]) {
+  const unique = scopes.filter((scope, index) => scopes.findIndex(item => item.propertyId === scope.propertyId) === index);
+  const hotelKeys = new Map<string, { tenantId: string; hotelId: string }>();
+  for (const scope of unique) hotelKeys.set(`${scope.tenantId}:${scope.hotelId}`, { tenantId: scope.tenantId, hotelId: scope.hotelId });
+  const hotels = [...hotelKeys.values()];
+  const monthYears = months.map(m => ({ year: Number(m.slice(0, 4)), monthNum: Number(m.slice(5)) }));
+  const forecastWhere: Prisma.ConsumptionForecastWhereInput = hotels.length === 1
+    ? { tenantId: hotels[0].tenantId, hotelId: hotels[0].hotelId, product: { deletedAt: null }, OR: monthYears }
+    : { OR: hotels.map(hotel => ({ tenantId: hotel.tenantId, hotelId: hotel.hotelId, product: { deletedAt: null }, OR: monthYears })) };
+  const perProperty = <T>(build: (scope: PlanScope) => T): T | { OR: T[] } => unique.length === 1 ? build(unique[0]) : { OR: unique.map(build) };
+  const openingWhere = perProperty(scope => ({ propertyId: scope.propertyId, tenantId: scope.tenantId, day: today }) as Prisma.RequirementOpeningStockWhereInput) as Prisma.RequirementOpeningStockWhereInput;
+  const guestWhere = perProperty(scope => ({ propertyId: scope.propertyId, tenantId: scope.tenantId, day: { gte: today, lt: end }, product: { deletedAt: null } }) as Prisma.RequirementGuestNormWhereInput) as Prisma.RequirementGuestNormWhereInput;
+  const budgetWhere = perProperty(scope => ({ propertyId: scope.propertyId, tenantId: scope.tenantId, asOfDay: today, periodStart: { lt: end }, periodEnd: { gte: today } }) as Prisma.RequirementBudgetBalanceWhereInput) as Prisma.RequirementBudgetBalanceWhereInput;
+  const deliveryWhere = perProperty(scope => ({ propertyId: scope.propertyId, tenantId: scope.tenantId, hotelId: scope.hotelId, deletedAt: null, status: { in: ["CONFIRMED", "IN_TRANSIT"] as string[] }, OR: [{ estimatedDelivery: { gte: today, lt: end } }, { estimatedDelivery: null, deliveryDate: { gte: today, lt: end } }] }) as unknown as Prisma.OrderItemWhereInput) as Prisma.OrderItemWhereInput;
+  const fxWhere = perProperty(scope => ({ propertyId: scope.propertyId, tenantId: scope.tenantId, asOfDay: { lte: today } }) as Prisma.RequirementFxRateWhereInput) as Prisma.RequirementFxRateWhereInput;
+  const inflationWhere = perProperty(scope => ({ propertyId: scope.propertyId, tenantId: scope.tenantId, asOfDay: { lte: today } }) as Prisma.RequirementInflationIndexWhereInput) as Prisma.RequirementInflationIndexWhereInput;
+  const shouldCostWhere = perProperty(scope => ({ propertyId: scope.propertyId, tenantId: scope.tenantId, asOfDay: { lte: today } }) as Prisma.RequirementShouldCostWhereInput) as Prisma.RequirementShouldCostWhereInput;
+
+  const [forecasts, stocks, guests, budgets, deliveries, fxRates, inflationRows, shouldCosts] = await prisma.$transaction([
+    prisma.consumptionForecast.findMany({ where: forecastWhere, include: { product: { select: productFields } }, orderBy: [{ productId: "asc" }, { id: "asc" }] }),
+    prisma.requirementOpeningStock.findMany({ where: openingWhere }),
+    prisma.requirementGuestNorm.findMany({ where: guestWhere, include: { product: { select: productFields } } }),
+    prisma.requirementBudgetBalance.findMany({ where: budgetWhere }),
+    prisma.orderItem.findMany({ where: deliveryWhere, select: { id: true, productId: true, quantity: true, receivedQuantity: true, order: { select: { estimatedDelivery: true, deliveryDate: true, propertyId: true, tenantId: true } } } }),
+    prisma.requirementFxRate.findMany({ where: fxWhere, orderBy: [{ asOfDay: "desc" }] }),
+    prisma.requirementInflationIndex.findMany({ where: inflationWhere, orderBy: [{ asOfDay: "desc" }] }),
+    prisma.requirementShouldCost.findMany({ where: shouldCostWhere, orderBy: [{ asOfDay: "desc" }] }),
+  ], { isolationLevel: "RepeatableRead" });
+  // Latest inflation row per property (the original query took findFirst ordered desc).
+  const inflation: typeof inflationRows = [];
+  const seenInflation = new Set<string>();
+  for (const row of inflationRows) {
+    if (seenInflation.has(row.propertyId)) continue;
+    seenInflation.add(row.propertyId);
+    inflation.push(row);
+  }
+  return { forecasts, stocks, guests, budgets, deliveries, fxRates, inflation, shouldCosts };
+}
+
+type PlanData = Awaited<ReturnType<typeof loadPlanData>>;
+
+/** One batched input transaction for every property in a group view. */
+export async function loadPlanDataForGroup(properties: Array<{ id: string; tenantId: string; hotelId: string }>, today: Date, days: Date[]) {
+  const end = new Date(today.getTime() + 7 * 86400000);
+  const all = properties.length === 0
+    ? { forecasts: [], stocks: [], guests: [], budgets: [], deliveries: [], fxRates: [], inflation: [], shouldCosts: [] } satisfies PlanData
+    : await loadPlanData(properties.map(property => ({ propertyId: property.id, tenantId: property.tenantId, hotelId: property.hotelId })), today, end, monthsFor(days));
+  return { dataFor: (property: { id: string; tenantId: string; hotelId: string }) => slicePlanData(property, all) };
+}
+
+function slicePlanData(property: { id: string; tenantId: string; hotelId: string }, all: PlanData) {
+  return {
+    forecasts: all.forecasts.filter(row => row.tenantId === property.tenantId && row.hotelId === property.hotelId),
+    stocks: all.stocks.filter(row => row.propertyId === property.id && row.tenantId === property.tenantId),
+    guests: all.guests.filter(row => row.propertyId === property.id && row.tenantId === property.tenantId),
+    budgets: all.budgets.filter(row => row.propertyId === property.id && row.tenantId === property.tenantId),
+    deliveries: all.deliveries.filter(row => row.order.propertyId === property.id && row.order.tenantId === property.tenantId),
+    fxRates: all.fxRates.filter(row => row.propertyId === property.id && row.tenantId === property.tenantId),
+    inflation: all.inflation.find(row => row.propertyId === property.id && row.tenantId === property.tenantId) ?? null,
+    shouldCosts: all.shouldCosts.filter(row => row.propertyId === property.id && row.tenantId === property.tenantId),
+  };
 }
 
 export async function propertyPlan(actor: PlanActor, propertyId: string, now = new Date()) {
@@ -42,26 +116,17 @@ export async function propertyPlan(actor: PlanActor, propertyId: string, now = n
   const today = new Date(dayKey(now));
   const days = Array.from({ length: 7 }, (_, i) => new Date(today.getTime() + i * 86400000));
   const end = new Date(today.getTime() + 7 * 86400000);
-  const scope = { propertyId, tenantId: property.tenantId };
-  const months = [...new Set(days.map(d => dayKey(d).slice(0, 7)))];
-  const productFields = { name: true, unitOfMeasure: true, unitPrice: true, currency: true, shelfLifeDays: true, leadTimeDays: true, minOrderQty: true, updatedAt: true } as const;
-  const [forecasts, stocks, guests, budgets, deliveries, fxRates, inflation, shouldCosts] = await prisma.$transaction([
-    prisma.consumptionForecast.findMany({ where: { tenantId: property.tenantId, hotelId: property.hotelId,
-      product: { deletedAt: null }, OR: months.map(m => ({ year: Number(m.slice(0, 4)), monthNum: Number(m.slice(5)) })) },
-      include: { product: { select: productFields } },
-      orderBy: [{ productId: "asc" }, { id: "asc" }] }),
-    prisma.requirementOpeningStock.findMany({ where: { ...scope, day: today } }),
-    prisma.requirementGuestNorm.findMany({ where: { ...scope, day: { gte: today, lt: end }, product: { deletedAt: null } }, include: { product: { select: productFields } } }),
-    prisma.requirementBudgetBalance.findMany({ where: { ...scope, asOfDay: today, periodStart: { lt: end }, periodEnd: { gte: today } } }),
-    prisma.orderItem.findMany({ where: { deletedAt: null, order: { ...scope, hotelId: property.hotelId, deletedAt: null,
-      status: { in: ["CONFIRMED", "IN_TRANSIT"] }, OR: [{ estimatedDelivery: { gte: today, lt: end } },
-        { estimatedDelivery: null, deliveryDate: { gte: today, lt: end } }] } },
-      select: { id: true, productId: true, quantity: true, receivedQuantity: true, order: { select: { estimatedDelivery: true, deliveryDate: true } } } }),
-    prisma.requirementFxRate.findMany({ where: { ...scope, asOfDay: { lte: today } }, orderBy: [{ asOfDay: "desc" }] }),
-    prisma.requirementInflationIndex.findFirst({ where: { ...scope, asOfDay: { lte: today } }, orderBy: { asOfDay: "desc" } }),
-    prisma.requirementShouldCost.findMany({ where: { ...scope, asOfDay: { lte: today } }, orderBy: [{ asOfDay: "desc" }] }),
-  ], { isolationLevel: "RepeatableRead" });
+  const all = await loadPlanData([{ propertyId, tenantId: property.tenantId, hotelId: property.hotelId }], today, end, monthsFor(days));
+  return computePropertyPlan(property, slicePlanData({ id: propertyId, tenantId: property.tenantId, hotelId: property.hotelId }, all), now, today, days);
+}
 
+export function computePropertyPlan(
+  property: Pick<PlanProperty, "id" | "name" | "roomCount" | "revenueCurrency">,
+  data: ReturnType<typeof slicePlanData>,
+  now: Date, today: Date, days: Date[],
+) {
+  const propertyId = property.id;
+  const { forecasts, stocks, guests, budgets, deliveries, fxRates, inflation, shouldCosts } = data;
   const openingStocks = new Map(stocks.map(s => [s.productId, s.quantity]));
   const lotsByProduct = new Map<string, SupplyLot[]>();
   const shouldCostByProduct = new Map<string, (typeof shouldCosts)[number]>();

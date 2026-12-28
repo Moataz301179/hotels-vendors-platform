@@ -58,7 +58,7 @@ describe("hotel onboarding", () => {
     expect(response.status).toBe(201);
     expect(m.hotelCreate).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ tenantId: "hotel-tenant", taxId: "EG-123" }) }));
     expect(m.propertyCreate).toHaveBeenCalledWith({ data: expect.objectContaining({ tenantId: "hotel-tenant", hotelId: "hotel-record", name: "Example Hotel", city: "Cairo", governorate: "Cairo", address: "Cairo", roomCount: null }) });
-    expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "hotel-user" }, data: { hotelId: "hotel-record",role:'OWNER',roleId:'owner-role' } });
+    expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "hotel-user" }, data: { hotelId: "hotel-record",role:'OWNER',roleId:'owner-role', status: "ACTIVE" } });
     expect(m.policy).toHaveBeenCalledWith({data:{tenantId:'hotel-tenant',primaryApproverId:'hotel-user',createdById:'hotel-user'}});
     expect(m.authority).toHaveBeenCalledWith({data:expect.objectContaining({tenantId:'hotel-tenant',hotelId:'hotel-record',role:'OWNER',action:'APPROVE'})});
     expect(m.permission).toHaveBeenCalledWith(expect.objectContaining({where:{code:'order:approve'}}));

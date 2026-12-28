@@ -101,7 +101,9 @@ async function getActorInternal(allowPending: boolean, roleHint?: "HOTEL" | "SUP
     };
 
     if (user.deletedAt) return null;
-    if (user.status === "PENDING_VERIFICATION") return allowPending ? await grant() : null;
+    // Onboarding-only access also requires a verified primary email: hybrid activation
+    // relies on email verification as the account-activation condition.
+    if (user.status === "PENDING_VERIFICATION") return allowPending && isVerified ? await grant() : null;
     if (user.status !== "ACTIVE") return null;
     if (!isVerified) return null;
     return await grant();

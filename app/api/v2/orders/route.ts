@@ -8,6 +8,7 @@ import { gateOrderTransition, orderStatusWriteGuard, recordApprovalDelegation } 
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
+import { FinancialAccessDeniedError, requireFinancialAccess } from "@/lib/auth/financial-access";
 import { managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
 import { classifyEtaCompliance } from "@/lib/logistics/eta-compliance";
 import { persistReleaseIntent, dispatchReleaseIntent } from "@/lib/procurement/release-outbox";
@@ -80,6 +81,11 @@ export async function PATCH(req:Request){
  if(!permission)return NextResponse.json({error:'Unsupported order action'},{status:400});
  if(b.status==='RECEIVE')return NextResponse.json({error:'GRN_RECEIPT_REQUIRED'},{status:409});
  try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},permission);}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'ORDER_ACTION_PERMISSION_REQUIRED'},{status:403});throw error;}
+ // Purchase-order eligibility: hotel approval requires tax-ID verification plus the
+ // completed profile identifier (commercial registration).
+ if(user.platformRole==='HOTEL'&&b.status==='APPROVED'){
+  try{await requireFinancialAccess(user);}catch(error){if(error instanceof FinancialAccessDeniedError)return NextResponse.json({error:error.code},{status:403});throw error;}
+ }
  if(b.status==='APPROVED'){
   const snapshot = order.approvalPolicySnapshot as { requiredApproverIds?: string[] } | null;
   const requiredApproverIds = snapshot?.requiredApproverIds?.filter(Boolean) ?? [];

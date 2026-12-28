@@ -28,7 +28,7 @@ async function provisionHotel(limit: number) {
     data: { name: `Credit ledger ${run}`, slug: `credit-ledger-${run}-${randomUUID().slice(0, 6)}`, type: "HOTEL_GROUP", status: "ACTIVE", verificationStatus: "VERIFIED" },
   });
   const hotel = await prisma.hotel.create({
-    data: { tenantId: tenant.id, name: `Credit hotel ${run}`, taxId: `CREDIT-${randomUUID().slice(0, 18)}`, city: "Cairo", governorate: "Cairo", status: "ACTIVE" },
+    data: { commercialReg: 'CR-INT', tenantId: tenant.id, name: `Credit hotel ${run}`, taxId: `CREDIT-${randomUUID().slice(0, 18)}`, city: "Cairo", governorate: "Cairo", status: "ACTIVE" },
   });
   await prisma.creditLine.create({
     data: { tenantId: tenant.id, hotelId: hotel.id, limit: new Prisma.Decimal(limit), used: 0, status: "ACTIVE", validFrom: new Date(Date.now() - 60_000), validTo: new Date(Date.now() + 86_400_000) },

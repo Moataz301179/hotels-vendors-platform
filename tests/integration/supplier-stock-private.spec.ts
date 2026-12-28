@@ -72,7 +72,7 @@ async function makeOrg(label: string, o: OrgOptions = {}): Promise<Org> {
   org.roleId = role.id;
   if (o.profile !== false && (o.platformRole ?? 'SUPPLIER') === 'SUPPLIER') {
     org.supplier = `supplier-${id}`;
-    await prisma.supplier.create({ data: { id: org.supplier, name: `Supplier ${n}`, taxId: o.taxId ?? `T-${n}`.slice(0, 60), city: 'Cairo', governorate: 'Cairo', email: org.email, status: 'ACTIVE', isVerified: false, tenantId: org.tenant } });
+    await prisma.supplier.create({ data: { commercialReg: 'CR-INT', id: org.supplier, name: `Supplier ${n}`, taxId: o.taxId ?? `T-${n}`.slice(0, 60), city: 'Cairo', governorate: 'Cairo', email: org.email, status: 'ACTIVE', isVerified: false, tenantId: org.tenant } });
   }
   await prisma.user.create({ data: {
     id: org.user, email: org.email, name: `User ${n}`,

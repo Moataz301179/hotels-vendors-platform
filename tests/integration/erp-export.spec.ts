@@ -68,12 +68,12 @@ describe.sequential('ERP export against the disposable database', () => {
       const role = await prisma.role.create({ data: { name: w.role, tenantId: w.tenant } });
       await prisma.rolePermission.create({ data: { roleId: role.id, permissionId: read.id } });
     }
-    await prisma.supplier.create({ data: { id: supplierId, name: `Supplier S1 ${run}`, taxId: `IT-SUP-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', email: who.s1.email, status: 'ACTIVE', isVerified: true, tenantId: who.s1.tenant } });
+    await prisma.supplier.create({ data: { commercialReg: 'CR-INT', id: supplierId, name: `Supplier S1 ${run}`, taxId: `IT-SUP-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', email: who.s1.email, status: 'ACTIVE', isVerified: true, tenantId: who.s1.tenant } });
     await prisma.user.create({ data: { id: who.h1.user, email: who.h1.email, name: 'h1', platformRole: 'HOTEL', status: 'ACTIVE', tenantId: who.h1.tenant, roleId: (await prisma.role.findFirstOrThrow({ where: { name: who.h1.role } })).id, clerkUserId: who.h1.clerkId } });
     await prisma.user.create({ data: { id: who.h2.user, email: who.h2.email, name: 'h2', platformRole: 'HOTEL', status: 'ACTIVE', tenantId: who.h2.tenant, roleId: (await prisma.role.findFirstOrThrow({ where: { name: who.h2.role } })).id, clerkUserId: who.h2.clerkId } });
     await prisma.user.create({ data: { id: who.s1.user, email: who.s1.email, name: 's1', platformRole: 'SUPPLIER', status: 'ACTIVE', tenantId: who.s1.tenant, roleId: (await prisma.role.findFirstOrThrow({ where: { name: who.s1.role } })).id, supplierId, clerkUserId: who.s1.clerkId } });
-    await prisma.hotel.create({ data: { id: hotelId.h1, tenantId: who.h1.tenant, name: `Hotel H1 ${run}`, taxId: `IT-HOTEL-h1-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', status: 'ACTIVE' } });
-    await prisma.hotel.create({ data: { id: hotelId.h2, tenantId: who.h2.tenant, name: `Hotel H2 ${run}`, taxId: `IT-HOTEL-h2-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', status: 'ACTIVE' } });
+    await prisma.hotel.create({ data: { commercialReg: 'CR-INT', id: hotelId.h1, tenantId: who.h1.tenant, name: `Hotel H1 ${run}`, taxId: `IT-HOTEL-h1-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', status: 'ACTIVE' } });
+    await prisma.hotel.create({ data: { commercialReg: 'CR-INT', id: hotelId.h2, tenantId: who.h2.tenant, name: `Hotel H2 ${run}`, taxId: `IT-HOTEL-h2-${run.slice(0, 16)}`, city: 'Cairo', governorate: 'Cairo', status: 'ACTIVE' } });
     await prisma.department.create({ data: { id: departmentId, tenantId: who.h1.tenant, name: 'Housekeeping', code: 'HK' } });
     await prisma.product.create({ data: { id: productId.a, sku: `IT-EXP-A-${run.slice(0, 8)}`, name: 'Bath towel', category: 'CONSUMABLES', supplierId, tenantId: who.s1.tenant, status: 'ACTIVE', source: 'MANUAL', unitOfMeasure: 'piece', unitPrice: '50.00' } });
     await prisma.product.create({ data: { id: productId.b, sku: `IT-EXP-B-${run.slice(0, 8)}`, name: 'Hand towel', category: 'CONSUMABLES', supplierId, tenantId: who.s1.tenant, status: 'ACTIVE', source: 'MANUAL', unitOfMeasure: 'piece', unitPrice: '33.33' } });

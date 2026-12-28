@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getActor } from "@/lib/v2-auth";
-import { listSwitchableProperties } from "@/lib/hotel/properties";
+import { propertiesForActor } from "@/lib/requirements/plan";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { prisma } from "@/lib/prisma";
@@ -54,18 +54,21 @@ export async function POST(request: Request) {
   return NextResponse.json({ property }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
 }
 
-/** Read-only list of the properties the authenticated actor may act on. */
+/**
+ * Read-only list of the canonical Property rows the authenticated actor may act on.
+ * Same id space as POST /api/v2/properties and /properties/[propertyId]/*.
+ */
 export async function GET() {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  if (!["HOTEL", "ADMIN"].includes(actor.platformRole)) return NextResponse.json({ properties: [] }, { headers: { "Cache-Control": "private, no-store" } });
   try {
-    const context = await listSwitchableProperties({
-      platformRole: actor.platformRole, hotelId: actor.hotelId, tenantId: actor.tenantId,
-      supplierId: actor.supplierId ?? null, factoringCompanyId: actor.factoringCompanyId ?? null,
-    });
-    return NextResponse.json(context, { headers: { "Cache-Control": "private, no-store" } });
+    const properties = await propertiesForActor(actor);
+    return NextResponse.json({
+      properties: properties.map((property) => ({ id: property.id, name: property.name, city: property.city, roomCount: property.roomCount })),
+    }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
-    console.error("[properties] listSwitchableProperties failed:", error);
+    console.error("[properties] propertiesForActor failed:", error);
     return NextResponse.json({ error: "PROPERTIES_UNAVAILABLE" }, { status: 500 });
   }
 }

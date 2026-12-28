@@ -6,6 +6,16 @@ for (const path of ['/dashboard','/onboarding','/account']) {
  test('protects '+path, async ({page}) => {await page.goto(path); await expect.poll(()=>new URL(page.url()).pathname).not.toBe(path);});
 }
 
+for (const [path, marker] of [['/hotels/signup', 'Create a hotel workspace'], ['/suppliers/signup', 'Create a Vendor workspace']] as const) {
+  test(`registration page renders without the old Ana launcher: ${path}`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('body')).not.toContainText('Internal Server Error');
+    await expect(page.locator('body')).not.toContainText('Chat with Ana');
+    await expect(page.locator('body')).toContainText(marker);
+  });
+}
+
 test('the Ana endpoint does not redirect when no Egyptian number is configured', async ({ page }) => {
   await page.goto('/whatsapp');
   await expect(page).toHaveURL(/\/whatsapp$/);

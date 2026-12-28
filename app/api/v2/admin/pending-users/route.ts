@@ -21,11 +21,18 @@ export async function GET() {
 export async function PATCH(req: Request) {
   const actor = await admin();
   if (!actor) return NextResponse.json({ error: 'ADMIN_REQUIRED' }, { status: 403 });
-  const parsed = z.object({ userId: z.string().min(1), decision: z.enum(['APPROVE', 'REJECT']), taxVerification: z.enum(['VERIFY', 'REJECT', 'PENDING']).optional(), reviewNote: z.string().trim().min(10).max(1000) }).safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: 'userId, decision and a review note of at least 10 characters are required' }, { status: 400 });
+  const parsed = z.object({
+    userId: z.string().min(1),
+    decision: z.enum(['APPROVE', 'REJECT']),
+    // Explicit selection is mandatory: account approval and tax verification are
+    // separate recorded states, and no silent default to PENDING is allowed.
+    taxVerification: z.enum(['VERIFY', 'REJECT', 'PENDING']),
+    reviewNote: z.string().trim().min(10).max(1000),
+  }).safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return NextResponse.json({ error: 'userId, decision, an explicit taxVerification selection and a review note of at least 10 characters are required' }, { status: 400 });
   const target = await prisma.user.findFirst({ where: { id: parsed.data.userId, status: 'PENDING_VERIFICATION', deletedAt: null }, select: { id: true, tenantId: true, status: true, platformRole: true } });
   if (!target) return NextResponse.json({ error: 'Pending user not found in your organization' }, { status: 404 });
-  const taxDecision = parsed.data.taxVerification ?? 'PENDING';
+  const taxDecision = parsed.data.taxVerification;
   const tenant = await prisma.tenant.findFirst({ where: { id: target.tenantId, deletedAt: null }, select: { id: true, taxId: true } });
   if (taxDecision === 'VERIFY' && !tenant?.taxId) return NextResponse.json({ error: 'A tax ID is required before financial access can be verified' }, { status: 409 });
   const status = parsed.data.decision === 'APPROVE' ? 'ACTIVE' : 'SUSPENDED';

@@ -1,0 +1,122 @@
+name: HotelsVendors Authenticated E2E
+
+# Dedicated NON-PRODUCTION Clerk test environment: isolated test users and
+# organisations, dedicated pk_test_/sk_test_ secrets, disposable Postgres/Redis.
+# Production credentials are refused by the guard job and by the seed script.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'tests/browser/**'
+      - 'scripts/recovery/batch-auth-states.mjs'
+      - 'scripts/recovery/auth-e2e-preflight.mjs'
+      - 'scripts/recovery/seed-auth-e2e.mjs'
+      - 'prisma/schema.prisma'
+      - 'package.json'
+      - '.github/workflows/authenticated-e2e.yml'
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+concurrency:
+  group: hv-auth-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - id: check
+        env:
+          PK: ${{ secrets.HV_CLERK_TEST_PUBLISHABLE_KEY }}
+          SK: ${{ secrets.HV_CLERK_TEST_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PK" ] || [ -z "$SK" ]; then
+            echo "Dedicated non-production Clerk test secrets are not configured; authenticated E2E skipped."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          case "$PK" in pk_test_*) ;; *) echo "Refusing: HV_CLERK_TEST_PUBLISHABLE_KEY must be a non-production pk_test_ key." >&2; exit 1;; esac
+          case "$SK" in sk_test_*) ;; *) echo "Refusing: HV_CLERK_TEST_SECRET_KEY must be a non-production sk_test_ key." >&2; exit 1;; esac
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+
+  authenticated:
+    needs: guard
+    if: needs.guard.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.HV_CLERK_TEST_PUBLISHABLE_KEY }}
+      CLERK_PUBLISHABLE_KEY: ${{ secrets.HV_CLERK_TEST_PUBLISHABLE_KEY }}
+      CLERK_SECRET_KEY: ${{ secrets.HV_CLERK_TEST_SECRET_KEY }}
+      SESSION_SECRET: ci-only-not-used-by-clerk
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3100
+      HV_RELEASE_SMOKE: '1'
+      REDIS_URL: redis://127.0.0.1:6379
+      HV_AUTH_ENV: local
+      HV_AUTH_E2E: '1'
+      HV_E2E_BASE_URL: http://127.0.0.1:3100
+      HV_AUTH_STATE_DIR: .auth
+      HV_AUTH_E2E_SEED: '1'
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npx playwright install --with-deps chromium
+      - run: npx prisma generate
+      - name: Apply schema and PostgreSQL controls to the disposable database
+        run: node scripts/db/migrate-via-client.mjs
+      - name: Seed isolated test organisations and Clerk test users
+        run: node scripts/recovery/seed-auth-e2e.mjs
+      - run: npm run build
+      - name: Start isolated application
+        run: |
+          PORT=3100 HOSTNAME=127.0.0.1 npm start >/tmp/hv-auth-e2e-app.log 2>&1 &
+          echo $! > /tmp/hv-auth-e2e-app.pid
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:3100/api/health >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/hv-auth-e2e-app.log
+          exit 1
+      - name: Create approved Clerk states for the five test identities
+        run: node scripts/recovery/batch-auth-states.mjs
+      - name: Preflight isolated target and states
+        run: node scripts/recovery/auth-e2e-preflight.mjs
+      - name: Run authenticated browser acceptance
+        run: npx playwright test --project=chromium-authenticated --workers=1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hv-auth-e2e-evidence
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14

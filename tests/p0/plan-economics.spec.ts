@@ -13,7 +13,7 @@ vi.mock("@/lib/prisma", () => ({
     requirementBudgetBalance: { findMany: vi.fn() },
     orderItem: { findMany: vi.fn() },
     requirementFxRate: { findMany: vi.fn() },
-    requirementInflationIndex: { findFirst: vi.fn() },
+    requirementInflationIndex: { findMany: vi.fn() },
     requirementShouldCost: { findMany: vi.fn() },
   },
 }));
@@ -25,11 +25,11 @@ const decimal = (n: number) => new Prisma.Decimal(n);
 const actor = { tenantId: "own", platformRole: "HOTEL" };
 const start = new Date("2026-12-27T00:00:00.000Z");
 const egpBudgets = (available: number) => [
-  { currency: "EGP", available: decimal(available), periodStart: new Date("2026-12-01"), periodEnd: new Date("2026-12-31") },
-  { currency: "EGP", available: decimal(available), periodStart: new Date("2027-01-01"), periodEnd: new Date("2027-01-31") },
+  { propertyId: "central", tenantId: "own", currency: "EGP", available: decimal(available), periodStart: new Date("2026-12-01"), periodEnd: new Date("2026-12-31") },
+  { propertyId: "central", tenantId: "own", currency: "EGP", available: decimal(available), periodStart: new Date("2027-01-01"), periodEnd: new Date("2027-01-31") },
 ];
-const zeroInflation = { asOfDay: new Date("2026-12-01"), annualRate: decimal(0), source: "test" };
-const egpBaseline = (unitCost: number) => [{ productId: "p1", unitCost: decimal(unitCost), currency: "EGP", asOfDay: new Date("2026-12-01"), source: "test" }];
+const zeroInflation = { propertyId: "central", tenantId: "own", asOfDay: new Date("2026-12-01"), annualRate: decimal(0), source: "test" };
+const egpBaseline = (unitCost: number) => [{ propertyId: "central", tenantId: "own", productId: "p1", unitCost: decimal(unitCost), currency: "EGP", asOfDay: new Date("2026-12-01"), source: "test" }];
 
 type Setup = {
   product?: Record<string, unknown>;
@@ -43,17 +43,17 @@ type Setup = {
 
 async function runPlan(setup: Setup = {}) {
   const product = { name: "Item", unitOfMeasure: "unit", unitPrice: decimal(10), currency: "EGP", shelfLifeDays: null, leadTimeDays: 0, minOrderQty: 1, updatedAt: new Date("2026-12-01T00:00:00.000Z"), ...setup.product };
-  const forecast = { productId: "p1", product, occupancyRate: 1, consumptionPerOccupiedRoom: 10, seasonalityFactor: 1, ...setup.forecast };
-  mocks.property.mockResolvedValue({ tenantId: "own", hotelId: "hotel", name: "Central", roomCount: 1, revenueCurrency: null, ...setup.property });
+  const forecast = { tenantId: "own", hotelId: "hotel", productId: "p1", product, occupancyRate: 1, consumptionPerOccupiedRoom: 10, seasonalityFactor: 1, ...setup.forecast };
+  mocks.property.mockResolvedValue({ id: "central", tenantId: "own", hotelId: "hotel", name: "Central", roomCount: 1, revenueCurrency: null, ...setup.property });
   mocks.transaction.mockResolvedValue([
     [{ ...forecast, id: "f-dec", year: 2026, monthNum: 12 }, { ...forecast, id: "f-jan", year: 2027, monthNum: 1 }],
-    [{ productId: "p1", quantity: decimal(0) }],
+    [{ propertyId: "central", tenantId: "own", productId: "p1", quantity: decimal(0) }],
     [],
     setup.budgets ?? egpBudgets(10_000),
     [],
-    setup.fx ?? [],
-    setup.inflation === undefined ? zeroInflation : setup.inflation,
-    setup.shouldCosts ?? egpBaseline(10),
+    (setup.fx ?? []).map((row) => ({ propertyId: "central", tenantId: "own", ...(row as Record<string, unknown>) })),
+    setup.inflation === undefined ? [zeroInflation] : setup.inflation === null ? [] : [{ ...zeroInflation, ...(setup.inflation as Record<string, unknown>) }],
+    (setup.shouldCosts ?? egpBaseline(10)).map((row) => ({ propertyId: "central", tenantId: "own", ...(row as Record<string, unknown>) })),
   ]);
   const plan = await propertyPlan(actor, "central", start);
   if (!plan) throw new Error("plan missing");
@@ -135,7 +135,7 @@ describe("price ageing in the plan", () => {
       product: { updatedAt: new Date("2026-06-15T00:00:00.000Z") },
       forecast: { consumptionPerOccupiedRoom: 1 },
       budgets: egpBudgets(12),
-      inflation: { asOfDay: new Date("2026-12-01"), annualRate: decimal(0.21), source: "CAPMAS" },
+      inflation: { propertyId: "central", tenantId: "own", asOfDay: new Date("2026-12-01"), annualRate: decimal(0.21), source: "CAPMAS" },
       shouldCosts: egpBaseline(12),
     });
     expect(plan.rows[0].decision).toBe("fund");

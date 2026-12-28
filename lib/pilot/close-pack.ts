@@ -76,6 +76,21 @@ export type PackInvoice = {
 
 export type PackException = DerivedException;
 
+/** Included in the clean invoice universe: ISSUED, SUBMITTED, VALIDATED only. */
+export const INCLUDED_INVOICE_STATUSES = ["ISSUED", "SUBMITTED", "VALIDATED"] as const;
+
+/** Invoice rows reported separately and never allowed to inflate clean payable/settlement totals. */
+export type PackExcludedInvoice = {
+  id: string;
+  invoiceNumber: string;
+  supplierName: string;
+  invoiceDate: string;
+  status: "DISPUTED" | "CREDIT_NOTE";
+  currency: string;
+  total: number;
+  returnedAmount: number | null;
+};
+
 export type PackOpportunity = {
   kind: "PRICE_VARIANCE" | "RECEIPT_GAP";
   title: string;
@@ -96,6 +111,8 @@ export type ClosePack = {
   category: "ALL" | PilotCategory;
   generatedAt: string;
   invoices: PackInvoice[];
+  disputed: PackExcludedInvoice[];
+  creditNotes: PackExcludedInvoice[];
   exceptions: PackException[];
   opportunities: PackOpportunity[];
   summary: {
@@ -113,6 +130,10 @@ export type ClosePack = {
     totalPaid: number;
     paymentStatus: { paid: number; partial: number; unpaid: number; unrecorded: number };
     opportunityTotal: number;
+    disputedCount: number;
+    disputedTotal: number;
+    creditNoteCount: number;
+    creditNoteTotal: number;
   };
 };
 
@@ -302,7 +323,10 @@ export function findPriceVarianceOpportunities(lines: PackLine[], threshold = PI
   return opportunities.sort((a, b) => b.amount - a.amount);
 }
 
-export function summarisePack(invoices: PackInvoice[], exceptions: PackException[], opportunities: PackOpportunity[]): ClosePack["summary"] {
+export function summarisePack(
+  invoices: PackInvoice[], exceptions: PackException[], opportunities: PackOpportunity[],
+  disputed: PackExcludedInvoice[] = [], creditNotes: PackExcludedInvoice[] = [],
+): ClosePack["summary"] {
   const hv = invoices.filter((invoice) => invoice.source === "HV");
   const matched = hv.filter((invoice) => invoice.status === "MATCHED");
   const matched48 = hv.filter((invoice) => invoice.matchedWithin48h === true);
@@ -327,6 +351,10 @@ export function summarisePack(invoices: PackInvoice[], exceptions: PackException
       unrecorded: invoices.filter((invoice) => invoice.paymentStatus === "UNRECORDED").length,
     },
     opportunityTotal: round2(opportunities.reduce((sum, opportunity) => sum + opportunity.amount, 0)),
+    disputedCount: disputed.length,
+    disputedTotal: round2(disputed.reduce((sum, invoice) => sum + invoice.total, 0)),
+    creditNoteCount: creditNotes.length,
+    creditNoteTotal: round2(creditNotes.reduce((sum, invoice) => sum + (invoice.returnedAmount ?? invoice.total), 0)),
   };
 }
 
@@ -340,6 +368,7 @@ export function resolvePackPeriod(query: ClosePackQuery, now = new Date()) {
 
 export type RawInvoice = {
   id: string; invoiceNumber: string; issueDate: Date; createdAt: Date; currency: string;
+  status?: string; returnedAmount?: unknown;
   subtotal: unknown; vatAmount: unknown; total: unknown;
   payments: Array<{ amount: unknown; status: string; paidAt: Date | null }>;
 };
@@ -372,11 +401,13 @@ export function assembleClosePack(params: {
   pilotInvoices: RawPilotInvoice[];
   payables: Array<{ invoiceId: string; paidAmount: unknown }>;
   now?: Date;
-}): { invoices: PackInvoice[]; exceptions: PackException[]; opportunities: PackOpportunity[]; summary: ClosePack["summary"] } {
+}): { invoices: PackInvoice[]; disputed: PackExcludedInvoice[]; creditNotes: PackExcludedInvoice[]; exceptions: PackException[]; opportunities: PackOpportunity[]; summary: ClosePack["summary"] } {
   const { property, from, to, category, orders, pilotInvoices, payables, now = new Date() } = params;
   const range = dayRange(from, to);
   const payableByInvoice = new Map(payables.map((payable) => [payable.invoiceId, payable]));
   const invoices: PackInvoice[] = [];
+  const disputed: PackExcludedInvoice[] = [];
+  const creditNotes: PackExcludedInvoice[] = [];
   const exceptions: PackException[] = [];
   const priceLines: PackLine[] = [];
   const packOrders: HvPackOrder[] = [];
@@ -406,6 +437,22 @@ export function assembleClosePack(params: {
     for (const invoice of order.invoices) {
       if (invoice.issueDate < range.start || invoice.issueDate >= range.end) continue;
       if (category !== "ALL" && !orderCategories.includes(category)) continue;
+      const invoiceStatus = String(invoice.status ?? "ISSUED").toUpperCase();
+      // Invoice universe: ISSUED/SUBMITTED/VALIDATED only. DRAFT is excluded entirely;
+      // DISPUTED and CREDIT_NOTE are reported separately and never leak into clean totals.
+      if (invoiceStatus === "DRAFT") continue;
+      if (invoiceStatus === "DISPUTED" || invoiceStatus === "CREDIT_NOTE") {
+        const excluded: PackExcludedInvoice = {
+          id: invoice.id, invoiceNumber: invoice.invoiceNumber, supplierName: order.supplier.name,
+          invoiceDate: isoDay(invoice.issueDate), status: invoiceStatus, currency: invoice.currency,
+          total: Number(invoice.total ?? 0),
+          returnedAmount: invoice.returnedAmount === null || invoice.returnedAmount === undefined ? null : Number(invoice.returnedAmount),
+        };
+        if (invoiceStatus === "DISPUTED") disputed.push(excluded);
+        else creditNotes.push(excluded);
+        continue;
+      }
+      if (!(INCLUDED_INVOICE_STATUSES as readonly string[]).includes(invoiceStatus)) continue;
       const total = Number(invoice.total ?? 0);
       const payable = payableByInvoice.get(invoice.id);
       const payment = paymentState(
@@ -471,7 +518,13 @@ export function assembleClosePack(params: {
   exceptions.push(...receiptGapExceptions(gaps));
   const opportunities = [...findPriceVarianceOpportunities(priceLines), ...receiptGapOpportunities(gaps)].sort((a, b) => b.amount - a.amount);
   const sortedInvoices = [...invoices].sort((a, b) => (a.invoiceDate < b.invoiceDate ? -1 : a.invoiceDate > b.invoiceDate ? 1 : a.invoiceNumber.localeCompare(b.invoiceNumber)));
-  return { invoices: sortedInvoices, exceptions, opportunities, summary: summarisePack(sortedInvoices, exceptions, opportunities) };
+  const byDate = (a: PackExcludedInvoice, b: PackExcludedInvoice) => (a.invoiceDate < b.invoiceDate ? -1 : a.invoiceDate > b.invoiceDate ? 1 : a.invoiceNumber.localeCompare(b.invoiceNumber));
+  disputed.sort(byDate);
+  creditNotes.sort(byDate);
+  return {
+    invoices: sortedInvoices, disputed, creditNotes, exceptions, opportunities,
+    summary: summarisePack(sortedInvoices, exceptions, opportunities, disputed, creditNotes),
+  };
 }
 
 /** Build the close pack for a property the actor may reach. */
@@ -524,9 +577,9 @@ export async function buildClosePack(actor: PilotActor, propertyId: string, quer
   };
 }
 
-/** Build the close pack and sync the derived exceptions for the property queue. */
+/** Build the close pack and sync the derived exceptions for the property queue (explicit write path). */
 export async function refreshPilotClosePack(actor: PilotActor, propertyId: string, query: ClosePackQuery = {}, now = new Date()) {
   const pack = await buildClosePack(actor, propertyId, query, now);
-  const stored = await syncPilotExceptions({ id: pack.propertyId, tenantId: pack.tenantId }, pack.exceptions);
-  return { pack, exceptions: stored };
+  const { exceptions, created } = await syncPilotExceptions({ id: pack.propertyId, tenantId: pack.tenantId }, pack.exceptions);
+  return { pack, exceptions, created };
 }

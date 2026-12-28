@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   actor: vi.fn(), requirePermission: vi.fn(), hotelFind: vi.fn(), propertyFindFirst: vi.fn(),
-  propertyCreate: vi.fn(), propertyUpdate: vi.fn(), transaction: vi.fn(), audit: vi.fn(), managed: vi.fn(),
+  propertyCreate: vi.fn(), propertyUpdate: vi.fn(), propertyFindMany: vi.fn(), transaction: vi.fn(), audit: vi.fn(), managed: vi.fn(),
 }));
 
 vi.mock("@/lib/v2-auth", () => ({ getActor: mocks.actor }));
@@ -15,13 +15,13 @@ vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: mocks
 vi.mock("@/lib/prisma", () => ({
   prisma: {
     hotel: { findFirst: mocks.hotelFind },
-    property: { findFirst: mocks.propertyFindFirst, findMany: vi.fn() },
+    property: { findFirst: mocks.propertyFindFirst, findMany: mocks.propertyFindMany },
     $transaction: mocks.transaction,
   },
 }));
 
 import { PermissionDeniedError } from "@/lib/auth/rbac";
-import { POST } from "@/app/api/v2/properties/route";
+import { GET, POST } from "@/app/api/v2/properties/route";
 import { PATCH } from "@/app/api/v2/properties/[propertyId]/route";
 import { listSwitchableProperties } from "@/lib/hotel/properties";
 
@@ -112,5 +112,27 @@ describe("PATCH /api/v2/properties/[propertyId]", () => {
       entityName: "HOTEL", actionType: "UPDATED", tenantId: "tenant-1",
       changes: expect.objectContaining({ kind: "PROPERTY_UPDATED", propertyId: "prop-1", roomCount: 200 }),
     }), expect.anything());
+  });
+});
+
+describe("GET /api/v2/properties", () => {
+  it("returns the canonical Property rows scoped to the caller's tenant, never hotels", async () => {
+    mocks.actor.mockResolvedValue(actor);
+    mocks.propertyFindMany.mockResolvedValue([{ id: "prop-1", name: "North Wing", city: "Hurghada", roomCount: 200, tenantId: "tenant-1" }]);
+    const response = await GET();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ properties: [{ id: "prop-1", name: "North Wing", city: "Hurghada", roomCount: 200 }] });
+    expect(mocks.propertyFindMany.mock.calls[0][0].where).toMatchObject({ deletedAt: null, tenantId: "tenant-1", hotelId: "hotel-1" });
+  });
+
+  it("returns no properties for a supplier and requires authentication", async () => {
+    mocks.actor.mockResolvedValue({ ...actor, platformRole: "SUPPLIER" });
+    const supplier = await GET();
+    expect(supplier.status).toBe(200);
+    expect(await supplier.json()).toEqual({ properties: [] });
+    expect(mocks.propertyFindMany).not.toHaveBeenCalled();
+
+    mocks.actor.mockResolvedValue(null);
+    expect((await GET()).status).toBe(401);
   });
 });

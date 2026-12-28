@@ -71,10 +71,11 @@ export async function POST(req: Request) {
       const owner = await ensureHotelOwnerRole(tx, { tenantId: u.tenantId, userId: u.id });
       // The module declines when the tenant already has an owner. Honour that: link the hotel row,
       // but do not promote a second owner over the first.
-      // Leave account status untouched: getActor denies operational access until verification.
+      // Hybrid activation: a verified email activates basic non-financial access as soon
+      // as the organisation exists. Tax verification stays independent on the tenant.
       await tx.user.update({
         where: { id: u.id },
-        data: owner.assigned ? { hotelId: hotel.id, role: 'OWNER', roleId: owner.roleId } : { hotelId: hotel.id },
+        data: owner.assigned ? { hotelId: hotel.id, role: 'OWNER', roleId: owner.roleId, status: 'ACTIVE' } : { hotelId: hotel.id, status: 'ACTIVE' },
       });
       const policy = await tx.procurementApprovalPolicy.create({data:{tenantId:u.tenantId,primaryApproverId:u.id,createdById:u.id}});
       const authority = await tx.authorityRule.create({data:{tenantId:u.tenantId,hotelId:hotel.id,role:'OWNER',action:'APPROVE',name:'Hotel owner approves every order'}});
@@ -82,7 +83,9 @@ export async function POST(req: Request) {
       resource = hotel;
     } else if (u.platformRole === 'SUPPLIER') {
       const supplier = await tx.supplier.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, address: b.address || undefined, city: b.city, governorate: b.governorate, phone: b.phone || undefined, email: u.email, status: 'ACTIVE', isVerified: false } });
-      await tx.user.update({ where: { id: u.id }, data: { supplierId: supplier.id } });
+      // Hybrid activation: verified supplier email opens basic non-financial access;
+      // quoting, orders and funding remain gated by tax + profile verification.
+      await tx.user.update({ where: { id: u.id }, data: { supplierId: supplier.id, status: 'ACTIVE' } });
       resource = supplier;
     } else if (u.platformRole === 'SHIPPING') {
       resource = await tx.carrierProfile.create({ data: { userId: u.id, tenantId: u.tenantId, city: b.city, governorate: b.governorate, address: b.address || undefined, taxId: b.taxId || undefined, vehicleCount: 1, zones: [], vehicleTypes: [], status: 'PENDING_VERIFICATION' } });

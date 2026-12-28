@@ -12,7 +12,7 @@ const admin = { id: "platform-admin", tenantId: "platform-tenant", platformRole:
 const approval = () => new Request("https://hotelsvendors.com/api/v2/admin/pending-users", {
   method: "PATCH",
   headers: { "content-type": "application/json" },
-  body: JSON.stringify({ userId: "supplier-user", decision: "APPROVE", reviewNote: "Supplier organization documents were verified." }),
+  body: JSON.stringify({ userId: "supplier-user", decision: "APPROVE", taxVerification: "VERIFY", reviewNote: "Supplier organization documents were verified." }),
 });
 
 describe("platform review of pending workspaces", () => {
@@ -41,5 +41,25 @@ describe("platform review of pending workspaces", () => {
     expect(m.user.mock.calls[0][0].where).toEqual({ id: "supplier-user", status: "PENDING_VERIFICATION", deletedAt: null });
     expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "supplier-user" }, data: { status: "ACTIVE" } });
     expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({ tenantId: "supplier-tenant", entityId: "supplier-user" }), expect.anything());
+  });
+
+  it("requires an explicit tax-verification selection for approval", async () => {
+    const response = await PATCH(new Request("https://hotelsvendors.com/api/v2/admin/pending-users", {
+      method: "PATCH", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ userId: "supplier-user", decision: "APPROVE", reviewNote: "Supplier organization documents were verified." }),
+    }));
+    expect(response.status).toBe(400);
+    expect(m.userUpdate).not.toHaveBeenCalled();
+  });
+
+  it("records approval and tax verification separately when tax verification is explicitly pending", async () => {
+    const response = await PATCH(new Request("https://hotelsvendors.com/api/v2/admin/pending-users", {
+      method: "PATCH", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ userId: "supplier-user", decision: "APPROVE", taxVerification: "PENDING", reviewNote: "Account approved; tax identity review continues." }),
+    }));
+    expect(response.status).toBe(200);
+    expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "supplier-user" }, data: { status: "ACTIVE" } });
+    expect(m.tenantUpdate).not.toHaveBeenCalled();
+    expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({ tenantId: "supplier-tenant", changes: expect.objectContaining({ taxVerification: "PENDING" }) }), expect.anything());
   });
 });

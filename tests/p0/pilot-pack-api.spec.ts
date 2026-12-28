@@ -38,7 +38,7 @@ import { loadPilotScorecard, weeklyRowsToInput } from "@/lib/pilot/weekly";
 import { scoreProperty } from "@/lib/pilot/scorecard";
 
 const property = { id: "prop-1", name: "Hurghada Resort", city: "Hurghada", hotelId: "hotel-1", tenantId: "tenant-1", roomCount: 100, revenueCurrency: null };
-const hotelActor = { id: "user-1", tenantId: "tenant-1", platformRole: "HOTEL", hotelId: null };
+const hotelActor = { id: "user-1", tenantId: "tenant-1", platformRole: "HOTEL", hotelId: null, role: "OWNER" };
 const ctx = (propertyId = "prop-1") => ({ params: Promise.resolve({ propertyId }) });
 const jsonRequest = (method: string, body: unknown) => new Request("https://example.test/api/v2/pilot?tenantId=foreign", {
   method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
@@ -213,15 +213,17 @@ describe("habit instrumentation and exception sync", () => {
   });
 
   it("syncs derived exceptions without overwriting a recorded verdict and returns only active ones", async () => {
-    mocks.exceptionFindMany.mockResolvedValue([{ id: "ex-1" }]);
+    mocks.exceptionFindMany.mockReset();
+    mocks.exceptionFindMany.mockResolvedValueOnce([]).mockResolvedValueOnce([{ id: "ex-1" }]);
     const derived = [{ fingerprint: "NO_GRN:inv-1", kind: "NO_GRN" as const, title: "t", detail: "d", refType: "INVOICE", refId: "inv-1", amount: 100, currency: "EGP" }];
-    await syncPilotExceptions({ id: "prop-1", tenantId: "tenant-1" }, derived);
+    const result = await syncPilotExceptions({ id: "prop-1", tenantId: "tenant-1" }, derived);
+    expect(result.created).toBe(1);
     expect(mocks.exceptionUpsert.mock.calls[0][0].update).not.toHaveProperty("verdict");
     expect(mocks.exceptionUpsert.mock.calls[0][0]).toMatchObject({
       where: { tenantId_propertyId_fingerprint: { tenantId: "tenant-1", propertyId: "prop-1", fingerprint: "NO_GRN:inv-1" } },
       create: expect.objectContaining({ tenantId: "tenant-1", propertyId: "prop-1", verdict: "OPEN", amount: new Prisma.Decimal(100) }),
     });
-    expect(mocks.exceptionFindMany.mock.calls[0][0].where).toMatchObject({ tenantId: "tenant-1", propertyId: "prop-1", fingerprint: { in: ["NO_GRN:inv-1"] } });
+    expect(mocks.exceptionFindMany.mock.calls[1][0].where).toMatchObject({ tenantId: "tenant-1", propertyId: "prop-1", fingerprint: { in: ["NO_GRN:inv-1"] } });
   });
 });
 
@@ -245,13 +247,13 @@ describe("weekly scorecard loading", () => {
       { id: "prop-1", name: "Hurghada Resort", city: "Hurghada", roomCount: 100, tenantId: "tenant-1" },
       { id: "prop-2", name: "Sharm Retreat", city: "Sharm", roomCount: 80, tenantId: "tenant-1" },
     ]);
-    mocks.weeklyFindMany.mockResolvedValueOnce([]).mockResolvedValueOnce([]);
+    mocks.weeklyFindMany.mockResolvedValueOnce([]);
     const empty = await loadPilotScorecard(hotelActor);
     expect(empty.verdict).toBeNull();
     expect(empty.properties.every((entry) => !entry.hasMetrics)).toBe(true);
 
     mocks.weeklyFindMany.mockReset();
-    mocks.weeklyFindMany.mockResolvedValueOnce([{ week: 1, data: { invoiceCaptureRate: 0.95, queueOpenDays: 5 } }]).mockResolvedValueOnce([]);
+    mocks.weeklyFindMany.mockResolvedValueOnce([{ propertyId: "prop-1", week: 1, data: { invoiceCaptureRate: 0.95, queueOpenDays: 5 } }]);
     const partial = await loadPilotScorecard(hotelActor);
     expect(partial.verdict).not.toBeNull();
     expect(partial.verdict?.properties).toHaveLength(1);

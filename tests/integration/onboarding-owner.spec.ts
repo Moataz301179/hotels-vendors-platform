@@ -5,7 +5,8 @@ vi.mock('@clerk/nextjs/server',()=>({auth:async()=>({userId:session.id}),current
 vi.mock('@/lib/orders/notify',()=>({notifyOrderTransition:vi.fn()}));
 import {prisma} from '@/lib/prisma';
 import {POST as onboard, GET as onboardingState} from '@/app/api/v2/onboarding/route';
-import {PATCH as verify} from '@/app/api/v2/admin/pending-users/route';
+import {PATCH as verifyTax} from '@/app/api/v2/admin/tax-verification/route';
+import {POST as completeProfile} from '@/app/api/v2/profile/completion/route';
 import {PATCH as approve} from '@/app/api/v2/orders/route';
 import {POST as selectFunder} from '@/app/api/v2/funding/order-assignment/route';
 import {getActor} from '@/lib/v2-auth';
@@ -25,20 +26,34 @@ describe('new hotel owner approval and readiness (real database, simulated Clerk
   expect(response.status).toBe(201);
   const {resource}=await response.json();
   const owner=await prisma.user.findUniqueOrThrow({where:{id:creator.id}});
-  expect(owner.role).toBe('OWNER');expect(owner.status).toBe('PENDING_VERIFICATION');
-  expect(await getActor()).toBeNull();
+  // Hybrid policy: verified-email hotel registration activates basic non-financial access
+  // and creates the first property; tax verification and profile completion stay separate.
+  expect(owner.role).toBe('OWNER');expect(owner.status).toBe('ACTIVE');
+  expect(owner.hotelId).toBe(resource.id);
+  expect(resource).toMatchObject({name:'Sample new hotel'});
+  expect(await prisma.property.count({where:{tenantId:tenant.id,hotelId:resource.id}})).toBe(1);
   expect(await prisma.funderReadinessCheck.count({where:{tenantId:tenant.id}})).toBe(0);
-  expect((await (await onboardingState()).json()).financingReadiness).toBe('NOT_STARTED');
+  expect((await getActor())?.id).toBe(owner.id);
   const policy=await prisma.procurementApprovalPolicy.findFirstOrThrow({where:{tenantId:tenant.id}});
   expect(policy.primaryApproverId).toBe(owner.id);expect(policy.maxAmount).toBeNull();
   const supplier=await prisma.supplier.create({data:{tenantId:tenant.id,name:'Sample supplier',city:'Cairo',governorate:'Cairo',taxId:`supplier-${suffix}`,email:`supplier-${suffix}@example.test`}});
   const order=await prisma.order.create({data:{tenantId:tenant.id,hotelId:resource.id,supplierId:supplier.id,requesterId:owner.id,orderNumber:`SAMPLE-${suffix}`,status:'PENDING_APPROVAL',total:550,procurementApprovalPolicyId:policy.id,approvalPolicySnapshot:{requiredApproverIds:[owner.id]}}});
-  expect((await approve(req({id:order.id,status:'APPROVED'}))).status).toBe(401);
+  // Basic access is active, but financial work (order approval) is blocked until tax verification.
+  const beforeTax=await approve(req({id:order.id,status:'APPROVED'}));
+  expect(beforeTax.status).toBe(403);
   expect((await prisma.order.findUniqueOrThrow({where:{id:order.id}})).status).toBe('PENDING_APPROVAL');
   const admin=await prisma.user.create({data:{tenantId:tenant.id,roleId:role.id,email:`admin-${suffix}@example.test`,name:'Sample reviewer',platformRole:'ADMIN',clerkUserId:`admin-${suffix}`,status:'ACTIVE'}});
   session.id=admin.clerkUserId!;session.email=admin.email;
-  expect((await verify(req({userId:owner.id,decision:'APPROVE',taxVerification:'VERIFY',reviewNote:'Scratch test account verification'}))).status).toBe(200);
+  // Account approval and tax verification are separate admin decisions.
+  expect((await verifyTax(req({userId:owner.id,taxVerification:'VERIFY',reviewNote:'Scratch test tax identity verification'}))).status).toBe(200);
+  expect((await prisma.tenant.findUniqueOrThrow({where:{id:tenant.id}})).verificationStatus).toBe('VERIFIED');
   session.id=owner.clerkUserId!;session.email=owner.email;
+  // Verified tax state alone is not enough: the post-approval profile identifiers are still missing.
+  const beforeProfile=await approve(req({id:order.id,status:'APPROVED'}));
+  expect(beforeProfile.status).toBe(403);
+  expect((await beforeProfile.json()).error).toBe('PROFILE_IDENTIFIERS_REQUIRED');
+  expect((await completeProfile(req({commercialReg:`CR-${suffix}`}))).status).toBe(200);
+  expect((await prisma.hotel.findUniqueOrThrow({where:{id:resource.id}})).commercialReg).toBe(`CR-${suffix}`);
   expect((await approve(req({id:order.id,status:'APPROVED'}))).status).toBe(200);
   expect((await prisma.order.findUniqueOrThrow({where:{id:order.id}})).status).toBe('APPROVED');
   expect(await prisma.orderApproval.count({where:{orderId:order.id,approverId:owner.id}})).toBe(1);
@@ -51,6 +66,6 @@ describe('new hotel owner approval and readiness (real database, simulated Clerk
   await prisma.funderReadinessCheck.update({where:{id:readiness.id},data:{egyptianBusiness:true,etaEnrolled:true,verdict:'READY_TO_APPLY'}});
   expect((await selectFunder(req({orderId:order.id,funderId:funder.id}))).status).toBe(201);
   expect(await prisma.orderFunderAssignment.count({where:{orderId:order.id}})).toBe(1);
-  console.log('PASS: pending owner denied; verified owner first approval recorded; missing/incomplete readiness denied; complete readiness permits assignment.');
+  console.log('PASS: hybrid activation with first property; unverified tax and missing commercial registration each deny approval; verified tax + commercial registration permit approval; incomplete readiness denies funding; complete readiness permits assignment.');
  });
 });

@@ -81,11 +81,27 @@ export async function getWeeklyMetrics(actor: PilotActor, propertyId: string) {
  */
 export async function loadPilotScorecard(actor: PilotActor) {
   const properties = await propertiesForActor(actor);
+  const rowsByProperty = new Map<string, Array<{ week: number; data: unknown }>>();
+  if (properties.length > 0) {
+    // One batched, tenant-scoped read instead of one query per property.
+    const rows = await prisma.pilotWeeklyMetric.findMany({
+      where: properties.length === 1
+        ? { tenantId: properties[0].tenantId, propertyId: properties[0].id }
+        : { OR: properties.map((property) => ({ tenantId: property.tenantId, propertyId: property.id })) },
+      orderBy: { week: "asc" },
+      select: { propertyId: true, week: true, data: true },
+    });
+    for (const row of rows) {
+      const list = rowsByProperty.get(row.propertyId) ?? [];
+      list.push({ week: row.week, data: row.data });
+      rowsByProperty.set(row.propertyId, list);
+    }
+  }
   const inputs: PilotPropertyInput[] = [];
   let neutralityDemandPersists = false;
   const listed: Array<{ id: string; name: string; hasMetrics: boolean; lastWeek: number | null }> = [];
   for (const property of properties) {
-    const rows = await prisma.pilotWeeklyMetric.findMany({ where: { tenantId: property.tenantId, propertyId: property.id }, orderBy: { week: "asc" } });
+    const rows = rowsByProperty.get(property.id) ?? [];
     listed.push({ id: property.id, name: property.name, hasMetrics: rows.length > 0, lastWeek: rows.length > 0 ? rows[rows.length - 1].week : null });
     if (rows.length === 0) continue;
     inputs.push(weeklyRowsToInput(property.id, rows));
@@ -93,7 +109,7 @@ export async function loadPilotScorecard(actor: PilotActor) {
     if (latest.neutralityDemandPersists === true) neutralityDemandPersists = true;
   }
   return {
-    verdict: inputs.length > 0 ? evaluatePilot({ properties: inputs, neutralityDemandPersists }) : null,
+    verdict: inputs.length > 0 ? evaluatePilot({ properties: inputs, neutralityDemandPersists, expectedProperties: 3 }) : null,
     properties: listed,
   };
 }

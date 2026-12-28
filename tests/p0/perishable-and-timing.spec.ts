@@ -13,7 +13,7 @@ vi.mock("@/lib/prisma", () => ({
     requirementBudgetBalance: { findMany: vi.fn() },
     orderItem: { findMany: vi.fn() },
     requirementFxRate: { findMany: vi.fn() },
-    requirementInflationIndex: { findFirst: vi.fn() },
+    requirementInflationIndex: { findMany: vi.fn() },
     requirementShouldCost: { findMany: vi.fn() },
   },
 }));
@@ -25,26 +25,26 @@ const decimal = (n: number) => new Prisma.Decimal(n);
 const actor = { tenantId: "own", platformRole: "HOTEL" };
 const start = new Date("2026-12-27T00:00:00.000Z");
 const budgets = [
-  { currency: "EGP", available: decimal(1000), periodStart: new Date("2026-12-01"), periodEnd: new Date("2026-12-31") },
-  { currency: "EGP", available: decimal(1000), periodStart: new Date("2027-01-01"), periodEnd: new Date("2027-01-31") },
+  { propertyId: "central", tenantId: "own", currency: "EGP", available: decimal(1000), periodStart: new Date("2026-12-01"), periodEnd: new Date("2026-12-31") },
+  { propertyId: "central", tenantId: "own", currency: "EGP", available: decimal(1000), periodStart: new Date("2027-01-01"), periodEnd: new Date("2027-01-31") },
 ];
-const inflation = { asOfDay: new Date("2026-12-01"), annualRate: decimal(0), source: "test" };
+const inflation = { propertyId: "central", tenantId: "own", asOfDay: new Date("2026-12-01"), annualRate: decimal(0), source: "test" };
 
 function forecast(product: Record<string, unknown>, extra: Record<string, unknown> = {}) {
-  return { productId: "p1", product: { name: "Item", unitOfMeasure: "unit", unitPrice: decimal(1), currency: "EGP", shelfLifeDays: null, leadTimeDays: 0, ...product }, occupancyRate: 1, consumptionPerOccupiedRoom: 10, seasonalityFactor: 1, ...extra };
+  return { tenantId: "own", hotelId: "hotel", productId: "p1", product: { name: "Item", unitOfMeasure: "unit", unitPrice: decimal(1), currency: "EGP", shelfLifeDays: null, leadTimeDays: 0, ...product }, occupancyRate: 1, consumptionPerOccupiedRoom: 10, seasonalityFactor: 1, ...extra };
 }
 
 async function runPlan(product: Record<string, unknown>, options: { openingStock?: number; forecastExtra?: Record<string, unknown>; arrivals?: unknown[] } = {}) {
-  mocks.property.mockResolvedValue({ tenantId: "own", hotelId: "hotel", name: "Central", roomCount: 1, revenueCurrency: null });
+  mocks.property.mockResolvedValue({ id: "central", tenantId: "own", hotelId: "hotel", name: "Central", roomCount: 1, revenueCurrency: null });
   mocks.transaction.mockResolvedValue([
     [{ ...forecast(product, options.forecastExtra), id: "f1", year: 2026, monthNum: 12 }, { ...forecast(product, options.forecastExtra), id: "f2", year: 2027, monthNum: 1 }],
-    options.openingStock === undefined ? [] : [{ productId: "p1", quantity: decimal(options.openingStock) }],
+    options.openingStock === undefined ? [] : [{ propertyId: "central", tenantId: "own", productId: "p1", quantity: decimal(options.openingStock) }],
     [],
     budgets,
-    options.arrivals ?? [],
+    (options.arrivals as Array<Record<string, unknown>> ?? []).map((row) => ({ ...row, order: { ...(row.order as Record<string, unknown>), propertyId: "central", tenantId: "own" } })),
     [],
-    inflation,
-    [{ productId: "p1", unitCost: decimal(1), currency: "EGP", asOfDay: new Date("2026-12-01"), source: "test" }],
+    [inflation],
+    [{ propertyId: "central", tenantId: "own", productId: "p1", unitCost: decimal(1), currency: "EGP", asOfDay: new Date("2026-12-01"), source: "test" }],
   ]);
   const plan = await propertyPlan(actor, "central", start);
   if (!plan) throw new Error("plan missing");

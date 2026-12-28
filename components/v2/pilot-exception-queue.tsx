@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export type PilotExceptionView = {
-  id: string;
+  id: string | null;
   kind: string;
   title: string;
   detail: string;
@@ -66,14 +66,16 @@ export function PilotExceptionQueue({ propertyId, exceptions }: { propertyId: st
             <span className="ops-count">{exception.kind.replaceAll("_", " ").toLowerCase()}</span>
             {exception.amount !== null ? <span className="ops-count">{Number(exception.amount).toLocaleString("en-EG")} {exception.currency ?? ""}</span> : null}
             <span className="ops-count" data-verdict={exception.verdict}>{VERDICT_LABEL[exception.verdict] ?? exception.verdict}</span>
-            <button type="button" className="btn btn-ghost" disabled={busy === exception.id || exception.verdict === "TRUE_POSITIVE"}
-              onClick={() => void mark(exception.id, "TRUE_POSITIVE")}>True positive</button>
-            <button type="button" className="btn btn-ghost" disabled={busy === exception.id || exception.verdict === "FALSE_POSITIVE"}
-              onClick={() => void mark(exception.id, "FALSE_POSITIVE")}>False positive</button>
-            {exception.verdict !== "OPEN" ? (
-              <button type="button" className="btn btn-ghost" disabled={busy === exception.id}
-                onClick={() => void mark(exception.id, "OPEN")}>Reopen</button>
-            ) : null}
+            {exception.id !== null ? <>
+              <button type="button" className="btn btn-ghost" disabled={busy === exception.id || exception.verdict === "TRUE_POSITIVE"}
+                onClick={() => void mark(exception.id!, "TRUE_POSITIVE")}>True positive</button>
+              <button type="button" className="btn btn-ghost" disabled={busy === exception.id || exception.verdict === "FALSE_POSITIVE"}
+                onClick={() => void mark(exception.id!, "FALSE_POSITIVE")}>False positive</button>
+              {exception.verdict !== "OPEN" ? (
+                <button type="button" className="btn btn-ghost" disabled={busy === exception.id}
+                  onClick={() => void mark(exception.id!, "OPEN")}>Reopen</button>
+              ) : null}
+            </> : <small>Syncing this exception…</small>}
           </div>
         </article>
       ))}

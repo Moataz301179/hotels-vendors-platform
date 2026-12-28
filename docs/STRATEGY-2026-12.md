@@ -136,17 +136,16 @@ factors are modelled, one is excluded with a recorded reason).
   habit events, weekly scorecard input per property and the group verdict on
   `/properties`. Migration `20261228120000_pilot_reconciliation_pack` (additive).
   Method: `docs/pilot/RECONCILIATION-METHOD.md`.
-- **Deployment state** — production is on **`4bf4da9fe`** (verified via
-  `/api/health`): frontpage revert, Move 2, Move 4 and Move 5 are live, and
-  `20261227120000_requirement_inputs` is applied. Move 3 (`bf8fe4046`) and the
-  pilot reconciliation pack are pushed with green CI/local proofs but their
-  deploy is refused at the database gate because they change `prisma/`; the
-  owner must validate a restorable Neon backup and run `workflow_dispatch` with
-  `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP` to apply
-  `20261227220000_requirement_economics` and
-  `20261228120000_pilot_reconciliation_pack`. Do not push a non-doc commit on
-  top before then, or the pending migrations would auto-apply without
-  confirmation.
+- **Deployment state** — production was verified at **`916269b8d`**
+  (`/api/health` database ready; CI, Browser E2E and Production Deploy green on
+  that sha): frontpage revert, Move 2, Move 3, Move 4, Move 5, the pilot
+  reconciliation pack (`20261228120000_pilot_reconciliation_pack`), Move 3
+  economics (`20261227220000_requirement_economics`) and the Ana launcher fix
+  are live. The critical-review remediation batch (hybrid approval, separate
+  tax verification, post-approval profile completion, pilot read-only page,
+  invoice universe, authenticated CI harness, canonical properties API,
+  batched group reads, docs) has no `prisma/` schema change and deploys through
+  the normal production gate.
 
 ## 8. Still missing
 

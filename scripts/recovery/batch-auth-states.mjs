@@ -14,16 +14,20 @@ await clerkSetup();
 
 const baseURL = process.env.HV_E2E_BASE_URL ?? 'http://127.0.0.1:3100';
 const stateDir = path.resolve(process.env.HV_AUTH_STATE_DIR ?? '.auth');
-const password = process.env.HV_AUTH_PASSWORD;
-const verificationCode = process.env.HV_AUTH_CODE;
-const verificationCodes = (process.env.HV_AUTH_CODES ?? '').split(',').map((value) => value.trim());
 const roles = [
-  ['hotel', 'hotelsvendors@gmail.com'],
-  ['supplier', 'support@hotelsvendors.com'],
-  ['carrier', 'mozixwatt@gmail.com'],
-  ['funder', 'moatazceo@hotelsvendors.com'],
-  ['admin', 'reem@hotelsvendors.com'],
+  ['hotel', process.env.HV_E2E_EMAIL_HOTEL ?? 'e2e-hotel@hotelsvendors.test'],
+  ['supplier', process.env.HV_E2E_EMAIL_SUPPLIER ?? 'e2e-supplier@hotelsvendors.test'],
+  ['carrier', process.env.HV_E2E_EMAIL_CARRIER ?? 'e2e-carrier@hotelsvendors.test'],
+  ['funder', process.env.HV_E2E_EMAIL_FUNDER ?? 'e2e-funder@hotelsvendors.test'],
+  ['admin', process.env.HV_E2E_EMAIL_ADMIN ?? 'e2e-admin@hotelsvendors.test'],
 ];
+const target = new URL(baseURL);
+if (!['127.0.0.1', 'localhost', '::1'].includes(target.hostname) || process.env.HV_AUTH_ENV !== 'local') {
+  throw new Error('Refusing: auth states are only created for the local isolated harness (HV_AUTH_ENV=local).');
+}
+if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith('pk_test_') || !process.env.CLERK_SECRET_KEY?.startsWith('sk_test_')) {
+  throw new Error('Refusing: dedicated non-production Clerk test keys (pk_test_ / sk_test_) are required.');
+}
 
 mkdirSync(stateDir, { recursive: true, mode: 0o700 });
 const browser = await chromium.launch({ headless: process.env.HV_AUTH_HEADLESS !== '0' });
