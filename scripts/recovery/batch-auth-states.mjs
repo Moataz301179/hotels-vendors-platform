@@ -4,6 +4,7 @@
  * Secrets are read only from HV_AUTH_PASSWORD and are never logged or written.
  */
 import { chromium } from '@playwright/test';
+import { createClerkClient } from '@clerk/backend';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { config as loadEnv } from 'dotenv';
@@ -29,6 +30,43 @@ if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith('pk_test_') || !p
   throw new Error('Refusing: dedicated non-production Clerk test keys (pk_test_ / sk_test_) are required.');
 }
 
+const clerkClient = createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY });
+
+/** Ensure each isolated test user belongs to its own test organization. */
+async function ensureTestOrganization(role, userId) {
+  try {
+    const slug = `e2e-${role}-org`;
+    const list = await clerkClient.organizations.getOrganizationList({ limit: 100 });
+    let organization = list.data.find((item) => item.slug === slug);
+    if (!organization) {
+      organization = await clerkClient.organizations.createOrganization({ name: `E2E ${role} organization`, slug, createdBy: userId });
+    }
+    try {
+      await clerkClient.organizations.createOrganizationMembership({ organizationId: organization.id, userId, role: 'org:admin' });
+    } catch (error) {
+      if (!/already|exists/i.test(String(error?.message ?? ''))) throw error;
+    }
+    return organization.id;
+  } catch {
+    // Organizations may be disabled in a given test instance; fall back to plain ticket sign-in.
+    return null;
+  }
+}
+
+async function signInTestUser(page, role, identifier) {
+  const users = await clerkClient.users.getUserList({ emailAddress: [identifier] });
+  const user = users.data?.[0];
+  if (!user) throw new Error(`${role}: seeded Clerk test user was not found`);
+  const organizationId = await ensureTestOrganization(role, user.id);
+  const token = await clerkClient.signInTokens.createSignInToken({
+    userId: user.id, expiresInSeconds: 300, ...(organizationId ? { orgId: organizationId } : {}),
+  });
+  // Ticket sign-in with the test organization activates the session directly,
+  // avoiding a pending "choose-organization" session task on instances that
+  // require organization selection.
+  await clerk.signIn({ page, signInParams: { strategy: 'ticket', ticket: token.token } });
+}
+
 mkdirSync(stateDir, { recursive: true, mode: 0o700 });
 const browser = await chromium.launch({ headless: process.env.HV_AUTH_HEADLESS !== '0' });
 try {
@@ -36,7 +74,7 @@ try {
     const context = await browser.newContext();
     const page = await context.newPage();
     await page.goto(`${baseURL}/`, { waitUntil: 'networkidle' });
-    await clerk.signIn({ emailAddress: identifier, page });
+    await signInTestUser(page, role, identifier);
     await page.waitForFunction(() => Boolean(window.Clerk?.user?.id));
     // Wait briefly for the browser to persist the Clerk session cookie, then
     // verify the server-side boundary. Retry the navigation to absorb the
