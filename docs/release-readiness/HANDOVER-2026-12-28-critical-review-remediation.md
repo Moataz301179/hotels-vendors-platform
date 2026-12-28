@@ -98,8 +98,10 @@ ETA document UUIDs remain per-invoice `Invoice.etaUuid` issued by the ETA bridge
 - `npx tsc --noEmit`: PASS.
 - `npx vitest run`: **285 test files, 1604 tests passed**.
 - Integration on fresh disposable Postgres `hv_scratch_int_20261228` (migrated
-  with `scripts/db/migrate-via-client.mjs`): **10 files, 56 tests passed**,
-  including rewritten `onboarding-owner.spec.ts` proving hybrid activation,
+  with `scripts/db/migrate-via-client.mjs`): **11 files, 57 tests passed**,
+  including `group-plan-db.spec.ts` (real-DB batched plan/group execution; it
+  caught and fixed an invalid `OrderItem` delivery filter that unit mocks had
+  hidden) and rewritten `onboarding-owner.spec.ts` proving hybrid activation,
   first property creation, tax-verification gate, commercial-registration gate,
   approval, funding readiness, and funder assignment.
 - `npm run build` (with non-secret build-only `SESSION_SECRET`) + all postbuild
