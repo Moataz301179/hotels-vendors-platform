@@ -3,7 +3,7 @@
  * Create isolated local Playwright states for the five Clerk acceptance roles.
  * Secrets are read only from HV_AUTH_PASSWORD and are never logged or written.
  */
-import { chromium } from 'playwright';
+import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { config as loadEnv } from 'dotenv';
