@@ -111,6 +111,9 @@ jobs:
         run: node scripts/recovery/auth-e2e-preflight.mjs
       - name: Run authenticated browser acceptance
         run: npx playwright test --project=chromium-authenticated --workers=1
+      - name: Capture isolated application log
+        if: always()
+        run: cp /tmp/hv-auth-e2e-app.log ./auth-e2e-app.log 2>/dev/null || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -118,5 +121,6 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            auth-e2e-app.log
           if-no-files-found: ignore
           retention-days: 14
