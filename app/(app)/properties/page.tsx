@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { OpsEmpty, OpsHeader, OpsMetric, OpsSection, OpsTable } from "@/components/ops/primitives";
+import { PropertyManager } from "@/components/v2/property-manager";
 import { requireActorRole } from "@/lib/v2-auth";
 import { groupPlan } from "@/lib/requirements/group";
 import { loadPilotScorecard } from "@/lib/pilot/weekly";
@@ -33,6 +34,9 @@ export default async function PropertiesPage() {
       <OpsMetric label="Committed spend" value={committed} detail="Funded requirement cost, by budget currency" />
     </div>
     <OpsSection title="Properties" count={group.properties.length} hint="Each property keeps its own inputs; open one to record them, read its dated plan or run its pilot close pack.">
+      {actor.platformRole === "HOTEL" ? (
+        <PropertyManager properties={group.properties.map((property) => ({ id: property.propertyId, name: property.property, roomCount: property.roomCount }))} />
+      ) : null}
       <OpsTable
         columns={[
           { key: "name", label: "Property" },

@@ -20,7 +20,7 @@ export default function Onboarding() {
   const { tx } = useLanguage();
   const known = (m: string) => (KNOWN_MESSAGES.has(m) ? tx(m) : m);
   const [state, setState] = useState<State | null>(null);
-  const [form, setForm] = useState({ name: '', taxId: '', city: '', governorate: '', address: '', phone: '', cr: '', uuid: '' });
+  const [form, setForm] = useState({ name: '', taxId: '', city: '', governorate: '', address: '', phone: '', cr: '', uuid: '', propertyName: '', roomCount: '' });
   const [step, setStep] = useState<FormStep>('org');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -40,7 +40,18 @@ export default function Onboarding() {
   async function saveOrg() {
     setBusy(true); setMessage(''); setError('');
     try {
-      await requestJson('/api/v2/onboarding', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: form.name, taxId: form.taxId, city: form.city, governorate: form.governorate, address: form.address, phone: form.phone }) });
+      const rooms = form.roomCount.trim() === '' ? undefined : Number(form.roomCount);
+      if (rooms !== undefined && (!Number.isInteger(rooms) || rooms < 1 || rooms > 20_000)) {
+        setError('Rooms must be a whole number between 1 and 20,000.');
+        return;
+      }
+      await requestJson('/api/v2/onboarding', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name, taxId: form.taxId, city: form.city, governorate: form.governorate, address: form.address, phone: form.phone,
+          ...(state?.platformRole === 'HOTEL' ? { propertyName: form.propertyName || undefined, roomCount: rooms } : {}),
+        }),
+      });
       setState(await load());
       setMessage('Organization details submitted for verification.');
       setStep('cr');
@@ -61,8 +72,7 @@ export default function Onboarding() {
   }
 
   const needsTaxId = state?.platformRole !== 'SHIPPING';
-  const canContinue = Boolean(form.name.trim() && (!needsTaxId || form.taxId.trim()));
-  const canSubmit = Boolean(canContinue && form.city.trim() && form.governorate);
+  const canContinue = Boolean(form.name.trim() && (!needsTaxId || form.taxId.trim()) && form.city.trim() && form.governorate);
 
   return (
     <>
@@ -119,7 +129,19 @@ export default function Onboarding() {
                                       <label>{tx(labels.taxId)}<input required inputMode="numeric" autoComplete="off" maxLength={80} value={form.taxId} onChange={(e) => setForm({ ...form, taxId: e.target.value })} placeholder={tx('Tax registration number')} /></label>
                                     )
                                     : null}
-                                  <div className="workspace-form-actions"><button type="button" className="btn btn-blue" disabled={!canContinue} onClick={saveOrg}>{tx('Continue to location')}</button></div>
+                                  <label>{tx(labels.city)}<input required autoComplete="address-level2" maxLength={100} value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder={tx('City')} /></label>
+                                  <label>{tx(labels.governorate)}<select required value={form.governorate} onChange={(e) => setForm({ ...form, governorate: e.target.value })}><option value="">{tx('Select governorate')}</option>{governorates.map((governorate) => (<option key={governorate} value={governorate}>{governorate}</option>))}</select></label>
+                                  <label>{tx(labels.address)}<input maxLength={300} autoComplete="street-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} placeholder={tx('Street and building')} /></label>
+                                  <label>{tx(labels.phone)}<input maxLength={50} inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={tx('Contact phone')} /></label>
+                                  {state.platformRole === 'HOTEL'
+                                    ? (
+                                      <>
+                                        <label>{tx('Property name (optional)')}<input maxLength={160} value={form.propertyName} onChange={(e) => setForm({ ...form, propertyName: e.target.value })} placeholder={tx('Defaults to the organisation name')} /></label>
+                                        <label>{tx('Rooms (optional)')}<input type="number" inputMode="numeric" min={1} max={20000} value={form.roomCount} onChange={(e) => setForm({ ...form, roomCount: e.target.value })} placeholder={tx('Number of rooms')} /></label>
+                                      </>
+                                    )
+                                    : null}
+                                  <div className="workspace-form-actions"><button type="button" className="btn btn-blue" disabled={!canContinue || busy} onClick={saveOrg}>{busy ? tx('Saving…') : tx('Continue')}</button></div>
                                 </div>
                               </form>
                               {state.platformRole === 'HOTEL' && state.complete

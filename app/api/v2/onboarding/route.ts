@@ -29,7 +29,11 @@ export async function GET() {
 export async function POST(req: Request) {
   const u = await getOnboardingActor();
   if (!u) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
-  const parsed = z.object({ name: z.string().trim().min(2).max(160), taxId: z.string().trim().max(80), city: z.string().trim().min(1).max(100), governorate: z.string().trim().min(1).max(100), address: z.string().max(300).optional(), phone: z.string().max(50).optional() }).safeParse(await req.json().catch(() => null));
+  const parsed = z.object({
+    name: z.string().trim().min(2).max(160), taxId: z.string().trim().max(80), city: z.string().trim().min(1).max(100), governorate: z.string().trim().min(1).max(100),
+    address: z.string().max(300).optional(), phone: z.string().max(50).optional(),
+    propertyName: z.string().trim().max(160).optional(), roomCount: z.number().int().min(1).max(20_000).optional(),
+  }).safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'Enter valid organization details and a tax ID where required' }, { status: 400 });
   const b = parsed.data;
   if (!b.name || !b.city || !b.governorate || (u.platformRole !== 'SHIPPING' && !b.taxId)) return NextResponse.json({ error: 'name, city and governorate are required; taxId is required for this actor type' }, { status: 400 });
@@ -49,11 +53,19 @@ export async function POST(req: Request) {
       await tx.tenant.update({ where: { id: u.tenantId }, data: { name: b.name, legalName: b.name, taxId: b.taxId, verificationStatus: 'PENDING', verifiedAt: null, verifiedBy: null } });
     }
     let resource: { id: string };
+    let property: { id: string } | null = null;
     if (u.platformRole === 'HOTEL') {
       // Serialize first-hotel creation so concurrent submissions cannot appoint two owners.
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${u.tenantId}))`;
       if (await tx.hotel.findFirst({where:{tenantId:u.tenantId,deletedAt:null},select:{id:true}})) throw new Error('HOTEL_ALREADY_CONNECTED');
       const hotel = await tx.hotel.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, address: b.address || undefined, city: b.city, governorate: b.governorate, phone: b.phone || undefined, email: u.email } });
+      // The requirement plan, sense screen and pilot close pack are property-scoped.
+      // A hotel without a Property row has nowhere to record its inputs, so the
+      // first property is created here in the same transaction as the hotel.
+      property = await tx.property.create({ data: {
+        tenantId: u.tenantId, hotelId: hotel.id, name: b.propertyName?.trim() || b.name,
+        address: b.address || b.city, city: b.city, governorate: b.governorate, roomCount: b.roomCount ?? null,
+      } });
       // Role, permissions and the owner assignment come from the one owner-role module, so this
       // route cannot drift from it. The hotel row is attached here; the module sets role and roleId.
       const owner = await ensureHotelOwnerRole(tx, { tenantId: u.tenantId, userId: u.id });
@@ -66,7 +78,7 @@ export async function POST(req: Request) {
       });
       const policy = await tx.procurementApprovalPolicy.create({data:{tenantId:u.tenantId,primaryApproverId:u.id,createdById:u.id}});
       const authority = await tx.authorityRule.create({data:{tenantId:u.tenantId,hotelId:hotel.id,role:'OWNER',action:'APPROVE',name:'Hotel owner approves every order'}});
-      await appendAuditEntry({entityName:'PROCUREMENT_APPROVAL_POLICY',entityId:policy.id,actionType:'CREATED',tenantId:u.tenantId,actorId:u.id,actorRole:u.platformRole,changes:{primaryApproverId:u.id,authorityRuleId:authority.id,role:'OWNER',activation:'ACCOUNT_VERIFICATION_REQUIRED'}},tx);
+      await appendAuditEntry({entityName:'PROCUREMENT_APPROVAL_POLICY',entityId:policy.id,actionType:'CREATED',tenantId:u.tenantId,actorId:u.id,actorRole:u.platformRole,changes:{primaryApproverId:u.id,authorityRuleId:authority.id,role:'OWNER',activation:'ACCOUNT_VERIFICATION_REQUIRED',propertyId:property.id}},tx);
       resource = hotel;
     } else if (u.platformRole === 'SUPPLIER') {
       const supplier = await tx.supplier.create({ data: { tenantId: u.tenantId, name: b.name, legalName: b.name, taxId: b.taxId, address: b.address || undefined, city: b.city, governorate: b.governorate, phone: b.phone || undefined, email: u.email, status: 'ACTIVE', isVerified: false } });
@@ -86,7 +98,7 @@ export async function POST(req: Request) {
     }
     const progress = await tx.onboardingProgress.upsert({ where: { userId: u.id }, create: { userId: u.id, tenantId: u.tenantId, platformRole: u.platformRole, overallStatus: 'COMPLETED', completedAt: new Date() }, update: { overallStatus: 'COMPLETED', completedAt: new Date() } });
     await appendAuditEntry({ entityName: 'ONBOARDING', entityId: resource.id, actionType: 'COMPLETED', tenantId: u.tenantId, actorId: u.id, actorRole: u.platformRole, changes: { actorType: u.platformRole, pendingVerification: u.status === 'PENDING_VERIFICATION' } }, tx);
-    return { resource, progress };
+    return { resource, property, progress };
   });
   return NextResponse.json({ ...result, pendingVerification: u.status === 'PENDING_VERIFICATION' }, { status: 201 });
   } catch (error) {

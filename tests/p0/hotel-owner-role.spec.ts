@@ -135,6 +135,7 @@ describe('hotel owner role is granted once, at creation', () => {
       ...tx,
       $executeRaw: m.raw,
       hotel: { findFirst: m.hotelFind, create: m.hotelCreate },
+      property: { create: async () => ({ id: 'property-1' }) },
       tenant: { update: m.tenantUpdate },
       procurementApprovalPolicy: { create: m.policyCreate },
       authorityRule: { create: m.authorityCreate },

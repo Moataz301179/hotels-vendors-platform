@@ -11,7 +11,7 @@ const m = vi.hoisted(() => ({
   progressUpsert: vi.fn(),
   audit: vi.fn(),
   transaction: vi.fn(),
-  role: vi.fn(), permission: vi.fn(), rolePermission: vi.fn(), policy: vi.fn(), authority: vi.fn(), lock:vi.fn(),
+  role: vi.fn(), permission: vi.fn(), rolePermission: vi.fn(), policy: vi.fn(), authority: vi.fn(), lock:vi.fn(), propertyCreate: vi.fn(),
 }));
 
 vi.mock("@/lib/v2-auth", () => ({ getOnboardingActor: m.actor }));
@@ -32,6 +32,7 @@ describe("hotel onboarding", () => {
     m.actor.mockResolvedValue({ id: "hotel-user", tenantId: "hotel-tenant", platformRole: "HOTEL", email: "buyer@example.test", status: "PENDING_VERIFICATION" });
     m.hotelFind.mockResolvedValue(null);
     m.hotelCreate.mockResolvedValue({ id: "hotel-record" });
+    m.propertyCreate.mockResolvedValue({ id: "property-record" });
     m.progressUpsert.mockResolvedValue({ id: "progress-record" });
     m.role.mockResolvedValue({id:'owner-role'});m.permission.mockResolvedValue({id:'permission'});
     m.policy.mockResolvedValue({id:'policy'});m.authority.mockResolvedValue({id:'authority'});
@@ -39,6 +40,7 @@ describe("hotel onboarding", () => {
       $executeRaw:m.lock,role:{upsert:m.role},permission:{upsert:m.permission},rolePermission:{upsert:m.rolePermission},procurementApprovalPolicy:{create:m.policy},authorityRule:{create:m.authority},
       tenant: { update: m.tenantUpdate },
       hotel: { create: m.hotelCreate, findFirst:m.hotelFind },
+      property: { create: m.propertyCreate },
       factoringCompany: { create: m.factoringCreate },
       user: { update: m.userUpdate, findFirst: async ({ where }: { where: Record<string, any> }) => (where.OR ? null : { id: "hotel-user", role: null, roleId: null }) },
       $executeRaw: async () => 0,
@@ -55,11 +57,23 @@ describe("hotel onboarding", () => {
 
     expect(response.status).toBe(201);
     expect(m.hotelCreate).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ tenantId: "hotel-tenant", taxId: "EG-123" }) }));
+    expect(m.propertyCreate).toHaveBeenCalledWith({ data: expect.objectContaining({ tenantId: "hotel-tenant", hotelId: "hotel-record", name: "Example Hotel", city: "Cairo", governorate: "Cairo", address: "Cairo", roomCount: null }) });
     expect(m.userUpdate).toHaveBeenCalledWith({ where: { id: "hotel-user" }, data: { hotelId: "hotel-record",role:'OWNER',roleId:'owner-role' } });
     expect(m.policy).toHaveBeenCalledWith({data:{tenantId:'hotel-tenant',primaryApproverId:'hotel-user',createdById:'hotel-user'}});
     expect(m.authority).toHaveBeenCalledWith({data:expect.objectContaining({tenantId:'hotel-tenant',hotelId:'hotel-record',role:'OWNER',action:'APPROVE'})});
     expect(m.permission).toHaveBeenCalledWith(expect.objectContaining({where:{code:'order:approve'}}));
     expect(m.audit).toHaveBeenCalledWith(expect.objectContaining({ entityName: "ONBOARDING", entityId: "hotel-record", tenantId: "hotel-tenant" }), expect.anything());
+  });
+
+  it("records the first property with the hotel owner's chosen name, address and room count", async () => {
+    const response = await POST(new Request("https://hotelsvendors.test/api/v2/onboarding", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "Red Sea Group", taxId: "EG-456", city: "Hurghada", governorate: "Red Sea", address: "Corniche Road", propertyName: "Hurghada Resort", roomCount: 420 }),
+    }));
+    expect(response.status).toBe(201);
+    expect(await response.json()).toMatchObject({ property: { id: "property-record" } });
+    expect(m.propertyCreate).toHaveBeenCalledWith({ data: expect.objectContaining({ name: "Hurghada Resort", address: "Corniche Road", city: "Hurghada", governorate: "Red Sea", roomCount: 420 }) });
   });
 
   it("returns a controlled conflict when the tax ID or contact identity is already registered", async () => {
