@@ -35,11 +35,13 @@ const clerkClient = createClerkClient({ secretKey: process.env.CLERK_SECRET_KEY 
 /** Ensure each isolated test user belongs to its own test organization. */
 async function ensureTestOrganization(role, userId) {
   try {
-    const slug = `e2e-${role}-org`;
+    const name = `E2E ${role} organization`;
     const list = await clerkClient.organizations.getOrganizationList({ limit: 100 });
-    let organization = list.data.find((item) => item.slug === slug);
+    let organization = list.data.find((item) => item.name === name || item.slug === `e2e-${role}-org`);
     if (!organization) {
-      organization = await clerkClient.organizations.createOrganization({ name: `E2E ${role} organization`, slug, createdBy: userId });
+      // Organization slugs are disabled by default in new Clerk instances, so
+      // create by name only.
+      organization = await clerkClient.organizations.createOrganization({ name, createdBy: userId });
     }
     try {
       await clerkClient.organizations.createOrganizationMembership({ organizationId: organization.id, userId, role: 'org:admin' });
@@ -47,8 +49,10 @@ async function ensureTestOrganization(role, userId) {
       if (!/already|exists/i.test(String(error?.message ?? ''))) throw error;
     }
     return organization.id;
-  } catch {
+  } catch (error) {
     // Organizations may be disabled in a given test instance; fall back to plain ticket sign-in.
+    const message = error instanceof Error ? error.message : String(error);
+    if (!/not enabled/i.test(message)) console.warn(`${role}: organization setup skipped (${message})`);
     return null;
   }
 }
