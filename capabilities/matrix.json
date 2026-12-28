@@ -9,7 +9,7 @@
       "label": { "en": "HotelsVendors web workspace", "ar": "مساحة عمل HotelsVendors على الويب" },
       "roles": {
         "HOTEL": {
-          "can": ["requirements-plan", "group-plan", "discover-catalogue", "compare-quotes", "approve-order", "receive-goods", "invoices-eta", "cashflow"],
+          "can": ["requirements-plan", "group-plan", "pilot-close-pack", "discover-catalogue", "compare-quotes", "approve-order", "receive-goods", "invoices-eta", "cashflow"],
           "deskOnly": []
         },
         "SUPPLIER": {
@@ -52,6 +52,7 @@
     "capabilities": {
       "requirements-plan": { "en": "Plan requirements, norms, stock and budgets per property", "ar": "تخطيط المتطلبات والمعايير والمخزون والميزانيات لكل عقار" },
       "group-plan": { "en": "See every property's plan and committed spend in one place", "ar": "الاطلاع على خطة كل عقار والتزاماته المالية في مكان واحد" },
+      "pilot-close-pack": { "en": "Run the pilot reconciliation close pack per property", "ar": "تشغيل حزمة مطابقة الفواتير للتجربة لكل عقار" },
       "discover-catalogue": { "en": "Discover verified catalogue items", "ar": "استكشاف أصناف الكتالوج الموثّقة" },
       "compare-quotes": { "en": "Compare commercial responses", "ar": "مقارنة الردود التجارية" },
       "approve-order": { "en": "Approve orders within your authority", "ar": "اعتماد الطلبات ضمن صلاحيتك" },

@@ -31,7 +31,7 @@ export async function propertiesForActor(actor: PlanActor) {
   return prisma.property.findMany({
     where: { deletedAt: null, tenantId: managed ? { in: managed.map(t => t.id) } : actor.tenantId,
       ...(actor.platformRole === "HOTEL" && actor.hotelId ? { hotelId: actor.hotelId } : {}) },
-    select: { id: true, name: true, city: true, roomCount: true },
+    select: { id: true, name: true, city: true, roomCount: true, tenantId: true },
     orderBy: { name: "asc" }, take: 200,
   });
 }

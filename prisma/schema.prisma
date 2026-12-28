@@ -244,6 +244,10 @@ model Property {
   requirementFxRates RequirementFxRate[]
   requirementInflationIndices RequirementInflationIndex[]
   requirementShouldCosts RequirementShouldCost[]
+  pilotInvoices PilotInvoice[]
+  pilotExceptions PilotException[]
+  pilotHabitEvents PilotHabitEvent[]
+  pilotWeeklyMetrics PilotWeeklyMetric[]
   @@unique([tenantId, id])
   id          String       @id @default(cuid())
   name        String
@@ -6422,4 +6426,107 @@ model RequirementShouldCost {
   product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
   property   Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
   @@id([tenantId, propertyId, productId, asOfDay])
+}
+
+/// Pilot reconciliation pack — an external supplier invoice from the money already spent
+/// (photo/PDF relayed by the field operator, or pasted text), not yet placed through the record.
+model PilotInvoice {
+  id              String    @id @default(cuid())
+  tenantId        String
+  propertyId      String
+  supplierName    String
+  supplierId      String?
+  invoiceNumber   String
+  invoiceDate     DateTime  @db.Date
+  /// LINEN | CHEMICALS | OTHER
+  category        String
+  currency        String    @default("EGP")
+  subtotal        Decimal?  @db.Decimal(14, 2)
+  tax             Decimal?  @db.Decimal(14, 2)
+  total           Decimal   @db.Decimal(14, 2)
+  /// WHATSAPP_PDF | WHATSAPP_PHOTO | TEXT_PASTE | MANUAL
+  source          String
+  sourceReference String?
+  notes           String?
+  createdById     String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime?
+  lines           PilotInvoiceLine[]
+  property        Property  @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+
+  @@unique([tenantId, propertyId, supplierName, invoiceNumber])
+  @@index([tenantId, propertyId, invoiceDate])
+}
+
+model PilotInvoiceLine {
+  id          String       @id @default(cuid())
+  invoiceId   String
+  description String
+  /// One of LINEN | CHEMICALS | OTHER; when absent the invoice category applies.
+  category    String?
+  quantity    Decimal      @db.Decimal(14, 4)
+  unit        String?
+  unitPrice   Decimal      @db.Decimal(14, 4)
+  lineTotal   Decimal      @db.Decimal(14, 2)
+  invoice     PilotInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+}
+
+/// A derived reconciliation exception for a property. The verdict is the human marking
+/// that turns the queue into a signal-to-noise measure (true / false positive).
+model PilotException {
+  id          String   @id @default(cuid())
+  tenantId    String
+  propertyId  String
+  fingerprint String
+  /// NO_GRN | AMOUNT_VARIANCE | RECEIPT_GAP
+  kind        String
+  title       String
+  detail      String
+  refType     String
+  refId       String
+  amount      Decimal? @db.Decimal(14, 2)
+  currency    String?
+  /// OPEN | TRUE_POSITIVE | FALSE_POSITIVE
+  verdict     String   @default("OPEN")
+  verdictNote String?
+  markedById  String?
+  markedAt    DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  property    Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+
+  @@unique([tenantId, propertyId, fingerprint])
+  @@index([tenantId, propertyId, verdict])
+}
+
+/// Instrumented habit: one row per user, property and day the queue was opened.
+model PilotHabitEvent {
+  id         String   @id @default(cuid())
+  tenantId   String
+  propertyId String
+  userId     String
+  day        DateTime @db.Date
+  kind       String   @default("QUEUE_OPEN")
+  createdAt  DateTime @default(now())
+  property   Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+
+  @@unique([tenantId, propertyId, userId, day, kind])
+  @@index([tenantId, propertyId, day])
+}
+
+/// Weekly pilot scorecard input per property (the six criteria and kill flags).
+model PilotWeeklyMetric {
+  tenantId    String
+  propertyId  String
+  week        Int
+  data        Json
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  property    Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
+
+  @@id([tenantId, propertyId, week])
 }

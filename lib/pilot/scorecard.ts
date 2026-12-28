@@ -95,32 +95,36 @@ const maxConsecutive = (weeks: PilotWeek[], holds: (week: PilotWeek) => boolean)
   return best;
 };
 
+/** Score one property against the six success criteria (no kill criteria). */
+export function scoreProperty(property: PilotPropertyInput): PilotPropertyScore {
+  const T = PILOT_THRESHOLDS;
+  const weeks = orderedWeeks(property.weekly);
+  const latest = latestWeek(weeks) ?? { week: 0 };
+  const total = (pick: (week: PilotWeek) => number | undefined, from = 1, to = 8) =>
+    weeks.filter((week) => week.week >= from && week.week <= to).reduce((sum, week) => sum + (pick(week) ?? 0), 0);
+  const criteria: Record<PilotCriterionId, boolean> = {
+    invoiceCapture: maxConsecutive(weeks, (week) => (week.invoiceCaptureRate ?? 0) >= T.invoiceCaptureRate) >= T.invoiceCaptureConsecutiveWeeks,
+    reconciliationIntegrity: (latest.invoiceMatchRate48h ?? 0) >= T.invoiceMatchRate48h,
+    exceptionQuality: (latest.exceptionTruePositiveRate ?? 0) >= T.exceptionTruePositiveRate && (latest.exceptionAlertsPerWeek ?? Infinity) <= T.exceptionAlertsPerWeek,
+    habit: (latest.queueOpenDays ?? 0) >= T.queueOpenDaysPerWeek,
+    repeatBehaviour: total((week) => week.repeatOrders, 6, 8) >= T.repeatOrdersWeeks6to8,
+    value: total((week) => week.calculatedOpportunities) >= 1 && total((week) => week.ordersChangedByRecord) >= 1,
+  };
+  return {
+    propertyId: property.propertyId,
+    lastWeek: latest.week,
+    criteria,
+    allSix: Object.values(criteria).every(Boolean),
+    churn: (property.whatsappOnlyWeeks ?? 0) >= 2,
+  };
+}
+
 export function evaluatePilot(input: { properties: PilotPropertyInput[]; neutralityDemandPersists?: boolean }): PilotVerdict {
   const { properties, neutralityDemandPersists = false } = input;
   const T = PILOT_THRESHOLDS;
   const currentWeek = properties.reduce((max, property) => Math.max(max, ...property.weekly.map((week) => week.week), 0), 0);
 
-  const scores: PilotPropertyScore[] = properties.map((property) => {
-    const weeks = orderedWeeks(property.weekly);
-    const latest = latestWeek(weeks) ?? { week: 0 };
-    const total = (pick: (week: PilotWeek) => number | undefined, from = 1, to = 8) =>
-      weeks.filter((week) => week.week >= from && week.week <= to).reduce((sum, week) => sum + (pick(week) ?? 0), 0);
-    const criteria: Record<PilotCriterionId, boolean> = {
-      invoiceCapture: maxConsecutive(weeks, (week) => (week.invoiceCaptureRate ?? 0) >= T.invoiceCaptureRate) >= T.invoiceCaptureConsecutiveWeeks,
-      reconciliationIntegrity: (latest.invoiceMatchRate48h ?? 0) >= T.invoiceMatchRate48h,
-      exceptionQuality: (latest.exceptionTruePositiveRate ?? 0) >= T.exceptionTruePositiveRate && (latest.exceptionAlertsPerWeek ?? Infinity) <= T.exceptionAlertsPerWeek,
-      habit: (latest.queueOpenDays ?? 0) >= T.queueOpenDaysPerWeek,
-      repeatBehaviour: total((week) => week.repeatOrders, 6, 8) >= T.repeatOrdersWeeks6to8,
-      value: total((week) => week.calculatedOpportunities) >= 1 && total((week) => week.ordersChangedByRecord) >= 1,
-    };
-    return {
-      propertyId: property.propertyId,
-      lastWeek: latest.week,
-      criteria,
-      allSix: Object.values(criteria).every(Boolean),
-      churn: (property.whatsappOnlyWeeks ?? 0) >= 2,
-    };
-  });
+  const scores: PilotPropertyScore[] = properties.map(scoreProperty);
 
   const passing = scores.filter((score) => score.allSix).length;
   const count = (holds: (property: PilotPropertyInput) => boolean) => properties.filter(holds).length;

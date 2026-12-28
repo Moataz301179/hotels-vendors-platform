@@ -364,6 +364,31 @@
       ],
       "requires": "evaluatePilot reports success only when at least 2 properties pass all six criteria and no kill criterion has fired; a kill criterion fires only from the week it is due.",
       "gap": "The scorecard and the plan exist, but the pilot has not started: no hotel contacted, no data permission, no weekly metrics entered."
+    },
+    {
+      "id": "pilot.reconciliation_pack",
+      "module": "Pilot reconciliation pack",
+      "reason": "The pilot's six success criteria are reconciliation and habit measures, not planning measures. The close pack must derive them from real PO, GRN, invoice and payment records, and never invent a number.",
+      "status": "enforced",
+      "evidence": [
+        "lib/pilot/close-pack.ts",
+        "lib/pilot/invoice-intake.ts",
+        "lib/pilot/invoice-text.ts",
+        "lib/pilot/exceptions.ts",
+        "lib/pilot/habit.ts",
+        "lib/pilot/weekly.ts",
+        "app/(app)/properties/[propertyId]/pilot/page.tsx",
+        "app/api/v2/pilot/properties/[propertyId]/invoices/route.ts",
+        "app/api/v2/pilot/properties/[propertyId]/exceptions/route.ts",
+        "app/api/v2/pilot/properties/[propertyId]/weekly/route.ts"
+      ],
+      "proof": [
+        "tests/p0/pilot-reconciliation.spec.ts",
+        "tests/p0/pilot-pack-api.spec.ts",
+        "tests/p0/pilot-invoice-text.spec.ts",
+        "tests/integration/pilot-reconciliation.spec.ts"
+      ],
+      "requires": "Match rates are measured on PO-backed invoices only; an external invoice is NO_PO and never counted as matched. A missing accepted receipt, a short receipt or an amount variance is a derived exception, marked true/false positive by a person and preserved across pack refreshes. Every calculated opportunity states its method and threshold (3%). Habit is recorded by the server on queue open, deduplicated per user, property and day. The invoice parser leaves unreadable text blank with a warning."
     }
   ]
 }

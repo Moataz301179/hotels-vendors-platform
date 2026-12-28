@@ -128,15 +128,25 @@ factors are modelled, one is excluded with a recorded reason).
   (the six success criteria and ten kill criteria as arithmetic, proof
   `tests/p0/pilot-scorecard.spec.ts`). Mobile work parked until the web
   direction is settled.
+- **Pilot reconciliation pack** — the pilot instrument is built and tested:
+  `/properties/[propertyId]/pilot` close pack (PO ↔ GRN ↔ invoice ↔ payment,
+  matched within 48h, receipt gaps, calculated opportunities with published
+  method), external invoice intake with a text parser and review step, an
+  exception queue with true/false-positive marking, instrumented queue-open
+  habit events, weekly scorecard input per property and the group verdict on
+  `/properties`. Migration `20261228120000_pilot_reconciliation_pack` (additive).
+  Method: `docs/pilot/RECONCILIATION-METHOD.md`.
 - **Deployment state** — production is on **`4bf4da9fe`** (verified via
   `/api/health`): frontpage revert, Move 2, Move 4 and Move 5 are live, and
-  `20261227120000_requirement_inputs` is applied. Move 3 (`bf8fe4046`) is
-  pushed with green CI and browser E2E but its deploy is refused at the
-  database gate because it changes `prisma/`; the owner must validate a
-  restorable Neon backup and run `workflow_dispatch` with
+  `20261227120000_requirement_inputs` is applied. Move 3 (`bf8fe4046`) and the
+  pilot reconciliation pack are pushed with green CI/local proofs but their
+  deploy is refused at the database gate because they change `prisma/`; the
+  owner must validate a restorable Neon backup and run `workflow_dispatch` with
   `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP` to apply
-  `20261227220000_requirement_economics`. Do not push a non-doc commit on top
-  before then, or the pending migration would auto-apply without confirmation.
+  `20261227220000_requirement_economics` and
+  `20261228120000_pilot_reconciliation_pack`. Do not push a non-doc commit on
+  top before then, or the pending migrations would auto-apply without
+  confirmation.
 
 ## 8. Still missing
 
