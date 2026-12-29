@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+import { View, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { Easing, FadeOut, Keyframe } from "react-native-reanimated";
 import { staggerDelayMs } from "./checkpoint";
 import { motionDistance, motionDuration, motionEasing, motionStagger } from "./tokens";
@@ -11,6 +12,8 @@ type Props = {
   /** When false, render children without motion (e.g. dense tables). */
   enabled?: boolean;
   testID?: string;
+  /** Layout style for the animated wrapper (e.g. flex: 1 for full-screen pages). */
+  style?: StyleProp<ViewStyle>;
 };
 
 function bezier(easing: { x1: number; y1: number; x2: number; y2: number }) {
@@ -21,10 +24,10 @@ function bezier(easing: { x1: number; y1: number; x2: number; y2: number }) {
  * Subtle enter: fade + 6–12px rise, ≤280ms. Disabled under reduce-motion.
  * Do not wrap critical confirmations, errors, or approval decisions.
  */
-export function MotionEnter({ children, index = 0, enabled = true, testID }: Props) {
+export function MotionEnter({ children, index = 0, enabled = true, testID, style }: Props) {
   const reduceMotion = useReduceMotion();
   if (!enabled || reduceMotion) {
-    return <>{children}</>;
+    return style ? <View style={style}>{children}</View> : <>{children}</>;
   }
 
   const delay = staggerDelayMs(index, motionStagger.stepMs, motionStagger.maxItems);
@@ -43,6 +46,7 @@ export function MotionEnter({ children, index = 0, enabled = true, testID }: Pro
   return (
     <Animated.View
       testID={testID}
+      style={style}
       entering={entering}
       exiting={FadeOut.duration(motionDuration.feedback).easing(bezier(motionEasing.standard))}
     >

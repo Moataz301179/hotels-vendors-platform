@@ -4,6 +4,7 @@ import { SiteNav } from "@/components/marketing/site-nav";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { AnaWhatsAppLauncher } from "@/components/marketing/ana-whatsapp-launcher";
 import { isEgyptianAnaNumber } from "@/lib/marketing/ana-number";
+import { MotionDirector } from "@/components/motion/motion-director";
 
 /**
  * Site-wide defaults only. Canonicals and hreflang sets belong to individual
@@ -140,8 +141,9 @@ export default function MarketingLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
+      <MotionDirector />
       <SiteNav />
-      <main id="main-content" className="hv-marketing-shell" data-public-chrome>{children}</main>
+      <main id="main-content" className="hv-marketing-shell" data-public-chrome data-route-root>{children}</main>
       <SiteFooter />
       {isEgyptianAnaNumber(process.env.ANA_WHATSAPP_NUMBER) ? <AnaWhatsAppLauncher /> : null}
     </ThemeProvider>

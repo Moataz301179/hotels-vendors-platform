@@ -68,3 +68,38 @@ npx vitest run tests/p0/hovin-motion-tokens.spec.ts
 - Not deployed. No EAS build. No production verification.
 - No fabricated live GPS tracking — progress is checkpoint-based only.
 - Business rules, RBAC, tenant isolation, payment-guarantee gates, and ETA boundaries are unchanged.
+
+## 2026-12-29 — Whole-app transition pass (web workspace + public pages + mobile)
+
+### Web
+- `components/motion/motion-director.tsx` mounted once per shell
+  (`app/(app)`, `app/(marketing)`, `app/(auth)`). On every pathname change it
+  restarts a 220ms fade + 8px rise on `[data-route-root]` without remounting
+  the shell; top-level `<section>` elements reveal as they enter the viewport
+  (`data-hv-reveal="true"` → `"visible"`), including sections that arrive
+  after `app/(app)/loading.tsx` resolves.
+- `app/(app)/loading.tsx` gives workspace route changes a skeleton handoff.
+- Motion CSS lives at the end of `app/globals.css`: `hv-route-in`,
+  section reveal, status/row/skeleton feedback. Tokens mirror the mobile/web
+  motion budget; no colours, typography or layout were changed.
+- `prefers-reduced-motion: reduce` disables route/section/skeleton motion and
+  shows all content immediately. Without JS, no section is hidden.
+- Verified in headless Chromium on `/`: route class applied, hero visible
+  immediately, next section reveals on scroll, reduced-motion page shows all
+  sections at opacity 1.
+
+### Mobile
+- `Page` now enters with `MotionEnter` (`flex: 1`) so every screen shares one
+  page transition; `WorkSurface` tasks and open-work rows are staggered with
+  capped `MotionEnter`; `ActionCard` adds press opacity/scale feedback.
+- Phone tabs use a 200ms fade (`animation: "none"` under reduce motion);
+  stack keeps native slide/fade.
+- `TrackingSurface` re-enters the status pill and procurement stage rail when
+  the order status/stage changes; `CheckpointRail` continues to animate its
+  progress fill.
+
+### Tests
+- `tests/p0/motion-system.spec.ts` locks the tokens, reduced-motion guard,
+  shell mounting and mobile tab/page/work transition wiring.
+- `npx tsc --noEmit`, web vitest (all files), mobile `tsc --noEmit` and mobile
+  vitest pass; production build + postbuild gates pass.

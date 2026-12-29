@@ -1,6 +1,7 @@
 import { AppHeader } from "@/components/v2/app-header";
 import { Side } from "@/components/v2/side";
 import { getActor } from '@/lib/v2-auth';
+import { MotionDirector } from '@/components/motion/motion-director';
 import { isHotelsVendorsPlatformRole } from '@/lib/auth/role-policy';
 import type { Metadata } from 'next';
 
@@ -20,10 +21,11 @@ export default async function Layout({ children }: { children: React.ReactNode }
   }
   return (
     <div className="app-shell">
+      <MotionDirector />
       <AppHeader role={actor?.platformRole ?? ''} />
       <div className="side-layout">
         <Side role={actor?.platformRole ?? ''} />
-        <main className="app-body">{children}</main>
+        <main className="app-body" data-route-root>{children}</main>
       </div>
     </div>
   );

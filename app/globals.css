@@ -8932,3 +8932,107 @@ html:has(.hv-notfound-page) > body {
 .hv-register-intro .hv-register-copy h1 { color: var(--pal-ivory); }
 .hv-register-intro .hv-register-copy p { color: var(--pal-taupe); }
 .hv-register-intro .hv-register-eyebrow { color: var(--pal-taupe); }
+
+/* ---------------------------------------------------------------------------
+   Shared motion layer (web). Tokens mirror lib/hovin-motion/tokens.ts and the
+   mobile motion system: calm ease-out, 160–240ms, no bounce. Motion only —
+   no colour, typography or layout changes. Reduced motion disables all of it.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hv-route-enter {
+    animation: hv-route-in 220ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  @keyframes hv-route-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Section reveals: the MotionDirector adds data-hv-reveal + .hv-revealed.
+     Without JavaScript (or when the observer is unavailable) every section
+     stays visible because .hv-motion-ready is only added at runtime. */
+  .hv-motion-ready [data-hv-reveal="true"] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+      transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    transition-delay: var(--hv-reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .hv-motion-ready [data-hv-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+      transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    transition-delay: var(--hv-reveal-delay, 0ms);
+  }
+
+  /* Live status and record feedback: state swaps settle instead of cutting. */
+  .ops-chip,
+  .workspace-status-chip,
+  .pill,
+  .ops-metric,
+  .ops-table tbody tr,
+  .ops-empty {
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      opacity 160ms ease,
+      transform 160ms ease;
+  }
+  .ops-chip:hover,
+  .workspace-status-chip:hover {
+    transform: translateY(-1px);
+  }
+  .ops-table tbody tr {
+    transition: background-color 160ms ease;
+  }
+  .ops-table tbody tr[data-emphasis="true"] {
+    animation: hv-row-settle 220ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  @keyframes hv-row-settle {
+    from { opacity: 0.4; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Workspace loading skeleton (app/(app)/loading.tsx). */
+  .hv-skeleton {
+    background: var(--workspace-border);
+    border-radius: 6px;
+    animation: hv-skeleton-pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes hv-skeleton-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 0.95; }
+  }
+  .hv-loading-header {
+    display: grid;
+    gap: 12px;
+  }
+  .hv-loading-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .hv-loading-card {
+    border: 1px solid var(--workspace-border);
+    border-radius: 16px;
+    padding: 20px;
+    display: grid;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-route-enter { animation: none !important; }
+  .hv-motion-ready [data-hv-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hv-skeleton { animation: none !important; opacity: 0.75 !important; }
+  .ops-chip:hover,
+  .workspace-status-chip:hover { transform: none !important; }
+}
+
+@media print {
+  .hv-motion-ready [data-hv-reveal] { opacity: 1 !important; transform: none !important; }
+}

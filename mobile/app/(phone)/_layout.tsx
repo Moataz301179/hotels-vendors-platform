@@ -9,6 +9,7 @@ import { Wordmark } from "../../src/components/ui";
 import { colors, fonts } from "../../src/theme";
 import { BootSplash } from "../../src/components/BootSplash";
 import { receivingTabs } from "../../src/navigation/receiving-tabs";
+import { motionDuration, useReduceMotion } from "../../src/motion";
 
 /**
  * Navigation is classified by receiving state, not by consumer commerce
@@ -26,6 +27,7 @@ export default function PhoneLayout() {
   const phone = usePhoneContext();
   const { t } = useLocale();
   const router = useRouter();
+  const reduceMotion = useReduceMotion();
 
   useEffect(() => {
     if (phone.home?.plan.workspace === "desk") router.replace("/desk");
@@ -110,6 +112,8 @@ export default function PhoneLayout() {
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontFamily: fonts.bodyMedium, fontSize: 12, letterSpacing: 0.2 },
         sceneStyle: { backgroundColor: colors.paperDeep },
+        animation: reduceMotion ? "none" : "fade",
+        transitionSpec: reduceMotion ? undefined : { animation: "timing", config: { duration: motionDuration.ui } },
       }}
     >
       {tabs.map((tab) => (

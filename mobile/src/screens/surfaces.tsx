@@ -60,16 +60,18 @@ export function Page({
   testID?: string;
 }) {
   return (
-    <FieldShade style={{ flex: 1 }} testID={testID}>
-      <ScrollView
-        contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md + 4, paddingBottom: space.xl + 12, gap: 20 }}
-        style={{ flex: 1, backgroundColor: "transparent" }}
-        showsVerticalScrollIndicator={false}
-        refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.ink} /> : undefined}
-      >
-        {children}
-      </ScrollView>
-    </FieldShade>
+    <MotionEnter style={{ flex: 1 }}>
+      <FieldShade style={{ flex: 1 }} testID={testID}>
+        <ScrollView
+          contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md + 4, paddingBottom: space.xl + 12, gap: 20 }}
+          style={{ flex: 1, backgroundColor: "transparent" }}
+          showsVerticalScrollIndicator={false}
+          refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.ink} /> : undefined}
+        >
+          {children}
+        </ScrollView>
+      </FieldShade>
+    </MotionEnter>
   );
 }
 
@@ -117,6 +119,8 @@ function ActionCard({ icon, title, detail, onPress, testID, accent = false }: { 
         borderRadius: 16, borderWidth: 1,
         borderColor: pressed ? colors.blue : colors.frame,
         backgroundColor: colors.paperRaised, padding: 14,
+        opacity: pressed ? 0.86 : 1,
+        transform: [{ scale: pressed ? 0.99 : 1 }],
       })}
     >
       <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: accent ? colors.blue : "rgba(122,78,156,0.16)" }}>
@@ -442,32 +446,38 @@ export function WorkSurface({
           <T kind="caption" tone="muted">{t("home.queue")}</T>
           {home.tasks.length ? (
             <View style={{ gap: 8 }}>
-              {home.tasks.map((task) => {
+              {home.tasks.map((task, index) => {
                 const copy = taskCopy(task, t);
                 return (
-                  <ActionCard
-                    key={task.id}
-                    icon={task.module === "receive" ? "cube-outline" : task.module === "quotes" ? "chatbubbles-outline" : "bag-handle-outline"}
-                    title={copy.title}
-                    detail={copy.detail}
-                    onPress={() => onOpenTask?.(task)}
-                  />
+                  <MotionEnter key={task.id} index={index}>
+                    <ActionCard
+                      icon={task.module === "receive" ? "cube-outline" : task.module === "quotes" ? "chatbubbles-outline" : "bag-handle-outline"}
+                      title={copy.title}
+                      detail={copy.detail}
+                      onPress={() => onOpenTask?.(task)}
+                    />
+                  </MotionEnter>
                 );
               })}
             </View>
-          ) : <EmptyCard icon="file-tray-outline" title={t("home.empty.visual")} hint={t("home.empty.hint")} />}
+          ) : (
+            <MotionEnter>
+              <EmptyCard icon="file-tray-outline" title={t("home.empty.visual")} hint={t("home.empty.hint")} />
+            </MotionEnter>
+          )}
         </View>
       ) : null}
       <T kind="caption" tone="muted">{t("work.open")}</T>
       <View style={{ gap: 8 }}>
-        {rows.map((row) => (
-          <ActionCard
-            key={row.id}
-            icon={row.id === "catalog" ? "grid-outline" : row.id === "rfqs" ? "document-text-outline" : row.id === "quotes" ? "chatbubbles-outline" : row.id === "orders" ? "receipt-outline" : "mail-unread-outline"}
-            title={row.title}
-            onPress={() => onOpen(row.id)}
-            testID={`work-${row.id}`}
-          />
+        {rows.map((row, index) => (
+          <MotionEnter key={row.id} index={index}>
+            <ActionCard
+              icon={row.id === "catalog" ? "grid-outline" : row.id === "rfqs" ? "document-text-outline" : row.id === "quotes" ? "chatbubbles-outline" : row.id === "orders" ? "receipt-outline" : "mail-unread-outline"}
+              title={row.title}
+              onPress={() => onOpen(row.id)}
+              testID={`work-${row.id}`}
+            />
+          </MotionEnter>
         ))}
       </View>
     </Page>
@@ -840,8 +850,10 @@ export function TrackingSurface({
     <Page testID={testID}>
       <T kind="caption" tone="muted">{t("tracking.referred")}</T>
       <T kind="title">{detail.orderNumber}</T>
-      <Status label={orderStatusLabel(detail.status, t)} tone="blue" />
-      <ProcurementStageRail stage={stage} />
+      <MotionEnter key={`status-${detail.status}`}>
+        <Status label={orderStatusLabel(detail.status, t)} tone="blue" />
+      </MotionEnter>
+      <ProcurementStageRail key={`stage-${stage}`} stage={stage} />
       <Pan>
         <CheckpointRail checkpoints={detail.checkpoints} orderStatus={detail.status} />
       </Pan>
