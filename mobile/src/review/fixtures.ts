@@ -128,8 +128,10 @@ export const reviewQuotes: Array<{ reference: string; unitPrice: number; currenc
 ];
 
 export const reviewProducts = [
-  { id: "rice", name: "Jasmine rice 5kg", description: null, category: "Dry store", unitOfMeasure: "bag" },
-  { id: "linen", name: "Bath linen, white", description: null, category: "Housekeeping", unitOfMeasure: "piece" },
+  { id: "rice", name: "Jasmine rice 5kg", description: null, category: "Dry store", unitOfMeasure: "bag", images: ["https://www.hotelsvendors.com/catalog/rice.jpg"] },
+  { id: "linen", name: "Bath towel 70x140, white", description: null, category: "Housekeeping", unitOfMeasure: "piece", images: ["https://www.hotelsvendors.com/catalog/bath-towel.jpg"] },
+  { id: "amenities", name: "Guest amenities kit", description: null, category: "Housekeeping", unitOfMeasure: "kit", images: ["https://www.hotelsvendors.com/catalog/guest-amenities.jpg"] },
+  { id: "tea", name: "Egyptian black tea 500g", description: null, category: "Dry store", unitOfMeasure: "pack", images: ["https://www.hotelsvendors.com/catalog/tea.jpg"] },
 ];
 
 export const reviewNotifications: PhoneNotification[] = [

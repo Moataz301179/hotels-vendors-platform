@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Linking, Pressable, View } from "react-native";
+import { ActivityIndicator, Image, Linking, Pressable, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { usePhoneContext } from "../../src/session/usePhone";
@@ -10,30 +10,121 @@ import { HovinLoader } from "../../src/components/HovinLoader";
 import { Page } from "../../src/screens/surfaces";
 import type { AdminAutonomy, AdminMonitor } from "../../src/api/hovin";
 
+/** Apple-style dashboard accents from the owner's reference (2026-12-29). */
+const AC = {
+  green: "#30D158",
+  greenWash: "rgba(48,209,88,0.14)",
+  greenFrame: "rgba(48,209,88,0.45)",
+  amber: "#FFB020",
+  amberWash: "rgba(255,176,32,0.16)",
+  amberFrame: "rgba(255,176,32,0.5)",
+  greyTile: "rgba(242,238,232,0.08)",
+  greyFrame: "rgba(242,238,232,0.16)",
+  pulse: "#A77BD4",
+} as const;
+
+type Tone = "purple" | "grey" | "green" | "amber";
+
 type Metric = {
   id: string;
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
   value: number;
+  suffix?: string;
+  tone?: Tone;
   path: string;
 };
 
+function toneColors(tone: Tone) {
+  if (tone === "green") return { tint: AC.green, bg: AC.greenWash, border: AC.greenFrame };
+  if (tone === "amber") return { tint: AC.amber, bg: AC.amberWash, border: AC.amberFrame };
+  if (tone === "grey") return { tint: colors.muted, bg: AC.greyTile, border: AC.greyFrame };
+  return { tint: colors.blue, bg: "rgba(122,78,156,0.22)", border: "rgba(122,78,156,0.5)" };
+}
+
+function initialsOf(name: string) {
+  const parts = name.replace(/[^\p{L}\p{N} ]+/gu, " ").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "HV";
+  return parts.slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("");
+}
+
+/** Seven-day activity pulse drawn with plain views — real daily counts only. */
+function Sparkline({ primary, secondary }: { primary: number[]; secondary: number[] }) {
+  const [width, setWidth] = useState(0);
+  const height = 68;
+  const pad = 8;
+  const count = Math.max(primary.length, secondary.length, 2);
+  const max = Math.max(1, ...primary, ...secondary);
+  const points = (data: number[]) =>
+    data.map((value, index) => ({
+      x: (index / Math.max(1, count - 1)) * Math.max(0, width - pad * 2) + pad,
+      y: height - pad - (value / max) * (height - pad * 2),
+    }));
+  const renderLine = (data: number[], color: string, dots: boolean) => {
+    const pts = points(data);
+    return (
+      <>
+        {pts.slice(1).map((p, i) => {
+          const a = pts[i];
+          const dx = p.x - a.x;
+          const dy = p.y - a.y;
+          const len = Math.sqrt(dx * dx + dy * dy);
+          const angle = Math.atan2(dy, dx);
+          return (
+            <View
+              key={`${color}-${i}`}
+              style={{
+                position: "absolute",
+                left: a.x,
+                top: a.y - 1,
+                width: len,
+                height: 2,
+                borderRadius: 1,
+                backgroundColor: color,
+                transformOrigin: "0% 50%",
+                transform: [{ rotate: `${angle}rad` }],
+              }}
+            />
+          );
+        })}
+        {dots
+          ? pts.map((p, i) => (
+              <View
+                key={`dot-${i}`}
+                style={{ position: "absolute", left: p.x - 2.5, top: p.y - 2.5, width: 5, height: 5, borderRadius: 2.5, backgroundColor: color }}
+              />
+            ))
+          : null}
+      </>
+    );
+  };
+  return (
+    <View style={{ height }} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+      {width > 0 ? (
+        <>
+          {renderLine(secondary, "rgba(242,238,232,0.28)", false)}
+          {renderLine(primary, AC.pulse, true)}
+        </>
+      ) : null}
+    </View>
+  );
+}
+
 /**
- * Administrator network desk, on the phone.
+ * Administrator network desk, on the phone (owner direction 2026-12-29).
  *
- * Administrators were previously handed off to Safari for every tab, which
- * meant the role responsible for the network had no mobile surface at all
- * (owner report 2026-12-27). This screen reads the same endpoints the web desk
- * uses: the live counts, and the records the autonomy policy escalated with the
- * reasons it escalated them.
+ * Apple-design dashboard layout from the owner's reference: identity header
+ * with the HOVIN logo and role chip, a health pill, the telemetry card with
+ * the 7-day pulse, the "waiting for review" grid with coloured icon tiles and
+ * a pending badge, the ETA / returns status pills, then the catalogue and
+ * supplier register breakdown. Every figure is a tappable card that opens the
+ * web desk through a short-lived Clerk ticket minted for this actor.
  *
- * Policy changes, authority-matrix edits and bulk operations stay on the web
- * desk. Every figure the server returns is a tappable card: the queue of work
- * waiting for a person, and the whole registry — hotels, suppliers, the full
- * catalogue and the orders executed (owner direction 2026-12-29). Opening a
- * card mints a short-lived Clerk ticket for this signed-in actor, so the web
- * desk opens as the same person instead of landing on an empty sign-in page.
- * Sign out stays on the phone.
+ * Register figures come from the catalogue of record and the supplier
+ * register snapshot (owner update 2026-12-29: 2,943 items, Furniture 544,
+ * Tableware 49, Food & beverage 292 with 59% produce, 397 suppliers), never
+ * from the operational Product/Supplier tables. A phone build can reach an
+ * older server before a deploy lands, so a missing counter falls back to zero.
  */
 export default function AdminHome() {
   const phone = usePhoneContext();
@@ -84,116 +175,252 @@ export default function AdminHome() {
 
   if (!monitor && !error) return <ScreenState title={t("state.loading")} />;
 
-  const waiting: Metric[] = monitor
+  const registry = monitor?.registry;
+  const etaFailed = monitor?.errors.etaFailed ?? 0;
+  const etaHealthy = etaFailed === 0;
+
+  const queue: Metric[] = monitor
     ? [
-        { id: "approvals", icon: "checkmark-done-outline", label: t("admin.approvals"), value: monitor.approvals.waiting, path: deskBase },
-        { id: "listings", icon: "file-tray-outline", label: t("admin.listings"), value: monitor.catalog.pendingReview, path: `${deskBase}/catalog/review` },
-        { id: "suppliers", icon: "business-outline", label: t("admin.suppliersPending"), value: monitor.suppliers.pending, path: `${deskBase}/suppliers/review` },
-        { id: "returns", icon: "return-down-back-outline", label: t("admin.returns"), value: monitor.returns.open, path: deskBase },
-        { id: "eta", icon: "document-text-outline", label: t("admin.eta"), value: monitor.errors.etaFailed, path: deskBase },
-        { id: "accounts", icon: "people-outline", label: t("admin.accounts"), value: monitor.accounts.pending, path: deskBase },
+        { id: "accounts", icon: "people-outline", label: t("admin.accounts"), value: monitor.accounts.pending, tone: "purple", path: deskBase },
+        { id: "listings", icon: "file-tray-outline", label: t("admin.listings"), value: monitor.catalog.pendingReview, tone: "grey", path: `${deskBase}/catalog/review` },
+        { id: "suppliers", icon: "business-outline", label: t("admin.suppliersPending"), value: monitor.suppliers.pending, tone: "green", path: `${deskBase}/suppliers/review` },
+        { id: "approvals", icon: "checkmark-done-outline", label: t("admin.approvals"), value: monitor.approvals.waiting, tone: "grey", path: deskBase },
       ]
     : [];
+  const pendingTotal = queue.reduce((sum, item) => sum + item.value, 0) + (monitor?.returns.open ?? 0) + etaFailed;
 
-  // Owner direction 2026-12-29: the desk states the whole registry, not only
-  // the pendings — hotels on the platform, suppliers in the register, every
-  // product in the catalogue of record, and the orders the network executed.
-  // Register figures come from the same counts as /api/v1/public-counts
-  // (2,943 products and 326 register suppliers on 2026-12-29), never from the
-  // operational tables. Each figure is a tappable card that opens the desk
-  // section where that work lives. A phone build can reach an older server
-  // before the deploy lands, so a missing counter falls back to zero instead
-  // of crashing the desk.
-  const network: Metric[] = monitor
+  const register: Metric[] = monitor
     ? [
-        { id: "hotels", icon: "bed-outline", label: t("admin.hotels"), value: monitor.hotels?.total ?? 0, path: deskBase },
-        { id: "suppliersRegistry", icon: "business-outline", label: t("admin.suppliers"), value: monitor.registry?.suppliers ?? 0, path: `${deskBase}/suppliers/review` },
-        { id: "suppliersWithCatalogue", icon: "storefront-outline", label: t("admin.suppliersWithCatalogue"), value: monitor.registry?.suppliersWithCatalogue ?? 0, path: `${deskBase}/suppliers/review` },
-        { id: "catalog", icon: "cube-outline", label: t("admin.listingsCatalog"), value: monitor.registry?.products ?? 0, path: `${deskBase}/catalog/review` },
-        { id: "areas", icon: "grid-outline", label: t("admin.areas"), value: monitor.registry?.areas ?? 0, path: deskBase },
-        { id: "ordersExecuted", icon: "checkmark-circle-outline", label: t("admin.ordersExecuted"), value: monitor.orders?.delivered ?? 0, path: deskBase },
-        { id: "orders", icon: "receipt-outline", label: t("admin.orders"), value: monitor.orders.total, path: deskBase },
+        { id: "suppliersRegistry", icon: "business-outline", label: t("admin.suppliers"), value: registry?.suppliers ?? 0, tone: "purple", path: `${deskBase}/suppliers/review` },
+        { id: "catalog", icon: "cube-outline", label: t("admin.listingsCatalog"), value: registry?.products ?? 0, tone: "purple", path: `${deskBase}/catalog/review` },
+        { id: "furniture", icon: "home-outline", label: t("admin.furniture"), value: registry?.furniture ?? 0, tone: "grey", path: `${deskBase}/catalog/review` },
+        { id: "tableware", icon: "restaurant-outline", label: t("admin.tableware"), value: registry?.tableware ?? 0, tone: "grey", path: `${deskBase}/catalog/review` },
+        { id: "foodBeverage", icon: "nutrition-outline", label: t("admin.foodBeverage"), value: registry?.foodAndBeverage ?? 0, tone: "green", path: `${deskBase}/catalog/review` },
+        { id: "produceShare", icon: "leaf-outline", label: t("admin.produceShare"), value: registry?.produceSharePercent ?? 0, suffix: "%", tone: "green", path: `${deskBase}/catalog/review` },
+        { id: "areas", icon: "grid-outline", label: t("admin.areas"), value: registry?.areas ?? 0, tone: "purple", path: deskBase },
+        { id: "ordersExecuted", icon: "checkmark-circle-outline", label: t("admin.ordersExecuted"), value: monitor.orders?.delivered ?? 0, tone: "green", path: deskBase },
+        { id: "orders", icon: "receipt-outline", label: t("admin.orders"), value: monitor.orders.total, tone: "grey", path: deskBase },
       ]
     : [];
 
   const exceptions = autonomy?.candidates.filter((candidate) => candidate.decision.action === "ESCALATE") ?? [];
 
-  const metricCard = (item: Metric, kind: "queue" | "metric") => {
-    const busy = opening === `${kind}-${item.id}`;
-    const accent = item.value > 0;
+  const queueCard = (item: Metric) => {
+    const colorsFor = toneColors(item.tone ?? "purple");
+    const key = `queue-${item.id}`;
+    const busy = opening === key;
     return (
       <Pressable
         key={item.id}
         accessibilityRole="button"
         accessibilityLabel={`${item.label}: ${item.value}`}
-        testID={`admin-${kind}-${item.id}`}
+        testID={`admin-queue-${item.id}`}
         disabled={opening !== null}
-        onPress={() => openDesk(item.path, `${kind}-${item.id}`)}
+        onPress={() => openDesk(item.path, key)}
         style={({ pressed }) => ({
           flexBasis: "47%",
           flexGrow: 1,
-          minHeight: 96,
-          gap: 4,
-          padding: 12,
-          borderRadius: 14,
+          minHeight: 118,
+          gap: 8,
+          padding: 14,
+          borderRadius: 20,
           borderWidth: 1,
-          borderColor: accent ? colors.blue : neon.frame,
-          ...neon.glow,
+          borderColor: neon.frame,
           backgroundColor: colors.card,
-          opacity: pressed ? 0.82 : opening && !busy ? 0.6 : 1,
+          ...neon.glow,
+          opacity: pressed ? 0.82 : 1,
+          transform: [{ scale: pressed ? 0.97 : 1 }],
         })}
       >
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <Ionicons name={item.icon} size={18} color={accent ? colors.blue : colors.muted} />
-          {busy ? <ActivityIndicator size="small" color={colors.blue} /> : <Ionicons name="chevron-forward" size={14} color={colors.muted} />}
+          <View style={{ width: 38, height: 38, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: colorsFor.bg, borderWidth: 1, borderColor: colorsFor.border }}>
+            <Ionicons name={item.icon} size={19} color={colorsFor.tint} />
+          </View>
+          {busy ? <ActivityIndicator size="small" color={colors.blue} /> : <Ionicons name="chevron-forward" size={16} color={colors.muted} />}
         </View>
-        <T kind="title">{String(item.value)}</T>
+        <T kind="title" style={{ fontSize: 26, lineHeight: 30 }}>{String(item.value)}</T>
         <T kind="caption" tone="muted">{item.label}</T>
       </Pressable>
     );
   };
 
+  const metricCard = (item: Metric) => {
+    const colorsFor = toneColors(item.tone ?? "purple");
+    const key = `metric-${item.id}`;
+    const busy = opening === key;
+    return (
+      <Pressable
+        key={item.id}
+        accessibilityRole="button"
+        accessibilityLabel={`${item.label}: ${item.value}`}
+        testID={`admin-metric-${item.id}`}
+        disabled={opening !== null}
+        onPress={() => openDesk(item.path, key)}
+        style={({ pressed }) => ({
+          flexBasis: "47%",
+          flexGrow: 1,
+          minHeight: 104,
+          gap: 6,
+          padding: 13,
+          borderRadius: 18,
+          borderWidth: 1,
+          borderColor: neon.frame,
+          backgroundColor: colors.card,
+          ...neon.glow,
+          opacity: pressed ? 0.82 : 1,
+          transform: [{ scale: pressed ? 0.97 : 1 }],
+        })}
+      >
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+          <View style={{ width: 30, height: 30, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: colorsFor.bg, borderWidth: 1, borderColor: colorsFor.border }}>
+            <Ionicons name={item.icon} size={15} color={colorsFor.tint} />
+          </View>
+          {busy ? <ActivityIndicator size="small" color={colors.blue} /> : <Ionicons name="chevron-forward" size={14} color={colors.muted} />}
+        </View>
+        <T kind="title" style={{ fontSize: 22, lineHeight: 26 }}>{`${item.value}${item.suffix ?? ""}`}</T>
+        <T kind="caption" tone="muted">{item.label}</T>
+      </Pressable>
+    );
+  };
+
+  const accountName = phone.home?.account.name || phone.home?.account.email || t("nav.account");
+  const accountEmail = phone.home?.account.email ?? "";
+  const accountRole = phone.home?.account.role ?? "";
+  const primarySeries = monitor?.activity.orderSeries ?? [];
+  const auditSeries = monitor?.activity.auditSeries ?? [];
+
   return (
     <Page testID="screen-admin" refreshing={refreshing} onRefresh={() => void load()}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-        <View style={{ width: 46, height: 46, borderRadius: 15, alignItems: "center", justifyContent: "center", ...neonIconTile }}>
-          <Ionicons name="shield-checkmark-outline" size={22} color={colors.blue} />
+      {/* Identity header: HOVIN logo + account + role chip, opens /account. */}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <View style={{ backgroundColor: colors.cardWhite, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 }}>
+          <Image source={require("../../assets/hovin-wordmark.png")} resizeMode="contain" style={{ width: 72, height: 22 }} accessibilityLabel="HOVIN" />
         </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <T kind="headline">{t("admin.title")}</T>
-          {monitor ? <T kind="caption" tone="muted">{`${monitor.activity.last24h} · ${t("admin.events24h")}`}</T> : null}
-        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${t("nav.account")}: ${accountName}`}
+          testID="admin-identity"
+          onPress={() => router.push("/account")}
+          style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 8 }}
+        >
+          <View style={{ width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", backgroundColor: AC.greyTile, borderWidth: 1, borderColor: AC.greyFrame }}>
+            <T kind="caption" style={{ color: colors.ink, fontFamily: undefined }}>{initialsOf(accountName)}</T>
+          </View>
+          <View style={{ flex: 1, gap: 1 }}>
+            <T kind="caption" style={{ color: colors.ink }}>{accountName}</T>
+            <T kind="caption" tone="muted">{accountEmail}</T>
+          </View>
+          {accountRole ? (
+            <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: "rgba(255,176,32,0.16)", borderWidth: 1, borderColor: "rgba(255,176,32,0.4)" }}>
+              <T kind="caption" style={{ color: AC.amber, fontFamily: undefined, fontSize: 10, letterSpacing: 0.6 }}>{accountRole.toUpperCase()}</T>
+            </View>
+          ) : null}
+        </Pressable>
       </View>
 
-      {phone.home ? (
-        <Pan style={{ gap: space.xs }}>
-          <T kind="caption" tone="muted">{t("nav.account")}</T>
-          <T kind="body">{phone.home.account.name || phone.home.account.email || t("nav.account")}</T>
-          {phone.home.account.email ? <T kind="caption" tone="muted">{phone.home.account.email}</T> : null}
-          <T kind="caption" tone="muted">{`${t("account.role")}: ${phone.home.account.role}`}</T>
-        </Pan>
-      ) : null}
+      {/* Title + health pill */}
+      <View style={{ gap: 10 }}>
+        <T kind="hero" style={{ fontSize: 32, lineHeight: 37 }}>{t("admin.title")}</T>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: etaHealthy ? AC.greenWash : AC.amberWash, borderWidth: 1, borderColor: etaHealthy ? AC.greenFrame : AC.amberFrame }}>
+            <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: etaHealthy ? AC.green : AC.amber }} />
+            <T kind="caption" style={{ color: etaHealthy ? AC.green : AC.amber, fontFamily: undefined }}>
+              {etaHealthy ? t("admin.etaHealthy") : `${etaFailed} · ${t("admin.eta")}`}
+            </T>
+          </View>
+        </View>
+      </View>
 
       {error ? <Notice tone="danger">{error}</Notice> : null}
       {deskError ? <Notice tone="danger">{deskError}</Notice> : null}
 
-      <Pan style={{ gap: space.md }}>
-        <T kind="label" tone="muted">{t("admin.waiting")}</T>
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-          {waiting.map((item) => metricCard(item, "queue"))}
+      {/* Telemetry card with the 7-day pulse */}
+      <Pan style={{ gap: 14 }}>
+        <T kind="caption" tone="muted" style={{ letterSpacing: 1.1, fontFamily: undefined }}>{t("admin.telemetry").toUpperCase()}</T>
+        <View style={{ flexDirection: "row", gap: 12 }}>
+          <View style={{ flex: 1, gap: 3 }}>
+            <T kind="hero" style={{ fontSize: 30, lineHeight: 34 }}>{String(registry?.suppliers ?? 0)}</T>
+            <T kind="caption" tone="muted">{t("admin.suppliers")}</T>
+          </View>
+          <View style={{ flex: 1, gap: 3 }}>
+            <T kind="hero" style={{ fontSize: 30, lineHeight: 34 }}>{String(registry?.products ?? 0)}</T>
+            <T kind="caption" tone="muted">{t("admin.listingsCatalog")}</T>
+          </View>
+        </View>
+        <Sparkline primary={primarySeries} secondary={auditSeries} />
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: AC.pulse }} />
+            <T kind="caption" tone="muted">{t("admin.pulseOrders")}</T>
+          </View>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+            <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: "rgba(242,238,232,0.4)" }} />
+            <T kind="caption" tone="muted">{t("admin.pulseAudit")}</T>
+          </View>
         </View>
       </Pan>
 
-      <Pan style={{ gap: space.md }}>
-        <T kind="label" tone="muted">{t("admin.networkSection")}</T>
+      {/* Waiting for review */}
+      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+        <T kind="label" tone="muted">{t("admin.waiting").toUpperCase()}</T>
+        <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: AC.amberWash, borderWidth: 1, borderColor: AC.amberFrame }}>
+          <T kind="caption" style={{ color: AC.amber, fontFamily: undefined }}>{`${pendingTotal} ${t("admin.pending")}`}</T>
+        </View>
+      </View>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+        {queue.map(queueCard)}
+      </View>
+
+      {/* ETA failures and returns open pills */}
+      <View style={{ flexDirection: "row", gap: 10 }}>
+        {([
+          { id: "eta", icon: etaHealthy ? "checkmark-circle" : "alert-circle", label: `${etaFailed} · ${t("admin.eta")}`, value: etaFailed, tone: etaHealthy ? "green" : "amber", path: `${deskBase}/catalog/review` },
+          { id: "returns", icon: "return-down-back", label: `${monitor?.returns.open ?? 0} · ${t("admin.returns")}`, value: monitor?.returns.open ?? 0, tone: "grey", path: deskBase },
+        ] as Array<{ id: string; icon: keyof typeof Ionicons.glyphMap; label: string; value: number; tone: Tone; path: string }>).map((pill) => {
+          const colorsFor = toneColors(pill.tone);
+          const key = `pill-${pill.id}`;
+          return (
+            <Pressable
+              key={pill.id}
+              accessibilityRole="button"
+              accessibilityLabel={pill.label}
+              testID={`admin-pill-${pill.id}`}
+              disabled={opening !== null}
+              onPress={() => openDesk(pill.path, key)}
+              style={({ pressed }) => ({
+                flex: 1,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 8,
+                minHeight: 46,
+                paddingHorizontal: 12,
+                borderRadius: 14,
+                borderWidth: 1,
+                borderColor: neon.frame,
+                backgroundColor: colors.card,
+                opacity: pressed ? 0.82 : 1,
+              })}
+            >
+              <Ionicons name={pill.icon} size={18} color={colorsFor.tint} />
+              <T kind="caption" tone="muted" style={{ flex: 1 }}>{pill.label}</T>
+              {opening === key ? <ActivityIndicator size="small" color={colors.blue} /> : null}
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {/* Catalogue and register */}
+      <View style={{ gap: 4 }}>
+        <T kind="label" tone="muted">{t("admin.networkSection").toUpperCase()}</T>
         <T kind="caption" tone="muted">{t("admin.registrySource")}</T>
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-          {network.map((item) => metricCard(item, "metric"))}
-        </View>
-      </Pan>
+      </View>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+        {register.map(metricCard)}
+      </View>
 
+      {/* Exceptions that need a person */}
       <Pan style={{ gap: space.sm }}>
-        <T kind="label" tone="muted">{t("admin.exceptions")}</T>
+        <T kind="label" tone="muted">{t("admin.exceptions").toUpperCase()}</T>
         {autonomy === null ? (
           <HovinLoader width={96} />
         ) : exceptions.length === 0 ? (

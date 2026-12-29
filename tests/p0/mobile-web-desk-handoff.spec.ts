@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { getPublicCatalogueCounts } from "@/lib/catalog/public-counts";
 
 /* Owner report 2026-12-29: "Open the web desk" on the phone opened Safari
    without a browser session, which landed on /login and then /auth/complete,
@@ -64,9 +65,23 @@ describe("the network monitor states the whole registry", () => {
     expect(service).toContain("suppliers: registry.registrySuppliers");
     expect(service).toContain("suppliersWithCatalogue: registry.suppliersWithCatalogueRows");
     expect(service).toContain("areas: registry.areas");
+    expect(service).toContain("furniture: registry.groupCounts.Furniture ?? 0");
+    expect(service).toContain("tableware: registry.groupCounts.Tableware ?? 0");
+    expect(service).toContain("foodAndBeverage: registry.foodAndBeverage");
+    expect(service).toContain("produceSharePercent: registry.produceSharePercent");
     expect(service).toContain("hotels: { total: hotelsTotal }");
     expect(service).toContain('status: "DELIVERED"');
     // The operational Product table is not the catalogue of record.
     expect(service).not.toContain("productsTotal");
+  });
+
+  it("reports the current register (owner update 2026-12-29): 2,943 items, Furniture 544, Tableware 49, F&B 292 with 59% produce, 397 suppliers", () => {
+    const counts = getPublicCatalogueCounts();
+    expect(counts.products).toBe(2943);
+    expect(counts.groupCounts.Furniture).toBe(544);
+    expect(counts.groupCounts.Tableware).toBe(49);
+    expect(counts.foodAndBeverage).toBe(292);
+    expect(counts.produceSharePercent).toBe(59);
+    expect(counts.registrySuppliers).toBe(397);
   });
 });

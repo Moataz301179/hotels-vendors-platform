@@ -115,6 +115,16 @@ export async function operationsMonitor(adminTenantId: string) {
   // and reported 39/17 against a register of 2,943/326 (owner report
   // 2026-12-29; see docs/design/homepage-audit.md "Evidence counts correction").
   const registry = getPublicCatalogueCounts();
+  // Seven day buckets for the desk's activity pulse — real order and audit
+  // counts per day, oldest first. No synthetic curve.
+  const dayStarts = Array.from({ length: 7 }, (_, index) => {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - (6 - index));
+    const end = new Date(start);
+    end.setDate(end.getDate() + 1);
+    return { start, end };
+  });
 
   const [
     hotelsTotal,
@@ -164,6 +174,13 @@ export async function operationsMonitor(adminTenantId: string) {
     prisma.auditLog.count({ where: { ...scoped, createdAt: { gte: since24h } } }),
   ]);
 
+  const [orderSeries, auditSeries] = await Promise.all([
+    Promise.all(dayStarts.map(({ start, end }) =>
+      prisma.order.count({ where: { ...scoped, deletedAt: null, createdAt: { gte: start, lt: end } } }))),
+    Promise.all(dayStarts.map(({ start, end }) =>
+      prisma.auditLog.count({ where: { ...scoped, createdAt: { gte: start, lt: end } } }))),
+  ]);
+
   return {
     generatedAt: new Date().toISOString(),
     hotels: { total: hotelsTotal },
@@ -172,6 +189,10 @@ export async function operationsMonitor(adminTenantId: string) {
       suppliers: registry.registrySuppliers,
       suppliersWithCatalogue: registry.suppliersWithCatalogueRows,
       areas: registry.areas,
+      furniture: registry.groupCounts.Furniture ?? 0,
+      tableware: registry.groupCounts.Tableware ?? 0,
+      foodAndBeverage: registry.foodAndBeverage,
+      produceSharePercent: registry.produceSharePercent,
       readAt: registry.readAt,
     },
     suppliers: {
@@ -187,7 +208,7 @@ export async function operationsMonitor(adminTenantId: string) {
     returns: { open: returnsOpen },
     errors: { etaRetrying: etaPending, etaFailed },
     accounts: { active: usersActive, pending: usersPending, suspended: usersSuspended },
-    activity: { last24h: auditLast24h },
+    activity: { last24h: auditLast24h, auditSeries, orderSeries },
   };
 }
 

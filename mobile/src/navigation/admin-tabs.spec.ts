@@ -59,9 +59,10 @@ describe("the network desk reads real endpoints", () => {
     // way to see the signed-in account or leave it.
     expect(layout).toContain('testID="header-account"');
     expect(layout).toContain('testID="header-sign-out"');
-    expect(adminScreen).toContain("phone.home.account.email");
-    expect(adminScreen).toContain("admin-${kind}-${item.id}");
+    expect(adminScreen).toContain("phone.home?.account.email");
+    expect(adminScreen).toContain("testID={`admin-queue-${item.id}`}");
     expect(adminScreen).toContain('testID="admin-sign-out"');
+    expect(adminScreen).toContain('testID="admin-identity"');
   });
 
   it("leaves the handoff when the signed-in account switches workspaces", () => {
@@ -78,14 +79,17 @@ describe("the network desk reads real endpoints", () => {
     // / 326 suppliers). It must state hotels, the register, the catalogue of
     // record and executed orders, and every figure must be a tappable card.
     // Missing counters fall back to zero so a build never crashes on an older server.
-    expect(adminScreen).toContain("monitor.hotels?.total ?? 0");
-    expect(adminScreen).toContain("monitor.registry?.products ?? 0");
-    expect(adminScreen).toContain("monitor.registry?.suppliers ?? 0");
-    expect(adminScreen).toContain("monitor.registry?.suppliersWithCatalogue ?? 0");
-    expect(adminScreen).toContain("monitor.registry?.areas ?? 0");
+    expect(adminScreen).toContain("registry?.products ?? 0");
+    expect(adminScreen).toContain("registry?.suppliers ?? 0");
+    expect(adminScreen).toContain("registry?.areas ?? 0");
+    expect(adminScreen).toContain("registry?.furniture ?? 0");
+    expect(adminScreen).toContain("registry?.tableware ?? 0");
+    expect(adminScreen).toContain("registry?.foodAndBeverage ?? 0");
+    expect(adminScreen).toContain("registry?.produceSharePercent ?? 0");
+    expect(adminScreen).toContain('suffix: "%"');
     expect(adminScreen).toContain("monitor.orders?.delivered ?? 0");
     expect(adminScreen).toContain("admin.registrySource");
-    expect(adminScreen).toContain("testID={`admin-${kind}-${item.id}`}");
+    expect(adminScreen).toContain("testID={`admin-metric-${item.id}`}");
   });
 
   it("opens the web desk through the signed handoff, never a bare URL", () => {

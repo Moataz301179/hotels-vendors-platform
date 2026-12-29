@@ -58,7 +58,7 @@ export default function Review() {
   if (name === "work") return <Frame><WorkSurface workspace="hotel" home={hotelHome} onOpen={() => undefined} onOpenTask={() => undefined} /></Frame>;
   if (name === "alerts") return <Frame><AlertsSurface notifications={reviewNotifications} onMark={() => undefined} /></Frame>;
   if (name === "account") return <Frame><AccountSurface account={hotelHome.account} capabilities={hotelHome.plan.capabilities} onSignOut={() => undefined} /></Frame>;
-  if (name === "catalog") return <Frame><CatalogSurface products={reviewProducts} query="" onQuery={() => undefined} quantity="4" onQuantity={() => undefined} onRequest={() => undefined} /></Frame>;
+  if (name === "catalog") return <Frame><CatalogSurface products={reviewProducts} query="" onQuery={() => undefined} quantity="4" onQuantity={() => undefined} onRequest={() => undefined} canRequest review /></Frame>;
   if (name === "quotes") return <Frame><QuotesSurface quotes={reviewQuotesForSurface} /></Frame>;
   if (name === "orders") return <Frame><OrdersSurface orders={reviewOrders} onOpen={() => undefined} /></Frame>;
   if (name === "handoff") return <Frame><HandoffSurface onOpenDesk={() => undefined} /></Frame>;

@@ -626,6 +626,7 @@ export function CatalogSurface({
   onOpenPromotion,
   imageOrigin,
   imageToken,
+  review = false,
   canRequest = true,
   onOpenItem,
   testID = "screen-catalog",
@@ -643,6 +644,8 @@ export function CatalogSurface({
   onOpenPromotion?: (promotion: BundlePromotion) => void;
   imageOrigin?: string | null;
   imageToken?: string | null;
+  /** Review gallery only: fixtures may carry their own static https image. */
+  review?: boolean;
   canRequest?: boolean;
   testID?: string;
 }) {
@@ -704,6 +707,7 @@ export function CatalogSurface({
                 product={product}
                 imageOrigin={imageOrigin}
                 imageToken={imageToken}
+                review={review}
                 onOpen={onOpenItem ? () => onOpenItem(product) : undefined}
                 onRequest={canRequest && !busy ? () => onRequest(product.id) : undefined}
               />
@@ -715,16 +719,20 @@ export function CatalogSurface({
   );
 }
 
-function CatalogItem({ product, imageOrigin, imageToken, onRequest, onOpen }: {
+function CatalogItem({ product, imageOrigin, imageToken, review = false, onRequest, onOpen }: {
   product: CatalogProduct;
   imageOrigin?: string | null;
   imageToken?: string | null;
+  review?: boolean;
   onRequest?: () => void;
   onOpen?: () => void;
 }) {
   const { t } = useLocale();
   const [imageFailed, setImageFailed] = useState(false);
-  const source = buyerImageSource(product.images?.[0], imageOrigin, imageToken);
+  const staticUrl = product.images?.[0];
+  const source = review && staticUrl && staticUrl.startsWith("https://www.hotelsvendors.com/")
+    ? { uri: staticUrl }
+    : buyerImageSource(product.images?.[0], imageOrigin, imageToken);
   return (
     <Pressable
       testID={`catalog-${product.id}`}

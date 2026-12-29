@@ -118,7 +118,17 @@ export type AdminMonitor = {
   generatedAt: string;
   hotels: { total: number };
   /** Catalogue of record + supplier register (same source as /api/v1/public-counts). */
-  registry: { products: number; suppliers: number; suppliersWithCatalogue: number; areas: number; readAt: string };
+  registry: {
+    products: number;
+    suppliers: number;
+    suppliersWithCatalogue: number;
+    areas: number;
+    furniture: number;
+    tableware: number;
+    foodAndBeverage: number;
+    produceSharePercent: number;
+    readAt: string;
+  };
   suppliers: { total: number; verified: number; pending: number; suspended: number };
   catalog: { pendingReview: number; active: number };
   orders: { total: number; last24h: number; delivered: number };
@@ -127,7 +137,7 @@ export type AdminMonitor = {
   returns: { open: number };
   errors: { etaRetrying: number; etaFailed: number };
   accounts: { active: number; pending: number; suspended: number };
-  activity: { last24h: number };
+  activity: { last24h: number; auditSeries?: number[]; orderSeries?: number[] };
 };
 
 /** One record the autonomy policy has already decided, or escalated with reasons. */

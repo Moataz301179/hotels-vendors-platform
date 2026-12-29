@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import styles from "./hovin-page.module.css";
 
@@ -99,6 +99,13 @@ const SCREENS: TourScreen[] = [
 
 const SPRING = { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.9 };
 const TAP = { type: "spring" as const, stiffness: 520, damping: 30 };
+
+/** Direction-aware slide for the phone screen and its copy. */
+const slideVariants = {
+  enter: (direction: number) => ({ opacity: 0, x: direction * 42, scale: 0.96 }),
+  center: { opacity: 1, x: 0, scale: 1 },
+  exit: (direction: number) => ({ opacity: 0, x: direction * -34, scale: 0.97 }),
+};
 
 function TourIcon({ name }: { name: IconName }) {
   const common = {
@@ -271,9 +278,20 @@ function TourCard({
 
 export function HovinTour() {
   const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
   const id = useId();
   const reduceMotion = useReducedMotion();
   const screen = SCREENS[active];
+
+  // Clicking or scrolling to a card slides the phone to that screen in the
+  // direction of travel (owner direction 2026-12-29).
+  const select = useCallback((next: number) => {
+    setActive((prev) => {
+      if (prev === next) return prev;
+      setDirection(next > prev ? 1 : -1);
+      return next;
+    });
+  }, []);
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
@@ -283,7 +301,7 @@ export function HovinTour() {
     if (event.key === "ArrowLeft") next = (index - 1 + SCREENS.length) % SCREENS.length;
     if (event.key === "Home") next = 0;
     if (event.key === "End") next = SCREENS.length - 1;
-    setActive(next);
+    select(next);
     document.getElementById(`${id}-tab-${next}`)?.focus();
   }
 
@@ -309,7 +327,7 @@ export function HovinTour() {
                 screen={item}
                 index={index}
                 active={active === index}
-                onSelect={setActive}
+                onSelect={select}
                 onKeyDown={handleKeyDown}
                 id={id}
                 reduceMotion={reduceMotion}
@@ -324,13 +342,15 @@ export function HovinTour() {
             aria-labelledby={`${id}-tab-${active}`}
             aria-live="polite"
           >
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
               <motion.div
                 key={screen.code}
                 className={styles.panelShot}
-                initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -14, scale: 0.97 }}
+                custom={direction}
+                variants={reduceMotion ? undefined : slideVariants}
+                initial={reduceMotion ? false : "enter"}
+                animate={reduceMotion ? { opacity: 1 } : "center"}
+                exit={reduceMotion ? undefined : "exit"}
                 transition={reduceMotion ? { duration: 0 } : SPRING}
               >
                 <ApplePhone
@@ -343,13 +363,15 @@ export function HovinTour() {
             </AnimatePresence>
 
             <div className={styles.panelCopy}>
-              <AnimatePresence mode="wait" initial={false}>
+              <AnimatePresence mode="wait" initial={false} custom={direction}>
                 <motion.div
                   key={screen.code}
                   style={{ display: "grid", gap: 8 }}
-                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  custom={direction}
+                  variants={reduceMotion ? undefined : slideVariants}
+                  initial={reduceMotion ? false : "enter"}
+                  animate={reduceMotion ? { opacity: 1 } : "center"}
+                  exit={reduceMotion ? undefined : "exit"}
                   transition={reduceMotion ? { duration: 0 } : SPRING}
                 >
                   <p className={styles.panelEyebrow}>{`${screen.code} · ${screen.eyebrow}`}</p>

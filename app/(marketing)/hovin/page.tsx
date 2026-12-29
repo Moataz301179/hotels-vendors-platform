@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HovinHeroShots } from "@/components/marketing/hovin-hero-shots";
 import { HovinInstallQR } from "@/components/marketing/hovin-install-qr";
+import { Reveal, ScrollProgress } from "@/components/marketing/hovin-reveal";
 import { HovinTour } from "@/components/marketing/hovin-tour";
 import { publicPageMetadata } from "@/lib/seo";
 import styles from "@/components/marketing/hovin-page.module.css";
@@ -19,7 +20,9 @@ export const metadata: Metadata = {
 export default function HovinDownloadPage() {
   return (
     <div className={styles.page}>
+      <ScrollProgress />
       <section className={styles.hero} aria-labelledby="hovin-brand-title">
+        <Reveal>
         <div className={styles.shell}>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
@@ -65,13 +68,17 @@ export default function HovinDownloadPage() {
             <HovinHeroShots />
           </div>
         </div>
+        </Reveal>
       </section>
 
       <div id="tour">
-        <HovinTour />
+        <Reveal>
+          <HovinTour />
+        </Reveal>
       </div>
 
       <section id="install" className={styles.section} aria-labelledby="hovin-install-title">
+        <Reveal>
         <div className={styles.shell}>
           <header className={styles.sectionHead}>
             <div>
@@ -123,6 +130,7 @@ export default function HovinDownloadPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
     </div>
   );
