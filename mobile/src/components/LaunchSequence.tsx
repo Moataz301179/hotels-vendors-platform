@@ -48,7 +48,6 @@ export function LaunchSequence({ ready, onHidden }: Props) {
   const hv = useRef(new Animated.Value(0)).current;
   const slogan = useRef(new Animated.Value(0)).current;
   const hovin = useRef(new Animated.Value(0)).current;
-  const hovinScale = useRef(new Animated.Value(0.97)).current;
 
   const onHiddenRef = useRef(onHidden);
   onHiddenRef.current = onHidden;
@@ -69,7 +68,6 @@ export function LaunchSequence({ ready, onHidden }: Props) {
       hv.setValue(0);
       slogan.setValue(0);
       hovin.setValue(1);
-      hovinScale.setValue(1);
       const hold = setTimeout(() => setSettled(true), launchSequence.reduceMotionHold);
       return () => clearTimeout(hold);
     }
@@ -77,7 +75,6 @@ export function LaunchSequence({ ready, onHidden }: Props) {
     hv.setValue(1);
     slogan.setValue(1);
     hovin.setValue(0);
-    hovinScale.setValue(0.97);
 
     const sequence = Animated.sequence([
       // 1. HV lockup visible, 2. logo fades out, 3. slogan is last to fade.
@@ -97,23 +94,14 @@ export function LaunchSequence({ ready, onHidden }: Props) {
           useNativeDriver: true,
         }),
       ]),
-      // 4. HOVIN logo appears and remains.
-      Animated.parallel([
-        Animated.timing(hovin, {
-          toValue: 1,
-          duration: launchSequence.lockSettle.duration,
-          delay: launchSequence.lockSettle.start - launchSequence.letters.start,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-        Animated.timing(hovinScale, {
-          toValue: 1,
-          duration: launchSequence.lockSettle.duration,
-          delay: launchSequence.lockSettle.start - launchSequence.letters.start,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-      ]),
+      // 4. HOVIN logo appears at its size (opacity only, no scale) and remains.
+      Animated.timing(hovin, {
+        toValue: 1,
+        duration: launchSequence.lockSettle.duration,
+        delay: launchSequence.lockSettle.start - launchSequence.letters.start,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      }),
     ]);
 
     let hold: ReturnType<typeof setTimeout> | undefined;
@@ -125,7 +113,7 @@ export function LaunchSequence({ ready, onHidden }: Props) {
       sequence.stop();
       if (hold) clearTimeout(hold);
     };
-  }, [preference, hv, slogan, hovin, hovinScale]);
+  }, [preference, hv, slogan, hovin]);
 
   useEffect(() => {
     if (!settled || !ready) return;
@@ -169,10 +157,7 @@ export function LaunchSequence({ ready, onHidden }: Props) {
         <Animated.View
           accessible
           accessibilityLabel="HOVIN"
-          style={[
-            styles.hovinSlot,
-            { opacity: hovin, transform: [{ scale: hovinScale }] },
-          ]}
+          style={[styles.hovinSlot, { opacity: hovin }]}
         >
           <Image source={HOVIN_LOGO} style={styles.hovinLogo} resizeMode="contain" accessible={false} />
         </Animated.View>

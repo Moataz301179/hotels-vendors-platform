@@ -320,7 +320,7 @@ export function ScreenState({
   if (title === t("state.loading")) {
     return (
       <View style={{ flex: 1, backgroundColor: "#000000", padding: space.lg, alignItems: "center", justifyContent: "center", gap: space.md }}>
-        <HovinLoader width={176} tone="light" />
+        <HovinLoader tone="light" />
         {action && onPress ? <Button label={action} onPress={onPress} testID="state-primary" /> : null}
         {secondaryLabel && onSecondary ? (
           <Button label={secondaryLabel} onPress={onSecondary} tone="quiet" testID="state-secondary" />

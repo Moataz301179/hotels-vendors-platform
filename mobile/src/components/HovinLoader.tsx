@@ -11,7 +11,9 @@ const LOGO_DARK = require("../../assets/hovin-wordmark-dark.png");
 /** `hovin-wordmark.png` is 900 × 276. */
 const RATIO = 276 / 900;
 
-export function HovinLoader({ width = 168, tone = "light" }: { width?: number; tone?: "light" | "dark" }) {
+export const HOVIN_LOGO_WIDTH = 244;
+
+export function HovinLoader({ width = HOVIN_LOGO_WIDTH, tone = "light" }: { width?: number; tone?: "light" | "dark" }) {
   return (
     <View style={styles.center} accessible accessibilityRole="image" accessibilityLabel="HOVIN">
       <Image
