@@ -1,25 +1,22 @@
-/* HOVIN page — same palette as the HOVIN app (owner direction 2026-12-29):
-   OLED black ground, #141416 panels, ivory hairlines, purple #7A4E9C accent.
-   Real captures from the built iOS app sit in Apple iPhone device frames.
-   Images — never HTML phone UI — carry the product story. */
+/* HOVIN website pages (/hovin, /hovin/install) — front-page palette only
+   (owner direction 2026-12-29: the front page is the original colour set for
+   the whole site; no black page ground and no HOVIN purple on website pages).
+   All colours resolve through the shared site tokens (--bg, --paper-*, --ink,
+   --muted, --line, --blue-strong), exactly like the pain-led marketing pages. */
 
 .page {
-  --hg-ground: #000000;
-  --hg-shade: #0a0a0b;
-  --hg-surface: #141416;
-  --hg-raised: #161619;
-  --hg-frame: rgba(242, 238, 232, 0.12);
-  --hg-hairline: rgba(242, 238, 232, 0.08);
-  --hg-ink: #ffffff;
-  --hg-muted: #9b9a9a;
-  --hg-purple: #7a4e9c;
-  /* Light purple for text and icons on dark surfaces: 8.6:1 on #141416 (WCAG AA). */
-  --hg-purple-text: #c9a7f0;
-  --hg-ivory: #f2eee8;
-  --hg-purple-wash: rgba(122, 78, 156, 0.16);
-  /* Thin neon hairline (owner direction 2026-12-29): almost invisible, always present. */
-  --hg-neon: 0 0 0 1px rgba(122, 78, 156, 0.2), 0 0 22px rgba(122, 78, 156, 0.14);
-  --hg-neon-strong: 0 0 0 1px rgba(122, 78, 156, 0.5), 0 0 26px rgba(122, 78, 156, 0.26);
+  --hg-ground: var(--bg);
+  --hg-shade: var(--paper-0);
+  --hg-surface: var(--paper-100);
+  --hg-raised: var(--paper-200);
+  --hg-frame: var(--line);
+  --hg-hairline: var(--line);
+  --hg-ink: var(--ink);
+  --hg-muted: var(--muted);
+  --hg-purple: var(--blue-strong);
+  --hg-purple-text: var(--ink);
+  --hg-ivory: var(--paper-100);
+  --hg-accent-wash: rgba(132, 111, 134, 0.16);
 
   display: grid;
   gap: 0;
@@ -56,9 +53,7 @@
 
 .hero {
   padding: 56px 0 64px;
-  background:
-    radial-gradient(120% 90% at 85% 0%, rgba(122, 78, 156, 0.14) 0%, rgba(122, 78, 156, 0) 55%),
-    var(--hg-ground);
+  background: var(--hg-ground);
 }
 
 .heroGrid {
@@ -125,7 +120,7 @@
 .ctaPrimary {
   border: 1px solid var(--hg-purple);
   background: var(--hg-purple);
-  color: var(--hg-ink);
+  color: var(--hg-ivory);
 }
 
 .ctaGhost {
@@ -135,14 +130,14 @@
 }
 
 .ctaPrimary:hover { opacity: 0.92; }
-.ctaGhost:hover { background: var(--hg-raised); border-color: rgba(242, 238, 232, 0.24); }
+.ctaGhost:hover { background: var(--hg-raised); }
 .ctaPrimary:active,
 .ctaGhost:active { transform: scale(0.97); }
 
 .ctaPrimary:focus-visible,
 .ctaGhost:focus-visible,
 .option:focus-visible {
-  outline: 2px solid var(--hg-ivory);
+  outline: 2px solid var(--hg-ink);
   outline-offset: 2px;
 }
 
@@ -157,10 +152,9 @@
   display: grid;
   gap: 4px;
   padding: 14px;
-  border: 1px solid rgba(122, 78, 156, 0.32);
+  border: 1px solid var(--hg-frame);
   border-radius: 16px;
   background: var(--hg-surface);
-  box-shadow: var(--hg-neon);
 }
 
 .fact strong {
@@ -176,7 +170,7 @@
   line-height: 1.45;
 }
 
-/* ── Apple iPhone device frame ────────────────────────────────────────── */
+/* ── Apple iPhone device frame around real app captures ──────────────── */
 
 .device {
   position: relative;
@@ -186,9 +180,7 @@
   box-shadow:
     inset 0 0 0 1px rgba(242, 238, 232, 0.24),
     inset 0 0 0 3px rgba(0, 0, 0, 0.9),
-    0 30px 70px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(122, 78, 156, 0.34),
-    0 0 26px rgba(122, 78, 156, 0.18);
+    0 30px 70px rgba(0, 0, 0, 0.35);
 }
 
 .deviceLeftButton,
@@ -238,10 +230,9 @@
   width: 100%;
   height: auto;
   border-radius: 42px;
-  background: var(--hg-ground);
+  background: #000;
 }
 
-/* Hero captures in Apple device frames — no fake UI over the screenshots. */
 .heroShots {
   display: flex;
   align-items: flex-end;
@@ -274,19 +265,18 @@
   text-align: center;
 }
 
-/* ── Shared widget card ───────────────────────────────────────────────── */
+/* ── Widget cards ─────────────────────────────────────────────────────── */
 
 .widget {
   display: grid;
   gap: 10px;
   align-content: start;
   padding: 16px;
-  border: 1px solid rgba(122, 78, 156, 0.32);
+  border: 1px solid var(--hg-frame);
   border-radius: 18px;
   background: var(--hg-surface);
   color: var(--hg-ink);
   text-align: start;
-  box-shadow: var(--hg-neon);
 }
 
 .widgetIcon {
@@ -294,13 +284,12 @@
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid rgba(122, 78, 156, 0.6);
+  border: 1px solid var(--hg-frame);
   border-radius: 12px;
-  background: var(--hg-purple-wash);
-  color: var(--hg-purple-text);
+  background: var(--hg-accent-wash);
+  color: var(--hg-ink);
   font-size: 14px;
   font-weight: 700;
-  box-shadow: 0 0 16px rgba(122, 78, 156, 0.32);
 }
 
 .widgetTitle {
@@ -369,33 +358,27 @@
   align-items: center;
   padding: 14px;
   overflow: hidden;
-  border: 1px solid rgba(122, 78, 156, 0.32);
+  border: 1px solid var(--hg-frame);
   border-radius: 20px;
   background: var(--hg-surface);
   color: var(--hg-ink);
   text-align: start;
   cursor: pointer;
-  box-shadow: var(--hg-neon);
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
-.option:hover { border-color: rgba(242, 238, 232, 0.28); }
+.option:hover { border-color: var(--hg-ink); }
 
 .optionActive {
   border-color: var(--hg-purple);
-  box-shadow: var(--hg-neon-strong);
 }
 
 .optionHighlight {
   position: absolute;
   inset: 0;
   border-radius: 20px;
-  background: linear-gradient(150deg, rgba(122, 78, 156, 0.3), rgba(122, 78, 156, 0.1));
+  background: var(--hg-accent-wash);
   z-index: 0;
-}
-
-.optionCard {
-  display: contents;
 }
 
 .option > *:not(.optionHighlight) {
@@ -445,12 +428,7 @@
 
 .optionIcon {
   display: inline-flex;
-  color: var(--hg-purple-text);
-}
-
-.optionActive .optionIndex,
-.optionActive .optionIcon {
-  color: var(--hg-ivory);
+  color: var(--hg-ink);
 }
 
 .optionTitle {
@@ -475,12 +453,9 @@
   gap: 16px;
   justify-items: center;
   padding: 24px 22px 22px;
-  border: 1px solid rgba(122, 78, 156, 0.32);
+  border: 1px solid var(--hg-frame);
   border-radius: 26px;
-  background:
-    radial-gradient(90% 60% at 50% 0%, rgba(122, 78, 156, 0.16) 0%, rgba(122, 78, 156, 0) 70%),
-    var(--hg-shade);
-  box-shadow: var(--hg-neon);
+  background: var(--hg-surface);
   overflow: hidden;
 }
 
@@ -504,7 +479,7 @@
 
 .panelEyebrow {
   margin: 0;
-  color: var(--hg-purple-text);
+  color: var(--hg-muted);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
@@ -572,18 +547,18 @@
   gap: 18px;
   align-items: center;
   padding: 20px;
-  border: 1px solid rgba(122, 78, 156, 0.32);
+  border: 1px solid var(--hg-frame);
   border-radius: 22px;
   background: var(--hg-surface);
-  box-shadow: var(--hg-neon);
 }
 
 .qrPlate {
   display: grid;
   place-items: center;
   overflow: hidden;
+  border: 1px solid var(--hg-frame);
   border-radius: 16px;
-  background: var(--hg-ivory);
+  background: var(--hg-surface);
 }
 
 .qrPlate img {
@@ -596,7 +571,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--hg-ivory);
+  background: var(--hg-surface);
 }
 
 .qrCopy {
@@ -619,7 +594,7 @@
 }
 
 .qrUrl {
-  color: var(--hg-purple-text) !important;
+  color: var(--hg-muted) !important;
   font-family: var(--font-mono);
   font-size: 12px !important;
   word-break: break-all;
