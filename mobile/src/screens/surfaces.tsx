@@ -725,7 +725,7 @@ export function CatalogSurface({
                 onOpen={onOpenItem ? () => onOpenItem(product) : undefined}
                 onRequest={canRequest && !busy ? () => onRequest(product.id) : undefined}
               />
-            </MotionEnter>
+            </ScrollReveal>
           ))}
         </View>
       )}
