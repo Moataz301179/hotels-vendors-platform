@@ -9162,3 +9162,67 @@ html[dir="rtl"] .hv-scroll-progress {
     will-change: auto;
   }
 }
+
+
+/* High-impact 2026-12-29 pass: pointer aura, ripple, card tilt, stronger media response. */
+.hv-cursor-aura {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 460px;
+  height: 460px;
+  margin-left: -230px;
+  margin-top: -230px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  transform: translate3d(var(--hv-cursor-x, 50vw), var(--hv-cursor-y, 50vh), 0);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-primary) 20%, transparent) 0%,
+    color-mix(in srgb, var(--accent-primary) 8%, transparent) 34%,
+    transparent 68%
+  );
+  transition: opacity 260ms ease;
+  will-change: transform, opacity;
+}
+.hv-cursor-aura[data-active="true"] { opacity: 0.75; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .hv-cursor-aura { display: none; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [class*="productCard"],
+  .app-shell a.card,
+  .app-shell .ops-metric {
+    transform: perspective(900px) rotateX(var(--hv-tilt-x, 0deg)) rotateY(var(--hv-tilt-y, 0deg));
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, opacity 180ms ease;
+    will-change: transform;
+  }
+  .app-shell a.card:hover,
+  .app-shell .ops-metric:hover {
+    transform: perspective(900px) rotateX(var(--hv-tilt-x, 0deg)) rotateY(var(--hv-tilt-y, 0deg)) translateY(-2px);
+  }
+  .hv-ripple-host {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hv-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.16;
+    pointer-events: none;
+    transform: scale(0);
+    animation: hv-ripple 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 0;
+  }
+  @keyframes hv-ripple {
+    to { transform: scale(1); opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-ripple { display: none; }
+}
