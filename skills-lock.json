@@ -28,6 +28,13 @@
       "source": "RevylAI/greenlight",
       "sourceType": "github"
     },
+    "mobile-agent-testers": {
+      "commit": "5d7ccc9c387569c8abca1cdcbdb1f2a7eb950a17",
+      "computedHash": "8c80c235161d4964898b1c7a76e41b3a78fe9aec10f0fb718f84417e3a016d35",
+      "skillPath": "skills/mobile-agent-testers/SKILL.md",
+      "source": "pierridotite/mobile-agent-testers",
+      "sourceType": "github"
+    },
     "mobilebuildmcp": {
       "commit": "2998ac77ebbca59544e88a27f34bfb830db9d924",
       "computedHash": "6ce5f195aedc5adf280c830d3b4a2ea25c53c9f9d8187015cd19dbfd158c2fd2",

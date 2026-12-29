@@ -1,0 +1,17 @@
+# HOVIN iOS build/test defaults for MobileBuildMCP (installed 2026-12-29).
+enabledWorkflows:
+  - session-management
+  - project-discovery
+  - simulator
+  - simulator-management
+  - device
+  - ui-automation
+  - utilities
+  - debugging
+sessionDefaults:
+  workspacePath: mobile/ios/HOVIN.xcworkspace
+  scheme: HOVIN
+  configuration: Release
+  deviceId: "00008130-001154642E2A001C"
+  bundleId: com.hotelsvendors.hovin
+  platform: iOS
