@@ -314,12 +314,17 @@ export function ScreenState({
   onSecondary?: () => void;
 }) {
   const { t } = useLocale();
-  // Owner direction 2026-12-29: a loading state is the 3D HOVIN logo, never
-  // the sentence "Loading this account" (or any other text).
-  if (title === t("state.loading") && !detail && !action) {
+  // Owner direction 2026-12-29: a loading state is the HOVIN logo on a pure
+  // black screen — never grey, never a sentence. It stays black until the app
+  // has launched.
+  if (title === t("state.loading")) {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.paperDeep, padding: space.lg, alignItems: "center", justifyContent: "center" }}>
-        <HovinLoader width={176} />
+      <View style={{ flex: 1, backgroundColor: "#000000", padding: space.lg, alignItems: "center", justifyContent: "center", gap: space.md }}>
+        <HovinLoader width={176} tone="light" />
+        {action && onPress ? <Button label={action} onPress={onPress} testID="state-primary" /> : null}
+        {secondaryLabel && onSecondary ? (
+          <Button label={secondaryLabel} onPress={onSecondary} tone="quiet" testID="state-secondary" />
+        ) : null}
       </View>
     );
   }

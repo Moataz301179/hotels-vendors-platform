@@ -1,9 +1,12 @@
 import { type ReactNode } from "react";
-import { StyleSheet, View, type ViewStyle } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
-import { colors, paperFade } from "../theme";
+import { View, type ViewStyle } from "react-native";
+import { colors } from "../theme";
 
-/** Charcoal field `#303234` with a light wash — no fade into black. */
+/**
+ * Primary app canvas: a solid matte charcoal near-black (owner direction
+ * 2026-12-29). No gradient wash, no glassmorphism, no blur — one flat matte
+ * ground; black OLED widget boxes and restrained neon frames sit on top.
+ */
 export function FieldShade({
   children,
   style,
@@ -15,14 +18,6 @@ export function FieldShade({
 }) {
   return (
     <View testID={testID} style={[{ flex: 1, backgroundColor: colors.paper }, style]}>
-      <LinearGradient
-        colors={[...paperFade]}
-        locations={[0, 0.35, 0.7, 1]}
-        start={{ x: 0.5, y: 0 }}
-        end={{ x: 0.5, y: 1 }}
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
       {children}
     </View>
   );

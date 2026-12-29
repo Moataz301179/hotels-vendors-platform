@@ -65,7 +65,7 @@ export const colors = {
 } as const;
 
 /** OLED shade wash — near-black steps only, no grey lift. */
-export const paperFade = ["#0D0D0D", "#111111", "#161616", "#111111"] as const;
+export const paperFade = ["#111111", "#111111", "#111111", "#111111"] as const;
 
 export const space = {
   xs: 4,
