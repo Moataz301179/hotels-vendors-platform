@@ -21,6 +21,15 @@ const AC = {
   greyTile: "rgba(242,238,232,0.08)",
   greyFrame: "rgba(242,238,232,0.16)",
   pulse: "#A77BD4",
+  // Raised light-on-black card surfaces (owner direction 2026-12-29): cards
+  // must read as a lighter panel with symbols and icons, not black-on-black.
+  card: "#1B1B22",
+  cardAlt: "#20202A",
+  telemetry: "#1A1824",
+  tileGrey: "rgba(242,238,232,0.16)",
+  tilePurple: "rgba(122,78,156,0.34)",
+  tileGreen: "rgba(48,209,88,0.22)",
+  tileAmber: "rgba(255,176,32,0.22)",
 } as const;
 
 type Tone = "purple" | "grey" | "green" | "amber";
@@ -36,10 +45,10 @@ type Metric = {
 };
 
 function toneColors(tone: Tone) {
-  if (tone === "green") return { tint: AC.green, bg: AC.greenWash, border: AC.greenFrame };
-  if (tone === "amber") return { tint: AC.amber, bg: AC.amberWash, border: AC.amberFrame };
-  if (tone === "grey") return { tint: colors.muted, bg: AC.greyTile, border: AC.greyFrame };
-  return { tint: colors.blue, bg: "rgba(122,78,156,0.22)", border: "rgba(122,78,156,0.5)" };
+  if (tone === "green") return { tint: AC.green, bg: AC.tileGreen, border: AC.greenFrame };
+  if (tone === "amber") return { tint: AC.amber, bg: AC.tileAmber, border: AC.amberFrame };
+  if (tone === "grey") return { tint: colors.ink, bg: AC.tileGrey, border: "rgba(242,238,232,0.22)" };
+  return { tint: "#C9A7F0", bg: AC.tilePurple, border: "rgba(122,78,156,0.6)" };
 }
 
 function initialsOf(name: string) {
@@ -225,8 +234,8 @@ export default function AdminHome() {
           padding: 14,
           borderRadius: 20,
           borderWidth: 1,
-          borderColor: neon.frame,
-          backgroundColor: colors.card,
+          borderColor: "rgba(122,78,156,0.5)",
+          backgroundColor: AC.card,
           ...neon.glow,
           opacity: pressed ? 0.82 : 1,
           transform: [{ scale: pressed ? 0.97 : 1 }],
@@ -264,8 +273,8 @@ export default function AdminHome() {
           padding: 13,
           borderRadius: 18,
           borderWidth: 1,
-          borderColor: neon.frame,
-          backgroundColor: colors.card,
+          borderColor: "rgba(122,78,156,0.42)",
+          backgroundColor: AC.cardAlt,
           ...neon.glow,
           opacity: pressed ? 0.82 : 1,
           transform: [{ scale: pressed ? 0.97 : 1 }],
@@ -335,7 +344,7 @@ export default function AdminHome() {
       {deskError ? <Notice tone="danger">{deskError}</Notice> : null}
 
       {/* Telemetry card with the 7-day pulse */}
-      <Pan style={{ gap: 14 }}>
+      <Pan style={{ gap: 14, backgroundColor: AC.telemetry, borderColor: "rgba(122,78,156,0.5)" }}>
         <T kind="caption" tone="muted" style={{ letterSpacing: 1.1, fontFamily: undefined }}>{t("admin.telemetry").toUpperCase()}</T>
         <View style={{ flexDirection: "row", gap: 12 }}>
           <View style={{ flex: 1, gap: 3 }}>
@@ -396,8 +405,8 @@ export default function AdminHome() {
                 paddingHorizontal: 12,
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: neon.frame,
-                backgroundColor: colors.card,
+                borderColor: "rgba(122,78,156,0.4)",
+                backgroundColor: AC.card,
                 opacity: pressed ? 0.82 : 1,
               })}
             >
@@ -419,7 +428,7 @@ export default function AdminHome() {
       </View>
 
       {/* Exceptions that need a person */}
-      <Pan style={{ gap: space.sm }}>
+      <Pan style={{ gap: space.sm, backgroundColor: AC.cardAlt, borderColor: "rgba(122,78,156,0.4)" }}>
         <T kind="label" tone="muted">{t("admin.exceptions").toUpperCase()}</T>
         {autonomy === null ? (
           <HovinLoader width={96} />
