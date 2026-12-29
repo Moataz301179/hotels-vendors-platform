@@ -162,33 +162,33 @@ export const neon = {
   orange: "#FF9F0A",
   turquoise: "#40E0D0",
   // Note: literal colours below are confined to this file (theme tokens).
-  frame: "rgba(191,90,242,0.38)",
-  iconFrame: "rgba(191,90,242,0.5)",
-  // Restrained bloom (owner direction 2026-12-29): a thin radiant hairline,
-  // not a nightclub glow. Low opacity, short radius, minimal elevation.
+  frame: "rgba(191,90,242,0.2)",
+  iconFrame: "rgba(191,90,242,0.26)",
+  // Almost invisible hairline (owner direction 2026-12-29): the line is a
+  // whisper of neon — low border alpha, minimal bloom, tiny radius.
   glow: {
     shadowColor: "#BF5AF2",
-    shadowOpacity: 0.14,
-    shadowRadius: 4,
+    shadowOpacity: 0.07,
+    shadowRadius: 3,
     shadowOffset: { width: 0, height: 0 },
-    elevation: 1,
+    elevation: 0,
   } as ViewStyle,
   iconGlow: {
     shadowColor: "#BF5AF2",
-    shadowOpacity: 0.2,
-    shadowRadius: 5,
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
     shadowOffset: { width: 0, height: 0 },
-    elevation: 2,
+    elevation: 1,
   } as ViewStyle,
 } as const;
 
 /** Neon frame helpers for the allowed colours (same behaviour -> same colour). */
 export const neonFrame = (color: string) => ({
   shadowColor: color,
-  shadowOpacity: 0.14,
-  shadowRadius: 4,
+  shadowOpacity: 0.07,
+  shadowRadius: 3,
   shadowOffset: { width: 0, height: 0 },
-  elevation: 1,
+  elevation: 0,
 }) as ViewStyle;
 
 /** Shared icon tile: black OLED ground, thin neon outline and its bloom. */

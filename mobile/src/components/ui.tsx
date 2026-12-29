@@ -84,7 +84,7 @@ function ctaFill(tone: "blue" | "chrome" | "quiet") {
     return {
       backgroundColor: "transparent",
       borderWidth: 1,
-      borderColor: "rgba(191,90,242,0.4)",
+      borderColor: "rgba(191,90,242,0.22)",
     };
   }
   return { backgroundColor: colors.blue, borderWidth: 0 };

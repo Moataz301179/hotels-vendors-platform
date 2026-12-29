@@ -38,19 +38,20 @@ const AC = {
 
 /** Neon frames — allowed colours only: purple, yellow, orange, turquoise. */
 const NEON = {
-  purple: { tint: "#BF5AF2", border: "rgba(191,90,242,0.6)", glow: "#BF5AF2" },
-  yellow: { tint: "#FFD60A", border: "rgba(255,214,10,0.55)", glow: "#FFD60A" },
-  orange: { tint: "#FF9F0A", border: "rgba(255,159,10,0.55)", glow: "#FF9F0A" },
-  turquoise: { tint: "#40E0D0", border: "rgba(64,224,208,0.55)", glow: "#40E0D0" },
+  purple: { tint: "#BF5AF2", border: "rgba(191,90,242,0.22)", glow: "#BF5AF2" },
+  yellow: { tint: "#FFD60A", border: "rgba(255,214,10,0.22)", glow: "#FFD60A" },
+  orange: { tint: "#FF9F0A", border: "rgba(255,159,10,0.22)", glow: "#FF9F0A" },
+  turquoise: { tint: "#40E0D0", border: "rgba(64,224,208,0.22)", glow: "#40E0D0" },
 } as const;
 
+// Almost invisible radiant frame: hairline border, tiny bloom.
 const frameFor = (key: keyof typeof NEON) => ({
   borderColor: NEON[key].border,
   shadowColor: NEON[key].glow,
-  shadowOpacity: 0.14,
-  shadowRadius: 4,
+  shadowOpacity: 0.07,
+  shadowRadius: 3,
   shadowOffset: { width: 0, height: 0 },
-  elevation: 1,
+  elevation: 0,
 }) as const;
 
 type Tone = "purple" | "grey" | "green" | "amber" | "yellow" | "orange" | "turquoise";
