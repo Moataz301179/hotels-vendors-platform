@@ -84,7 +84,7 @@ const T: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const A: ReadonlyArray<readonly [string, string]> = [
-  ["A hotel suite with the sea beyond the window", "جناح فندقي تطل نوافذه على البحر"],
+  ["Hotel manager reviewing procurement and cash-flow numbers on a laptop in a guest room", "مدير فندق يراجع أرقام المشتريات والتدفق النقدي على حاسوب محمول في غرفة ضيف"],
 ];
 
 export function HotelsPage() {
@@ -105,7 +105,7 @@ export function HotelsPage() {
 
 
 <section className="hero hero--img hero--scrim">
-<div className="hero-media" style={{ position: "relative", inset: "auto", height: "auto" }}><img src="/lobby-marble.jpg" alt={ar ? "بهو فندق من الرخام" : "Marble hotel lobby"} width="600" height="670" decoding="async" style={{ width: "min(600px, 100%)", height: "auto", display: "block", margin: "0 auto" }} /></div>
+<div className="hero-media" style={{ position: "relative", inset: "auto", height: "auto" }}><img src="/hero/source/hotel-manager-numbers.jpg" alt={a(0)} width="1440" height="960" decoding="async" style={{ width: "min(720px, 100%)", height: "auto", display: "block", margin: "0 auto" }} /></div>
 <div className="hero-band"><div className="wrap">
 <p className="eyebrow">{t(0)}</p><h1 className="hv">{t(1)}</h1><p className="lead">{t(2)}</p>
 </div></div>

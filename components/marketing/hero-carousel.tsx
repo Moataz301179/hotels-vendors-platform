@@ -14,8 +14,8 @@ const slides = [
     description: "Start with visual product references for food, beverage, table service and commercial kitchen operations.",
     href: "/catalog?group=Food%20and%20beverage",
     action: "Explore the sourcing area",
-    image: "/category-food-beverage.png",
-    alt: "Hotel kitchen and dining operations ready for service",
+    image: "/hero/source/kitchen-brigade.jpg",
+    alt: "Hotel kitchen brigade preparing dishes during service",
   },
   {
     label: "Housekeeping & guest rooms",

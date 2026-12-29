@@ -73,8 +73,8 @@ const operatingAreaDefinitions: readonly OperatingAreaDefinition[] = [
     group: "Food",
     categories: [],
     subcategories: ["ambient", "frozen", "fresh"],
-    image: "/category-food-beverage-v2.jpg",
-    imageAlt: "Chef preparing fresh produce in a professional hotel kitchen",
+    image: "/hero/source/kitchen-brigade.jpg",
+    imageAlt: "Hotel kitchen brigade preparing and plating dishes during service",
   },
   {
     code: "02",
