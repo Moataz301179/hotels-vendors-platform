@@ -87,8 +87,14 @@ describe("the network desk reads real endpoints", () => {
     expect(adminScreen).toContain("registry?.foodAndBeverage ?? 0");
     expect(adminScreen).toContain("registry?.produceSharePercent ?? 0");
     expect(adminScreen).toContain('suffix: "%"');
-    expect(adminScreen).toContain("monitor.orders?.delivered ?? 0");
     expect(adminScreen).toContain("admin.registrySource");
+    // The duplicate "0 approvals waiting" card and the unrequested "orders
+    // executed" count are gone (owner report 2026-12-29).
+    expect(adminScreen).not.toContain("admin.approvals");
+    expect(adminScreen).not.toContain("admin.ordersExecuted");
+    // Category cards render only when the server provides a positive value.
+    expect(adminScreen).toContain("registry?.furniture ?? 0) > 0");
+    expect(adminScreen).toContain("registry?.produceSharePercent ?? 0) > 0");
     expect(adminScreen).toContain("testID={`admin-metric-${item.id}`}");
   });
 

@@ -193,22 +193,33 @@ export default function AdminHome() {
         { id: "accounts", icon: "people-outline", label: t("admin.accounts"), value: monitor.accounts.pending, tone: "purple", path: deskBase },
         { id: "listings", icon: "file-tray-outline", label: t("admin.listings"), value: monitor.catalog.pendingReview, tone: "grey", path: `${deskBase}/catalog/review` },
         { id: "suppliers", icon: "business-outline", label: t("admin.suppliersPending"), value: monitor.suppliers.pending, tone: "green", path: `${deskBase}/suppliers/review` },
-        { id: "approvals", icon: "checkmark-done-outline", label: t("admin.approvals"), value: monitor.approvals.waiting, tone: "grey", path: deskBase },
       ]
     : [];
   const pendingTotal = queue.reduce((sum, item) => sum + item.value, 0) + (monitor?.returns.open ?? 0) + etaFailed;
 
+  // Owner direction 2026-12-29: state the catalogue total and the supplier
+  // register total for certain; the category breakdown (Furniture 544,
+  // Tableware 49, Food & beverage 292, 59% fruit & vegetables) appears only
+  // when the server supplies it, never as a misleading zero.
   const register: Metric[] = monitor
     ? [
-        { id: "suppliersRegistry", icon: "business-outline", label: t("admin.suppliers"), value: registry?.suppliers ?? 0, tone: "purple", path: `${deskBase}/suppliers/review` },
         { id: "catalog", icon: "cube-outline", label: t("admin.listingsCatalog"), value: registry?.products ?? 0, tone: "purple", path: `${deskBase}/catalog/review` },
-        { id: "furniture", icon: "home-outline", label: t("admin.furniture"), value: registry?.furniture ?? 0, tone: "grey", path: `${deskBase}/catalog/review` },
-        { id: "tableware", icon: "restaurant-outline", label: t("admin.tableware"), value: registry?.tableware ?? 0, tone: "grey", path: `${deskBase}/catalog/review` },
-        { id: "foodBeverage", icon: "nutrition-outline", label: t("admin.foodBeverage"), value: registry?.foodAndBeverage ?? 0, tone: "green", path: `${deskBase}/catalog/review` },
-        { id: "produceShare", icon: "leaf-outline", label: t("admin.produceShare"), value: registry?.produceSharePercent ?? 0, suffix: "%", tone: "green", path: `${deskBase}/catalog/review` },
-        { id: "areas", icon: "grid-outline", label: t("admin.areas"), value: registry?.areas ?? 0, tone: "purple", path: deskBase },
-        { id: "ordersExecuted", icon: "checkmark-circle-outline", label: t("admin.ordersExecuted"), value: monitor.orders?.delivered ?? 0, tone: "green", path: deskBase },
-        { id: "orders", icon: "receipt-outline", label: t("admin.orders"), value: monitor.orders.total, tone: "grey", path: deskBase },
+        { id: "suppliersRegistry", icon: "business-outline", label: t("admin.suppliers"), value: registry?.suppliers ?? 0, tone: "purple", path: `${deskBase}/suppliers/review` },
+        ...((registry?.furniture ?? 0) > 0
+          ? [{ id: "furniture", icon: "home-outline" as const, label: t("admin.furniture"), value: registry!.furniture, tone: "grey" as const, path: `${deskBase}/catalog/review` }]
+          : []),
+        ...((registry?.tableware ?? 0) > 0
+          ? [{ id: "tableware", icon: "restaurant-outline" as const, label: t("admin.tableware"), value: registry!.tableware, tone: "grey" as const, path: `${deskBase}/catalog/review` }]
+          : []),
+        ...((registry?.foodAndBeverage ?? 0) > 0
+          ? [{ id: "foodBeverage", icon: "nutrition-outline" as const, label: t("admin.foodBeverage"), value: registry!.foodAndBeverage, tone: "green" as const, path: `${deskBase}/catalog/review` }]
+          : []),
+        ...((registry?.produceSharePercent ?? 0) > 0
+          ? [{ id: "produceShare", icon: "leaf-outline" as const, label: t("admin.produceShare"), value: registry!.produceSharePercent, suffix: "%", tone: "green" as const, path: `${deskBase}/catalog/review` }]
+          : []),
+        ...((registry?.areas ?? 0) > 0
+          ? [{ id: "areas", icon: "grid-outline" as const, label: t("admin.areas"), value: registry!.areas, tone: "purple" as const, path: deskBase }]
+          : []),
       ]
     : [];
 
