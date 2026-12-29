@@ -28,7 +28,7 @@ export default function Today() {
       .then((result) => { if (active) setReorder(result.suggestions); })
       .catch(() => { if (active) setReorder(null); });
     return () => { active = false; };
-  }, [phone]);
+  }, [phone.client]);
 
   useEffect(() => {
     void (async () => {
@@ -74,7 +74,7 @@ export default function Today() {
         setRfqNote(error instanceof HovinApiError ? error.message : t("cart.error.sending"));
       })
       .finally(() => setRfqBusyProductId(null));
-  }, [phone, t]);
+  }, [phone.client, phone.refresh, t]);
 
   if (!phone.home) return null;
   const canCount = phone.home.plan.capabilities.includes("receive");

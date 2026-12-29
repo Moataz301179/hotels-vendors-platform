@@ -116,9 +116,10 @@ export type ReorderSuggestion = {
 /** Administrator network state — the same read model the web desk uses. */
 export type AdminMonitor = {
   generatedAt: string;
+  hotels: { total: number };
   suppliers: { total: number; verified: number; pending: number; suspended: number };
-  catalog: { pendingReview: number; active: number };
-  orders: { total: number; last24h: number };
+  catalog: { total: number; pendingReview: number; active: number };
+  orders: { total: number; last24h: number; delivered: number };
   approvals: { waiting: number };
   requests: { open: number; quoted: number };
   returns: { open: number };
@@ -399,6 +400,12 @@ export function createHovinClient(getToken: () => Promise<string | null>) {
     orders: () => request<{ orders: PhoneOrder[] }>('/api/v2/mobile/orders'),
     adminMonitor: () => request<AdminMonitor>('/api/v2/admin/operations?view=monitor'),
     adminAutonomy: () => request<AdminAutonomy>('/api/v2/admin/autonomy'),
+    /** Mint a short-lived Clerk ticket so the web desk opens as this account. */
+    webDeskLink: (path: string) => request<{ url: string; expiresInSeconds: number }>('/api/v2/mobile/web-desk-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path }),
+    }),
     order: (orderId: string) => request<{ order: PhoneOrderDetail }>(`/api/v2/mobile/orders/${encodeURIComponent(orderId)}`),
     deliveryCode: (orderId: string) => request<PhoneOrderDetail['deliveryCode']>(`/api/v2/mobile/delivery-code?orderId=${encodeURIComponent(orderId)}`),
     confirmDeliveryCode: (orderId: string, code: string) => request<{ ok: true; idempotent: boolean }>('/api/v2/mobile/delivery-code', {

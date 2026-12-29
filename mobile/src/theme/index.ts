@@ -143,13 +143,52 @@ export const radius = {
   pill: 999,
 } as const;
 
-/** Primary pan — charcoal fill + fine thin outline frame. */
+/**
+ * Thin neon hairline (owner direction 2026-12-29): the widget frame and icon
+ * border carry a faint brand-purple glow — almost invisible on the OLED ground,
+ * but always present as a thin layer that separates the polished surfaces.
+ */
+export const neon = {
+  /** Widget / pan frame: a thin purple-tinted hairline over the ivory frame. */
+  frame: "rgba(122, 78, 156, 0.42)",
+  /** Icon border: a step brighter so the glyph tile still reads as a frame. */
+  iconFrame: "rgba(122, 78, 156, 0.62)",
+  /** Soft outer bloom for widget frames. */
+  glow: {
+    shadowColor: colors.blue,
+    shadowOpacity: 0.32,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 0 },
+    elevation: 2,
+  } as ViewStyle,
+  /** Slightly stronger bloom for icon tiles and accent cards. */
+  iconGlow: {
+    shadowColor: colors.blue,
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 0 },
+    elevation: 3,
+  } as ViewStyle,
+} as const;
+
+/** Shared icon tile: purple wash, thin neon outline and its bloom. */
+export const neonIconTile: ViewStyle = {
+  alignItems: "center",
+  justifyContent: "center",
+  backgroundColor: "rgba(122,78,156,0.16)",
+  borderWidth: 1,
+  borderColor: neon.iconFrame,
+  ...neon.iconGlow,
+};
+
+/** Primary pan — charcoal fill + fine thin outline frame with neon hairline. */
 export const panStyle: ViewStyle = {
   backgroundColor: colors.card,
   borderRadius: radius.lg,
   padding: space.lg,
   borderWidth: 1,
-  borderColor: colors.frame,
+  borderColor: neon.frame,
+  ...neon.glow,
 };
 
 /** Secondary pan — white fill + fine thin outline (when two pans share a screen). */
@@ -167,7 +206,8 @@ export const chipStyle: ViewStyle = {
   paddingHorizontal: space.md,
   paddingVertical: 10,
   borderWidth: 1,
-  borderColor: colors.frame,
+  borderColor: neon.frame,
+  ...neon.glow,
 };
 
 export const pillCtaStyle: ViewStyle = {

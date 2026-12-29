@@ -14,7 +14,8 @@ import {
   type CartLine,
 } from "../../src/screens/cart-model";
 import { Button, Notice, ScreenState, T } from "../../src/components/ui";
-import { colors, space } from "../../src/theme";
+import { HovinLoader } from "../../src/components/HovinLoader";
+import { colors, neonIconTile, space } from "../../src/theme";
 
 const DRAFT_KEY = "cart:draft";
 
@@ -103,7 +104,7 @@ export default function Cart() {
     } finally {
       setPickerLoading(false);
     }
-  }, [phone, t]);
+  }, [phone.client, t]);
 
   if (!phone.home) return null;
   if (phone.home.plan.workspace !== "hotel") return <ScreenState title={t("desk.title")} />;
@@ -125,7 +126,7 @@ export default function Cart() {
         <Notice tone="special">{t("cart.staged.label")}</Notice>
         {note ? <T kind="label" tone="muted">{note}</T> : null}
         {!loaded ? (
-          <T kind="body" tone="muted">{t("state.loading")}</T>
+          <HovinLoader width={96} />
         ) : lines.length === 0 ? (
           <View style={{ gap: 6, paddingVertical: space.md }}>
             <T kind="body">{t("cart.empty")}</T>
@@ -144,7 +145,7 @@ export default function Cart() {
                 }}
                 testID={`cart-line-${line.productId}`}
               >
-                <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(122,78,156,0.16)" }}>
+                <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center", ...neonIconTile }}>
                   <Ionicons name="cube-outline" size={19} color={colors.blue} />
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
@@ -200,7 +201,7 @@ export default function Cart() {
           }}
         >
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(122,78,156,0.16)" }}>
+            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", ...neonIconTile }}>
               <Ionicons name="cube-outline" size={18} color={colors.blue} />
             </View>
             <View style={{ flex: 1 }}>
@@ -224,7 +225,7 @@ export default function Cart() {
             />
           </View>
           {pickerNote ? <T kind="caption" tone="muted">{pickerNote}</T> : null}
-          {pickerLoading && !products ? <T kind="caption" tone="muted">{t("state.loading")}</T> : null}
+          {pickerLoading && !products ? <HovinLoader width={64} /> : null}
           <ScrollView style={{ maxHeight: 320 }} testID="cart-picker-scroll">
             {filtered.length === 0 && products ? (
               <T kind="caption" tone="muted">{t("cart.empty.hint")}</T>

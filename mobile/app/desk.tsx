@@ -1,14 +1,23 @@
-import { Linking } from "react-native";
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { useLocale } from "../src/i18n";
 import { usePhoneContext } from "../src/session/usePhone";
 import { DeskSurface } from "../src/screens/surfaces";
 import { ScreenState } from "../src/components/ui";
+import { openSignedWebDesk } from "../src/session/openWebDesk";
 
 export default function Desk() {
   const phone = usePhoneContext();
   const { t } = useLocale();
   const router = useRouter();
+  // The desk screen stays mounted across an account switch: signing out of
+  // the handoff and into a phone-workspace account left the router focused
+  // here, so the fresh administrator plan rendered as a handoff until a full
+  // restart (owner report 2026-12-29). When the plan no longer belongs on the
+  // handoff, follow the entry gate back to the phone workspace.
+  useEffect(() => {
+    if (phone.home && phone.home.plan.workspace !== "desk") router.replace("/(phone)");
+  }, [phone.home, router]);
   // Never a dead end: every failing state offers a way back to sign-in.
   if (phone.phase === "offline")
     return (
@@ -41,7 +50,7 @@ export default function Desk() {
       title={plan.title}
       summary={plan.summary}
       withheld={plan.withheld}
-      onOpen={() => void Linking.openURL(`https://www.hotelsvendors.com${path.startsWith("/") ? path : `/${path}`}`)}
+      onOpen={() => void openSignedWebDesk(phone.client(), path).catch(() => undefined)}
       onSignOut={() => { void phone.signOut().then(() => router.replace("/sign-in")); }}
     />
   );

@@ -44,7 +44,7 @@ export default function FundingTask() {
     } catch (cause) {
       setError(cause instanceof HovinApiError ? cause.code : "FUNDING_TASK_UNAVAILABLE");
     } finally { setLoading(false); }
-  }, [phone]);
+  }, [phone.client]);
 
   useEffect(() => { void load(); }, [load]);
 

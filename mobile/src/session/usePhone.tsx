@@ -105,21 +105,28 @@ export function usePhone() {
 
   const client = useCallback(() => createHovinClient(getToken), [getToken]);
 
-  return {
-    isLoaded,
-    isSignedIn,
-    home,
-    phase,
-    refreshing,
-    refresh,
-    queued,
-    failure,
-    origin,
-    database,
-    accountId,
-    client,
-    signOut,
-  };
+  // Stable identity: consumers keyed on the context value must not re-render
+  // and re-fetch every time a single field (refreshing, queued, unread) moves.
+  const value = useMemo(
+    () => ({
+      isLoaded,
+      isSignedIn,
+      home,
+      phase,
+      refreshing,
+      refresh,
+      queued,
+      failure,
+      origin,
+      database,
+      accountId,
+      client,
+      signOut,
+    }),
+    [isLoaded, isSignedIn, home, phase, refreshing, refresh, queued, failure, origin, database, accountId, client, signOut],
+  );
+
+  return value;
 }
 
 type PhoneValue = ReturnType<typeof usePhone>;

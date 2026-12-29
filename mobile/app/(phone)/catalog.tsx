@@ -10,7 +10,7 @@ import { usePhoneContext } from "../../src/session/usePhone";
 import { rfqIdempotencyKey } from "../../src/screens/cart-model";
 import { CatalogSurface } from "../../src/screens/surfaces";
 import { Button, ScreenState, T } from "../../src/components/ui";
-import { colors, space } from "../../src/theme";
+import { colors, neonIconTile, space } from "../../src/theme";
 
 export default function Catalog() {
   const phone = usePhoneContext();
@@ -42,7 +42,7 @@ export default function Catalog() {
       })
       .catch((error: unknown) => setNote(error instanceof HovinApiError ? error.message : t("state.error")))
       .finally(() => setBusy(false));
-  }, [phone, router, t]);
+  }, [phone.client, router, t]);
   const load = useCallback(async (nextQuery: string) => {
     try {
       const [result, token] = await Promise.all([phone.client().catalog(nextQuery), getToken()]);
@@ -84,7 +84,7 @@ export default function Catalog() {
         <Pressable style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.55)" }} onPress={() => setSelected(null)} />
         <View style={{ backgroundColor: colors.paperMid, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: space.lg, gap: space.sm, borderTopWidth: 1, borderColor: colors.frame }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(122,78,156,0.16)" }}>
+            <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center", ...neonIconTile }}>
               <Ionicons name="cube-outline" size={18} color={colors.blue} />
             </View>
             <View style={{ flex: 1 }}>

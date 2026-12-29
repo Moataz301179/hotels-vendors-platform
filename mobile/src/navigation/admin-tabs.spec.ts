@@ -54,6 +54,59 @@ describe("the network desk reads real endpoints", () => {
     expect(adminScreen).not.toContain("/authority");
   });
 
+  it("exposes account identity, sign out and tappable queue cards", () => {
+    // Owner report 2026-12-29: the admin desk had no clickable action and no
+    // way to see the signed-in account or leave it.
+    expect(layout).toContain('testID="header-account"');
+    expect(layout).toContain('testID="header-sign-out"');
+    expect(adminScreen).toContain("phone.home.account.email");
+    expect(adminScreen).toContain("admin-${kind}-${item.id}");
+    expect(adminScreen).toContain('testID="admin-sign-out"');
+  });
+
+  it("leaves the handoff when the signed-in account switches workspaces", () => {
+    // Owner report 2026-12-29: signing out of the desk handoff and back in as
+    // an administrator stranded the router on /desk, rendering the fresh
+    // admin plan as a handoff until a full restart.
+    expect(deskScreen).toContain('plan.workspace !== "desk"');
+    expect(deskScreen).toContain('router.replace("/(phone)")');
+  });
+
+  it("states the whole registry, not only the pendings", () => {
+    // Owner report 2026-12-29: the desk showed only pending counts. It must
+    // state hotels, suppliers, the full catalogue and executed orders, and
+    // every figure must be a tappable card. Missing counters fall back to zero
+    // so a phone build never crashes on an older server.
+    expect(adminScreen).toContain("monitor.hotels?.total ?? 0");
+    expect(adminScreen).toContain("monitor.catalog?.total ?? monitor.catalog.active");
+    expect(adminScreen).toContain("monitor.orders?.delivered ?? 0");
+    expect(adminScreen).toContain("monitor.suppliers.total");
+    expect(adminScreen).toContain("testID={`admin-${kind}-${item.id}`}");
+  });
+
+  it("opens the web desk through the signed handoff, never a bare URL", () => {
+    // Owner report 2026-12-29: "Open the web desk" dropped Safari onto
+    // /auth/complete ("Identity service is temporarily unavailable"). The
+    // desk is opened through a Clerk ticket minted for this signed-in actor.
+    expect(adminScreen).toContain("webDeskLink(");
+    expect(adminScreen).not.toContain("Linking.openURL(`https://www.hotelsvendors.com");
+    expect(deskScreen).toContain("openSignedWebDesk");
+  });
+
+  it("shows the 3D HOVIN mark while loading, never the loading sentence", () => {
+    // Owner report 2026-12-29: remove "Loading this account"; show the HOVIN
+    // logo, not the HOTELS VENDORS brand wordmark.
+    const boot = readFileSync("src/components/BootSplash.tsx", "utf8");
+    const ui = readFileSync("src/components/ui.tsx", "utf8");
+    const launch = readFileSync("src/components/LaunchSequence.tsx", "utf8");
+    expect(adminScreen).toContain("HovinLoader");
+    expect(boot).toContain("HovinLoader");
+    expect(boot).not.toContain("state.loading");
+    expect(ui).toContain("HovinLoader");
+    expect(launch).toContain("hovin-wordmark.png");
+    expect(launch).not.toContain("hv-wordmark.png");
+  });
+
   it("keeps the desk handoff for carrier and funder accounts", () => {
     expect(deskScreen).toContain("DeskSurface");
   });

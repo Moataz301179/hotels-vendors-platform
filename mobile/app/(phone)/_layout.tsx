@@ -1,7 +1,7 @@
 import { Redirect, Tabs, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, type ComponentProps } from "react";
-import { Pressable, type ColorValue } from "react-native";
+import { Pressable, Text, View, type ColorValue } from "react-native";
 import { useLocale } from "../../src/i18n";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { ScreenState } from "../../src/components/ui";
@@ -91,27 +91,56 @@ export default function PhoneLayout() {
         headerTintColor: colors.chromeText,
         headerTitle: () => <Wordmark width={112} />,
         headerRight: () => (
-          <Pressable
-            onPress={() => router.push("/account")}
-            accessibilityRole="button"
-            accessibilityLabel={t("nav.account")}
-            hitSlop={8}
-            style={({ pressed }) => ({
-              width: 44,
-              height: 44,
-              alignItems: "center",
-              justifyContent: "center",
-              opacity: pressed ? 0.6 : 1,
-            })}
-          >
-            <Ionicons name="person-circle-outline" size={22} color={colors.chromeText} />
-          </Pressable>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+            <Pressable
+              onPress={() => router.push("/account")}
+              accessibilityRole="button"
+              accessibilityLabel={t("nav.account")}
+              testID="header-account"
+              hitSlop={8}
+              style={({ pressed }) => ({
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 5,
+                minHeight: 44,
+                paddingHorizontal: 6,
+                opacity: pressed ? 0.6 : 1,
+              })}
+            >
+              <Ionicons name="person-circle-outline" size={20} color={colors.chromeText} />
+              <Text style={{ color: colors.chromeText, fontFamily: fonts.bodyMedium, fontSize: 12 }}>
+                {t("nav.account")}
+              </Text>
+            </Pressable>
+            <Pressable
+              onPress={() => { void phone.signOut().catch(() => undefined).finally(() => router.replace("/sign-in")); }}
+              accessibilityRole="button"
+              accessibilityLabel={t("action.signOut")}
+              testID="header-sign-out"
+              hitSlop={8}
+              style={({ pressed }) => ({
+                minHeight: 44,
+                paddingHorizontal: 6,
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: pressed ? 0.6 : 1,
+              })}
+            >
+              <Text style={{ color: colors.chromeText, fontFamily: fonts.bodyMedium, fontSize: 12 }}>
+                {t("action.signOut")}
+              </Text>
+            </Pressable>
+          </View>
         ),
         tabBarStyle: { backgroundColor: colors.chrome, borderTopColor: colors.frame, borderTopWidth: 1, height: 58, paddingBottom: 6, paddingTop: 4 },
         tabBarActiveTintColor: colors.chromeText,
         tabBarInactiveTintColor: colors.muted,
         tabBarLabelStyle: { fontFamily: fonts.bodyMedium, fontSize: 12, letterSpacing: 0.2 },
         sceneStyle: { backgroundColor: colors.paperDeep },
+        // Pre-mount every tab once so switching tabs renders its content
+        // immediately instead of paying a cold mount + fetch per switch
+        // (owner report 2026-12-29: no loading latency inside the app).
+        lazy: false,
         animation: reduceMotion ? "none" : "fade",
         transitionSpec: reduceMotion ? undefined : { animation: "timing", config: { duration: motionDuration.ui } },
       }}

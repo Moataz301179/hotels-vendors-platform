@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
-import { Linking } from "react-native";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { AccountSurface } from "../../src/screens/surfaces";
+import { openSignedWebDesk } from "../../src/session/openWebDesk";
 
 export default function Account() {
   const phone = usePhoneContext();
@@ -16,8 +16,7 @@ export default function Account() {
       }}
       onOpenDesk={() => {
         const path = phone.home?.plan.deskPath || "/";
-        const url = `https://www.hotelsvendors.com${path.startsWith("/") ? path : `/${path}`}`;
-        void Linking.openURL(url);
+        void openSignedWebDesk(phone.client(), path).catch(() => undefined);
       }}
       onDeleteAccount={() => {
         void phone

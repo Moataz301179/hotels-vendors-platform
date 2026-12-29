@@ -3,6 +3,7 @@ import { Image, Pressable, Text, TextInput, View, type TextInputProps, type View
 import { useLocale } from "../i18n";
 import { colors, fonts, onBlueType, panStyle, panWhiteStyle, pillCtaStyle, radius, space, type as typeScale } from "../theme";
 import type { MessageKey } from "../i18n/messages";
+import { HovinLoader } from "./HovinLoader";
 
 /** The official Hotels Vendors lockup (logo-nav-paper.svg, rasterized 1100 × 254). */
 const wordmark = require("../../assets/hv-wordmark.png");
@@ -311,6 +312,16 @@ export function ScreenState({
   secondaryLabel?: string;
   onSecondary?: () => void;
 }) {
+  const { t } = useLocale();
+  // Owner direction 2026-12-29: a loading state is the 3D HOVIN logo, never
+  // the sentence "Loading this account" (or any other text).
+  if (title === t("state.loading") && !detail && !action) {
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.paperDeep, padding: space.lg, alignItems: "center", justifyContent: "center" }}>
+        <HovinLoader width={176} />
+      </View>
+    );
+  }
   return (
     <View style={{ flex: 1, backgroundColor: colors.paperDeep, padding: space.lg, justifyContent: "center", gap: space.md }}>
       <T kind="title">{title}</T>

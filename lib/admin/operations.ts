@@ -110,14 +110,17 @@ export async function operationsMonitor(adminTenantId: string) {
   const scoped = { tenantId: { in: tenantIds } } as const;
 
   const [
+    hotelsTotal,
     suppliersTotal,
     suppliersVerified,
     suppliersPending,
     suppliersSuspended,
+    productsTotal,
     productsPendingReview,
     productsActive,
     ordersTotal,
     ordersLast24h,
+    ordersDelivered,
     ordersWaitingApproval,
     requestsOpen,
     requestsQuoted,
@@ -129,16 +132,19 @@ export async function operationsMonitor(adminTenantId: string) {
     usersSuspended,
     auditLast24h,
   ] = await Promise.all([
+    prisma.tenant.count({ where: { type: "HOTEL_GROUP", deletedAt: null } }),
     prisma.supplier.count({ where: { deletedAt: null } }),
     prisma.supplier.count({ where: { deletedAt: null, isVerified: true, status: "ACTIVE" } }),
     prisma.supplier.count({ where: { deletedAt: null, status: "PENDING" } }),
     prisma.supplier.count({ where: { deletedAt: null, status: "SUSPENDED" } }),
+    prisma.product.count({ where: { deletedAt: null } }),
     prisma.product.count({
       where: { deletedAt: null, source: "MANUAL", sourceProvider: "SUPPLIER_SUBMISSION", status: "INACTIVE" },
     }),
     prisma.product.count({ where: { deletedAt: null, status: "ACTIVE" } }),
     prisma.order.count({ where: { ...scoped, deletedAt: null } }),
     prisma.order.count({ where: { ...scoped, deletedAt: null, createdAt: { gte: since24h } } }),
+    prisma.order.count({ where: { ...scoped, deletedAt: null, status: "DELIVERED" } }),
     prisma.order.count({ where: { ...scoped, deletedAt: null, status: "PENDING_APPROVAL" } }),
     prisma.rfqRequest.count({ where: { ...scoped, status: "PENDING" } }),
     prisma.rfqRequest.count({ where: { ...scoped, status: "QUOTED" } }),
@@ -155,14 +161,15 @@ export async function operationsMonitor(adminTenantId: string) {
 
   return {
     generatedAt: new Date().toISOString(),
+    hotels: { total: hotelsTotal },
     suppliers: {
       total: suppliersTotal,
       verified: suppliersVerified,
       pending: suppliersPending,
       suspended: suppliersSuspended,
     },
-    catalog: { pendingReview: productsPendingReview, active: productsActive },
-    orders: { total: ordersTotal, last24h: ordersLast24h },
+    catalog: { total: productsTotal, pendingReview: productsPendingReview, active: productsActive },
+    orders: { total: ordersTotal, last24h: ordersLast24h, delivered: ordersDelivered },
     approvals: { waiting: ordersWaitingApproval },
     requests: { open: requestsOpen, quoted: requestsQuoted },
     returns: { open: returnsOpen },

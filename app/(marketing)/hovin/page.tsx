@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { HovinAppTabsPreview } from "@/components/marketing/hovin-app-tabs-preview";
-import { HovinHeroPhones } from "@/components/marketing/hovin-hero-phones";
-import { getRealSupplierProducts } from "@/lib/catalog/real-supplier-catalog";
+import { HovinHeroShots } from "@/components/marketing/hovin-hero-shots";
+import { HovinInstallQR } from "@/components/marketing/hovin-install-qr";
+import { HovinTour } from "@/components/marketing/hovin-tour";
 import { publicPageMetadata } from "@/lib/seo";
+import styles from "@/components/marketing/hovin-page.module.css";
 
 const TITLE = "HOVIN App | Hotel Procurement App for Hotels & Suppliers";
 const DESCRIPTION =
@@ -16,80 +17,109 @@ export const metadata: Metadata = {
 };
 
 export default function HovinDownloadPage() {
-  const catalogProducts = getRealSupplierProducts(4, 1).map((product) => ({
-    image: product.productImage,
-    label: product.productTitle,
-    supplier: product.supplierName,
-  }));
-
   return (
-    <div className="mobile-release-page">
-      <section className="hovin-brand-hero" aria-labelledby="hovin-brand-title">
-        <div className="shell hovin-brand-hero-grid">
-          <div className="hovin-brand-copy">
-            <Image
-              src="/brand/hovin/wordmark-purple.png"
-              alt="HOVIN"
-              width={280}
-              height={86}
-              className="hovin-brand-wordmark"
-              priority
-            />
-            <p className="eyebrow">HOVIN · by HotelsVendors</p>
-            <h1 id="hovin-brand-title">Order placement, sign-off and receiving.</h1>
-            <p className="mobile-release-lead">
-              HOVIN is the mobile companion for order placement, authorised sign-off and receiving. Each step
-              is shown against the same procurement record.
-            </p>
-            <div className="mobile-release-actions">
-              <Link href="/login?redirect_url=%2Forders%3Fview%3Dreceiving" className="btn btn-blue">
-                Open receiving in the workspace
-              </Link>
-              <Link href="/about" className="btn btn-ghost">
-                How an order is recorded
-              </Link>
+    <div className={styles.page}>
+      <section className={styles.hero} aria-labelledby="hovin-brand-title">
+        <div className={styles.shell}>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroCopy}>
+              <Image
+                src="/brand/hovin/wordmark-purple.png"
+                alt="HOVIN"
+                width={280}
+                height={86}
+                className={styles.wordmark}
+                priority
+              />
+              <p className={styles.eyebrow}>HOVIN · by HotelsVendors</p>
+              <h1 id="hovin-brand-title" className={styles.heroTitle}>
+                Order placement, sign-off and receiving.
+              </h1>
+              <p className={styles.heroLead}>
+                HOVIN is the hotel procurement app for order placement, authorised sign-off and receiving. Every step
+                is recorded against the same procurement record on the phone and the desk.
+              </p>
+              <div className={styles.heroActions}>
+                <Link href="#install" className={styles.ctaPrimary}>
+                  Get HOVIN
+                </Link>
+                <Link href="#tour" className={styles.ctaGhost}>
+                  See the app
+                </Link>
+              </div>
+              <div className={styles.heroFacts}>
+                <div className={styles.fact}>
+                  <strong>Direct install</strong>
+                  <span>No App Store — a phone install link issued to your organisation.</span>
+                </div>
+                <div className={styles.fact}>
+                  <strong>One record</strong>
+                  <span>The phone and the web desk read the same order.</span>
+                </div>
+                <div className={styles.fact}>
+                  <strong>Scoped by role</strong>
+                  <span>Each account sees only the work its role allows.</span>
+                </div>
+              </div>
             </div>
-                      </div>
-          <figure className="hovin-brand-visual">
-            <HovinHeroPhones catalogProducts={catalogProducts} />
-            <figcaption>
-              HOVIN order, catalogue and receiving product views in iPhone Pro device frames.
-            </figcaption>
-          </figure>
+            <HovinHeroShots />
+          </div>
         </div>
       </section>
 
-      <HovinAppTabsPreview />
+      <div id="tour">
+        <HovinTour />
+      </div>
 
-      <section className="hv-public-section">
-        <div className="shell">
-          <div className="hv-public-section-head">
+      <section id="install" className={styles.section} aria-labelledby="hovin-install-title">
+        <div className={styles.shell}>
+          <header className={styles.sectionHead}>
             <div>
-              <h2>
-                Order placement.
-                <br />
-                <em>Sign-off and receiving.</em>
-              </h2>
+              <p className={styles.eyebrow}>Install HOVIN</p>
+              <h2 id="hovin-install-title">Scan to install on your phone.</h2>
             </div>
             <p>
-              HOVIN keeps the mobile steps of an authorised purchase together, from placement to sign-off and receiving evidence against the same record.
+              HOVIN installs straight onto your phone — no App Store needed. The QR code opens the install guide with
+              the steps and the current pilot roll-out.
             </p>
-          </div>
-          <div className="hv-platform-principles">
-            <div>
-              <span>01</span>
-              <strong>Order placement</strong>
-              <p>A purchase is recorded against the same procurement record.</p>
+          </header>
+
+          <div className={styles.installGrid}>
+            <div className={styles.qrCard}>
+              <HovinInstallQR size={148} />
+              <div className={styles.qrCopy}>
+                <strong>Scan with your phone camera</strong>
+                <span>Opens the HOVIN install guide on your phone.</span>
+                <span className={styles.qrUrl}>www.hotelsvendors.com/hovin/install</span>
+              </div>
             </div>
-            <div>
-              <span>02</span>
-              <strong>Authorised sign-off</strong>
-              <p>Sign-off is recorded against the same purchase record.</p>
-            </div>
-            <div>
-              <span>03</span>
-              <strong>Receiving check</strong>
-              <p>Receiving records quantities and any differences against the same record.</p>
+
+            <div className={styles.steps}>
+              <div className={styles.widget}>
+                <span className={styles.widgetIcon} aria-hidden="true">1</span>
+                <p className={styles.widgetTitle}>Scan the QR code</p>
+                <p className={styles.widgetCopy}>
+                  Point the iPhone camera at the code. The install guide opens in Safari.
+                </p>
+              </div>
+              <div className={styles.widget}>
+                <span className={styles.widgetIcon} aria-hidden="true">2</span>
+                <p className={styles.widgetTitle}>Install the app directly</p>
+                <p className={styles.widgetCopy}>
+                  HOVIN is issued to pilot hotel and supplier organisations as a direct phone install. No App Store
+                  account is required.
+                </p>
+              </div>
+              <div className={styles.widget}>
+                <span className={styles.widgetIcon} aria-hidden="true">3</span>
+                <p className={styles.widgetTitle}>Sign in with your work account</p>
+                <p className={styles.widgetCopy}>
+                  Use the account your organisation registered. The phone opens the workspace that role allows.
+                </p>
+              </div>
+              <Link href="/hovin/install" className={styles.ctaGhost} style={{ width: "fit-content" }}>
+                Open the install guide
+              </Link>
             </div>
           </div>
         </div>

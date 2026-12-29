@@ -15,25 +15,25 @@ import { useReduceMotionPreference } from "../motion";
 import { colors, fonts } from "../theme";
 
 /**
- * Hotels Vendors launch surface (owner direction 2026-12-26: the intro
- * carries the official logo, never the fabricated HOVIN name).
+ * HOVIN launch surface (owner direction 2026-12-29: the intro shows the HOVIN
+ * logo — not the HOTELS VENDORS brand wordmark — with a slow 3D settle).
  *
- * One quiet pass over the real lockup, then the surface dissolves into
- * whatever the session decided (Clerk's own sign-in, or home):
+ * One quiet pass over the logo, then the surface dissolves into whatever the
+ * session decided (Clerk's own sign-in, or home):
  *
- *   1. the lockup fades up from the OLED ground (`strokeLeft` slot),
- *   2. the whole mark settles a hair (`lockSettle`),
+ *   1. the HOVIN logo fades up from the OLED ground (`strokeLeft` slot),
+ *   2. the mark settles out of a perspective tilt (`lockSettle`),
  *   3. one statement line fades up beneath it, when copy exists.
  *
  * No spinner, no tap, no loop. Reduce Motion renders the end state at once.
  * Durations come from `launch/timeline` — do not invent them here.
  */
 
-const WORDMARK: ImageSourcePropType = require("../../assets/hv-wordmark.png");
+const WORDMARK: ImageSourcePropType = require("../../assets/hovin-wordmark.png");
 
-/** `hv-wordmark.png` is 1100 × 254. */
-const LOCKUP_WIDTH = 264;
-const LOCKUP_HEIGHT = (254 / 1100) * LOCKUP_WIDTH;
+/** `hovin-wordmark.png` is 900 × 276. */
+const LOCKUP_WIDTH = 248;
+const LOCKUP_HEIGHT = (276 / 900) * LOCKUP_WIDTH;
 
 type Props = {
   /** The session (or the auth timeout) is settled enough to leave the launch surface. */
@@ -133,7 +133,10 @@ export function LaunchSequence({ ready, onHidden }: Props) {
 
   const revealRise = reveal.interpolate({ inputRange: [0, 1], outputRange: [10, 0] });
   const statementRise = statement.interpolate({ inputRange: [0, 1], outputRange: [8, 0] });
-  const settleScale = lockSettle.interpolate({ inputRange: [0, 1], outputRange: [1.014, 1] });
+  const settleScale = lockSettle.interpolate({ inputRange: [0, 1], outputRange: [1.04, 1] });
+  // 3D settle: the HOVIN mark turns toward the viewer out of a perspective tilt.
+  const settleTiltX = lockSettle.interpolate({ inputRange: [0, 1], outputRange: ["18deg", "0deg"] });
+  const settleTiltY = lockSettle.interpolate({ inputRange: [0, 1], outputRange: ["-14deg", "0deg"] });
 
   return (
     <Animated.View
@@ -144,12 +147,18 @@ export function LaunchSequence({ ready, onHidden }: Props) {
         <View style={styles.markGroup}>
           <Animated.View
             accessible
-            accessibilityLabel="HOTELS VENDORS"
+            accessibilityLabel="HOVIN"
             style={[
               styles.lockup,
               {
                 opacity: reveal,
-                transform: [{ translateY: revealRise }, { scale: settleScale }],
+                transform: [
+                  { perspective: 900 },
+                  { translateY: revealRise },
+                  { rotateX: settleTiltX },
+                  { rotateY: settleTiltY },
+                  { scale: settleScale },
+                ],
               },
             ]}
           >
