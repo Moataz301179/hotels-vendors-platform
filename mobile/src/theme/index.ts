@@ -22,18 +22,18 @@ import { Platform, type TextStyle, type ViewStyle } from "react-native";
  * Titles use medium (500) and bold (700).
  */
 export const colors = {
-  /** Page ground — matte charcoal (owner direction 2026-12-29). */
-  paper: "#232323",
-  paperDeep: "#232323",
+  /** Page ground — dark charcoal almost matte black (owner direction 2026-12-29). */
+  paper: "#111111",
+  paperDeep: "#111111",
   /** Sunken shade inside the ground. */
-  paperMid: "#1C1C1C",
+  paperMid: "#0D0D0D",
   /** Raised charcoal surface. */
-  paperRaised: "#2C2C2C",
+  paperRaised: "#1A1A1A",
   /** Plain card fill — raised charcoal (black OLED widgets use panStyle). */
-  card: "#262626",
+  card: "#161616",
   /** Pure white pan (catalog / notifications allow white with black font). */
   cardWhite: "#FFFFFF",
-  chrome: "#232323",
+  chrome: "#111111",
   chromeText: "#FFFFFF",
   ink: "#FFFFFF",
   inkOnWhite: "#111111",
@@ -65,7 +65,7 @@ export const colors = {
 } as const;
 
 /** OLED shade wash — near-black steps only, no grey lift. */
-export const paperFade = ["#1C1C1C", "#232323", "#262626", "#232323"] as const;
+export const paperFade = ["#0D0D0D", "#111111", "#161616", "#111111"] as const;
 
 export const space = {
   xs: 4,
@@ -162,31 +162,33 @@ export const neon = {
   orange: "#FF9F0A",
   turquoise: "#40E0D0",
   // Note: literal colours below are confined to this file (theme tokens).
-  frame: "rgba(191,90,242,0.5)",
-  iconFrame: "rgba(191,90,242,0.7)",
+  frame: "rgba(191,90,242,0.38)",
+  iconFrame: "rgba(191,90,242,0.5)",
+  // Restrained bloom (owner direction 2026-12-29): a thin radiant hairline,
+  // not a nightclub glow. Low opacity, short radius, minimal elevation.
   glow: {
     shadowColor: "#BF5AF2",
-    shadowOpacity: 0.36,
-    shadowRadius: 10,
+    shadowOpacity: 0.14,
+    shadowRadius: 4,
     shadowOffset: { width: 0, height: 0 },
-    elevation: 3,
+    elevation: 1,
   } as ViewStyle,
   iconGlow: {
     shadowColor: "#BF5AF2",
-    shadowOpacity: 0.56,
-    shadowRadius: 12,
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
     shadowOffset: { width: 0, height: 0 },
-    elevation: 4,
+    elevation: 2,
   } as ViewStyle,
 } as const;
 
 /** Neon frame helpers for the allowed colours (same behaviour -> same colour). */
 export const neonFrame = (color: string) => ({
   shadowColor: color,
-  shadowOpacity: 0.36,
-  shadowRadius: 10,
+  shadowOpacity: 0.14,
+  shadowRadius: 4,
   shadowOffset: { width: 0, height: 0 },
-  elevation: 3,
+  elevation: 1,
 }) as ViewStyle;
 
 /** Shared icon tile: black OLED ground, thin neon outline and its bloom. */

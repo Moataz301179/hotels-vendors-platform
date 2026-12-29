@@ -47,10 +47,10 @@ const NEON = {
 const frameFor = (key: keyof typeof NEON) => ({
   borderColor: NEON[key].border,
   shadowColor: NEON[key].glow,
-  shadowOpacity: 0.42,
-  shadowRadius: 10,
+  shadowOpacity: 0.14,
+  shadowRadius: 4,
   shadowOffset: { width: 0, height: 0 },
-  elevation: 4,
+  elevation: 1,
 }) as const;
 
 type Tone = "purple" | "grey" | "green" | "amber" | "yellow" | "orange" | "turquoise";
