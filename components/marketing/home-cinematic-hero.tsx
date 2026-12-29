@@ -105,6 +105,9 @@ export function HomeCinematicHero() {
           <Link className={styles.ctaGhost} href="/register?type=supplier">
             {T("Join as a Supplier", "انضم كمورد")}
           </Link>
+          <Link className={styles.ctaGhost} href="/catalog">
+            {T("Browse catalog", "تصفّح الكتالوج")}
+          </Link>
         </div>
       </div>
 
