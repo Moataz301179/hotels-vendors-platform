@@ -325,7 +325,7 @@ export default function AdminHome() {
 
       {/* Title + health pill */}
       <View style={{ gap: 10 }}>
-        <T kind="hero" style={{ fontSize: 34, lineHeight: 40, letterSpacing: -0.9 }}>{t("admin.title")}</T>
+        <T kind="hero" style={{ fontSize: 24, lineHeight: 29, letterSpacing: -0.4, fontWeight: "600" }}>{t("admin.title")}</T>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: etaHealthy ? AC.greenWash : AC.amberWash, borderWidth: 1, borderColor: etaHealthy ? AC.greenFrame : AC.amberFrame }}>
             <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: etaHealthy ? AC.green : AC.amber }} />

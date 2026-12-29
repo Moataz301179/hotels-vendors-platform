@@ -22,18 +22,18 @@ import { Platform, type TextStyle, type ViewStyle } from "react-native";
  * Titles use medium (500) and bold (700).
  */
 export const colors = {
-  /** Page ground — dark charcoal matte (owner direction 2026-12-29). */
-  paper: "#171717",
-  paperDeep: "#171717",
+  /** Page ground — darker matte charcoal (owner direction 2026-12-29). */
+  paper: "#0F0F0F",
+  paperDeep: "#0F0F0F",
   /** Sunken shade inside the ground. */
-  paperMid: "#111111",
+  paperMid: "#0A0A0A",
   /** Raised surface. */
-  paperRaised: "#202020",
+  paperRaised: "#191919",
   /** Plain card fill (black OLED widget boxes stay #000 via panStyle). */
-  card: "#141414",
+  card: "#101010",
   /** Pure white pan (catalog / notifications allow white with black font). */
   cardWhite: "#FFFFFF",
-  chrome: "#171717",
+  chrome: "#0F0F0F",
   chromeText: "#FFFFFF",
   ink: "#FFFFFF",
   inkOnWhite: "#111111",
@@ -65,7 +65,7 @@ export const colors = {
 } as const;
 
 /** OLED shade wash — near-black steps only, no grey lift. */
-export const paperFade = ["#171717", "#171717", "#171717", "#171717"] as const;
+export const paperFade = ["#0F0F0F", "#0F0F0F", "#0F0F0F", "#0F0F0F"] as const;
 
 export const space = {
   xs: 4,
