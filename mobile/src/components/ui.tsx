@@ -6,10 +6,10 @@ import type { MessageKey } from "../i18n/messages";
 import { HovinLoader } from "./HovinLoader";
 
 /** The official Hotels Vendors lockup (logo-nav-paper.svg, rasterized 1100 × 254). */
-const wordmark = require("../../assets/hv-wordmark-dark.png");
+const wordmark = require("../../assets/hv-wordmark.png");
 
 type PanSurface = "dark" | "light";
-const PanSurfaceContext = createContext<PanSurface>("light");
+const PanSurfaceContext = createContext<PanSurface>("dark");
 
 export function Wordmark({ width = 132 }: { width?: number }) {
   return (

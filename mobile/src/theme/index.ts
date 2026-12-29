@@ -22,28 +22,28 @@ import { Platform, type TextStyle, type ViewStyle } from "react-native";
  * Titles use medium (500) and bold (700).
  */
 export const colors = {
-  /** Page ground — sand beige with generous white space (owner direction 2026-12-29). */
-  paper: "#F2EDE3",
-  paperDeep: "#F2EDE3",
-  /** Sunken shade inside the ground (gradient top, wells). */
-  paperMid: "#EAE4D8",
-  /** Raised white surface — the top step of the light ladder. */
-  paperRaised: "#FAF7F1",
-  /** Panel fill — warm white above the sand ground. */
-  card: "#FAF7F1",
-  /** Pure white pan. */
+  /** Page ground — matte charcoal (owner direction 2026-12-29). */
+  paper: "#232323",
+  paperDeep: "#232323",
+  /** Sunken shade inside the ground. */
+  paperMid: "#1C1C1C",
+  /** Raised charcoal surface. */
+  paperRaised: "#2C2C2C",
+  /** Plain card fill — raised charcoal (black OLED widgets use panStyle). */
+  card: "#262626",
+  /** Pure white pan (catalog / notifications allow white with black font). */
   cardWhite: "#FFFFFF",
-  chrome: "#F2EDE3",
-  chromeText: "#111111",
-  ink: "#111111",
+  chrome: "#232323",
+  chromeText: "#FFFFFF",
+  ink: "#FFFFFF",
   inkOnWhite: "#111111",
-  muted: "#6F685D",
+  muted: "#B9B3A7",
   mutedOnWhite: "#6F685D",
-  line: "rgba(17,17,17,0.14)",
-  lineSoft: "rgba(17,17,17,0.08)",
+  line: "rgba(242,238,232,0.14)",
+  lineSoft: "rgba(242,238,232,0.08)",
   lineOnWhite: "rgba(0,0,0,0.1)",
   /** Fine thin outline frame on pans. */
-  frame: "rgba(17,17,17,0.16)",
+  frame: "rgba(242,238,232,0.16)",
   frameOnWhite: "rgba(0,0,0,0.18)",
   /** HOVIN tick purple — kept for the logo tick and accents. */
   blue: "#7A4E9C",
@@ -51,7 +51,7 @@ export const colors = {
   blueBright: "#7A4E9C",
   onBlue: "#ffffff",
   ice: "#7A4E9C",
-  iceWash: "#EAE4D8",
+  iceWash: "#1C1C1C",
   /** Secondary accent — special notifications only (unchanged owner rule). */
   lime: "#C6F34D",
   onLime: "#000000",
@@ -60,12 +60,12 @@ export const colors = {
   onCream: "#000000",
   /** HV action green — the CTA overlay fill. */
   green: "#0A7517",
-  danger: "#b3261e",
-  dangerSoft: "#f7dcd8",
+  danger: "#ff8a7a",
+  dangerSoft: "#5a2a24",
 } as const;
 
 /** OLED shade wash — near-black steps only, no grey lift. */
-export const paperFade = ["#F7F3EC", "#F2EDE3", "#EDE7DC", "#F2EDE3"] as const;
+export const paperFade = ["#1C1C1C", "#232323", "#262626", "#232323"] as const;
 
 export const space = {
   xs: 4,

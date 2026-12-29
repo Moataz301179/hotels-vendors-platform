@@ -358,7 +358,7 @@ export default function AdminHome() {
           tile · avatar (opens Account) · role pill. No name/email noise and no
           separate Account icon. */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Image source={require("../../assets/hv-wordmark-dark.png")} resizeMode="contain" style={{ width: 102, height: 24 }} accessibilityLabel="HOTELS VENDORS" />
+        <Image source={require("../../assets/hv-wordmark.png")} resizeMode="contain" style={{ width: 102, height: 24 }} accessibilityLabel="HOTELS VENDORS" />
         <View style={{ backgroundColor: "#111111", borderRadius: 6, borderWidth: 1, borderColor: "rgba(0,0,0,0.2)", paddingHorizontal: 6, paddingVertical: 4 }}>
           <Image source={require("../../assets/hovin-wordmark.png")} resizeMode="contain" style={{ width: 52, height: 17 }} accessibilityLabel="HOVIN" />
         </View>
