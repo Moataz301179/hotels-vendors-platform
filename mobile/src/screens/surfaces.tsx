@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { Image, ImageBackground, Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import Animated, { useAnimatedScrollHandler, useSharedValue } from "react-native-reanimated";
+import { ScrollReveal, ScrollYContext } from "../motion/ScrollReveal";
 import { LinearGradient } from "expo-linear-gradient";
 import type { CatalogProduct, PhoneHome, PhoneNotification, PhoneOrder, PhoneOrderDetail, PhoneProposal, PhoneTask, ReorderSuggestion } from "../api/hovin";
 import { recordedQuoteSpan, recordedTotalCost, type RecordedQuote } from "../intelligence/quotes";
@@ -59,17 +61,27 @@ export function Page({
   onRefresh?: () => void;
   testID?: string;
 }) {
+  // Scroll position shared with ScrollReveal cards so each card fades and
+  // rises into place with the scroll, instead of all being present at once.
+  const scrollY = useSharedValue(0);
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scrollY.value = event.contentOffset.y;
+  });
   return (
     <MotionEnter style={{ flex: 1 }}>
       <FieldShade style={{ flex: 1 }} testID={testID}>
-        <ScrollView
-          contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md + 4, paddingBottom: space.xl + 12, gap: 20 }}
-          style={{ flex: 1, backgroundColor: "transparent" }}
-          showsVerticalScrollIndicator={false}
-          refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.ink} /> : undefined}
-        >
-          {children}
-        </ScrollView>
+        <ScrollYContext.Provider value={scrollY}>
+          <Animated.ScrollView
+            onScroll={onScroll}
+            scrollEventThrottle={16}
+            contentContainerStyle={{ paddingHorizontal: space.lg, paddingTop: space.md + 4, paddingBottom: space.xl + 12, gap: 20 }}
+            style={{ flex: 1, backgroundColor: "transparent" }}
+            showsVerticalScrollIndicator={false}
+            refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.ink} /> : undefined}
+          >
+            {children}
+          </Animated.ScrollView>
+        </ScrollYContext.Provider>
       </FieldShade>
     </MotionEnter>
   );
@@ -243,11 +255,13 @@ export function HomeSurface({
           ["chatbubbles-outline", "home.stat.quotes", home.tasks.filter((task) => task.module === "quotes").length],
           ["checkmark-done-outline", "home.stat.actions", home.tasks.length],
         ] as const).map(([icon, labelKey, value]) => (
-          <View key={labelKey} style={{ flex: 1, gap: 4, paddingVertical: 14, paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.paperRaised, borderWidth: 1, borderColor: neon.frame, ...neon.glow }}>
+          <ScrollReveal key={labelKey} style={{ flex: 1 }}>
+          <View style={{ flex: 1, gap: 4, paddingVertical: 14, paddingHorizontal: 12, borderRadius: 14, backgroundColor: colors.paperRaised, borderWidth: 1, borderColor: neon.frame, ...neon.glow }}>
             <Ionicons name={icon} size={18} color={colors.blue} />
             <T kind="title">{String(value)}</T>
             <T kind="caption" tone="muted">{t(labelKey)}</T>
           </View>
+          </ScrollReveal>
         ))}
       </View>
       {onOpenAssistant ? (
@@ -702,7 +716,7 @@ export function CatalogSurface({
       ) : (
         <View style={{ gap: space.sm }}>
           {visibleProducts.map((product, index) => (
-            <MotionEnter key={product.id} index={index}>
+            <ScrollReveal key={product.id}>
               <CatalogItem
                 product={product}
                 imageOrigin={imageOrigin}

@@ -12,6 +12,7 @@ const ON_DARK_MUTED = "#B9B3A7";
 import { Button, Notice, Pan, ScreenState, T } from "../../src/components/ui";
 import { HovinLoader } from "../../src/components/HovinLoader";
 import { Page } from "../../src/screens/surfaces";
+import { ScrollReveal } from "../../src/motion/ScrollReveal";
 import type { AdminAutonomy, AdminMonitor } from "../../src/api/hovin";
 
 /** Apple-style dashboard accents from the owner's reference (2026-12-29). */
@@ -66,12 +67,10 @@ type Metric = {
   path: string;
 };
 
-function toneColors(tone: Tone) {
-  if (tone === "green" || tone === "turquoise") return { tint: NEON.turquoise.tint, bg: AC.tileGreen, border: NEON.turquoise.border };
-  if (tone === "amber" || tone === "orange") return { tint: NEON.orange.tint, bg: AC.tileAmber, border: NEON.orange.border };
-  if (tone === "yellow") return { tint: NEON.yellow.tint, bg: AC.tileAmber, border: NEON.yellow.border };
-  if (tone === "grey") return { tint: ON_DARK, bg: AC.tileGrey, border: "rgba(255,255,255,0.22)" };
-  return { tint: NEON.purple.tint, bg: AC.tilePurple, border: NEON.purple.border };
+function toneColors(_tone: Tone) {
+  // Calm monochrome desk (owner direction 2026-12-29): ivory glyphs on black
+  // tiles; colour lives only in the hairline frame, not in every icon.
+  return { tint: ON_DARK, bg: "#0A0A0A", border: "rgba(255,255,255,0.14)" };
 }
 
 /** Neon frame key for a card tone: same behaviour shares a colour. */
@@ -315,9 +314,9 @@ export default function AdminHome() {
             <T kind="caption" style={{ color: colors.cardWhite, fontFamily: undefined }}>{initialsOf(accountName)}</T>
           </View>
           {accountRole ? (
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: AC.amberWash, borderWidth: 1, borderColor: AC.amberFrame }}>
-              <Ionicons name="shield-checkmark" size={11} color={AC.amber} />
-              <T kind="caption" style={{ color: AC.amber, fontFamily: undefined, fontSize: 10, letterSpacing: 0.6 }}>{accountRole.toUpperCase()}</T>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, backgroundColor: "#000000", borderWidth: 1, borderColor: "rgba(255,255,255,0.14)" }}>
+              <Ionicons name="shield-checkmark" size={10} color="#B9B3A7" />
+              <T kind="caption" style={{ color: "#B9B3A7", fontSize: 10, lineHeight: 13, letterSpacing: 0.6 }}>{accountRole.toUpperCase()}</T>
             </View>
           ) : null}
         </Pressable>
@@ -327,9 +326,9 @@ export default function AdminHome() {
       <View style={{ gap: 10 }}>
         <T kind="hero" style={{ fontSize: 24, lineHeight: 29, letterSpacing: -0.4, fontWeight: "600" }}>{t("admin.title")}</T>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: etaHealthy ? AC.greenWash : AC.amberWash, borderWidth: 1, borderColor: etaHealthy ? AC.greenFrame : AC.amberFrame }}>
-            <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: etaHealthy ? AC.green : AC.amber }} />
-            <T kind="caption" style={{ color: etaHealthy ? AC.green : AC.amber, fontFamily: undefined }}>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: "#000000", borderWidth: 1, borderColor: "rgba(255,255,255,0.12)" }}>
+            <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: etaHealthy ? "#40E0D0" : "#FF9F0A" }} />
+            <T kind="caption" style={{ color: etaHealthy ? "#B9B3A7" : "#FF9F0A", fontSize: 11, lineHeight: 14 }}>
               {etaHealthy ? t("admin.etaHealthy") : `${etaFailed} · ${t("admin.eta")}`}
             </T>
           </View>
@@ -368,12 +367,12 @@ export default function AdminHome() {
       {/* Waiting for review */}
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
         <T kind="label" tone="muted">{t("admin.waiting").toUpperCase()}</T>
-        <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: AC.amberWash, borderWidth: 1, borderColor: AC.amberFrame }}>
-          <T kind="caption" style={{ color: AC.amber, fontFamily: undefined }}>{`${pendingTotal} ${t("admin.pending")}`}</T>
+        <View style={{ paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, backgroundColor: "#000000", borderWidth: 1, borderColor: "rgba(255,159,10,0.25)" }}>
+          <T kind="caption" style={{ color: "#FF9F0A", fontSize: 11, lineHeight: 14 }}>{`${pendingTotal} ${t("admin.pending")}`}</T>
         </View>
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-        {queue.map(queueCard)}
+        {queue.map((item) => (<ScrollReveal key={item.id}>{queueCard(item)}</ScrollReveal>))}
       </View>
 
       {/* ETA failures and returns open pills */}
