@@ -13,6 +13,8 @@
   --hg-ink: #ffffff;
   --hg-muted: #9b9a9a;
   --hg-purple: #7a4e9c;
+  /* Light purple for text and icons on dark surfaces: 8.6:1 on #141416 (WCAG AA). */
+  --hg-purple-text: #c9a7f0;
   --hg-ivory: #f2eee8;
   --hg-purple-wash: rgba(122, 78, 156, 0.16);
   /* Thin neon hairline (owner direction 2026-12-29): almost invisible, always present. */
@@ -295,7 +297,7 @@
   border: 1px solid rgba(122, 78, 156, 0.6);
   border-radius: 12px;
   background: var(--hg-purple-wash);
-  color: var(--hg-purple);
+  color: var(--hg-purple-text);
   font-size: 14px;
   font-weight: 700;
   box-shadow: 0 0 16px rgba(122, 78, 156, 0.32);
@@ -443,7 +445,7 @@
 
 .optionIcon {
   display: inline-flex;
-  color: var(--hg-purple);
+  color: var(--hg-purple-text);
 }
 
 .optionActive .optionIndex,
@@ -502,7 +504,7 @@
 
 .panelEyebrow {
   margin: 0;
-  color: var(--hg-purple);
+  color: var(--hg-purple-text);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
@@ -617,7 +619,7 @@
 }
 
 .qrUrl {
-  color: var(--hg-purple) !important;
+  color: var(--hg-purple-text) !important;
   font-family: var(--font-mono);
   font-size: 12px !important;
   word-break: break-all;

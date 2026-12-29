@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Image, Linking, Pressable, View } from "react-native";
 import { useNavigation, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { useLocale } from "../../src/i18n";
 import { colors, neon, neonIconTile, space } from "../../src/theme";
@@ -139,6 +140,7 @@ export default function AdminHome() {
   const phone = usePhoneContext();
   const router = useRouter();
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
   const { t } = useLocale();
   const [monitor, setMonitor] = useState<AdminMonitor | null>(null);
   const [autonomy, setAutonomy] = useState<AdminAutonomy | null>(null);
@@ -323,6 +325,7 @@ export default function AdminHome() {
   const auditSeries = monitor?.activity.auditSeries ?? [];
 
   return (
+    <View style={{ flex: 1, backgroundColor: colors.paperDeep, paddingTop: insets.top }}>
     <Page testID="screen-admin" refreshing={refreshing} onRefresh={() => void load()}>
       {/* Single header row from the owner's reference: brand lockup · HOVIN
           tile · avatar (opens Account) · role pill. No name/email noise and no
@@ -492,5 +495,6 @@ export default function AdminHome() {
         testID="admin-sign-out"
       />
     </Page>
+    </View>
   );
 }
