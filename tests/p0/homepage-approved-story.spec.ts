@@ -114,7 +114,7 @@ describe("approved homepage product story", () => {
     expect(page).not.toContain("/catalog/uniforms.jpg");
     expect(page).toContain("/category-guest-supplies.webp");
     expect(page).toContain("/category-engineering-ffe.webp");
-    expect(page).toContain("/category-food-beverage-v2.jpg");
+    expect(page).toContain("/hero/source/kitchen-brigade.jpg");
     expect(page).toContain("/category-housekeeping.png");
     expect(page).toContain("/category-furniture-fixtures-v2.jpg");
     expect(page).not.toContain("/catalog-approved-3k/");

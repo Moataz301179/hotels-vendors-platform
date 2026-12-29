@@ -96,6 +96,8 @@
         "projectId": "9a64cbe1-fa27-4507-bcc1-b9a48d37f506"
       }
     },
-    "owner": "hotelsvendorsmobileapp"
+    "owner": "hotelsvendorsmobileapp",
+    "description": "HOVIN is the mobile companion for hotel order placement, authorised sign-off and receiving evidence on the HotelsVendors procurement record.",
+    "privacyPolicyUrl": "https://www.hotelsvendors.com/privacy"
   }
 }
