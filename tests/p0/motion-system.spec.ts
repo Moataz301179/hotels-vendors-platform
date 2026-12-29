@@ -16,9 +16,10 @@ describe("shared web/mobile motion layer", () => {
 
   it("defines route, section and status transitions within the calm duration budget and honours reduced motion", () => {
     expect(css).toContain(".hv-route-enter");
-    expect(css).toContain("animation: hv-route-in 220ms");
+    expect(css).toContain("animation: hv-route-in 460ms");
     expect(css).toContain('.hv-motion-ready [data-hv-reveal="true"]');
     expect(css).toContain('.hv-motion-ready [data-hv-reveal="visible"]');
+    expect(css).toContain("@keyframes hv-item-in");
     expect(css).toContain("@media (prefers-reduced-motion: no-preference)");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain("transition: none !important");

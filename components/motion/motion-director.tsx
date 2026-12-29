@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 const REVEAL_SELECTOR = 'section, [data-hv-reveal]';
-const MAX_DELAY_STEPS = 4;
-const REVEAL_STEP_MS = 24;
+const MAX_DELAY_STEPS = 5;
+const REVEAL_STEP_MS = 38;
 
 /**
  * One runtime for page, section, scroll, cursor and media transitions.
@@ -84,7 +84,7 @@ export function MotionDirector() {
 
     const onPointerMove = (event: PointerEvent) => {
       const target = event.target instanceof Element ? event.target : null;
-      const magnetic = target?.closest<HTMLElement>('.btn, [data-hv-magnetic]') ?? null;
+      const magnetic = target?.closest<HTMLElement>('.btn, [data-hv-magnetic], a[class*="cta"], button[class*="cta"], .tabs button, .arrows button, .mobile-release-actions a, .mobile-release-actions button') ?? null;
       if (magnetic !== activeMagnetic) {
         reset(activeMagnetic, ['--hv-pull-x', '--hv-pull-y']);
         activeMagnetic = magnetic;

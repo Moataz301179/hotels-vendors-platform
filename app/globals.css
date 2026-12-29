@@ -8940,10 +8940,10 @@ html:has(.hv-notfound-page) > body {
    --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   .hv-route-enter {
-    animation: hv-route-in 220ms cubic-bezier(0.2, 0, 0, 1) both;
+    animation: hv-route-in 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   @keyframes hv-route-in {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(18px) scale(0.995); }
     to { opacity: 1; transform: none; }
   }
 
@@ -8952,10 +8952,10 @@ html:has(.hv-notfound-page) > body {
      stays visible because .hv-motion-ready is only added at runtime. */
   .hv-motion-ready [data-hv-reveal="true"] {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(32px) scale(0.985);
     transition:
-      opacity 220ms cubic-bezier(0.2, 0, 0, 1),
-      transform 220ms cubic-bezier(0.2, 0, 0, 1);
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--hv-reveal-delay, 0ms);
     will-change: opacity, transform;
   }
@@ -8963,9 +8963,22 @@ html:has(.hv-notfound-page) > body {
     opacity: 1;
     transform: none;
     transition:
-      opacity 220ms cubic-bezier(0.2, 0, 0, 1),
-      transform 220ms cubic-bezier(0.2, 0, 0, 1);
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--hv-reveal-delay, 0ms);
+  }
+  /* Staggered children inside revealed sections make lists and cards arrive as a unit. */
+  .hv-motion-ready [data-hv-reveal="visible"] :is(.ops-metrics > *, .hv-platform-principles > *, .grid3 > *, .grid4 > *, .hv-public-section-head > *) {
+    animation: hv-item-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hv-motion-ready [data-hv-reveal="visible"] :is(.ops-metrics, .hv-platform-principles, .grid3, .grid4) > :nth-child(2) { animation-delay: 55ms; }
+  .hv-motion-ready [data-hv-reveal="visible"] :is(.ops-metrics, .hv-platform-principles, .grid3, .grid4) > :nth-child(3) { animation-delay: 110ms; }
+  .hv-motion-ready [data-hv-reveal="visible"] :is(.ops-metrics, .hv-platform-principles, .grid3, .grid4) > :nth-child(4) { animation-delay: 165ms; }
+  .hv-motion-ready [data-hv-reveal="visible"] :is(.ops-metrics, .hv-platform-principles, .grid3, .grid4) > :nth-child(5) { animation-delay: 220ms; }
+  .hv-motion-ready [data-hv-reveal="visible"] :is(.ops-metrics, .hv-platform-principles, .grid3, .grid4) > :nth-child(n+6) { animation-delay: 260ms; }
+  @keyframes hv-item-in {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
   }
 
   /* Live status and record feedback: state swaps settle instead of cutting. */
@@ -9028,6 +9041,7 @@ html:has(.hv-notfound-page) > body {
 @media (prefers-reduced-motion: reduce) {
   .hv-route-enter { animation: none !important; }
   .hv-motion-ready [data-hv-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hv-motion-ready [data-hv-reveal="visible"] :is(.ops-metrics > *, .hv-platform-principles > *, .grid3 > *, .grid4 > *, .hv-public-section-head > *) { animation: none !important; }
   .hv-skeleton { animation: none !important; opacity: 0.75 !important; }
   .ops-chip:hover,
   .workspace-status-chip:hover { transform: none !important; }
@@ -9043,13 +9057,14 @@ html:has(.hv-notfound-page) > body {
   position: fixed;
   inset-inline: 0;
   top: 0;
-  height: 2px;
+  height: 3px;
   transform-origin: left center;
   transform: scaleX(var(--hv-scroll-progress, 0));
   background: var(--accent-primary);
   z-index: 120;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 1;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-primary) 55%, transparent);
 }
 html[dir="rtl"] .hv-scroll-progress {
   transform-origin: right center;
@@ -9101,6 +9116,38 @@ html[dir="rtl"] .hv-scroll-progress {
   .ops-chip:active,
   .workspace-status-chip:active {
     transform: scale(0.97);
+  }
+
+  /* Public CTAs and carousel controls get the same pointer response. */
+  a[class*="cta"],
+  button[class*="cta"],
+  .tabs button,
+  .arrows button,
+  .mobile-release-actions a,
+  .mobile-release-actions button {
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+  a[class*="cta"]:hover,
+  button[class*="cta"]:hover,
+  .tabs button:hover,
+  .arrows button:hover,
+  .mobile-release-actions a:hover,
+  .mobile-release-actions button:hover {
+    transform: translate3d(var(--hv-pull-x, 0px), calc(var(--hv-pull-y, 0px) - 2px), 0);
+  }
+  a[class*="cta"]:active,
+  button[class*="cta"]:active,
+  .tabs button:active,
+  .arrows button:active,
+  .mobile-release-actions a:active,
+  .mobile-release-actions button:active {
+    transform: translate3d(var(--hv-pull-x, 0px), var(--hv-pull-y, 0px), 0) scale(0.975);
+  }
+  main figure img {
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  main figure:hover img {
+    transform: scale(1.03);
   }
 }
 
