@@ -8,9 +8,20 @@
 | SwiftUI pro | `swiftui-pro` | `twostraws/swiftui-agent-skill` | HOVIN native Swift review |
 | Mobile build | `mobilebuildmcp` + CLI `mobilebuildmcp` 2.7.1 | `getsentry/mobilebuildmcp` | HOVIN iOS build/device workflow (MCP server via `npx mobilebuildmcp mcp`) |
 | App Store screenshots | `app-store-screenshots` | `parthjadhav/app-store-screenshots` | HOVIN App Store / Play screenshot editor (installed; not scaffolded yet) |
-| Greenlight | `greenlight` + CLI `greenlight` 0.2.0 | `revylai/greenlight` | HOVIN pre-submission compliance scan |
+| Greenlight | `greenlight` + CLI `greenlight` 0.2.0 | `revylai/greenlight` | **FINAL** compliance gate after all HOVIN edits, never first |
+| Mobile agent testers | `mobile-agent-testers` | `pierridotite/mobile-agent-testers` | Separate testers repo; HOVIN brief prepared |
 
 Install command: `npx skills add <source>@<skill> -y`; lock recorded in `skills-lock.json`.
+
+## Application order (owner rule)
+
+Greenlight is the **last** check in every HOVIN change cycle, not the first:
+
+1. Apply design/build/test skills and make all edits.
+2. Run typecheck, tests, build, and device verification.
+3. **Then** run `cd mobile && greenlight preflight .` on the final tree.
+4. If it reports any finding, fix it and **re-run Greenlight last again**.
+5. Never report Greenlight as evidence of code written before it ran.
 
 ## Web equivalents installed
 
@@ -22,19 +33,6 @@ Install command: `npx skills add <source>@<skill> -y`; lock recorded in `skills-
 | `mobile-build` | Existing Next build + CI/Browser E2E/Authenticated E2E + `walkthrough-artifacts` |
 | `app-store-screenshots` | `walkthrough-artifacts` / Playwright browser screenshots |
 
-## HOVIN Greenlight result
-
-`cd mobile && greenlight preflight .`
-
-- **GREENLIT — no critical issues found**
-- Fixed 3 warnings in `mobile/app.json` (description + privacy policy URL) and
-  `mobile/src/api/hovin.spec.ts` (`https://`).
-- Remaining 2 Android warnings:
-  1. targetSdk not discoverable from Gradle (comes from Expo managed config);
-     confirm API 36+ at submission.
-  2. SYSTEM_ALERT_WINDOW in generated AndroidManifest (Expo dev overlay);
-     review/remove before Play submission if not needed.
-
 ## SwiftUI Pro review
 
 HOVIN is Expo React Native; the only Swift files are the generated
@@ -42,15 +40,17 @@ HOVIN is Expo React Native; the only Swift files are the generated
 No SwiftUI views or deprecated SwiftUI APIs are present. The native shell is
 left unchanged.
 
-## MobileBuildMCP
+## MobileBuildMCP applied to HOVIN
 
-Skill installed and CLI reachable through `npx --yes mobilebuildmcp`. The
-interactive project-defaults wizard requires a TTY (`setup`); run it once to
-write `.mobilebuildmcp/config.yaml` for HOVIN and enable device/UI workflows,
-then restart the agent session so the MCP tools appear. The physical iPhone
-(`MOZ`, iPhone 15 Pro Max) is paired and available.
+- Project config written at `.mobilebuildmcp/config.yaml`:
+  workspace `mobile/ios/HOVIN.xcworkspace`, scheme `HOVIN`, Release,
+  device `00008130-001154642E2A001C`, bundle `com.hotelsvendors.hovin`;
+  workflows enabled: session-management, project-discovery, simulator,
+  simulator-management, device, ui-automation, utilities, debugging.
+- `npx --yes mobilebuildmcp tools` now lists 72 device/UI/simulator tools.
+- The physical iPhone (`MOZ`, iPhone 15 Pro Max) is paired and available.
 
-## mobile-agent-testers (installed 2026-12-29)
+## mobile-agent-testers
 
 - Skill: `pierridotite/mobile-agent-testers@mobile-agent-testers`
   (Snyk install rating: High / 4 issues — upstream template needs review).
@@ -64,18 +64,17 @@ then restart the agent session so the MCP tools appear. The physical iPhone
   `npx expo run:ios --device 00008130-001154642E2A001C` or
   `mobilebuildmcp` (`device build-and-run`).
 
-## MobileBuildMCP applied to HOVIN
+## HOVIN compliance fixes made before the final gate
 
-- Project config written at `.mobilebuildmcp/config.yaml`:
-  workspace `mobile/ios/HOVIN.xcworkspace`, scheme `HOVIN`, Release,
-  device `00008130-001154642E2A001C`, bundle `com.hotelsvendors.hovin`;
-  workflows enabled: session-management, project-discovery, simulator,
-  simulator-management, device, ui-automation, utilities, debugging.
-- `npx --yes mobilebuildmcp tools` now lists 72 device/UI/simulator tools.
+- `mobile/app.json`: added `description` and `privacyPolicyUrl`.
+- `mobile/android/app/src/main/AndroidManifest.xml`: removed
+  `SYSTEM_ALERT_WINDOW` from the main manifest.
 
-## Greenlight final HOVIN state
+## Greenlight — FINAL gate (run after all edits)
 
-`cd mobile && greenlight preflight .` → **GREENLIT — 2 warnings**:
-HTTP URL in a test fixture (intentional test) and Android targetSdk not
-discoverable from Gradle (Expo managed). Android `SYSTEM_ALERT_WINDOW` removed
-from the main manifest (debug manifests keep it for dev tooling).
+`cd mobile && greenlight preflight .` → **GREENLIT — no critical issues found**.
+Remaining 2 warnings:
+1. `[codescan] §1.6 Insecure HTTP URL` — intentional `http://` in
+   `mobile/src/api/hovin.spec.ts` fail-closed test fixture.
+2. `[playscan] Target API level` — `targetSdk` not discoverable from Gradle
+   (Expo managed config); confirm API 36+ at submission.
