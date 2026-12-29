@@ -73,14 +73,18 @@ describe("the network desk reads real endpoints", () => {
   });
 
   it("states the whole registry, not only the pendings", () => {
-    // Owner report 2026-12-29: the desk showed only pending counts. It must
-    // state hotels, suppliers, the full catalogue and executed orders, and
-    // every figure must be a tappable card. Missing counters fall back to zero
-    // so a phone build never crashes on an older server.
+    // Owner report 2026-12-29: the desk showed only pending counts, then
+    // operational-table counts (39/17) instead of the register (2,943 products
+    // / 326 suppliers). It must state hotels, the register, the catalogue of
+    // record and executed orders, and every figure must be a tappable card.
+    // Missing counters fall back to zero so a build never crashes on an older server.
     expect(adminScreen).toContain("monitor.hotels?.total ?? 0");
-    expect(adminScreen).toContain("monitor.catalog?.total ?? monitor.catalog.active");
+    expect(adminScreen).toContain("monitor.registry?.products ?? 0");
+    expect(adminScreen).toContain("monitor.registry?.suppliers ?? 0");
+    expect(adminScreen).toContain("monitor.registry?.suppliersWithCatalogue ?? 0");
+    expect(adminScreen).toContain("monitor.registry?.areas ?? 0");
     expect(adminScreen).toContain("monitor.orders?.delivered ?? 0");
-    expect(adminScreen).toContain("monitor.suppliers.total");
+    expect(adminScreen).toContain("admin.registrySource");
     expect(adminScreen).toContain("testID={`admin-${kind}-${item.id}`}");
   });
 

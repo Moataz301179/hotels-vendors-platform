@@ -54,12 +54,19 @@ describe("signed HOVIN → web desk handoff", () => {
 });
 
 describe("the network monitor states the whole registry", () => {
-  it("counts hotels, every listing, and executed orders alongside the queues", () => {
-    expect(service).toContain("prisma.tenant.count({ where: { type: \"HOTEL_GROUP\", deletedAt: null } })");
-    expect(service).toContain("prisma.product.count({ where: { deletedAt: null } })");
-    expect(service).toContain('status: "DELIVERED"');
+  it("counts hotels, the catalogue of record and the supplier register, plus executed orders", () => {
+    // Owner report 2026-12-29: the desk showed 39 listings and 17 suppliers
+    // from the operational tables while the register holds 2,943 products and
+    // 326 suppliers. The monitor reads the same counts as /api/v1/public-counts.
+    expect(service).toContain('import { getPublicCatalogueCounts } from "@/lib/catalog/public-counts"');
+    expect(service).toContain("const registry = getPublicCatalogueCounts()");
+    expect(service).toContain("products: registry.products");
+    expect(service).toContain("suppliers: registry.registrySuppliers");
+    expect(service).toContain("suppliersWithCatalogue: registry.suppliersWithCatalogueRows");
+    expect(service).toContain("areas: registry.areas");
     expect(service).toContain("hotels: { total: hotelsTotal }");
-    expect(service).toContain("catalog: { total: productsTotal, pendingReview: productsPendingReview, active: productsActive }");
-    expect(service).toContain("orders: { total: ordersTotal, last24h: ordersLast24h, delivered: ordersDelivered }");
+    expect(service).toContain('status: "DELIVERED"');
+    // The operational Product table is not the catalogue of record.
+    expect(service).not.toContain("productsTotal");
   });
 });

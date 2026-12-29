@@ -96,20 +96,23 @@ export default function AdminHome() {
     : [];
 
   // Owner direction 2026-12-29: the desk states the whole registry, not only
-  // the pendings — hotels on the platform, suppliers, every listing in the
-  // catalogue, and the orders the network executed. Each figure is a tappable
-  // card that opens the desk section where that work lives.
-  // A phone build can reach an older server before the deploy lands, so a
-  // missing counter falls back to zero instead of crashing the desk.
+  // the pendings — hotels on the platform, suppliers in the register, every
+  // product in the catalogue of record, and the orders the network executed.
+  // Register figures come from the same counts as /api/v1/public-counts
+  // (2,943 products and 326 register suppliers on 2026-12-29), never from the
+  // operational tables. Each figure is a tappable card that opens the desk
+  // section where that work lives. A phone build can reach an older server
+  // before the deploy lands, so a missing counter falls back to zero instead
+  // of crashing the desk.
   const network: Metric[] = monitor
     ? [
         { id: "hotels", icon: "bed-outline", label: t("admin.hotels"), value: monitor.hotels?.total ?? 0, path: deskBase },
-        { id: "suppliersRegistry", icon: "business-outline", label: t("admin.suppliers"), value: monitor.suppliers.total, path: `${deskBase}/suppliers/review` },
-        { id: "catalog", icon: "cube-outline", label: t("admin.listingsCatalog"), value: monitor.catalog?.total ?? monitor.catalog.active, path: `${deskBase}/catalog/review` },
+        { id: "suppliersRegistry", icon: "business-outline", label: t("admin.suppliers"), value: monitor.registry?.suppliers ?? 0, path: `${deskBase}/suppliers/review` },
+        { id: "suppliersWithCatalogue", icon: "storefront-outline", label: t("admin.suppliersWithCatalogue"), value: monitor.registry?.suppliersWithCatalogue ?? 0, path: `${deskBase}/suppliers/review` },
+        { id: "catalog", icon: "cube-outline", label: t("admin.listingsCatalog"), value: monitor.registry?.products ?? 0, path: `${deskBase}/catalog/review` },
+        { id: "areas", icon: "grid-outline", label: t("admin.areas"), value: monitor.registry?.areas ?? 0, path: deskBase },
         { id: "ordersExecuted", icon: "checkmark-circle-outline", label: t("admin.ordersExecuted"), value: monitor.orders?.delivered ?? 0, path: deskBase },
         { id: "orders", icon: "receipt-outline", label: t("admin.orders"), value: monitor.orders.total, path: deskBase },
-        { id: "live", icon: "flash-outline", label: t("admin.listingsLive"), value: monitor.catalog.active, path: `${deskBase}/catalog/review` },
-        { id: "requests", icon: "chatbubbles-outline", label: t("admin.requests"), value: monitor.requests.open, path: deskBase },
       ]
     : [];
 
@@ -183,6 +186,7 @@ export default function AdminHome() {
 
       <Pan style={{ gap: space.md }}>
         <T kind="label" tone="muted">{t("admin.networkSection")}</T>
+        <T kind="caption" tone="muted">{t("admin.registrySource")}</T>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
           {network.map((item) => metricCard(item, "metric"))}
         </View>

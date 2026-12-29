@@ -1,6 +1,7 @@
 import { OrderStatus, UserStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
+import { getPublicCatalogueCounts } from "@/lib/catalog/public-counts";
 
 /**
  * Administrator operations read model.
@@ -108,6 +109,12 @@ export async function operationsMonitor(adminTenantId: string) {
   const tenantIds = scope.tenantIds;
   const since24h = new Date(Date.now() - DAY_MS);
   const scoped = { tenantId: { in: tenantIds } } as const;
+  // Register figures come from the catalogue of record and the supplier
+  // registry (the same source as /api/v1/public-counts), never from the
+  // operational Product/Supplier tables — those hold only workspace activity
+  // and reported 39/17 against a register of 2,943/326 (owner report
+  // 2026-12-29; see docs/design/homepage-audit.md "Evidence counts correction").
+  const registry = getPublicCatalogueCounts();
 
   const [
     hotelsTotal,
@@ -115,7 +122,6 @@ export async function operationsMonitor(adminTenantId: string) {
     suppliersVerified,
     suppliersPending,
     suppliersSuspended,
-    productsTotal,
     productsPendingReview,
     productsActive,
     ordersTotal,
@@ -137,7 +143,6 @@ export async function operationsMonitor(adminTenantId: string) {
     prisma.supplier.count({ where: { deletedAt: null, isVerified: true, status: "ACTIVE" } }),
     prisma.supplier.count({ where: { deletedAt: null, status: "PENDING" } }),
     prisma.supplier.count({ where: { deletedAt: null, status: "SUSPENDED" } }),
-    prisma.product.count({ where: { deletedAt: null } }),
     prisma.product.count({
       where: { deletedAt: null, source: "MANUAL", sourceProvider: "SUPPLIER_SUBMISSION", status: "INACTIVE" },
     }),
@@ -162,13 +167,20 @@ export async function operationsMonitor(adminTenantId: string) {
   return {
     generatedAt: new Date().toISOString(),
     hotels: { total: hotelsTotal },
+    registry: {
+      products: registry.products,
+      suppliers: registry.registrySuppliers,
+      suppliersWithCatalogue: registry.suppliersWithCatalogueRows,
+      areas: registry.areas,
+      readAt: registry.readAt,
+    },
     suppliers: {
       total: suppliersTotal,
       verified: suppliersVerified,
       pending: suppliersPending,
       suspended: suppliersSuspended,
     },
-    catalog: { total: productsTotal, pendingReview: productsPendingReview, active: productsActive },
+    catalog: { pendingReview: productsPendingReview, active: productsActive },
     orders: { total: ordersTotal, last24h: ordersLast24h, delivered: ordersDelivered },
     approvals: { waiting: ordersWaitingApproval },
     requests: { open: requestsOpen, quoted: requestsQuoted },

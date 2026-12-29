@@ -117,8 +117,10 @@ export type ReorderSuggestion = {
 export type AdminMonitor = {
   generatedAt: string;
   hotels: { total: number };
+  /** Catalogue of record + supplier register (same source as /api/v1/public-counts). */
+  registry: { products: number; suppliers: number; suppliersWithCatalogue: number; areas: number; readAt: string };
   suppliers: { total: number; verified: number; pending: number; suspended: number };
-  catalog: { total: number; pendingReview: number; active: number };
+  catalog: { pendingReview: number; active: number };
   orders: { total: number; last24h: number; delivered: number };
   approvals: { waiting: number };
   requests: { open: number; quoted: number };
