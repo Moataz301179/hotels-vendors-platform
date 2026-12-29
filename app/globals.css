@@ -9188,6 +9188,27 @@ html[dir="rtl"] .hv-scroll-progress {
   will-change: transform, opacity;
 }
 .hv-cursor-aura[data-active="true"] { opacity: 0.75; }
+
+/* Marketing pages use palette-owned tokens; accent-primary resolves to black
+   there, which made the aura/progress invisible on the dark hero. Use the
+   palette's taupe token so the effect is visible on both dark and ivory bands. */
+html:has(.hv-marketing-shell) .hv-cursor-aura {
+  width: 520px;
+  height: 520px;
+  margin-left: -260px;
+  margin-top: -260px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pal-taupe) 34%, transparent) 0%,
+    color-mix(in srgb, var(--pal-taupe) 12%, transparent) 36%,
+    transparent 68%
+  );
+}
+html:has(.hv-marketing-shell) .hv-cursor-aura[data-active="true"] { opacity: 0.85; }
+html:has(.hv-marketing-shell) .hv-scroll-progress {
+  background: var(--pal-taupe);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--pal-taupe) 65%, transparent);
+}
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .hv-cursor-aura { display: none; }
 }
