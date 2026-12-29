@@ -1,31 +1,31 @@
 /**
- * HOVIN launch sequence timing.
+ * HOVIN launch sequence timing (owner direction 2026-12-29).
  *
- * One pass, no loop, no tap:
- *   1. the V tick is drawn along its two strokes,
- *   2. the wordmark letters settle around the drawn tick,
- *   3. one statement line fades up beneath it.
+ * One pass on a black screen, under three seconds, no tap, no loop:
+ *   1. HOTELS VENDORS lockup fades up in the centre (`strokeLeft`),
+ *   2. the HV logo fades out while the slogan stays (`strokeRight`),
+ *   3. the slogan "LEAPING THE MARKET" is the last thing to fade (`letters`),
+ *   4. the HOVIN logo fades in at its size and remains (`lockSettle`, `statement`).
  *
- * The sequence must stay inside 1.2–1.8s. Screens and components import these
- * values; do not invent launch durations elsewhere.
+ * Then the app opens. Screens import these values; do not invent durations.
  */
 export const launchSequence = {
-  /** V tick, first stroke: the shoulder of the left arm down to the apex. */
-  strokeLeft: { start: 40, duration: 280 },
-  /** V tick, second stroke: apex up to the tip, the dot arrives with it. */
-  strokeRight: { start: 250, duration: 420 },
-  /** HOVIN letters settle in around the drawn tick. */
-  letters: { start: 380, duration: 420 },
-  /** Whole lockup eases down a hair — the "settle", not a fade. */
-  lockSettle: { start: 380, duration: 840 },
-  /** One-line statement fades up beneath the settled wordmark. */
-  statement: { start: 940, duration: 300 },
-  /** A beat on the finished lockup before the handover begins. */
-  hold: 90,
+  /** HOTELS VENDORS lockup fades up in the centre. */
+  strokeLeft: { start: 0, duration: 160 },
+  /** HV logo fades out; the slogan stays behind. */
+  strokeRight: { start: 340, duration: 280 },
+  /** Slogan "LEAPING THE MARKET" fades last. */
+  letters: { start: 600, duration: 280 },
+  /** HOVIN logo fades in at its size and remains on the black screen. */
+  lockSettle: { start: 820, duration: 420 },
+  /** HOVIN logo settles (no movement, just presence). */
+  statement: { start: 900, duration: 320 },
+  /** A beat on the HOVIN logo before the handover begins. */
+  hold: 40,
   /** Dissolve into Clerk's own surface or the home screen. */
-  handover: 180,
+  handover: 160,
   /** Reduce Motion: end state held still, then a short dissolve. */
-  reduceMotionHold: 420,
+  reduceMotionHold: 300,
   reduceMotionHandover: 120,
 } as const;
 

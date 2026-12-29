@@ -228,11 +228,11 @@ export function HomeSurface({
               <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: "center", justifyContent: "center", ...neonIconTile }}>
                 <Ionicons name="scan-outline" size={18} color={colors.blue} />
               </View>
-              <T kind="caption" tone="muted">{t("home.hero.eyebrow")}</T>
+              <T kind="caption" tone="muted" style={{ color: colors.cardWhite }}>{t("home.hero.eyebrow")}</T>
             </View>
-            <T kind="headline">{t("home.hero.title")}</T>
-            <T kind="caption" tone="muted">{t("home.hero.motif")}</T>
-            <T kind="caption" tone="muted">{`${t(workspaceTitle(home.plan.workspace))} · ${home.account.name || home.account.email || home.account.role}`}</T>
+            <T kind="headline" style={{ color: colors.cardWhite }}>{t("home.hero.title")}</T>
+            <T kind="caption" tone="muted" style={{ color: colors.cardWhite }}>{t("home.hero.motif")}</T>
+            <T kind="caption" tone="muted" style={{ color: colors.cardWhite }}>{`${t(workspaceTitle(home.plan.workspace))} · ${home.account.name || home.account.email || home.account.role}`}</T>
           </LinearGradient>
         </ImageBackground>
       </View>

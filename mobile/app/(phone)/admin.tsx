@@ -6,6 +6,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { useLocale } from "../../src/i18n";
 import { colors, neon, neonIconTile, space } from "../../src/theme";
+
+const ON_DARK = "#FFFFFF";
+const ON_DARK_MUTED = "#B9B3A7";
 import { Button, Notice, Pan, ScreenState, T } from "../../src/components/ui";
 import { HovinLoader } from "../../src/components/HovinLoader";
 import { Page } from "../../src/screens/surfaces";
@@ -13,27 +16,44 @@ import type { AdminAutonomy, AdminMonitor } from "../../src/api/hovin";
 
 /** Apple-style dashboard accents from the owner's reference (2026-12-29). */
 const AC = {
-  green: "#30D158",
-  greenWash: "rgba(48,209,88,0.14)",
-  greenFrame: "rgba(48,209,88,0.45)",
-  amber: "#FFB020",
-  amberWash: "rgba(255,176,32,0.16)",
-  amberFrame: "rgba(255,176,32,0.5)",
-  greyTile: "rgba(242,238,232,0.08)",
-  greyFrame: "rgba(242,238,232,0.16)",
-  pulse: "#A77BD4",
-  // Raised light-on-black card surfaces (owner direction 2026-12-29): cards
-  // must read as a lighter panel with symbols and icons, not black-on-black.
-  card: "#1B1B22",
-  cardAlt: "#20202A",
-  telemetry: "#1A1824",
-  tileGrey: "rgba(242,238,232,0.16)",
-  tilePurple: "rgba(122,78,156,0.34)",
-  tileGreen: "rgba(48,209,88,0.22)",
-  tileAmber: "rgba(255,176,32,0.22)",
+  // Sand-beige / ivory theme (owner direction 2026-12-29) — dark status ink on
+  // light washes, white cards above the sand ground, no black panels.
+  green: "#1A7F37",
+  greenWash: "rgba(26,127,55,0.12)",
+  greenFrame: "rgba(26,127,55,0.4)",
+  amber: "#8A5A00",
+  amberWash: "rgba(166,124,30,0.16)",
+  amberFrame: "rgba(166,124,30,0.45)",
+  greyTile: "rgba(17,17,17,0.06)",
+  greyFrame: "rgba(17,17,17,0.14)",
+  pulse: neon.purple,
+  card: "#000000",
+  cardAlt: "#000000",
+  telemetry: "#000000",
+  tileGrey: "#0A0A0A",
+  tilePurple: "#0A0A0A",
+  tileGreen: "#0A0A0A",
+  tileAmber: "#0A0A0A",
 } as const;
 
-type Tone = "purple" | "grey" | "green" | "amber";
+/** Neon frames — allowed colours only: purple, yellow, orange, turquoise. */
+const NEON = {
+  purple: { tint: "#BF5AF2", border: "rgba(191,90,242,0.6)", glow: "#BF5AF2" },
+  yellow: { tint: "#FFD60A", border: "rgba(255,214,10,0.55)", glow: "#FFD60A" },
+  orange: { tint: "#FF9F0A", border: "rgba(255,159,10,0.55)", glow: "#FF9F0A" },
+  turquoise: { tint: "#40E0D0", border: "rgba(64,224,208,0.55)", glow: "#40E0D0" },
+} as const;
+
+const frameFor = (key: keyof typeof NEON) => ({
+  borderColor: NEON[key].border,
+  shadowColor: NEON[key].glow,
+  shadowOpacity: 0.42,
+  shadowRadius: 10,
+  shadowOffset: { width: 0, height: 0 },
+  elevation: 4,
+}) as const;
+
+type Tone = "purple" | "grey" | "green" | "amber" | "yellow" | "orange" | "turquoise";
 
 type Metric = {
   id: string;
@@ -46,10 +66,19 @@ type Metric = {
 };
 
 function toneColors(tone: Tone) {
-  if (tone === "green") return { tint: AC.green, bg: AC.tileGreen, border: AC.greenFrame };
-  if (tone === "amber") return { tint: AC.amber, bg: AC.tileAmber, border: AC.amberFrame };
-  if (tone === "grey") return { tint: colors.ink, bg: AC.tileGrey, border: "rgba(242,238,232,0.22)" };
-  return { tint: "#C9A7F0", bg: AC.tilePurple, border: "rgba(122,78,156,0.6)" };
+  if (tone === "green" || tone === "turquoise") return { tint: NEON.turquoise.tint, bg: AC.tileGreen, border: NEON.turquoise.border };
+  if (tone === "amber" || tone === "orange") return { tint: NEON.orange.tint, bg: AC.tileAmber, border: NEON.orange.border };
+  if (tone === "yellow") return { tint: NEON.yellow.tint, bg: AC.tileAmber, border: NEON.yellow.border };
+  if (tone === "grey") return { tint: ON_DARK, bg: AC.tileGrey, border: "rgba(255,255,255,0.22)" };
+  return { tint: NEON.purple.tint, bg: AC.tilePurple, border: NEON.purple.border };
+}
+
+/** Neon frame key for a card tone: same behaviour shares a colour. */
+function frameKey(tone: Tone | undefined): keyof typeof NEON {
+  if (tone === "green" || tone === "turquoise") return "turquoise";
+  if (tone === "amber" || tone === "orange") return "orange";
+  if (tone === "yellow") return "yellow";
+  return "purple";
 }
 
 function initialsOf(name: string) {
@@ -112,7 +141,7 @@ function Sparkline({ primary, secondary }: { primary: number[]; secondary: numbe
     <View style={{ height }} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
       {width > 0 ? (
         <>
-          {renderLine(secondary, "rgba(242,238,232,0.28)", false)}
+          {renderLine(secondary, "rgba(17,17,17,0.22)", false)}
           {renderLine(primary, AC.pulse, true)}
         </>
       ) : null}
@@ -206,8 +235,8 @@ export default function AdminHome() {
   const queue: Metric[] = monitor
     ? [
         { id: "accounts", icon: "people-outline", label: t("admin.accounts"), value: monitor.accounts.pending, tone: "purple", path: deskBase },
-        { id: "listings", icon: "file-tray-outline", label: t("admin.listings"), value: monitor.catalog.pendingReview, tone: "grey", path: `${deskBase}/catalog/review` },
-        { id: "suppliers", icon: "business-outline", label: t("admin.suppliersPending"), value: monitor.suppliers.pending, tone: "green", path: `${deskBase}/suppliers/review` },
+        { id: "listings", icon: "file-tray-outline", label: t("admin.listings"), value: monitor.catalog.pendingReview, tone: "yellow", path: `${deskBase}/catalog/review` },
+        { id: "suppliers", icon: "business-outline", label: t("admin.suppliersPending"), value: monitor.suppliers.pending, tone: "turquoise", path: `${deskBase}/suppliers/review` },
       ]
     : [];
   const pendingTotal = queue.reduce((sum, item) => sum + item.value, 0) + (monitor?.returns.open ?? 0) + etaFailed;
@@ -227,10 +256,10 @@ export default function AdminHome() {
           ? [{ id: "tableware", icon: "restaurant-outline" as const, label: t("admin.tableware"), value: registry!.tableware, tone: "grey" as const, path: `${deskBase}/catalog/review` }]
           : []),
         ...((registry?.foodAndBeverage ?? 0) > 0
-          ? [{ id: "foodBeverage", icon: "nutrition-outline" as const, label: t("admin.foodBeverage"), value: registry!.foodAndBeverage, tone: "green" as const, path: `${deskBase}/catalog/review` }]
+          ? [{ id: "foodBeverage", icon: "nutrition-outline" as const, label: t("admin.foodBeverage"), value: registry!.foodAndBeverage, tone: "orange" as const, path: `${deskBase}/catalog/review` }]
           : []),
         ...((registry?.produceSharePercent ?? 0) > 0
-          ? [{ id: "produceShare", icon: "leaf-outline" as const, label: t("admin.produceShare"), value: registry!.produceSharePercent, suffix: "%", tone: "green" as const, path: `${deskBase}/catalog/review` }]
+          ? [{ id: "produceShare", icon: "leaf-outline" as const, label: t("admin.produceShare"), value: registry!.produceSharePercent, suffix: "%", tone: "orange" as const, path: `${deskBase}/catalog/review` }]
           : []),
         ...((registry?.areas ?? 0) > 0
           ? [{ id: "areas", icon: "grid-outline" as const, label: t("admin.areas"), value: registry!.areas, tone: "purple" as const, path: deskBase }]
@@ -260,9 +289,8 @@ export default function AdminHome() {
           padding: 14,
           borderRadius: 20,
           borderWidth: 1,
-          borderColor: "rgba(122,78,156,0.5)",
           backgroundColor: AC.card,
-          ...neon.glow,
+          ...frameFor(frameKey(item.tone)),
           opacity: pressed ? 0.82 : 1,
           transform: [{ scale: pressed ? 0.97 : 1 }],
         })}
@@ -273,8 +301,8 @@ export default function AdminHome() {
           </View>
           {busy ? <ActivityIndicator size="small" color={colors.blue} /> : <Ionicons name="chevron-forward" size={16} color={colors.muted} />}
         </View>
-        <T kind="title" style={{ fontSize: 26, lineHeight: 30 }}>{String(item.value)}</T>
-        <T kind="caption" tone="muted">{item.label}</T>
+        <T kind="title" style={{ fontSize: 26, lineHeight: 30, color: ON_DARK }}>{String(item.value)}</T>
+        <T kind="caption" tone="muted" style={{ color: ON_DARK_MUTED }}>{item.label}</T>
       </Pressable>
     );
   };
@@ -299,9 +327,8 @@ export default function AdminHome() {
           padding: 13,
           borderRadius: 18,
           borderWidth: 1,
-          borderColor: "rgba(122,78,156,0.42)",
           backgroundColor: AC.cardAlt,
-          ...neon.glow,
+          ...frameFor(frameKey(item.tone)),
           opacity: pressed ? 0.82 : 1,
           transform: [{ scale: pressed ? 0.97 : 1 }],
         })}
@@ -312,8 +339,8 @@ export default function AdminHome() {
           </View>
           {busy ? <ActivityIndicator size="small" color={colors.blue} /> : <Ionicons name="chevron-forward" size={14} color={colors.muted} />}
         </View>
-        <T kind="title" style={{ fontSize: 22, lineHeight: 26 }}>{`${item.value}${item.suffix ?? ""}`}</T>
-        <T kind="caption" tone="muted">{item.label}</T>
+        <T kind="title" style={{ fontSize: 22, lineHeight: 26, color: ON_DARK }}>{`${item.value}${item.suffix ?? ""}`}</T>
+        <T kind="caption" tone="muted" style={{ color: ON_DARK_MUTED }}>{item.label}</T>
       </Pressable>
     );
   };
@@ -331,8 +358,8 @@ export default function AdminHome() {
           tile · avatar (opens Account) · role pill. No name/email noise and no
           separate Account icon. */}
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <Image source={require("../../assets/hv-wordmark.png")} resizeMode="contain" style={{ width: 102, height: 24 }} accessibilityLabel="HOTELS VENDORS" />
-        <View style={{ backgroundColor: colors.cardWhite, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 4 }}>
+        <Image source={require("../../assets/hv-wordmark-dark.png")} resizeMode="contain" style={{ width: 102, height: 24 }} accessibilityLabel="HOTELS VENDORS" />
+        <View style={{ backgroundColor: "#111111", borderRadius: 6, borderWidth: 1, borderColor: "rgba(0,0,0,0.2)", paddingHorizontal: 6, paddingVertical: 4 }}>
           <Image source={require("../../assets/hovin-wordmark.png")} resizeMode="contain" style={{ width: 52, height: 17 }} accessibilityLabel="HOVIN" />
         </View>
         <View style={{ flex: 1 }} />
@@ -348,7 +375,7 @@ export default function AdminHome() {
             <T kind="caption" style={{ color: colors.cardWhite, fontFamily: undefined }}>{initialsOf(accountName)}</T>
           </View>
           {accountRole ? (
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: AC.amberWash, borderWidth: 1, borderColor: "rgba(255,176,32,0.45)" }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: AC.amberWash, borderWidth: 1, borderColor: AC.amberFrame }}>
               <Ionicons name="shield-checkmark" size={11} color={AC.amber} />
               <T kind="caption" style={{ color: AC.amber, fontFamily: undefined, fontSize: 10, letterSpacing: 0.6 }}>{accountRole.toUpperCase()}</T>
             </View>
@@ -373,15 +400,15 @@ export default function AdminHome() {
       {deskError ? <Notice tone="danger">{deskError}</Notice> : null}
 
       {/* Telemetry card with the 7-day pulse */}
-      <Pan style={{ gap: 14, backgroundColor: AC.telemetry, borderColor: "rgba(122,78,156,0.5)" }}>
-        <T kind="caption" tone="muted" style={{ letterSpacing: 1.1, fontFamily: undefined }}>{t("admin.telemetry").toUpperCase()}</T>
+      <Pan style={{ gap: 14, backgroundColor: AC.telemetry, ...frameFor("purple") }}>
+        <T kind="caption" tone="muted" style={{ letterSpacing: 1.1, color: ON_DARK_MUTED }}>{t("admin.telemetry").toUpperCase()}</T>
         <View style={{ flexDirection: "row", gap: 12 }}>
           <View style={{ flex: 1, gap: 3 }}>
-            <T kind="hero" style={{ fontSize: 30, lineHeight: 34 }}>{String(registry?.suppliers ?? 0)}</T>
+            <T kind="hero" style={{ fontSize: 30, lineHeight: 34, color: ON_DARK }}>{String(registry?.suppliers ?? 0)}</T>
             <T kind="caption" tone="muted">{t("admin.suppliers")}</T>
           </View>
           <View style={{ flex: 1, gap: 3 }}>
-            <T kind="hero" style={{ fontSize: 30, lineHeight: 34 }}>{String(registry?.products ?? 0)}</T>
+            <T kind="hero" style={{ fontSize: 30, lineHeight: 34, color: ON_DARK }}>{String(registry?.products ?? 0)}</T>
             <T kind="caption" tone="muted">{t("admin.listingsCatalog")}</T>
           </View>
         </View>
@@ -389,11 +416,11 @@ export default function AdminHome() {
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
             <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: AC.pulse }} />
-            <T kind="caption" tone="muted">{t("admin.pulseOrders")}</T>
+            <T kind="caption" tone="muted" style={{ color: ON_DARK_MUTED }}>{t("admin.pulseOrders")}</T>
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
             <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: "rgba(242,238,232,0.4)" }} />
-            <T kind="caption" tone="muted">{t("admin.pulseAudit")}</T>
+            <T kind="caption" tone="muted" style={{ color: ON_DARK_MUTED }}>{t("admin.pulseAudit")}</T>
           </View>
         </View>
       </Pan>
@@ -412,8 +439,8 @@ export default function AdminHome() {
       {/* ETA failures and returns open pills */}
       <View style={{ flexDirection: "row", gap: 10 }}>
         {([
-          { id: "eta", icon: etaHealthy ? "checkmark-circle" : "alert-circle", label: `${etaFailed} · ${t("admin.eta")}`, value: etaFailed, tone: etaHealthy ? "green" : "amber", path: `${deskBase}/catalog/review` },
-          { id: "returns", icon: "return-down-back", label: `${monitor?.returns.open ?? 0} · ${t("admin.returns")}`, value: monitor?.returns.open ?? 0, tone: "grey", path: deskBase },
+          { id: "eta", icon: etaHealthy ? "checkmark-circle" : "alert-circle", label: `${etaFailed} · ${t("admin.eta")}`, value: etaFailed, tone: etaHealthy ? "turquoise" : "orange", path: `${deskBase}/catalog/review` },
+          { id: "returns", icon: "return-down-back", label: `${monitor?.returns.open ?? 0} · ${t("admin.returns")}`, value: monitor?.returns.open ?? 0, tone: "orange", path: deskBase },
         ] as Array<{ id: string; icon: keyof typeof Ionicons.glyphMap; label: string; value: number; tone: Tone; path: string }>).map((pill) => {
           const colorsFor = toneColors(pill.tone);
           const key = `pill-${pill.id}`;
@@ -434,13 +461,13 @@ export default function AdminHome() {
                 paddingHorizontal: 12,
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: "rgba(122,78,156,0.4)",
                 backgroundColor: AC.card,
+                ...frameFor(frameKey(pill.tone)),
                 opacity: pressed ? 0.82 : 1,
               })}
             >
               <Ionicons name={pill.icon} size={18} color={colorsFor.tint} />
-              <T kind="caption" tone="muted" style={{ flex: 1 }}>{pill.label}</T>
+              <T kind="caption" tone="muted" style={{ flex: 1, color: ON_DARK_MUTED }}>{pill.label}</T>
               {opening === key ? <ActivityIndicator size="small" color={colors.blue} /> : null}
             </Pressable>
           );
@@ -457,7 +484,7 @@ export default function AdminHome() {
       </View>
 
       {/* Exceptions that need a person */}
-      <Pan style={{ gap: space.sm, backgroundColor: AC.cardAlt, borderColor: "rgba(122,78,156,0.4)" }}>
+      <Pan style={{ gap: space.sm, backgroundColor: AC.cardAlt, ...frameFor("yellow") }}>
         <T kind="label" tone="muted">{t("admin.exceptions").toUpperCase()}</T>
         {autonomy === null ? (
           <HovinLoader width={96} />

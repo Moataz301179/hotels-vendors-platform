@@ -9,31 +9,29 @@ import {
   View,
   type ImageSourcePropType,
 } from "react-native";
-import { useLocale } from "../i18n";
 import { launchSequence } from "../launch/timeline";
 import { useReduceMotionPreference } from "../motion";
-import { colors, fonts } from "../theme";
+import { fonts } from "../theme";
 
 /**
- * HOVIN launch surface (owner direction 2026-12-29: the intro shows the HOVIN
- * logo — not the HOTELS VENDORS brand wordmark — with a slow 3D settle).
+ * HOVIN launch sequence on a black screen (owner direction 2026-12-29):
  *
- * One quiet pass over the logo, then the surface dissolves into whatever the
- * session decided (Clerk's own sign-in, or home):
+ *   1. the HOTELS VENDORS lockup fades up in the centre,
+ *   2. the HV logo fades out while the slogan stays,
+ *   3. "LEAPING THE MARKET" is the last thing to fade,
+ *   4. the HOVIN logo appears at its size and remains on the black screen
+ *      until the session is ready, then the surface dissolves.
  *
- *   1. the HOVIN logo fades up from the OLED ground (`strokeLeft` slot),
- *   2. the mark settles out of a perspective tilt (`lockSettle`),
- *   3. one statement line fades up beneath it, when copy exists.
- *
- * No spinner, no tap, no loop. Reduce Motion renders the end state at once.
- * Durations come from `launch/timeline` — do not invent them here.
+ * The whole pass finishes inside 1.5s (well under three seconds). Reduce
+ * Motion shows the HOVIN end state after a short hold. Durations come from
+ * `launch/timeline`.
  */
 
-const WORDMARK: ImageSourcePropType = require("../../assets/hovin-wordmark.png");
-
+const HV_MARK: ImageSourcePropType = require("../../assets/hv-mark.png");
 /** `hovin-wordmark.png` is 900 × 276. */
-const LOCKUP_WIDTH = 248;
-const LOCKUP_HEIGHT = (276 / 900) * LOCKUP_WIDTH;
+const HOVIN_LOGO: ImageSourcePropType = require("../../assets/hovin-wordmark.png");
+const HOVIN_WIDTH = 244;
+const HOVIN_HEIGHT = (276 / 900) * HOVIN_WIDTH;
 
 type Props = {
   /** The session (or the auth timeout) is settled enough to leave the launch surface. */
@@ -43,16 +41,14 @@ type Props = {
 };
 
 export function LaunchSequence({ ready, onHidden }: Props) {
-  const { t } = useLocale();
-  // Launch copy is intentionally not authored yet; an empty statement renders nothing.
-  const quote = t("splash.quote").trim();
   const preference = useReduceMotionPreference();
   const [settled, setSettled] = useState(false);
 
   const fade = useRef(new Animated.Value(1)).current;
-  const reveal = useRef(new Animated.Value(0)).current;
-  const lockSettle = useRef(new Animated.Value(0)).current;
-  const statement = useRef(new Animated.Value(0)).current;
+  const hv = useRef(new Animated.Value(0)).current;
+  const slogan = useRef(new Animated.Value(0)).current;
+  const hovin = useRef(new Animated.Value(0)).current;
+  const hovinScale = useRef(new Animated.Value(0.97)).current;
 
   const onHiddenRef = useRef(onHidden);
   onHiddenRef.current = onHidden;
@@ -61,8 +57,7 @@ export function LaunchSequence({ ready, onHidden }: Props) {
   const handleFirstLayout = useCallback(() => {
     if (nativeSplashHidden.current) return;
     nativeSplashHidden.current = true;
-    // The launch ground is painted: release the native splash on this frame so
-    // there is no static logo flash before the mark appears.
+    // The launch ground is painted: release the native splash on this frame.
     void SplashScreen.hideAsync();
   }, []);
 
@@ -70,49 +65,67 @@ export function LaunchSequence({ ready, onHidden }: Props) {
     if (preference === null) return;
 
     if (preference) {
-      // Reduce Motion: the finished lockup, instantly. Held still, then dissolved.
-      reveal.setValue(1);
-      lockSettle.setValue(1);
-      statement.setValue(1);
+      // Reduce Motion: HOVIN logo end state, held still, then dissolved.
+      hv.setValue(0);
+      slogan.setValue(0);
+      hovin.setValue(1);
+      hovinScale.setValue(1);
       const hold = setTimeout(() => setSettled(true), launchSequence.reduceMotionHold);
       return () => clearTimeout(hold);
     }
 
-    const sequence = Animated.parallel([
-      Animated.timing(reveal, {
-        toValue: 1,
-        duration: launchSequence.strokeLeft.duration,
-        delay: launchSequence.strokeLeft.start,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
-      Animated.timing(lockSettle, {
-        toValue: 1,
-        duration: launchSequence.lockSettle.duration,
-        delay: launchSequence.lockSettle.start,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
-      Animated.timing(statement, {
-        toValue: 1,
-        duration: launchSequence.statement.duration,
-        delay: launchSequence.statement.start,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }),
+    hv.setValue(1);
+    slogan.setValue(1);
+    hovin.setValue(0);
+    hovinScale.setValue(0.97);
+
+    const sequence = Animated.sequence([
+      // 1. HV lockup visible, 2. logo fades out, 3. slogan is last to fade.
+      Animated.parallel([
+        Animated.timing(hv, {
+          toValue: 0,
+          duration: launchSequence.strokeRight.duration,
+          delay: launchSequence.strokeRight.start,
+          easing: Easing.in(Easing.quad),
+          useNativeDriver: true,
+        }),
+        Animated.timing(slogan, {
+          toValue: 0,
+          duration: launchSequence.letters.duration,
+          delay: launchSequence.letters.start,
+          easing: Easing.in(Easing.quad),
+          useNativeDriver: true,
+        }),
+      ]),
+      // 4. HOVIN logo appears and remains.
+      Animated.parallel([
+        Animated.timing(hovin, {
+          toValue: 1,
+          duration: launchSequence.lockSettle.duration,
+          delay: launchSequence.lockSettle.start - launchSequence.letters.start,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(hovinScale, {
+          toValue: 1,
+          duration: launchSequence.lockSettle.duration,
+          delay: launchSequence.lockSettle.start - launchSequence.letters.start,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]),
     ]);
 
     let hold: ReturnType<typeof setTimeout> | undefined;
     sequence.start(({ finished }) => {
       if (!finished) return;
-      // Hold the finished mark for a beat before the surface dissolves.
       hold = setTimeout(() => setSettled(true), launchSequence.hold);
     });
     return () => {
       sequence.stop();
       if (hold) clearTimeout(hold);
     };
-  }, [preference, lockSettle, reveal, statement]);
+  }, [preference, hv, slogan, hovin, hovinScale]);
 
   useEffect(() => {
     if (!settled || !ready) return;
@@ -131,54 +144,38 @@ export function LaunchSequence({ ready, onHidden }: Props) {
     return () => dissolve.stop();
   }, [fade, preference, ready, settled]);
 
-  const revealRise = reveal.interpolate({ inputRange: [0, 1], outputRange: [10, 0] });
-  const statementRise = statement.interpolate({ inputRange: [0, 1], outputRange: [8, 0] });
-  const settleScale = lockSettle.interpolate({ inputRange: [0, 1], outputRange: [1.04, 1] });
-  // 3D settle: the HOVIN mark turns toward the viewer out of a perspective tilt.
-  const settleTiltX = lockSettle.interpolate({ inputRange: [0, 1], outputRange: ["18deg", "0deg"] });
-  const settleTiltY = lockSettle.interpolate({ inputRange: [0, 1], outputRange: ["-14deg", "0deg"] });
-
   return (
     <Animated.View
       onLayout={handleFirstLayout}
       style={[StyleSheet.absoluteFill, styles.ground, { opacity: fade }]}
     >
-      <View style={styles.center}>
-        <View style={styles.markGroup}>
-          <Animated.View
-            accessible
-            accessibilityLabel="HOVIN"
-            style={[
-              styles.lockup,
-              {
-                opacity: reveal,
-                transform: [
-                  { perspective: 900 },
-                  { translateY: revealRise },
-                  { rotateX: settleTiltX },
-                  { rotateY: settleTiltY },
-                  { scale: settleScale },
-                ],
-              },
-            ]}
-          >
-            <Image
-              accessible={false}
-              source={WORDMARK}
-              resizeMode="contain"
-              style={styles.lockupImage}
-            />
-          </Animated.View>
-          {quote ? (
-            <Animated.View
-              style={[styles.statementSlot, { opacity: statement, transform: [{ translateY: statementRise }] }]}
-            >
-              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={styles.statement}>
-                {quote}
-              </Text>
-            </Animated.View>
-          ) : null}
-        </View>
+      <View style={styles.center} pointerEvents="none">
+        {/* HOTELS VENDORS lockup — fades out first, slogan stays behind. */}
+        <Animated.View
+          accessible
+          accessibilityLabel="HOTELS VENDORS"
+          style={[styles.hvRow, { opacity: hv }]}
+        >
+          <Image source={HV_MARK} style={styles.hvMark} resizeMode="contain" accessible={false} />
+          <Text style={styles.hvName}>HOTELS VENDORS</Text>
+        </Animated.View>
+
+        {/* Slogan — the last thing to fade. */}
+        <Animated.View style={[styles.sloganSlot, { opacity: slogan }]}>
+          <Text style={styles.slogan}>LEAPING THE MARKET</Text>
+        </Animated.View>
+
+        {/* HOVIN logo — appears at its size and remains on the black screen. */}
+        <Animated.View
+          accessible
+          accessibilityLabel="HOVIN"
+          style={[
+            styles.hovinSlot,
+            { opacity: hovin, transform: [{ scale: hovinScale }] },
+          ]}
+        >
+          <Image source={HOVIN_LOGO} style={styles.hovinLogo} resizeMode="contain" accessible={false} />
+        </Animated.View>
       </View>
     </Animated.View>
   );
@@ -186,7 +183,7 @@ export function LaunchSequence({ ready, onHidden }: Props) {
 
 const styles = StyleSheet.create({
   ground: {
-    backgroundColor: colors.paper,
+    backgroundColor: "#000000",
     alignItems: "center",
     justifyContent: "center",
     zIndex: 10,
@@ -198,32 +195,44 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "stretch",
   },
-  markGroup: {
-    alignSelf: "stretch",
+  hvRow: {
+    position: "absolute",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  hvMark: {
+    width: 44,
+    height: 52,
+  },
+  hvName: {
+    color: "#FFFFFF",
+    fontFamily: fonts.displayBold,
+    fontSize: 23,
+    fontWeight: "700",
+    letterSpacing: 0.4,
+  },
+  sloganSlot: {
+    position: "absolute",
+    top: "54%",
+    alignSelf: "center",
+  },
+  slogan: {
+    color: "rgba(255,255,255,0.82)",
+    fontFamily: fonts.bodyMedium,
+    fontSize: 11,
+    fontWeight: "600",
+    letterSpacing: 2.2,
+  },
+  hovinSlot: {
+    position: "absolute",
+    width: HOVIN_WIDTH,
+    height: HOVIN_HEIGHT,
     alignItems: "center",
     justifyContent: "center",
   },
-  lockup: {
-    width: LOCKUP_WIDTH,
-    height: LOCKUP_HEIGHT,
-  },
-  lockupImage: {
-    width: LOCKUP_WIDTH,
-    height: LOCKUP_HEIGHT,
-  },
-  statementSlot: {
-    position: "absolute",
-    top: LOCKUP_HEIGHT + 24,
-    left: 32,
-    right: 32,
-    alignItems: "center",
-  },
-  statement: {
-    color: colors.muted,
-    fontFamily: fonts.bodyRegular,
-    fontSize: 13,
-    lineHeight: 18,
-    letterSpacing: 0.2,
-    textAlign: "center",
+  hovinLogo: {
+    width: HOVIN_WIDTH,
+    height: HOVIN_HEIGHT,
   },
 });

@@ -22,36 +22,36 @@ import { Platform, type TextStyle, type ViewStyle } from "react-native";
  * Titles use medium (500) and bold (700).
  */
 export const colors = {
-  /** Page ground — true OLED black. */
-  paper: "#000000",
-  paperDeep: "#000000",
+  /** Page ground — sand beige with generous white space (owner direction 2026-12-29). */
+  paper: "#F2EDE3",
+  paperDeep: "#F2EDE3",
   /** Sunken shade inside the ground (gradient top, wells). */
-  paperMid: "#0E0E10",
-  /** Raised surface — the top step of the ladder. */
-  paperRaised: "#161619",
-  /** Panel fill — one clear step above the ground. */
-  card: "#141416",
-  /** Secondary pan fill when two pans share a screen — ivory from DESIGN.md. */
-  cardWhite: "#F2EEE8",
-  chrome: "#000000",
-  chromeText: "#ffffff",
-  ink: "#ffffff",
+  paperMid: "#EAE4D8",
+  /** Raised white surface — the top step of the light ladder. */
+  paperRaised: "#FAF7F1",
+  /** Panel fill — warm white above the sand ground. */
+  card: "#FAF7F1",
+  /** Pure white pan. */
+  cardWhite: "#FFFFFF",
+  chrome: "#F2EDE3",
+  chromeText: "#111111",
+  ink: "#111111",
   inkOnWhite: "#111111",
-  muted: "#9B9A9A",
-  mutedOnWhite: "#5c5e60",
-  line: "rgba(242,238,232,0.14)",
-  lineSoft: "rgba(242,238,232,0.08)",
+  muted: "#6F685D",
+  mutedOnWhite: "#6F685D",
+  line: "rgba(17,17,17,0.14)",
+  lineSoft: "rgba(17,17,17,0.08)",
   lineOnWhite: "rgba(0,0,0,0.1)",
   /** Fine thin outline frame on pans. */
-  frame: "rgba(242,238,232,0.12)",
+  frame: "rgba(17,17,17,0.16)",
   frameOnWhite: "rgba(0,0,0,0.18)",
-  /** Brand purple — exactly the logo color. */
+  /** HOVIN tick purple — kept for the logo tick and accents. */
   blue: "#7A4E9C",
   blueStrong: "#7A4E9C",
   blueBright: "#7A4E9C",
   onBlue: "#ffffff",
   ice: "#7A4E9C",
-  iceWash: "#0E0E10",
+  iceWash: "#EAE4D8",
   /** Secondary accent — special notifications only (unchanged owner rule). */
   lime: "#C6F34D",
   onLime: "#000000",
@@ -60,12 +60,12 @@ export const colors = {
   onCream: "#000000",
   /** HV action green — the CTA overlay fill. */
   green: "#0A7517",
-  danger: "#e0705c",
-  dangerSoft: "#5a2a24",
+  danger: "#b3261e",
+  dangerSoft: "#f7dcd8",
 } as const;
 
 /** OLED shade wash — near-black steps only, no grey lift. */
-export const paperFade = ["#0A0A0B", "#000000", "#050505", "#000000"] as const;
+export const paperFade = ["#F7F3EC", "#F2EDE3", "#EDE7DC", "#F2EDE3"] as const;
 
 export const space = {
   xs: 4,
@@ -75,20 +75,23 @@ export const space = {
   xl: 32,
 } as const;
 
+/** Apple system font (SF Pro on iOS; system-ui on web; Roboto on Android). */
+const SYSTEM_FONT = Platform.select({ ios: "System", android: "sans-serif", default: "system-ui" }) as string;
+
 export const fonts = {
-  displayRegular: "PlusJakartaSans_400Regular",
-  displayMedium: "PlusJakartaSans_500Medium",
-  displaySemibold: "PlusJakartaSans_600SemiBold",
-  displayBold: "PlusJakartaSans_700Bold",
-  displayExtraBold: "PlusJakartaSans_700Bold",
-  bodyRegular: "PlusJakartaSans_400Regular",
-  bodyMedium: "PlusJakartaSans_500Medium",
-  bodySemibold: "PlusJakartaSans_600SemiBold",
-  bodyBold: "PlusJakartaSans_700Bold",
-  regular: "PlusJakartaSans_400Regular",
-  medium: "PlusJakartaSans_500Medium",
-  semibold: "PlusJakartaSans_600SemiBold",
-  bold: "PlusJakartaSans_700Bold",
+  displayRegular: SYSTEM_FONT,
+  displayMedium: SYSTEM_FONT,
+  displaySemibold: SYSTEM_FONT,
+  displayBold: SYSTEM_FONT,
+  displayExtraBold: SYSTEM_FONT,
+  bodyRegular: SYSTEM_FONT,
+  bodyMedium: SYSTEM_FONT,
+  bodySemibold: SYSTEM_FONT,
+  bodyBold: SYSTEM_FONT,
+  regular: SYSTEM_FONT,
+  medium: SYSTEM_FONT,
+  semibold: SYSTEM_FONT,
+  bold: SYSTEM_FONT,
 } as const;
 
 export const type = {
@@ -144,38 +147,53 @@ export const radius = {
 } as const;
 
 /**
- * Thin neon hairline (owner direction 2026-12-29): the widget frame and icon
- * border carry a faint brand-purple glow — almost invisible on the OLED ground,
- * but always present as a thin layer that separates the polished surfaces.
+ * OLED widget system (owner direction 2026-12-29):
+ * - the page ground stays sand beige with white space;
+ * - boxes/widgets are black OLED panels with white text;
+ * - frames carry a thin animated-look neon radiance, allowed colours only:
+ *   yellow, orange, purple, turquoise. Similar behaviours share a colour,
+ *   variants may use a different neon colour — never a row of mixed neon;
+ * - no light-purple background fills; dark purple is only a layered effect
+ *   under white text.
  */
 export const neon = {
-  /** Widget / pan frame: a thin purple-tinted hairline over the ivory frame. */
-  frame: "rgba(122, 78, 156, 0.42)",
-  /** Icon border: a step brighter so the glyph tile still reads as a frame. */
-  iconFrame: "rgba(122, 78, 156, 0.62)",
-  /** Soft outer bloom for widget frames. */
+  purple: "#BF5AF2",
+  yellow: "#FFD60A",
+  orange: "#FF9F0A",
+  turquoise: "#40E0D0",
+  // Note: literal colours below are confined to this file (theme tokens).
+  frame: "rgba(191,90,242,0.5)",
+  iconFrame: "rgba(191,90,242,0.7)",
   glow: {
-    shadowColor: colors.blue,
-    shadowOpacity: 0.32,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 0 },
-    elevation: 2,
-  } as ViewStyle,
-  /** Slightly stronger bloom for icon tiles and accent cards. */
-  iconGlow: {
-    shadowColor: colors.blue,
-    shadowOpacity: 0.5,
+    shadowColor: "#BF5AF2",
+    shadowOpacity: 0.36,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 0 },
     elevation: 3,
   } as ViewStyle,
+  iconGlow: {
+    shadowColor: "#BF5AF2",
+    shadowOpacity: 0.56,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 0 },
+    elevation: 4,
+  } as ViewStyle,
 } as const;
 
-/** Shared icon tile: purple wash, thin neon outline and its bloom. */
+/** Neon frame helpers for the allowed colours (same behaviour -> same colour). */
+export const neonFrame = (color: string) => ({
+  shadowColor: color,
+  shadowOpacity: 0.36,
+  shadowRadius: 10,
+  shadowOffset: { width: 0, height: 0 },
+  elevation: 3,
+}) as ViewStyle;
+
+/** Shared icon tile: black OLED ground, thin neon outline and its bloom. */
 export const neonIconTile: ViewStyle = {
   alignItems: "center",
   justifyContent: "center",
-  backgroundColor: "rgba(122,78,156,0.16)",
+  backgroundColor: "#0A0A0A",
   borderWidth: 1,
   borderColor: neon.iconFrame,
   ...neon.iconGlow,
@@ -183,7 +201,7 @@ export const neonIconTile: ViewStyle = {
 
 /** Primary pan — charcoal fill + fine thin outline frame with neon hairline. */
 export const panStyle: ViewStyle = {
-  backgroundColor: colors.card,
+  backgroundColor: "#000000",
   borderRadius: radius.lg,
   padding: space.lg,
   borderWidth: 1,

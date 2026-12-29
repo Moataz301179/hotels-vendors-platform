@@ -6,10 +6,10 @@ import type { MessageKey } from "../i18n/messages";
 import { HovinLoader } from "./HovinLoader";
 
 /** The official Hotels Vendors lockup (logo-nav-paper.svg, rasterized 1100 × 254). */
-const wordmark = require("../../assets/hv-wordmark.png");
+const wordmark = require("../../assets/hv-wordmark-dark.png");
 
 type PanSurface = "dark" | "light";
-const PanSurfaceContext = createContext<PanSurface>("dark");
+const PanSurfaceContext = createContext<PanSurface>("light");
 
 export function Wordmark({ width = 132 }: { width?: number }) {
   return (
@@ -57,10 +57,11 @@ export function T({
   const { isRtl } = useLocale();
   const surface = useContext(PanSurfaceContext);
   const onLight = surface === "light";
+  // Dark pans are black OLED with white text; light surfaces use ink.
   const color = tone === "danger" ? colors.danger
     : tone === "chrome" ? colors.chromeText
-      : tone === "muted" ? (onLight ? colors.mutedOnWhite : colors.muted)
-        : (onLight ? colors.inkOnWhite : colors.ink);
+      : tone === "muted" ? (onLight ? colors.mutedOnWhite : "#B9B3A7")
+        : (onLight ? colors.inkOnWhite : "#FFFFFF");
   return (
     <Text
       allowFontScaling
@@ -83,7 +84,7 @@ function ctaFill(tone: "blue" | "chrome" | "quiet") {
     return {
       backgroundColor: "transparent",
       borderWidth: 1,
-      borderColor: colors.frame,
+      borderColor: "rgba(191,90,242,0.4)",
     };
   }
   return { backgroundColor: colors.blue, borderWidth: 0 };
@@ -129,7 +130,7 @@ export function Button({
         style={lightTypeOnBlueFill
           ? onBlueType
           : [typeScale.body, {
-            color: darkTypeOnLightFill ? colors.inkOnWhite : colors.ink,
+            color: darkTypeOnLightFill ? colors.inkOnWhite : surface === "dark" ? "#FFFFFF" : colors.ink,
             fontFamily: fonts.bodyRegular,
             fontWeight: "400",
           }]}
