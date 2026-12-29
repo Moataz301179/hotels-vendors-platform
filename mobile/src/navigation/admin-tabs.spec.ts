@@ -80,29 +80,17 @@ describe("the network desk reads real endpoints", () => {
     expect(deskScreen).toContain('router.replace("/(phone)")');
   });
 
-  it("states the whole registry, not only the pendings", () => {
-    // Owner report 2026-12-29: the desk showed only pending counts, then
-    // operational-table counts (39/17) instead of the register (2,943 products
-    // / 326 suppliers). It must state hotels, the register, the catalogue of
-    // record and executed orders, and every figure must be a tappable card.
-    // Missing counters fall back to zero so a build never crashes on an older server.
+  it("shows only the main totals on the desk, not the category breakups", () => {
+    // Owner direction 2026-12-29: the telemetry card carries the two main
+    // totals (supplier register + catalogue of record). The category breakup
+    // (furniture, tableware, food & beverage, produce %) is not shown at this
+    // level and no percentage appears beside item counts.
     expect(adminScreen).toContain("registry?.products ?? 0");
     expect(adminScreen).toContain("registry?.suppliers ?? 0");
-    expect(adminScreen).toContain("registry?.areas ?? 0");
-    expect(adminScreen).toContain("registry?.furniture ?? 0");
-    expect(adminScreen).toContain("registry?.tableware ?? 0");
-    expect(adminScreen).toContain("registry?.foodAndBeverage ?? 0");
-    expect(adminScreen).toContain("registry?.produceSharePercent ?? 0");
-    expect(adminScreen).toContain('suffix: "%"');
-    expect(adminScreen).toContain("admin.registrySource");
-    // The duplicate "0 approvals waiting" card and the unrequested "orders
-    // executed" count are gone (owner report 2026-12-29).
-    expect(adminScreen).not.toContain("admin.approvals");
-    expect(adminScreen).not.toContain("admin.ordersExecuted");
-    // Category cards render only when the server provides a positive value.
-    expect(adminScreen).toContain("registry?.furniture ?? 0) > 0");
-    expect(adminScreen).toContain("registry?.produceSharePercent ?? 0) > 0");
-    expect(adminScreen).toContain("testID={`admin-metric-${item.id}`}");
+    expect(adminScreen).not.toContain("monitor.registry?.furniture");
+    expect(adminScreen).not.toContain("produceSharePercent");
+    expect(adminScreen).not.toContain('suffix: "%"');
+    expect(adminScreen).not.toContain("admin.registrySource");
   });
 
   it("opens the web desk through the signed handoff, never a bare URL", () => {

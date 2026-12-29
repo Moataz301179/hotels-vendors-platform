@@ -242,32 +242,9 @@ export default function AdminHome() {
     : [];
   const pendingTotal = queue.reduce((sum, item) => sum + item.value, 0) + (monitor?.returns.open ?? 0) + etaFailed;
 
-  // Owner direction 2026-12-29: state the catalogue total and the supplier
-  // register total for certain; the category breakdown (Furniture 544,
-  // Tableware 49, Food & beverage 292, 59% fruit & vegetables) appears only
-  // when the server supplies it, never as a misleading zero.
-  const register: Metric[] = monitor
-    ? [
-        { id: "catalog", icon: "cube-outline", label: t("admin.listingsCatalog"), value: registry?.products ?? 0, tone: "purple", path: `${deskBase}/catalog/review` },
-        { id: "suppliersRegistry", icon: "business-outline", label: t("admin.suppliers"), value: registry?.suppliers ?? 0, tone: "purple", path: `${deskBase}/suppliers/review` },
-        ...((registry?.furniture ?? 0) > 0
-          ? [{ id: "furniture", icon: "home-outline" as const, label: t("admin.furniture"), value: registry!.furniture, tone: "grey" as const, path: `${deskBase}/catalog/review` }]
-          : []),
-        ...((registry?.tableware ?? 0) > 0
-          ? [{ id: "tableware", icon: "restaurant-outline" as const, label: t("admin.tableware"), value: registry!.tableware, tone: "grey" as const, path: `${deskBase}/catalog/review` }]
-          : []),
-        ...((registry?.foodAndBeverage ?? 0) > 0
-          ? [{ id: "foodBeverage", icon: "nutrition-outline" as const, label: t("admin.foodBeverage"), value: registry!.foodAndBeverage, tone: "orange" as const, path: `${deskBase}/catalog/review` }]
-          : []),
-        ...((registry?.produceSharePercent ?? 0) > 0
-          ? [{ id: "produceShare", icon: "leaf-outline" as const, label: t("admin.produceShare"), value: registry!.produceSharePercent, suffix: "%", tone: "orange" as const, path: `${deskBase}/catalog/review` }]
-          : []),
-        ...((registry?.areas ?? 0) > 0
-          ? [{ id: "areas", icon: "grid-outline" as const, label: t("admin.areas"), value: registry!.areas, tone: "purple" as const, path: deskBase }]
-          : []),
-      ]
-    : [];
-
+  // Owner direction 2026-12-29: at this level the desk shows only the main
+  // totals — the supplier register and the catalogue of record are already in
+  // the telemetry card. No category breakup and no percentage on this screen.
   const exceptions = autonomy?.candidates.filter((candidate) => candidate.decision.action === "ESCALATE") ?? [];
 
   const queueCard = (item: Metric) => {
@@ -303,44 +280,6 @@ export default function AdminHome() {
           {busy ? <ActivityIndicator size="small" color={colors.blue} /> : <Ionicons name="chevron-forward" size={16} color={colors.muted} />}
         </View>
         <T kind="title" style={{ fontSize: 26, lineHeight: 30, color: ON_DARK }}>{String(item.value)}</T>
-        <T kind="caption" tone="muted" style={{ color: ON_DARK_MUTED }}>{item.label}</T>
-      </Pressable>
-    );
-  };
-
-  const metricCard = (item: Metric) => {
-    const colorsFor = toneColors(item.tone ?? "purple");
-    const key = `metric-${item.id}`;
-    const busy = opening === key;
-    return (
-      <Pressable
-        key={item.id}
-        accessibilityRole="button"
-        accessibilityLabel={`${item.label}: ${item.value}`}
-        testID={`admin-metric-${item.id}`}
-        disabled={opening !== null}
-        onPress={() => openDesk(item.path, key)}
-        style={({ pressed }) => ({
-          flexBasis: "48%",
-          flexGrow: 0,
-          minHeight: 104,
-          gap: 6,
-          padding: 13,
-          borderRadius: 18,
-          borderWidth: 1,
-          backgroundColor: AC.cardAlt,
-          ...frameFor(frameKey(item.tone)),
-          opacity: pressed ? 0.82 : 1,
-          transform: [{ scale: pressed ? 0.97 : 1 }],
-        })}
-      >
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <View style={{ width: 30, height: 30, borderRadius: 9, alignItems: "center", justifyContent: "center", backgroundColor: colorsFor.bg, borderWidth: 1, borderColor: colorsFor.border }}>
-            <Ionicons name={item.icon} size={15} color={colorsFor.tint} />
-          </View>
-          {busy ? <ActivityIndicator size="small" color={colors.blue} /> : <Ionicons name="chevron-forward" size={14} color={colors.muted} />}
-        </View>
-        <T kind="title" style={{ fontSize: 22, lineHeight: 26, color: ON_DARK }}>{`${item.value}${item.suffix ?? ""}`}</T>
         <T kind="caption" tone="muted" style={{ color: ON_DARK_MUTED }}>{item.label}</T>
       </Pressable>
     );
@@ -473,15 +412,6 @@ export default function AdminHome() {
             </Pressable>
           );
         })}
-      </View>
-
-      {/* Catalogue and register */}
-      <View style={{ gap: 4 }}>
-        <T kind="label" tone="muted">{t("admin.networkSection").toUpperCase()}</T>
-        <T kind="caption" tone="muted">{t("admin.registrySource")}</T>
-      </View>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-        {register.map(metricCard)}
       </View>
 
       {/* Exceptions that need a person */}
