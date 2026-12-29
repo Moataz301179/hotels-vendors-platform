@@ -55,7 +55,7 @@ const CATALOGUE_ITEMS = ["hovin.example.tea", "hovin.example.linen", "hovin.exam
 export function HovinHeroPhones({ catalogProducts }: { catalogProducts: CatalogProduct[] }) {
   const { t } = useLanguage();
   return (
-    <div className={styles.stage}>
+    <div className={styles.stage} data-hv-media>
       <div className={styles.phoneBack}>
         <PhoneShell label="HOVIN receiving camera scanning a delivered item">
           <div className={styles.cameraBody}>

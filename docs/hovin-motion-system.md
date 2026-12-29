@@ -103,3 +103,28 @@ npx vitest run tests/p0/hovin-motion-tokens.spec.ts
   shell mounting and mobile tab/page/work transition wiring.
 - `npx tsc --noEmit`, web vitest (all files), mobile `tsc --noEmit` and mobile
   vitest pass; production build + postbuild gates pass.
+
+## 2026-12-29 — Scroll, cursor, media and micro-interaction pass
+
+- **Scroll progress:** `MotionDirector` renders a fixed 2px `.hv-scroll-progress`
+  line driven by `--hv-scroll-progress` via rAF on window scroll (RTL origin
+  supported; uses existing accent token only).
+- **Scroll reveal:** every top-level `<section>` gets `data-hv-reveal="true"`
+  then `"visible"` via IntersectionObserver as it enters the viewport; sections
+  arriving after a loading boundary are picked up by MutationObserver.
+  Reduced motion renders all visible immediately.
+- **Cursor interactions:** on fine pointers (`(hover: hover) and (pointer: fine)`)
+  `MotionDirector` delegates pointer movement to:
+  - `.btn` / `[data-hv-magnetic]`: capped 4px/3px magnetic pull via
+    `--hv-pull-x/y` with pressed scale feedback;
+  - `[data-hv-tilt]`: capped ±1.6deg pointer tilt.
+- **Media showcase:** `[data-hv-media]` gains capped pointer tilt and a
+  scroll-linked ±12px parallax (`--hv-media-parallax`); applied to the HOVIN
+  phone showcase (`HovinHeroPhones`). Existing homepage hero photos keep their
+  owner-instructed fixed framing (no zoom/pan/tilt).
+- **Micro-interactions:** hover lift on workspace cards and metrics, chip
+  press scale, row/chip/status colour transitions, skeleton pulse; all gated
+  by `prefers-reduced-motion: no-preference` and disabled under reduce motion.
+- Verified in headless Chromium: scroll progress advances (`0` → `0.148`),
+  sections reveal on scroll, `/hovin` button magnetic pull (`2.4px / -1.2px`)
+  and media tilt/parallax transform apply, reduced motion shows all sections.

@@ -22,6 +22,11 @@ describe("shared web/mobile motion layer", () => {
     expect(css).toContain("@media (prefers-reduced-motion: no-preference)");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain("transition: none !important");
+    expect(css).toContain(".hv-scroll-progress");
+    expect(css).toContain("--hv-pull-x");
+    expect(css).toContain("[data-hv-media]");
+    expect(css).toContain("[data-hv-tilt]");
+    expect(css).toContain("@media (hover: hover) and (pointer: fine)");
     // Calm ease-out only: no bounce/spring/overshoot curves in the motion layer.
     const motionLayer = css.replace(/\/\*[\s\S]*?\*\//g, "").slice(css.replace(/\/\*[\s\S]*?\*\//g, "").indexOf(".hv-route-enter"));
     expect(motionLayer).not.toMatch(/spring|bounce|cubic-bezier\([^)]*-0\.|steps\(/i);
@@ -36,6 +41,10 @@ describe("shared web/mobile motion layer", () => {
     expect(director).toContain("MutationObserver");
     expect(director).toContain("IntersectionObserver");
     expect(director).toContain("prefers-reduced-motion: reduce");
+    expect(director).toContain("hv-scroll-progress");
+    expect(director).toContain("data-hv-magnetic");
+    expect(director).toContain("data-hv-media-parallax");
+    expect(director).toContain("data-hv-tilt");
     expect(loading).toContain('aria-busy="true"');
     expect(loading).toContain("hv-skeleton");
   });

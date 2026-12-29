@@ -9036,3 +9036,82 @@ html:has(.hv-notfound-page) > body {
 @media print {
   .hv-motion-ready [data-hv-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* Scroll progress + pointer/media showcase enhancements (2026-12-29).
+   Uses existing accent/border tokens only; no new colours. */
+.hv-scroll-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(var(--hv-scroll-progress, 0));
+  background: var(--accent-primary);
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0.9;
+}
+html[dir="rtl"] .hv-scroll-progress {
+  transform-origin: right center;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn {
+    transform: translate3d(var(--hv-pull-x, 0px), var(--hv-pull-y, 0px), 0);
+    transition: background 0.18s, color 0.18s, border-color 0.18s, transform 140ms cubic-bezier(0.2, 0, 0, 1);
+    will-change: transform;
+  }
+  .btn:hover {
+    transform: translate3d(var(--hv-pull-x, 0px), calc(var(--hv-pull-y, 0px) - 1px), 0);
+  }
+  .btn:active {
+    transform: translate3d(var(--hv-pull-x, 0px), var(--hv-pull-y, 0px), 0) scale(0.985);
+  }
+
+  [data-hv-tilt] {
+    transform: perspective(900px) rotateX(var(--hv-tilt-x, 0deg)) rotateY(var(--hv-tilt-y, 0deg));
+    transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+    will-change: transform;
+  }
+
+  [data-hv-media] {
+    transform:
+      translate3d(0, var(--hv-media-parallax, 0px), 0)
+      perspective(1200px)
+      rotateX(var(--hv-media-tilt-x, 0deg))
+      rotateY(var(--hv-media-tilt-y, 0deg));
+    transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
+    will-change: transform;
+  }
+  [data-hv-media-parallax]:not([data-hv-media]) {
+    transform: translate3d(0, var(--hv-media-parallax, 0px), 0);
+    transition: transform 160ms linear;
+    will-change: transform;
+  }
+
+  /* Micro-interactions: quiet hover lift and press feedback on operational surfaces. */
+  .app-shell a.card,
+  .app-shell .ops-metric {
+    transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease, opacity 180ms ease;
+  }
+  .app-shell a.card:hover,
+  .app-shell .ops-metric:hover {
+    transform: translateY(-2px);
+  }
+  .ops-chip:active,
+  .workspace-status-chip:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-scroll-progress { transform: scaleX(var(--hv-scroll-progress, 0)); }
+  .btn,
+  [data-hv-tilt],
+  [data-hv-media],
+  [data-hv-media-parallax] {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
