@@ -302,7 +302,7 @@ export const hotelsContent: PainLedContent = {
 };
 
 export const suppliersContent: PainLedContent = {
-  image: { src: "/buffet-line.jpg", alt: ["Hotel buffet line with prepared food", "بوفيه فندق بأطعمة جاهزة"] },
+  image: { src: "/hero/source/linen-store.jpeg", alt: ["Linen and housekeeping supplies stocked for hotel orders", "مفروشات ومستلزمات تدبير فندقي مخزنة لطلبات الفنادق"] },
   eyebrow: ["Solutions · Suppliers", "الحلول · الموردون"],
   title: [
     "You quote blind, then compete on price alone.",
@@ -364,7 +364,7 @@ export const suppliersContent: PainLedContent = {
 };
 
 export const carriersContent: PainLedContent = {
-  image: { src: "/src-albatros-marina.webp", alt: ["Marina and waterfront at an Egyptian resort", "مارينا وواجهة مائية في منتجع مصري"] },
+  image: { src: "/hero-entrance.jpg", alt: ["Hotel entrance at night where supplier deliveries arrive", "مدخل فندق ليلًا تصل إليه توريدات الموردين"] },
   eyebrow: ["Solutions · Carriers", "الحلول · الناقلون"],
   title: [
     "The delivery is arranged by phone and proven by nobody.",
@@ -426,7 +426,7 @@ export const carriersContent: PainLedContent = {
 };
 
 export const fundersContent: PainLedContent = {
-  image: { src: "/src-joudyan-restaurant.webp", alt: ["Hotel restaurant interior", "مطعم داخلي في فندق"] },
+  image: { src: "/atelier-people.webp", alt: ["Hotel decision-maker reviewing a procurement dashboard before a funding referral", "صاحب قرار فندقي يراجع لوحة مشتريات قبل إحالة تمويلية"] },
   eyebrow: ["Solutions · Funders", "الحلول · الممولون"],
   title: [
     "The file arrives without the evidence trail.",
@@ -488,7 +488,7 @@ export const fundersContent: PainLedContent = {
 };
 
 export const etaConnectContent: PainLedContent = {
-  image: { src: "/lobby-marble.jpg", alt: ["Marble hotel lobby detail", "تفصيل رخامي في بهو فندق"] },
+  image: { src: "/hero/source/hotel-manager-numbers.jpg", alt: ["Hotel finance manager reviewing procurement figures for electronic invoicing", "مدير مالي فندقي يراجع أرقام المشتريات للفاتورة الإلكترونية"] },
   eyebrow: ["E-invoicing", "الفاتورة الإلكترونية"],
   title: [
     "The invoice arrives cleared, but not matched.",
@@ -547,7 +547,7 @@ export const etaConnectContent: PainLedContent = {
 };
 
 export const securityContent: PainLedContent = {
-  image: { src: "/atelier-lobby.jpg", alt: ["Quiet hotel lobby", "بهو فندق هادئ"] },
+  image: { src: "/category-hotel-technology.webp", alt: ["Connected hotel room systems and tablet secured by role", "أنظمة غرف فندقية متصلة وجهاز لوحي مؤمّن بالصلاحيات"] },
   eyebrow: ["Security overview", "نظرة على الأمان"],
   title: [
     "Access is decided by the record, not the page.",
@@ -605,7 +605,7 @@ export const securityContent: PainLedContent = {
 };
 
 export const gettingStartedContent: PainLedContent = {
-  image: { src: "/catalog/laundry-detergent.jpg", alt: ["Hotel linen and supply room", "غرفة مفروشات ومستلزمات الفندق"] },
+  image: { src: "/hovin-receiving-field.jpg", alt: ["Hotel team member recording a delivery on a phone to start receiving", "عضو فريق فندقي يسجل تسليمًا على الهاتف لبدء الاستلام"] },
   eyebrow: ["Before you join", "قبل الانضمام"],
   title: [
     "Start with the organisation that will do the work.",
@@ -932,7 +932,7 @@ export const supportContent: PainLedContent = {
 };
 
 export const pricingContent: PainLedContent = {
-  image: { src: "/hero-clean.jpeg", alt: ["Hotel entrance detail", "تفصيل مدخل فندق"] },
+  image: { src: "/hero-clean.jpeg", alt: ["Hotel room with a sea view — the goods a hotel procures and maintains", "غرفة فندقية بإطلالة بحرية — السلع التي يشتريها الفندق ويصونها"] },
   eyebrow: ["Commercial terms", "الشروط التجارية"],
   title: [
     "No public price list, because scope changes the work.",
