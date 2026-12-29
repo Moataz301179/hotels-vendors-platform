@@ -172,7 +172,6 @@ export default function AdminHome() {
   const booted = Boolean(monitor || error);
   useEffect(() => {
     navigation.setOptions({
-      headerShown: booted,
       tabBarStyle: booted
         ? { backgroundColor: colors.chrome, borderTopColor: colors.frame, borderTopWidth: 1, height: 58, paddingBottom: 6, paddingTop: 4 }
         : { display: "none" },
@@ -252,8 +251,8 @@ export default function AdminHome() {
         disabled={opening !== null}
         onPress={() => openDesk(item.path, key)}
         style={({ pressed }) => ({
-          flexBasis: "47%",
-          flexGrow: 1,
+          flexBasis: "48%",
+          flexGrow: 0,
           minHeight: 118,
           gap: 8,
           padding: 14,
@@ -291,8 +290,8 @@ export default function AdminHome() {
         disabled={opening !== null}
         onPress={() => openDesk(item.path, key)}
         style={({ pressed }) => ({
-          flexBasis: "47%",
-          flexGrow: 1,
+          flexBasis: "48%",
+          flexGrow: 0,
           minHeight: 104,
           gap: 6,
           padding: 13,
@@ -325,27 +324,29 @@ export default function AdminHome() {
 
   return (
     <Page testID="screen-admin" refreshing={refreshing} onRefresh={() => void load()}>
-      {/* Identity header: HOVIN logo + account + role chip, opens /account. */}
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-        <View style={{ backgroundColor: colors.cardWhite, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 }}>
-          <Image source={require("../../assets/hovin-wordmark.png")} resizeMode="contain" style={{ width: 72, height: 22 }} accessibilityLabel="HOVIN" />
+      {/* Single header row from the owner's reference: brand lockup · HOVIN
+          tile · avatar (opens Account) · role pill. No name/email noise and no
+          separate Account icon. */}
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <Image source={require("../../assets/hv-wordmark.png")} resizeMode="contain" style={{ width: 102, height: 24 }} accessibilityLabel="HOTELS VENDORS" />
+        <View style={{ backgroundColor: colors.cardWhite, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 4 }}>
+          <Image source={require("../../assets/hovin-wordmark.png")} resizeMode="contain" style={{ width: 52, height: 17 }} accessibilityLabel="HOVIN" />
         </View>
+        <View style={{ flex: 1 }} />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${t("nav.account")}: ${accountName}`}
+          accessibilityLabel={`${t("nav.account")}: ${accountName} ${accountEmail}`}
           testID="admin-identity"
           onPress={() => router.push("/account")}
-          style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 8 }}
+          hitSlop={8}
+          style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 8, opacity: pressed ? 0.7 : 1 })}
         >
-          <View style={{ width: 34, height: 34, borderRadius: 17, alignItems: "center", justifyContent: "center", backgroundColor: AC.greyTile, borderWidth: 1, borderColor: AC.greyFrame }}>
-            <T kind="caption" style={{ color: colors.ink, fontFamily: undefined }}>{initialsOf(accountName)}</T>
-          </View>
-          <View style={{ flex: 1, gap: 1 }}>
-            <T kind="caption" style={{ color: colors.ink }}>{accountName}</T>
-            <T kind="caption" tone="muted">{accountEmail}</T>
+          <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: AC.greyTile, borderWidth: 1, borderColor: "rgba(242,238,232,0.22)" }}>
+            <T kind="caption" style={{ color: colors.cardWhite, fontFamily: undefined }}>{initialsOf(accountName)}</T>
           </View>
           {accountRole ? (
-            <View style={{ paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: "rgba(255,176,32,0.16)", borderWidth: 1, borderColor: "rgba(255,176,32,0.4)" }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: AC.amberWash, borderWidth: 1, borderColor: "rgba(255,176,32,0.45)" }}>
+              <Ionicons name="shield-checkmark" size={11} color={AC.amber} />
               <T kind="caption" style={{ color: AC.amber, fontFamily: undefined, fontSize: 10, letterSpacing: 0.6 }}>{accountRole.toUpperCase()}</T>
             </View>
           ) : null}
@@ -354,7 +355,7 @@ export default function AdminHome() {
 
       {/* Title + health pill */}
       <View style={{ gap: 10 }}>
-        <T kind="hero" style={{ fontSize: 32, lineHeight: 37 }}>{t("admin.title")}</T>
+        <T kind="hero" style={{ fontSize: 34, lineHeight: 40, letterSpacing: -0.9 }}>{t("admin.title")}</T>
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: etaHealthy ? AC.greenWash : AC.amberWash, borderWidth: 1, borderColor: etaHealthy ? AC.greenFrame : AC.amberFrame }}>
             <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: etaHealthy ? AC.green : AC.amber }} />

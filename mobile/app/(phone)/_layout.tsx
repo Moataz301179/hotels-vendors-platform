@@ -135,6 +135,10 @@ export default function PhoneLayout() {
           options={{
             title: t(tab.titleKey),
             href: tab.visible ? undefined : null,
+            // The network desk draws its own single header row (brand lockup,
+            // HOVIN tile, avatar, role pill) — no duplicate tab header and no
+            // separate Account icon (owner direction 2026-12-29).
+            ...(tab.name === "admin" ? { headerShown: false } : {}),
             tabBarIcon: tabIcon(tab.on, tab.off),
             tabBarBadge: tab.badge,
           }}
