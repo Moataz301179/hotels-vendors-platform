@@ -21,7 +21,8 @@ import { motionDuration, useReduceMotion } from "../../src/motion";
  * Hotel receivers get Receipts → Inspection → Variances → AP handoff
  * (procurement/finance terminology, not consumer labels). Supplier and carrier
  * workspaces keep their own operational states, never a consumer catalogue
- * taxonomy. Account stays reachable as a header action, not a tab.
+ * taxonomy. Account stays reachable as a header action, not a tab; signing
+ * out lives inside Account (owner direction 2026-12-29), never beside it.
  */
 export default function PhoneLayout() {
   const phone = usePhoneContext();
@@ -110,24 +111,6 @@ export default function PhoneLayout() {
               <Ionicons name="person-circle-outline" size={20} color={colors.chromeText} />
               <Text style={{ color: colors.chromeText, fontFamily: fonts.bodyMedium, fontSize: 12 }}>
                 {t("nav.account")}
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => { void phone.signOut().catch(() => undefined).finally(() => router.replace("/sign-in")); }}
-              accessibilityRole="button"
-              accessibilityLabel={t("action.signOut")}
-              testID="header-sign-out"
-              hitSlop={8}
-              style={({ pressed }) => ({
-                minHeight: 44,
-                paddingHorizontal: 6,
-                alignItems: "center",
-                justifyContent: "center",
-                opacity: pressed ? 0.6 : 1,
-              })}
-            >
-              <Text style={{ color: colors.chromeText, fontFamily: fonts.bodyMedium, fontSize: 12 }}>
-                {t("action.signOut")}
               </Text>
             </Pressable>
           </View>

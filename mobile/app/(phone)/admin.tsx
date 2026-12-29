@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Image, Linking, Pressable, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useNavigation, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { usePhoneContext } from "../../src/session/usePhone";
 import { useLocale } from "../../src/i18n";
@@ -138,6 +138,7 @@ function Sparkline({ primary, secondary }: { primary: number[]; secondary: numbe
 export default function AdminHome() {
   const phone = usePhoneContext();
   const router = useRouter();
+  const navigation = useNavigation();
   const { t } = useLocale();
   const [monitor, setMonitor] = useState<AdminMonitor | null>(null);
   const [autonomy, setAutonomy] = useState<AdminAutonomy | null>(null);
@@ -164,6 +165,19 @@ export default function AdminHome() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // While the desk is still loading, hide the tab header and tab bar so the
+  // launch surface is only the HOVIN mark — no Account or Sign out controls
+  // floating above the loader (owner report 2026-12-29).
+  const booted = Boolean(monitor || error);
+  useEffect(() => {
+    navigation.setOptions({
+      headerShown: booted,
+      tabBarStyle: booted
+        ? { backgroundColor: colors.chrome, borderTopColor: colors.frame, borderTopWidth: 1, height: 58, paddingBottom: 6, paddingTop: 4 }
+        : { display: "none" },
+    });
+  }, [booted, navigation]);
 
   const deskBase = phone.home?.plan.deskPath || "/admin";
   const openDesk = useCallback(

@@ -58,7 +58,14 @@ describe("the network desk reads real endpoints", () => {
     // Owner report 2026-12-29: the admin desk had no clickable action and no
     // way to see the signed-in account or leave it.
     expect(layout).toContain('testID="header-account"');
-    expect(layout).toContain('testID="header-sign-out"');
+    // Sign out lives inside Account, not beside it in the header (owner
+    // direction 2026-12-29).
+    expect(layout).not.toContain('testID="header-sign-out"');
+    const surfaces = readFileSync("src/screens/surfaces.tsx", "utf8");
+    expect(surfaces).toContain('testID="sign-out"');
+    // Booting the desk shows only the HOVIN mark: header and tab bar hidden.
+    expect(adminScreen).toContain("navigation.setOptions");
+    expect(adminScreen).toContain('tabBarStyle: booted');
     expect(adminScreen).toContain("phone.home?.account.email");
     expect(adminScreen).toContain("testID={`admin-queue-${item.id}`}");
     expect(adminScreen).toContain('testID="admin-sign-out"');

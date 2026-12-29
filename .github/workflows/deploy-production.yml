@@ -83,6 +83,11 @@ jobs:
       name: production
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Depth 2 gives the schema-change gate its parent commit without a
+          # network fetch at script time; a depth-1 clone made `git rev-parse
+          # HEAD^` fail the whole deploy when the follow-up fetch flaked.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci --legacy-peer-deps
@@ -119,8 +124,11 @@ jobs:
           # No confirmation supplied: this is an automatic push deploy. It is
           # allowed only when the push changed nothing under prisma/. A schema
           # change always requires a person to confirm a restorable backup.
-          git fetch --no-tags --depth=2 origin main >/dev/null 2>&1 || true
           base="$(git rev-parse HEAD^ 2>/dev/null || true)"
+          if [ -z "$base" ]; then
+            git fetch --no-tags --depth=2 origin "${GITHUB_SHA:-main}" >/dev/null 2>&1 || true
+            base="$(git rev-parse HEAD^ 2>/dev/null || true)"
+          fi
           if [ -z "$base" ]; then
             echo "Refusing: cannot determine the previous commit for a schema check." >&2
             exit 1
