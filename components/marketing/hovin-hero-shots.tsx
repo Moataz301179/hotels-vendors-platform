@@ -1,10 +1,10 @@
-import Image from "next/image";
 import styles from "./hovin-page.module.css";
+import { ApplePhone } from "./hovin-tour";
 
 /**
- * Real captures from the built HOVIN iOS app (owner direction 2026-12-29).
- * No HTML phone UI is drawn here: each bezel only holds a screenshot image.
- * Captured from the HOVIN review build with sample data.
+ * Real captures from the built HOVIN iOS app (owner direction 2026-12-29),
+ * placed in Apple iPhone device frames. No HTML phone UI is drawn here: each
+ * frame only holds a screenshot image, captured with sample data.
  */
 const SHOTS = [
   {
@@ -29,20 +29,14 @@ export function HovinHeroShots() {
     <figure style={{ margin: 0 }}>
       <div className={styles.heroShots}>
         {SHOTS.map((shot) => (
-          <div
+          <ApplePhone
             key={shot.src}
-            className={`${styles.bezel} ${shot.main ? styles.bezelMain : styles.bezelSide}`}
-          >
-            <Image
-              src={shot.src}
-              alt={shot.alt}
-              width={600}
-              height={1304}
-              priority={shot.main}
-              sizes="(max-width: 680px) 32vw, 200px"
-              className={styles.screen}
-            />
-          </div>
+            src={shot.src}
+            alt={shot.alt}
+            sizes="(max-width: 680px) 32vw, 196px"
+            priority={shot.main}
+            className={`${styles.heroDevice} ${shot.main ? styles.heroDeviceMain : styles.heroDeviceSide}`}
+          />
         ))}
       </div>
       <figcaption className={styles.caption}>

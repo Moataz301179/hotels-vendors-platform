@@ -1,17 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import styles from "./hovin-page.module.css";
 
 /**
  * Split-screen HOVIN tour (owner direction 2026-12-29).
  *
- * Medium widget cards in the HOVIN app palette select a real capture from the
- * built iOS app. Selection responds on press, the active card highlight and
- * the detail panel move with springs (interruptible, never locked), and
- * Reduce Motion swaps panels without travel.
+ * Each card carries the real capture of that app screen — no text-only cards.
+ * Cards fade and lift into place while scrolling; the card that crosses the
+ * middle of the viewport (or is clicked) becomes active, and the Apple iPhone
+ * frame beside it springs to the matching screen.
  */
 
 type IconName = "hotel" | "receiving" | "orders" | "catalog" | "supplier";
@@ -102,8 +102,8 @@ const TAP = { type: "spring" as const, stiffness: 520, damping: 30 };
 
 function TourIcon({ name }: { name: IconName }) {
   const common = {
-    width: 20,
-    height: 20,
+    width: 16,
+    height: 16,
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
@@ -155,6 +155,120 @@ function TourIcon({ name }: { name: IconName }) {
   );
 }
 
+/** Apple iPhone frame drawn in CSS around a real HOVIN capture. */
+export function ApplePhone({
+  src,
+  alt,
+  sizes,
+  priority = false,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <div className={`${styles.device} ${className}`}>
+      <span className={styles.deviceLeftButton} aria-hidden="true" />
+      <span className={styles.deviceRightButton} aria-hidden="true" />
+      <div className={styles.deviceScreen}>
+        <span className={styles.deviceIsland} aria-hidden="true" />
+        <Image
+          src={src}
+          alt={alt}
+          width={600}
+          height={1304}
+          sizes={sizes}
+          priority={priority}
+          className={styles.deviceShot}
+        />
+      </div>
+    </div>
+  );
+}
+
+function TourCard({
+  screen,
+  index,
+  active,
+  onSelect,
+  onKeyDown,
+  id,
+  reduceMotion,
+}: {
+  screen: TourScreen;
+  index: number;
+  active: boolean;
+  onSelect: (index: number) => void;
+  onKeyDown: (event: KeyboardEvent<HTMLButtonElement>, index: number) => void;
+  id: string;
+  reduceMotion: boolean | null;
+}) {
+  const ref = useRef<HTMLButtonElement>(null);
+  // The card crossing the middle band of the viewport becomes the active one,
+  // so scrolling down the list plays the matching phone screen (owner
+  // direction 2026-12-29).
+  const inView = useInView(ref, { margin: "-42% 0px -42% 0px" });
+
+  useEffect(() => {
+    if (inView) onSelect(index);
+  }, [inView, index, onSelect]);
+
+  return (
+    <motion.button
+      ref={ref}
+      id={`${id}-tab-${index}`}
+      type="button"
+      role="tab"
+      aria-selected={active}
+      aria-controls={`${id}-panel`}
+      tabIndex={active ? 0 : -1}
+      className={`${styles.option} ${active ? styles.optionActive : ""}`}
+      onClick={() => onSelect(index)}
+      onKeyDown={(event) => onKeyDown(event, index)}
+      initial={reduceMotion ? false : { opacity: 0, y: 26, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-8%" }}
+      whileTap={reduceMotion ? undefined : { scale: 0.975 }}
+      transition={reduceMotion ? { duration: 0 } : SPRING}
+    >
+      {active ? (
+        <motion.span
+          layoutId={`${id}-highlight`}
+          className={styles.optionHighlight}
+          transition={reduceMotion ? { duration: 0 } : SPRING}
+        />
+      ) : null}
+      <span className={styles.optionThumb}>
+        <span className={styles.device}>
+          <span className={styles.deviceScreen}>
+            <Image
+              src={screen.shot}
+              alt=""
+              width={600}
+              height={1304}
+              sizes="92px"
+              className={styles.deviceShot}
+            />
+          </span>
+        </span>
+      </span>
+      <span className={styles.optionBody}>
+        <span className={styles.optionMeta}>
+          <span className={styles.optionIndex}>{screen.code}</span>
+          <span className={styles.optionIcon}>
+            <TourIcon name={screen.icon} />
+          </span>
+        </span>
+        <span className={styles.optionTitle}>{screen.tab}</span>
+        <span className={styles.optionCopy}>{screen.short}</span>
+      </span>
+    </motion.button>
+  );
+}
+
 export function HovinTour() {
   const [active, setActive] = useState(0);
   const id = useId();
@@ -182,48 +296,25 @@ export function HovinTour() {
             <h2 id={`${id}-title`}>Five product views. One network.</h2>
           </div>
           <p>
-            Pick a card to open that view in the built app. Every screen below is a capture from the HOVIN iOS app,
-            not a drawing.
+            Scroll the cards or tap one: the iPhone shows that view from the built HOVIN app. Every screen is a real
+            capture, not a drawing.
           </p>
         </header>
 
         <div className={styles.tourGrid}>
           <div className={styles.options} role="tablist" aria-label="HOVIN app views">
-            {SCREENS.map((item, index) => {
-              const selected = active === index;
-              return (
-                <motion.button
-                  id={`${id}-tab-${index}`}
-                  key={item.code}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls={`${id}-panel`}
-                  tabIndex={selected ? 0 : -1}
-                  className={`${styles.option} ${selected ? styles.optionActive : ""}`}
-                  onClick={() => setActive(index)}
-                  onKeyDown={(event) => handleKeyDown(event, index)}
-                  whileTap={reduceMotion ? undefined : { scale: 0.97 }}
-                  transition={TAP}
-                >
-                  {selected ? (
-                    <motion.span
-                      layoutId={`${id}-highlight`}
-                      className={styles.optionHighlight}
-                      transition={reduceMotion ? { duration: 0 } : SPRING}
-                    />
-                  ) : null}
-                  <span className={styles.optionMeta}>
-                    <span className={styles.optionIndex}>{item.code}</span>
-                    <span className={styles.optionIcon}>
-                      <TourIcon name={item.icon} />
-                    </span>
-                  </span>
-                  <span className={styles.optionTitle}>{item.tab}</span>
-                  <span className={styles.optionCopy}>{item.short}</span>
-                </motion.button>
-              );
-            })}
+            {SCREENS.map((item, index) => (
+              <TourCard
+                key={item.code}
+                screen={item}
+                index={index}
+                active={active === index}
+                onSelect={setActive}
+                onKeyDown={handleKeyDown}
+                id={id}
+                reduceMotion={reduceMotion}
+              />
+            ))}
           </div>
 
           <div
@@ -237,21 +328,17 @@ export function HovinTour() {
               <motion.div
                 key={screen.code}
                 className={styles.panelShot}
-                initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -12, scale: 0.985 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -14, scale: 0.97 }}
                 transition={reduceMotion ? { duration: 0 } : SPRING}
               >
-                <div className={styles.panelBezel}>
-                  <Image
-                    src={screen.shot}
-                    alt={screen.alt}
-                    width={600}
-                    height={1304}
-                    sizes="(max-width: 680px) 70vw, 184px"
-                    className={styles.screen}
-                  />
-                </div>
+                <ApplePhone
+                  src={screen.shot}
+                  alt={screen.alt}
+                  sizes="(max-width: 680px) 104px, 236px"
+                  className={styles.panelDevice}
+                />
               </motion.div>
             </AnimatePresence>
 
@@ -259,10 +346,10 @@ export function HovinTour() {
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={screen.code}
-                  style={{ display: "grid", gap: 10 }}
-                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                  style={{ display: "grid", gap: 8 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
                   transition={reduceMotion ? { duration: 0 } : SPRING}
                 >
                   <p className={styles.panelEyebrow}>{`${screen.code} · ${screen.eyebrow}`}</p>

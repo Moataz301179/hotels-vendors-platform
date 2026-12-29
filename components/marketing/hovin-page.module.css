@@ -1,7 +1,7 @@
 /* HOVIN page — same palette as the HOVIN app (owner direction 2026-12-29):
    OLED black ground, #141416 panels, ivory hairlines, purple #7A4E9C accent.
-   Medium widget cards replace the washed-out light cards; real app captures
-   replace the hand-built phone mockups. */
+   Real captures from the built iOS app sit in Apple iPhone device frames.
+   Images — never HTML phone UI — carry the product story. */
 
 .page {
   --hg-ground: #000000;
@@ -74,9 +74,8 @@
 
 .wordmark {
   display: block;
-  width: min(100%, 232px);
+  width: min(100%, 236px);
   height: auto;
-  border-radius: 10px;
 }
 
 .heroTitle {
@@ -140,7 +139,6 @@
 
 .ctaPrimary:focus-visible,
 .ctaGhost:focus-visible,
-.widget:focus-visible,
 .option:focus-visible {
   outline: 2px solid var(--hg-ivory);
   outline-offset: 2px;
@@ -176,46 +174,98 @@
   line-height: 1.45;
 }
 
-/* Real app captures in clean device bezels — no fake UI drawn over them. */
+/* ── Apple iPhone device frame ────────────────────────────────────────── */
+
+.device {
+  position: relative;
+  padding: 4px;
+  border-radius: 46px;
+  background: linear-gradient(150deg, #3d3d42 0%, #1d1d20 30%, #2e2e33 55%, #0f0f11 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 238, 232, 0.24),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.9),
+    0 30px 70px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(122, 78, 156, 0.34),
+    0 0 26px rgba(122, 78, 156, 0.18);
+}
+
+.deviceLeftButton,
+.deviceRightButton {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #3a3a3f, #1a1a1d);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.deviceLeftButton {
+  left: -3px;
+  top: 22%;
+  height: 44px;
+}
+
+.deviceRightButton {
+  right: -3px;
+  top: 28%;
+  height: 58px;
+}
+
+.deviceScreen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 42px;
+  background: #000;
+}
+
+.deviceIsland {
+  position: absolute;
+  z-index: 3;
+  top: 9px;
+  left: 50%;
+  width: 31%;
+  height: 4.6%;
+  min-height: 10px;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+  box-shadow: inset 0 0 0 1px rgba(242, 238, 232, 0.06);
+}
+
+.deviceShot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 42px;
+  background: var(--hg-ground);
+}
+
+/* Hero captures in Apple device frames — no fake UI over the screenshots. */
 .heroShots {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
 }
 
-.bezel {
-  flex: 0 1 176px;
+.heroDevice {
+  flex: 0 1 172px;
   min-width: 0;
-  padding: 7px;
-  border: 1px solid rgba(122, 78, 156, 0.36);
-  border-radius: 30px;
-  background: var(--hg-shade);
-  box-shadow: var(--hg-neon), 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
-.bezelMain {
-  flex-basis: 200px;
+.heroDeviceMain {
+  flex-basis: 196px;
   z-index: 1;
 }
 
-.bezelSide {
-  transform: translateY(18px) scale(0.94);
-  opacity: 0.92;
-}
-
-.screen {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 23px;
-  background: var(--hg-ground);
+.heroDeviceSide {
+  transform: translateY(22px) scale(0.93);
+  opacity: 0.94;
 }
 
 .caption {
   max-width: 56ch;
-  margin: 14px 0 0;
+  margin: 16px auto 0;
   color: var(--hg-muted);
   font-size: 12px;
   line-height: 1.6;
@@ -246,6 +296,8 @@
   border-radius: 12px;
   background: var(--hg-purple-wash);
   color: var(--hg-purple);
+  font-size: 14px;
+  font-weight: 700;
   box-shadow: 0 0 16px rgba(122, 78, 156, 0.32);
 }
 
@@ -293,41 +345,39 @@
   line-height: 1.7;
 }
 
-/* ── Split-screen tour ────────────────────────────────────────────────── */
+/* ── Split-screen tour: image cards drive the phone screen ────────────── */
 
 .tourGrid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 24px;
+  align-items: start;
 }
 
 .options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  align-content: start;
+  gap: 14px;
 }
 
 .option {
   position: relative;
   display: grid;
-  min-height: 104px;
-  gap: 6px;
-  align-content: start;
-  padding: 16px;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
   overflow: hidden;
   border: 1px solid rgba(122, 78, 156, 0.32);
-  border-radius: 18px;
+  border-radius: 20px;
   background: var(--hg-surface);
   color: var(--hg-ink);
   text-align: start;
   cursor: pointer;
   box-shadow: var(--hg-neon);
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
-.option:hover { border-color: rgba(242, 238, 232, 0.24); }
+.option:hover { border-color: rgba(242, 238, 232, 0.28); }
 
 .optionActive {
   border-color: var(--hg-purple);
@@ -337,9 +387,13 @@
 .optionHighlight {
   position: absolute;
   inset: 0;
-  border-radius: 18px;
-  background: linear-gradient(160deg, rgba(122, 78, 156, 0.28), rgba(122, 78, 156, 0.12));
+  border-radius: 20px;
+  background: linear-gradient(150deg, rgba(122, 78, 156, 0.3), rgba(122, 78, 156, 0.1));
   z-index: 0;
+}
+
+.optionCard {
+  display: contents;
 }
 
 .option > *:not(.optionHighlight) {
@@ -347,11 +401,36 @@
   z-index: 1;
 }
 
+.optionThumb {
+  display: block;
+  width: 92px;
+}
+
+.optionThumb .deviceScreen,
+.optionThumb .deviceShot {
+  border-radius: 15px;
+}
+
+.optionThumb .deviceIsland {
+  min-height: 4px;
+  top: 3px;
+}
+
+.optionThumb .deviceLeftButton,
+.optionThumb .deviceRightButton {
+  display: none;
+}
+
+.optionBody {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
 .optionMeta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .optionIndex {
@@ -363,18 +442,19 @@
 }
 
 .optionIcon {
+  display: inline-flex;
   color: var(--hg-purple);
 }
 
 .optionActive .optionIndex,
 .optionActive .optionIcon {
-  color: var(--hg-ink);
+  color: var(--hg-ivory);
 }
 
 .optionTitle {
   margin: 0;
   color: var(--hg-ink);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -382,19 +462,22 @@
 .optionCopy {
   margin: 0;
   color: var(--hg-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
 .panel {
+  position: sticky;
+  top: 24px;
   display: grid;
-  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
-  gap: 22px;
-  align-items: center;
-  padding: 20px;
+  gap: 16px;
+  justify-items: center;
+  padding: 24px 22px 22px;
   border: 1px solid rgba(122, 78, 156, 0.32);
-  border-radius: 24px;
-  background: var(--hg-shade);
+  border-radius: 26px;
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(122, 78, 156, 0.16) 0%, rgba(122, 78, 156, 0) 70%),
+    var(--hg-shade);
   box-shadow: var(--hg-neon);
   overflow: hidden;
 }
@@ -402,22 +485,19 @@
 .panelShot {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
-.panelBezel {
-  width: min(100%, 184px);
-  padding: 7px;
-  border: 1px solid rgba(122, 78, 156, 0.36);
-  border-radius: 30px;
-  background: var(--hg-surface);
-  box-shadow: var(--hg-neon), 0 20px 50px rgba(0, 0, 0, 0.5);
+.panelDevice {
+  width: min(100%, 236px);
 }
 
 .panelCopy {
   display: grid;
-  gap: 10px;
-  align-content: center;
-  min-width: 0;
+  gap: 8px;
+  width: 100%;
+  max-width: 40ch;
+  align-content: start;
 }
 
 .panelEyebrow {
@@ -434,10 +514,10 @@
   margin: 0;
   color: var(--hg-ink);
   font-family: var(--font-heading);
-  font-size: clamp(22px, 2.2vw, 28px);
+  font-size: clamp(21px, 2vw, 27px);
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1.15;
+  line-height: 1.16;
   text-wrap: balance;
 }
 
@@ -450,7 +530,7 @@
 
 .facts {
   display: grid;
-  gap: 8px;
+  gap: 7px;
   margin: 6px 0 0;
   padding: 0;
   list-style: none;
@@ -550,7 +630,6 @@
 
 @media (max-width: 1020px) {
   .heroGrid,
-  .tourGrid,
   .installGrid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -558,6 +637,51 @@
   .sectionHead {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
+  }
+
+  .tourGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .panel {
+    order: -1;
+    top: 8px;
+    z-index: 4;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    justify-items: stretch;
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .panelShot {
+    width: auto;
+  }
+
+  .panelDevice {
+    width: 104px;
+  }
+
+  .panelCopy {
+    max-width: none;
+  }
+
+  .panelCopy h3 {
+    font-size: 17px;
+  }
+
+  .panelCopy p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 12px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .facts {
+    display: none;
   }
 }
 
@@ -575,26 +699,25 @@
     gap: 8px;
   }
 
-  .bezel {
-    flex-basis: 150px;
+  .heroDevice {
+    flex-basis: 145px;
   }
 
-  .bezelMain {
-    flex-basis: 166px;
+  .heroDeviceMain {
+    flex-basis: 164px;
   }
 
   .heroFacts {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .options {
-    grid-template-columns: minmax(0, 1fr);
+  .option {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
   }
 
-  .panel {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: start;
+  .optionThumb {
+    width: 76px;
   }
 
   .qrCard {

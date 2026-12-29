@@ -24,7 +24,7 @@ export default function HovinDownloadPage() {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <Image
-                src="/brand/hovin/wordmark-purple.png"
+                src="/brand/hovin/hovin-logo.png"
                 alt="HOVIN"
                 width={280}
                 height={86}
