@@ -1,23 +1,25 @@
 import { NextResponse } from "next/server";
 import { getActor } from "@/lib/v2-auth";
 import { buildSolverBudgetBriefs } from "@/lib/procurement/solver/budget-brief";
+import { resolveSolverBriefScope } from "@/lib/procurement/solver/scope";
 
 /**
  * Solver — department budget / open-commitment / approval-threshold briefs.
  *
- * Read-only. HOTEL users see commitments scoped to their own property when a
- * hotelId is present; department budgets are tenant-level (DepartmentBudget has
- * no hotel column). ADMIN sees tenant-wide commitments. Tenant-scoped.
+ * Read-only. A property-bound HOTEL actor sees commitments scoped to that
+ * property; department budgets are tenant-level (DepartmentBudget has no hotel
+ * column). ADMIN sees tenant-wide commitments. Tenant-scoped. A hotel role with
+ * no property binding is refused unless it is an authorised multi-property role
+ * (resolveSolverBriefScope).
  */
 export async function GET() {
   const actor = await getActor();
-  if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
-  if (!["HOTEL", "ADMIN"].includes(actor.platformRole)) {
-    return NextResponse.json({ error: "SOLVER_ROLE_REQUIRED", detail: "Only HOTEL or ADMIN reads budget briefs." }, { status: 403 });
+  const scope = resolveSolverBriefScope(actor);
+  if (!scope.ok) {
+    return NextResponse.json({ error: scope.error, detail: scope.detail }, { status: scope.status });
   }
-  const hotelId = actor.platformRole === "HOTEL" ? actor.hotelId ?? null : null;
   try {
-    const result = await buildSolverBudgetBriefs({ tenantId: actor.tenantId, hotelId });
+    const result = await buildSolverBudgetBriefs({ tenantId: scope.tenantId, hotelId: scope.hotelId });
     return NextResponse.json(result, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[solver-budget] failed:", error);

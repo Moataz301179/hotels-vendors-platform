@@ -7,7 +7,15 @@
  * signal is not a guarantee; a blank field is honest "not determined".
  *
  * No supplier identity, tax ID, source URL, price-to-buyer value, hotel tax
- * id or ETA UUID ever enters a brief. Every brief is tenant-scoped.
+ * id or ETA UUID ever enters a brief.
+ *
+ * Scope: every query is tenant-scoped. When a `hotelId` is supplied (a
+ * property-bound HOTEL actor) the same property filter is applied to every
+ * contributing dataset — orders, order items, wastage journal entries, funder
+ * assignments (through their order) and the unpriced-product count. Callers
+ * resolve the actor scope with `resolveSolverBriefScope`, which refuses a
+ * hotel role with no property binding unless it is an authorised multi-property
+ * role.
  */
 
 import { prisma } from "@/lib/prisma";
@@ -25,28 +33,43 @@ export interface SolverBriefHeader {
 
 export interface SolverSurfaceResult {
   generatedAt: string;
+  /** Property binding applied to every dataset, or null for a tenant-wide actor. */
+  hotelId: string | null;
+  /** "PROPERTY" when a hotelId filter was applied; "TENANT" for tenant-wide reads. */
+  scope: "PROPERTY" | "TENANT";
   briefs: Array<SolverBriefHeader & { entityId: string }>;
   unavailableReasons: string[];
 }
 
 const LIVE_SOURCES_FOR_SOLVER = ["SUPPLIER_SYNC", "MANUAL"] as const;
 
-export async function buildSolverBriefs(params: { tenantId: string; limit?: number }): Promise<SolverSurfaceResult> {
+export async function buildSolverBriefs(params: {
+  tenantId: string;
+  hotelId?: string | null;
+  limit?: number;
+}): Promise<SolverSurfaceResult> {
   const take = Math.min(params.limit ?? 20, 50);
+  const hotelId = params.hotelId ?? null;
+  const propertyFilter = hotelId ? { hotelId } : {};
+
   const [orders, wastage, funderAssignments, unpriced] = await Promise.all([
     prisma.order.findMany({
-      where: { tenantId: params.tenantId, deletedAt: null },
+      where: { tenantId: params.tenantId, deletedAt: null, ...propertyFilter },
       select: { id: true, orderNumber: true, status: true, createdAt: true },
       orderBy: { createdAt: "desc" }, take,
     }),
     prisma.journalEntry.findMany({
-      where: { tenantId: params.tenantId, sourceType: "WASTAGE", deletedAt: null },
+      where: { tenantId: params.tenantId, sourceType: "WASTAGE", deletedAt: null, ...propertyFilter },
       select: { id: true, description: true, createdAt: true },
       orderBy: { createdAt: "desc" }, take: 5,
     }),
     prisma.orderFunderAssignment.findMany({
-      where: { tenantId: params.tenantId, status: "PENDING", order: { deletedAt: null } },
-      select: { id: true, selectedAt: true, orderId: true },
+      where: {
+        tenantId: params.tenantId,
+        status: "PENDING",
+        order: { tenantId: params.tenantId, deletedAt: null, ...propertyFilter },
+      },
+      select: { id: true, selectedAt: true, orderId: true, order: { select: { orderNumber: true } } },
       orderBy: { selectedAt: "asc" }, take: 10,
     }),
     prisma.product.count({
@@ -54,6 +77,12 @@ export async function buildSolverBriefs(params: { tenantId: string; limit?: numb
         tenantId: params.tenantId, deletedAt: null, status: "ACTIVE",
         source: { in: LIVE_SOURCES_FOR_SOLVER as unknown as ProductSource[] },
         unitPrice: null,
+        // Products are tenant catalogue rows without a hotel column. For a
+        // property-bound actor only count products that appear on an order of
+        // that property, so another property's demand never shapes this count.
+        ...(hotelId
+          ? { orderItems: { some: { deletedAt: null, order: { tenantId: params.tenantId, hotelId, deletedAt: null } } } }
+          : {}),
       },
     }),
   ]);
@@ -63,7 +92,10 @@ export async function buildSolverBriefs(params: { tenantId: string; limit?: numb
 
   for (const order of orders) {
     const orderItems = await prisma.orderItem.findMany({
-      where: { order: { id: order.id, tenantId: params.tenantId, deletedAt: null }, deletedAt: null },
+      where: {
+        order: { id: order.id, tenantId: params.tenantId, deletedAt: null, ...propertyFilter },
+        deletedAt: null,
+      },
       select: { productId: true },
       take: 50,
     });
@@ -108,7 +140,7 @@ export async function buildSolverBriefs(params: { tenantId: string; limit?: numb
     const hoursPending = Math.floor((Date.now() - new Date(assignment.selectedAt).getTime()) / 3_600_000);
     briefs.push({
       entityId: assignment.id,
-      orderReference: (await prisma.order.findUnique({ where: { id: assignment.orderId }, select: { orderNumber: true } }))?.orderNumber ?? "(order reference unavailable)",
+      orderReference: assignment.order?.orderNumber ?? "(order reference unavailable)",
       orderStatus: "AWAITING_FUNDER_DECISION",
       supplierRank: "MANUAL_OFFER",
       evidence: [`Selected ${hoursPending}h ago`],
@@ -123,6 +155,8 @@ export async function buildSolverBriefs(params: { tenantId: string; limit?: numb
 
   return {
     generatedAt: new Date().toISOString(),
+    hotelId,
+    scope: hotelId ? "PROPERTY" : "TENANT",
     briefs,
     unavailableReasons,
   };

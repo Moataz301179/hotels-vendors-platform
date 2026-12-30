@@ -25,13 +25,13 @@ export default async function PropertiesPage() {
     <OpsHeader
       eyebrow="Hotel properties"
       title="Group plan"
-      lead={`${group.from} through ${group.through} (UTC). Every property's requirement plan and committed spend in one place.`}
+      lead={`${group.from} through ${group.through} (UTC). Every property's requirement plan preview and estimated planned spend in one place.`}
     />
     <div className="ops-metrics" aria-label="Group plan summary">
       <OpsMetric label="Properties" value={group.totals.properties} detail="In this organisation" />
       <OpsMetric label="Dated lines" value={group.totals.rows} detail="Across all properties" />
-      <OpsMetric label="Funded lines" value={group.totals.fund} detail={`${group.totals.defer} deferred · ${group.totals.flag} flagged`} />
-      <OpsMetric label="Committed spend" value={committed} detail="Funded requirement cost, by budget currency" />
+      <OpsMetric label="Budget-covered lines" value={group.totals.fund} detail={`${group.totals.defer} deferred · ${group.totals.flag} flagged`} />
+      <OpsMetric label="Estimated planned spend" value={committed} detail="Budget-covered requirement spend, by budget currency" />
     </div>
     <OpsSection title="Properties" count={group.properties.length} hint="Each property keeps its own inputs; open one to record them, read its dated plan or run its pilot close pack.">
       {actor.platformRole === "HOTEL" ? (
@@ -43,10 +43,10 @@ export default async function PropertiesPage() {
           { key: "city", label: "City" },
           { key: "rooms", label: "Rooms", align: "right" },
           { key: "lines", label: "Lines", align: "right" },
-          { key: "fund", label: "Funded", align: "right" },
+          { key: "fund", label: "Budget covered", align: "right" },
           { key: "defer", label: "Deferred", align: "right" },
           { key: "flag", label: "Flagged", align: "right" },
-          { key: "committed", label: "Committed" },
+          { key: "committed", label: "Estimated planned spend" },
           { key: "sense", label: "Inputs" },
           { key: "plan", label: "Requirement plan" },
           { key: "pilot", label: "Pilot close pack" },

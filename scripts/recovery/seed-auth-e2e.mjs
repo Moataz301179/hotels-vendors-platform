@@ -76,6 +76,21 @@ try {
       update: {},
       create: { tenantId, name: `E2E ${identity.role} role`, isGlobal: false },
     });
+    // Grant the one read permission the authenticated Solver journey requires
+    // (order:read) to the seeded HOTEL role. This mirrors the seeded Owner /
+    // Hotel Manager role contract and does not bypass any application gate.
+    if (identity.platformRole === 'HOTEL') {
+      const orderRead = await prisma.permission.upsert({
+        where: { code: 'order:read' },
+        update: {},
+        create: { code: 'order:read', name: 'View Orders', description: 'View purchase orders' },
+      });
+      await prisma.rolePermission.upsert({
+        where: { roleId_permissionId: { roleId: role.id, permissionId: orderRead.id } },
+        update: { deletedAt: null },
+        create: { roleId: role.id, permissionId: orderRead.id },
+      });
+    }
     let hotelId = null;
     let supplierId = null;
     let factoringCompanyId = null;

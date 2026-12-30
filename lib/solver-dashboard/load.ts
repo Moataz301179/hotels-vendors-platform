@@ -5,6 +5,7 @@ import {
   propertiesForActor,
   type PlanActor,
 } from "@/lib/requirements/plan";
+import { resolveSolverBriefScope } from "@/lib/procurement/solver/scope";
 import type { SolverPropertyPlan, SolverRequirementRow } from "./model";
 
 /**
@@ -31,9 +32,35 @@ export type SolverDashboardData = {
   properties: SolverPropertyPlan[];
 };
 
-export async function loadSolverDashboard(actor: PlanActor, now = new Date()): Promise<SolverDashboardData> {
+export async function loadSolverDashboard(
+  actor: PlanActor & { role?: string | null },
+  now = new Date(),
+): Promise<SolverDashboardData> {
   const today = new Date(dayKey(now));
   const days = Array.from({ length: 7 }, (_, index) => new Date(today.getTime() + index * 86400000));
+  const scopeDecision = resolveSolverBriefScope({
+    platformRole: actor.platformRole,
+    role: actor.role ?? null,
+    tenantId: actor.tenantId,
+    hotelId: actor.hotelId ?? null,
+  });
+  // A missing property binding never widens to tenant-wide access. Roles
+  // without a valid Solver scope (or without an authorised multi-property
+  // role) receive no property data at all.
+  if (!scopeDecision.ok) {
+    return {
+      generatedAt: now.toISOString(),
+      from: dayKey(today),
+      through: dayKey(days[6]),
+      scope: {
+        platformRole: actor.platformRole,
+        tenantId: actor.tenantId,
+        hotelId: actor.platformRole === "HOTEL" ? actor.hotelId ?? null : null,
+        scope: actor.platformRole === "ADMIN" ? "tenant" : "hotel",
+      },
+      properties: [],
+    };
+  }
   const properties = await propertiesForActor(actor);
   const batch = await loadPlanDataForGroup(properties, today, days);
 

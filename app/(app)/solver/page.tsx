@@ -5,9 +5,11 @@ import styles from "@/components/solver-dashboard/solver-dashboard.module.css";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { requireActorRole } from "@/lib/v2-auth";
 import { loadSolverDashboard } from "@/lib/solver-dashboard/load";
+import { resolveSolverBriefScope } from "@/lib/procurement/solver/scope";
 import {
   buildDecisionHierarchy,
   buildPropertyViews,
+  buildRequirementPreview,
   countDecisions,
   EXECUTION_CONTRACT,
   SOLVER_CAPABILITIES,
@@ -58,10 +60,31 @@ export default async function SolverDashboardPage() {
     );
   }
 
+  const scopeDecision = resolveSolverBriefScope(actor);
+  if (!scopeDecision.ok) {
+    return (
+      <>
+        <OpsHeader
+          eyebrow="Solver · decision management"
+          title="Solver decisions"
+          lead="Decision management for hotel purchasing. This view reads recorded tenant data only; it never approves, schedules or executes anything."
+        />
+        <OpsSection title="Property binding required">
+          <OpsEmpty
+            title="A property binding is required to read the requirement plan"
+            hint="Your hotel role is not bound to a property. Only an authorised multi-property role (OWNER or REGIONAL_GM) may read tenant-wide plan data; otherwise ask an administrator to bind your account to a property."
+            action={<Link className="btn btn-ghost" href="/dashboard">Back to dashboard</Link>}
+          />
+        </OpsSection>
+      </>
+    );
+  }
+
   const data = await loadSolverDashboard(actor);
   const views = buildPropertyViews(data.properties);
   const counts = countDecisions(views);
-  const levels = buildDecisionHierarchy({ lineCount: counts.total });
+  const levels = buildDecisionHierarchy();
+  const preview = buildRequirementPreview({ lineCount: counts.total });
   const scopeLabel =
     data.scope.scope === "tenant"
       ? "Managed hotel tenants (ADMIN)"
@@ -74,7 +97,7 @@ export default async function SolverDashboardPage() {
       <OpsHeader
         eyebrow="Solver · decision management"
         title="Solver decisions"
-        lead="Decision management for hotel purchasing. The requirement plan and read-only Solver briefs are computed from recorded records; directive approval, independent assurance, finance approval, decision versions and execution are not implemented and are shown as unavailable."
+        lead="Decision management for hotel purchasing. The requirement plan preview and read-only Solver briefs are computed from recorded records; directive approval, independent assurance, finance approval, decision versions and execution are not implemented and are shown as unavailable."
         actions={<Link className="btn btn-ghost" href="/properties">Properties &amp; plans</Link>}
       />
 
@@ -85,14 +108,14 @@ export default async function SolverDashboardPage() {
           detail={scopeLabel}
         />
         <OpsMetric
-          label="Computed requirement lines"
+          label="Requirement rows (computed)"
           value={counts.total}
-          detail="Next 7 days, recomputed on read"
+          detail="Preview for the next 7 days, recomputed on read"
         />
         <OpsMetric
-          label="Funded lines"
-          value={counts.fund}
-          detail={`${counts.defer} deferred · ${counts.flag} flagged`}
+          label="Budget-covered rows"
+          value={counts.covered}
+          detail={`${counts.deferred} deferred · ${counts.flagged} flagged`}
         />
         <OpsMetric
           label="Plan window"
@@ -103,13 +126,13 @@ export default async function SolverDashboardPage() {
 
       <p className={styles.freshness} data-testid="solver-freshness">
         Computed {data.generatedAt.slice(0, 16).replace("T", " ")} UTC from recorded Sense inputs. This is a live read of{" "}
-        <code>lib/requirements/plan.ts</code> — no decision is stored, versioned or approved by this page.
+        <code>lib/requirements/plan.ts</code> (requirement plan preview) — no decision is stored, versioned or approved by this page.
       </p>
 
       <OpsSection
         title="Decision hierarchy"
         count={levels.length}
-        hint="ADR-0002 levels L0–L3. L0 and L1 are specified but have no persisted directive model; L2 and L3 show the computed requirement plan only, never an approved schedule."
+        hint="ADR-0002 levels L0–L3. None of the four layers is implemented yet: no persisted directive, weekly category schedule or execution record exists. The requirement calculator output is shown separately below as a computed preview — it is not an L2 schedule or an L3 execution line."
       >
         <div className={styles.levelGrid} data-testid="solver-hierarchy">
           {levels.map((level) => (
@@ -132,10 +155,14 @@ export default async function SolverDashboardPage() {
       </OpsSection>
 
       <OpsSection
-        title="Computed requirement lines"
-        count={counts.total}
-        hint="Real rows from lib/requirements/plan.ts for the next 7 days, grouped by property. They show the recommended order quantity, spend decision, timing and the evidence behind it; supplier selection, supplier cost and binding delivery terms are not computed for a line."
+        title={preview.title}
+        count={preview.lineCount}
+        hint="Product/date requirement rows from lib/requirements/plan.ts for the next 7 days, grouped by property. This is a computed preview — not a persisted weekly category schedule (L2) and not an execution or procurement record (L3). It shows the recommended quantity, timing, budget coverage and the evidence behind each row; supplier selection, supplier-specific cost and binding delivery terms are not computed for a row, and no funding is approved or disbursed."
       >
+        <p className={styles.contract} role="note" data-testid="solver-preview-state">
+          <strong>{preview.stateLabel}.</strong> {preview.summary}
+        </p>
+        <div data-testid="solver-requirement-preview" />
         {views.length === 0 ? (
           <OpsEmpty
             title="No property is linked to this account"
@@ -167,8 +194,8 @@ export default async function SolverDashboardPage() {
                     { key: "product", label: "Product" },
                     { key: "required", label: "Required", align: "right" },
                     { key: "orderQuantity", label: "Order qty", align: "right" },
-                    { key: "spend", label: "Funded spend", align: "right" },
-                    { key: "decision", label: "Budget decision" },
+                    { key: "spend", label: "Estimated planned spend", align: "right" },
+                    { key: "decision", label: "Budget coverage" },
                     { key: "impact", label: "Service impact & evidence" },
                   ]}
                   rows={view.lines.map((line) => ({
@@ -265,8 +292,12 @@ export default async function SolverDashboardPage() {
         </div>
         <p className={styles.scopeLabel} style={{ marginTop: 12 }}>
           Access requires the HOTEL or ADMIN platform role (<code>requireActorRole</code>) and the{" "}
-          <code>order:read</code> permission. The solver brief APIs apply the same role gate; HOTEL actors are scoped to
-          their tenant (and bound hotel where present) and ADMIN reaches only managed hotel tenants.
+          <code>order:read</code> permission. The solver brief APIs apply the same role gate with property scoping: a
+          HOTEL actor bound to a hotel (<code>hotelId</code>) is restricted to that property across orders, wastage,
+          funder assignments and unpriced products; a HOTEL role without a property binding is refused unless it is an
+          authorised multi-property role (OWNER / REGIONAL_GM); ADMIN reads tenant-wide within its own tenant. The
+          requirement plan preview follows the shared property rule (HOTEL tenant + bound hotel; ADMIN managed hotel
+          tenants).
         </p>
       </OpsSection>
     </>

@@ -47,7 +47,7 @@ export const SOLVER_CAPABILITIES: readonly SolverCapability[] = [
     title: "Requirement plan (computed)",
     status: "available",
     summary:
-      "Computes dated requirement lines per property from recorded occupancy/guests, guest norms, opening stock, period budget, FX, inflation and should-cost rows, and decides fund / defer / flag with its evidence.",
+      "Computes product/date requirement rows per property from recorded occupancy/guests, guest norms, opening stock, period budget, FX, inflation and should-cost rows, and gates each row on budget coverage — budget covered, deferred or flagged — with its evidence. It is a computed preview, not a persisted schedule or execution record.",
     dependency: "lib/requirements/plan.ts (read) · lib/requirements/sense.ts (inputs)",
     source: "lib/requirements/plan.ts",
   },
@@ -153,7 +153,7 @@ export function capabilityById(id: SolverCapabilityId): SolverCapability {
 
 export type SolverLevelCode = "L0" | "L1" | "L2" | "L3";
 
-export type SolverLevelState = "computed_from_recorded_inputs" | "not_implemented";
+export type SolverLevelState = "not_implemented";
 
 export type SolverLevel = {
   code: SolverLevelCode;
@@ -161,19 +161,19 @@ export type SolverLevel = {
   state: SolverLevelState;
   stateLabel: string;
   summary: string;
-  /** Backend dependency when the level has no persisted artifact. */
-  dependency: string | null;
-  /** Number of computed requirement lines represented at this level. */
-  lineCount: number | null;
+  /** Backend dependency — the layer has no persisted artifact. */
+  dependency: string;
 };
 
 /**
- * L0–L3 hierarchy. L0/L1 are always unavailable (no directive model). L2/L3
- * expose the computed requirement plan lines — never presented as an approved
- * schedule or a frozen execution line.
+ * L0–L3 hierarchy. None of the four ADR-0002 layers is implemented in this
+ * repository: no directive (L0/L1), no persisted weekly category schedule (L2)
+ * and no execution lines (L3). The requirement calculator produces
+ * product/date requirement rows; those are presented separately as a computed
+ * preview (see buildRequirementPreview) and are never counted as L2 or L3
+ * artifacts.
  */
-export function buildDecisionHierarchy(input: { lineCount: number }): SolverLevel[] {
-  const count = Math.max(0, Math.trunc(input.lineCount));
+export function buildDecisionHierarchy(): SolverLevel[] {
   return [
     {
       code: "L0",
@@ -184,7 +184,6 @@ export function buildDecisionHierarchy(input: { lineCount: number }): SolverLeve
         "ADR-0002 defines a monthly envelope carrying historical spend, occupancy forecast, credit headroom and prior waste. No envelope is stored or approved.",
       dependency:
         "No directive model, no planning:approve_directive permission, no approval endpoint.",
-      lineCount: null,
     },
     {
       code: "L1",
@@ -195,35 +194,58 @@ export function buildDecisionHierarchy(input: { lineCount: number }): SolverLeve
         "Category allocation across F&B, consumables, guest supplies, FFE and services with parent-child budget inheritance is specified but not stored.",
       dependency:
         "No category allocation record, no parentDirectiveId hash chain, no tolerance inheritance.",
-      lineCount: null,
     },
     {
       code: "L2",
-      title: "Weekly requirement schedule",
-      state: "computed_from_recorded_inputs",
-      stateLabel: "Computed — not an approved schedule",
+      title: "Weekly category schedule",
+      state: "not_implemented",
+      stateLabel: "Not implemented",
       summary:
-        count > 0
-          ? `${count} dated requirement line${count === 1 ? "" : "s"} computed for the next 7 days from recorded Sense inputs. Recomputed on read; no schedule artifact is persisted or approved.`
-          : "No dated requirement line can be computed until Sense inputs are recorded for a property in scope.",
+        "No persisted weekly category schedule exists. The product/date requirement rows computed today are a preview only (shown separately) and do not constitute an approved or completed L2 schedule.",
       dependency:
-        "Computed by lib/requirements/plan.ts. It is not a persisted Schedule and has no directive approval.",
-      lineCount: count,
+        "No persisted Schedule artifact, no directive approval and no planning permission. The computed requirement plan is a preview, not an L2 schedule.",
     },
     {
       code: "L3",
-      title: "SKU / dated lines",
-      state: "computed_from_recorded_inputs",
-      stateLabel: "Computed lines — no execution",
+      title: "SKU / batch execution lines",
+      state: "not_implemented",
+      stateLabel: "Not implemented",
       summary:
-        count > 0
-          ? `${count} SKU line${count === 1 ? "" : "s"} carry a delivery date, order-by date, required and order quantity, spend and evidence. No batch/expiry execution line, GRN match or frozen transaction exists.`
-          : "No SKU-level requirement line is computed yet.",
+        "No execution or procurement activity is recorded at this level. Computed requirement rows are planning output, not execution lines.",
       dependency:
-        "Same computed rows as L2; no execution binding, no batch allocation, no outcome recording.",
-      lineCount: count,
+        "No execution binding, no batch/expiry allocation, no GRN match, no outcome recording.",
     },
   ];
+}
+
+// ── Computed requirement plan preview ────────────────────────────────────
+
+export type SolverRequirementPreview = {
+  state: "computed_preview";
+  title: string;
+  stateLabel: string;
+  summary: string;
+  /** Number of product/date requirement rows the calculator returns. */
+  lineCount: number;
+};
+
+/**
+ * The requirement calculator (`lib/requirements/plan.ts`) returns product/date
+ * requirement rows. They are a computed preview: not a persisted weekly
+ * category schedule (L2) and not execution or procurement activity (L3).
+ */
+export function buildRequirementPreview(input: { lineCount: number }): SolverRequirementPreview {
+  const count = Math.max(0, Math.trunc(input.lineCount));
+  return {
+    state: "computed_preview",
+    title: "Requirement plan preview (computed)",
+    stateLabel: "Computed preview — not a schedule or execution record",
+    summary:
+      count > 0
+        ? `${count} product/date requirement row${count === 1 ? "" : "s"} computed for the next 7 days from recorded Sense inputs. This is a preview of what lib/requirements/plan.ts currently calculates — not a persisted weekly category schedule (L2) and not an execution or procurement record (L3). Recomputed on read.`
+        : "No product/date requirement row can be computed until Sense inputs are recorded for a property in scope. This preview is not a schedule or an execution record.",
+    lineCount: count,
+  };
 }
 
 // ── Computed requirement lines ───────────────────────────────────────────
@@ -258,10 +280,15 @@ export function decisionTone(decision: string): SolverDecisionTone {
   return "alert";
 }
 
+/**
+ * Display labels for the requirement calculator's budget gate. The plan only
+ * computes budget coverage — it never approves or disburses funding, so the
+ * labels avoid "funded"/"fund" wording.
+ */
 export function decisionLabel(decision: string): string {
-  if (decision === "fund") return "Fund";
-  if (decision === "defer") return "Defer";
-  if (decision === "flag") return "Flag";
+  if (decision === "fund") return "Budget covered";
+  if (decision === "defer") return "Deferred";
+  if (decision === "flag") return "Flagged";
   return decision;
 }
 
@@ -372,16 +399,16 @@ export function buildPropertyViews(plans: readonly SolverPropertyPlan[]): Solver
   }));
 }
 
-export type SolverLineCounts = { total: number; fund: number; defer: number; flag: number };
+export type SolverLineCounts = { total: number; covered: number; deferred: number; flagged: number };
 
 export function countDecisions(views: readonly SolverPropertyView[]): SolverLineCounts {
-  const counts: SolverLineCounts = { total: 0, fund: 0, defer: 0, flag: 0 };
+  const counts: SolverLineCounts = { total: 0, covered: 0, deferred: 0, flagged: 0 };
   for (const view of views) {
     for (const line of view.lines) {
       counts.total += 1;
-      if (line.decision === "fund") counts.fund += 1;
-      else if (line.decision === "defer") counts.defer += 1;
-      else if (line.decision === "flag") counts.flag += 1;
+      if (line.decision === "fund") counts.covered += 1;
+      else if (line.decision === "defer") counts.deferred += 1;
+      else if (line.decision === "flag") counts.flagged += 1;
     }
   }
   return counts;

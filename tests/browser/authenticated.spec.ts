@@ -192,6 +192,9 @@ test.describe('authenticated role and tenant boundaries', () => {
         const page = await context.newPage();
         await page.goto('/dashboard');
         await page.goto('/solver');
+        // The server component redirects non-hotel roles to /dashboard?access=denied;
+        // wait for that navigation to settle before asserting the final path.
+        await expect(page).not.toHaveURL(/\/solver(?:[?#]|$)/);
         expect(new URL(page.url()).pathname).not.toBe('/solver');
         const briefs = await browserFetch(page, '/api/v2/intelligence/solver');
         expect(briefs.status).toBe(403);

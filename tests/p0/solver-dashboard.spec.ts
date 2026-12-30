@@ -18,6 +18,7 @@ const errorBoundary = readFileSync("app/(app)/solver/error.tsx", "utf8");
 const panel = readFileSync("components/solver-dashboard/solver-brief-panel.tsx", "utf8");
 const model = readFileSync("lib/solver-dashboard/model.ts", "utf8");
 const loader = readFileSync("lib/solver-dashboard/load.ts", "utf8");
+const propertiesPage = readFileSync("app/(app)/properties/page.tsx", "utf8");
 const sources = { page, panel, model, loader };
 
 describe("solver dashboard access control", () => {
@@ -36,6 +37,11 @@ describe("solver dashboard access control", () => {
     expect(loader).toContain("propertiesForActor(actor)");
     expect(loader).toContain("loadPlanDataForGroup(properties");
     expect(loader).toContain("computePropertyPlan(property, batch.dataFor(property)");
+    // A missing property binding never widens to tenant-wide plan access.
+    expect(loader).toContain("resolveSolverBriefScope");
+    expect(loader).toContain("if (!scopeDecision.ok)");
+    expect(page).toContain("resolveSolverBriefScope");
+    expect(page).toContain("Property binding required");
     // Read-only: the loader imports no Prisma client and writes nothing.
     expect(loader).not.toContain("prisma");
     expect(loader).not.toMatch(/\.(create|update|delete|upsert)\(/);
@@ -147,11 +153,45 @@ describe("solver dashboard honesty boundaries", () => {
     expect(page).toContain("Delivery date");
     expect(page).toContain("Order by");
     expect(page).toContain("Order qty");
-    expect(page).toContain("Funded spend");
-    expect(page).toContain("Budget decision");
+    expect(page).toContain("Estimated planned spend");
+    expect(page).toContain("Budget coverage");
     expect(page).toContain("Evidence (");
     expect(page).toContain("solver-freshness");
     expect(page).toContain("solver-hierarchy");
+    expect(page).toContain("solver-requirement-preview");
+    expect(page).toContain("solver-preview-state");
+  });
+
+  it("presents the requirement rows as a computed preview, not an L2 schedule or L3 execution", () => {
+    expect(page).toContain("buildRequirementPreview");
+    expect(page).toContain("title={preview.title}");
+    expect(model).toContain('title: "Requirement plan preview (computed)"');
+    expect(page).toContain("preview.stateLabel");
+    expect(page).toContain("not a persisted weekly category schedule (L2)");
+    expect(page).toContain("not an execution or procurement record (L3)");
+    expect(model).toContain("export function buildDecisionHierarchy(): SolverLevel[]");
+    expect(model).toContain('title: "Weekly category schedule"');
+    expect(model).toContain('title: "SKU / batch execution lines"');
+    expect(model).not.toContain("computed_from_recorded_inputs");
+  });
+
+  it("uses budget-coverage wording and never claims funding approval or disbursement", () => {
+    expect(page).toContain("Budget-covered rows");
+    expect(page).toContain("Estimated planned spend");
+    for (const [name, source] of Object.entries(sources)) {
+      expect(source, name).not.toContain("Funded lines");
+      expect(source, name).not.toContain("Funded spend");
+      expect(source, name).not.toMatch(/decisionLabel\([^)]*\)[^\n]*"Fund"/);
+      expect(source, name).not.toMatch(/\bFunded\b/);
+    }
+    expect(model).toContain('return "Budget covered"');
+    // The linked Group plan surface shows the same computed requirement rows
+    // and must use the same budget-coverage wording.
+    expect(propertiesPage).toContain("Budget-covered lines");
+    expect(propertiesPage).toContain("Estimated planned spend");
+    expect(propertiesPage).not.toContain("Funded lines");
+    expect(propertiesPage).not.toContain("Funded requirement cost");
+    expect(propertiesPage).not.toContain('label: "Funded"');
   });
 
   it("is additive: preserves the existing dashboards and workspaces", () => {

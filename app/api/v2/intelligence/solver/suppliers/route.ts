@@ -1,21 +1,23 @@
 import { NextResponse } from "next/server";
 import { getActor } from "@/lib/v2-auth";
 import { buildSupplierPerformanceBriefs } from "@/lib/procurement/solver/supplier-performance";
+import { resolveSolverBriefScope } from "@/lib/procurement/solver/scope";
 
 /**
  * Solver — supplier performance briefs computed from the tenant's recorded
- * orders, GRNs, disputes and invoices. HOTEL actors are scoped to their own
- * property; ADMIN sees the whole tenant. Read-only, never a public rating.
+ * orders, GRNs, disputes and invoices. A property-bound HOTEL actor is scoped
+ * to that property; an ADMIN sees the whole tenant. Read-only, never a public
+ * rating. A hotel role with no property binding is refused unless it is an
+ * authorised multi-property role (resolveSolverBriefScope).
  */
 export async function GET() {
   const actor = await getActor();
-  if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
-  if (!["HOTEL", "ADMIN"].includes(actor.platformRole)) {
-    return NextResponse.json({ error: "SOLVER_ROLE_REQUIRED", detail: "Only HOTEL or ADMIN reads supplier performance briefs." }, { status: 403 });
+  const scope = resolveSolverBriefScope(actor);
+  if (!scope.ok) {
+    return NextResponse.json({ error: scope.error, detail: scope.detail }, { status: scope.status });
   }
-  const hotelId = actor.platformRole === "HOTEL" ? actor.hotelId ?? null : null;
   try {
-    const result = await buildSupplierPerformanceBriefs({ tenantId: actor.tenantId, hotelId });
+    const result = await buildSupplierPerformanceBriefs({ tenantId: scope.tenantId, hotelId: scope.hotelId });
     return NextResponse.json(result, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[solver-suppliers] failed:", error);

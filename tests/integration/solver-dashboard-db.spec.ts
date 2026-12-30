@@ -55,14 +55,15 @@ describe("solver dashboard loader against the isolated database", () => {
   }, 60_000);
 
   it("loads only the actor's tenant property and computes real requirement lines with fund/defer/flag", async () => {
-    const actor = { tenantId: tenantA, platformRole: "HOTEL", hotelId: null };
+    // An unbound OWNER is the explicitly authorised multi-property role.
+    const actor = { tenantId: tenantA, platformRole: "HOTEL", hotelId: null, role: "OWNER" };
     const data = await loadSolverDashboard(actor, now);
     expect(data.scope).toEqual({ platformRole: "HOTEL", tenantId: tenantA, hotelId: null, scope: "hotel" });
     expect(data.properties.map((plan) => plan.propertyId)).toEqual([propertyA]);
     const views = buildPropertyViews(data.properties);
     const counts = countDecisions(views);
     expect(counts.total).toBeGreaterThan(0);
-    expect(counts.total).toBe(counts.fund + counts.defer + counts.flag);
+    expect(counts.total).toBe(counts.covered + counts.deferred + counts.flagged);
     const first = views[0].lines[0];
     expect(first.date).toBeTruthy();
     expect(first.orderBy).toBeTruthy();
@@ -77,5 +78,12 @@ describe("solver dashboard loader against the isolated database", () => {
     expect(supplier.properties).toEqual([]);
     const factor = await loadSolverDashboard({ tenantId: tenantA, platformRole: "FACTORING", hotelId: null }, now);
     expect(factor.properties).toEqual([]);
+  }, 60_000);
+
+  it("gives a hotel role without a property binding no tenant-wide property scope", async () => {
+    for (const role of ["GM", "FINANCIAL_CONTROLLER", "RECEIVING_CLERK", null]) {
+      const data = await loadSolverDashboard({ tenantId: tenantA, platformRole: "HOTEL", hotelId: null, role }, now);
+      expect(data.properties, String(role)).toEqual([]);
+    }
   }, 60_000);
 });
