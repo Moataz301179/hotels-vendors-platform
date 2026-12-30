@@ -103,7 +103,7 @@ test.describe('authenticated role and tenant boundaries', () => {
     test('unauthenticated visitors are redirected from protected workspace routes', async ({ browser }) => {
       const context = await browser.newContext();
       const page = await context.newPage();
-      for (const path of ['/properties', '/account', '/properties/any/pilot', '/admin']) {
+      for (const path of ['/properties', '/account', '/properties/any/pilot', '/admin', '/solver']) {
         await page.goto(path);
         expect(new URL(page.url()).pathname).toBe('/login');
         await expect(page.locator('body')).not.toContainText('Internal Server Error');
@@ -160,6 +160,43 @@ test.describe('authenticated role and tenant boundaries', () => {
       const pending = await browserFetch(page, '/api/v2/admin/pending-users');
       expect(pending.status).toBe(200);
       await context.close();
+    });
+  });
+
+  test.describe('solver decision dashboard', () => {
+    test('hotel and admin open the solver decisions dashboard and its read-only brief APIs', async ({ browser }) => {
+      for (const role of ['hotel', 'admin'] as const) {
+        const context = await browser.newContext({ storageState: statePath(role) });
+        const page = await context.newPage();
+        const response = await page.goto('/solver');
+        expect(response?.status()).toBe(200);
+        await expect(page.locator('body')).toContainText('Solver decisions');
+        await expect(page.locator('body')).toContainText('Decision hierarchy');
+        await expect(page.locator('[data-testid="solver-capabilities"]')).toBeVisible();
+        await expect(page.locator('[data-testid="solver-capabilities"] [data-status="not_implemented"]').first()).toBeVisible();
+        // No approval, rejection, scheduling or execution control is rendered.
+        expect(await page.getByRole('button', { name: /approve|reject|execute|schedule/i }).count()).toBe(0);
+        const briefs = await browserFetch(page, '/api/v2/intelligence/solver');
+        expect(briefs.status).toBe(200);
+        const suppliers = await browserFetch(page, '/api/v2/intelligence/solver/suppliers');
+        expect(suppliers.status).toBe(200);
+        const budget = await browserFetch(page, '/api/v2/intelligence/solver/budget');
+        expect(budget.status).toBe(200);
+        await context.close();
+      }
+    });
+
+    test('non-hotel roles are kept out of the solver dashboard and its read-only APIs', async ({ browser }) => {
+      for (const role of ['supplier', 'carrier', 'funder'] as const) {
+        const context = await browser.newContext({ storageState: statePath(role) });
+        const page = await context.newPage();
+        await page.goto('/dashboard');
+        await page.goto('/solver');
+        expect(new URL(page.url()).pathname).not.toBe('/solver');
+        const briefs = await browserFetch(page, '/api/v2/intelligence/solver');
+        expect(briefs.status).toBe(403);
+        await context.close();
+      }
     });
   });
 });

@@ -15,7 +15,7 @@ const navigation: Record<WorkspaceRole, NavigationGroup[]> = {
   HOTEL: [
     { label: 'Hotel operations', items: [{ href: '/dashboard', label: 'Today', icon: 'home' }, { href: '/workspace/marketplace', label: 'Source supplies', icon: 'search' }, { href: '/orders?view=approval', label: 'Approvals', icon: 'approval' }, { href: '/orders?view=receiving', label: 'Receiving', icon: 'receipt' }] },
     { label: 'Finance and control', items: [{ href: '/invoices', label: 'Invoices', icon: 'invoice' }, { href: '/payables', label: 'Accounts payable', icon: 'funding' }, { href: '/funding', label: 'Funding records', icon: 'funding' }, { href: '/cashflow', label: 'Cashflow', icon: 'insights' }] },
-    { label: 'Plan and control', items: [{ href: '/properties', label: 'Properties', icon: 'planning' }, { href: '/intelligence', label: 'Market Compass', icon: 'insights' }, { href: '/connections', label: 'Connections & Data', icon: 'catalogue' }, { href: '/hotel/integration', label: 'Hotel system integration', icon: 'evidence' }, { href: '/demand-aggregation', label: 'Volume planning', icon: 'planning' }] },
+    { label: 'Plan and control', items: [{ href: '/solver', label: 'Solver decisions', icon: 'insights' }, { href: '/properties', label: 'Properties', icon: 'planning' }, { href: '/intelligence', label: 'Market Compass', icon: 'insights' }, { href: '/connections', label: 'Connections & Data', icon: 'catalogue' }, { href: '/hotel/integration', label: 'Hotel system integration', icon: 'evidence' }, { href: '/demand-aggregation', label: 'Volume planning', icon: 'planning' }] },
     { label: 'Organization', items: [{ href: '/activity', label: 'Activity & audit', icon: 'audit' }, ...sharedAccount] },
   ],
   SUPPLIER: [
@@ -32,7 +32,7 @@ const navigation: Record<WorkspaceRole, NavigationGroup[]> = {
     { label: 'Organization', items: sharedAccount },
   ],
   ADMIN: [
-    { label: 'Network controls', items: [{ href: '/dashboard', label: 'Control overview', icon: 'home' }, { href: '/properties', label: 'Properties & pilot packs', icon: 'planning' }, { href: '/admin?mode=operations', label: 'Orders & operations', icon: 'approval' }, { href: '/admin', label: 'Access & governance', icon: 'governance' }, { href: '/admin?mode=register', label: 'Contracting register', icon: 'catalogue' }, { href: '/audit', label: 'Audit trail', icon: 'audit' }, { href: '/funding/network', label: 'Funder network register', icon: 'evidence' }] },
+    { label: 'Network controls', items: [{ href: '/dashboard', label: 'Control overview', icon: 'home' }, { href: '/solver', label: 'Solver decisions', icon: 'insights' }, { href: '/properties', label: 'Properties & pilot packs', icon: 'planning' }, { href: '/admin?mode=operations', label: 'Orders & operations', icon: 'approval' }, { href: '/admin', label: 'Access & governance', icon: 'governance' }, { href: '/admin?mode=register', label: 'Contracting register', icon: 'catalogue' }, { href: '/audit', label: 'Audit trail', icon: 'audit' }, { href: '/funding/network', label: 'Funder network register', icon: 'evidence' }] },
     { label: 'Finance', items: [{ href: '/invoices', label: 'Invoices', icon: 'invoice' }, { href: '/payables', label: 'Accounts payable', icon: 'funding' }, { href: '/cashflow', label: 'Cashflow', icon: 'insights' }] },
     { label: 'Organization', items: [{ href: '/account', label: 'Account', icon: 'profile' }, { href: '/security', label: 'Security & access', icon: 'security' }] },
   ],

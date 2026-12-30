@@ -7,7 +7,7 @@
 export const PROTECTED_PAGE_PREFIXES = [
   "/dashboard", "/admin", "/audit", "/security", "/carrier", "/funding", "/intelligence",
   "/demand-aggregation", "/onboarding", "/orders", "/suppliers", "/workspace", "/settings",
-  "/eta-compliance", "/invoices", "/payables", "/po-journey",
+  "/eta-compliance", "/invoices", "/payables", "/po-journey", "/solver",
 ] as const;
 
 export function isProtectedPage(pathname: string) {
