@@ -8,7 +8,7 @@ import { assertIntegrationTarget } from '../../scripts/neon-recovery-acceptance.
 // Real route handlers, real lib/v2-auth.ts, real lib/auth/*, real Prisma. Only the Clerk identity
 // provider is mocked. Scope: schema-only database (prisma db push). It says NOTHING about
 // migrations, database triggers (append-only audit trigger behaviour) or production data.
-// Requires the corrected dashboard route (countOpenRfqs through RfqSupplierAccess) to be applied.
+// Supplier dashboard counts reflect executable actions for the signed-in staff member.
 if (process.env.HV_RUN_DB_INTEGRATION !== '1') {
   throw new Error('Refusing to run database integration tests without HV_RUN_DB_INTEGRATION=1.');
 }
@@ -39,6 +39,7 @@ import { GET as rfqGet, POST as rfqPost } from '@/app/api/v2/rfq/route';
 import { POST as matchPost } from '@/app/api/v2/rfq/match/route';
 import { GET as quotesGet, POST as quotesPost } from '@/app/api/v2/quotes/route';
 import { POST as acceptPost } from '@/app/api/v2/quotes/accept/route';
+import { GET as actionQueue } from '@/app/api/v2/action-queue/route';
 import { GET as dashboardGet } from '@/app/api/v2/dashboard/route';
 // The frontend's actual derivation, fed with real API payloads (no duplicate implementation of its rules).
 import { rfqView } from '@/components/v2/supplier-console';
@@ -250,13 +251,46 @@ describe.sequential('existing RFQ cycle against the disposable database (schema-
       expect((await listRfqs(who.s3)).body.rfqs.map((r: any) => r.id)).not.toContain(rfqId);
       expect(await openRfqMetric(who.s1)).toBe(s1Before + 1);
       expect(await openRfqMetric(who.s3)).toBe(s3Before);
-      // A quoted RFQ is still "open assigned" (counts PENDING and QUOTED), by definition.
+      as(who.s1b);
+      const restricted = await (await dashboardGet()).json();
+      expect(restricted.supplier.rfqBlock).toContain('permissions');
+      expect(restricted.supplier.items).toEqual([]);
+      as(who.s1);
+      const focused = await json(await rfqGet(new Request(url('/api/v2/rfq?rfq=' + rfqId))));
+      expect(focused.body.rfqs).toHaveLength(1);
+      expect(focused.body.rfqs[0].product.id).toBe(productId.s1);
       expect((await quote(who.s1, rfqId)).status).toBe(201);
-      expect(await openRfqMetric(who.s1)).toBe(s1Before + 1);
+      expect(await openRfqMetric(who.s1)).toBe(s1Before);
       // Revoking the grant removes it from the count and the list.
       await prisma.rfqSupplierAccess.updateMany({ where: { rfqId, supplierId: supplierId.s1 }, data: { revokedAt: new Date() } });
       expect(await openRfqMetric(who.s1)).toBe(s1Before);
       expect((await listRfqs(who.s1)).body.rfqs.map((r: any) => r.id)).not.toContain(rfqId);
+    });
+
+    it('opens the same matched workflow for each business type and drops revoked, expired and misbound grants', async () => {
+      const rfqId = await freshMatchedRfq(['s1']);
+      as(who.s1);
+      for (const type of ['FACTORY', 'RETAILER', 'WHOLESALER'] as const) {
+        await prisma.supplier.update({where:{id:supplierId.s1},data:{type}});
+        const dashboard = await (await dashboardGet()).json();
+        const queue = await (await actionQueue()).json();
+        expect(queue.items).toEqual(dashboard.supplier.items);
+        expect(dashboard.metrics.rfqs).toBe(queue.items.filter((item: {kind:string}) => item.kind === 'rfq').length);
+        expect(queue.items).toContainEqual(expect.objectContaining({id:rfqId,href:'/suppliers?rfq='+rfqId+'#vendor-rfq-title'}));
+      }
+      const where = {rfqId,supplierId:supplierId.s1};
+      const visible = async () => (await (await actionQueue()).json()).items.some((item:{id:string})=>item.id === rfqId);
+      await prisma.rfqSupplierAccess.updateMany({where,data:{hotelTenantId:who.h2.tenant}});
+      expect(await visible()).toBe(false);
+      await prisma.rfqSupplierAccess.updateMany({where,data:{hotelTenantId:who.h1.tenant,revokedAt:new Date()}});
+      expect(await visible()).toBe(false);
+      await prisma.rfqSupplierAccess.updateMany({where,data:{revokedAt:null}});
+      await pastDeadline(rfqId);
+      expect(await visible()).toBe(false);
+      for (const actor of [who.s3, who.s4]) {
+        as(actor);
+        expect((await (await dashboardGet()).json()).supplier.commercialBlock).toContain('verified');
+      }
     });
 
     it('does not show the supplier RFQ list the buyer identity or other bidders through the list payload', async () => {
@@ -383,7 +417,7 @@ describe.sequential('existing RFQ cycle against the disposable database (schema-
       const ordersBefore = await orderMetric(who.s1);
       const openBefore = await openRfqMetric(who.s1);
       const { rfqId, q1, q2 } = await twoQuotes();
-      expect(await openRfqMetric(who.s1)).toBe(openBefore + 1);
+      expect(await openRfqMetric(who.s1)).toBe(openBefore);
       const reason = 'Early selection recorded for the isolated acceptance run';
       const res = await accept(who.h1, q1, reason);
       expect(res.status).toBe(409);
@@ -406,7 +440,7 @@ describe.sequential('existing RFQ cycle against the disposable database (schema-
       expect(singleRfq.status).toBe('CONVERTED_TO_ORDER');
       expect(singleRfq.exceptionReason).toBe(reason);
       expect((await prisma.procurementQuote.findUniqueOrThrow({ where: { id: singleQuote.body.quote.id } })).status).toBe('ACCEPTED');
-      expect(await orderMetric(who.s1)).toBe(ordersBefore + 1);
+      expect(await orderMetric(who.s1)).toBe(ordersBefore);
     });
 
     it('after the deadline, acceptance needs no exception reason and records none', async () => {

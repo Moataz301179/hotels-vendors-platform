@@ -9,6 +9,6 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
     return <><h1>Orders</h1><HotelReadinessStep orders /></>;
   }
   await requireActorRole(['HOTEL', 'SUPPLIER', 'ADMIN']);
-  const { view } = await searchParams;
-  return <OrdersClient initialView={parseOrderWorkspaceView(view)} />;
+  const { view, order } = await searchParams;
+  return <OrdersClient orderId={typeof order === "string" ? order : undefined} initialView={parseOrderWorkspaceView(view)} />;
 }

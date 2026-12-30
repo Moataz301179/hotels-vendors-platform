@@ -149,6 +149,37 @@ test.describe('authenticated role and tenant boundaries', () => {
       await context.close();
     });
 
+    test('supplier dashboard and direct supplier desks stay read-only for a restricted fixture', async ({ browser }) => {
+      const context = await browser.newContext({ storageState: statePath('supplier') });
+      const page = await context.newPage();
+      const dashboard = await page.goto('/dashboard');
+      expect(dashboard?.status()).toBe(200);
+      await expect(page.locator('body')).toContainText('Supplier work today');
+      await expect(page.locator('body')).toContainText('RFQs awaiting your response');
+      await expect(page.locator('body')).toContainText('Orders awaiting your action');
+      await expect(page.locator('body')).toContainText('Your role needs order reading and quote submission permissions.');
+      await expect(page.locator('body')).not.toContainText('Hotel purchasing workspace');
+      const identity = await browserFetch(page, '/api/v2/me');
+      expect(identity.status).toBe(200);
+      const dashboardApi = await browserFetch(page, '/api/v2/dashboard');
+      expect(dashboardApi.status).toBe(200);
+      expect(dashboardApi.body).toMatchObject({ role: 'SUPPLIER', supplier: { bound: true } });
+      const quotes = await browserFetch(page, '/api/v2/quotes');
+      expect(quotes.status).toBe(403);
+      const rfqList = await browserFetch(page, '/api/v2/rfq');
+      expect(rfqList.status).toBe(403);
+      const orders = await browserFetch(page, '/api/v2/orders');
+      expect(orders.status).toBe(403);
+      for (const path of ['/suppliers', '/orders']) {
+        const response = await page.goto(path);
+        expect(response?.status()).toBe(200);
+        await expect(page.locator('body')).not.toContainText('Internal Server Error');
+        await expect(page.getByRole('button', { name: 'Prepare response' })).toHaveCount(0);
+        await expect(page.getByRole('button', { name: 'Accept order' })).toHaveCount(0);
+      }
+      await context.close();
+    });
+
     test('admin opens the trust and tax verification queues', async ({ browser }) => {
       const context = await browser.newContext({ storageState: statePath('admin') });
       const page = await context.newPage();

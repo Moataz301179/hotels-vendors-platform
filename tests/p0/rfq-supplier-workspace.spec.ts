@@ -50,4 +50,25 @@ describe("supplier RFQ workspace", () => {
       rfqs: [{ id: "rfq-a", productId: "product-a", supplierId: null, product: { id: "product-a", name: "Bath towel", sku: "BT-100", unitOfMeasure: "piece" } }],
     });
   });
+
+  it("filters a directly opened RFQ target through the active supplier-tenant grant", async () => {
+    const response = await GET(new Request("https://hotelsvendors.test/api/v2/rfq?rfq=rfq-a"));
+    expect(response.status).toBe(200);
+    expect(m.grants.mock.calls[0][0].where).toEqual({
+      supplierId: "supplier-a",
+      supplierTenantId: "supplier-tenant",
+      revokedAt: null,
+      rfqId: "rfq-a",
+    });
+    await expect(response.json()).resolves.toMatchObject({ rfqs: [expect.objectContaining({ id: "rfq-a" })] });
+  });
+
+  it("returns no RFQ when a foreign target has no matching tenant-bound grant", async () => {
+    m.grants.mockResolvedValue([]);
+    m.rfqs.mockResolvedValue([]);
+    const response = await GET(new Request("https://hotelsvendors.test/api/v2/rfq?rfq=foreign-rfq"));
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({ rfqs: [] });
+    expect(m.grants.mock.calls[0][0].where).toMatchObject({ rfqId: "foreign-rfq", supplierId: "supplier-a", supplierTenantId: "supplier-tenant" });
+  });
 });

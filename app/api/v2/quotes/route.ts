@@ -19,6 +19,18 @@ async function requireProcurementPermission(user:{id:string;tenantId:string;plat
  catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:errorCode},{status:403});throw error;}
 }
 
+async function quoteSubmissionBlock(user: NonNullable<Awaited<ReturnType<typeof getActor>>>) {
+  try {
+    await requirePermission({ userId: user.id, tenantId: user.tenantId, platformRole: user.platformRole }, 'quote:submit');
+    await requireFinancialAccess(user);
+    return null;
+  } catch (error) {
+    if (error instanceof PermissionDeniedError) return 'QUOTE_SUBMIT_PERMISSION_REQUIRED';
+    if (error instanceof FinancialAccessDeniedError) return error.code;
+    throw error;
+  }
+}
+
 export async function GET(){
  const user=await getActor();if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
  if(user.platformRole!=="SUPPLIER"&&!['HOTEL','ADMIN'].includes(user.platformRole))return NextResponse.json({error:"COMMERCIAL_COMPARISON_ACCESS_REQUIRED"},{status:403});
@@ -40,14 +52,14 @@ export async function GET(){
  const grantCounts=await prisma.rfqSupplierAccess.groupBy({by:['rfqId'],where:{rfqId:{in:quotes.map(quote=>quote.rfqId)},revokedAt:null},_count:{_all:true}});
  const grantCountByRfq=new Map(grantCounts.map(entry=>[entry.rfqId,entry._count._all]));
  const contextualized=quotes.map(quote=>({...quote,rfq:{...quote.rfq,supplierGrantCount:grantCountByRfq.get(quote.rfqId)??0,product:productById.get(quote.rfq.productId??'')??null}}));
- if(user.platformRole==='SUPPLIER')return NextResponse.json({quotes:contextualized});
+ if(user.platformRole==='SUPPLIER')return NextResponse.json({quotes:contextualized, submissionBlock:await quoteSubmissionBlock(user)});
  return NextResponse.json({quotes:contextualized.map((quote,index)=>toAnonymousQuoteComparison(quote,index,costBreakdown(quote)))});
 }
 export async function POST(req:Request){
  const user=await getActor();if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
  if(user.platformRole!=="SUPPLIER"||!user.supplierId)return NextResponse.json({error:"VERIFIED_SUPPLIER_CONTEXT_REQUIRED"},{status:403});
- const permissionError=await requireProcurementPermission(user,'quote:submit','QUOTE_SUBMIT_PERMISSION_REQUIRED');if(permissionError)return permissionError;
- try{await requireFinancialAccess(user);}catch(error){if(error instanceof FinancialAccessDeniedError)return NextResponse.json({error:error.code},{status:403});throw error;}
+ const submissionBlock = await quoteSubmissionBlock(user);
+ if (submissionBlock) return NextResponse.json({error:submissionBlock},{status:403});
  const supplier=await prisma.supplier.findFirst({where:{id:user.supplierId,tenantId:user.tenantId,status:"ACTIVE",isVerified:true,deletedAt:null},select:{id:true}});if(!supplier)return NextResponse.json({error:"Supplier verification is required before submitting quotes"},{status:403});
  const parsed=quoteInput.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:"rfqId, unitPrice and quantity are required"},{status:400});const b=parsed.data;const {rfqId,unitPrice,quantity}=b;
  if(unitPrice*quantity>9000000000)return NextResponse.json({error:"The stated product amount is too large"},{status:400});

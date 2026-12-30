@@ -27,18 +27,22 @@ export async function GET() {
   since.setDate(1);
   since.setHours(0, 0, 0, 0);
 
-  const scope =
-    user.platformRole === 'SUPPLIER'
-      ? { supplierId: user.supplierId || '__unassigned__', tenantId: user.tenantId }
-      : { tenantId: user.tenantId };
-
+  const supplier = user.platformRole === 'SUPPLIER';
+  if (supplier && (!user.supplierId || !await prisma.supplier.findFirst({
+    where: { id: user.supplierId, tenantId: user.tenantId, deletedAt: null }, select: { id: true },
+  }))) return NextResponse.json({ orders: [], rfqs: [] });
+  const dateFilter = { deletedAt: null, createdAt: { gte: since } };
+  const grants = supplier ? await prisma.rfqSupplierAccess.findMany({
+    where: { supplierId: user.supplierId!, supplierTenantId: user.tenantId, revokedAt: null },
+    select: { rfqId: true, hotelTenantId: true },
+  }) : [];
   const [orders, rfqs] = await Promise.all([
     prisma.order.findMany({
-      where: { ...scope, deletedAt: null, createdAt: { gte: since } },
+      where: { ...dateFilter, ...(supplier ? { supplierId: user.supplierId! } : { tenantId: user.tenantId }) },
       select: { createdAt: true },
     }),
     prisma.rfqRequest.findMany({
-      where: { ...scope, deletedAt: null, createdAt: { gte: since } },
+      where: { ...dateFilter, ...(supplier ? { OR: grants.map(g => ({ id: g.rfqId, tenantId: g.hotelTenantId })) } : { tenantId: user.tenantId }) },
       select: { createdAt: true },
     }),
   ]);

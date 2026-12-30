@@ -10,6 +10,12 @@ const rfq = (over: object = {}) => ({ id: "r1", productId: "p", requestedQty: 5,
 const q = (status: string, rfqId = "r1") => ({ id: "q1", rfqId, status });
 
 describe("supplier RFQ states are derived from this supplier's own quote", () => {
+  it('shows read-only guidance on an unanswered RFQ and preserves recorded response states', () => {
+    const block = 'QUOTE_SUBMIT_PERMISSION_REQUIRED';
+    expect(rfqView(rfq(), [], NOW, block)).toMatchObject({label:'View only',canRespond:false,note:expect.stringContaining('not permitted')});
+    expect(rfqView(rfq(), [q('SUBMITTED')], NOW, block).label).toBe('Response submitted');
+  });
+
   it("open with no own quote and an open window awaits a response and can respond", () => {
     expect(rfqView(rfq(), [], NOW)).toMatchObject({ label: "Awaiting your response", canRespond: true });
   });
@@ -63,11 +69,10 @@ describe("failures stay distinct and readable", () => {
 
   it("uses neutral account wording and the open-RFQ metric label on every supplier surface", () => {
     const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
-    const pages = [source, read("app/(app)/suppliers/page.tsx"), read("app/(app)/dashboard/page.tsx"), read("components/dashboards/supplier/index.tsx")].join("\n");
+    const pages = [source, read("app/(app)/suppliers/page.tsx"), read("app/(app)/dashboard/page.tsx"), read("components/dashboards/supplier/supplier-dashboard.tsx")].join("\n");
     expect(pages).not.toMatch(/verified Vendor account/);
     expect(pages).toContain("No RFQs are assigned to this account.");
-    expect(read("app/(app)/dashboard/page.tsx")).toContain("label:'Open assigned RFQs'");
-    expect(read("app/(app)/dashboard/page.tsx")).not.toContain("label:'Assigned RFQs'");
-    expect(read("components/dashboards/supplier/index.tsx")).toContain('label: "Open assigned RFQs"');
+    expect(pages).toContain('RFQs awaiting your response');
+    expect(pages).toContain('Orders awaiting your action');
   });
 });
