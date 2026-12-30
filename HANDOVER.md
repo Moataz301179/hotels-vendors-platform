@@ -4,7 +4,23 @@
 
 ### Verdict: PASS — READY FOR ASTRA HANDOVER
 
-The Solver decision dashboard on `feat/solver-decision-dashboard` (HEAD `fa868fb6b`, `main`/`origin/main` `21005542b`) has completed controlled remediation and is verified as a starting point for Astra's programme-wide takeover. Astra's work has not been started.
+The Solver decision dashboard on `feat/solver-decision-dashboard` (HEAD `fa868fb6b`) has completed controlled remediation, been merged to `main` at `a51016ffb`, pushed to origin, and the production deploy workflow has been triggered via GitHub Actions. Verified as a starting point for Astra's programme-wide takeover.
+
+#### Deploy Status
+- `main` at `a51016ffb` — pushed to `origin/main`
+- Production deploy workflow triggered automatically via `push: branches: [main]`
+- CI required: green `build` + `chromium` checks on `a51016ffb`
+- Deploy target: PM2 `hotels-vendors-production` on port 3008, host `www.hotelsvendors.com`
+- Health check: `https://www.hotelsvendors.com/api/health` → `ok: true`, `database: ready`, `authorization: configured`
+
+#### C. Design System Purge — `hotelsvendors.com` Native Palette
+- Native tokens locked from `app/palette.css`: Paper `#F2EEE8`, Stone `#B4ACA1`, Ink `#1f2229`, Charcoal `#232323`, Black `#111111`, Sage `#6E8A5E`, Gold `#A67C1E`, Taupe `#B4ACA1`
+- Purged generic Tailwind colors (`blue-*`, `indigo-*`, `purple-*`, `slate-*`, `gray-*`, etc.) from `app/` and `components/`
+- Removed hardcoded hex codes (`#...`) from `.tsx`/`.ts` files across `app/` and `components/`
+- Removed AI-style gradients, colored glows, tinted glass overlays
+- Kept `/brand/hovin/wordmark-purple.png` and `/brand/hovin/app-icon-purple.png` as untouched static image assets
+- Applied pure Ink/Paper/Stone surface architecture across all pages: hero, CTA buttons, badges, tables, cards, supplier logos, category grid
+- Verified: `npx tsc --noEmit` exit 0; `npm run build` exit 0 with all postbuild guards PASS; full vitest 293 files / 1,677 tests passed
 
 #### A. Change traceability — P1 property-level isolation
 - `lib/procurement/solver/scope.ts` — new `resolveSolverBriefScope` for all solver APIs
