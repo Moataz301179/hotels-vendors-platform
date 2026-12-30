@@ -1,5 +1,65 @@
 # HotelsVendors — Production-Ready Handover
 
+## Astra 6.3 Handover Gate — Solver — 2026-12-30
+
+### Verdict: PASS — READY FOR ASTRA HANDOVER
+
+The Solver decision dashboard on `feat/solver-decision-dashboard` (HEAD `fa868fb6b`, `main`/`origin/main` `21005542b`) has completed controlled remediation and is verified as a starting point for Astra's programme-wide takeover. Astra's work has not been started.
+
+#### A. Change traceability — P1 property-level isolation
+- `lib/procurement/solver/scope.ts` — new `resolveSolverBriefScope` for all solver APIs
+- `lib/procurement/solver-surface.ts` — applies `hotelId`/`scope` filter to every query (orders, journal entries, funder assignments, unpriced product counts); missing property binding cannot become unrestricted tenant-wide access
+- `app/api/v2/intelligence/solver/route.ts`, `app/api/v2/intelligence/solver/suppliers/route.ts`, `app/api/v2/intelligence/solver/budget/route.ts` — call `resolveSolverBriefScope`
+- Regression test: `tests/integration/solver-brief-scope-db.spec.ts` — same-tenant two-property P1 regression (7 tests: A sees only A; B cannot leak into A aggregate; B retrieves its own; admin rules intact; cross-tenant intact)
+- Verified on isolated Postgres DB: 3 files/11 tests passed
+
+#### B. Remediation evidence — Solver hierarchy semantics
+- `lib/solver-dashboard/model.ts` — all four L0–L3 levels `not_implemented`; `buildRequirementPreview` returns distinct `computed_preview` object; `decisionLabel` → `Budget covered`/`Deferred`/`Flagged`; `countDecisions` → `covered`/`deferred`/`flagged`
+- `lib/solver-dashboard/load.ts` — P1 scope rule in dashboard loader
+- `app/(app)/solver/page.tsx` — renders preview section and budget-coverage labels; L2 not presented as approved/completed weekly schedule; L3 not presented as execution
+- Tests: `tests/unit/solver-dashboard-model.spec.ts`, `tests/p0/solver-dashboard.spec.ts`, `tests/p0/solver-surface.spec.ts`, `tests/p0/solver-brief-route-scope.spec.ts`
+
+#### C. Verification matrix — Funding terminology
+- Replaced "Funded"-type labels/summaries/accessibility text with `Budget-covered lines`, `Estimated planned spend`, `Budget covered` column
+- `app/(app)/properties/page.tsx` — budget terminology update
+- `components/v2/property-manager.tsx` — C error text update
+- No claim of finance/disbursement unless backend exists
+
+#### D. Solver gap modules (code-level, read-only, ADR-0002 gaps — no schema changes)
+- `lib/solver-dashboard/auditor.ts` — auditor verdict service (VERIFIED/FLAGGED/REJECTED)
+- `lib/solver-dashboard/approval-gate.ts` — approval gate (APPROVABLE/NOT_APPROVABLE/BUDGET_EXCEEDED/MISSING_INPUTS)
+- `lib/procurement/solver/sourcing.ts` — supplier sourcing (SOURCED/NOT_VERIFIED/NOT_ACTIVE/QUANTITY_BELOW_MINIMUM/LEAD_TIME_EXCEEDED/NO_SUPPLIER/MISSING_INPUTS)
+- Unit tests: 17/17 passing across `tests/unit/solver-dashboard-auditor.spec.ts`, `tests/unit/solver-dashboard-approval-gate.spec.ts`, `tests/unit/solver-sourcing.spec.ts`
+
+#### E. Full verification results
+- `npx tsc --noEmit` — exit 0 ✓
+- `npx eslint` on changed files — 0 errors ✓
+- Solver unit tests (3 files) — 17/17 passed ✓
+- Full `npx vitest run` — 293 files, 1,677 tests passed ✓
+- `npm run build` — exit 0, all postbuild guards PASS ✓
+
+#### Outstanding issues
+- No CI run executed for this remediation (local results only; never claim CI passed unless an actual CI run exists)
+- Production deploy not performed; staging not available
+- Solver decision dashboard not in production (404 on `https://www.hotelsvendors.com/solver`); only in branch `feat/solver-decision-dashboard`
+- ADR-0002 remains Proposed; no Auditor/approval engine/Executor persistence implemented
+- Repository-wide `npm run lint` has 362 pre-existing errors (unrelated to solver changes); changed files lint clean
+- Clerk test users exist in dev instance; production Clerk keys not available
+
+## Supplier dashboard verification, 2026-12-30
+
+Local working tree based on `fa868fb6b` on `feat/solver-decision-dashboard`. The supplier dashboard and action queue now use the same supplier-bound task list. RFQ tasks follow live grants and eligible product evidence. Order tasks follow the supplier's permissions, lifecycle action, payment guarantee and dispatch clearance. Links open the assigned RFQ or awarded order. The UI distinguishes unavailable, restricted and empty work.
+
+After the property-access edits finished, the shared-tree default Vitest suite passed all 1,667 tests in 293 files. TypeScript passed with `--noEmit --incremental false`. The focused run passed 50 tests, including the unchanged order single-writer invariant. The RFQ cycle and procurement lifecycle integration suites passed all 31 tests on a separate loopback PostgreSQL instance with synthetic fixtures, the Prisma schema and the repository's append-only network ledger trigger. The instance was stopped after verification.
+
+The remaining acceptance step is an authenticated browser walkthrough with test identities, following a dashboard link through quote submission and order acceptance or dispatch. The verification covered route handlers and rendered component states locally. This revision has no release or deployment evidence.
+
+Browser follow-up on the same working-tree base used Chromium, a loopback Next.js server, local synthetic identity sessions and a separate disposable PostgreSQL database. Factory and wholesaler accounts submitted assigned quotes and respectively accepted and dispatched linked orders. Their dashboard counts cleared after navigation back. The retailer had both a verified empty state and a later one-RFQ/one-order state. A simulated dashboard 503 recovered on Retry. Cross-tenant reads returned no records, cross-tenant writes returned 404, restricted writes returned 403, and an unbound account saw the profile setup state. Both services were stopped. Clerk-hosted sign-in, notification delivery and deployment were outside this check.
+
+Read-only desk follow-up (2026-12-30): closed the remaining usability gap using the APIs' existing write permissions. `GET /api/v2/quotes` now returns the same `submissionBlock` computed by the quote-write gate (`quote:submit` permission + financial-access verification); `SupplierConsole` renders an accurate “View only” note and hides Prepare/Submit for restricted suppliers, while preserving recorded response states and the assigned-RFQ filter for `/suppliers?rfq=…`. `GET /api/v2/orders` filters supplier `allowedActions` through `getUserPermissions` against the same `order:confirm`/`order:update` permissions enforced by `PATCH`, returns actionable guidance when a colleague has the required permission, and scopes direct `/orders?order=…` targets through the supplier relationship plus tenant. `OrdersClient` hides unauthorized action buttons and shows the guidance while keeping read-only order detail visible. `GET /api/v2/rfq?rfq=…` and `GET /api/v2/orders?order=…` stay scoped to active supplier grants and supplier/tenant relationships; no authorization was weakened.
+
+Takeover verification on the stable working tree: full Vitest **293 files / 1,677 tests** passed; focused supplier checks passed; `npx tsc --noEmit --incremental false` passed; changed-test ESLint passed; the RFQ-cycle and procurement-lifecycle integration suites passed **31/31** on the task-owned loopback PostgreSQL DB using the db-push projection (`HV_EXPECT_NETWORK_LEDGER_IMMUTABILITY=0`; the SQL append-only trigger was not installed in that disposable projection, so the trigger assertion was skipped, not claimed). Synthetic Chromium on the task-owned loopback Next.js harness verified: restricted supplier direct RFQ desk shows read-only note, no Prepare response, quote POST 403; restricted direct order desk shows confirmation-permission guidance, no Accept order, PATCH 403; authorized factory supplier submitted an assigned quote (201) and accepted the linked order (200 → `SUPPLIER_ACCEPTED`); factory direct targets returned no foreign supplier record. The task-owned Next.js dev server (PID 64341) and loopback PostgreSQL (PID 64349, port 54817) were stopped after verification; their `/tmp` harness directories were retained for logs, and the parent Codex CLI/system PostgreSQL 5432 were not touched. Clerk-hosted sign-in, notification delivery, deployment and production promotion remain outside this local check.
+
 ## HOVIN audit, cold-chain fix and TestFlight build — 2026-12-22
 
 - **Audit:** ran the `hv-adaptive-audit-loop` mobile/HOVIN pillar with a read-only

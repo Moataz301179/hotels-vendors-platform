@@ -22,7 +22,7 @@ vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: vi.fn
 import { propertyPlan } from "@/lib/requirements/plan";
 
 const decimal = (n: number) => new Prisma.Decimal(n);
-const actor = { tenantId: "own", platformRole: "HOTEL" };
+const actor = { tenantId: "own", platformRole: "HOTEL", hotelId: "hotel" };
 const start = new Date("2026-12-27T00:00:00.000Z");
 const budgets = [
   { propertyId: "central", tenantId: "own", currency: "EGP", available: decimal(1000), periodStart: new Date("2026-12-01"), periodEnd: new Date("2026-12-31") },

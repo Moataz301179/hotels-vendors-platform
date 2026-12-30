@@ -80,3 +80,38 @@ schema-free commit and auto-deploys after CI + Browser E2E go green.
    catalogue review then happen in `/admin` (Trust & access; Catalogue review).
 3. A hotel group can add further properties from `/properties` → "Add a
    property or set its rooms".
+
+## 2026-12-30 follow-up — property-creation target guard and owner decision
+
+Existing product evidence: onboarding refuses a second `Hotel` profile for a tenant
+(`app/api/v2/onboarding/route.ts:40`, 409 "Your hotel profile is already connected"),
+creates one `Hotel` plus the first `Property` under it, and `PropertyManager` has no
+hotel selector. The tenant-level creation target is therefore the tenant's `Hotel`
+profile; a portfolio owner creates additional `Property` rows, not additional `Hotel` rows.
+
+`POST /api/v2/properties` now resolves the target fail-closed:
+- **Bound HOTEL actor** (`actor.hotelId` set): keeps the exact tenant-scoped target
+  (`{ tenantId, id: actor.hotelId, deletedAt: null }`). If it is missing, returns
+  `409 HOTEL_PROFILE_REQUIRED` with an actionable detail; it never widens to another
+  hotel in the tenant.
+- **Authorised unbound group actor** (`OWNER` / `REGIONAL_GM` with no `hotelId`):
+  reads active tenant hotels (`{ tenantId, status: "ACTIVE", deletedAt: null }`,
+  ordered by id, `take: 2`).
+  - exactly one active hotel → create the property under that hotel;
+  - zero active hotels → `409 HOTEL_PROFILE_REQUIRED` with an actionable detail;
+  - more than one active hotel → `409 HOTEL_PROFILE_AMBIGUOUS` with an actionable
+    detail; it never picks an arbitrary row.
+- **Unbound non-group HOTEL actor**: existing `403 PROPERTY_SCOPE_REQUIRED` remains.
+- `PropertyManager` maps both `HOTEL_PROFILE_REQUIRED` and `HOTEL_PROFILE_AMBIGUOUS`
+  to actionable copy; `/properties` shows a binding message instead of the add-property
+  form to unbound non-group HOTEL actors.
+
+Tests: `tests/p0/property-create.spec.ts` covers zero, one, multiple, bound, cross-tenant
+and denied actors; `tests/p0/property-ui-scope.spec.ts` covers the UI visibility and error copy.
+
+**Remaining owner decision:** whether a single tenant may legitimately have multiple
+active `Hotel` profiles (for example multiple legal entities). This guard chooses no
+broader multi-Hotel product policy; if multiple active hotels are legitimate, the product
+must add an explicit target `hotelId` to the POST contract and `PropertyManager` UI
+(filtered to the actor's tenant), or require account binding. Until then, multiple
+active hotels fail closed with an explicit conflict. No schema change was made.

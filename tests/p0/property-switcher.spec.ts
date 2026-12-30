@@ -13,7 +13,7 @@ import { listSwitchableProperties } from "@/lib/hotel/properties";
 
 const hotelA = { id: "h-1", name: "Hurghada Resort", city: "Hurghada", roomCount: 200, tier: "CORE", status: "ACTIVE" };
 const hotelB = { id: "h-2", name: "Sharm Retreat", city: "Sharm El-Sheikh", roomCount: 150, tier: "PREMIER", status: "ACTIVE" };
-const portfolioActor = { platformRole: "HOTEL", hotelId: null, tenantId: "tenant-a", supplierId: null, factoringCompanyId: null };
+const portfolioActor = { platformRole: "HOTEL", role: "OWNER", hotelId: null, tenantId: "tenant-a", supplierId: null, factoringCompanyId: null };
 
 describe("property switcher", () => {
   beforeEach(() => vi.resetAllMocks());
@@ -33,6 +33,12 @@ describe("property switcher", () => {
     expect(context.properties).toHaveLength(2);
     expect(context.switchable).toBe(true);
     expect(m.hotelFindMany.mock.calls[0][0].where).toMatchObject({ tenantId: "tenant-a", deletedAt: null });
+  });
+
+  it("denies unbound staff without explicit portfolio authority", async () => {
+    const context = await listSwitchableProperties({ ...portfolioActor, role: "CLERK" });
+    expect(context.properties).toEqual([]);
+    expect(m.hotelFindMany).not.toHaveBeenCalled();
   });
 
   it("scopes a single-property actor inside its own tenant so tenant isolation cannot be bypassed", async () => {

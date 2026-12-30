@@ -16,13 +16,16 @@ import { z } from "zod";
 const rfqInput=z.object({productId:z.string().min(1).optional(),catalogReferenceId:z.string().min(1).optional(),contractBaselineId:z.string().min(1).optional(),itemName:z.string().trim().min(2).max(240).optional(),unitOfMeasure:z.string().trim().min(1).max(80).optional(),deliveryLocation:z.string().trim().max(240).optional(),packDescription:z.string().trim().max(240).optional(),quantity:z.number().int().positive().max(1_000_000),targetPrice:z.number().finite().positive().optional(),deliveryTimeline:z.string().trim().max(240).optional(),responseWindowHours:z.number().int().min(1).max(120).optional(),specialReq:z.string().trim().max(2000).optional(),notes:z.string().trim().max(2000).optional()}).superRefine((value,context)=>{if(value.productId||value.catalogReferenceId||value.contractBaselineId)return;if(!value.itemName||!value.unitOfMeasure)context.addIssue({code:z.ZodIssueCode.custom,message:'An item name and unit of measure are required for an unlisted requirement'});});
 const idempotencyKeyPattern=/^[A-Za-z0-9][A-Za-z0-9._:-]{15,191}$/;
 
-export async function GET() {
+export async function GET(request?: Request) {
   const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
   try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},'order:read');}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'RFQ_READ_PERMISSION_REQUIRED'},{status:403});throw error;}
   if(user.platformRole==="SUPPLIER"){
    if(!user.supplierId)return NextResponse.json({error:"VERIFIED_SUPPLIER_CONTEXT_REQUIRED"},{status:403});
-   const grants=await prisma.rfqSupplierAccess.findMany({where:{supplierId:user.supplierId,supplierTenantId:user.tenantId,revokedAt:null},select:{rfqId:true}});
-   const rfqs=await prisma.rfqRequest.findMany({where:{id:{in:grants.map(grant=>grant.rfqId)},deletedAt:null},orderBy:{createdAt:"desc"},take:100});
+   const target = request?.url ? new URL(request.url).searchParams.get('rfq') : null;
+   const grants=await prisma.rfqSupplierAccess.findMany({where:{supplierId:user.supplierId,supplierTenantId:user.tenantId,revokedAt:null,...(target ? {rfqId:target} : {})},select:{rfqId:true,hotelTenantId:true,productId:true}});
+   const byId=new Map(grants.map(g=>[g.rfqId,g]));
+   const assigned=await prisma.rfqRequest.findMany({where:{id:{in:grants.map(grant=>grant.rfqId)},deletedAt:null},orderBy:{createdAt:"desc"},take:100});
+   const rfqs=assigned.filter(r=>byId.get(r.id)?.hotelTenantId===r.tenantId).map(r=>({...r,productId:byId.get(r.id)?.productId??r.productId}));
    const productIds=rfqs.flatMap(rfq=>rfq.productId?[rfq.productId]:[]);
    const products=productIds.length?await prisma.product.findMany({where:{id:{in:productIds},supplierId:user.supplierId,deletedAt:null,status:"ACTIVE"},select:{id:true,name:true,sku:true,unitOfMeasure:true}}):[];
    const productById=new Map(products.map(product=>[product.id,product]));

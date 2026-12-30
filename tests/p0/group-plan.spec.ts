@@ -42,7 +42,7 @@ function planFixture(property: { id: string; name: string; city: string; roomCou
   };
 }
 
-const hotelActor = { tenantId: "own", platformRole: "HOTEL", hotelId: null };
+const hotelActor = { tenantId: "own", platformRole: "HOTEL", hotelId: null, role: "OWNER" };
 
 beforeEach(() => vi.resetAllMocks());
 
@@ -91,5 +91,13 @@ describe("group plan", () => {
     expect(group.properties).toEqual([]);
     expect(group.totals.spendByCurrency).toEqual({});
     expect(mocks.propertyFindMany).not.toHaveBeenCalled();
+  });
+
+  it("denies an unbound non-group hotel actor instead of widening to every tenant property", async () => {
+    const group = await groupPlan({ tenantId: "own", platformRole: "HOTEL", hotelId: null, role: "CLERK" }, start);
+    expect(group.properties).toEqual([]);
+    expect(group.totals.properties).toBe(0);
+    expect(mocks.propertyFindMany).not.toHaveBeenCalled();
+    expect(mocks.transaction).not.toHaveBeenCalled();
   });
 });

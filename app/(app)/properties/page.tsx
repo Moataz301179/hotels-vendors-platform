@@ -4,6 +4,7 @@ import { PropertyManager } from "@/components/v2/property-manager";
 import { requireActorRole } from "@/lib/v2-auth";
 import { groupPlan } from "@/lib/requirements/group";
 import { loadPilotScorecard } from "@/lib/pilot/weekly";
+import { hasHotelScope } from "@/lib/tenant/property-scope";
 
 const met = (value: boolean) => (value ? "met" : "not met");
 
@@ -16,6 +17,8 @@ export default async function PropertiesPage() {
   const actor = await requireActorRole(["HOTEL", "ADMIN"]);
   const group = await groupPlan(actor);
   const scorecard = await loadPilotScorecard(actor);
+  const canManageProperties = actor.platformRole === "HOTEL" && hasHotelScope(actor);
+  const needsPropertyBinding = actor.platformRole === "HOTEL" && !hasHotelScope(actor);
   const nameById = new Map(scorecard.properties.map((property) => [property.id, property.name]));
   const committed = Object.entries(group.totals.spendByCurrency)
     .map(([currency, amount]) => `${Number(amount).toLocaleString("en-EG")} ${currency}`)
@@ -34,7 +37,11 @@ export default async function PropertiesPage() {
       <OpsMetric label="Estimated planned spend" value={committed} detail="Budget-covered requirement spend, by budget currency" />
     </div>
     <OpsSection title="Properties" count={group.properties.length} hint="Each property keeps its own inputs; open one to record them, read its dated plan or run its pilot close pack.">
-      {actor.platformRole === "HOTEL" ? (
+      {needsPropertyBinding ? (
+        <p className="workspace-status" role="status" data-testid="property-scope-required">
+          Your account is not bound to a property. Ask an administrator to link your account to a property before adding one.
+        </p>
+      ) : canManageProperties ? (
         <PropertyManager properties={group.properties.map((property) => ({ id: property.propertyId, name: property.property, roomCount: property.roomCount }))} />
       ) : null}
       <OpsTable

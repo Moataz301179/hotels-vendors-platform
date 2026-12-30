@@ -36,14 +36,28 @@ describe("property requirements", () => {
     expect(gate.impact).toMatch(/service/i);
   });
   it.each(["HOTEL", "ADMIN"])("refuses another tenant at the endpoint for %s", async role => {
-    mocks.actor.mockResolvedValue({ platformRole: role, tenantId: "own" });
+    mocks.actor.mockResolvedValue({ platformRole: role, tenantId: "own", hotelId: role === "HOTEL" ? "hotel" : null });
     mocks.managed.mockResolvedValue([{ id: "managed" }]);
     mocks.property.mockImplementation(async ({where}) => {
-      expect(where).toMatchObject({ id: "foreign-property", deletedAt: null, tenantId: role === "HOTEL" ? "own" : { in: ["managed"] } });
+      expect(where).toMatchObject({
+        id: "foreign-property", deletedAt: null,
+        tenantId: role === "HOTEL" ? "own" : { in: ["managed"] },
+        ...(role === "HOTEL" ? { hotelId: "hotel" } : {}),
+      });
       return null;
     });
     const res = await GET(new Request("https://example.test/?tenantId=foreign"), { params: Promise.resolve({propertyId:"foreign-property"}) });
     expect(res.status).toBe(404);
+    expect(mocks.transaction).not.toHaveBeenCalled();
+  });
+
+  it("refuses an unbound non-group hotel actor before querying the property", async () => {
+    mocks.property.mockClear();
+    mocks.transaction.mockClear();
+    mocks.actor.mockResolvedValue({ platformRole: "HOTEL", tenantId: "own", hotelId: null, role: "CLERK" });
+    const res = await GET(new Request("https://example.test/?tenantId=foreign"), { params: Promise.resolve({ propertyId: "central" }) });
+    expect(res.status).toBe(404);
+    expect(mocks.property).not.toHaveBeenCalled();
     expect(mocks.transaction).not.toHaveBeenCalled();
   });
 });
@@ -68,7 +82,7 @@ it("plans seven dated rows, consumes inbound supply once and switches budget per
     [inflation],
     [shouldCost],
   ]);
-  const plan = await propertyPlan({ tenantId: "own", platformRole: "HOTEL" }, "central", start);
+  const plan = await propertyPlan({ tenantId: "own", platformRole: "HOTEL", hotelId: "hotel" }, "central", start);
   expect(plan?.rows.map(row => [row.date, row.quantity, row.decision])).toEqual([
     ["2026-12-30", "0", "fund"], ["2026-12-31", "8", "fund"], ["2027-01-01", "10", "fund"],
     ["2027-01-02", "10", "defer"], ["2027-01-03", "10", "defer"], ["2027-01-04", "10", "defer"],

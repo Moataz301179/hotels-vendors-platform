@@ -70,32 +70,14 @@ describe("dashboard role context", () => {
     expect(payload.hotel.urgent[0]).toMatchObject({ title: "Approval waiting — HV-1001", href: "/orders?view=approval" });
   });
 
-  it("keeps supplier scope isolated from the hotel operational picture", async () => {
-    m.actor.mockResolvedValue({ id: "user-2", tenantId: "sup-1", platformRole: "SUPPLIER", role: "SUPPLIER_USER", supplierId: "supplier-1" });
+  it("returns the setup state for an unbound supplier without querying operational rows", async () => {
+    m.actor.mockResolvedValue({ id: "supplier-user", platformRole: "SUPPLIER", tenantId: "supplier-tenant", supplierId: null });
     const payload = await (await GET()).json();
+    expect(payload).toMatchObject({supplier: {bound: false, items: []}, metrics: {orders: 0, rfqs: 0}});
     expect(payload.hotel).toBeUndefined();
-    // all order counts must be supplier-scoped, never tenant-scoped
-    m.orderCount.mock.calls.forEach(([args]) => {
-      expect(args.where.supplierId).toBe("supplier-1");
-      expect(args.where.tenantId).toBeUndefined();
-    });
-  });
-
-  it("counts a supplier's RFQs through its grants, not RfqRequest.supplierId (which is null for sealed RFQs)", async () => {
-    m.actor.mockResolvedValue({ id: "user-2", tenantId: "sup-1", platformRole: "SUPPLIER", role: "SUPPLIER_USER", supplierId: "supplier-1" });
-    m.grantFindMany.mockResolvedValue([{ rfqId: "r1" }, { rfqId: "r2" }]);
-    m.rfqCount.mockResolvedValue(2);
-    const payload = await (await GET()).json();
-    expect(m.grantFindMany).toHaveBeenCalledWith({ where: { supplierId: "supplier-1", supplierTenantId: "sup-1", revokedAt: null }, select: { rfqId: true } });
-    expect(m.rfqCount).toHaveBeenCalledWith({ where: { id: { in: ["r1", "r2"] }, deletedAt: null, status: { in: ["PENDING", "QUOTED"] } } });
-    expect(payload.metrics.rfqs).toBe(2);
-  });
-
-  it("a supplier with no grants sees zero assigned RFQs without a count query", async () => {
-    m.actor.mockResolvedValue({ id: "user-2", tenantId: "sup-1", platformRole: "SUPPLIER", role: "SUPPLIER_USER", supplierId: "supplier-1" });
-    const payload = await (await GET()).json();
-    expect(payload.metrics.rfqs).toBe(0);
-    expect(m.rfqCount).not.toHaveBeenCalled();
+    expect(m.orderFindMany).not.toHaveBeenCalled();
+    expect(m.grantFindMany).not.toHaveBeenCalled();
+    expect(m.savingsAggregate).not.toHaveBeenCalled();
   });
 
   it("never attaches hotel operations for ADMIN", async () => {

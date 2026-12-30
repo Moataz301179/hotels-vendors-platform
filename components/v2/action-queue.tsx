@@ -23,6 +23,8 @@ export function ActionQueue() {
   const { tx } = useLanguage();
   const [items, setItems] = useState<QueueItem[] | null>(null);
 
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
     requestJson<{ items: QueueItem[] }>('/api/v2/action-queue')
@@ -30,12 +32,12 @@ export function ActionQueue() {
         if (active) setItems(data.items);
       })
       .catch(() => {
-        if (active) setItems([]);
+        if (active) setFailed(true);
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
 
   return (
     <section className="card action-queue" aria-labelledby="action-queue-title">
@@ -46,7 +48,7 @@ export function ActionQueue() {
         </div>
         {items && items.length > 0 && <span className="action-queue-count">{items.length}</span>}
       </div>
-      {items === null ? (
+      {failed ? <div role="alert">{tx('Could not load your action queue.')} <button onClick={() => { setFailed(false); setAttempt(value => value + 1); }}>{tx('Retry')}</button></div> : items === null ? (
         <p className="muted" role="status">{tx('Loading your action queue…')}</p>
       ) : items.length === 0 ? (
         <p className="action-queue-empty">

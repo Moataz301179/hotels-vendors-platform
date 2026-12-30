@@ -22,7 +22,7 @@ vi.mock("@/lib/admin/managed-hotel-tenants", () => ({ managedHotelTenants: vi.fn
 import { propertyPlan } from "@/lib/requirements/plan";
 
 const decimal = (n: number) => new Prisma.Decimal(n);
-const actor = { tenantId: "own", platformRole: "HOTEL" };
+const actor = { tenantId: "own", platformRole: "HOTEL", hotelId: "hotel" };
 const start = new Date("2026-12-27T00:00:00.000Z");
 const egpBudgets = (available: number) => [
   { propertyId: "central", tenantId: "own", currency: "EGP", available: decimal(available), periodStart: new Date("2026-12-01"), periodEnd: new Date("2026-12-31") },
@@ -178,5 +178,14 @@ describe("minimum order quantity in the plan", () => {
     expect(plan.rows.map((row) => row.orderQuantity)).toEqual(["25", "0", "25", "0", "0", "25", "0"]);
     expect(plan.rows.every((row) => row.decision === "fund")).toBe(true);
     expect(plan.rows[0].evidence).toMatchObject({ minOrderQty: 25, orderQuantity: "25" });
+  });
+});
+
+describe("property scope", () => {
+  it("refuses to plan for an unbound non-group hotel actor without querying the database", async () => {
+    const unbound = { tenantId: "own", platformRole: "HOTEL", hotelId: null, role: "CLERK" };
+    await expect(propertyPlan(unbound, "central", start)).resolves.toBeNull();
+    expect(mocks.property).not.toHaveBeenCalled();
+    expect(mocks.transaction).not.toHaveBeenCalled();
   });
 });

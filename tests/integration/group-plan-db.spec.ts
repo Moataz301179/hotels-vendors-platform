@@ -56,7 +56,10 @@ describe("batched group plan against the isolated database", () => {
   }, 60_000);
 
   it("computes a property plan from the batched real-DB queries and rolls up one group transaction", async () => {
-    const actor = { tenantId, platformRole: "HOTEL", hotelId: null };
+    const actor = { tenantId, platformRole: "HOTEL", role: "OWNER", hotelId: null };
+    const unboundStaff = { ...actor, role: "CLERK" };
+    expect(await propertyPlan(unboundStaff, propertyId, now)).toBeNull();
+    expect((await groupPlan(unboundStaff, now)).properties).toEqual([]);
     const plan = await propertyPlan(actor, propertyId, now);
     expect(plan?.rows.map((row) => [row.date, row.quantity, row.decision])).toEqual([
       ["2026-12-30", "0", "fund"],

@@ -154,6 +154,23 @@ describe('supplier quote submission boundary', () => {
     expect(m.quotes).not.toHaveBeenCalled();
   });
 
+  it('returns readable history with the write restriction for a read-only supplier', async () => {
+    m.permission.mockImplementation(async (_ctx, code) => {
+      if (code === 'quote:submit') throw new PermissionDeniedError();
+    });
+    const response = await listQuotes();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({quotes:expect.any(Array), submissionBlock:'QUOTE_SUBMIT_PERMISSION_REQUIRED'});
+    expect((await submitQuote(request(quote))).status).toBe(403);
+  });
+
+  it('reports missing commercial registration while retaining read access', async () => {
+    m.financial.mockRejectedValue(new FinancialAccessDeniedError('PROFILE_IDENTIFIERS_REQUIRED'));
+    const response = await listQuotes();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({submissionBlock:'PROFILE_IDENTIFIERS_REQUIRED'});
+  });
+
   it('lists supplier quotes only through active supplier-tenant grants', async () => {
     const response = await listQuotes();
     expect(response.status).toBe(200);

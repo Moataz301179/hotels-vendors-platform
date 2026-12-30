@@ -8,6 +8,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
+import { isPropertyGroupRole } from "@/lib/tenant/property-scope";
 
 export interface PropertySummary {
   id: string;
@@ -26,7 +27,7 @@ export interface PropertySwitcherContext {
   switchable: boolean;
 }
 
-export async function listSwitchableProperties(actor: { platformRole: string; hotelId: string | null; tenantId: string; supplierId: string | null; factoringCompanyId: string | null }): Promise<PropertySwitcherContext> {
+export async function listSwitchableProperties(actor: { platformRole: string; role?: string | null; hotelId: string | null; tenantId: string; supplierId: string | null; factoringCompanyId: string | null }): Promise<PropertySwitcherContext> {
   if (actor.platformRole !== "HOTEL" && actor.platformRole !== "ADMIN") {
     return { properties: [], activeHotelId: null, switchable: false };
   }
@@ -44,6 +45,7 @@ export async function listSwitchableProperties(actor: { platformRole: string; ho
         switchable: false,
       };
     }
+    if (!isPropertyGroupRole(actor.role)) return { properties: [], activeHotelId: null, switchable: false };
     const hotels = await prisma.hotel.findMany({
       where: { tenantId: actor.tenantId, deletedAt: null },
       select: { id: true, name: true, city: true, roomCount: true, tier: true, status: true },

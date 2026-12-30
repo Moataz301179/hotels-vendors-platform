@@ -16,6 +16,7 @@
  *    as a raw posted amount with that limitation stated.
  */
 import { prisma } from "@/lib/prisma";
+import { PROPERTY_GROUP_ROLES as GROUP_ROLES } from "@/lib/tenant/property-scope";
 
 export const REPORT_OPEN_COMMITMENT_STATUSES = [
   "PENDING_APPROVAL",
@@ -26,7 +27,6 @@ export const REPORT_OPEN_COMMITMENT_STATUSES = [
 ] as const;
 
 const ISSUED_INVOICE_STATUSES = new Set(["ISSUED", "SUBMITTED", "VALIDATED", "DISPUTED", "CREDIT_NOTE"]);
-const GROUP_ROLES = new Set(["OWNER", "REGIONAL_GM"]);
 const HOTEL_FINANCE_ROLES = new Set(["OWNER", "REGIONAL_GM", "GM", "FINANCIAL_CONTROLLER"]);
 
 export type ConsolidatedScopeDecision =

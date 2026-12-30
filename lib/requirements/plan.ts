@@ -1,9 +1,10 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
+import { hasHotelScope } from "@/lib/tenant/property-scope";
 import { agePrice, budgetGate, consumeDatedSupply, convertCurrency, demandQuantity, resolveFx, type FxQuote, type SupplyLot } from "./engine";
 
-export type PlanActor = { platformRole: string; tenantId: string; hotelId?: string | null; id?: string };
+export type PlanActor = { platformRole: string; tenantId: string; hotelId?: string | null; role?: string | null; id?: string };
 const D = Prisma.Decimal;
 export const dayKey = (day: Date) => day.toISOString().slice(0, 10);
 
@@ -17,7 +18,7 @@ const flag = (impact: string): Decision => ({ decision: "flag", spend: null, imp
  */
 export async function findPropertyForActor(actor: PlanActor, propertyId: string) {
   const managed = actor.platformRole === "ADMIN" ? await managedHotelTenants(actor.tenantId) : null;
-  if (actor.platformRole !== "HOTEL" && !managed) return null;
+  if ((actor.platformRole !== "HOTEL" && !managed) || !hasHotelScope(actor)) return null;
   return prisma.property.findFirst({
     where: { id: propertyId, deletedAt: null, tenantId: managed ? { in: managed.map(t => t.id) } : actor.tenantId,
       ...(actor.platformRole === "HOTEL" && actor.hotelId ? { hotelId: actor.hotelId } : {}) },
@@ -27,7 +28,7 @@ export async function findPropertyForActor(actor: PlanActor, propertyId: string)
 
 export async function propertiesForActor(actor: PlanActor) {
   const managed = actor.platformRole === "ADMIN" ? await managedHotelTenants(actor.tenantId) : null;
-  if (actor.platformRole !== "HOTEL" && !managed) return [];
+  if ((actor.platformRole !== "HOTEL" && !managed) || !hasHotelScope(actor)) return [];
   return prisma.property.findMany({
     where: { deletedAt: null, tenantId: managed ? { in: managed.map(t => t.id) } : actor.tenantId,
       ...(actor.platformRole === "HOTEL" && actor.hotelId ? { hotelId: actor.hotelId } : {}) },

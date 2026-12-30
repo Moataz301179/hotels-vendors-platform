@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getActor } from "@/lib/v2-auth";
 import { propertiesForActor } from "@/lib/requirements/plan";
+import { hasHotelScope } from "@/lib/tenant/property-scope";
 import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { prisma } from "@/lib/prisma";
@@ -19,6 +20,15 @@ export async function POST(request: Request) {
   const actor = await getActor();
   if (!actor) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
   if (actor.platformRole !== "HOTEL") return NextResponse.json({ error: "HOTEL_ROLE_REQUIRED" }, { status: 403 });
+  if (!hasHotelScope(actor)) {
+    return NextResponse.json(
+      {
+        error: "PROPERTY_SCOPE_REQUIRED",
+        detail: "A hotel role without a property binding cannot create properties. Only OWNER or REGIONAL_GM is authorised for multi-property access.",
+      },
+      { status: 403 },
+    );
+  }
   try {
     await requirePermission({ userId: actor.id, tenantId: actor.tenantId, platformRole: actor.platformRole }, "order:create");
   } catch (error) {
@@ -29,11 +39,53 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: "INVALID_PROPERTY_INPUT", issues: parsed.error.issues.map((issue) => ({ path: issue.path.join("."), message: issue.message })) }, { status: 400 });
   }
-  const hotel = await prisma.hotel.findFirst({
-    where: { tenantId: actor.tenantId, ...(actor.hotelId ? { id: actor.hotelId } : {}), deletedAt: null },
-    select: { id: true },
-  });
-  if (!hotel) return NextResponse.json({ error: "HOTEL_PROFILE_REQUIRED" }, { status: 409 });
+  let hotel: { id: string } | null = null;
+  if (actor.hotelId) {
+    // A bound actor keeps its exact tenant-scoped target. Never widen to another
+    // hotel in the tenant if the bound hotel is missing.
+    hotel = await prisma.hotel.findFirst({
+      where: { tenantId: actor.tenantId, id: actor.hotelId, deletedAt: null },
+      select: { id: true },
+    });
+    if (!hotel) {
+      return NextResponse.json(
+        {
+          error: "HOTEL_PROFILE_REQUIRED",
+          detail: "The hotel profile bound to this account is unavailable in this organisation. Ask an administrator to relink your account or restore the hotel profile.",
+        },
+        { status: 409 },
+      );
+    }
+  } else {
+    // An authorised unbound portfolio actor may create under the tenant's only
+    // ACTIVE hotel. Zero or multiple active hotels are ambiguous, so fail closed
+    // instead of selecting an arbitrary row.
+    const hotels = await prisma.hotel.findMany({
+      where: { tenantId: actor.tenantId, status: "ACTIVE", deletedAt: null },
+      select: { id: true },
+      orderBy: { id: "asc" },
+      take: 2,
+    });
+    if (hotels.length === 0) {
+      return NextResponse.json(
+        {
+          error: "HOTEL_PROFILE_REQUIRED",
+          detail: "No active hotel profile is linked to this organisation. Complete the organisation profile before adding a property.",
+        },
+        { status: 409 },
+      );
+    }
+    if (hotels.length > 1) {
+      return NextResponse.json(
+        {
+          error: "HOTEL_PROFILE_AMBIGUOUS",
+          detail: "Multiple active hotel profiles exist for this organisation. Ask an administrator to bind your account to a specific hotel or resolve the duplicate profiles before adding a property.",
+        },
+        { status: 409 },
+      );
+    }
+    hotel = hotels[0];
+  }
   const input = parsed.data;
   const property = await prisma.$transaction(async (tx) => {
     const created = await tx.property.create({

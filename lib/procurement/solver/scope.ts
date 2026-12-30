@@ -16,7 +16,9 @@
  *  - Any other platform role: refused.
  */
 
-export const SOLVER_GROUP_ROLES = new Set(["OWNER", "REGIONAL_GM"]);
+import { PROPERTY_GROUP_ROLES } from "@/lib/tenant/property-scope";
+
+export const SOLVER_GROUP_ROLES = PROPERTY_GROUP_ROLES;
 
 export type SolverBriefActor = {
   platformRole: string;

@@ -45,6 +45,7 @@ type Order = {
   currency: string;
   createdAt: string;
   allowedActions: string[];
+  actionGuidance?: string;
   items: Item[];
 };
 type ReceiptResponse = { grn: { grnNumber: string }; orderStatus: string };
@@ -92,7 +93,7 @@ const columns: OpsColumn[] = [
   { key: 'next', label: 'Next action' },
 ];
 
-export function OrdersClient({ initialView = 'all' }: { initialView?: OrderWorkspaceView } = {}) {
+export function OrdersClient({ initialView = 'all', orderId }: { orderId?: string; initialView?: OrderWorkspaceView } = {}) {
   const [rows, setRows] = useState<Order[] | null>(null);
   const [hotelTenants, setHotelTenants] = useState<HotelTenant[]>([]);
   const [hotelTenantId, setHotelTenantId] = useState('');
@@ -108,9 +109,13 @@ export function OrdersClient({ initialView = 'all' }: { initialView?: OrderWorks
   const [filters, setFilters] = useState<Record<string, string>>({ q: '', status: '', eta: '' });
 
   const fetchOrders = useCallback(
-    async (tenantId = '') =>
-      requestJson<OrdersResponse>(`/api/v2/orders${tenantId ? `?tenantId=${encodeURIComponent(tenantId)}` : ''}`),
-    [],
+    async (tenantId = '') => {
+      const query = new URLSearchParams();
+      if (tenantId) query.set('tenantId', tenantId);
+      if (orderId) query.set('order', orderId);
+      return requestJson<OrdersResponse>(query.size ? '/api/v2/orders?' + query : '/api/v2/orders');
+    },
+    [orderId],
   );
 
   const applyOrders = useCallback((data: OrdersResponse) => {
@@ -332,6 +337,7 @@ export function OrdersClient({ initialView = 'all' }: { initialView?: OrderWorks
                     {order.paymentGuaranteed && order.paymentGuaranteeReference ? (
                       <small className="muted">Guarantee {order.paymentGuaranteeReference}</small>
                     ) : null}
+                    {order.actionGuidance && <small className="muted">{order.actionGuidance}</small>}
                     {order.allowedActions.map((status) =>
                       status === 'RECEIVE' ? (
                         <button key={status} className="btn btn-ghost" type="button" disabled={busy} onClick={() => beginReceipt(order)}>

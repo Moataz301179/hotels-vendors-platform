@@ -53,7 +53,7 @@ import { propertySenseContext, recordPropertySense, senseInputSchema, SenseError
 import { POST } from "@/app/api/v2/properties/[propertyId]/sense/route";
 
 const property = { id: "prop-1", name: "Hurghada Resort", city: "Hurghada", hotelId: "hotel-1", tenantId: "tenant-1", roomCount: 100, revenueCurrency: null };
-const hotelActor = { id: "user-1", tenantId: "tenant-1", platformRole: "HOTEL" };
+const hotelActor = { id: "user-1", tenantId: "tenant-1", platformRole: "HOTEL", hotelId: "hotel-1" };
 
 beforeEach(() => {
   vi.resetAllMocks();
@@ -257,6 +257,28 @@ describe("sense context for the screen", () => {
     await expect(propertySenseContext(hotelActor, "foreign-property")).resolves.toBeNull();
     expect(mocks.forecastFindMany).not.toHaveBeenCalled();
   });
+
+  it("denies an unbound non-group hotel actor without reading the property or its inputs", async () => {
+    const unbound = { ...hotelActor, hotelId: null, role: "CLERK" };
+    await expect(propertySenseContext(unbound, "prop-1", new Date("2026-12-27T10:00:00.000Z"))).resolves.toBeNull();
+    expect(mocks.property).not.toHaveBeenCalled();
+    expect(mocks.forecastFindMany).not.toHaveBeenCalled();
+    expect(mocks.stockFindMany).not.toHaveBeenCalled();
+  });
+
+  it("queries the property with both the actor's tenant and bound hotel", async () => {
+    mocks.property.mockResolvedValue(property);
+    mocks.forecastFindMany.mockResolvedValue([]);
+    mocks.guestFindMany.mockResolvedValue([]);
+    mocks.stockFindMany.mockResolvedValue([]);
+    mocks.budgetFindMany.mockResolvedValue([]);
+    mocks.productFindMany.mockResolvedValue([]);
+    mocks.fxFindFirst.mockResolvedValue(null);
+    mocks.inflationFindFirst.mockResolvedValue(null);
+    mocks.shouldCostFindMany.mockResolvedValue([]);
+    await propertySenseContext(hotelActor, "prop-1", new Date("2026-12-27T10:00:00.000Z"));
+    expect(mocks.property.mock.calls[0][0].where).toMatchObject({ id: "prop-1", tenantId: "tenant-1", hotelId: "hotel-1", deletedAt: null });
+  });
 });
 
 describe("POST /api/v2/properties/[propertyId]/sense", () => {
@@ -302,6 +324,14 @@ describe("POST /api/v2/properties/[propertyId]/sense", () => {
     const response = await POST(request(body), context("foreign-property"));
     expect(response.status).toBe(404);
     expect(mocks.property.mock.calls[0][0].where).toMatchObject({ id: "foreign-property", tenantId: "tenant-1", deletedAt: null });
+    expect(mocks.transaction).not.toHaveBeenCalled();
+  });
+
+  it("refuses an unbound non-group hotel actor before reading the property or writing inputs", async () => {
+    mocks.actor.mockResolvedValue({ ...hotelActor, hotelId: null, role: "CLERK" });
+    const response = await POST(request(body), context());
+    expect(response.status).toBe(404);
+    expect(mocks.property).not.toHaveBeenCalled();
     expect(mocks.transaction).not.toHaveBeenCalled();
   });
 

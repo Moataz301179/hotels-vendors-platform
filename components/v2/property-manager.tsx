@@ -5,9 +5,11 @@ import { useState } from "react";
 
 type PropertyOption = { id: string; name: string; roomCount: number | null };
 
-const errorText = (error: string | undefined, message: string | undefined, issues?: Array<{ message: string }>) => {
+export const propertyManagerErrorText = (error: string | undefined, message: string | undefined, issues?: Array<{ message: string }>) => {
   if (error === "INVALID_PROPERTY_INPUT") return issues?.[0]?.message ?? "Check the property details.";
-  if (error === "HOTEL_PROFILE_REQUIRED") return "Complete the organisation profile first.";
+  if (error === "HOTEL_PROFILE_REQUIRED") return "No active hotel profile is available for this account. Complete or relink the organisation profile first.";
+  if (error === "HOTEL_PROFILE_AMBIGUOUS") return "Multiple active hotel profiles exist for this organisation. Bind your account to a specific hotel or ask an administrator to resolve the duplicate profiles.";
+  if (error === "PROPERTY_SCOPE_REQUIRED") return "Your account is not bound to a property. Ask an administrator to link your account to a property.";
   if (error === "ORDER_CREATE_PERMISSION_REQUIRED") return "Your role cannot add properties. Ask an owner or manager.";
   return message ?? error ?? "The property could not be saved. Try again.";
 };
@@ -42,7 +44,7 @@ export function PropertyManager({ properties }: { properties: PropertyOption[] }
       const response = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const payload = await response.json().catch(() => null) as { error?: string; message?: string; issues?: Array<{ message: string }> } | null;
       if (!response.ok) {
-        setError(errorText(payload?.error, payload?.message, payload?.issues));
+        setError(propertyManagerErrorText(payload?.error, payload?.message, payload?.issues));
         return false;
       }
       setSaved(success);

@@ -1,3 +1,4 @@
+import { supplierWork } from '@/lib/dashboard/supplier-work';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getActor } from '@/lib/v2-auth';
@@ -15,6 +16,8 @@ export async function GET() {
   const user = await getActor();
   if (!user) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
 
+  if (user.platformRole === 'SUPPLIER') return NextResponse.json(await supplierWork(user));
+
   try {
     await requireAnyPermission(
       { userId: user.id, tenantId: user.tenantId, platformRole: user.platformRole },
@@ -27,11 +30,7 @@ export async function GET() {
     throw error;
   }
 
-  // G1: supplier identities are never a substitute for tenant scope.
-  const scope = user.platformRole === 'SUPPLIER'
-    ? { supplierId: user.supplierId || '__unassigned__', tenantId: user.tenantId }
-    : { tenantId: user.tenantId };
-
+  const scope = { tenantId: user.tenantId };
   const now = new Date();
   const items: {
     id: string;

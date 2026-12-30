@@ -7,20 +7,25 @@ import { orderActions } from "@/lib/v2-order-actions";
 import { gateOrderTransition, orderStatusWriteGuard, recordApprovalDelegation } from "@/lib/orders/order-state-service";
 import { appendAuditEntry } from "@/lib/audit/tamper-proof";
 import { appendNetworkTransactionEvent } from "@/lib/procurement/network-transaction-ledger";
-import { PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
+import { getUserPermissions, PermissionDeniedError, requirePermission } from "@/lib/auth/rbac";
 import { FinancialAccessDeniedError, requireFinancialAccess } from "@/lib/auth/financial-access";
 import { managedHotelTenants } from "@/lib/admin/managed-hotel-tenants";
 import { classifyEtaCompliance } from "@/lib/logistics/eta-compliance";
 import { persistReleaseIntent, dispatchReleaseIntent } from "@/lib/procurement/release-outbox";
 
+const permissionByAction:Record<string,string>={APPROVED:'order:approve',REJECTED:'order:reject',SUPPLIER_ACCEPTED:'order:confirm',CONFIRMED:'order:confirm',IN_TRANSIT:'order:update',RECEIVE:'order:update'};
+
 export async function GET(request:Request){
  const user=await getActor(); if(!user)return NextResponse.json({error:"UNAUTHENTICATED"},{status:401});
  try{await requirePermission({userId:user.id,tenantId:user.tenantId,platformRole:user.platformRole},'order:read');}catch(error){if(error instanceof PermissionDeniedError)return NextResponse.json({error:'ORDER_READ_PERMISSION_REQUIRED'},{status:403});throw error;}
  let tenants: {id:string;name:string}[]|undefined;
- let where:{supplierId?:string;tenantId?:string;deletedAt:null;hotelId?:string};
+ let where:{supplierId?:string;supplier?:{tenantId:string;deletedAt:null};tenantId?:string;deletedAt:null;hotelId?:string};
  // Supplier IDs are not a substitute for tenant scope: a compromised or
  // misconfigured identity must never widen this read across organizations.
- if(user.platformRole==='SUPPLIER') where={supplierId:user.supplierId||'__unassigned__',deletedAt:null}; // an order belongs to the hotel's tenant; a supplier is scoped by its own supplier id
+ if(user.platformRole==='SUPPLIER') {
+  if (!user.supplierId) return NextResponse.json({orders:[]});
+  where={supplierId:user.supplierId,supplier:{tenantId:user.tenantId,deletedAt:null},deletedAt:null};
+ } // an order belongs to the hotel's tenant; a supplier is scoped by its own supplier id
  else if(user.platformRole==='ADMIN'){
   const manageable=await managedHotelTenants(user.tenantId);
   if(!manageable)return NextResponse.json({error:'PLATFORM_TENANT_REQUIRED'},{status:403});
@@ -38,8 +43,17 @@ export async function GET(request:Request){
   // the hotel must belong to the same tenant, so this is never a cross-tenant read.
   where={tenantId:user.tenantId,deletedAt:null,hotelId:requestedHotelId};
  }
- const orders=await prisma.order.findMany({where,include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},funderAssignments:{orderBy:{selectedAt:'desc'},take:1,include:{factoringCompany:{select:{name:true}}}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
+ const orderId = request?.url ? new URL(request.url).searchParams.get("order") : null;
+ const orders=await prisma.order.findMany({where:{...where,...(orderId ? {id:orderId} : {})},include:{supplier:{select:{name:true}},hotel:{select:{name:true}},invoices:{where:{deletedAt:null},select:{id:true,invoiceNumber:true,status:true}},funderAssignments:{orderBy:{selectedAt:'desc'},take:1,include:{factoringCompany:{select:{name:true}}}},items:{where:{deletedAt:null},include:{product:{select:{name:true,sku:true}}}}},orderBy:{createdAt:"desc"},take:100});
+ const supplierPermissions = user.platformRole === 'SUPPLIER' && orders.length
+   ? new Set(await getUserPermissions({ userId:user.id, tenantId:user.tenantId, platformRole:user.platformRole }))
+   : null;
  return NextResponse.json({orders:orders.map(order=>{
+  const actions = user.platformRole === 'ADMIN' ? [] : orderActions(user,order);
+  const allowedActions = supplierPermissions ? actions.filter(action => supplierPermissions.has(permissionByAction[action])) : actions;
+  const actionGuidance = allowedActions.length < actions.length
+    ? (actions.includes('SUPPLIER_ACCEPTED') ? 'A colleague with order confirmation permission can accept this order.' : 'A colleague with order update permission can record dispatch.')
+    : undefined;
   const invoiceIssued=(order.invoices?.length??0)>0;
   const {supplierId,supplier,invoices=[],funderAssignments=[],feeBase,appliedFeeRate,feeAmount,...safeOrder}=order;
   const feeFields=user.platformRole==='SUPPLIER'||user.platformRole==='ADMIN'?{feeBase,appliedFeeRate,feeAmount}:{};
@@ -49,7 +63,7 @@ export async function GET(request:Request){
   // Keep the private foreign key out of every order DTO. The explicit void
   // marks the omission as intentional for lint without weakening that boundary.
   void supplierId;
-  return {...safeOrder,...feeFields,...guarantee,...assignmentView,invoices,invoiceIssued,...(user.platformRole==='HOTEL'&&!invoiceIssued?{}:{supplier}),etaCompliance:classifyEtaCompliance(order),allowedActions:user.platformRole==='ADMIN'?[]:orderActions(user,order)};
+  return {...safeOrder,...feeFields,...guarantee,...assignmentView,invoices,invoiceIssued,...(user.platformRole==='HOTEL'&&!invoiceIssued?{}:{supplier}),etaCompliance:classifyEtaCompliance(order),allowedActions,actionGuidance};
  }),tenants});
 }
 
@@ -73,10 +87,10 @@ export async function PATCH(req:Request){
  const b=await req.json().catch(()=>null);if(typeof b?.id!=='string'||typeof b?.status!=='string')return NextResponse.json({error:'Order ID and status are required'},{status:400});
  const estimatedDelivery=b.status==='IN_TRANSIT'&&typeof b.estimatedDelivery==='string'?new Date(b.estimatedDelivery):null;
  if(b.status==='IN_TRANSIT'&&(!estimatedDelivery||!Number.isFinite(estimatedDelivery.getTime())||estimatedDelivery<=new Date()))return NextResponse.json({error:'A future delivery commitment is required before dispatch.'},{status:400});
- const order=await prisma.order.findFirst({where:{id:b.id,deletedAt:null,...(user.platformRole==='SUPPLIER'?{supplierId:user.supplierId||'__unassigned__'}:{tenantId:user.tenantId})},include:{approvals:{where:{deletedAt:null},select:{approverId:true,action:true}}}});
+ if(user.platformRole==='SUPPLIER'&&!user.supplierId)return NextResponse.json({error:'Supplier profile required'},{status:403});
+ const order=await prisma.order.findFirst({where:{id:b.id,deletedAt:null,...(user.platformRole==='SUPPLIER'?{supplierId:user.supplierId!,supplier:{tenantId:user.tenantId,deletedAt:null}}:{tenantId:user.tenantId})},include:{approvals:{where:{deletedAt:null},select:{approverId:true,action:true}}}});
  if(!order)return NextResponse.json({error:'Order not found'},{status:404});
  if(!orderActions(user,order).includes(b.status))return NextResponse.json({error:'Your role cannot perform this order action'},{status:403});
- const permissionByAction:Record<string,string>={APPROVED:'order:approve',REJECTED:'order:reject',SUPPLIER_ACCEPTED:'order:confirm',CONFIRMED:'order:confirm',IN_TRANSIT:'order:update',RECEIVE:'order:update'};
  const permission=permissionByAction[b.status];
  if(!permission)return NextResponse.json({error:'Unsupported order action'},{status:400});
  if(b.status==='RECEIVE')return NextResponse.json({error:'GRN_RECEIPT_REQUIRED'},{status:409});

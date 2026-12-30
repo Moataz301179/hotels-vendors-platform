@@ -1,3 +1,4 @@
+import { GET as dashboardGet } from '@/app/api/v2/dashboard/route';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { assertIntegrationTarget } from '../../scripts/neon-recovery-acceptance.mjs';
@@ -344,6 +345,23 @@ describe('procurement lifecycle against the isolated database', () => {
     expect((await transitionOrder(request('https://hotelsvendors.test/api/v2/orders', { id: order.id, status: 'APPROVED' }, 'PATCH'))).status).toBe(200);
 
     asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
+    const checkSupplierQueue = async (reason?: string) => {
+      const dashboard = await (await dashboardGet()).json();
+      const tasks = dashboard.supplier.items.filter((item: {kind:string}) => item.kind === 'order');
+      expect(dashboard.metrics.orders).toBe(tasks.length);
+      const task = tasks.find((item: {id:string}) => item.id === order.id);
+      if (reason) expect(task).toMatchObject({reason, href:'/orders?order='+order.id});
+      else expect(task).toBeUndefined();
+    };
+    await checkSupplierQueue('Accept order');
+    const focusedOrder = new Request('https://hotelsvendors.test/api/v2/orders?order=' + order.id);
+    expect((await (await listOrders(focusedOrder)).json()).orders.map((o:{id:string})=>o.id)).toEqual([order.id]);
+    for (const binding of [null, otherSupplierId]) {
+      asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole:'SUPPLIER', role:'CLERK', supplierId:binding });
+      await checkSupplierQueue();
+      expect((await (await listOrders(focusedOrder)).json()).orders).toEqual([]);
+    }
+    asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
     expect((await transitionOrder(request('https://hotelsvendors.test/api/v2/orders', { id: order.id, status: 'SUPPLIER_ACCEPTED' }, 'PATCH'))).status).toBe(200);
     await expect(prisma.order.findUniqueOrThrow({ where: { id: order.id }, select: { status: true, supplierAcceptedById: true, supplierAcceptedAt: true, paymentGuaranteed: true } })).resolves.toMatchObject({ status: 'SUPPLIER_ACCEPTED', supplierAcceptedById: ids.supplierUser, supplierAcceptedAt: expect.any(Date), paymentGuaranteed: false });
 
@@ -375,6 +393,7 @@ describe('procurement lifecycle against the isolated database', () => {
 
     const orderMoney = await prisma.order.findUniqueOrThrow({ where: { id: order.id }, select: { subtotal: true, shippingCost: true, vatAmount: true, total: true } });
     asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
+    await checkSupplierQueue(); // Confirmed, awaiting ETA clearance.
     const invoiceResponse = await submitInvoice(request('https://hotelsvendors.test/api/v2/invoices', {
       invoiceNumber: `IT-INV-${run.slice(0, 12)}`, orderId: order.id,
       subtotal: Number(orderMoney.subtotal) + Number(orderMoney.shippingCost ?? 0), vatAmount: Number(orderMoney.vatAmount), total: Number(orderMoney.total),
@@ -403,6 +422,7 @@ describe('procurement lifecycle against the isolated database', () => {
     }
 
     asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
+    await checkSupplierQueue('Record dispatch');
     expect((await transitionOrder(request('https://hotelsvendors.test/api/v2/orders', { id: order.id, status: 'IN_TRANSIT', estimatedDelivery: new Date(Date.now() + 86_400_000).toISOString() }, 'PATCH'))).status).toBe(200);
 
     const line = await prisma.orderItem.findFirstOrThrow({ where: { orderId: order.id }, select: { id: true, productId: true } });
@@ -415,6 +435,7 @@ describe('procurement lifecycle against the isolated database', () => {
     expect({ supplierId: feeDocument.supplierId, feeBase: Number(feeDocument.feeBase), appliedRate: Number(feeDocument.appliedRate), feeAmount: Number(feeDocument.feeAmount), currency: feeDocument.currency })
       .toEqual({ supplierId, feeBase: 400, appliedRate: 2, feeAmount: 8, currency: 'EGP' });
     asActor({ id: ids.supplierUser, tenantId: ids.supplierTenant, platformRole: 'SUPPLIER', role: 'CLERK', supplierId });
+    await checkSupplierQueue(); // Delivered through the receipt workflow.
     const supplierFees = await listSupplierFeeInvoices();
     expect(supplierFees.status).toBe(200);
     await expect(supplierFees.json()).resolves.toMatchObject({ invoices: [expect.objectContaining({ id: feeDocument.id, feeBase: '400', feeAmount: '8' })] });
