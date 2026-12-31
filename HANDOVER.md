@@ -1,5 +1,7 @@
 # HotelsVendors — Production-Ready Handover
 
+> Full blockers, infrastructure, roles, HOVIN/Expo, Neon/Clerk env and gates handover: **`docs/FULL-HANDOVER-2026-12-31.md`**.
+
 ## Deployed 2026-12-31 — main @ d4725445 (production verified)
 
 - Production deploy workflow green for `d4725445` (CI, Browser E2E,
