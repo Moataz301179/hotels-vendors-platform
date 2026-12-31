@@ -82,7 +82,7 @@ const STEPS: Step[] = [
       "[Payout] EGP 14,400 disbursed to bank account",
       "[System] Payout: EGP 14,400 · Estimated arrival: 38h",
     ],
-    color: "#10B981",
+    color: "var(--pal-sage)",
   },
 ];
 
@@ -98,7 +98,7 @@ export function GoalProofWorkflow() {
   return (
     <section className="py-24 max-w-6xl mx-auto px-6">
       <div className="text-center mb-14 animate-on-scroll">
-        <span className="text-xs tracking-widest uppercase" style={{ color: "#10B981" }}>
+        <span className="text-xs tracking-widest uppercase" style={{ color: "var(--pal-sage)" }}>
           AI Automation Engine
         </span>
         <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-3 text-foreground">
@@ -201,20 +201,20 @@ export function GoalProofWorkflow() {
         {/* Right: Terminal / Proof */}
         <div
           className="rounded-2xl border bg-surface-1 overflow-hidden"
-          style={{ borderColor: "#10B98133", boxShadow: "0 0 30px rgba(16,185,129,0.1)" }}
+          style={{ borderColor: "var(--pal-sage)/20", boxShadow: "0 0 30px rgba(16,185,129,0.1)" }}
         >
           {/* Terminal header */}
           <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/[0.06] bg-canvas/50">
-            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#ff5f57" }} />
-            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#febc2e" }} />
-            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#10B981" }} />
+            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--pal-black)" }} />
+            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--pal-gold)" }} />
+            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--pal-sage)" }} />
             <span className="flex-1 text-center text-[10px] text-foreground-muted font-mono">
               hotelsvendors-agent ~ swarm logs
             </span>
           </div>
 
           {/* Terminal content */}
-          <div className="p-4 font-mono text-xs space-y-1.5 min-h-[280px]" style={{ background: "#080c14" }}>
+          <div className="p-4 font-mono text-xs space-y-1.5 min-h-[280px]" style={{ background: "var(--pal-black)" }}>
             {showTerminal ? (
               step.terminalOut.map((line, i) => (
                 <div key={i} className={`flex gap-2 ${

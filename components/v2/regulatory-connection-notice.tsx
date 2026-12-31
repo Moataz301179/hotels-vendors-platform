@@ -42,12 +42,11 @@ export function RegulatoryConnectionNotice({ compact = false }: RegulatoryConnec
   return (
     <section
       className="card"
-      aria-label={text.eyebrow}
       style={{
         marginTop: compact ? 16 : 24,
         padding: compact ? 20 : 24,
-        borderColor: "#D8D0C2",
-        background: "linear-gradient(135deg, #F6F2EA 0%, #EFEAE1 100%)",
+        borderColor: "var(--pal-taupe)",
+        background: "linear-gradient(135deg, var(--pal-ivory) 0%, var(--pal-taupe) 100%)",
       }}
     >
       <div className="flex flex-col gap-5">
@@ -76,8 +75,8 @@ export function RegulatoryConnectionNotice({ compact = false }: RegulatoryConnec
           </div>
         </div>
       </div>
-      <p className="flex items-start gap-2" style={{ margin: "18px 0 0", fontSize: 12, color: "#5f6b73", lineHeight: 1.55 }}>
-        <ShieldCheck size={15} aria-hidden="true" style={{ marginTop: 2, flex: "0 0 auto", color: "#6B5D6B" }} />
+      <p className="flex items-start gap-2" style={{ margin: "18px 0 0", fontSize: 12, color: "var(--pal-gray)", lineHeight: 1.55 }}>
+        <ShieldCheck size={15} aria-hidden="true" style={{ marginTop: 2, flex: "0 0 auto", color: "var(--pal-gray)" }} />
         {text.boundary}
       </p>
     </section>

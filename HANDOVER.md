@@ -1,5 +1,166 @@
 # HotelsVendors — Production-Ready Handover
 
+## Public-page recreation + composition contract — 2026-12-31 (UNCOMMITTED, owner review pending)
+
+### What was ordered and built
+Owner ordered, across the 2026-12-31 session: eight public pages deleted and
+recreated from scratch (nothing recycled), the signup workspace picker rebuilt
+with imagery, homepage sections after HOVIN given real designed bands, the
+"what it costs you now" scroll-jack removed, and a mechanical end to the
+"hollow shell" defect class the owner kept finding by hand.
+
+Recreated from zero (fresh components, fresh copy, bilingual EN/AR, framer-
+motion, alternating palette-token bands, real photography):
+- `/about` — `components/marketing/about-page/` (agent errored mid-run; output
+  completed and verified manually: 200, imagery, motion, exclusions clean)
+- `/contact` — `components/marketing/contact-page/` (`?topic=hovin-install`
+  router preserved, mailto composer, no invented POST endpoint)
+- `/support` — `components/marketing/support-page/` (setup path, FAQ accordion)
+- `/investors` — `components/marketing/investors-page/` (revenue ledger as
+  design intent; no projections/figures anywhere)
+- `/solutions` + `/solutions/{hotels,suppliers,carriers,funders}` — four new
+  component dirs; honesty contracts re-verified in tests
+- Dead code removed with the deletions: nine exports from
+  `pain-led/content.ts` (546 lines), `stacked-feature-carousel.{tsx,module.css}`
+  (dead import in home-advantage-panels), 35 dead CSS rules in
+  `marketplace-directory.module.css`
+- `/register` workspace picker: icon-only hollow boxes replaced with image-led
+  compact cards (`hero-entrance.jpg` / supplier tableware photo)
+
+Homepage repairs in the same pass: cost-now redesigned as a charcoal ledger
+band (scroll-jack deleted), evidence-counts band ground, solver plate knight-
+focused crop anchor (`objectPosition 60% 62%`), HOVIN brand box aligned to the
+/hovin page treatment, category mosaic crop anchors, EditorialReveal trigger
+tightened (was reading as render delay).
+
+### The composition contract (the promise, made mechanical)
+`scripts/guard-public-pages.mjs` now enforces on EVERY public route what the
+DESIGN-CONTRACT only judged by eye, wired into `npm run build`:
+1. NO BARE SECTIONS — every `<section>` declares a real background
+2. DARK BANDS FLIP TEXT — dark grounds set light text
+3. PAGES CARRY IMAGERY — editorial routes must reference real photography
+4. NO HOLLOW CARDS — tall card blocks need imagery, not icon filler
+Current state: **PASS on all 53 scanned routes.** Catalogue routes stay
+excluded per the owner's standing catalogue boundary.
+
+### Verification evidence (this tree, 2026-12-31)
+- `npx tsc --noEmit` → PASS
+- `npx vitest run` → 293 files / 1678 tests PASS (incl. rewritten
+  solutions-carriers-funders, about-founder exclusions, image-relevance specs)
+- `node scripts/guard-public-pages.mjs` → PASS (53 routes)
+- `node scripts/guard-colours.mjs` → PASS (fingerprint 7ae88ce6…)
+- `SESSION_SECRET=… npm run build` → compiled, all gates PASS (claims, domain,
+  capabilities, surfaces, intent, copy); Redis ECONNREFUSED during static
+  generation is the known non-fatal local condition
+- All 14 spot-checked routes return 200 on the dev server (port 3000)
+
+### Known open items for the owner
+0g. 2026-12-31 ninth round (verified, uncommitted):
+   - Homepage sections now stack as you scroll down: new
+     `components/marketing/home-stack-layer.tsx` wraps every top-level
+     homepage section; a layer that fits the viewport (hero 810px, cost-now
+     678px) sticks at top 0 while the next section slides up over it, scaling
+     to 0.94 and dimming to 0.72 with framer motion as it is covered. Tall
+     sections (HOVIN, advantage panels, finale) pass through unpinned and keep
+     their own card/reveal motion.
+   - The solver is never pinned (`pin={false}`): its own sticky steps stay
+     intact and the scroll-linked framer motion rides on its two cards (`.copy`
+     plate + `.board`) instead of the section.
+   - z-index ordered 1–7 across the homepage spine so later sections always
+     paint over earlier pinned ones.
+0e. 2026-12-31 eighth round (verified, uncommitted):
+   - Homepage "Sits beside what you already run" fit strip removed entirely
+     (component, render, CSS, spec; spine test updated) — hero now flows straight
+     into the HOVIN band.
+   - Homepage HOVIN section recreated from scratch with real app captures:
+     new heading "The purchase record, in your team's pocket." + new definition;
+     delivery-verification plate at the top with new caption; three-line list
+     replaced by four real screens (Receive at the dock, Follow every order,
+     Request from the catalogue, Answer as the supplier) shown inside the real
+     iPhone frame (ApplePhone from /hovin) on a charcoal stage panel, with
+     record chip, 01/04 counter, prev/next arrows and auto-advance that pauses
+     on hover/click. Drawn HTML mockups are no longer used on the homepage.
+0f. 2026-12-31 seventh round (verified, uncommitted):
+   - About hero image replaced with the owner's attached photo (extracted from
+     the desktop app attachment store into `public/about-hero-procurement.webp`,
+     1536×1024, alt + crop at 38% 45%; new filename chosen because Next's image
+     optimizer kept serving the old optimised copy under `/about-hero.webp`).
+   - "What it costs you now": the four AI-generated images were removed and
+     `public/cost-now/` deleted — back to the clean typographic ledger (taupe
+     band, charcoal cards, sage cost lines).
+   - Homepage solver: the duplicate "LIVE SOLVER SHOWCASE" explainer block was
+     removed from homepage-editorial; the solver is now one section with one
+     headline, one supporting line, the reveal button and the interactive board
+     (dead CSS removed too).
+0d. 2026-12-31 sixth round (verified, uncommitted):
+   - /hovin smart layer re-synchronised to the real app screens (OCR'd the
+     captures): six steps in app order — Catalogue → Orders → Hotel home →
+     Receive → Supplier → Role scope — each with copy, record chip and
+     callouts taken from what the screen actually shows.
+   - /hovin tour redesigned: one dark charcoal stage panel (phone + copy +
+     counter 01/06 + arrow buttons + "Scroll the cards or tap one" hint with
+     nudging arrow + progress bars), then a horizontal scroll-snap rail of six
+     charcoal capture cards below it (no isolated right-hand card, no flat
+     pale cards). Rail scroll, click, keyboard and arrows all drive the phone.
+   - Found and removed another radius wipe in globals.css:
+     `.hv-marketing-shell :is(button, a, img, figure, article, section,
+     [class*="card"], [class*="tile"], [class*="panel"]) { border-radius: 0
+     !important; }` — rounded pills, cards and sections now render across
+     the marketing shell (register cards un-flattened too).
+0a. 2026-12-31 fifth round (verified, uncommitted):
+   - Footer social marks: fixed the blank Facebook/LinkedIn boxes (a stale
+     `fill: none` rule killed the filled glyphs) and applied the proper brand
+     colours on ivory 38px tiles — Facebook #1877F2, LinkedIn #0A66C2,
+     Instagram gradient #F58529 → #DD2A7B → #8134AF. Brand tokens live in
+     app/palette.css (`--social-*`); palette guard passes.
+   - Moved "Rules the product keeps" (Operating principles) from /about to the
+     How It Works page (/platform): new
+     `components/marketing/platform-page/principles-band.{tsx,module.css}`,
+     rendered through a new `beforeClose` slot on PainLedPage. About is now
+     four bands (taupe → ivory → charcoal → taupe); dead const + CSS removed.
+   - PainLedPage band rhythm: `main > section` alternates ivory / taupe on
+     every PainLed page (platform, pricing, founder, getting-started,
+     eta-connect, security-overview, walkthrough, hotels/join, sandbox) —
+     band audit 0 consecutive-ground violations; contrast audit 0.
+0a. 2026-12-31 fourth round (verified, uncommitted):
+   - About hero rebuilt with Hallmark + design-taste-frontend rules: bespoke
+     generated photo `public/about-hero.webp` (Egyptian hotel procurement team
+     checking a delivery in the storeroom), 78px display headline, 20px lead,
+     black primary action, actor chips, and a charcoal "One record, four steps"
+     proof-panel overlay on the plate (Request · Sign-off · Dock · Invoice).
+     Brand logo lockup removed from the hero (header/footer already carry it —
+     no duplication) and caption under the image removed.
+   - "Two consecutive white sections" rejected: contact's channel strip merged
+     into the subjects ivory band (hairline separator); hovin install band
+     grounded ivory. New `scripts/audit-bands.mjs` verifies background
+     rhythm live — 0 consecutive same-ground sections across 13 routes.
+   - Contrast audit: 0 low-contrast nodes across 13 routes; 1678 tests, build
+     exit 0.
+0b. Previous round (2026-12-31 third): colour allocation template (taupe bands
+   + charcoal proof panels + sage accents + black actions) on About, Contact,
+   Support, Investors, Solutions ×5, HOVIN, cost-now band; cost-now boxes got
+   four generated editorial photos under which the narratives sit; homepage
+   HOVIN logo switched to the white brand logo on black box; HOVIN feature
+   image moved to top of section; About copy added Who we are / What we do /
+   Who we serve pillars; duplicate images swapped across investors/funders/
+   index.
+1. Cursor aura DELETED (owner rejection): motion-director no longer renders the
+   mouse-following light layer; `.hv-cursor-aura` CSS removed; motion-system
+   spec now asserts its absence.
+2. Footer social marks pinned to ivory (facebook/linkedin/instagram) — the
+   instagram stroke referenced a purged `--accent-base` token and rendered
+   nothing; all three now paint from `--pal-ivory`.
+3. Homepage hero titles rotate WITH the carousel (frame-specific title, lead,
+   panelTop, panelBottom).
+4. About page: hero h1 restored to always-visible plain text; trimmed to 5
+   focused About bands; duplicate images swapped for unused assets.
+5. Contact page: explicit three-channel strip — WhatsApp/Ana (/whatsapp),
+   support@hotelsvendors.com mailto, self-serve registration links.
+6. NO-REPEATED-IMAGERY rule remains partially open (cross-page duplicates:
+   poolside, kitchen-brigade, hero-entrance on support/contact/investors/
+   hotels pages still need unique swaps).
+7. Nothing committed or deployed — production still runs `904d7784f…`.
+
 ## Astra 6.3 Handover Gate — Solver — 2026-12-30
 
 ### Verdict: PASS — READY FOR ASTRA HANDOVER

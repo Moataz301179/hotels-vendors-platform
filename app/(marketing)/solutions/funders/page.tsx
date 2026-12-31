@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
-import { fundersContent } from "@/components/marketing/pain-led/content";
 import { publicPageMetadata } from "@/lib/seo";
+import { SolutionsFundersPage } from "@/components/marketing/solutions-funders-page/solutions-funders-page";
 
-const TITLE = 'Independent Funding Partners for Hospitality Procurement';
-const DESCRIPTION = 'HOTELSVENDORS refers consented operational evidence to independent funders. Underwriting, terms and disbursement stay with the funder.';
+const TITLE = "Evidence-Led Referrals for Independent Finance Partners";
+const DESCRIPTION =
+  "HotelsVendors refers consented procurement evidence to independent finance partners once the record is complete. Credit decisions and disbursement stay with the funder.";
 
 export const metadata: Metadata = {
-  ...publicPageMetadata(TITLE, DESCRIPTION, '/solutions/funders'),
+  ...publicPageMetadata(TITLE, DESCRIPTION, "/solutions/funders"),
   title: { absolute: TITLE },
 };
 
 export default function Page() {
-  return <PainLedPage content={fundersContent} />;
+  return <SolutionsFundersPage />;
 }

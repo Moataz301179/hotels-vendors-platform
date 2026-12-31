@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
-import { investorsContent } from "@/components/marketing/pain-led/content";
+import { InvestorsPage } from "@/components/marketing/investors-page/investors-page";
 import { publicPageMetadata } from "@/lib/seo";
 
-const TITLE = 'Investor briefing | HOTELSVENDORS';
-const DESCRIPTION = 'Company profile, business model, market opportunity and partnership model for investors and strategic partners evaluating HOTELSVENDORS, a hospitality procurement network in Egypt.';
+const TITLE = "Investors | HOTELSVENDORS";
+const DESCRIPTION =
+  "What HotelsVendors has built and the revenue model it is designed around: a four-sided procurement network for Egyptian hospitality. Investor enquiries reach the team through the contact page.";
 
 export const metadata: Metadata = {
-  ...publicPageMetadata(TITLE, DESCRIPTION, '/investors'),
+  ...publicPageMetadata(TITLE, DESCRIPTION, "/investors"),
   title: { absolute: TITLE },
 };
 
 export default function Page() {
-  return <PainLedPage content={investorsContent} />;
+  return <InvestorsPage />;
 }

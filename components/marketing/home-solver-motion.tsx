@@ -13,7 +13,7 @@
  */
 
 import { useRef, useState, useEffect } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { CinemaPlate } from "./cinema-plate";
 
@@ -328,8 +328,17 @@ export function HomeSolverMotion({
   const awardedSuppliers = new Set(rows.map((row) => row.supplier)).size;
   const [revealSummary, setRevealSummary] = useState(false);
 
+  /* Scroll motion rides on the cards, never on the section (owner direction
+     2026-12-31): the solver's own sticky steps and board stay intact. */
+  const rootRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: rootRef, offset: ["start end", "start 0.4"] });
+  const cardY = useTransform(scrollYProgress, [0, 1], [48, 0]);
+  const cardOpacity = useTransform(scrollYProgress, [0, 0.75], [0.35, 1]);
+  const cardStyle = reduce ? undefined : { y: cardY, opacity: cardOpacity };
+
   return (
     <section
+      ref={rootRef}
       className={styles.root}
       dir={locale === "ar" ? "rtl" : "ltr"}
       lang={locale}
@@ -360,7 +369,7 @@ export function HomeSolverMotion({
           </h2>
           <p className={styles.line}>{t.line}</p>
         </div>
-        <div className={styles.copy}>
+        <motion.div className={styles.copy} style={cardStyle}>
           <p className={styles.annotationLive} aria-live="polite" aria-atomic="true">
             {t.annotations[stage]}
           </p>
@@ -369,10 +378,10 @@ export function HomeSolverMotion({
               <li key={line}>{line}</li>
             ))}
           </ol>
-          <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 420px" className={styles.plate} />
-        </div>
+          <CinemaPlate src="/solver-decision.jpg" sizes="(max-width: 900px) 100vw, 420px" className={styles.plate} objectPosition="60% 62%" />
+        </motion.div>
 
-        <div className={styles.board} data-stage={stage}>
+        <motion.div className={styles.board} data-stage={stage} style={cardStyle}>
           <div className={styles.stageTitleWrap}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.h3
@@ -521,7 +530,7 @@ export function HomeSolverMotion({
             </Link>
           </div>
           <span className={styles.srOnly} aria-live="polite">{announce}</span>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

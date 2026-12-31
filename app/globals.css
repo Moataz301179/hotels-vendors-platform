@@ -228,8 +228,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  border-radius: 0px !important;
-  box-shadow: none !important;
 }
 html {
   background: var(--bg);
@@ -313,7 +311,7 @@ h1 {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.04em;
-  color: var(--ink);
+  color: inherit;
 }
 h2 {
   font-family: var(--font-heading);
@@ -321,7 +319,7 @@ h2 {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.035em;
-  color: var(--ink);
+  color: inherit;
 }
 h3 {
   font-family: var(--font-heading);
@@ -329,7 +327,7 @@ h3 {
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: inherit;
 }
 h4 {
   font-family: var(--font-heading);
@@ -337,7 +335,7 @@ h4 {
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: inherit;
 }
 :focus-visible {
   outline: 3px solid var(--focus);
@@ -1341,6 +1339,7 @@ textarea:not(.cl-root *):focus {
 
 /* Shared public-page design system: editorial structure, not a card template. */
 .hv-public-page {
+  --muted: color-mix(in srgb, var(--pal-charcoal) 86%, var(--pal-ivory));
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body), sans-serif;
@@ -2930,7 +2929,7 @@ button:disabled {
 .hv-register-eyebrow {
   display: block;
   margin-bottom: 14px;
-  color: var(--accent-primary);
+  color: var(--ink);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.1em;
@@ -2950,7 +2949,7 @@ button:disabled {
 .hv-register-copy p,
 .hv-register-section-heading > p {
   margin: 0;
-  color: var(--muted);
+  color: var(--pal-charcoal);
   font-size: 16px;
   line-height: 1.75;
 }
@@ -3021,7 +3020,7 @@ button:disabled {
 }
 .hv-register-layer-heading p {
   margin: 3px 0 0;
-  color: var(--muted);
+  color: var(--pal-charcoal);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -3038,53 +3037,55 @@ button:disabled {
 }
 .hv-register-card {
   display: flex;
-  min-height: 235px;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 23px 21px;
+  overflow: hidden;
+  padding: 0;
   background: var(--paper-0);
   border: 1px solid var(--border-hairline);
   border-radius: 8px;
-  box-shadow: 0 5px 16px color-mix(in srgb, var(--accent-primary) 4.5%, transparent);
-  transition:
-    transform 0.18s,
-    border-color 0.18s,
-    box-shadow 0.18s;
+  transition: transform 0.18s, border-color 0.18s;
 }
 .hv-register-card:hover {
   transform: translateY(-3px);
-  border-color: var(--border-hairline);
-  box-shadow: 0 12px 26px color-mix(in srgb, var(--accent-primary) 9%, transparent);
+  border-color: var(--ink);
 }
-.hv-register-icon {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--bg-surface);
-  color: var(--text-secondary);
+.hv-register-media {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 16 / 7;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper-200);
 }
-.hv-register-card h3 {
-  margin: 18px 0 6px;
+.hv-register-cardBody {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 16px 18px 18px;
+}
+.hv-register-cardBody h3 {
+  margin: 0 0 4px;
   color: var(--ink);
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 650;
 }
-.hv-register-card p {
+.hv-register-cardBody p {
   flex: 1;
-  margin: 0 0 19px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.65;
+  margin: 0 0 12px;
+  color: color-mix(in srgb, var(--pal-charcoal) 85%, var(--pal-ivory));
+  font-size: 13.5px;
+  line-height: 1.55;
 }
 .hv-register-action {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   word-spacing: 0.14em;
-  color: var(--text-secondary);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
 }
@@ -7317,21 +7318,6 @@ body {
   color: var(--accent-text);
 }
 
-.hv-marketing-shell
-  :is(
-    button,
-    a,
-    img,
-    figure,
-    article,
-    section,
-    [class*="card"],
-    [class*="tile"],
-    [class*="panel"]
-  ) {
-  border-radius: 0px !important;
-}
-
 /* Hotel operations band (dashboard) */
 .ops-band {
   display: grid;
@@ -8552,15 +8538,13 @@ html[data-theme="dark"] .hv-auth-story .hv-brand-lockup > img {
 .hv-register-card,
 .hv-register-icon {
   border: 1px solid var(--hv-border);
-  border-radius: 0px !important;
-  box-shadow: none !important;
+  border-radius: 10px;
   background: var(--hv-surface);
 }
 .hv-register-card:hover {
   box-shadow: none !important;
   border-color: var(--hv-border);
 }
-.hv-register-eyebrow,
 .hv-register-action {
   color: var(--hv-text-secondary);
 }
@@ -8931,7 +8915,8 @@ html:has(.hv-notfound-page) > body {
 .hv-register-intro { background: var(--pal-black); }
 .hv-register-intro .hv-register-copy h1 { color: var(--pal-ivory); }
 .hv-register-intro .hv-register-copy p { color: var(--pal-taupe); }
-.hv-register-intro .hv-register-eyebrow { color: var(--pal-taupe); }
+.hv-register-intro .hv-register-eyebrow { color: var(--pal-ivory); }
+.hv-register-options .hv-register-eyebrow { color: var(--pal-charcoal); }
 
 /* ---------------------------------------------------------------------------
    Shared motion layer (web). Tokens mirror lib/hovin-motion/tokens.ts and the
@@ -9164,53 +9149,11 @@ html[dir="rtl"] .hv-scroll-progress {
 }
 
 
-/* High-impact 2026-12-29 pass: pointer aura, ripple, card tilt, stronger media response. */
-.hv-cursor-aura {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 460px;
-  height: 460px;
-  margin-left: -230px;
-  margin-top: -230px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0;
-  transform: translate3d(var(--hv-cursor-x, 50vw), var(--hv-cursor-y, 50vh), 0);
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent-primary) 20%, transparent) 0%,
-    color-mix(in srgb, var(--accent-primary) 8%, transparent) 34%,
-    transparent 68%
-  );
-  transition: opacity 260ms ease;
-  will-change: transform, opacity;
-}
-.hv-cursor-aura[data-active="true"] { opacity: 0.75; }
-
-/* Marketing pages use palette-owned tokens; accent-primary resolves to black
-   there, which made the aura/progress invisible on the dark hero. Use the
-   palette's taupe token so the effect is visible on both dark and ivory bands. */
-html:has(.hv-marketing-shell) .hv-cursor-aura {
-  width: 520px;
-  height: 520px;
-  margin-left: -260px;
-  margin-top: -260px;
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--pal-taupe) 34%, transparent) 0%,
-    color-mix(in srgb, var(--pal-taupe) 12%, transparent) 36%,
-    transparent 68%
-  );
-}
-html:has(.hv-marketing-shell) .hv-cursor-aura[data-active="true"] { opacity: 0.85; }
 html:has(.hv-marketing-shell) .hv-scroll-progress {
   background: var(--pal-taupe);
   box-shadow: 0 0 14px color-mix(in srgb, var(--pal-taupe) 65%, transparent);
 }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .hv-cursor-aura { display: none; }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

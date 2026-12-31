@@ -2,26 +2,25 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import styles from "./hovin-page.module.css";
 
 /**
- * Split-screen HOVIN tour (owner direction 2026-12-29).
- *
- * Each card carries the real capture of that app screen — no text-only cards.
- * Cards fade and lift into place while scrolling; the card that crosses the
- * middle of the viewport (or is clicked) becomes active, and the Apple iPhone
- * frame beside it springs to the matching screen.
+ * HOVIN screen tour (owner direction 2026-12-31):
+ *  - the six captures are real screens from the built HOVIN app, in app order:
+ *    Catalogue → Orders → Hotel home → Receive → Supplier → Account;
+ *  - a dark stage panel shows the active screen on the phone beside its copy;
+ *  - the capture cards ride a horizontal scroll-snap rail under the stage —
+ *    scrolling the rail, tapping a card or using the arrows all move the phone.
  */
 
-type IconName = "hotel" | "receiving" | "orders" | "catalog" | "supplier";
+type IconName = "catalog" | "orders" | "hotel" | "receiving" | "supplier" | "account";
 
 type TourScreen = {
   code: string;
-  tab: string;
+  label: string;
   icon: IconName;
   short: string;
-  eyebrow: string;
   title: string;
   detail: string;
   facts: string[];
@@ -32,73 +31,79 @@ type TourScreen = {
 const SCREENS: TourScreen[] = [
   {
     code: "01",
-    tab: "Hotel",
-    icon: "hotel",
-    short: "Work that is ready for the signed-in hotel account.",
-    eyebrow: "Hotel workspace",
-    title: "The hotel view shows work that is ready.",
+    label: "Catalogue",
+    icon: "catalog",
+    short: "Request from the hotel catalogue. No supplier is named.",
+    title: "The hotel builds the request from the catalogue.",
     detail:
-      "Assigned deliveries, recorded responses and open actions, scoped to the signed-in hotel account and the organisation it belongs to.",
-    facts: ["Signed-in account and role shown", "Only this organisation's actions", "Private terms stay on the desk"],
-    shot: "/brand/hovin/screens/hotel-home.jpg",
-    alt: "HOVIN hotel home screen captured on iPhone",
+      "Buyers search the hotel catalogue — dry store, housekeeping, guest amenities — and set the quantity. Every item is listed with no supplier name attached.",
+    facts: ["Hospitality categories only", "Quantity set on the phone", "No supplier named on the item"],
+    shot: "/brand/hovin/screens/catalog.jpg",
+    alt: "HOVIN catalogue screen on iPhone listing Jasmine rice 5kg, a bath towel and a guest amenities kit with no supplier named",
   },
   {
     code: "02",
-    tab: "Receiving",
-    icon: "receiving",
-    short: "Record quantities, acceptance and evidence at the dock.",
-    eyebrow: "Receiving",
-    title: "Record what arrived against the order.",
+    label: "Orders",
+    icon: "orders",
+    short: "Every order with its live status.",
+    title: "Every order on the account, with its live status.",
     detail:
-      "Quantities, accepted units, batch and expiry notes and a receipt photo all attach to the same procurement record.",
-    facts: ["Received and accepted quantities", "Batch, expiry and rejection notes", "Receipt photo evidence"],
-    shot: "/brand/hovin/screens/receive.jpg",
-    alt: "HOVIN receiving screen captured on iPhone",
+      "PO-1042 sits in transit and PO-1008 is delivered. A supplier's name appears only because an invoice exists against the record.",
+    facts: ["PO-1042 in transit", "Supplier named after invoice", "Same record on desk and phone"],
+    shot: "/brand/hovin/screens/orders.jpg",
+    alt: "HOVIN orders screen on iPhone showing PO-1042 in transit and PO-1008 delivered",
   },
   {
     code: "03",
-    tab: "Orders",
-    icon: "orders",
-    short: "Every order on the account with its live status.",
-    eyebrow: "Orders",
-    title: "Follow each order to the dock.",
+    label: "Hotel home",
+    icon: "hotel",
+    short: "Inbound deliveries, recorded responses, open actions.",
+    title: "Receiving starts at the point of delivery.",
     detail:
-      "The order list stays honest about what it knows: a supplier is named only once an invoice exists against the record.",
-    facts: ["Live order status", "Supplier named after invoice only", "Same record across desk and phone"],
-    shot: "/brand/hovin/screens/orders.jpg",
-    alt: "HOVIN orders screen captured on iPhone",
+      "The hotel account opens on inbound deliveries, recorded responses and open actions. It checks the delivery against the order; it does not place the order.",
+    facts: ["Inbound deliveries listed", "Recorded responses counted", "Open actions for this account"],
+    shot: "/brand/hovin/screens/hotel-home.jpg",
+    alt: "HOVIN hotel home screen on iPhone for the North Wing account showing inbound deliveries and open actions",
   },
   {
     code: "04",
-    tab: "Catalogue",
-    icon: "catalog",
-    short: "Request a quote without naming a supplier.",
-    eyebrow: "Hospitality catalogue",
-    title: "Request a quote, not a supplier.",
+    label: "Receive",
+    icon: "receiving",
+    short: "Counts, batch, expiry and a receipt photo.",
+    title: "The dock records what arrived against the order.",
     detail:
-      "Hotel buyers browse the hospitality catalogue and request a quote; supplier identity and binding offers stay off the phone until an invoice exists.",
-    facts: ["Hospitality categories", "Quantity first", "Supplier identity withheld before invoice"],
-    shot: "/brand/hovin/screens/catalog.jpg",
-    alt: "HOVIN catalogue screen captured on iPhone",
+      "Jasmine rice 5kg: still to receive, received and accepted counts, batch and expiry notes, a rejection reason and a receipt photo — all on the same record.",
+    facts: ["Still to receive vs accepted", "Batch and expiry notes", "Receipt photo attaches here"],
+    shot: "/brand/hovin/screens/receive.jpg",
+    alt: "HOVIN receiving screen on iPhone showing received and accepted quantities for Jasmine rice 5kg",
   },
   {
     code: "05",
-    tab: "Supplier",
+    label: "Supplier",
     icon: "supplier",
-    short: "Requests granted to the supplier, in one handoff.",
-    eyebrow: "Supplier workspace",
-    title: "Supplier work, in one handoff.",
+    short: "Granted requests and the quantities to answer.",
+    title: "The supplier answers the granted request.",
     detail:
-      "The supplier phone answers requests granted to that supplier and shows the quantities to prepare; catalogue editing stays on the desk.",
-    facts: ["Granted requests only", "Quantities to prepare", "No other supplier's terms"],
+      "Delta Produce sees only requests granted to it: inbound deliveries, recorded responses and the open action to answer — Jasmine rice 5kg, quantity 40.",
+    facts: ["Granted requests only", "Quantities to answer", "No other supplier's terms"],
     shot: "/brand/hovin/screens/supplier-home.jpg",
-    alt: "HOVIN supplier home screen captured on iPhone",
+    alt: "HOVIN supplier home screen on iPhone for Delta Produce showing a granted request",
+  },
+  {
+    code: "06",
+    label: "Account",
+    icon: "account",
+    short: "The role on this account and what the phone may do.",
+    title: "Each account sees only the work its role allows.",
+    detail:
+      "This account is a RECEIVING_CLERK for North Wing: browse the catalogue, compare responses, follow orders, receive and inspect deliveries, track assigned deliveries, show the delivery code, receive activity alerts. Approval stays with other roles.",
+    facts: ["Role printed on the account", "Only permitted actions listed", "Approval belongs to other roles"],
+    shot: "/brand/hovin/screens/account.jpg",
+    alt: "HOVIN account screen on iPhone showing the RECEIVING_CLERK role and its permitted actions",
   },
 ];
 
 const SPRING = { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.9 };
-const TAP = { type: "spring" as const, stiffness: 520, damping: 30 };
 
 /** Direction-aware slide for the phone screen and its copy. */
 const slideVariants = {
@@ -108,7 +113,7 @@ const slideVariants = {
 };
 
 function TourIcon({ name }: { name: IconName }) {
-  const common = {
+  const props = {
     width: 16,
     height: 16,
     viewBox: "0 0 24 24",
@@ -117,11 +122,10 @@ function TourIcon({ name }: { name: IconName }) {
     strokeWidth: 1.6,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
+  } as const;
   if (name === "hotel") {
     return (
-      <svg {...common}>
+      <svg {...props} aria-hidden="true">
         <path d="M4 20V6.5L12 3l8 3.5V20" />
         <path d="M2 20h20" />
         <path d="M9 20v-4h6v4" />
@@ -131,7 +135,7 @@ function TourIcon({ name }: { name: IconName }) {
   }
   if (name === "receiving") {
     return (
-      <svg {...common}>
+      <svg {...props} aria-hidden="true">
         <path d="M5 4h14v16H5z" />
         <path d="M9 8h6M9 12h6M9 16h3" />
       </svg>
@@ -139,7 +143,7 @@ function TourIcon({ name }: { name: IconName }) {
   }
   if (name === "orders") {
     return (
-      <svg {...common}>
+      <svg {...props} aria-hidden="true">
         <path d="M7 4h10l2 3v13H5V7z" />
         <path d="M9 11h6M9 15h4" />
       </svg>
@@ -147,13 +151,21 @@ function TourIcon({ name }: { name: IconName }) {
   }
   if (name === "catalog") {
     return (
-      <svg {...common}>
+      <svg {...props} aria-hidden="true">
         <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
       </svg>
     );
   }
+  if (name === "account") {
+    return (
+      <svg {...props} aria-hidden="true">
+        <circle cx="12" cy="8" r="3.6" />
+        <path d="M4.5 20c1.4-3.6 4.2-5 7.5-5s6.1 1.4 7.5 5" />
+      </svg>
+    );
+  }
   return (
-    <svg {...common}>
+    <svg {...props} aria-hidden="true">
       <path d="M3 7h11v9H3z" />
       <path d="M14 10h4l3 3v3h-7z" />
       <circle cx="7" cy="18" r="1.8" />
@@ -162,7 +174,7 @@ function TourIcon({ name }: { name: IconName }) {
   );
 }
 
-/** Apple iPhone frame drawn in CSS around a real HOVIN capture. */
+/** Apple iPhone frame drawn in CSS around a real HOVIN capture (kept). */
 export function ApplePhone({
   src,
   alt,
@@ -196,95 +208,15 @@ export function ApplePhone({
   );
 }
 
-function TourCard({
-  screen,
-  index,
-  active,
-  onSelect,
-  onKeyDown,
-  id,
-  reduceMotion,
-}: {
-  screen: TourScreen;
-  index: number;
-  active: boolean;
-  onSelect: (index: number) => void;
-  onKeyDown: (event: KeyboardEvent<HTMLButtonElement>, index: number) => void;
-  id: string;
-  reduceMotion: boolean | null;
-}) {
-  const ref = useRef<HTMLButtonElement>(null);
-  // The card crossing the middle band of the viewport becomes the active one,
-  // so scrolling down the list plays the matching phone screen (owner
-  // direction 2026-12-29).
-  const inView = useInView(ref, { margin: "-42% 0px -42% 0px" });
-
-  useEffect(() => {
-    if (inView) onSelect(index);
-  }, [inView, index, onSelect]);
-
-  return (
-    <motion.button
-      ref={ref}
-      id={`${id}-tab-${index}`}
-      type="button"
-      role="tab"
-      aria-selected={active}
-      aria-controls={`${id}-panel`}
-      tabIndex={active ? 0 : -1}
-      className={`${styles.option} ${active ? styles.optionActive : ""}`}
-      onClick={() => onSelect(index)}
-      onKeyDown={(event) => onKeyDown(event, index)}
-      initial={reduceMotion ? false : { opacity: 0, y: 26, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-8%" }}
-      whileTap={reduceMotion ? undefined : { scale: 0.975 }}
-      transition={reduceMotion ? { duration: 0 } : SPRING}
-    >
-      {active ? (
-        <motion.span
-          layoutId={`${id}-highlight`}
-          className={styles.optionHighlight}
-          transition={reduceMotion ? { duration: 0 } : SPRING}
-        />
-      ) : null}
-      <span className={styles.optionThumb}>
-        <span className={styles.device}>
-          <span className={styles.deviceScreen}>
-            <Image
-              src={screen.shot}
-              alt=""
-              width={600}
-              height={1304}
-              sizes="92px"
-              className={styles.deviceShot}
-            />
-          </span>
-        </span>
-      </span>
-      <span className={styles.optionBody}>
-        <span className={styles.optionMeta}>
-          <span className={styles.optionIndex}>{screen.code}</span>
-          <span className={styles.optionIcon}>
-            <TourIcon name={screen.icon} />
-          </span>
-        </span>
-        <span className={styles.optionTitle}>{screen.tab}</span>
-        <span className={styles.optionCopy}>{screen.short}</span>
-      </span>
-    </motion.button>
-  );
-}
-
 export function HovinTour() {
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState(1);
   const id = useId();
-  const reduceMotion = useReducedMotion();
+  const reduce = useReducedMotion();
+  const railRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const screen = SCREENS[active];
 
-  // Clicking or scrolling to a card slides the phone to that screen in the
-  // direction of travel (owner direction 2026-12-29).
   const select = useCallback((next: number) => {
     setActive((prev) => {
       if (prev === next) return prev;
@@ -292,6 +224,51 @@ export function HovinTour() {
       return next;
     });
   }, []);
+
+  // Scrolling the rail selects the card nearest the rail's centre.
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const railRect = rail.getBoundingClientRect();
+        const centre = railRect.left + railRect.width / 2;
+        let best = 0;
+        let bestDistance = Number.POSITIVE_INFINITY;
+        tabRefs.current.forEach((tab, index) => {
+          if (!tab) return;
+          const rect = tab.getBoundingClientRect();
+          const distance = Math.abs(rect.left + rect.width / 2 - centre);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = index;
+          }
+        });
+        setActive((prev) => (prev === best ? prev : (setDirection(best > prev ? 1 : -1), best)));
+      });
+    };
+    rail.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      rail.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const scrollTabIntoView = (index: number) => {
+    tabRefs.current[index]?.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "nearest",
+      inline: "center",
+    });
+  };
+
+  const onSelect = (index: number) => {
+    select(index);
+    scrollTabIntoView(index);
+  };
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") return;
@@ -301,91 +278,168 @@ export function HovinTour() {
     if (event.key === "ArrowLeft") next = (index - 1 + SCREENS.length) % SCREENS.length;
     if (event.key === "Home") next = 0;
     if (event.key === "End") next = SCREENS.length - 1;
-    select(next);
-    document.getElementById(`${id}-tab-${next}`)?.focus();
+    onSelect(next);
+    tabRefs.current[next]?.focus();
   }
 
+  const nudge = (step: number) => {
+    const next = (active + step + SCREENS.length) % SCREENS.length;
+    onSelect(next);
+  };
+
   return (
-    <section className={styles.section} aria-labelledby={`${id}-title`}>
+    <section className={`${styles.section} ${styles.tourBand}`} aria-labelledby={`${id}-title`}>
       <div className={styles.shell}>
-        <header className={styles.sectionHead}>
+        <header className={styles.tourHead}>
           <div>
-            <p className={styles.eyebrow}>HOVIN on the phone</p>
-            <h2 id={`${id}-title`}>Five product views. One network.</h2>
+            <p className={styles.label}>HOVIN on the phone</p>
+            <h2 id={`${id}-title`}>Six real screens. One record.</h2>
           </div>
           <p>
-            Scroll the cards or tap one: the iPhone shows that view from the built HOVIN app. Every screen is a real
-            capture, not a drawing.
+            Scroll the cards sideways or tap one: the phone beside them follows the
+            screen you pick. Every screen is a real capture of the built HOVIN app.
           </p>
         </header>
 
-        <div className={styles.tourGrid}>
-          <div className={styles.options} role="tablist" aria-label="HOVIN app views">
-            {SCREENS.map((item, index) => (
-              <TourCard
-                key={item.code}
-                screen={item}
-                index={index}
-                active={active === index}
-                onSelect={select}
-                onKeyDown={handleKeyDown}
-                id={id}
-                reduceMotion={reduceMotion}
-              />
-            ))}
-          </div>
-
-          <div
-            id={`${id}-panel`}
-            className={styles.panel}
-            role="tabpanel"
-            aria-labelledby={`${id}-tab-${active}`}
-            aria-live="polite"
-          >
+        <div className={styles.tourStage}>
+          <div className={styles.tourStageDevice}>
             <AnimatePresence mode="wait" initial={false} custom={direction}>
               <motion.div
                 key={screen.code}
-                className={styles.panelShot}
                 custom={direction}
-                variants={reduceMotion ? undefined : slideVariants}
-                initial={reduceMotion ? false : "enter"}
-                animate={reduceMotion ? { opacity: 1 } : "center"}
-                exit={reduceMotion ? undefined : "exit"}
-                transition={reduceMotion ? { duration: 0 } : SPRING}
+                variants={reduce ? undefined : slideVariants}
+                initial={reduce ? false : "enter"}
+                animate={reduce ? { opacity: 1 } : "center"}
+                exit={reduce ? undefined : "exit"}
+                transition={reduce ? { duration: 0 } : SPRING}
               >
                 <ApplePhone
                   src={screen.shot}
                   alt={screen.alt}
-                  sizes="(max-width: 680px) 104px, 236px"
-                  className={styles.panelDevice}
+                  sizes="(max-width: 1020px) 200px, 272px"
                 />
               </motion.div>
             </AnimatePresence>
+          </div>
 
-            <div className={styles.panelCopy}>
-              <AnimatePresence mode="wait" initial={false} custom={direction}>
-                <motion.div
-                  key={screen.code}
-                  style={{ display: "grid", gap: 8 }}
-                  custom={direction}
-                  variants={reduceMotion ? undefined : slideVariants}
-                  initial={reduceMotion ? false : "enter"}
-                  animate={reduceMotion ? { opacity: 1 } : "center"}
-                  exit={reduceMotion ? undefined : "exit"}
-                  transition={reduceMotion ? { duration: 0 } : SPRING}
+          <div className={styles.tourStageCopy}>
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
+              <motion.div
+                key={screen.code}
+                custom={direction}
+                variants={reduce ? undefined : slideVariants}
+                initial={reduce ? false : "enter"}
+                animate={reduce ? { opacity: 1 } : "center"}
+                exit={reduce ? undefined : "exit"}
+                transition={reduce ? { duration: 0 } : SPRING}
+              >
+                <p className={styles.stageCount}>
+                  {screen.code} / {String(SCREENS.length).padStart(2, "0")} · {screen.label}
+                </p>
+                <h3>{screen.title}</h3>
+                <p>{screen.detail}</p>
+                <ul className={styles.facts}>
+                  {screen.facts.map((fact) => (
+                    <li key={fact}>{fact}</li>
+                  ))}
+                </ul>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className={styles.tourControls}>
+              <p className={styles.tourHint}>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M3 12h18M15 6l6 6-6 6" />
+                </svg>
+                Scroll the cards or tap one
+              </p>
+              <div className={styles.tourNav}>
+                <button
+                  type="button"
+                  className={styles.railBtn}
+                  onClick={() => nudge(-1)}
+                  aria-label="Previous screen"
                 >
-                  <p className={styles.panelEyebrow}>{`${screen.code} · ${screen.eyebrow}`}</p>
-                  <h3>{screen.title}</h3>
-                  <p>{screen.detail}</p>
-                  <ul className={styles.facts}>
-                    {screen.facts.map((fact) => (
-                      <li key={fact}>{fact}</li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </AnimatePresence>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M15 5l-7 7 7 7" />
+                  </svg>
+                </button>
+                <span className={styles.tourCount} aria-live="polite">
+                  {String(active + 1).padStart(2, "0")} / {String(SCREENS.length).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  className={styles.railBtn}
+                  onClick={() => nudge(1)}
+                  aria-label="Next screen"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div className={styles.tourProgress} aria-hidden="true">
+              {SCREENS.map((item, index) => (
+                <span key={item.code} data-on={index === active ? "1" : "0"} />
+              ))}
             </div>
           </div>
+        </div>
+
+        <div
+          ref={railRef}
+          className={styles.rail}
+          role="tablist"
+          aria-label="HOVIN app views"
+          aria-orientation="horizontal"
+        >
+          {SCREENS.map((item, index) => (
+            <button
+              key={item.code}
+              ref={(node) => {
+                tabRefs.current[index] = node;
+              }}
+              id={`${id}-tab-${index}`}
+              type="button"
+              role="tab"
+              aria-selected={active === index}
+              aria-controls={`${id}-panel`}
+              tabIndex={active === index ? 0 : -1}
+              className={styles.tab}
+              data-on={active === index ? "1" : "0"}
+              onClick={() => onSelect(index)}
+              onKeyDown={(event) => handleKeyDown(event, index)}
+            >
+              <span className={styles.tabThumb}>
+                <span className={styles.device}>
+                  <span className={styles.deviceScreen}>
+                    <Image
+                      src={item.shot}
+                      alt=""
+                      width={600}
+                      height={1304}
+                      sizes="72px"
+                      className={styles.deviceShot}
+                    />
+                  </span>
+                </span>
+              </span>
+              <span className={styles.tabBody}>
+                <span className={styles.tabIndex}>
+                  <span className={styles.tabNum}>{item.code}</span>
+                  <TourIcon name={item.icon} />
+                </span>
+                <span className={styles.tabTitle}>{item.label}</span>
+                <span className={styles.tabCopy}>{item.short}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div id={`${id}-panel`} className={styles.tourPanelStatus} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} aria-live="polite">
+          {screen.label}: {screen.short}
         </div>
       </div>
     </section>

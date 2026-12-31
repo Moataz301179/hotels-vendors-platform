@@ -27,10 +27,10 @@ export function EditorialReveal({ children, className, delay = 0, as = "div" }: 
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, ease: editorialEase, delay }}
+      viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.5, ease: editorialEase, delay }}
     >
       {children}
     </MotionTag>

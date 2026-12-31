@@ -20,7 +20,7 @@ describe("homepage network entry (legacy unmounted component)", () => {
     // in place of the portfolio hero; the join network is merged into the
     // registry finale with the category orbit instead of rendering standalone.
     expect(editorial).toContain("<HomeCinematicHero");
-    expect(editorial).toContain('data-section="registry-finale"');
+    expect(editorial).toContain("<EditorialReveal as=\"section\" className={styles.registryFinale}");
     expect(editorial).toContain("<HomeCategoryOrbit");
     // The standalone registry CTA was removed with the category rail: both
     // duplicated the merged registry finale, and the join network entry

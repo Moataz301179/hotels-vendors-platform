@@ -47,8 +47,8 @@ export function CardOrnament({
       style={{
         background:
           tone === "beige"
-            ? "linear-gradient(135deg, #ABA294 0%, transparent 70%)"
-            : "linear-gradient(135deg, #314B43 0%, transparent 70%)",
+            ? "linear-gradient(135deg, var(--pal-taupe) 0%, transparent 70%)"
+            : "linear-gradient(135deg, var(--pal-sage) 0%, transparent 70%)",
       }}
     />
   );

@@ -1,6 +1,6 @@
 .register{display:grid;gap:20px;min-width:0}
 .summary{display:flex;align-items:center;gap:10px;margin:0;padding:13px 15px;border:1px solid var(--workspace-border);border-radius:12px;background:var(--paper-0);color:var(--workspace-muted);font-size:13px;line-height:1.55}
-.summary[data-tone='error']{border-color:#d8aaa3;background:#fff6f4;color:#8f2f23}
+.summary[data-tone='error']{border-color:var(--pal-taupe);background:var(--pal-ivory);color:var(--pal-black)}
 .funders{display:grid;gap:16px;min-width:0}
 .card{padding:24px;min-width:0}
 .cardHead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--workspace-border)}

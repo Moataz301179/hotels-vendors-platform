@@ -27,6 +27,20 @@ const POOL_FALLBACK: Record<string, { src: string; alt: string }> = {
   "10": { src: "/category-supplier-catalogue.png", alt: "Packaging and disposable supplies" },
 };
 
+/* Deliberate crop anchors: portrait plates carry their subject in the
+   upper-middle band, so the tile crop keeps heads and product tops in frame
+   instead of decapitating them at dead centre. */
+const FOCUS: Record<string, string> = {
+  "/hero/source/kitchen-cold.jpeg": "50% 48%",
+  "/poolside.jpg": "50% 42%",
+  "/hero/source/linen-store.jpeg": "50% 44%",
+  "/category-supplier-catalogue.png": "50% 42%",
+  "/hero/source/kitchen-brigade.jpg": "50% 46%",
+  "/category-guest-supplies.webp": "50% 44%",
+  "/category-engineering-ffe.webp": "50% 46%",
+  "/category-furniture-fixtures-v2.jpg": "50% 46%",
+};
+
 function cardImage(area: Area): { src: string; alt: string } | null {
   if (area.image) return { src: area.image, alt: area.imageAlt || area.shortTitle };
   return POOL_FALLBACK[area.code] ?? null;
@@ -48,6 +62,7 @@ function Tile({ area, feature }: { area: Area; feature?: boolean }) {
             fill
             sizes={feature ? "(max-width: 860px) 100vw, 50vw" : "(max-width: 860px) 50vw, 25vw"}
             className={styles.thumb}
+            style={{ objectPosition: FOCUS[img.src] ?? "50% 45%" }}
           />
         ) : null}
       </span>

@@ -3,11 +3,11 @@
   --hv-footer-text: var(--pal-ivory);
   --hv-footer-muted: var(--pal-taupe);
   --hv-footer-border: var(--pal-gray);
-  --footer-social-facebook: var(--pal-taupe);
-  --footer-social-instagram: var(--pal-taupe);
-  --footer-social-instagram-gold: var(--pal-taupe);
-  --footer-social-instagram-purple: var(--pal-charcoal);
-  --footer-social-linkedin: var(--pal-gray);
+  --footer-social-facebook: var(--social-facebook);
+  --footer-social-instagram: var(--social-instagram-pink);
+  --footer-social-instagram-gold: var(--social-instagram-gold);
+  --footer-social-instagram-purple: var(--social-instagram-purple);
+  --footer-social-linkedin: var(--social-linkedin);
 
   padding: 56px 20px 24px;
 
@@ -77,50 +77,64 @@
 }
 
 .socialRow {
+  display: grid;
+  gap: 10px;
+  margin-block-start: 20px;
+}
+
+.socialLinks {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+}
+
+/* Social links: the brand mark painted in its own colour straight onto the
+   footer, no tile and no background. Label sits beside the icon in ivory. */
+.socialPill {
+  display: inline-flex;
   align-items: center;
   gap: 9px;
-  margin-block-start: 16px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pal-ivory);
+  text-decoration: none;
+  transition: opacity .16s;
 }
 
-.socialLabel,
-.heading {
-  color: var(--hv-footer-text);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0;
-  text-transform: none;
+.socialPill:hover .socialName {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.socialLabel {
-  margin-inline-end: 4px;
+.socialPill:focus-visible {
+  outline: 2px solid var(--pal-ivory);
+  outline-offset: 3px;
 }
 
-.socialLink {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border: 1px solid var(--hv-footer-border);
-  border-radius:0px;
-  color: var(--hv-footer-text);
-  transition: border-color .16s, color .16s, background .16s;
-}
-
-.socialLink:hover {
-  border-color: var(--hv-footer-text);
-  background: color-mix(in srgb, var(--hv-footer-text) 9%, transparent);
-  color: var(--hv-footer-text);
+.socialName {
+  color: var(--pal-ivory);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
 .socialIcon {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+  stroke: none;
 }
 
 .socialIconStroke {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
+  flex: none;
   fill: none;
   stroke: currentColor;
 }
@@ -138,15 +152,15 @@
 }
 
 .instagramStopGold {
-  stop-color: var(--footer-social-instagram-gold);
+  stop-color: var(--social-instagram-gold);
 }
 
 .instagramStopPink {
-  stop-color: var(--footer-social-instagram);
+  stop-color: var(--social-instagram-pink);
 }
 
 .instagramStopPurple {
-  stop-color: var(--footer-social-instagram-purple);
+  stop-color: var(--social-instagram-purple);
 }
 
 .linksCol {
@@ -220,8 +234,8 @@
 .socialLabel, .heading { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .footer { border-top: 1px solid color-mix(in srgb, var(--pal-gray) 30%, var(--pal-black)); }
 
-/* Social icons use the base accent token on the dark surface. */
-.socialInstagram { stroke: var(--accent-base); }
-.socialLink:hover .socialInstagram { stroke: var(--accent-base); }
-
-.socialIcon, .socialIconStroke { fill: none; }
+/* Social marks keep their proper brand colours on an ivory tile. The filled
+   Facebook/LinkedIn glyphs paint from currentColor; the Instagram outline is
+   stroked with its brand gradient set on the shapes themselves. */
+.socialInstagram { stroke: none; }
+.socialIconStroke { fill: none; }

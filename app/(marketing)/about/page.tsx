@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
-import { aboutContent } from "@/components/marketing/pain-led/content";
+import { AboutPage } from "@/components/marketing/about-page/about-page";
 import { publicPageMetadata } from "@/lib/seo";
 
-const TITLE = 'About HotelsVendors | Egyptian Hospitality Procurement Network';
-const DESCRIPTION = 'HotelsVendors is the Egyptian hospitality procurement network connecting hotels, suppliers, carriers and independent funders around one accountable commercial record.';
+const TITLE = "About HotelsVendors | One record for Egyptian hotel procurement";
+const DESCRIPTION =
+  "How HotelsVendors works: hotels, suppliers, carriers and independent finance partners running purchases on one commercial record, with named approvals, receiving evidence and e-invoicing built as engineering.";
 
 export const metadata: Metadata = {
-  ...publicPageMetadata(TITLE, DESCRIPTION, '/about'),
+  ...publicPageMetadata(TITLE, DESCRIPTION, "/about"),
   title: { absolute: TITLE },
 };
 
 export default function Page() {
-  return <PainLedPage content={aboutContent} />;
+  return <AboutPage />;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PainLedPage } from "@/components/marketing/pain-led/pain-led-page";
 import { platformContent } from "@/components/marketing/pain-led/content";
+import { PrinciplesBand } from "@/components/marketing/platform-page/principles-band";
 import { publicPageMetadata } from "@/lib/seo";
 
 const TITLE = 'Hospitality Procurement Platform';
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <PainLedPage content={platformContent} />;
+  return <PainLedPage content={platformContent} beforeClose={<PrinciplesBand />} />;
 }

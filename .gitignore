@@ -114,3 +114,5 @@ hv-release.tgz
 # Release proof written at build time; it describes a build, not source
 /public/deploy-proof.json
 .film-work/
+
+.hallmark/

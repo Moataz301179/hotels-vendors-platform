@@ -1,0 +1,497 @@
+/* /solutions/carriers — rebuilt standalone page.
+   Tokens only, from app/palette.css. Alternating bands, 1px hairlines,
+   no gradients, no shadows. Text floor 12px. */
+
+.page {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.shell {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+/* ---- Shared type ---- */
+
+.bandLabel {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pal-gray);
+}
+
+.display {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.sectionTitle {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 18px 0 0;
+  max-width: 58ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.headRule {
+  height: 1px;
+  margin-top: 26px;
+  background: var(--pal-taupe);
+}
+
+/* ---- Buttons ---- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.primaryBtn,
+.ghostBtn,
+.inkBtn,
+.lineBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.primaryBtn {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  border-color: var(--pal-ivory);
+}
+
+.primaryBtn:hover {
+  background: color-mix(in srgb, var(--pal-ivory) 86%, var(--pal-taupe));
+  border-color: color-mix(in srgb, var(--pal-ivory) 86%, var(--pal-taupe));
+}
+
+.ghostBtn {
+  background: transparent;
+  color: var(--pal-ivory);
+  border-color: color-mix(in srgb, var(--pal-taupe) 70%, transparent);
+}
+
+.ghostBtn:hover {
+  border-color: var(--pal-ivory);
+}
+
+.inkBtn {
+  background: var(--pal-black);
+  color: var(--pal-ivory);
+  border-color: var(--pal-black);
+}
+
+.inkBtn:hover {
+  background: color-mix(in srgb, var(--pal-black) 88%, var(--pal-charcoal));
+  border-color: color-mix(in srgb, var(--pal-black) 88%, var(--pal-charcoal));
+}
+
+.lineBtn {
+  background: transparent;
+  color: var(--pal-black);
+  border-color: var(--pal-taupe);
+}
+
+.lineBtn:hover {
+  border-color: var(--pal-black);
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---- Band 1 · Hero (dark) ---- */
+
+.heroBand {
+  background: var(--pal-taupe);
+  color: var(--pal-black);
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.heroBand .bandLabel {
+  color: var(--pal-gray);
+}
+
+.shell[data-hero-grid] {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.heroCopy .lead {
+  color: var(--pal-gray);
+}
+
+.heroPlate {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 560px;
+  width: 100%;
+  justify-self: end;
+  overflow: hidden;
+}
+
+/* ---- Rows on light ---- */
+
+.problemBand,
+.stepsBand,
+.closeBand {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.rowList {
+  display: grid;
+  margin-top: 34px;
+  border-top: 1px solid var(--pal-taupe);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px 40px;
+  padding-block: 22px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-taupe) 55%, transparent);
+}
+
+.rowTitle {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.rowBody {
+  margin: 0;
+  max-width: 58ch;
+  color: color-mix(in srgb, var(--pal-black) 76%, var(--pal-ivory));
+}
+
+/* ---- Band 3 · Route moment (dark) ---- */
+
+.momentBand {
+  background: var(--pal-taupe);
+  color: var(--pal-black);
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.routePanel {
+  margin-top: 36px;
+  padding: clamp(22px, 3vw, 38px);
+  background: var(--pal-charcoal);
+  border: 1px solid color-mix(in srgb, var(--pal-gray) 24%, transparent);
+}
+
+.routeHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 64px;
+}
+
+.routeTag,
+.routeTagMuted {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.routeTag {
+  color: var(--pal-ivory);
+}
+
+.routeTagMuted {
+  color: var(--pal-gray);
+}
+
+.routeField {
+  position: relative;
+  height: 12px;
+  margin-block: 40px 66px;
+}
+
+.routeLine {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: color-mix(in srgb, var(--pal-gray) 32%, transparent);
+}
+
+.routeChip {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--pal-gray);
+  transition: color 0.3s ease;
+}
+
+.routeChipActive {
+  color: var(--pal-ivory);
+}
+
+.routeChipReady {
+  color: var(--pal-sage);
+}
+
+.routeStop {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 1px solid var(--pal-gray);
+  background: var(--pal-charcoal);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.routeStopPassed {
+  border-color: var(--pal-ivory);
+  background: var(--pal-ivory);
+}
+
+.routeStopReady {
+  border-color: var(--pal-sage);
+  background: var(--pal-sage);
+}
+
+.routeDot {
+  position: absolute;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  border: 1px solid var(--pal-charcoal);
+  background: var(--pal-ivory);
+}
+
+.routeCaption {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 14px;
+  color: var(--pal-gray);
+}
+
+.momentNote {
+  margin: 26px 0 0;
+  max-width: 66ch;
+  font-size: 14px;
+  color: var(--pal-gray);
+}
+
+/* ---- Band 4 · Steps (light) ---- */
+
+.stepList {
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--pal-taupe);
+}
+
+.stepItem {
+  margin: 0;
+  padding: 0;
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 20px;
+  padding-block: 22px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-taupe) 55%, transparent);
+}
+
+.stepNum {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--pal-black) 62%, var(--pal-ivory));
+  padding-block-start: 3px;
+}
+
+/* ---- Band 5 · Honest scope (dark) ---- */
+
+.scopeBand {
+  background: var(--pal-taupe);
+  color: var(--pal-black);
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.scopeList {
+  margin-top: 34px;
+  border-top: 1px solid color-mix(in srgb, var(--pal-gray) 24%, transparent);
+}
+
+.scopeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px 40px;
+  padding-block: 22px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-gray) 24%, transparent);
+}
+
+.scopeTitle {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.scopeBody {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--pal-gray);
+}
+
+/* ---- Band 6 · Close (light) ---- */
+
+.shell[data-close-grid] {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.brandRow img {
+  display: block;
+}
+
+.brandName {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.closePlate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1119px) {
+  .shell[data-hero-grid],
+  .shell[data-close-grid] {
+    grid-template-columns: 1fr;
+  }
+
+  .heroPlate {
+    justify-self: stretch;
+    max-width: none;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .heroBand,
+  .problemBand,
+  .momentBand,
+  .stepsBand,
+  .scopeBand,
+  .closeBand {
+    padding-block: clamp(40px, 5vw, 72px);
+  }
+
+  .row,
+  .scopeRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stepRow {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .routeField {
+    margin-block: 34px 58px;
+  }
+}
+
+/* Template colours on taupe bands (owner 2026-12-31) */
+.heroBand .bandLabel,
+.momentBand .bandLabel,
+.scopeBand .bandLabel,
+.heroBand .lead,
+.momentBand .lead,
+.scopeBand .lead,
+.heroBand .momentNote,
+.momentBand .momentNote,
+.heroBand .scopeBody,
+.momentBand .scopeBody,
+.scopeBand .scopeBody {
+  color: var(--pal-charcoal);
+}
+.heroBand .ghostBtn,
+.momentBand .ghostBtn,
+.scopeBand .ghostBtn {
+  border-color: var(--pal-black);
+  color: var(--pal-black);
+}
+.heroBand .ghostBtn:hover,
+.momentBand .ghostBtn:hover,
+.scopeBand .ghostBtn:hover {
+  background: var(--pal-charcoal);
+  border-color: var(--pal-charcoal);
+  color: var(--pal-ivory);
+}

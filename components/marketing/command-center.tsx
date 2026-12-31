@@ -48,7 +48,7 @@ export function CommandCenter() {
   }, []);
 
   return (
-    <section className="bg-[#F8FAFC] border-y border-[var(--pal-taupe)] py-16">
+    <section className="bg-[var(--pal-ivory)] border-y border-[var(--pal-taupe)] py-16">
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-8">
           <div>

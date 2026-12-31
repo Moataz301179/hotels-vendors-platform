@@ -252,7 +252,7 @@ export function SwarmConsole() {
                 <div className="flex items-center gap-3">
                   <div
                     className="w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0"
-                    style={{ backgroundColor: ag ? `${ag.color}22` : "#e2e8f0" }}
+                    style={{ backgroundColor: ag ? `${ag.color}22` : "var(--pal-ivory)" }}
                   >
                     {ag?.avatar ?? "🤖"}
                   </div>

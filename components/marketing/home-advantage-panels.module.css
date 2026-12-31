@@ -1121,4 +1121,67 @@
   font-weight: 500;
 }
 
+/* Stepped governance demo: the headline phrases and proof cards arrive one
+   piece at a time, in step with the control each piece describes. */
+.demo { display: block; }
+.demoHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px clamp(20px, 3vw, 48px);
+  margin: 0 0 clamp(16px, 2vw, 24px);
+}
+.demoHeader .gridTitle { margin: 0; max-width: 24ch; }
+.titlePart {
+  display: inline-block;
+  margin-inline-end: .26em;
+  will-change: opacity, transform;
+}
+.demoControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.demoStepBtn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--pal-black);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pal-black);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+.demoStepBtn[data-on="1"], .demoStepBtn:hover {
+  background: var(--pal-black);
+  color: var(--pal-ivory);
+}
+.demoStepBtn:focus-visible {
+  outline: 2px solid var(--pal-black);
+  outline-offset: 2px;
+}
+.demoRail {
+  height: 2px;
+  width: 100%;
+  margin: 0 0 10px;
+  background: var(--pal-black);
+  transform-origin: left center;
+}
+.demoStatus {
+  margin: 0 0 14px;
+  min-height: 1.2em;
+  color: var(--pal-charcoal);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
 .root .gridTitle { margin: 0 0 clamp(24px, 3vw, 36px); }
+.root .demoHeader .gridTitle { margin: 0; }
+.root[dir="rtl"] .demoRail { transform-origin: right center; }

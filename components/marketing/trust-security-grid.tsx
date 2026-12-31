@@ -57,7 +57,7 @@ export function TrustSecurityGrid() {
               <div
                 key={a.title}
                 title={a.caption}
-                className="group bg-[var(--pal-ivory)] border border-[var(--pal-taupe)] rounded-xl p-5 text-center hover:border-[#314B43] hover:shadow-sm transition-all"
+                className="group bg-[var(--pal-ivory)] border border-[var(--pal-taupe)] rounded-xl p-5 text-center hover:border-[var(--pal-sage)] hover:shadow-sm transition-all"
               >
                 <div className="w-11 h-11 rounded-xl bg-[var(--pal-sage)] flex items-center justify-center mx-auto mb-3">
                   <Icon size={20} className="var(--pal-ivory)" />

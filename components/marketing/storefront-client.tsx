@@ -148,7 +148,7 @@ export function StorefrontClient({ initialCategory }: { initialCategory?: string
               <input
                 value={search} onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search… try 'towels', 'shampoo', 'linen'"
-                className="w-full border border-[var(--pal-taupe)]/30 focus:ring-2 focus:ring-[#c8a86b] rounded-lg pl-9 pr-10 py-2.5 text-sm bg-[var(--pal-ivory)] text-[var(--ink)]"
+                className="w-full border border-[var(--pal-taupe)]/30 focus:ring-2 focus:ring-[var(--pal-gold)] rounded-lg pl-9 pr-10 py-2.5 text-sm bg-[var(--pal-ivory)] text-[var(--ink)]"
               />
               {suggestionIndex.length > 0 && search.trim() && (
                 <div className="absolute left-0 right-0 mt-1 bg-[var(--pal-ivory)] border border-[var(--pal-taupe)] rounded-lg shadow z-20 overflow-hidden">
@@ -177,7 +177,7 @@ export function StorefrontClient({ initialCategory }: { initialCategory?: string
                   <button
                     key={c.code}
                     onClick={() => { setActiveCat(isActive ? "ALL" : c.code); setActiveSub("ALL"); }}
-                    className={`group relative aspect-[4/3] rounded-xl overflow-hidden border-2 text-left ${isActive ? "border-[#314B43]" : "border-[var(--pal-taupe)] hover:border-[#314B43]/40"} transition-all shadow-sm hover:shadow-md`}
+                    className={`group relative aspect-[4/3] rounded-xl overflow-hidden border-2 text-left ${isActive ? "border-[var(--pal-sage)]" : "border-[var(--pal-taupe)] hover:border-[var(--pal-sage)]/40"} transition-all shadow-sm hover:shadow-md`}
                   >
                     <img src={c.img} alt={c.label} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-slate-900/25 to-transparent" />
@@ -299,7 +299,7 @@ export function StorefrontClient({ initialCategory }: { initialCategory?: string
                   {filtered.slice(0, 60).map((p) => {
                     const img = realImage(p.images);
                     return (
-                      <button key={p.id} onClick={() => setSelected(p)} className="text-left group bg-[var(--pal-ivory)] border border-[var(--pal-taupe)] rounded-xl overflow-hidden hover:border-[#c8a86b]/40 hover:shadow-[0_14px_30px_-16px_rgba(200,168,107,0.35)] transition-all">
+                      <button key={p.id} onClick={() => setSelected(p)} className="text-left group bg-[var(--pal-ivory)] border border-[var(--pal-taupe)] rounded-xl overflow-hidden hover:border-[var(--pal-gold)]/40 hover:shadow-[0_14px_30px_-16px_rgba(200,168,107,0.35)] transition-all">
                         <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--pal-ivory)]/20 relative">
                           {img ? <img src={img} alt={p.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" /> : <div className="w-full h-full flex items-center justify-center"><Package size={28} className="text-[var(--pal-gray)]" /></div>}
                           <span className="absolute top-2 left-2 text-[9px] px-2 py-0.5 rounded-full bg-[var(--pal-ivory)]/90 text-[var(--pal-gray)] border border-[var(--pal-taupe)]">{categoryLabel(p.category)}</span>
@@ -316,7 +316,7 @@ export function StorefrontClient({ initialCategory }: { initialCategory?: string
                   })}
                 </div>
                 {filtered.length === 0 && (
-                  <div className="border border-dashed rounded-xl p-10 text-center text-sm text-[var(--pal-gray)]" style={{ borderColor: P.gold, backgroundColor: "#FFFBF2" }}>
+                  <div className="border border-dashed rounded-xl p-10 text-center text-sm text-[var(--pal-gray)]" style={{ borderColor: P.gold, backgroundColor: "var(--pal-ivory)" }}>
                     No products match this filter yet — catalog grows as suppliers connect.
                   </div>
                 )}

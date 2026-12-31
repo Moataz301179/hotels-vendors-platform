@@ -1,0 +1,106 @@
+/* Operating rules band on /platform (How It Works) — owner colour
+   allocation template: taupe band, charcoal proof cards, ivory type,
+   sage indices. Palette tokens only. */
+
+.band {
+  background: var(--pal-taupe);
+  color: var(--pal-black);
+  padding: clamp(56px, 7vw, 104px) 0;
+}
+
+.shell {
+  width: min(1240px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  gap: 24px;
+  align-items: end;
+  margin-bottom: clamp(26px, 3.4vw, 44px);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--pal-charcoal);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.title {
+  margin: 0;
+  max-width: 18ch;
+  color: var(--pal-black);
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  color: var(--pal-charcoal);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--pal-black);
+  border-radius: 12px;
+  background: var(--pal-charcoal);
+  color: var(--pal-ivory);
+}
+
+.index {
+  color: var(--pal-sage);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--pal-ivory);
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.cardBody {
+  margin: 0;
+  color: color-mix(in srgb, var(--pal-ivory) 82%, var(--pal-taupe));
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .head,
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

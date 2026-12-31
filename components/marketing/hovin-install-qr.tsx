@@ -26,12 +26,14 @@ export function HovinInstallQR({
   useEffect(() => {
     let cancelled = false;
     // Ivory plate + black modules matches the HOVIN app palette while keeping
-    // the code's contrast well above the scanner threshold.
+    // the code's contrast well above the scanner threshold. Canvas fill values
+    // must be real colour values, not CSS custom properties — qrcode rejects
+    // "var(--…)" and a swallowed rejection used to leave the plate empty.
     QRCode.toDataURL(value, {
       width: size * 2,
       margin: 1,
       errorCorrectionLevel: "M",
-      color: { dark: "#000000", light: "#F2EEE8" },
+      color: { dark: "#111111", light: "#F2EEE8" },
     })
       .then((url) => {
         if (!cancelled) setSrc(url);

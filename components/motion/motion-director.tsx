@@ -17,7 +17,7 @@ const RIPPLE_SELECTOR = '.btn, a[class*="cta"], button[class*="cta"], .ops-chip,
  *   without re-mounting the persistent shell.
  * - Top-level sections reveal as they enter the viewport, including sections
  *   that arrive after a loading boundary resolves.
- * - A scroll-progress line and a soft pointer aura give continuous feedback.
+ * - A scroll-progress line, magnetic/tilt response and ripples give feedback.
  * - Fine pointers get magnetic CTAs, card tilt, media tilt/parallax and click ripples.
  * - Reduced motion disables movement; content is visible immediately.
  * - No layout, colour, typography or markup of the page itself is changed.
@@ -25,7 +25,6 @@ const RIPPLE_SELECTOR = '.btn, a[class*="cta"], button[class*="cta"], .ops-chip,
 export function MotionDirector() {
   const pathname = usePathname();
   const progressRef = useRef<HTMLDivElement>(null);
-  const auraRef = useRef<HTMLDivElement>(null);
 
   // Scroll-progress indicator (window scroll; workspace shell grows with content).
   useEffect(() => {
@@ -53,23 +52,17 @@ export function MotionDirector() {
     };
   }, []);
 
-  // Cursor aura + magnetic/tilt/media parallax + ripples (fine pointers only, reduced motion off).
+  // Magnetic/tilt/media parallax + ripples (fine pointers only, reduced motion off).
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (reduceMotion || !finePointer) return;
 
-    const aura = auraRef.current;
     let activeMagnetic: HTMLElement | null = null;
     let activeTilt: HTMLElement | null = null;
     let activeMedia: HTMLElement | null = null;
     let frame = 0;
-    let auraFrame = 0;
-    let auraTargetX = window.innerWidth / 2;
-    let auraTargetY = window.innerHeight / 2;
-    let auraX = auraTargetX;
-    let auraY = auraTargetY;
 
     const reset = (element: HTMLElement | null, names: string[]) => {
       if (!element) return;
@@ -92,26 +85,7 @@ export function MotionDirector() {
       element.style.setProperty('--hv-tilt-y', `${ry.toFixed(2)}deg`);
     };
 
-    const animateAura = () => {
-      auraFrame = 0;
-      if (!aura) return;
-      auraX += (auraTargetX - auraX) * 0.18;
-      auraY += (auraTargetY - auraY) * 0.18;
-      aura.style.setProperty('--hv-cursor-x', `${auraX.toFixed(1)}px`);
-      aura.style.setProperty('--hv-cursor-y', `${auraY.toFixed(1)}px`);
-      if (Math.abs(auraTargetX - auraX) > 0.5 || Math.abs(auraTargetY - auraY) > 0.5) {
-        auraFrame = window.requestAnimationFrame(animateAura);
-      }
-    };
-
     const onPointerMove = (event: PointerEvent) => {
-      auraTargetX = event.clientX;
-      auraTargetY = event.clientY;
-      if (aura) {
-        aura.dataset.active = 'true';
-        if (!auraFrame) auraFrame = window.requestAnimationFrame(animateAura);
-      }
-
       const target = event.target instanceof Element ? event.target : null;
       const magnetic = target?.closest<HTMLElement>(MAGNET_SELECTOR) ?? null;
       if (magnetic !== activeMagnetic) {
@@ -147,7 +121,6 @@ export function MotionDirector() {
       reset(activeTilt, ['--hv-tilt-x', '--hv-tilt-y']);
       reset(activeMedia, ['--hv-media-tilt-x', '--hv-media-tilt-y']);
       activeMagnetic = activeTilt = activeMedia = null;
-      if (aura) aura.dataset.active = 'false';
     };
 
     const updateMediaParallax = () => {
@@ -190,7 +163,6 @@ export function MotionDirector() {
     updateMediaParallax();
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
-      if (auraFrame) window.cancelAnimationFrame(auraFrame);
       document.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('pointerdown', onPointerDown);
@@ -265,7 +237,6 @@ export function MotionDirector() {
   return (
     <>
       <div className="hv-scroll-progress" aria-hidden="true" ref={progressRef} />
-      <div className="hv-cursor-aura" aria-hidden="true" ref={auraRef} data-active="false" />
     </>
   );
 }

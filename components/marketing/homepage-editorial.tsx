@@ -27,12 +27,12 @@ import {
   StaggerIndexItem,
 } from "./motion-primitives";
 import styles from "./homepage-editorial.module.css";
+import { HomeStackLayer } from "./home-stack-layer";
 import { HomeAdvantagePanels } from "./home-advantage-panels";
 import { HomeCinematicHero } from "./home-cinematic-hero";
 import { HomeCategoryOrbit } from "./home-category-orbit";
 import { HomeScrollStory } from "./home-scroll-story";
 import {
-  HomeFitStrip,
   HomeHeroPortfolio,
   HomeSupplierStrip,
   type ListedSupplierPhoto,
@@ -370,53 +370,45 @@ export function HomepageEditorial({
 
   return (
     <div className={styles.page} data-homepage>
-      {/* 1. Hero */}
-      <HomeCinematicHero />
-      <HomeFitStrip />
-
+      {/* 1. Hero — sticky layer: the next section slides up over it */}
+      <HomeStackLayer z={1}>
+        <HomeCinematicHero />
+      </HomeStackLayer>
       {/* 2. HOVIN — immediately after the hero */}
-      <HomeHovinSection />
+      <HomeStackLayer z={2}>
+        <HomeHovinSection />
+      </HomeStackLayer>
 
-      {/* 3. Solver — explanation + live showcase example, then the engine */}
-      <div data-section="solver-explainer" className={styles.solverExplainer}>
-        <EditorialReveal className={styles.solverExplainerInner}>
-          <p className={styles.kicker}>{isArabic ? "عرض حي" : "LIVE SOLVER SHOWCASE"}</p>
-          <ScrollHeading className={styles.solverTitle}>
-            {isArabic ? "متطلب واحد. خطة واحدة." : "One requirement in. One compliant plan out."}
-          </ScrollHeading>
-          <p className={styles.lead}>
-            {isArabic
-              ? "شغّل العرض أو تقدّم خطوة بخطوة لتتبّع طلب فندقي واحد عبر كل مورد مقابل المواصفة نفسها. التغيير في الكميات فقط؛ أسعار الوحدات وترسية الموردين تبقى مسجّلة كما هي."
-              : "Press Play or step through the run to watch one hotel requirement move across every supplier against the same specification. Each preset changes quantities only; recorded unit prices and supplier awards stay unchanged."}
-          </p>
-          <p className={styles.lead}>
-            {isArabic
-              ? "هذا هو محرك التخصيص المبني بالفعل: ميزانية، حد أدنى للمخزون، ونافذة تسليم — تُعرض جميعها في الجدول أدناه."
-              : "This is the allocation engine as built: a budget cap, a stock minimum and a delivery window, all resolved in the table below."}
-          </p>
-        </EditorialReveal>
-      </div>
-      <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      {/* 3. Solver — never pinned: its inner steps stay intact, and the
+             scroll motion rides on its cards inside HomeSolverMotion */}
+      <HomeStackLayer z={3} pin={false}>
+        <HomeSolverMotion locale={isArabic ? "ar" : "en"} />
+      </HomeStackLayer>
 
-      {/* 4. Problem + controls */}
-      <HomeCostNow locale={isArabic ? "ar" : "en"} />
-      <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
+      {/* 4. Problem + controls — pinned layer, covered by the panels */}
+      <HomeStackLayer z={4}>
+        <HomeCostNow locale={isArabic ? "ar" : "en"} />
+      </HomeStackLayer>
+      <HomeStackLayer z={5}>
+        <HomeAdvantagePanels locale={isArabic ? "ar" : "en"} />
+      </HomeStackLayer>
 
-      {/* Category coverage rail and standalone join CTA removed: both were
-          duplicates of the merged registry finale (categories + CTA). */}
-
-      <HomeHelpLine />
+      <HomeStackLayer z={6} pin={false}>
+        <HomeHelpLine />
+      </HomeStackLayer>
 
       {/* 6. Merged finale — catalogue evidence + registry suppliers + supply
              categories reconciled into one section, last before the footer. */}
-      <div data-section="registry-finale" className={styles.registryFinale}>
-        <ScrollHeading className={styles.evidenceTitle}>
-          {isArabic ? "معدود من الكتالوج والسجل الخاصين بنا." : "Counted from our own catalogue and registry."}
-        </ScrollHeading>
-        <HomeEvidenceCounts />
-        <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
-        <HomeCategoryOrbit areas={operatingAreas} />
-      </div>
+      <HomeStackLayer z={7}>
+        <EditorialReveal as="section" className={styles.registryFinale} delay={0.05}>
+          <ScrollHeading className={styles.evidenceTitle}>
+            {isArabic ? "معدود من الكتالوج والسجل الخاصين بنا." : "Counted from our own catalogue and registry."}
+          </ScrollHeading>
+          <HomeEvidenceCounts />
+          <HomeSupplierStrip listedSuppliers={supplierMarks.map((mark) => ({ name: mark.name, image: mark.logo }))} />
+          <HomeCategoryOrbit areas={operatingAreas} />
+        </EditorialReveal>
+      </HomeStackLayer>
 
     </div>
   );

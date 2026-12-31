@@ -13,7 +13,7 @@ const SURFACES=[
 'components/marketing/homepage-editorial.module.css','components/marketing/home-hovin-screens.module.css',
 'components/marketing/home-hovin-camera.module.css','components/marketing/hovin-hero-phones.module.css',
 'components/marketing/public-nav.module.css','components/marketing/site-footer.module.css',
-'components/marketing/stacked-feature-carousel.module.css','components/marketing/marketplace-directory.module.css',
+'components/marketing/marketplace-directory.module.css',
 'components/marketing/procurement-flow-visualizer.module.css','components/marketing/hovin-receiving-preview.module.css',
 'components/marketing/home-integration.module.css','components/marketing/home-solver-motion.module.css',
 'app/(marketing)/home.css','app/(marketing)/public-home-hero.module.css',

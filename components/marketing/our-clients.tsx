@@ -142,8 +142,8 @@ const TIER_LABELS: Record<string, string> = {
 
 const TIER_COLORS: Record<string, string> = {
   luxury: "var(--accent-base)",
-  upscale: "#1a1a2e",
-  midscale: "#2d2d44",
+  upscale: "var(--pal-black)",
+  midscale: "var(--pal-charcoal)",
 };
 
 const CHAIN_LOGOS: Record<string, string> = {
@@ -196,7 +196,7 @@ export function OurClientsSection() {
   const totalGmv = LOCAL_HOTELS.reduce((s, h) => s + h.monthly_gmv_egp, 0);
 
   return (
-    <section className="py-16 bg-[#0a0a0a] border-y border-white/[0.06]">
+    <section className="py-16 bg-[var(--pal-black)] border-y border-white/[0.06]">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-10">
           <p className="text-[11px] font-semibold text-[var(--pal-gold)]ccent-base tracking-[0.18em] uppercase mb-3">

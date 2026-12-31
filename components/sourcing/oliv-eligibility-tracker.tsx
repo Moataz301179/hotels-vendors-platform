@@ -127,11 +127,11 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
             <Kpi tone={tone} icon={ShieldCheck} label="Referred to licensed funder" value={String((data?.audits ?? []).filter(a => a.referralStatus).length)} />
           </div>
 
-          <div className={`${dark ? "bg-[#12121a] border-white/10" : "bg-white border-slate-200"} border rounded-xl overflow-hidden`}>
-            <div className={`px-5 py-3 border-b text-xs font-semibold uppercase tracking-wider ${dark ? "text-white/40 border-white/[0.08]" : "text-slate-500 border-slate-100"}`}>
+          <div className={`${dark ? "bg-[var(--pal-black)] border-white/10" : "bg-[var(--pal-ivory)] border-[var(--pal-taupe)]"} border rounded-xl overflow-hidden`}>
+            <div className={`px-5 py-3 border-b text-xs font-semibold uppercase tracking-wider ${dark ? "text-[var(--pal-ivory)]/40 border-[var(--pal-taupe)]/8" : "text-[var(--pal-gray)] border-[var(--pal-taupe)]/20"}`}>
               Top eligible real suppliers
             </div>
-            <div className={`divide-y ${dark ? "divide-white/[0.06]" : "divide-slate-100"}`}>
+            <div className={`divide-y ${dark ? "divide-[var(--pal-ivory)]/6" : "divide-[var(--pal-taupe)]/20"}`}>
               {mil.eligibleTop.map((l) => {
                 const referred = (data?.audits ?? []).some(a => a.supplierTaxId === l.taxId);
                 return (
@@ -167,12 +167,12 @@ export function EligibilityTracker({ tone = "light" }: { tone?: "light" | "dark"
 function Kpi({ icon: Icon, label, value, tone }: { icon: React.ElementType; label: string; value: string; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <div className={`${dark ? "bg-[#12121a] border-white/10" : "bg-white border-slate-200"} border rounded-xl p-4`}>
-      <div className="w-8 h-8 rounded-lg bg-[#314B43] flex items-center justify-center mb-2">
-        <Icon className="w-4 h-4 text-white" />
+    <div className={`${dark ? "bg-[var(--pal-black)] border-white/10" : "bg-[var(--pal-ivory)] border-[var(--pal-taupe)]"} border rounded-xl p-4`}>
+      <div className="w-8 h-8 rounded-lg bg-[var(--pal-sage)] flex items-center justify-center mb-2">
+        <Icon className="w-4 h-4 text-[var(--pal-ivory)]" />
       </div>
-      <div className={`text-lg font-bold tabular-nums ${dark ? "text-white" : "text-slate-900"}`}>{value}</div>
-      <div className={`text-xs ${dark ? "text-white/45" : "text-slate-500"}`}>{label}</div>
+      <div className={`text-lg font-bold tabular-nums ${dark ? "text-[var(--pal-ivory)]" : "text-[var(--pal-black)]"}`}>{value}</div>
+      <div className={`text-xs ${dark ? "text-[var(--pal-ivory)]/45" : "text-[var(--pal-gray)]"}`}>{label}</div>
     </div>
   );
 }

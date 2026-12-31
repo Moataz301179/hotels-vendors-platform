@@ -52,7 +52,7 @@ export function OlivCreditLineStep({ role, onComplete }: OlivCreditLineStepProps
       <div className="oliv-step-card" style={{ border: '1px solid var(--line)', borderRadius: 12, padding: 20, marginTop: 16, background: 'var(--surface)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
           <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(99, 102, 241, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Smartphone size={20} style={{ color: '#6366f1' }} />
+            <Smartphone size={20} style={{ color: 'var(--pal-sage)' }} />
           </div>
           <div>
             <div style={{ fontWeight: 700, fontSize: 16 }}>Install the Oliv mobile app</div>
@@ -70,7 +70,7 @@ export function OlivCreditLineStep({ role, onComplete }: OlivCreditLineStepProps
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{
               display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 16px',
-              background: 'var(--ink)', color: '#ffffff', borderRadius: 8,
+              background: 'var(--ink)', color: 'var(--pal-ivory)', borderRadius: 8,
               fontFamily: 'var(--font-mono, ui-monospace, monospace)', fontSize: 18, fontWeight: 700,
               letterSpacing: '0.05em', border: '1px solid var(--line)',
             }}>
@@ -99,7 +99,7 @@ export function OlivCreditLineStep({ role, onComplete }: OlivCreditLineStepProps
           </p>
           <button type="button" onClick={handleConfirm} disabled={confirmed} style={{
             display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 18px',
-            background: confirmed ? 'var(--muted)' : 'var(--ink)', color: '#ffffff',
+            background: confirmed ? 'var(--muted)' : 'var(--ink)', color: 'var(--pal-ivory)',
             border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 600,
             cursor: confirmed ? 'not-allowed' : 'pointer',
           }}>

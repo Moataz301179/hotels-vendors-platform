@@ -1,0 +1,19 @@
+/* Homepage scroll-stack layers: each section wrapper is positioned so later
+   sections paint above earlier ones; a layer that fits the viewport sticks
+   at the top while the next slides over it. */
+
+.layer {
+  position: relative;
+  width: 100%;
+}
+
+.layer[data-pinned="true"] {
+  position: sticky;
+  top: 0;
+}
+
+.inner {
+  width: 100%;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ArrowRight, Building2, Handshake } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
 import { SiteNav } from '@/components/marketing/site-nav';
 import { Tx } from '@/components/i18n/tx';
 
@@ -10,16 +11,20 @@ const workspaces = [
     description: 'Bring purchasing together, source supply, and manage approvals across your properties.',
     href: '/hotels/signup',
     action: 'Start hotel registration',
-    icon: Building2,
     role: 'hotel',
+    photo: '/hero-entrance.jpg',
+    photoAlt: 'Hotel entrance where deliveries are checked against the order at the door',
+    focus: '50% 42%',
   },
   {
     title: 'Vendors',
     description: 'Present eligible products and respond to hospitality procurement requests.',
     href: '/suppliers/signup',
     action: 'Start vendor registration',
-    icon: Handshake,
     role: 'supplier',
+    photo: '/sup-reg-mostafa-mahmoud-tableware-packaging-di_hero-f287d4e76858-960.webp',
+    photoAlt: 'Hospitality tableware and packaging prepared for hotel procurement',
+    focus: '50% 46%',
   },
 ];
 
@@ -70,12 +75,22 @@ export default async function Register({ searchParams }: { searchParams: Promise
                 <div><h3 id="procurement-roles-title"><Tx text="Commercial workspaces" /></h3><p><Tx text="One protected workflow connects the hotel requirement and the eligible Vendor response." /></p></div>
               </div>
               <div className="hv-register-card-grid" aria-label="Choose a workspace">
-                {workspaces.map(({ title, description, href, action, icon: Icon, role }) => (
+                {workspaces.map(({ title, description, href, action, role, photo, photoAlt, focus }) => (
                   <Link className="card entry-card hv-register-card" href={href} key={role} aria-label={title}>
-                    <span className="hv-register-icon"><Icon size={21} aria-hidden="true" /></span>
-                    <h3><Tx text={title} /></h3>
-                    <p><Tx text={description} /></p>
-                    <span className="hv-register-action"><Tx text={action} /><ArrowRight size={16} aria-hidden="true" /></span>
+                    <span className="hv-register-media">
+                      <Image
+                        src={photo}
+                        alt={photoAlt}
+                        fill
+                        sizes="(max-width: 860px) 100vw, 480px"
+                        style={{ objectFit: 'cover', objectPosition: focus }}
+                      />
+                    </span>
+                    <span className="hv-register-cardBody">
+                      <h3><Tx text={title} /></h3>
+                      <p><Tx text={description} /></p>
+                      <span className="hv-register-action"><Tx text={action} /><ArrowRight size={16} aria-hidden="true" /></span>
+                    </span>
                   </Link>
                 ))}
               </div>

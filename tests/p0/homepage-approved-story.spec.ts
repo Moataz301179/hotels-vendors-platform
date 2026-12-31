@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 const editorial = readFileSync("components/marketing/homepage-editorial.tsx", "utf8");
 const hero = readFileSync("components/marketing/home-hero-portfolio.tsx", "utf8");
+const cinema = readFileSync("components/marketing/home-cinematic-hero.tsx", "utf8");
 const nav = readFileSync("components/marketing/site-nav.tsx", "utf8");
 
 describe("approved homepage product story", () => {
@@ -37,7 +38,6 @@ describe("approved homepage product story", () => {
     // the footer, replacing the standalone category strip and join network.
     const order = [
       "<HomeCinematicHero",
-      "<HomeFitStrip",
       "<HomeHovinSection",
       "<HomeSolverMotion",
       "<HomeCostNow",
@@ -55,7 +55,15 @@ describe("approved homepage product story", () => {
     expect(editorial).not.toContain("<HomeIntegration");
     expect(editorial).not.toContain("<HomeWorkspace");
     expect(editorial).not.toContain("<HomeScrollStory");
-    expect(hero).toContain("Control your margins. Accelerate your cash flow.");
+    for (const title of [
+      "The Intelligent Hospitality Procurement Network",
+      "Real-Time Demand. Smarter Supply.",
+      "SOLVER — The Mathematics of Better Decisions",
+      "From Optimal Decisions to Governed Execution",
+      "Prevent Waste. Protect Margins. Unlock Savings.",
+    ]) {
+      expect(cinema).toContain(title);
+    }
   });
 
   it("keeps the supplier strip a real section with empty data until the owner supplies marks", () => {

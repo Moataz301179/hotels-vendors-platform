@@ -1,0 +1,590 @@
+/* /solutions/hotels — buyer-side solutions page.
+   Tokens from app/palette.css only. Hairlines are 1px; depth is a tone step.
+   Band padding clamp(56px, 7vw, 104px), tightened on mobile per DESIGN.md. */
+
+.page {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  font-family: var(--font-body), "IBM Plex Sans Arabic", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--pal-black);
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(1320px, calc(100% - 2 * clamp(20px, 5vw, 64px)));
+  margin-inline: auto;
+}
+
+.band {
+  padding-block: clamp(56px, 7vw, 104px);
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+}
+
+.bandDark {
+  background: var(--pal-taupe);
+  color: var(--pal-black);
+}
+
+.bandDark :focus-visible {
+  outline-color: var(--pal-ivory);
+}
+
+.bandLight {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+}
+
+/* ---- typography ---- */
+
+.display {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--font-display), "IBM Plex Sans Arabic", sans-serif;
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.titleH {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-heading), "IBM Plex Sans Arabic", sans-serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 22px 0 0;
+  max-width: 58ch;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--pal-gray);
+}
+
+.sectionLead {
+  margin: 18px 0 0;
+  max-width: 58ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--pal-charcoal);
+}
+
+.bandDark .sectionLead {
+  color: var(--pal-gray);
+}
+
+.body {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--pal-charcoal);
+}
+
+.bandDark .body {
+  color: var(--pal-gray);
+}
+
+.labelLike {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---- hero ---- */
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.heroCopy .lead {
+  margin-top: 26px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 0.16s ease-out, color 0.16s ease-out, border-color 0.16s ease-out;
+}
+
+.btnSolidOnDark {
+  background: var(--pal-ivory);
+  border-color: var(--pal-ivory);
+  color: var(--pal-black);
+}
+
+.btnSolidOnDark:hover {
+  background: var(--pal-taupe);
+  border-color: var(--pal-taupe);
+}
+
+.btnGhostOnDark {
+  background: transparent;
+  border-color: var(--pal-gray);
+  color: var(--pal-ivory);
+}
+
+.btnGhostOnDark:hover {
+  border-color: var(--pal-ivory);
+}
+
+.btnSolidOnLight {
+  background: var(--pal-black);
+  border-color: var(--pal-black);
+  color: var(--pal-ivory);
+}
+
+.btnSolidOnLight:hover {
+  background: var(--pal-charcoal);
+  border-color: var(--pal-charcoal);
+}
+
+.btnGhostOnLight {
+  background: transparent;
+  border-color: var(--pal-black);
+  color: var(--pal-black);
+}
+
+.btnGhostOnLight:hover {
+  background: color-mix(in srgb, var(--pal-black) 6%, transparent);
+}
+
+.heroPlate {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  border: 1px solid color-mix(in srgb, var(--pal-gray) 24%, transparent);
+  overflow: hidden;
+}
+
+.heroBaseline {
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--pal-gray) 24%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pal-gray);
+}
+
+/* ---- band 2: the procurement record ---- */
+
+.recordMat {
+  margin-top: clamp(36px, 4vw, 56px);
+  padding: clamp(16px, 3vw, 40px);
+  background: var(--pal-taupe);
+}
+
+.sheet {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  border: 1px solid color-mix(in srgb, var(--pal-black) 12%, transparent);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px clamp(16px, 2.5vw, 28px);
+  border-bottom: 1px solid var(--pal-taupe);
+}
+
+.markBox {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: var(--pal-black);
+}
+
+.markBox img {
+  object-fit: contain;
+}
+
+.sheetTitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pal-charcoal);
+}
+
+.sheetBody {
+  display: grid;
+}
+
+.recordLine {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+  gap: 10px 20px;
+  align-items: start;
+  padding: 16px clamp(16px, 2.5vw, 28px);
+}
+
+.recordLine + .recordLine {
+  border-top: 1px solid var(--pal-taupe);
+}
+
+.recordLabel {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pal-charcoal);
+}
+
+.recordBody {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  justify-content: space-between;
+}
+
+.recordText {
+  font-size: 15px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.recordChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chipSage,
+.chipMaskedOnLight,
+.chipMaskedOnDark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.chipSage {
+  background: var(--pal-sage);
+  color: var(--pal-black);
+}
+
+.chipMaskedOnLight {
+  border: 1px solid var(--pal-taupe);
+  color: var(--pal-charcoal);
+  letter-spacing: 0.14em;
+}
+
+.chipMaskedOnDark {
+  border: 1px solid color-mix(in srgb, var(--pal-gray) 40%, transparent);
+  color: var(--pal-gray);
+  letter-spacing: 0.04em;
+}
+
+.sheetCaption {
+  margin: 14px 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--pal-charcoal);
+}
+
+/* ---- band 3: comparable board ---- */
+
+.boardPanel {
+  margin-top: clamp(36px, 4vw, 56px);
+  padding: clamp(16px, 2.5vw, 28px);
+  background: var(--pal-charcoal);
+}
+
+.boardLabel {
+  margin: 0 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pal-gray);
+}
+
+.boardScroll {
+  overflow-x: auto;
+}
+
+.board {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.board th {
+  padding: 10px 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-gray) 40%, transparent);
+  text-align: start;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pal-gray);
+  white-space: nowrap;
+}
+
+.board td {
+  padding: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-gray) 24%, transparent);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pal-ivory);
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+}
+
+.board tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.boardKey {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.num {
+  white-space: nowrap;
+}
+
+.boardFootnote {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--pal-gray);
+}
+
+.maskedNote {
+  margin: 22px 0 0;
+  max-width: 56ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--pal-gray);
+}
+
+/* ---- band 4: approval and receiving ---- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.pointBlock {
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: clamp(20px, 2.5vw, 28px);
+  border-top: 1px solid var(--pal-taupe);
+}
+
+.pointHead {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.pointBlock .body {
+  margin-top: 10px;
+}
+
+.figure {
+  margin: 0;
+}
+
+.photoPlate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--pal-taupe);
+  overflow: hidden;
+}
+
+.photoCaption {
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pal-charcoal);
+}
+
+/* ---- band 5: terms, finance, ETA ---- */
+
+.moneyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.etaPanel {
+  padding: clamp(20px, 2.5vw, 32px);
+  background: var(--pal-charcoal);
+}
+
+.etaLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pal-gray);
+}
+
+.etaTitle {
+  margin: 14px 0 0;
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--pal-ivory);
+}
+
+.etaPanel .body {
+  margin-top: 12px;
+}
+
+/* ---- band 6: close ---- */
+
+.figureWide {
+  margin: 0;
+}
+
+.photoWide {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  border: 1px solid var(--pal-taupe);
+  overflow: hidden;
+}
+
+.closeRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  margin-top: clamp(36px, 4vw, 56px);
+}
+
+.closeRow .body {
+  max-width: 46ch;
+}
+
+.closeRow .actions {
+  margin-top: 26px;
+}
+
+/* ---- responsive ---- */
+
+@media (max-width: 1023px) {
+  .heroGrid,
+  .split,
+  .moneyGrid,
+  .closeRow {
+    grid-template-columns: 1fr;
+  }
+
+  .heroPlate {
+    justify-self: start;
+    max-width: 440px;
+  }
+}
+
+/* Arabic: no latin tracking, taller display leading. */
+[dir="rtl"] .display,
+[dir="rtl"] .titleH,
+[dir="rtl"] .heroBaseline,
+[dir="rtl"] .recordLabel,
+[dir="rtl"] .sheetTitle,
+[dir="rtl"] .boardLabel,
+[dir="rtl"] .board th,
+[dir="rtl"] .etaLabel,
+[dir="rtl"] .photoCaption {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .display {
+  line-height: 1.3;
+}
+
+[dir="rtl"] .titleH {
+  line-height: 1.35;
+}
+
+@media (max-width: 767px) {
+  .band {
+    padding-block: clamp(40px, 5vw, 72px);
+  }
+
+  .heroPlate {
+    aspect-ratio: 3 / 2;
+    max-width: none;
+  }
+
+  .recordLine {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .photoWide {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Template colours on taupe bands (owner 2026-12-31) */
+.bandDark .lead,
+.bandDark .sectionLead,
+.bandDark .heroBaseline,
+.bandDark .maskedNote {
+  color: var(--pal-charcoal);
+}
+.bandDark .btnGhostOnDark {
+  border-color: var(--pal-black);
+  color: var(--pal-black);
+}
+.bandDark .btnGhostOnDark:hover {
+  background: var(--pal-charcoal);
+  border-color: var(--pal-charcoal);
+  color: var(--pal-ivory);
+}

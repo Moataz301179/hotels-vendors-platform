@@ -59,13 +59,13 @@ export function MarketTicker() {
   // Theme-aware colors
   const isHercules = false;
   const isOriginal = false;
-  const accentColor = "#FF6B00";
-  const bgColor = isHercules ? "#0a1628" : "#050505";
+  const accentColor = "var(--pal-gold)";
+  const bgColor = isHercules ? "var(--pal-black)" : "var(--pal-black)";
   const borderColor = isHercules ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.04)";
-  const textColor = isHercules ? "#f0f4f8" : "var(--pal-ivory)";
-  const textMuted = isHercules ? "#94a3b8" : "rgba(255,255,255,0.70)";
-  const textFaint = isHercules ? "#64748b" : "rgba(255,255,255,0.30)";
-  const textPrice = isHercules ? "#94a3b8" : "rgba(255,255,255,0.40)";
+  const textColor = isHercules ? "var(--pal-ivory)" : "var(--pal-ivory)";
+  const textMuted = isHercules ? "var(--pal-gray)" : "rgba(255,255,255,0.70)";
+  const textFaint = isHercules ? "var(--pal-gray)" : "rgba(255,255,255,0.30)";
+  const textPrice = isHercules ? "var(--pal-gray)" : "rgba(255,255,255,0.40)";
   const sepColor = isHercules ? "rgba(61, 46, 30, 0.6)" : "rgba(255,255,255,0.10)";
 
   return (

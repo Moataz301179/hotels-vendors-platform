@@ -123,7 +123,6 @@
 .page *::before,
 .page *::after {
   box-sizing: border-box;
-  border-radius: 0px;
 }
 
 .page h1,
@@ -147,7 +146,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--pal-taupe);
+  color: color-mix(in srgb, var(--pal-ivory) 78%, var(--pal-taupe));
   font-family: var(--font-display), sans-serif;
   font-size: 11px;
   font-weight: 600;
@@ -159,31 +158,8 @@
 /* Solver explainer band: on its own dark ground so the boundary after the
    light HOVIN band is unmistakable. Copy colour is explicit: the layout's
    default ink is black and cannot inherit onto a dark band. */
-.solverExplainer {
-  background: var(--pal-stone);
-  color: var(--pal-ivory);
-  border-top: 1px solid color-mix(in srgb, var(--pal-taupe) 45%, var(--pal-stone));
-  padding: clamp(56px, 6vw, 88px) clamp(20px, 4.5vw, 64px) clamp(40px, 5vw, 64px);
-}
 
-.solverExplainerInner {
-  width: min(1180px, 100%);
-  margin-inline: auto;
-  display: grid;
-  gap: 14px;
-  align-content: start;
-}
 
-.solverTitle {
-  margin: 0;
-  max-width: 24ch;
-  color: var(--pal-ivory);
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
 
 .lead {
   margin: 0;
@@ -810,7 +786,7 @@
 .areasSection,
 .productsSection,
 .supplierSection {
-  padding: clamp(48px, 5vw, 72px) 20px;
+  padding: clamp(36px, 4vw, 56px) 20px;
   border-bottom: 1px solid var(--hv-border-subtle);
 }
 
@@ -1997,7 +1973,7 @@
 
 /* Purchase planning and fee sections: mauve premium ground (approved preview). */
 .planningSection {
-  padding: clamp(48px, 5vw, 72px) 20px;
+  padding: clamp(36px, 4vw, 56px) 20px;
   border-bottom: 1px solid var(--pal-gray);
   background: var(--pal-taupe);
 }
@@ -2055,7 +2031,7 @@
 .page section { scroll-margin-top:88px; }
 
 
-.whyUsTitle { margin: 0; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 64px) 0; background: var(--pal-ivory); color: var(--pal-black); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; font-weight: 500; letter-spacing: -0.01em; }
+.whyUsTitle { margin: 0; padding: clamp(36px, 5vw, 64px) clamp(20px, 4vw, 64px) 0; background: var(--pal-ivory); color: var(--pal-black); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; font-weight: 500; letter-spacing: -0.01em; }
 .evidenceTitle { margin: 0; padding: clamp(56px, 6vw, 80px) clamp(20px, 4.5vw, 64px) 0; color: var(--pal-ivory); font-family: var(--font-display), sans-serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.12; font-weight: 500; letter-spacing: -0.02em; max-width: none; }
 
 /* Palette allocation restoration (owner instruction, 2026-12-10): the

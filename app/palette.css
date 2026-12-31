@@ -8,9 +8,17 @@
   --pal-gray: #9B9A9A;       /* Warm Gray    - muted text on dark */
   --pal-taupe: #B4ACA1;      /* Stone Taupe  - borders, muted text on ivory */
   --pal-ivory: #F2EEE8;      /* Ivory        - light ground, text on dark */
-  --pal-sage: #6E8A5E;       /* Sage Green   - approved totals, ticks, awarded supplier */
+  --pal-sage: #90D5FF;       /* Light Blue   - approved totals, ticks, awarded supplier (replaces sage per owner card) */
   --pal-gold: #A67C1E;       /* Gold         - selected navigation and nav hover only; wordmark square is taupe */
   --hovin-brand: #7A4E9C;    /* HOVIN only   - the purple of the previous HOVIN wordmark tick (wordmark-purple.png); no other surface may use it */
+
+  /* Social brand marks, footer only (owner instruction 2026-12-31: proper
+     logo colours for the Facebook, Instagram and LinkedIn icons). */
+  --social-facebook: #1877F2;
+  --social-linkedin: #378FE9;
+  --social-instagram-gold: #FFB75E;
+  --social-instagram-pink: #E1306C;
+  --social-instagram-purple: #9B5DE5;
 
   /* Status colour, only where the content shows the state. */
   --status-ready: #6E8A5E;     /* owner sage - matched or ready */
@@ -26,7 +34,7 @@
    warm gray   #9B9A9A  secondary text on dark, the 1px rule on dark
    stone taupe #B4ACA1  panel surface inside a light section, the 1px rule on light
    ivory       #F2EEE8  light band ground; text on dark
-   sage        #6E8A5E  approved totals, approved numbers, accepted decisions,
+   light blue   #90D5FF  approved totals, approved numbers, accepted decisions,
                         the awarded supplier
    gold        #A67C1E  the decorative accent: selected nav item and nav hover.
                         Never the square before the wordmark, never the page body.

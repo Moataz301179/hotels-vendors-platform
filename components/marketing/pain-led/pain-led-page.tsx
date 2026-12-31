@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/language-context";
@@ -32,7 +33,7 @@ function PageAction({ action, primary }: { action: Action; primary?: boolean }) 
   );
 }
 
-export function PainLedPage({ content }: { content: PainLedContent }) {
+export function PainLedPage({ content, beforeClose }: { content: PainLedContent; beforeClose?: ReactNode }) {
   const bi = useBi();
   const { isArabic, locale, t } = useLanguage();
   const rtl = isArabic || locale === "ar";
@@ -185,6 +186,8 @@ export function PainLedPage({ content }: { content: PainLedContent }) {
           </div>
         </section>
       ) : null}
+
+      {beforeClose}
 
       <section className={styles.closeSection}>
         <div className={styles.shell}>

@@ -106,7 +106,7 @@ export function ProductCard({
             <button
               onClick={() => onAddToCart(id, minOrderQty)}
               className="text-xs px-3 py-1 rounded bg-brass-600 text-paper-0 font-semibold"
-              style={{ backgroundColor: HV_THEME.dark.accent.base, color: "#fff", fontWeight: 400 }}
+              style={{ backgroundColor: HV_THEME.dark.accent.base, color: "var(--pal-ivory)", fontWeight: 400 }}
             >
               Add to Cart
             </button>

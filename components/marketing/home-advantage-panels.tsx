@@ -22,12 +22,129 @@
  * Locale is a prop so the Arabic page is a real RTL layout, not a runtime flip.
  */
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 import { CinemaPlate } from "./cinema-plate";
-import { StackedFeatureCarousel } from "./stacked-feature-carousel";
-import { EditorialReveal, StaggerIndex, StaggerIndexItem } from "./motion-primitives";
+import { EditorialReveal } from "./motion-primitives";
 import styles from "./home-advantage-panels.module.css";
+
+type GovernanceDemoProps = {
+  titleParts: string[];
+  partSteps: number[];
+  cellSteps: number[];
+  stepLabels: string[];
+  stepDurations: number[];
+  locale: Locale;
+  children: (revealedCells: number) => ReactNode;
+};
+
+/* The headline and the four proof cards arrive one piece at a time, in step
+   with the control they describe. Reduced motion and JS-off see the complete
+   block immediately; the animated run is strictly an enhancement. */
+function GovernanceDemo({
+  titleParts,
+  partSteps,
+  cellSteps,
+  stepLabels,
+  stepDurations,
+  locale,
+  children,
+}: GovernanceDemoProps) {
+  const maxStep = partSteps.length;
+  const reduce = useReducedMotion();
+  const host = useRef<HTMLDivElement>(null);
+  const inView = useInView(host, { amount: 0.12 });
+  const [step, setStep] = useState(maxStep);
+  const [playing, setPlaying] = useState(true);
+  const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    if (reduce) return;
+    setStep(0);
+    setPlaying(true);
+    setTouched(false);
+  }, [reduce]);
+
+  useEffect(() => {
+    if (reduce || !inView || !playing || touched || step >= maxStep) return;
+    const id = window.setTimeout(
+      () => setStep((s) => Math.min(maxStep, s + 1)),
+      stepDurations[Math.min(step, stepDurations.length - 1)],
+    );
+    return () => window.clearTimeout(id);
+  }, [reduce, inView, playing, touched, step, maxStep, stepDurations]);
+
+  const revealedCells = reduce ? cellSteps.length : cellSteps.filter((s) => s <= step).length;
+  const status = locale === "ar"
+    ? `الخطوة ${Math.min(step + 1, stepLabels.length)} من ${stepLabels.length}: ${stepLabels[Math.min(step, stepLabels.length - 1)]}`
+    : `Step ${Math.min(step + 1, stepLabels.length)} of ${stepLabels.length}: ${stepLabels[Math.min(step, stepLabels.length - 1)]}`;
+  const replayLabel = locale === "ar" ? "إعادة العرض" : "Replay demo";
+  const pauseLabel = locale === "ar" ? "إيقاف مؤقت" : "Pause";
+  const resumeLabel = locale === "ar" ? "استئناف" : "Resume";
+
+  return (
+    <div className={styles.demo} ref={host}>
+      <div className={styles.demoHeader}>
+        <h2 className={styles.gridTitle}>
+          {titleParts.map((part, i) => (
+            <motion.span
+              key={part}
+              className={styles.titlePart}
+              data-on={reduce || step >= partSteps[i] ? "1" : "0"}
+              initial={false}
+              animate={reduce ? undefined : {
+                opacity: step >= partSteps[i] ? 1 : 0.16,
+                y: step >= partSteps[i] ? 0 : 10,
+              }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {part}
+            </motion.span>
+          ))}
+        </h2>
+        <div className={styles.demoControls} role="group" aria-label={locale === "ar" ? "خطوات العرض" : "Demo steps"}>
+          {stepLabels.map((label, i) => (
+            <button
+              type="button"
+              key={label}
+              className={styles.demoStepBtn}
+              data-on={step >= i ? "1" : "0"}
+              aria-pressed={step === i}
+              onClick={() => { setTouched(true); setPlaying(false); setStep(i); }}
+            >
+              {label}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={styles.demoStepBtn}
+            onClick={() => { setTouched(false); setPlaying(true); setStep(0); }}
+          >
+            {replayLabel}
+          </button>
+          <button
+            type="button"
+            className={styles.demoStepBtn}
+            aria-pressed={!playing}
+            onClick={() => { setTouched(true); setPlaying((v) => !v); }}
+          >
+            {playing ? pauseLabel : resumeLabel}
+          </button>
+        </div>
+      </div>
+      <motion.div
+        className={styles.demoRail}
+        aria-hidden="true"
+        initial={false}
+        animate={{ scaleX: reduce ? 1 : (step + 1) / (maxStep + 1) }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      />
+      <p className={styles.demoStatus} aria-live="polite">{reduce ? "" : status}</p>
+      <div className={styles.govGrid}>{children(revealedCells)}</div>
+    </div>
+  );
+}
 
 type Locale = "en" | "ar";
 
@@ -506,7 +623,15 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
     <MatchingScreen key="matching" t={t.matching} />,
     <EtaScreen key="eta" t={t.eta} />,
   ];
-  const gridTitle = locale === "ar" ? "ضوابط مدمجة لهامش الربح والاستلام والضرائب." : "Built-in margin, receiving, and tax controls.";
+  const titleParts = locale === "ar"
+    ? ["ضوابط مدمجة", "لهامش الربح", "والاستلام", "والضرائب."]
+    : ["Built-in", "margin,", "receiving,", "and tax controls."];
+  const partSteps = [0, 1, 3, 4];
+  const cellSteps = [1, 2, 3, 4];
+  const stepLabels = locale === "ar"
+    ? ["المدمج", "الهامش", "الاستلام", "الضرائب"]
+    : ["Built-in", "Margin", "Receiving", "Tax"];
+  const stepDurations = [650, 1500, 1500, 1500, 1900];
   const fundingTitle = locale === "ar" ? "يمول الممول مقابل ذلك السجل، فيبقى نقدك داخل الفندق." : "A funder pays against that record, so your cash stays in the hotel.";
   const hotelBenefit = locale === "ar"
     ? "للفنادق: يُسرَّع الدفع من التمويل ويبقى نقدك التشغيلي داخل الفندق."
@@ -522,29 +647,44 @@ export function HomeAdvantagePanels({ locale = "en" }: { locale?: Locale }) {
   return (
     <section className={styles.root} data-section="five-cards" dir={locale === "ar" ? "rtl" : "ltr"}>
       <div className={styles.deckShell}>
-        <EditorialReveal><h2 className={styles.gridTitle}>{gridTitle}</h2></EditorialReveal>
-        <StaggerIndex className={styles.govGrid}>
-          {t.panels.slice(0, 4).map((panel, index) => (
-            <StaggerIndexItem className={styles.govCell} key={panel.number} as="article">
-              <p className={styles.govKicker}>{panel.number}</p>
-              <h3 className={styles.govTitle}>{panel.h3}</h3>
-              <p className={styles.line}>{panel.line}</p>
-              {index === 0 ? (
-                <div className={styles.plateRow}>
-                  <CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 92vw, 736px" className={styles.plate} objectPosition="50% 42%" />
-                </div>
-              ) : null}
-              <div className={styles.stage}>{screens[index]}</div>
-              {index === 1 ? (
-                <p className={styles.protectedCallout}>
-                  {locale === "ar"
-                    ? "محمي قبل الدفع: 442.00 جنيه — انحراف المايونيز 72.00 جنيه + احتجاز التونة 370.00 جنيه."
-                    : "Protected before payment: EGP 442.00 — mayonnaise variance EGP 72.00 + tuna hold EGP 370.00."}
-                </p>
-              ) : null}
-            </StaggerIndexItem>
-          ))}
-        </StaggerIndex>
+        <GovernanceDemo
+          titleParts={titleParts}
+          partSteps={partSteps}
+          cellSteps={cellSteps}
+          stepLabels={stepLabels}
+          stepDurations={stepDurations}
+          locale={locale}
+        >
+          {(revealedCount) =>
+            t.panels.slice(0, 4).map((panel, index) => (
+              <motion.article
+                className={styles.govCell}
+                key={panel.number}
+                initial={false}
+                animate={{ opacity: revealedCount > index ? 1 : 0, y: revealedCount > index ? 0 : 20 }}
+                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                aria-hidden={revealedCount <= index ? true : undefined}
+              >
+                <p className={styles.govKicker}>{panel.number}</p>
+                <h3 className={styles.govTitle}>{panel.h3}</h3>
+                <p className={styles.line}>{panel.line}</p>
+                {index === 0 ? (
+                  <div className={styles.plateRow}>
+                    <CinemaPlate src="/buffet-line.jpg" sizes="(max-width: 900px) 92vw, 736px" className={styles.plate} objectPosition="50% 42%" />
+                  </div>
+                ) : null}
+                <div className={styles.stage}>{screens[index]}</div>
+                {index === 1 ? (
+                  <p className={styles.protectedCallout}>
+                    {locale === "ar"
+                      ? "محمي قبل الدفع: 442.00 جنيه — انحراف المايونيز 72.00 جنيه + احتجاز التونة 370.00 جنيه."
+                      : "Protected before payment: EGP 442.00 — mayonnaise variance EGP 72.00 + tuna hold EGP 370.00."}
+                  </p>
+                ) : null}
+              </motion.article>
+            ))
+          }
+        </GovernanceDemo>
         <EditorialReveal className={styles.fundingShowcase} aria-label="INV-2481">
           <div className={styles.fundingCopy}>
             <p className={styles.govKicker}>05</p>

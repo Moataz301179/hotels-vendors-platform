@@ -24,7 +24,8 @@ describe("shared web/mobile motion layer", () => {
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
     expect(css).toContain("transition: none !important");
     expect(css).toContain(".hv-scroll-progress");
-    expect(css).toContain(".hv-cursor-aura");
+    // pointer aura removed (owner rejection 2026-12-31): no cursor-following light layer
+    expect(css).not.toContain(".hv-cursor-aura");
     expect(css).toContain("@keyframes hv-ripple");
     expect(css).toContain("--hv-pull-x");
     expect(css).toContain("[data-hv-media]");
@@ -49,7 +50,7 @@ describe("shared web/mobile motion layer", () => {
     expect(director).toContain("data-hv-media-parallax");
     expect(director).toContain("data-hv-tilt");
     expect(director).toContain("hv-ripple");
-    expect(director).toContain("hv-cursor-aura");
+    expect(director).not.toContain("hv-cursor-aura");
     expect(loading).toContain('aria-busy="true"');
     expect(loading).toContain("hv-skeleton");
   });

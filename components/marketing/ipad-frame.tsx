@@ -14,7 +14,7 @@ export function IPadFrame({ children, accentColor }: IPadFrameProps) {
       <div
         className="relative rounded-[28px] p-[10px]"
         style={{
-          background: "linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%)",
+          background: "linear-gradient(145deg, var(--pal-black) 0%, var(--pal-black) 100%)",
           boxShadow: `0 0 0 1px rgba(255,255,255,0.06), 0 20px 60px rgba(0,0,0,0.6), 0 0 80px ${accentColor}08`,
         }}
       >

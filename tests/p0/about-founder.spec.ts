@@ -1,35 +1,28 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const about = readFileSync("components/marketing/pain-led/content.ts", "utf8");
-const ui = readFileSync("lib/i18n/translations/ui.ts", "utf8");
-const values = (key: string) => [...ui.matchAll(new RegExp(`"${key}":\\s*"([^"]+)"`, "g"))].map((m) => m[1]);
-const keys = ["about.founder.eyebrow", "about.founder.title", "about.founder.experience", "about.founder.origin", "about.founder.today"];
-const publicText = [...keys.flatMap(values)].join("\n");
+/* The About page was rebuilt from scratch (2026-12-31 recreation order) and no
+   longer renders the founder-bio template. The recorded About decision
+   (iMessages 2026-11-24) survives as a set of EXCLUSIONS: the detailed founder
+   bio, Al Manna, MozixWatt and Better Homes Qatar stay out of the page, and
+   the no-credit-facility boundary holds. If the owner asks for the founder
+   milestone back, it returns as keyed UI copy — not the old template. */
 
-describe("About founder milestone", () => {
-  it("renders the keyed founder section in English and Arabic", () => {
-    for (const k of keys) {
-      expect(about).toContain(`t("${k}")`);
-      expect(values(k)).toHaveLength(2); // EN + AR
-    }
-    expect(/[\u0600-\u06FF]/.test(values("about.founder.origin")[1])).toBe(true);
-  });
+const about = readFileSync("components/marketing/about-page/about-page.tsx", "utf8");
+const aboutCss = readFileSync("components/marketing/about-page/about-page.module.css", "utf8");
+const route = readFileSync("app/(marketing)/about/page.tsx", "utf8");
 
-  it("names only the four approved firms and the approved origin", () => {
-    const en = values("about.founder.experience")[0];
-    for (const firm of ["Emaar", "Deloitte", "EY", "KPMG"]) expect(en).toContain(firm);
-    const origin = values("about.founder.origin")[0];
-    expect(origin).toContain("2022");
-    expect(origin).toContain("Hurghada");
-    expect(origin).toMatch(/supplier cash flow/);
-    expect(origin).toMatch(/inventory control/);
+describe("About founder milestone exclusions on the rebuilt page", () => {
+  it("renders the rebuilt About component, not the old template", () => {
+    expect(route).toContain("about-page");
   });
 
   it("keeps out skipped names, private deal detail, and unsupported claims", () => {
-    expect(`${about}\n${publicText}`).not.toMatch(/Al Manna|Al Manaa|MozixWatt|MoziXwatt|Better Homes/i);
-    expect(publicText).not.toMatch(/factoring|forex/i);
-    expect(publicText).not.toMatch(/licensed funder|licensed partner|regulated by/i);
-      expect(publicText).not.toMatch(/HotelsVendors (provides|offers) (credit|a credit facility|financing)/i);
+    const all = `${about}\n${aboutCss}\n${route}`;
+    expect(all).not.toMatch(/Al Manna|Al Manaa|MozixWatt|MoziXwatt|Better Homes/i);
+    expect(all).not.toMatch(/factoring|forex/i);
+    expect(all).not.toMatch(/licensed funder|licensed partner|regulated by/i);
+    expect(all).not.toMatch(/HotelsVendors (provides|offers) (credit|a credit facility|financing)/i);
+    expect(all).not.toMatch(/linkedin\.com\/in\//i);
   });
 });

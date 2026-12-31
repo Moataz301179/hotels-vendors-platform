@@ -56,16 +56,16 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 const CATEGORY_COLORS: Record<string, string> = {
   chemicals: "var(--accent-base)",
-  food_ingredients: "#1a5d1a",
-  poultry: "#b8860b",
+  food_ingredients: "var(--pal-sage)",
+  poultry: "var(--pal-gold)",
   meat: "var(--accent-base)",
-  seafood: "#0A7517",
-  dairy: "#4a7c59",
-  beverages: "#8B4513",
-  linens: "#6b4c7a",
-  furniture: "#5d4e37",
-  electronics: "#2c3e50",
-  logistics: "#7f8c8d",
+  seafood: "var(--pal-sage)",
+  dairy: "var(--pal-sage)",
+  beverages: "var(--pal-gold)",
+  linens: "var(--pal-charcoal)",
+  furniture: "var(--pal-charcoal)",
+  electronics: "var(--pal-charcoal)",
+  logistics: "var(--pal-gray)",
 };
 
 export function SuppliersDirectory() {

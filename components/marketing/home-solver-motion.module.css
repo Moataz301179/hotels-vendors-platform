@@ -30,7 +30,7 @@
   margin: 0 0 28px;
   font-size: 16px;
   line-height: 1.55;
-  color: var(--pal-taupe);
+  color: color-mix(in srgb, var(--pal-ivory) 78%, var(--pal-taupe));
   max-width: 420px;
 }
 
@@ -346,7 +346,7 @@
 /* Second-ruleset fixes: heading colour explicit (page-level h2 rules win over
    inheritance), heading spans the block, stages change the panel, gold markers. */
 .root .title { color: var(--pal-ivory); }
-.root .line { color: var(--pal-taupe); }
+.root .line { color: color-mix(in srgb, var(--pal-ivory) 78%, var(--pal-taupe)); }
 .shell { grid-template-areas: "head head" "copy board"; padding-block: clamp(36px, 4vw, 56px); }
 .headBlock { grid-area: head; }
 .headBlock .title { margin-bottom: 12px; }

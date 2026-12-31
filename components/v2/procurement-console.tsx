@@ -42,11 +42,11 @@ function ProductVisual({ product }: { product: Product }) {
     height: PRODUCT_IMAGE_HEIGHT,
     display: 'grid',
     placeItems: 'center',
-    background: '#f2f5f7',
-    borderBottom: '1px solid #e2e8ea',
+    background: 'var(--pal-ivory)',
+    borderBottom: '1px solid var(--pal-taupe)',
     overflow: 'hidden',
   };
-  if (!image || failed) return <div aria-label="Product image unavailable" style={{ ...frame, color: '#5f6b73', fontSize: 11, lineHeight: 1.5, padding: 12, textAlign: 'center' }}>Image pending review</div>;
+  if (!image || failed) return <div aria-label="Product image unavailable" style={{ ...frame, color: 'var(--pal-gray)', fontSize: 11, lineHeight: 1.5, padding: 12, textAlign: 'center' }}>Image pending review</div>;
   return (
     <div style={frame}>
       <img

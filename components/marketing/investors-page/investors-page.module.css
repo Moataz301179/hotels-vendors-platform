@@ -1,0 +1,465 @@
+/* /investors — rebuilt standalone page.
+   Tokens only, from app/palette.css. Alternating dark/light bands, 1px
+   hairlines, no gradients, no shadows, and no gold anywhere in the body.
+   Sage appears only on the two verified in-product states. Text floor 12px. */
+
+.page {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.shell {
+  width: min(1320px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+/* ---- Shared type ---- */
+
+.display {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.sectionTitle {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 18px 0 0;
+  max-width: 58ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.leadOnDark {
+  color: var(--pal-gray);
+}
+
+/* ---- Buttons ---- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.primaryBtn,
+.ghostBtn,
+.inkBtn,
+.lineBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.primaryBtn {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  border-color: var(--pal-ivory);
+}
+
+.primaryBtn:hover {
+  background: color-mix(in srgb, var(--pal-ivory) 86%, var(--pal-taupe));
+  border-color: color-mix(in srgb, var(--pal-ivory) 86%, var(--pal-taupe));
+}
+
+.ghostBtn {
+  background: transparent;
+  color: var(--pal-ivory);
+  border-color: color-mix(in srgb, var(--pal-taupe) 70%, transparent);
+}
+
+.ghostBtn:hover {
+  border-color: var(--pal-ivory);
+}
+
+.inkBtn {
+  background: var(--pal-black);
+  color: var(--pal-ivory);
+  border-color: var(--pal-black);
+}
+
+.inkBtn:hover {
+  background: color-mix(in srgb, var(--pal-black) 88%, var(--pal-charcoal));
+  border-color: color-mix(in srgb, var(--pal-black) 88%, var(--pal-charcoal));
+}
+
+.lineBtn {
+  background: transparent;
+  color: var(--pal-black);
+  border-color: var(--pal-taupe);
+}
+
+.lineBtn:hover {
+  border-color: var(--pal-black);
+}
+
+.page a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---- Band grounds ---- */
+
+.heroBand,
+.darkBand {
+  background: var(--pal-taupe);
+  color: var(--pal-black);
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+.lightBand {
+  background: var(--pal-ivory);
+  color: var(--pal-black);
+  padding-block: clamp(56px, 7vw, 104px);
+}
+
+/* ---- Band 1 · Hero ---- */
+
+.shell[data-hero-grid] {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.heroPlate {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 560px;
+  width: 100%;
+  justify-self: end;
+  overflow: hidden;
+}
+
+/* ---- Band 2 · The network ---- */
+
+.shell[data-network-grid] {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.sideList {
+  margin-top: 30px;
+  border-top: 1px solid var(--pal-taupe);
+}
+
+.sideRow {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px 40px;
+  padding-block: 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-taupe) 55%, transparent);
+}
+
+.sideName {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.sideBody {
+  margin: 0;
+  max-width: 58ch;
+  color: color-mix(in srgb, var(--pal-black) 76%, var(--pal-ivory));
+}
+
+.markPanel {
+  background: var(--pal-black);
+  color: var(--pal-ivory);
+  padding: 26px;
+}
+
+.markRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.markRow img {
+  display: block;
+}
+
+.markName {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.markCaption {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--pal-gray);
+}
+
+.verifiedPanel {
+  margin-top: 18px;
+  background: var(--pal-taupe);
+  color: var(--pal-black);
+  padding: 26px;
+}
+
+.verifiedLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--pal-black) 70%, var(--pal-taupe));
+}
+
+.verifiedRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--pal-black) 25%, var(--pal-taupe));
+}
+
+.chip {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--pal-sage);
+  color: var(--pal-black);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.verifiedText {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---- Band 3 · The record, photographed ---- */
+
+.recordFigure {
+  margin: 0;
+}
+
+.recordPlate {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+}
+
+.recordCaption {
+  margin: 14px 0 0;
+  max-width: 66ch;
+  font-size: 13px;
+  color: var(--pal-gray);
+}
+
+/* ---- Band 4 · Revenue ledger (signature moment) ---- */
+
+.ledger {
+  margin-top: 34px;
+}
+
+.ledgerHead {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px 40px;
+  padding-block-end: 14px;
+}
+
+.ledgerHead span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--pal-black) 70%, var(--pal-taupe));
+}
+
+.ledgerRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px 40px;
+  padding-block: 20px 22px;
+}
+
+.ledgerRule {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: var(--pal-taupe);
+  transform-origin: left center;
+}
+
+.page[dir="rtl"] .ledgerRule {
+  transform-origin: right center;
+}
+
+.ledgerStream {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.ledgerIndex {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--pal-black) 70%, var(--pal-taupe));
+}
+
+.ledgerName {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.ledgerEarned {
+  margin: 0;
+  max-width: 58ch;
+  align-self: center;
+  color: color-mix(in srgb, var(--pal-black) 76%, var(--pal-ivory));
+}
+
+.modelNote {
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--pal-taupe);
+  max-width: 66ch;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--pal-black) 76%, var(--pal-ivory));
+}
+
+/* ---- Band 5 · Reading commitments ---- */
+
+.readList {
+  margin-top: 30px;
+  border-top: 1px solid color-mix(in srgb, var(--pal-gray) 24%, transparent);
+}
+
+.readRow {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px 40px;
+  padding-block: 20px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pal-gray) 24%, transparent);
+}
+
+.readName {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.readBody {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--pal-gray);
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1119px) {
+  .shell[data-hero-grid],
+  .shell[data-network-grid] {
+    grid-template-columns: 1fr;
+  }
+
+  .heroPlate {
+    justify-self: stretch;
+    max-width: none;
+    aspect-ratio: 3 / 2;
+  }
+
+  .recordPlate {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .heroBand,
+  .darkBand,
+  .lightBand {
+    padding-block: clamp(40px, 5vw, 72px);
+  }
+
+  .sideRow,
+  .readRow,
+  .ledgerHead,
+  .ledgerRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .recordPlate {
+    aspect-ratio: 4 / 3;
+  }
+
+  .verifiedText {
+    max-width: none;
+  }
+}
+
+/* Template colours on taupe bands (owner 2026-12-31): ink type, charcoal
+   quiet text, black outline actions. */
+.heroBand .leadOnDark,
+.darkBand .leadOnDark,
+.heroBand .recordCaption,
+.darkBand .recordCaption,
+.heroBand .readBody,
+.darkBand .readBody,
+.darkBand .lead,
+.heroBand .lead {
+  color: var(--pal-charcoal);
+}
+.heroBand .ghostBtn,
+.darkBand .ghostBtn {
+  border-color: var(--pal-black);
+  color: var(--pal-black);
+}
+.heroBand .ghostBtn:hover,
+.darkBand .ghostBtn:hover {
+  background: var(--pal-charcoal);
+  border-color: var(--pal-charcoal);
+  color: var(--pal-ivory);
+}
