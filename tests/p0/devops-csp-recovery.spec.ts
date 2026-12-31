@@ -14,9 +14,9 @@ function run(nodeScript: string, args: string[]) {
 describe("DevOps recovery — CI workflow contract", () => {
   it("parses the CI workflow YAML and asserts the smoke-test homepage markers", () => {
     const yaml = readFileSync(join(REPO, ".github/workflows/ci.yml"), "utf8");
-    // Temporary frontpage revert to 2026-12-25 (owner instruction 2026-12-27).
-    expect(yaml).toContain("grep -Fq 'Control your margins. Accelerate your cash flow.' /tmp/hv-home.html");
-    expect(yaml).toContain("grep -Fq 'Protected spend for hotels.' /tmp/hv-home.html");
+    // Homepage smoke markers (owner hero carousel copy, 2026-12-31).
+    expect(yaml).toContain("grep -Fq 'The Intelligent Hospitality Procurement Network' /tmp/hv-home.html");
+    expect(yaml).toContain("grep -Fq 'Hotels state one requirement' /tmp/hv-home.html");
     expect(yaml).toContain("grep -Fq 'Fees follow the purchase order' /tmp/hv-home.html");
   });
 

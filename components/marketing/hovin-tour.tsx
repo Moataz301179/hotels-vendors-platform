@@ -322,7 +322,13 @@ export function HovinTour() {
             </AnimatePresence>
           </div>
 
-          <div className={styles.tourStageCopy}>
+          <div
+            id={`${id}-panel`}
+            className={styles.tourStageCopy}
+            role="tabpanel"
+            aria-labelledby={`${id}-tab-${active}`}
+            aria-live="polite"
+          >
             <AnimatePresence mode="wait" initial={false} custom={direction}>
               <motion.div
                 key={screen.code}
@@ -438,9 +444,6 @@ export function HovinTour() {
           ))}
         </div>
 
-        <div id={`${id}-panel`} className={styles.tourPanelStatus} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} aria-live="polite">
-          {screen.label}: {screen.short}
-        </div>
       </div>
     </section>
   );
