@@ -28,7 +28,7 @@ export function setThemeMode(mode: "dark" | "light") {
   // Update meta theme-color — charcoal field in dark, paper in light.
   const meta = document.getElementById("theme-color-meta") as HTMLMetaElement | null;
   if (meta) {
-    meta.setAttribute("content", mode === "light" ? "#f1f0e8" : "#303234");
+    meta.setAttribute("content", mode === "light" ? "var(--pal-ivory)" : "var(--pal-charcoal)");
   }
 }
 
@@ -66,8 +66,8 @@ export function ThemeModeToggle({ variant = "icon", className = "" }: ThemeModeT
         onClick={toggle}
         className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
           isLight
-            ? "bg-gray-100 text-gray-700 hover:bg-gray-200 border-gray-200"
-            : "bg-white/[0.06] text-white/70 hover:bg-white/[0.10] border-white/[0.08]"
+            ? "bg-[var(--pal-ivory)] text-[var(--ink)] hover:bg-[var(--pal-stone)] border-[var(--pal-taupe)]"
+            : "bg-[var(--pal-ivory)/0.06] text-[var(--pal-ivory)/0.7] hover:bg-[var(--pal-ivory)/0.1] border-[var(--pal-ivory)/0.08]"
         } ${className}`}
         aria-label="Toggle theme"
       >
@@ -82,8 +82,8 @@ export function ThemeModeToggle({ variant = "icon", className = "" }: ThemeModeT
       onClick={toggle}
       className={`p-2 rounded-lg transition-colors ${
         isLight
-          ? "text-gray-500 hover:text-gray-800 hover:bg-gray-100"
-          : "text-white/40 hover:text-white hover:bg-white/[0.06]"
+          ? "text-[var(--pal-gray)] hover:text-[var(--ink)] hover:bg-[var(--pal-ivory)]"
+          : "text-[var(--pal-ivory)/0.4] hover:text-[var(--pal-ivory)] hover:bg-[var(--pal-ivory)/0.06]"
       } ${className}`}
       aria-label="Toggle theme"
     >

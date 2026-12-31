@@ -19,13 +19,13 @@ export function StatChip({
   return (
     <span
       className={
-        "inline-flex flex-col items-center justify-center rounded-xl bg-[#ABA294] px-3 py-2 min-w-[76px] " +
+        "inline-flex flex-col items-center justify-center rounded-xl bg-[var(--pal-taupe)] px-3 py-2 min-w-[76px] " +
         className
       }
     >
-      <span className="text-lg font-bold leading-none text-[#0A7517]">{value}</span>
+      <span className="text-lg font-bold leading-none text-[var(--pal-sage)]">{value}</span>
       {label ? (
-        <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-[#0A7517]/70">
+        <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--pal-sage)]/70">
           {label}
         </span>
       ) : null}

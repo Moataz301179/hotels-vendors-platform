@@ -42,12 +42,12 @@ export function DashboardHeader({ role, user, onMenuClick, onCmdOpen }: Dashboar
   const { totalItems, toggleCart } = useCart();
 
   return (
-    <header className="h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 sticky top-0 z-30 bg-[#232831]/95 backdrop-blur-xl border-b border-white/10">
+    <header className="h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 sticky top-0 z-30 bg-[var(--pal-charcoal)]/95 backdrop-blur-xl border-b border-white/10">
       {/* Left: Mobile Menu + Logo */}
       <div className="flex items-center gap-3 sm:gap-4 min-w-0">
         <button
           onClick={onMenuClick}
-          className="p-2 rounded-lg text-white/60 hover:text-[#0A7517] hover:bg-surface-2 transition-colors flex-shrink-0"
+          className="p-2 rounded-lg text-white/60 hover:text-[var(--pal-sage)] hover:bg-surface-2 transition-colors flex-shrink-0"
           aria-label="Open menu"
         >
           <Menu size={20} />

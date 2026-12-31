@@ -47,7 +47,7 @@ export function OlivLogo({ className, size = "md", variant = "dark" }: OlivLogoP
       <path
         d="M16 12 C20 10, 24 12, 26 18"
         fill="none"
-        stroke={variant === "light" ? "#ffffff" : "var(--bg-canvas)"}
+        stroke={variant === "light" ? "var(--pal-ivory)" : "var(--bg-canvas)"}
         strokeWidth="1.5"
         strokeLinecap="round"
         opacity="0.5"

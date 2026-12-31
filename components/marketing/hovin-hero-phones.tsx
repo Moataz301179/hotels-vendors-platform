@@ -32,7 +32,7 @@ export function PhoneShell({ children, label, dark = false, set }: { children: R
         </div>
         <div className={styles.appHeader}>
           <span className={styles.wordmark}>
-            <Image src={set === "final" && !dark ? "/brand/hovin/app-icon-light-grey.png" : "/brand/hovin/app-icon-purple.png"} alt="HOVIN" width={22} height={23} />
+            <Image src={set === "final" ? "/brand/hovin/app-icon-light-grey.png" : "/brand/hovin/app-icon-light-grey.png"} alt="HOVIN" width={22} height={23} />
           </span>
           
         </div>

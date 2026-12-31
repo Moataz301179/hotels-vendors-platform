@@ -28,5 +28,5 @@ export function ClerkLogin({ continueUrl }: { continueUrl: string }) {
   } else if (!isLoaded || isSignedIn) {
     return <div className="hv-clerk-loading" role="status"><span />Opening your workspace…</div>;
   }
-  return <SignIn path="/login" routing="path" forceRedirectUrl={continueUrl} signUpUrl="/register" withSignUp={false} transferable={false} oauthFlow="redirect" appearance={{ variables: { colorPrimary: '#251F28', colorBackground: '#F6F2EA', borderRadius: '3px' }, elements: { logoBox: { display: 'none' } } }} />;
+  return <SignIn path="/login" routing="path" forceRedirectUrl={continueUrl} signUpUrl="/register" withSignUp={false} transferable={false} oauthFlow="redirect" appearance={{ variables: { colorPrimary: 'var(--ink)', colorBackground: 'var(--pal-ivory)', borderRadius: '3px' }, elements: { logoBox: { display: 'none' } } }} />;
 }

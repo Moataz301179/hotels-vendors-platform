@@ -40,7 +40,7 @@ function ProductImage({ product }: { product: MarketplaceProduct }) {
     );
   }
 
-  const colors = resolved.type === "gradient" ? resolved.colors : ["#1a1a2e", "#2a2a4a", "#0A7517"];
+  const colors = resolved.type === "gradient" ? resolved.colors : ["var(--pal-black)", "var(--pal-charcoal)", "var(--pal-sage)"];
   const initials = resolved.type === "gradient"
     ? resolved.initials
     : product.name.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -91,7 +91,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
   const lowStock = product.stockQuantity > 0 && product.stockQuantity < 20;
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
+    <div className="min-h-screen bg-[var(--pal-black)] text-[var(--pal-ivory)]">
       <MarketingNav />
 
       {/* Breadcrumb + Actions */}
@@ -130,7 +130,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Image */}
-          <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/[0.06] bg-[#0a0a0a]">
+          <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/[0.06] bg-[var(--pal-black)]">
             <ProductImage product={product} />
           </div>
 
@@ -235,7 +235,7 @@ export default function ProductDetailClient({ product }: { product: MarketplaceP
               <button
                 onClick={handleAdd}
                 disabled={!inStock}
-                className="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent-base hover:bg-[#6B0000] disabled:opacity-30 disabled:cursor-not-allowed text-white font-medium transition-all"
+                className="flex-1 flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent-base hover:bg-[var(--pal-charcoal)] disabled:opacity-30 disabled:cursor-not-allowed text-white font-medium transition-all"
               >
                 {added ? (
                   <>

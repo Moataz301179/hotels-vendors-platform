@@ -49,7 +49,7 @@ export function FinancingReferralCTA({
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-4 py-2 text-[12px] font-semibold rounded-lg transition-all hover:shadow-[0_0_20px_rgba(var(--success-rgb),0.2)] shrink-0"
-          style={{ backgroundColor: "var(--success)", color: "#ffffff" }}
+          style={{ backgroundColor: "var(--success)", color: "var(--pal-ivory)" }}
         >
           Start Readiness Checklist <ExternalLink size={12} />
         </a>
@@ -75,22 +75,22 @@ export function FinancingReferralCTA({
 
   // Default: card
   return (
-    <div className="rounded-xl border bg-[#12121a] p-5 hover:border-white/[0.10] transition-all" style={{ borderColor: "rgba(var(--success-rgb),0.22)" }}>
+    <div className="rounded-xl border bg-[var(--pal-black)] p-5 hover:border-white/[0.10] transition-all" style={{ borderColor: "rgba(var(--success-rgb),0.22)" }}>
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: "rgba(var(--success-rgb),0.15)", border: "1px solid var(--success)25" }}>
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: "rgba(var(--success-rgb),0.15)", border: "1px solid var(--success)" }}>
           <Landmark size={18} style={{ color: "var(--success)" }} />
         </div>
       </div>
-      <h3 className="text-[14px] font-semibold text-white mb-1.5">Invoice Financing</h3>
-      <p className="text-[12px] text-white/40 leading-relaxed mb-4">
+      <h3 className="text-[14px] font-semibold text-[var(--pal-ivory)] mb-1.5">Invoice Financing</h3>
+      <p className="text-[12px] text-[var(--pal-ivory)]/40 leading-relaxed mb-4">
         Finance your verified invoices through the licensed funder. Your contract is with the funder only.
       </p>
       <div className="flex items-center gap-3 mb-4">
-        <div className="flex items-center gap-1.5 text-[11px] text-white/30">
+          <div className="flex items-center gap-1.5 text-[11px] text-[var(--pal-ivory)]/30">
           <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: "var(--success)" }} />
           FRA Licensed
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-white/30">
+        <div className="flex items-center gap-1.5 text-[11px] text-[var(--pal-ivory)]/30">
           <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: "var(--accent-base)" }} />
           Published funder target
         </div>
@@ -100,7 +100,7 @@ export function FinancingReferralCTA({
         target="_blank"
         rel="noopener noreferrer"
         className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[12px] font-semibold rounded-lg transition-all hover:shadow-[0_0_20px_rgba(var(--success-rgb),0.15)]"
-        style={{ backgroundColor: "var(--success)", color: "#ffffff" }}
+        style={{ backgroundColor: "var(--success)", color: "var(--pal-ivory)" }}
       >
         Start Checklist <ArrowRight size={13} />
       </a>

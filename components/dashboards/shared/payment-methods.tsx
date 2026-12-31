@@ -152,8 +152,8 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
         disabled={paymobLoading}
         className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-colors ${
           selectedMethod === "card" && paymentUrl
-            ? "bg-accent-base/20 border-accent-base/30 text-accent-base"
-            : "bg-surface-raised border-subtle text-foreground-tertiary hover:border-accent-base/30 hover:text-accent-base"
+            ? "bg-accent-base/20 border-accent-base/30 text-[var(--pal-gold)]ccent-base"
+            : "bg-surface-raised border-subtle text-foreground-tertiary hover:border-accent-base/30 hover:text-[var(--pal-gold)]ccent-base"
         }`}
       >
         <CreditCard size={14} />
@@ -164,8 +164,8 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
         disabled={fawryLoading}
         className={`flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border text-sm font-medium transition-colors ${
           selectedMethod === "fawry" && fawryData
-            ? "bg-accent-base/20 border-accent-base/30 text-accent-base"
-            : "bg-surface-raised border-subtle text-foreground-tertiary hover:border-accent-base/30 hover:text-accent-base"
+            ? "bg-accent-base/20 border-accent-base/30 text-[var(--pal-gold)]ccent-base"
+            : "bg-surface-raised border-subtle text-foreground-tertiary hover:border-accent-base/30 hover:text-[var(--pal-gold)]ccent-base"
         }`}
       >
         <Barcode size={14} />
@@ -199,7 +199,7 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
             </div>
           </div>
 
-          <div className="bg-white rounded-lg p-4 mb-4">
+          <div className="bg-[var(--pal-ivory)] rounded-lg p-4 mb-4">
             <svg width="100%" height="40" viewBox="0 0 200 40" preserveAspectRatio="none">
               {barcodeBars.map((bar, i) => (
                 <rect
@@ -208,11 +208,11 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
                   y={0}
                   width={bar.w}
                   height={40}
-                  fill="#000"
+                  fill="var(--ink)"
                 />
               ))}
             </svg>
-            <p className="text-[9px] text-gray-400 text-center font-mono tracking-[0.5em] mt-1">
+            <p className="text-[9px] text-[var(--pal-gray)] text-center font-mono tracking-[0.5em] mt-1">
               {fawryData.referenceNumber}
             </p>
           </div>
@@ -231,7 +231,7 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
           <div className="flex gap-2">
             <button
               onClick={() => copyToClipboard(fawryData.referenceNumber)}
-              className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-accent-base/10 border border-accent-base/20 text-accent-base text-sm font-medium hover:bg-accent-base/20 transition-colors flex-1"
+              className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-accent-base/10 border border-accent-base/20 text-[var(--pal-gold)]ccent-base text-sm font-medium hover:bg-accent-base/20 transition-colors flex-1"
             >
               <Copy size={14} />
               {copied ? "Copied!" : "Copy Reference"}
@@ -255,8 +255,8 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
         {methodSelector}
         <div className="p-4 rounded-xl bg-accent-base/10 border border-accent-base/20">
           <div className="flex items-center gap-2 mb-2">
-            <ExternalLink size={14} className="text-accent-base" />
-            <span className="text-xs font-medium text-accent-base">Payment page opened</span>
+            <ExternalLink size={14} className="text-[var(--pal-gold)]ccent-base" />
+            <span className="text-xs font-medium text-[var(--pal-gold)]ccent-base">Payment page opened</span>
           </div>
           <p className="text-xs text-foreground-tertiary mb-3">
             Complete your payment in the new tab. If the window didn&apos;t open, click the button below.
@@ -266,7 +266,7 @@ export function PaymentMethods({ orderId, amount, currency = "EGP", onPaymentCom
               href={paymentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-base/20 border border-accent-base/30 text-accent-base text-sm font-medium hover:bg-accent-base/30 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-base/20 border border-accent-base/30 text-[var(--pal-gold)]ccent-base text-sm font-medium hover:bg-accent-base/30 transition-colors"
             >
               <ExternalLink size={14} />
               Open Payment Page

@@ -1,8 +1,8 @@
 /* HOVIN website pages (/hovin, /hovin/install) — front-page palette only
-   (owner direction 2026-12-29: the front page is the original colour set for
-   the whole site; no black page ground and no HOVIN purple on website pages).
+   (owner direction: the front page uses native hotelsvendors.com tokens only;
+    no black page ground and no HOVIN purple on website pages).
    All colours resolve through the shared site tokens (--bg, --paper-*, --ink,
-   --muted, --line, --blue-strong), exactly like the pain-led marketing pages. */
+   --muted, --line), exactly like the pain-led marketing pages. */
 
 .page {
   --hg-ground: var(--bg);
@@ -13,10 +13,10 @@
   --hg-hairline: var(--line);
   --hg-ink: var(--ink);
   --hg-muted: var(--muted);
-  --hg-purple: var(--blue-strong);
+  --hg-purple: var(--ink);
   --hg-purple-text: var(--ink);
   --hg-ivory: var(--paper-100);
-  --hg-accent-wash: rgba(132, 111, 134, 0.16);
+  --hg-accent-wash: rgba(17, 17, 17, 0.10);
 
   display: grid;
   gap: 0;
@@ -118,8 +118,8 @@
 }
 
 .ctaPrimary {
-  border: 1px solid var(--hg-purple);
-  background: var(--hg-purple);
+  border: 1px solid var(--hg-ink);
+  background: var(--hg-ink);
   color: var(--hg-ivory);
 }
 
@@ -176,11 +176,9 @@
   position: relative;
   padding: 4px;
   border-radius: 46px;
-  background: linear-gradient(150deg, #3d3d42 0%, #1d1d20 30%, #2e2e33 55%, #0f0f11 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(242, 238, 232, 0.24),
-    inset 0 0 0 3px rgba(0, 0, 0, 0.9),
-    0 30px 70px rgba(0, 0, 0, 0.35);
+  background: var(--pal-charcoal);
+  border: 1px solid var(--pal-taupe);
+  box-shadow: none;
 }
 
 .deviceLeftButton,
@@ -188,8 +186,8 @@
   position: absolute;
   width: 3px;
   border-radius: 2px;
-  background: linear-gradient(180deg, #3a3a3f, #1a1a1d);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  background: var(--pal-taupe);
+  box-shadow: none;
 }
 
 .deviceLeftButton {
@@ -208,7 +206,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 42px;
-  background: #000;
+  background: var(--pal-ivory);
 }
 
 .deviceIsland {
@@ -220,9 +218,9 @@
   height: 4.6%;
   min-height: 10px;
   border-radius: 999px;
-  background: #000;
+  background: var(--pal-charcoal);
   transform: translateX(-50%);
-  box-shadow: inset 0 0 0 1px rgba(242, 238, 232, 0.06);
+  border: 1px solid var(--pal-taupe);
 }
 
 .deviceShot {
@@ -230,7 +228,7 @@
   width: 100%;
   height: auto;
   border-radius: 42px;
-  background: #000;
+  background: var(--pal-ivory);
 }
 
 .heroShots {
@@ -370,7 +368,7 @@
 .option:hover { border-color: var(--hg-ink); }
 
 .optionActive {
-  border-color: var(--hg-purple);
+  border-color: var(--hg-ink);
 }
 
 .optionHighlight {
@@ -529,7 +527,7 @@
   height: 7px;
   margin-top: 6px;
   border-radius: 50%;
-  background: var(--hg-purple);
+  background: var(--hg-ink);
 }
 
 /* ── Install section ──────────────────────────────────────────────────── */

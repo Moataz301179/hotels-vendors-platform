@@ -56,14 +56,14 @@ export function CompareDrawer() {
               {/* Header */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <Scale className="w-5 h-5 text-[#a68b5a]" />
+                  <Scale className="w-5 h-5 text-[var(--pal-gold)]" />
                   <h2 className="text-lg font-semibold">Product Comparison</h2>
                   <span className="text-sm text-white/40">{items.length} items</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={clearAll}
-                    className="px-3 py-1.5 rounded-lg text-sm text-white/40 hover:text-white/70 hover:bg-white/[0.04] transition-colors"
+                    className="px-3 py-1.5 rounded-lg text-sm text-white/40 hover:var(--pal-ivory)/70 hover:bg-white/[0.04] transition-colors"
                   >
                     Clear All
                   </button>
@@ -85,7 +85,7 @@ export function CompareDrawer() {
                     {items.map((item) => (
                       <div key={item.id} className="p-3 rounded-xl border border-white/[0.06] bg-white/[0.02]">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-accent-base/15 text-[#a68b5a] border border-accent-base/25">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-accent-base/15 text-[var(--pal-gold)] border border-accent-base/25">
                             {getCategoryById(item.category)?.code || item.category}
                           </span>
                           <button
@@ -97,7 +97,7 @@ export function CompareDrawer() {
                         </div>
                         <Link
                           href={`/marketplace/${item.id}`}
-                          className="text-sm font-medium text-white/90 hover:text-[#a68b5a] transition-colors line-clamp-2 min-h-[2.5rem]"
+                          className="text-sm font-medium var(--pal-ivory)/90 hover:text-[var(--pal-gold)] transition-colors line-clamp-2 min-h-[2.5rem]"
                         >
                           {item.name}
                         </Link>
@@ -126,12 +126,12 @@ export function CompareDrawer() {
                         <span>{row.label}</span>
                       </div>
                       {items.map((item) => (
-                        <div key={item.id} className="flex items-center py-3 px-3 text-sm text-white/70">
+                        <div key={item.id} className="flex items-center py-3 px-3 text-sm var(--pal-ivory)/70">
                           {row.label === "Price" ? (
                             <span className="text-lg font-bold text-white">{row.render(item)}</span>
                           ) : row.label === "Rating" ? (
                             <div className="flex items-center gap-1">
-                              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                              <Star className="w-3.5 h-3.5 text-[var(--pal-gold)]mber-400 fill-amber-400" />
                               <span>{row.render(item)}</span>
                             </div>
                           ) : (

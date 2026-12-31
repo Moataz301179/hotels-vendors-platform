@@ -7,13 +7,13 @@
 export const HV_THEME = {
   // ─── Dark Mode (Dashboards — warm paper / neutral / ice & cobalt) ───
   dark: {
-    background: "#FAFAFA",        // paper-100
-    surface: "#F5F5F5",            // paper-100 elevated / card surface
-    surfaceHover: "#E5E5E5",
+    background: "var(--pal-ivory)",        // paper-100 (ivory #F2EEE8)
+    surface: "var(--pal-charcoal)",         // paper-100 elevated / card surface
+    surfaceHover: "var(--pal-stone)",
     text: {
-      primary: "#111827",          // slate-950 (on paper bg)
-      secondary: "#6B7280",        // slate-500
-      muted: "#9CA3AF",            // slate-400
+      primary: "var(--ink)",          // deep charcoal/black typography
+      secondary: "var(--pal-gray)",        // warm gray muted text
+      muted: "var(--pal-gray)",            // warm gray muted text
     },
     border: {
       subtle: "rgba(0, 0, 0, 0.08)",
@@ -21,27 +21,27 @@ export const HV_THEME = {
       accent: "rgba(10, 117, 23, 0.35)",
     },
     accent: {
-      base: "#0A7517",
-      hover: "#473F50",
+      base: "var(--pal-sage)",
+      hover: "var(--pal-black)",
       muted: "rgba(10, 117, 23, 0.12)",
     },
     // ─── Status ramps per DESIGN.md ───
     status: {
-      positive: "rgba(34, 197, 160, 0.12)",   // emerald-100 / verified
-      positiveText: "#10B981",               // emerald-500
-      destructive: "rgba(239, 68, 68, 0.12)", // red-100 / error
-      destructiveText: "#EF4444",            // red-500
+      positive: "rgba(34, 197, 160, 0.12)",
+      positiveText: "var(--pal-sage)",
+      destructive: "rgba(239, 68, 68, 0.12)",
+      destructiveText: "var(--ink)",
     },
   },
   // ─── Light Mode (Marketplace / Swiss Light) ───
   light: {
-    background: "#FFFFFF",
-    surface: "#FFFFFF",
-    surfaceHover: "#F9FAFB",
+    background: "var(--pal-ivory)",
+    surface: "var(--pal-ivory)",
+    surfaceHover: "var(--pal-ivory)",
     text: {
-      primary: "#111827",          // slate-950
-      secondary: "#6B7280",        // slate-500
-      muted: "#9CA3AF",            // slate-400
+      primary: "var(--ink)",
+      secondary: "var(--pal-gray)",
+      muted: "var(--pal-gray)",
     },
     border: {
       subtle: "rgba(0, 0, 0, 0.06)",
@@ -49,16 +49,16 @@ export const HV_THEME = {
       accent: "rgba(10, 117, 23, 0.35)",
     },
     accent: {
-      base: "#0A7517",
-      hover: "#473F50",
+      base: "var(--pal-sage)",
+      hover: "var(--pal-black)",
       muted: "rgba(10, 117, 23, 0.12)",
     },
     // ─── Status ramps per DESIGN.md ───
     status: {
       positive: "rgba(34, 197, 160, 0.12)",
-      positiveText: "#10B981",
+      positiveText: "var(--pal-sage)",
       destructive: "rgba(239, 68, 68, 0.12)",
-      destructiveText: "#EF4444",
+      destructiveText: "var(--ink)",
     },
   },
   // ─── Typography (Plus Jakarta Sans, user-locked) ───

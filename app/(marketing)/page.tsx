@@ -245,7 +245,7 @@ function HeroBadges() {
       {HERO_BADGES.map((badge) => (
         <span
           key={badge.key}
-          className="inline-flex items-center rounded-full border-2 border-white/10 px-3 py-1 text-xs font-medium text-slate-300 bg-black/5 backdrop-blur-sm transition-colors hover:bg-white/5 hover:text-black"
+          className="inline-flex items-center rounded-full border-2 border-white/10 px-3 py-1 text-xs font-medium text-[var(--pal-gray)] bg-[var(--pal-black)/5] backdrop-blur-sm transition-colors hover:bg-[var(--pal-ivory)/5] hover:text-[var(--pal-black)]"
           aria-label={badge.label}
           role="button"
         >

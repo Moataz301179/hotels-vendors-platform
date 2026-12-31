@@ -36,56 +36,56 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
 
   return (
     <>
-      <div className="fixed inset-0 bg-[#314B43]/30 z-40" onClick={onClose} />
-      <div className="fixed inset-y-0 right-0 w-full max-w-md bg-white border-l border-slate-200 shadow-none z-50 overflow-y-auto">
+      <div className="fixed inset-0 bg-[var(--pal-sage)]/30 z-40" onClick={onClose} />
+      <div className="fixed inset-y-0 right-0 w-full max-w-md bg-[var(--pal-ivory)] border-l border-[var(--pal-taupe)] shadow-none z-50 overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 sticky top-0 bg-white">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--pal-taupe)] sticky top-0 bg-[var(--pal-ivory)]">
           <div>
-            <div className="text-xs text-slate-500 font-medium uppercase tracking-wide">Order Details</div>
-            <div className="text-sm font-semibold text-slate-900 mt-0.5">{order.orderNumber}</div>
+            <div className="text-xs text-[var(--pal-gray)] font-medium uppercase tracking-wide">Order Details</div>
+            <div className="text-sm font-semibold text-[var(--ink)] mt-0.5">{order.orderNumber}</div>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-md hover:bg-slate-100 transition-colors">
-            <X size={18} className="text-slate-400" />
+          <button onClick={onClose} className="p-1.5 rounded-md hover:bg-[var(--pal-stone)]/20 transition-colors">
+            <X size={18} className="text-[var(--pal-gray)]" />
           </button>
         </div>
 
         {/* Order summary */}
-        <div className="px-5 py-3 border-b border-slate-100 space-y-2">
+        <div className="px-5 py-3 border-b border-[var(--pal-taupe)]/20 space-y-2">
           <div className="flex justify-between text-xs">
-            <span className="text-slate-500">Supplier</span>
-            <span className="text-slate-900 font-medium">{order.supplier}</span>
+            <span className="text-[var(--pal-gray)]">Supplier</span>
+            <span className="text-[var(--ink)] font-medium">{order.supplier}</span>
           </div>
           <div className="flex justify-between text-xs">
-            <span className="text-slate-500">Hotel</span>
-            <span className="text-slate-900 font-medium">{order.hotel}</span>
+            <span className="text-[var(--pal-gray)]">Hotel</span>
+            <span className="text-[var(--ink)] font-medium">{order.hotel}</span>
           </div>
           <div className="flex justify-between text-xs">
-            <span className="text-slate-500">Status</span>
-            <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-stone-100 text-stone-800 border border-stone-300">
+            <span className="text-[var(--pal-gray)]">Status</span>
+            <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-[var(--pal-stone)]/20 text-[var(--ink)] border border-[var(--pal-taupe)]">
               {order.status}
             </span>
           </div>
         </div>
 
         {/* Items */}
-        <div className="px-5 py-3 border-b border-slate-100">
-          <div className="text-xs text-slate-500 font-medium uppercase tracking-wide mb-2">Line Items</div>
+        <div className="px-5 py-3 border-b border-[var(--pal-taupe)]/20">
+          <div className="text-xs text-[var(--pal-gray)] font-medium uppercase tracking-wide mb-2">Line Items</div>
           <div className="space-y-1.5">
             {order.items.map((item, i) => (
               <div key={i} className="flex justify-between text-xs py-1">
-                <span className="text-slate-700">{item.name} × {item.qty}</span>
-                <span className="text-slate-900 font-medium">EGP {(item.qty * item.price).toLocaleString()}</span>
+                <span className="text-[var(--pal-gray)]">{item.name} × {item.qty}</span>
+                <span className="text-[var(--ink)] font-medium">EGP {(item.qty * item.price).toLocaleString()}</span>
               </div>
             ))}
           </div>
-          <div className="flex justify-between text-sm font-semibold pt-2 mt-2 border-t border-slate-100">
-            <span className="text-slate-900">Total</span>
-            <span className="text-slate-900">EGP {order.total.toLocaleString()}</span>
+          <div className="flex justify-between text-sm font-semibold pt-2 mt-2 border-t border-[var(--pal-taupe)]/20">
+            <span className="text-[var(--ink)]">Total</span>
+            <span className="text-[var(--ink)]">EGP {order.total.toLocaleString()}</span>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="flex border-b border-slate-200">
+        <div className="flex border-b border-[var(--pal-taupe)]">
           {[
             { id: "grn", label: "Goods Received Note", icon: FileText },
             { id: "eta", label: "ETA e-Invoice", icon: Receipt },
@@ -180,7 +180,7 @@ export function SandboxDrawer({ open, onClose, order }: SandboxDrawerProps) {
                   </div>
                 </div>
 
-                <button className="w-full mt-3 py-2.5 rounded-md bg-[#314B43] text-white text-xs font-semibold hover:bg-[#3a544a] transition-colors flex items-center justify-center gap-2">
+                <button className="w-full mt-3 py-2.5 rounded-md bg-[var(--pal-sage)] text-[var(--pal-ivory)] text-xs font-semibold hover:bg-[var(--pal-charcoal)] transition-colors flex items-center justify-center gap-2">
                   Request Early Payout via Licensed Funder
                   <ChevronRight size={14} />
                 </button>

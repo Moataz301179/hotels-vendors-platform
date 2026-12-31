@@ -18,16 +18,16 @@ import { CATEGORY_COVERS } from "@/lib/marketplace/covers";
 
 export function CategoryAlbums() {
   return (
-    <section className="bg-white border-t border-slate-200" id="catalog">
+    <section className="bg-[var(--pal-ivory)] border-t border-[var(--pal-taupe)]" id="catalog">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
         <div className="mb-8">
-          <div className="text-[11px] font-semibold uppercase tracking-widest text-[#8a6d3b]">
+          <div className="text-[11px] font-semibold uppercase tracking-widest text-[var(--pal-gold)]">
             Catalog
           </div>
-          <h2 className="text-3xl font-bold text-[#111827] mt-1.5 tracking-tight">
+          <h2 className="text-3xl font-bold text-[var(--ink)] mt-1.5 tracking-tight">
             Browse the catalog by category
           </h2>
-          <p className="text-slate-600 text-sm mt-2 max-w-2xl">
+          <p className="text-[var(--pal-gray)] text-sm mt-2 max-w-2xl">
             One catalog for every line your property buys. Pick an album to open the
             marketplace filtered to that category — transparent bulk pricing across suppliers.
           </p>
@@ -38,7 +38,7 @@ export function CategoryAlbums() {
             <Link
               key={cat.code}
               href="/catalog"
-              className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-slate-100 aspect-[4/5] transition-shadow hover:shadow-lg"
+              className="group relative block overflow-hidden rounded-xl border border-[var(--pal-taupe)] bg-[var(--pal-ivory)]/20 aspect-[4/5] transition-shadow hover:shadow-lg"
             >
               {cat.img ? (
                 <Image
@@ -50,8 +50,8 @@ export function CategoryAlbums() {
                 />
               ) : null}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-3 pt-10">
-                <span className="block text-sm font-semibold text-white">{cat.label}</span>
-                <span className="block text-[10px] text-white/80 mt-0.5 line-clamp-2">{cat.blurb}</span>
+                <span className="block text-sm font-semibold var(--pal-ivory)">{cat.label}</span>
+                <span className="block text-[10px] var(--pal-ivory)/80 mt-0.5 line-clamp-2">{cat.blurb}</span>
               </div>
             </Link>
           ))}

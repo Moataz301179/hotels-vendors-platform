@@ -48,22 +48,22 @@ const BADGES: Badge[] = [
 
 export function SecurityComplianceStrip({ title = "Trusted by design" }: { title?: string }) {
   return (
-    <section className="border-y border-slate-200 bg-white">
+    <section className="border-y border-[var(--pal-taupe)] bg-[var(--pal-ivory)]">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-12">
-        <div className="text-[11px] font-semibold uppercase tracking-widest text-[#8a6d3b] mb-6">
+        <div className="text-[11px] font-semibold uppercase tracking-widest text-[var(--pal-gold)] mb-6">
           {title}
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
           {BADGES.map((b) => (
             <div
               key={b.title}
-              className="flex flex-col items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 hover:border-slate-300 transition-colors"
+              className="flex flex-col items-start gap-2 rounded-xl border border-[var(--pal-taupe)] bg-[var(--pal-ivory)]/20 p-4 hover:border-slate-300 transition-colors"
             >
-              <div className="w-9 h-9 rounded-md bg-[#314B43] flex items-center justify-center">
-                <b.icon size={17} className="text-white" />
+              <div className="w-9 h-9 rounded-md bg-[var(--pal-sage)] flex items-center justify-center">
+                <b.icon size={17} className="var(--pal-ivory)" />
               </div>
-              <div className="text-sm font-semibold text-[#111827] leading-tight">{b.title}</div>
-              <div className="text-[11px] text-slate-500 leading-snug">{b.sub}</div>
+              <div className="text-sm font-semibold text-[var(--ink)] leading-tight">{b.title}</div>
+              <div className="text-[11px] text-[var(--pal-gray)] leading-snug">{b.sub}</div>
             </div>
           ))}
         </div>

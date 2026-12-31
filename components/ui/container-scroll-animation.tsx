@@ -83,9 +83,9 @@ export const Card = ({
         rotateX: rotate,
         scale,
         boxShadow:
-          "0 0 #1111114d, 0 9px 20px #1111114a, 0 37px 37px #11111142, 0 84px 50px #11111126, 0 149px 60px #1111110a, 0 233px 65px #11111103",
+          "0 0 rgba(17, 17, 17, 0.30), 0 9px 20px rgba(17, 17, 17, 0.29), 0 37px 37px rgba(17, 17, 17, 0.26), 0 84px 50px rgba(17, 17, 17, 0.15), 0 149px 60px rgba(17, 17, 17, 0.04), 0 233px 65px rgba(17, 17, 17, 0.01)",
       }}
-      className="max-w-5xl -mt-12 mx-auto h-[30rem] md:h-[40rem] w-full border-4 border-[#6C6C6C] p-2 md:p-6 bg-[#222222] rounded-[30px] shadow-2xl"
+      className="max-w-5xl -mt-12 mx-auto h-[30rem] md:h-[40rem] w-full border-4 border-[var(--pal-taupe)] p-2 md:p-6 bg-[var(--pal-black)] rounded-[30px] shadow-2xl"
     >
       <div className=" h-full w-full  overflow-hidden rounded-2xl bg-gray-100 bg-paper-200 md:rounded-2xl md:p-4 ">
         {children}

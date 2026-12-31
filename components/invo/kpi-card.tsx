@@ -1,8 +1,8 @@
 const BG_CARD = "var(--bg-surface-1)";
 const BORDER = "rgba(255,255,255,0.06)";
-const TEXT_PRIMARY = "#E9ECEF";
-const TEXT_SECONDARY = "#9AA0A6";
-const TEXT_MUTED = "#6C757D";
+const TEXT_PRIMARY = "var(--pal-ivory)";
+const TEXT_SECONDARY = "var(--pal-gray)";
+const TEXT_MUTED = "var(--pal-gray)";
 const ACCENT_ORANGE = "var(--accent-base)";
 
 export function KPICard({

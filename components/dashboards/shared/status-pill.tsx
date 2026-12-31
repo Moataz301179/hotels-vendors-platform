@@ -3,10 +3,10 @@ interface StatusPillProps {
 }
 
 // Atelier palette: deep mauve = done, warm amber = in progress or pending, muted rust = failed, grey = neutral.
-const DONE = { dot: "bg-[#262027]", bg: "bg-[#262027]/10 text-[#262027] border-[#262027]/30" };
-const WAIT = { dot: "bg-[#B7791F]", bg: "bg-[#B7791F]/10 text-[#8A5A14] border-[#B7791F]/30" };
-const FAIL = { dot: "bg-[#A4472E]", bg: "bg-[#A4472E]/10 text-[#8A3A25] border-[#A4472E]/30" };
-const NEUTRAL = { dot: "bg-[#8C8590]", bg: "bg-[#8C8590]/10 text-[#625B66] border-[#8C8590]/30" };
+const DONE = { dot: "bg-[var(--pal-charcoal)]", bg: "bg-[var(--pal-charcoal)]/10 text-[var(--pal-charcoal)] border-[var(--pal-charcoal)]/30" };
+const WAIT = { dot: "bg-[var(--pal-gold)]", bg: "bg-[var(--pal-gold)]/10 text-[var(--pal-gold)] border-[var(--pal-gold)]/30" };
+const FAIL = { dot: "bg-[var(--ink)]", bg: "bg-[var(--ink)]/10 text-[var(--ink)] border-[var(--ink)]/30" };
+const NEUTRAL = { dot: "bg-[var(--pal-gray)]", bg: "bg-[var(--pal-gray)]/10 text-[var(--pal-gray)] border-[var(--pal-gray)]/30" };
 
 const STATUS_MAP: Record<string, { text: string; dot: string; bg: string }> = {
   approved: { text: "Approved", ...DONE },

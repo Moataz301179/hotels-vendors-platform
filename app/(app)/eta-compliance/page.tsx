@@ -5,11 +5,11 @@ import { EtaConnectPanel } from "@/components/v2/eta-connect-panel";
 import { RegulatoryConnectionNotice } from "@/components/v2/regulatory-connection-notice";
 
 const tone: Record<EtaComplianceStatus, string> = {
-  MISSING: "#9a6a12",
-  OVERDUE: "#b0432f",
-  DUE_SOON: "#9a6a12",
-  ON_TRACK: "#2f7d4f",
-  CLOSED: "#5f6b73",
+  MISSING: "var(--pal-taupe)",
+  OVERDUE: "var(--ink)",
+  DUE_SOON: "var(--pal-taupe)",
+  ON_TRACK: "var(--pal-sage)",
+  CLOSED: "var(--pal-gray)",
 };
 
 export default async function EtaCompliancePage() {
@@ -55,10 +55,10 @@ export default async function EtaCompliancePage() {
 
       <div className="grid4" style={{ marginTop: 28 }}>
         {([
-          ["Orders monitored", rows.length, "#3A2F3C"],
-          ["Needs attention", attention.length, attention.length ? "#b0432f" : "#2f7d4f"],
-          ["Missing ETA", rows.filter(row => row.compliance === "MISSING").length, "#9a6a12"],
-          ["Past ETA", rows.filter(row => row.compliance === "OVERDUE").length, "#b0432f"],
+          ["Orders monitored", rows.length, "var(--ink)"],
+          ["Needs attention", attention.length, attention.length ? "var(--ink)" : "var(--pal-sage)"],
+          ["Missing ETA", rows.filter(row => row.compliance === "MISSING").length, "var(--pal-taupe)"],
+          ["Past ETA", rows.filter(row => row.compliance === "OVERDUE").length, "var(--ink)"],
         ] as const).map(([label, value, color]) => (
           <section className="card" style={{ padding: 22 }} key={label}>
             <div className="eyebrow">{label}</div>

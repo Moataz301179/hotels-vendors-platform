@@ -55,25 +55,25 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
       aria-label="Factoring breakdown"
     >
       {/* backdrop — solid, no blur */}
-      <div className="absolute inset-0 bg-[#314B43]/60" onClick={onClose} />
+      <div className="absolute inset-0 bg-[var(--pal-sage)]/60" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white border border-slate-200 rounded-xl shadow-sm">
+      <div className="relative w-full max-w-md bg-[var(--pal-ivory)] border border-[var(--pal-taupe)] rounded-xl shadow-sm">
         {/* header */}
-        <div className="flex items-start justify-between px-5 pt-5 pb-4 border-b border-slate-200">
+        <div className="flex items-start justify-between px-5 pt-5 pb-4 border-b border-[var(--pal-taupe)]">
           <div>
             <div className="flex items-center gap-2">
               <Banknote size={16} className="text-stone-600" />
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Funding referral</span>
+              <span className="text-[11px] font-semibold text-[var(--pal-gray)] uppercase tracking-wide">Funding referral</span>
             </div>
-            <h3 className="mt-1 text-lg font-bold text-slate-900 tracking-tight">Referral breakdown</h3>
-            <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+            <h3 className="mt-1 text-lg font-bold text-[var(--ink)] tracking-tight">Referral breakdown</h3>
+            <p className="text-[11px] text-[var(--pal-gray)] font-mono mt-0.5">
               {poRef} · {property}
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            className="p-1.5 rounded-md text-[var(--pal-gray)] hover:text-[var(--pal-gray)] hover:bg-[var(--pal-ivory)]/20 transition-colors"
           >
             <X size={16} />
           </button>
@@ -88,21 +88,21 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
             { label: "Single-Instance Lock", val: "Active" },
           ].map((r) => (
             <div key={r.label} className="flex items-center justify-between text-sm">
-              <span className="text-slate-500">{r.label}</span>
-              <span className="font-semibold text-slate-900 tabular-nums">{r.val}</span>
+              <span className="text-[var(--pal-gray)]">{r.label}</span>
+              <span className="font-semibold text-[var(--ink)] tabular-nums">{r.val}</span>
             </div>
           ))}
         </div>
 
         {/* indicative net — provider-confirmed, never a platform promise */}
-        <div className="mx-5 py-4 border-t border-slate-200">
+        <div className="mx-5 py-4 border-t border-[var(--pal-taupe)]">
           <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-600">Indicative Net (provider-confirmed)</span>
+            <span className="text-sm text-[var(--pal-gray)]">Indicative Net (provider-confirmed)</span>
             <span className="text-xl font-bold text-stone-700 tabular-nums">
               EGP {net.toLocaleString("en-EG")}
             </span>
           </div>
-          <p className="mt-1.5 text-[10px] text-slate-400 leading-relaxed">
+          <p className="mt-1.5 text-[10px] text-[var(--pal-gray)] leading-relaxed">
             Referral only. HOTELSVENDORS does not approve, underwrite, disburse or
             settle funding. The licensed provider makes its own assessment.
           </p>
@@ -131,13 +131,13 @@ export function CashOutModal({ poRef, property, lines, gross, spreadPct, open, o
           <button
             disabled={!canDisburse}
             onClick={onClose}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-stone-600 text-white text-sm font-semibold rounded-md hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-stone-600 var(--pal-ivory) text-sm font-semibold rounded-md hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             <Clock size={14} />
             Continue to referral
             <ArrowRight size={14} />
           </button>
-          <p className="mt-2 text-center text-[10px] text-slate-400">
+          <p className="mt-2 text-center text-[10px] text-[var(--pal-gray)]">
             Indicative figures shown before you continue to the provider.
           </p>
         </div>

@@ -104,7 +104,7 @@ export function GoalProofWorkflow() {
         <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-3 text-foreground">
           How Our Swarm Agents Work
         </h2>
-        <p className="text-foreground-secondary text-base max-w-2xl mx-auto">
+        <p className="text-foreground-secondary text-[var(--pal-gold)]ase max-w-2xl mx-auto">
           Not just steps — automated processes running 24/7 in the background.
           Click each step to see the live system proof.
         </p>
@@ -138,7 +138,7 @@ export function GoalProofWorkflow() {
               i === activeStep
                 ? "text-white border-2"
                 : i < activeStep
-                ? "bg-accent-base/20 text-accent-base border border-accent-base/30"
+                ? "bg-accent-base/20 text-[var(--pal-gold)]ccent-base border border-accent-base/30"
                 : "text-foreground-muted border border-white/[0.06] hover:border-white/[0.15]"
             }`}
             style={i === activeStep ? { borderColor: step.color, background: `${step.color}20` } : {}}
@@ -220,7 +220,7 @@ export function GoalProofWorkflow() {
                 <div key={i} className={`flex gap-2 ${
                   line.includes("ERROR") ? "text-red-400" :
                   line.includes("APPROVED") || line.includes("COMPLETE") || line.includes("disbursed") ? "text-stone-400" :
-                  line.includes("⚠") ? "text-amber-400" :
+                  line.includes("⚠") ? "text-[var(--pal-gold)]mber-400" :
                   "text-foreground-muted"
                 }`}>
                   <span className="text-foreground-muted shrink-0">[{i + 1}]</span>

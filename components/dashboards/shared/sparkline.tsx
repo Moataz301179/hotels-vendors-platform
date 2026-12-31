@@ -14,7 +14,7 @@ export function Sparkline({
   data,
   width = 80,
   height = 32,
-  color = "#ffffff",
+  color = "var(--pal-ivory)",
   fillColor = "rgba(255,255,255,0.08)",
   strokeWidth = 1.5,
   className = "",

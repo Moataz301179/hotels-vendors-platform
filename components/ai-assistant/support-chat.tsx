@@ -92,27 +92,27 @@ export function AISupportChat() {
   }
 
   return (
-    <div className="border border-slate-200 rounded-xl overflow-hidden bg-white flex flex-col h-[460px]">
+    <div className="border border-[var(--pal-taupe)] rounded-xl overflow-hidden bg-[var(--pal-ivory)] flex flex-col h-[460px]">
       {/* Header */}
-      <div className="flex items-center gap-2.5 px-4 py-3 bg-[#314B43]">
-        <div className="w-8 h-8 rounded-full bg-[#ABA294] flex items-center justify-center">
-          <Bot size={16} className="text-white" />
+      <div className="flex items-center gap-2.5 px-4 py-3 bg-[var(--pal-sage)]">
+        <div className="w-8 h-8 rounded-full bg-[var(--pal-taupe)] flex items-center justify-center">
+          <Bot size={16} className="text-[var(--ink)]" />
         </div>
         <div className="flex-1">
-          <p className="text-sm font-semibold text-white leading-tight">AI Assistant</p>
-          <p className="text-[10px] text-white/75">Orders · Billing · Suppliers · ETA · Financing · Complaints</p>
+          <p className="text-sm font-semibold text-[var(--ink)] leading-tight">AI Assistant</p>
+          <p className="text-[10px] text-[var(--ink)]/75">Orders · Billing · Suppliers · ETA · Financing · Complaints</p>
         </div>
-        <Sparkles size={15} className="text-white/60" />
+        <Sparkles size={15} className="text-[var(--ink)]/60" />
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-slate-50">
+      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-[var(--pal-stone)]/20">
         {messages.map((m, i) =>
           m.content ? (
             <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[13px] leading-relaxed ${
-                  m.role === "user" ? "bg-[#314B43] text-white" : "bg-white border border-slate-200 text-[#111827]"
+                  m.role === "user" ? "bg-[var(--pal-sage)] text-[var(--pal-ivory)]" : "bg-[var(--pal-ivory)] border border-[var(--pal-taupe)] text-[var(--ink)]"
                 }`}
               >
                 {m.content}
@@ -121,7 +121,7 @@ export function AISupportChat() {
           ) : null
         )}
         {loading && (
-          <div className="flex items-center gap-2 text-[12px] text-[#646367]">
+          <div className="flex items-center gap-2 text-[12px] text-[var(--pal-gray)]">
             <Loader2 size={13} className="animate-spin" /> Thinking…
           </div>
         )}
@@ -129,8 +129,8 @@ export function AISupportChat() {
       </div>
 
       {/* Input */}
-      <div className="px-3 py-3 border-t border-slate-200 bg-white">
-        {error && <p className="text-[11px] text-red-600 mb-2">{error}</p>}
+      <div className="px-3 py-3 border-t border-[var(--pal-taupe)] bg-[var(--pal-ivory)]">
+        {error && <p className="text-[11px] text-[var(--ink)] mb-2">{error}</p>}
         <div className="flex items-center gap-2">
           <input
             type="text"
@@ -139,12 +139,12 @@ export function AISupportChat() {
             onKeyDown={(e) => e.key === "Enter" && send()}
             placeholder="How can we help?"
             disabled={loading}
-            className="flex-1 border border-slate-200 rounded-lg px-3 py-2 text-[13px] bg-white text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#314B43]"
+            className="flex-1 border border-[var(--pal-taupe)] rounded-lg px-3 py-2 text-[13px] bg-[var(--pal-ivory)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--pal-sage)]"
           />
           <button
             onClick={send}
             disabled={loading || !input.trim()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#314B43] text-white text-[13px] font-semibold rounded-lg hover:bg-[#3a544a] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[var(--pal-sage)] text-[var(--pal-ivory)] text-[13px] font-semibold rounded-lg hover:bg-[var(--pal-charcoal)] disabled:opacity-40"
           >
             <Send size={14} />
             <span className="hidden sm:inline">Send</span>

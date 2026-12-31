@@ -24,7 +24,7 @@ export function MultiTierTerms() {
   return (
     <div>
       <p className="bento-label mb-3">MULTI-TIER TERMS MATRIX</p>
-      <p className="text-[#9a9696] text-xs font-light mb-4">
+      <p className="text-[var(--pal-gray)] text-xs font-light mb-4">
         Term Selection Slider
       </p>
 
@@ -35,8 +35,8 @@ export function MultiTierTerms() {
             onClick={() => setTermIndex(i)}
             className={`flex-1 py-2 text-xs rounded-md transition-all ${
               termIndex === i
-                ? "bg-[#8c6c2c] text-[#0f100e]"
-                : "bg-[#181916] text-[#9a9696] border border-[#22231f]"
+                ? "bg-[var(--pal-gold)] text-[var(--pal-black)]"
+                : "bg-[var(--pal-black)] text-[var(--pal-gray)] border border-[var(--pal-taupe)]/30"
             }`}
             style={{ fontWeight: 500 }}
           >
@@ -46,7 +46,7 @@ export function MultiTierTerms() {
       </div>
 
       <div className="mb-4">
-        <p className="text-[#9a9696] text-xs font-light mb-1">
+        <p className="text-[var(--pal-gray)] text-xs font-light mb-1">
           Volume: {volume} units
         </p>
         <input
@@ -57,38 +57,38 @@ export function MultiTierTerms() {
           value={volume}
           onChange={(e) => setVolume(Number(e.target.value))}
           className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
-          style={{ background: "#181916", accentColor: "#8c6c2c" }}
+          style={{ background: "var(--pal-black)", accentColor: "var(--pal-gold)" }}
         />
       </div>
 
       <div
         className="rounded-lg p-3 space-y-1.5"
-        style={{ background: "#181916", border: "1px solid rgba(140,108,44,0.12)" }}
+        style={{ background: "var(--pal-black)", border: "1px solid rgba(140,108,44,0.12)" }}
       >
         <div className="flex justify-between text-xs">
-          <span className="text-[#9a9696] font-light">Base unit price</span>
-          <span className="text-[#ffffff] font-medium">EGP {BASE_PRICE.toFixed(2)}</span>
+          <span className="text-[var(--pal-gray)] font-light">Base unit price</span>
+          <span className="text-[var(--pal-ivory)] font-medium">EGP {BASE_PRICE.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-xs">
-          <span className="text-[#9a9696] font-light">Term discount ({term.days}d)</span>
-          <span className="text-[#a07d3c] font-medium">-{discount}%</span>
+          <span className="text-[var(--pal-gray)] font-light">Term discount ({term.days}d)</span>
+          <span className="text-[var(--pal-gold)] font-medium">-{discount}%</span>
         </div>
         <div className="flex justify-between text-xs">
-          <span className="text-[#9a9696] font-light">Volume discount</span>
-          <span className="text-[#a07d3c] font-medium">-{volumeDiscount}%</span>
+          <span className="text-[var(--pal-gray)] font-light">Volume discount</span>
+          <span className="text-[var(--pal-gold)] font-medium">-{volumeDiscount}%</span>
         </div>
         <div className="flex justify-between text-xs">
-          <span className="text-[#9a9696] font-light">Total discount</span>
-          <span className="text-[#a07d3c] font-medium">{totalDiscount}%</span>
+          <span className="text-[var(--pal-gray)] font-light">Total discount</span>
+          <span className="text-[var(--pal-gold)] font-medium">{totalDiscount}%</span>
         </div>
         <div className="border-t pt-1.5 mt-1.5 space-y-1" style={{ borderColor: "rgba(140,108,44,0.15)" }}>
           <div className="flex justify-between text-xs">
-            <span className="text-[#ffffff] font-medium">Adjusted unit price</span>
-            <span className="text-[#ffffff] font-medium">EGP {adjustedPrice.toFixed(2)}</span>
+            <span className="text-[var(--pal-ivory)] font-medium">Adjusted unit price</span>
+            <span className="text-[var(--pal-ivory)] font-medium">EGP {adjustedPrice.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-xs">
-            <span className="text-[#ffffff] font-medium">Total cost ({volume} units)</span>
-            <span className="text-[#8c6c2c] font-medium">EGP {totalCost.toFixed(2)}</span>
+            <span className="text-[var(--pal-ivory)] font-medium">Total cost ({volume} units)</span>
+            <span className="text-[var(--pal-gold)] font-medium">EGP {totalCost.toFixed(2)}</span>
           </div>
         </div>
       </div>

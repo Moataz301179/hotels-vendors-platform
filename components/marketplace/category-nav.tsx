@@ -94,11 +94,11 @@ export function CategoryNav({ activeCategory, onSelectCategory, counts = {} }: C
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-full left-0 mt-1 w-64 rounded-xl border border-white/[0.08] bg-[#0a0a0a]/95 backdrop-blur-xl shadow-2xl overflow-hidden z-50"
+                    className="absolute top-full left-0 mt-1 w-64 rounded-xl border border-white/[0.08] bg-[var(--pal-black)]/95 backdrop-blur-xl shadow-2xl overflow-hidden z-50"
                   >
                     <div className="p-3 border-b border-white/[0.06]">
                       <div className="flex items-center gap-2">
-                        <Icon className="w-4 h-4 text-[#a68b5a]" />
+                        <Icon className="w-4 h-4 text-[var(--pal-gold)]" />
                         <span className="text-sm font-semibold">{cat.label}</span>
                         <span className="text-[10px] text-white/30">{cat.code}</span>
                       </div>

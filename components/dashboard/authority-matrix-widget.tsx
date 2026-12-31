@@ -54,7 +54,7 @@ export function AuthorityMatrixWidget({ tiers, currentAmount }: AuthorityMatrixW
                   style={{
                     background: isLastActive ? "var(--accent-base)" : "transparent",
                     border: isLastActive ? "none" : "1px solid var(--accent-base)44",
-                    color: isLastActive ? "#fff" : "var(--accent-base)",
+                    color: isLastActive ? "var(--pal-ivory)" : "var(--accent-base)",
                   }}
                 >
                   {tier.tier}

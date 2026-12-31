@@ -58,7 +58,7 @@ function ProductImage({ product }: { product: MarketplaceProduct }) {
     );
   }
 
-  const colors = resolved.type === "gradient" ? resolved.colors : ["#1a1a2e", "#2a2a4a", "#0A7517"];
+  const colors = resolved.type === "gradient" ? resolved.colors : ["var(--pal-black)", "var(--pal-charcoal)", "var(--pal-sage)"];
   const initials = resolved.type === "gradient"
     ? resolved.initials
     : product.name.split(" ").slice(0, 2).map((w: string) => w[0]).join("").toUpperCase();
@@ -221,11 +221,11 @@ export default function MarketplacePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
+    <div className="min-h-screen bg-[var(--pal-black)] text-white">
       <MarketingNav />
 
       {/* Toolbar */}
-      <div className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050505]/90 backdrop-blur-xl">
+      <div className="sticky top-0 z-40 border-b border-white/[0.06] bg-[var(--pal-black)]/90 backdrop-blur-xl">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 h-14 flex items-center gap-4">
           <div className="flex-1 max-w-2xl">
             <div className="relative flex items-center">
@@ -290,7 +290,7 @@ export default function MarketplacePage() {
                   <ChevronDown className={`w-3 h-3 transition-transform ${expandedFilter === group.label ? "rotate-180" : ""}`} />
                 </button>
                 {expandedFilter === group.label && (
-                  <div className="absolute top-full left-0 mt-1 z-40 min-w-[160px] p-2 rounded-xl border border-white/[0.08] bg-[#121212] shadow-xl">
+                  <div className="absolute top-full left-0 mt-1 z-40 min-w-[160px] p-2 rounded-xl border border-white/[0.08] bg-[var(--pal-black)] shadow-xl">
                     {group.options.map((opt) => (
                       <button
                         key={opt}
@@ -320,11 +320,11 @@ export default function MarketplacePage() {
               <div className="flex items-center gap-1.5 text-[12px] text-white/30">
                 <ArrowUpDown className="w-3.5 h-3.5" />
                 <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="bg-transparent text-white/50 outline-none cursor-pointer">
-                  <option value="relevance" className="bg-[#121212]">{sortLabel("relevance")}</option>
-                  <option value="price_low" className="bg-[#121212]">{sortLabel("price_low")}</option>
-                  <option value="price_high" className="bg-[#121212]">{sortLabel("price_high")}</option>
-                  <option value="rating" className="bg-[#121212]">{sortLabel("rating")}</option>
-                  <option value="lead" className="bg-[#121212]">{sortLabel("lead")}</option>
+                  <option value="relevance" className="bg-[var(--pal-black)]">{sortLabel("relevance")}</option>
+                  <option value="price_low" className="bg-[var(--pal-black)]">{sortLabel("price_low")}</option>
+                  <option value="price_high" className="bg-[var(--pal-black)]">{sortLabel("price_high")}</option>
+                  <option value="rating" className="bg-[var(--pal-black)]">{sortLabel("rating")}</option>
+                  <option value="lead" className="bg-[var(--pal-black)]">{sortLabel("lead")}</option>
                 </select>
               </div>
               <div className="flex rounded-lg border border-white/[0.06] overflow-hidden">
@@ -344,7 +344,7 @@ export default function MarketplacePage() {
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-6">
         <div className="flex gap-6">
           {/* Sidebar */}
-          <aside className={`${mobileSidebarOpen ? "fixed inset-y-0 left-0 z-40 w-64 bg-[#050505] border-r border-white/[0.06] p-4" : "hidden lg:block w-56 shrink-0"}`}>
+          <aside className={`${mobileSidebarOpen ? "fixed inset-y-0 left-0 z-40 w-64 bg-[var(--pal-black)] border-r border-white/[0.06] p-4" : "hidden lg:block w-56 shrink-0"}`}>
             {mobileSidebarOpen && (
               <div className="flex items-center justify-between mb-4 lg:hidden">
                 <span className="text-sm font-semibold text-white">{t("categories")}</span>
@@ -420,7 +420,7 @@ export default function MarketplacePage() {
                 <p className="text-sm text-white/25 max-w-sm text-center mb-6">{error}</p>
                 <button
                   onClick={fetchProducts}
-                  className="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-accent-base hover:bg-[#6B0000] transition-colors"
+                  className="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-accent-base hover:bg-[var(--pal-black)] transition-colors"
                 >
                   Retry
                 </button>
@@ -437,7 +437,7 @@ export default function MarketplacePage() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => { setActiveCategory(""); setSearch(""); setActiveFilters([]); }}
-                    className="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-accent-base hover:bg-[#6B0000] transition-colors"
+                    className="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-accent-base hover:bg-[var(--pal-black)] transition-colors"
                   >
                     {t("viewAllProducts")}
                   </button>
@@ -459,7 +459,7 @@ export default function MarketplacePage() {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: i * 0.02 }}
-                    className="group relative flex flex-col rounded-2xl border border-white/[0.06] bg-[#0a0a0a] overflow-hidden hover:border-white/[0.10] transition-all duration-300"
+                    className="group relative flex flex-col rounded-2xl border border-white/[0.06] bg-[var(--pal-black)] overflow-hidden hover:border-white/[0.10] transition-all duration-300"
                   >
                     {/* Image */}
                     <div className="relative aspect-[4/3] overflow-hidden">
@@ -543,7 +543,7 @@ export default function MarketplacePage() {
                         </Link>
                         <button
                           onClick={() => handleAdd(product)}
-                          className="flex items-center justify-center px-3 py-2.5 rounded-xl bg-accent-base hover:bg-[#6B0000] text-white transition-all"
+                          className="flex items-center justify-center px-3 py-2.5 rounded-xl bg-accent-base hover:bg-[var(--pal-black)] text-white transition-all"
                         >
                           <ShoppingCart className="w-4 h-4" />
                         </button>

@@ -47,7 +47,7 @@ export function InstitutionalHeader({ showTrustBar = true }: InstitutionalHeader
           className="mx-auto flex h-16 items-center justify-between gap-4 px-[--hv-px]"
           style={{ maxWidth: HV_THEME.layout.containerMax }}
         >
-          {/* Logo — charcoal bg + #FF3D00 accent */}
+          {/* Logo — charcoal bg */}
           <Link href="/" className="flex items-center gap-3">
             <div
               className="flex h-8 w-8 items-center justify-center rounded"

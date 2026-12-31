@@ -19,9 +19,9 @@ import { useNotifications, type Notification, type NotificationType } from "./no
 const TYPE_ICON: Record<NotificationType, React.ReactNode> = {
   info: <Info size={14} className="text-stone-400" />,
   success: <CheckCircle2 size={14} className="text-stone-400" />,
-  warning: <AlertTriangle size={14} className="text-amber-400" />,
+  warning: <AlertTriangle size={14} className="text-[var(--pal-gold)]mber-400" />,
   error: <AlertCircle size={14} className="text-red-400" />,
-  order: <ShoppingCart size={14} className="text-accent-base" />,
+  order: <ShoppingCart size={14} className="text-[var(--pal-gold)]ccent-base" />,
   message: <MessageSquare size={14} className="text-stone-400" />,
 };
 
@@ -75,7 +75,7 @@ function NotificationItem({
     >
       {/* Unread indicator */}
       {!notification.read && (
-        <span className="absolute top-3.5 left-3 w-1.5 h-1.5 rounded-full bg-accent-base ring-2 ring-[#1a1a1a]" />
+        <span className="absolute top-3.5 left-3 w-1.5 h-1.5 rounded-full bg-accent-base ring-2 ring-[var(--pal-black)]" />
       )}
 
       <div className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${TYPE_BG[notification.type]}`}>
@@ -101,7 +101,7 @@ function NotificationItem({
         {!notification.read && (
           <button
             onClick={() => onMarkAsRead(notification.id)}
-            className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-white/30 hover:text-white/70 hover:bg-white/[0.06] transition-colors"
+            className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-white/30 hover:var(--pal-ivory)/70 hover:bg-white/[0.06] transition-colors"
             aria-label="Mark as read"
           >
             <Check size={12} />
@@ -109,7 +109,7 @@ function NotificationItem({
         )}
         <button
           onClick={() => onDismiss(notification.id)}
-          className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-white/30 hover:text-white/70 hover:bg-white/[0.06] transition-colors"
+          className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-md text-white/30 hover:var(--pal-ivory)/70 hover:bg-white/[0.06] transition-colors"
           aria-label="Dismiss notification"
         >
           <X size={12} />
@@ -145,16 +145,16 @@ export function NotificationBell() {
       {/* Bell button */}
       <button
         onClick={() => setOpen((prev) => !prev)}
-        className="relative p-2 rounded-lg text-white/30 hover:text-white/70 hover:bg-white/[0.05] transition-all"
+        className="relative p-2 rounded-lg text-white/30 hover:var(--pal-ivory)/70 hover:bg-white/[0.05] transition-all"
         aria-label="Notifications"
         aria-expanded={open}
       >
         <Bell size={18} />
         {/* Demo red dot */}
-        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent-base ring-2 ring-[#121212]" />
+        <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-accent-base ring-2 ring-[var(--pal-black)]" />
         {/* Unread badge */}
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center ring-2 ring-[#121212]">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-[10px] font-bold text-white flex items-center justify-center ring-2 ring-[var(--pal-black)]">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -168,7 +168,7 @@ export function NotificationBell() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-[24rem] rounded-2xl border border-white/[0.06] bg-[#1a1a1a]/95 backdrop-blur-2xl shadow-2xl shadow-black/40 z-50 overflow-hidden"
+            className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-[24rem] rounded-2xl border border-white/[0.06] bg-[var(--pal-black)]/95 backdrop-blur-2xl shadow-2xl shadow-black/40 z-50 overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
@@ -176,7 +176,7 @@ export function NotificationBell() {
                 <Bell size={14} className="text-white/40" />
                 <span className="text-sm font-semibold text-white">Notifications</span>
                 {unreadCount > 0 && (
-                  <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-accent-base/30 text-accent-base border border-accent-base/20">
+                  <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-accent-base/30 text-[var(--pal-gold)]ccent-base border border-accent-base/20">
                     {unreadCount} new
                   </span>
                 )}
@@ -184,7 +184,7 @@ export function NotificationBell() {
               {unreadCount > 0 && (
                 <button
                   onClick={markAllAsRead}
-                  className="flex items-center gap-1 text-[11px] font-medium text-white/40 hover:text-white/70 transition-colors px-2 py-1 rounded-md hover:bg-white/[0.05]"
+                  className="flex items-center gap-1 text-[11px] font-medium text-white/40 hover:var(--pal-ivory)/70 transition-colors px-2 py-1 rounded-md hover:bg-white/[0.05]"
                 >
                   <CheckCheck size={12} />
                   Mark all read
