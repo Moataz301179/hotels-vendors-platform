@@ -1,6 +1,24 @@
 # HotelsVendors — Production-Ready Handover
 
-## Public-page recreation + composition contract — 2026-12-31 (UNCOMMITTED, owner review pending)
+## Deployed 2026-12-31 — main @ d4725445 (production verified)
+
+- Production deploy workflow green for `d4725445` (CI, Browser E2E,
+  Authenticated E2E and Production Deploy all success).
+- `https://www.hotelsvendors.com/api/health` → 200, `ok: true`,
+  `database: ready`, `authorization: configured`,
+  `sourceCommit: d47254456f604f16f37e4b1159221961f1bf4ad3`.
+- Includes the full 2026-12-31 redesign pass recorded in section 0g below:
+  rebuilt public pages, colour template, hero carousel titles, HOVIN real-screen
+  sections, scroll-stacked homepage layers, footer brand-coloured social links
+  (pointer aura removed), CI smoke markers updated, text-overflow gate fixed.
+- Two CI fixes were needed after the first push (`bff91aa8`): the smoke test
+  still asserted the retired static hero tagline, and the /hovin tour had an
+  sr-only 1×1 tabpanel that tripped the overflow gate — both corrected in
+  `d4725445`.
+
+## Owner review rounds 2026-12-31 (deployed in d4725445)
+
+### What was ordered and built
 
 ### What was ordered and built
 Owner ordered, across the 2026-12-31 session: eight public pages deleted and
