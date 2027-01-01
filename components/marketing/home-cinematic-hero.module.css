@@ -129,14 +129,16 @@
 
 .hero .title {
   margin: 0 0 clamp(16px, 2vh, 24px);
-  max-width: 26ch;
+  max-width: 24ch;
   color: var(--pal-ivory);
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(48px, 6vw, 96px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -.045em;
+  font-size: clamp(54px, 7vw, 112px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  word-spacing: 0.02em;
   text-wrap: balance;
+  text-shadow: 0 2px 28px color-mix(in srgb, var(--pal-black) 55%, transparent);
 }
 
 .hero .lead {
@@ -284,7 +286,7 @@
     padding: clamp(64px, 10vh, 110px) 0 clamp(80px, 12vh, 130px);
   }
   .hero .title {
-    font-size: clamp(42px, 11vw, 64px);
+    font-size: clamp(44px, 12vw, 72px);
   }
   .hero .lead {
     font-size: 18px;
