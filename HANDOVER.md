@@ -1,5 +1,55 @@
 # HotelsVendors — Production-Ready Handover
 
+## 2027-01-01 — ADR-0002 procurement decision plane taken over and built (local, uncommitted at time of writing)
+
+Antigravity hit its usage limit before handing over the commit; the work was rebuilt
+directly in the official workspace on `main`:
+
+- **Schema (additive migration `20261231200000_procurement_decision_plane`)**:
+  `PlanningDirective` (L0), `PlanningCategoryAllocation` (L1), `PlanningSchedule` (L2),
+  `PlanningLine` (L3), append-only `PlanningAuditVerdict`, `PlanningApproval` (separate
+  `HOTEL_SUPERVISION` / `FINANCE_DIRECTIVE` / `FINANCE_SCHEDULE` authorities),
+  `PlanningChangeRequest`, `PlanningExecutionRecord` (unique idempotency key),
+  `PlanningResolveRun`; 8 enums; additive `EntityName` audit values.
+- **Rules (`lib/planning/rules.ts`, `hash.ts`, `service.ts`)**: parent envelope/allocation
+  limits with tolerance, SHA-256 hash chain (`artefactHash` with parent hash), immutable
+  `CONFIRMED`/`IN_TRANSIT`/`DELIVERED` lines, approval requires latest `VERIFIED` verdict
+  and four-eyes (`actorId !== createdById`), finance authority separate from hotel
+  supervision, idempotent execution bound to an approved schedule version, change requests
+  for approved artefacts, tenant-scoped reads (`getPlaneForScope`).
+- **Permissions closed**: the 5 `planning:*` codes (`propose`, `verify`, `approve_directive`,
+  `approve_schedule`, `supervise`) are registered in `lib/planning/rules.ts`,
+  `lib/auth/role-mapping.ts` (Owner + Hotel Manager + Department Head grants),
+  `lib/auth/hotel-owner-role.ts`, `prisma/seed.ts`; 3 web capabilities added to
+  `capabilities/matrix.json` with en+ar labels (capabilities gate now 37).
+- **API (`/api/v1/planning/*`, 8 route handlers)**: directives list/create, directive detail,
+  verdicts, directive approvals, schedules list/create, schedule approvals, schedule
+  execute, change requests — each resolves the session actor via `resolveSolverBriefScope`
+  (HOTEL/ADMIN, property scope), gates `requirePermission` on the matching planning code
+  and validates bodies with Zod.
+- **UI**: `/solver/plane` server page (role + scope gated) renders persisted L0→L3 hierarchy,
+  allocations, schedules, lines, latest verdicts, approvals and executions; `/solver` header
+  links to it.
+- **Tests**: `tests/unit/planning-core.spec.ts` and `tests/p0/planning-routes-contract.spec.ts`;
+  full `npx vitest run` 293 files / 1679 tests PASS; `npx tsc --noEmit` PASS;
+  `npm run build` PASS with all 7 postbuild guards (palette, built release, design, intent,
+  copy, domain, claims, capabilities).
+- **Migration rehearsal (local disposable Postgres 16, `hv_planning_rehearsal`)**: old schema
+  pushed, migration SQL applied cleanly (`psql -v ON_ERROR_STOP=1 -f migration.sql`),
+  `prisma migrate diff --from-url … --to-schema-datamodel` → "No difference detected";
+  end-to-end service smoke: directive create → approval without verdict blocked
+  (`VERDICT_REQUIRED`) → four-eyes blocked (`FOUR_EYES_REQUIRED`) → hotel + finance approval →
+  over-allocation schedule blocked (`SCHEDULE_EXCEEDS_ALLOCATION`) → schedule create →
+  execution before approval blocked (`SCHEDULE_NOT_APPROVED`) → execute + idempotent replay →
+  1 directive / 2 verdicts / 1 execution / lines `CONFIRMED/locked` → other tenant sees 0.
+  Disposable DB dropped after the run.
+- **Not done yet**: rehearsal on a disposable **Neon branch** (production DB untouched);
+  production migration/deploy requires manual `workflow_dispatch` with
+  `production_migration_confirmation=APPLY_AFTER_NEON_BACKUP` (a push touching `prisma/`
+  is refused by the automatic deploy gate by design); Playwright browser/authenticated runs
+  covering `/solver/plane` are not added yet; nightly/weekly re-solve scheduler and real
+  solver-agent proposal job are not wired yet (records/rules exist, agent job pending).
+
 > Full blockers, infrastructure, roles, HOVIN/Expo, Neon/Clerk env and gates handover: **`docs/FULL-HANDOVER-2026-12-31.md`**.
 
 ## Deployed 2026-12-31 — main @ d4725445 (production verified)

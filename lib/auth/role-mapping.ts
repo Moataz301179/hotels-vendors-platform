@@ -35,16 +35,19 @@ const OWNER_PERMISSIONS = [
   "factoring:approve_credit", "fintech:read", "fintech:write", "crm:read", "crm:write",
   "disputes:create", "disputes:read", "disputes:update", "disputes:list", "disputes:resolve",
   "compliance:kyc:read", "compliance:kyc:submit", "audit:read", "integration:manage",
+  "planning:supervise", "planning:approve_directive", "planning:approve_schedule",
 ] as const;
 
 const HOTEL_MANAGER_PERMISSIONS = [
   "order:create", "order:read", "order:approve", "order:reject", "product:read",
   "invoice:read", "invoice:submit_eta", "user:read", "user:update", "report:read",
   "shipping:read", "factoring:inquire", "integration:manage",
+  "planning:supervise", "planning:approve_directive", "planning:approve_schedule",
 ] as const;
 
 const DEPARTMENT_HEAD_PERMISSIONS = [
   "order:create", "order:read", "order:approve", "product:read", "invoice:read", "user:read",
+  "planning:supervise",
 ] as const;
 
 const CLERK_PERMISSIONS = [

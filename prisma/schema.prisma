@@ -4006,6 +4006,11 @@ enum EntityName {
   DISCLOSURE
   DOCUMENT
   FUNDER_READINESS
+  PLANNING_DIRECTIVE
+  PLANNING_SCHEDULE
+  PLANNING_VERDICT
+  PLANNING_APPROVAL
+  PLANNING_EXECUTION
 }
 
 enum NotificationChannel {
@@ -6529,4 +6534,274 @@ model PilotWeeklyMetric {
   property    Property @relation(fields: [tenantId, propertyId], references: [tenantId, id], onDelete: Cascade)
 
   @@id([tenantId, propertyId, week])
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Procurement Decision Planning (ADR-0002)
+// Bounded context: L0 directive → L1 category allocation → L2 weekly schedule
+// → L3 execution lines; append-only auditor verdicts; separate hotel and
+// finance approvals; idempotent execution; change requests; re-solve runs.
+// Every row is tenant-scoped; propertyId narrows to one hotel when present.
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum PlanningArtefactType {
+  DIRECTIVE
+  CATEGORY_ALLOCATION
+  SCHEDULE
+  LINE
+}
+
+enum PlanningStatus {
+  PROPOSED
+  VERIFIED
+  APPROVED
+  REJECTED
+  SUPERSEDED
+}
+
+enum PlanningLineStatus {
+  PROPOSED
+  APPROVED
+  CONFIRMED
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+  SUPERSEDED
+}
+
+enum PlanningVerdict {
+  VERIFIED
+  FLAGGED
+  REJECTED
+}
+
+enum PlanningAuthority {
+  HOTEL_SUPERVISION
+  FINANCE_DIRECTIVE
+  FINANCE_SCHEDULE
+}
+
+enum PlanningApprovalDecision {
+  APPROVED
+  REJECTED
+}
+
+enum PlanningChangeRequestStatus {
+  OPEN
+  ACCEPTED
+  REJECTED
+}
+
+enum PlanningExecutionStatus {
+  RECORDED
+  RECONCILED
+  VOID
+}
+
+enum PlanningRunStatus {
+  COMPLETED
+  FAILED
+}
+
+/// L0 — strategic monthly envelope: budget, parameters, tolerance and a hash
+/// chained to its parent version.
+model PlanningDirective {
+  id                String                    @id @default(cuid())
+  tenantId          String
+  propertyId        String?
+  periodStart       DateTime                  @db.Date
+  periodEnd         DateTime                  @db.Date
+  currency          String                    @default("EGP")
+  budgetEnvelope    Decimal                   @db.Decimal(16, 2)
+  parameters        Json?
+  toleranceRule     Json?
+  confidenceBand    Decimal?                  @db.Decimal(5, 4)
+  status            PlanningStatus            @default(PROPOSED)
+  hash              String
+  parentHash        String?
+  version           Int                       @default(1)
+  parentDirectiveId String?
+  supersededById    String?
+  createdById       String
+  approvedAt        DateTime?
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
+  allocations       PlanningCategoryAllocation[]
+  schedules         PlanningSchedule[]
+  approvals         PlanningApproval[]
+  changeRequests    PlanningChangeRequest[]
+  executions        PlanningExecutionRecord[]
+
+  @@index([tenantId, status])
+  @@index([tenantId, propertyId, periodStart])
+  @@index([parentDirectiveId])
+}
+
+/// L1 — category allocation inside a directive. A child may never exceed its
+/// parent's budget or tolerance.
+model PlanningCategoryAllocation {
+  id           String            @id @default(cuid())
+  tenantId     String
+  directiveId  String
+  category     String
+  budget       Decimal           @db.Decimal(16, 2)
+  tolerancePct Decimal?          @db.Decimal(6, 4)
+  parameters   Json?
+  hash         String
+  createdAt    DateTime          @default(now())
+  directive    PlanningDirective @relation(fields: [directiveId], references: [id], onDelete: Cascade)
+
+  @@unique([directiveId, category])
+  @@index([tenantId, directiveId])
+}
+
+/// L2 — weekly category schedule derived from one directive allocation.
+model PlanningSchedule {
+  id             String                    @id @default(cuid())
+  tenantId       String
+  propertyId     String?
+  directiveId    String
+  category       String
+  weekStart      DateTime                  @db.Date
+  weekEnd        DateTime                  @db.Date
+  currency       String                    @default("EGP")
+  status         PlanningStatus            @default(PROPOSED)
+  hash           String
+  parentHash     String
+  version        Int                       @default(1)
+  supersededById String?
+  createdById    String
+  approvedAt     DateTime?
+  createdAt      DateTime                  @default(now())
+  updatedAt      DateTime                  @updatedAt
+  directive      PlanningDirective         @relation(fields: [directiveId], references: [id], onDelete: Cascade)
+  lines          PlanningLine[]
+  approvals      PlanningApproval[]
+  changeRequests PlanningChangeRequest[]
+  executions     PlanningExecutionRecord[]
+
+  @@index([tenantId, status])
+  @@index([tenantId, directiveId, weekStart])
+}
+
+/// L3 — SKU/batch execution line. Lines that reached CONFIRMED, IN_TRANSIT or
+/// DELIVERED are immutable; later changes become change requests, returns or
+/// reconciliation records.
+model PlanningLine {
+  id           String             @id @default(cuid())
+  tenantId     String
+  scheduleId   String
+  productId    String?
+  supplierId   String?
+  description  String?
+  quantity     Decimal            @db.Decimal(16, 4)
+  unitPrice    Decimal            @db.Decimal(16, 4)
+  currency     String             @default("EGP")
+  deliveryDate DateTime           @db.Date
+  batch        String?
+  expiryDate   DateTime?          @db.Date
+  status       PlanningLineStatus @default(PROPOSED)
+  immutableAt  DateTime?
+  hash         String
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  schedule     PlanningSchedule   @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  executions   PlanningExecutionRecord[]
+
+  @@index([tenantId, scheduleId])
+  @@index([tenantId, status])
+}
+
+/// Append-only independent auditor verdict. Never updated or deleted.
+model PlanningAuditVerdict {
+  id             String              @id @default(cuid())
+  tenantId       String
+  artefactType   PlanningArtefactType
+  artefactId     String
+  verdict        PlanningVerdict
+  reason         String?
+  declaredHash   String
+  recomputedHash String
+  verifierId     String
+  createdAt      DateTime            @default(now())
+
+  @@index([tenantId, artefactType, artefactId, createdAt])
+}
+
+/// Separate approval authorities: hotel supervision, finance directive and
+/// finance schedule. Finance approval requires a VERIFIED verdict first.
+model PlanningApproval {
+  id           String                   @id @default(cuid())
+  tenantId     String
+  artefactType PlanningArtefactType
+  artefactId   String
+  authority    PlanningAuthority
+  decision     PlanningApprovalDecision
+  actorId      String
+  reason       String?
+  artefactHash String
+  createdAt    DateTime                 @default(now())
+  directiveId  String?
+  scheduleId   String?
+  directive    PlanningDirective?       @relation(fields: [directiveId], references: [id], onDelete: Cascade)
+  schedule     PlanningSchedule?        @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, artefactType, artefactId, createdAt])
+}
+
+/// Change request for an immutable/approved artefact instead of an in-place edit.
+model PlanningChangeRequest {
+  id            String                      @id @default(cuid())
+  tenantId      String
+  artefactType  PlanningArtefactType
+  artefactId    String
+  requestedById String
+  reason        String
+  proposedPatch Json?
+  status        PlanningChangeRequestStatus @default(OPEN)
+  resolvedById  String?
+  resolvedAt    DateTime?
+  createdAt     DateTime                    @default(now())
+  directiveId   String?
+  scheduleId    String?
+  directive     PlanningDirective?          @relation(fields: [directiveId], references: [id], onDelete: Cascade)
+  schedule      PlanningSchedule?           @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+}
+
+/// Idempotent execution bound to an approved schedule version.
+model PlanningExecutionRecord {
+  id             String                  @id @default(cuid())
+  tenantId       String
+  idempotencyKey String                  @unique
+  status         PlanningExecutionStatus @default(RECORDED)
+  requestedById  String
+  payloadHash    String
+  outcome        Json?
+  createdAt      DateTime                @default(now())
+  reconciledAt   DateTime?
+  directiveId    String?
+  scheduleId     String?
+  lineId         String?
+  directive      PlanningDirective?      @relation(fields: [directiveId], references: [id], onDelete: SetNull)
+  schedule       PlanningSchedule?       @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+  line           PlanningLine?           @relation(fields: [lineId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, scheduleId])
+  @@index([tenantId, createdAt])
+}
+
+/// Nightly / weekly re-solve run record.
+model PlanningResolveRun {
+  id         String            @id @default(cuid())
+  tenantId   String
+  propertyId String?
+  trigger    String
+  status     PlanningRunStatus
+  summary    Json?
+  startedAt  DateTime          @default(now())
+  finishedAt DateTime?
+
+  @@index([tenantId, startedAt])
 }

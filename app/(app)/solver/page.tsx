@@ -98,7 +98,12 @@ export default async function SolverDashboardPage() {
         eyebrow="Solver · decision management"
         title="Solver decisions"
         lead="Decision management for hotel purchasing. The requirement plan preview and read-only Solver briefs are computed from recorded records; directive approval, independent assurance, finance approval, decision versions and execution are not implemented and are shown as unavailable."
-        actions={<Link className="btn btn-ghost" href="/properties">Properties &amp; plans</Link>}
+        actions={
+          <>
+            <Link className="btn btn-ghost" href="/solver/plane">Decision plane</Link>
+            <Link className="btn btn-ghost" href="/properties">Properties &amp; plans</Link>
+          </>
+        }
       />
 
       <div className="ops-metrics" aria-label="Solver decision summary">

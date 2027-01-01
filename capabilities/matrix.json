@@ -9,7 +9,7 @@
       "label": { "en": "HotelsVendors web workspace", "ar": "مساحة عمل HotelsVendors على الويب" },
       "roles": {
         "HOTEL": {
-          "can": ["requirements-plan", "group-plan", "pilot-close-pack", "discover-catalogue", "compare-quotes", "approve-order", "receive-goods", "invoices-eta", "cashflow"],
+          "can": ["requirements-plan", "group-plan", "pilot-close-pack", "discover-catalogue", "compare-quotes", "approve-order", "receive-goods", "invoices-eta", "cashflow", "planning-supervise", "planning-approve-directive", "planning-approve-schedule"],
           "deskOnly": []
         },
         "SUPPLIER": {
@@ -59,6 +59,9 @@
       "receive-goods": { "en": "Record goods received and variances", "ar": "تسجيل البضائع المستلمة والفروقات" },
       "invoices-eta": { "en": "Review invoices and ETA filing state", "ar": "مراجعة الفواتير وحالة الإرسال إلى مصلحة الضرائب" },
       "cashflow": { "en": "Track cashflow and payables", "ar": "متابعة التدفق النقدي والمستحقات" },
+      "planning-supervise": { "en": "Supervise procurement plans, flag issues and request changes", "ar": "الإشراف على خطط المشتريات ووضع الملاحظات وطلب التغييرات" },
+      "planning-approve-directive": { "en": "Approve the procurement directive as finance authority", "ar": "اعتماد توجيه المشتريات بصفة السلطة المالية" },
+      "planning-approve-schedule": { "en": "Approve the weekly procurement schedule as finance authority", "ar": "اعتماد جدول المشتريات الأسبوعي بصفة السلطة المالية" },
       "catalogue-evidence": { "en": "Maintain catalogue evidence and stock", "ar": "تحديث أدلة الكتالوج والمخزون" },
       "respond-to-rfqs": { "en": "Respond to assigned requests for quote", "ar": "الرد على طلبات العروض المُسندة إليك" },
       "confirm-fulfilment": { "en": "Confirm and fulfil awarded orders", "ar": "تأكيد وتنفيذ الطلبات المُرساة" },

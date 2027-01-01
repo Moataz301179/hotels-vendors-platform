@@ -1,6 +1,6 @@
 # Add a four-level, solver-led procurement decision plane with separated verification and finance authority
 
-**Status:** Proposed — pending owner approval. No runtime behaviour is authorized by this ADR.
+**Status:** Accepted — owner instructed implementation of the decision plane on 2026-12-31 (Antigravity brief / owner takeover). Implemented additively in the planning bounded context (`prisma/schema.prisma`, `lib/planning/`, `/api/v1/planning/*`, `/solver/plane`).
 
 ## Context
 

@@ -1,0 +1,52 @@
+/* Decision plane view — tokens from app/palette.css only. */
+
+.wrap { display: grid; gap: 18px; }
+
+.directive {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--gray-300, #d6d3cd);
+  border-radius: 10px;
+  background: var(--paper-0, #ffffff);
+}
+
+.directiveHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.level {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted, #6b6b6b);
+}
+
+.title { margin: 0; font-size: 18px; font-weight: 700; }
+.meta { margin: 0; font-size: 13px; color: var(--muted, #6b6b6b); }
+.hash { font-family: var(--font-mono, monospace); font-size: 11px; color: var(--muted, #6b6b6b); }
+
+.block { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--gray-200, #e6e3dd); }
+.blockTitle { margin: 0; font-size: 13px; font-weight: 700; }
+
+.rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.8fr));
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13px;
+}
+.rowHead { font-size: 11px; font-weight: 700; color: var(--muted, #6b6b6b); }
+.lineRow { border-top: 1px dashed var(--gray-200, #e6e3dd); padding-top: 6px; }
+
+.empty { padding: 18px; border: 1px dashed var(--gray-300, #d6d3cd); border-radius: 10px; font-size: 14px; }
+
+@media (max-width: 720px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .rowHead { display: none; }
+}

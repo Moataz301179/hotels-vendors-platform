@@ -9,7 +9,7 @@ import type { Prisma } from '@prisma/client';
  * Only the tenant's first user can become owner; a later user is never promoted
  * over an existing owner.
  */
-export const HOTEL_OWNER_PERMISSIONS = ['order:read', 'order:create', 'order:approve', 'order:reject', 'order:update'] as const;
+export const HOTEL_OWNER_PERMISSIONS = ['order:read', 'order:create', 'order:approve', 'order:reject', 'order:update', 'planning:supervise', 'planning:approve_directive', 'planning:approve_schedule'] as const;
 
 type HotelOwnerTx = Pick<Prisma.TransactionClient, 'role' | 'permission' | 'rolePermission' | 'user'>;
 
